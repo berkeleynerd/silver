@@ -467,9 +467,9 @@ def protected_inventory(package_name: str, package_inventory: dict, main_invento
                 integer_initializer_sites=set(initializers))
 
 
-def protected_ceiling_obligation(report_dir: Path, package: str, package_stem: str, protected: dict,
-                                 main_inventory: dict, main_runtime: dict, package_runtime: dict) -> bool:
-    """Replay the pinned producer's per-target locking closure before looking at proof results."""
+def protected_call_evidence(report_dir: Path, package: str, package_stem: str, protected: dict,
+                            main_inventory: dict, main_runtime: dict, package_runtime: dict) -> tuple[bool, str]:
+    """Recover the per-target locking closure and producer version from the two units."""
     root = protected["prefix"].replace(".", "__")
     op_names = protected["operations"]["callable_names"]
     calls = protected["calls"]
@@ -488,6 +488,7 @@ def protected_ceiling_obligation(report_dir: Path, package: str, package_stem: s
     reachable_edges = {}
     locking = set()
     package_spec_hashes = []
+    versions = set()
     for unit, stem, names in (("main", "main", main_names), (package, package_stem, package_names)):
         filename = stem + "~1.ali"
         before, after = report_dir / "phase1" / filename, report_dir / filename
@@ -495,8 +496,15 @@ def protected_ceiling_obligation(report_dir: Path, package: str, package_stem: s
         contents = before.read_bytes()
         require(after.read_bytes() == contents, "application: inconsistent protected call evidence")
         lines = [line.split() for line in contents.decode("ascii").splitlines() if line.strip()]
-        header = ["QQ", "SPARKVERSION", "FSF", "16.1.0"]
-        require(lines and lines.count(header) == 1 and lines[-1] == ["GG", "EK_END_MARKER"]
+        headers = [row for row in lines if row[0] == "QQ"]
+        require(len(headers) == 1 and len(headers[0]) == 4
+                and headers[0][:3] == ["QQ", "SPARKVERSION", "FSF"]
+                and len(headers[0][3]) <= 4096 + 16
+                and re.fullmatch(r"16\.1\.(?:0|[1-9][0-9]*)", headers[0][3]),
+                "application: invalid protected ALI version")
+        header, = headers
+        versions.add(header[3])
+        require(lines[-1] == ["GG", "EK_END_MARKER"]
                 and lines.count(lines[-1]) == 1, "application: incomplete protected call section")
         originals = [(s[1], s[2]) for s in lines if s[0] == "U" and len(s) >= 3]
         expected = [(unit + "%b", stem + ".adb")]
@@ -552,6 +560,7 @@ def protected_ceiling_obligation(report_dir: Path, package: str, package_stem: s
         require(seen == {symbol(n) for n in names} and instance == int(unit_locks),
                 "application: missing or duplicate protected declaration evidence")
     require(len(set(package_spec_hashes)) == 1, "application: inconsistent protected package declaration dependency")
+    require(len(versions) == 1, "application: inconsistent protected ALI versions")
     require(all(not (edges & op_names) or owner in locking for owner, edges in reachable_edges.items()),
             "application: missing protected locking call")
     pending = ["main"]
@@ -604,7 +613,7 @@ def protected_ceiling_obligation(report_dir: Path, package: str, package_stem: s
                     terms.extend(x for x in term if isinstance(x, list))
     require(sites == ([protected["declarations"]["main"]] if required else []),
             "application: protected ceiling work order and call closure disagree")
-    return required
+    return required, versions.pop()
 
 
 OUTPUT_OPERATIONS = {"Put": "Silver_IO.Put", "Put_Line": "Silver_IO.Put_Line"}
@@ -890,9 +899,9 @@ def audit_reports(report_dir: Path, expected_units: set[str],
         if package_inventory is not None else None)
     all_callable_names = main_inventory["callable_names"] | (
         package_inventory["callable_names"] if package_inventory is not None else set())
-    ceiling_required = (protected_ceiling_obligation(report_dir, package_unit, package_stem, protected,
-                                                    main_inventory, main_runtime, package_runtime)
-                        if protected else False)
+    ceiling_required, ali_version = (protected_call_evidence(
+        report_dir, package_unit, package_stem, protected, main_inventory, main_runtime, package_runtime)
+        if protected else (False, None))
     has_callables = bool(all_callable_names) or application_package is not None
     application_files = {"main.adb"} | ({package_stem + ".ads", package_stem + ".adb"}
                                       if package_unit is not None else set())
@@ -1408,8 +1417,10 @@ def audit_reports(report_dir: Path, expected_units: set[str],
     runs = sarif.get("runs")
     require(isinstance(runs, list) and len(runs) == 1, "missing or ambiguous GNATprove invocation")
     run = runs[0]
-    require(re.match(r"FSF 16\.1\.\d+\b", run.get("tool", {}).get("driver", {}).get("version", "")) is not None,
-            "unexpected GNATprove version family")
+    version = run.get("tool", {}).get("driver", {}).get("version", "")
+    require(re.match(r"FSF 16\.1\.\d+\b", version) is not None, "unexpected GNATprove version family")
+    if ali_version is not None:
+        require(version.split()[1] == ali_version, "application: protected ALI and SARIF versions disagree")
     invocations = run.get("invocations")
     require(isinstance(invocations, list) and len(invocations) == 1, "missing GNATprove execution status")
     invocation = invocations[0]

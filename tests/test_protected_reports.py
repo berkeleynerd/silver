@@ -255,6 +255,40 @@ class ProtectedReports(unittest.TestCase):
                 with self.assertRaises(EvidenceError):
                     self.audit(path)
 
+    def test_same_supported_producer_patch_in_both_ali_pairs(self):
+        # Retain the producer bytes except for the version fields. These
+        # controls exercise the version policy, not a second toolchain.
+        for main, package, accepted in (
+            ("16.1.12", "16.1.12", True),
+            ("16.1.1", "16.1.0", False),
+            ("16.2.0", "16.2.0", False),
+            ("16.1.", "16.1.", False),
+            ("16.1.00", "16.1.00", False),
+            ("16.1.1x", "16.1.1x", False),
+            ("16.1." + "9" * 4108, "16.1." + "9" * 4108, False),
+        ):
+            with self.subTest(main=main[:12], package=package[:12]):
+                path = self.reports("getter")
+                for filename, version in (("main~1.ali", main), ("protected_example~1.ali", package)):
+                    for directory in (path, path / "phase1"):
+                        ali = directory / filename
+                        original = b"QQ SPARKVERSION FSF 16.1.0"
+                        data = ali.read_bytes()
+                        self.assertEqual(data.count(original), 1)
+                        ali.write_bytes(data.replace(original, b"QQ SPARKVERSION FSF " + version.encode("ascii")))
+                if accepted:
+                    # Only the independent auditor reads SARIF.
+                    with self.assertRaisesRegex(EvidenceError, "ALI and SARIF versions disagree"):
+                        ProtectedReports.audit(self, path)
+                    sarif = path / "gnatprove.sarif"
+                    report = json.loads(sarif.read_bytes())
+                    report["runs"][0]["tool"]["driver"]["version"] = "FSF " + main
+                    sarif.write_text(json.dumps(report))
+                    self.assertEqual(self.audit(path)["units"], 6)
+                else:
+                    with self.assertRaisesRegex(EvidenceError, "protected ALI version"):
+                        self.audit(path)
+
     def test_original_flow_witness_positions(self):
         for rule in ("SUBPROGRAM_TERMINATION", "UNINITIALIZED"):
             for field, sarif_field in (("line", "startLine"), ("col", "startColumn")):
