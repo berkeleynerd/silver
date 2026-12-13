@@ -164,3 +164,55 @@ regression reviews and GPT-6.2 Sol High for the draft documentation corrections.
 Each review records the measured interval where available. The documentation
 pass took about four minutes and used the retained evidence. Exact runtime
 model settings, token counts and costs were unavailable.
+
+## Final focused native coverage
+
+The [independent pre-integration review](native-eligibility-513.md) examined
+67 successful selections before the report unit finished. The
+[selection index](focused-native-513.json) includes those runs and the
+subsequent whole-unit result. The two individual assumption checks overlap
+the unit. The index records historical selectors at the line numbers of their
+respective runs. Unit checks replace the policy's `-U` with `-u` and the unit
+name. The review explains the modular use of results from other revisions.
+
+On December 13, Linux run `20261213T011242-390fb0063a6c` at `aff6ab568e`
+discharged 429 flow and 3,999 proof checks in 8,060 seconds on two workers.
+The owned declarations matched all 317 expected entities, including both
+`Audit_Of` and all three `Source_Name_Valid` overloads. The command,
+completed proof phase, unit summary and coverage agreed. No required check
+was skipped, suppressed or justified. Alt-Ergo timed out on
+`Mixed_Record_Congruence` goals `def'vc.504` and `def'vc.547`. CVC5 and Z3
+each proved both goals. The 273 Why3 sessions written during the run all
+recorded success and contained no memory-limit result.
+
+The 782 diagnostic entries matched the SARIF results by rule, severity,
+file, position, message and suppression status. The same categories occurred
+in `20261211T180450-acbe26bd95ba`. The count of vendor big-integer validity
+notes rose from 698 to 722 and numeric-variant warnings from 27 to 29.
+The 17 recursive-contract warnings, 12 reassociation notes and two loop
+unrolling messages were unchanged in count. These notes do not discharge
+proof obligations.
+
+The full native run `20261213T032836-14d24d2ab52e` started at `245c444ac1`
+with retained sessions and cache entries. Its 2,694 prepared inputs and 12
+tool identities matched build `20261213T013807-65ac74719b94`. All 156 tracked
+native inputs matched `b7707964a9`. The complete project result and its
+own generated-path and report checks are separate from the focused results.
+
+## Full-source extraction of Concatenated_Last
+
+Run `20261213T010710-642445830277` failed before audit at line 157 of
+`ComposeHelperSourceCandidate.lean`. The direct reduction of the whole
+source against the rendered function body reached Lean's recursion limit.
+The 124,892-token source contains one definition, occupying tokens
+25,219 through 25,500 with zero-based numbering, including its named end.
+The [repair](../../../../proof/Silver/ComposeHelperSourceCandidate.lean)
+checks the typed rendering in the corresponding part and separately proves
+that unique extraction from the whole source returns the same body. The
+theorem, source pins and resource limits are unchanged.
+
+At `b7707964a9`, all 16 source-policy tests passed in
+`20261213T024402-a52f2548ac98`. The helper and its enclosing Compose
+candidate built in `20261213T025218-475dc8787bc9`, taking 955 seconds and
+1.6 seconds respectively. Module builds alone establish neither completion
+of that focused audit nor complete source correspondence.
