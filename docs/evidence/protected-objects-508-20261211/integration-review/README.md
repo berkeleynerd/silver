@@ -4,8 +4,10 @@ These Linux x86-64 reviews cover specific concerns on PR #513. Each report
 identifies its original inputs and limits. The first round covers the changes
 through `5360f4a3ba`. The December 13 reviews cover the later Ada changes
 through `aff6ab568e` and the independent report auditor through `14c5b2dbe7`.
-Complete compiler verification, the whole Lean audit, the full regression
-suite and independent delivery review remain pending.
+The [whole-project Lean check](#complete-lean-check-on-the-repaired-sources)
+and independent proof review passed on the repaired sources. The full
+native audit, regression reconciliation and overall delivery review remain
+pending.
 
 ## Admission and report handling
 
@@ -307,3 +309,41 @@ endpoint. All 3,044 shared inputs, 2,934 workspace inputs and both tools
 matched the component run. The 13 changed Lean sources and four additions
 within them account for every difference from the preceding endpoint
 inputs. Neither focused run covers the entire project.
+
+## Complete Lean check on the repaired sources
+
+Linux x86-64 run `20261213T054545-6beb9dc55f9c` passed at
+`5cd94615316ad2ce3676d47a52d16e7d4d94d0ca`. The
+[receipt](lean-complete-513.json) records the input digest, tool hashes,
+phase times and SHA-256 of the archived log, detailed evidence and journal.
+The full input maps match the repaired endpoint run. The 3,044 shared files
+and 2,934 workspace inputs also matched the publication tree at `fa48dece1b`.
+A separate comparison after the run matched all 17,584 compiled artifact
+hashes in the idle workspace.
+
+Lean 4.34.1 built `Silver.Audit` incrementally and executed the axiom audit
+afresh. The import inventory matched all 2,932 tracked project modules.
+The audit checked 280,676 declarations and allowed only `propext`,
+`Classical.choice` and `Quot.sound`. The 120.077 seconds of managed time
+include 82.513 seconds for the build and 11.854 seconds for the audit.
+The job used three workers on CPUs 0, 1 and 4, one thread and a 16,384 MiB
+threshold per process. It reused the focused builds. Neither a clean build
+nor the optional separate kernel replay was run.
+
+The lead integrated the two loops and package endpoint. The hidden-frame
+and physical-reader subthreads each took about four minutes. Both were
+assigned GPT-6.3 Astra Max. The focused checks exposed elaboration errors in
+the loop and package integration, resolved above. The three independent
+component and endpoint inspections took 5 minutes 51 seconds, 2 minutes
+15 seconds and 34 seconds respectively. The regression applicability review
+took at least 231 seconds. These intervals overlap other work. Exact runtime
+model variants, efforts, token counts and cost were unavailable.
+
+The [independent integrated proof review](integrated-proof-review-5cd946.md)
+accepted the Lean and source-correspondence claims on this revision. It
+traced the physical declaration, operation table, ordered execution,
+obligation inventory and selected tool job, including the limits of the
+native and producer premises. The reviewer also matched every focused
+endpoint artifact entry to the complete manifest. The GPT-6.3 Astra Max
+review took 6 minutes 2 seconds. It leaves the native audit, regression
+coverage and overall delivery decision open.
