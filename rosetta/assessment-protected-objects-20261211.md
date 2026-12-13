@@ -1,7 +1,7 @@
 # Protected scalar objects and Singleton
 
-[Stage #515](https://github.com/berkeleynerd/silver/issues/515) tracks one
-candidate mapping for [feature #417](https://github.com/berkeleynerd/silver/issues/417).
+[Stage #515](https://github.com/berkeleynerd/silver/issues/515) tracks the
+Singleton mapping for [feature #417](https://github.com/berkeleynerd/silver/issues/417).
 
 ## Initial assessment and sample run — 2026-12-11
 
@@ -23,7 +23,7 @@ proved, built and bound the same units in managed run
 `20261211T053011-9885859372d3`. The Singleton test compared each source
 snapshot and the Ravenscar configuration byte for byte and checked all three
 output lines. In the same run the separate mailbox test failed during report
-auditing. Stage #515 remains open through feature assurance and review.
+auditing at that checkpoint.
 [Producer evidence](../docs/evidence/protected-objects-508-20261211/README.md) ·
 [Integrated test results](https://github.com/berkeleynerd/silver/issues/511#issuecomment-7611092031)
 
@@ -45,9 +45,9 @@ The protected declaration creates one instance of its anonymous type. The
 instance's private Integer is initialized to zero. The package's `Store` and
 `Snapshot` procedures call the same protected `Set` and `Get` operations that
 Main calls directly. The getter supplies a whole assignment to a scalar
-before Main prints the snapshot. The assessment records the precise
-`library-level-protected-objects` construct. Its support declaration remains
-pending #511's feature assurance and independent acceptance. [Selected grammar](../docs/protected-objects.md) ·
+before Main prints the snapshot. This assessment introduced the precise
+`library-level-protected-objects` construct for the Singleton mapping.
+[Selected grammar](../docs/protected-objects.md) ·
 [Delivery checkpoint #511](https://github.com/berkeleynerd/silver/issues/511)
 
 The mailbox-audit repair rerun at `35c9ba8d39` passed all four protected-object
@@ -86,6 +86,19 @@ with its required empty-pop behavior. Singleton is the only new faithful
 mapping identified for this fragment. [Szymański's algorithm](s/szymanskis-algorithm/task.wiki) ·
 [Call an object method](c/call-an-object-method/task.wiki) ·
 [Queue/Definition](q/queue/definition/silver.md)
+
+## Linux manifest checkpoint — 2026-12-13
+
+Managed Linux x86-64 run `20261213T014220-3fe09c8f1c8a` at
+`245c444ac1` passed both manifest tests, covering all 100 samples in
+1,351.655 seconds of test time with a 64 MiB soft stack. The managed run
+took 1,366.057 seconds including setup. The three protected samples were
+the counter, mailbox and Singleton. This is the application sample
+record. The feature-wide native and Lean assurance and independent
+acceptance are tracked in the delivery checkpoint.
+[Managed input commit](https://github.com/berkeleynerd/silver/commit/245c444ac1324d1faa774382168f13f96cad4ee9) ·
+[Manifest tests](../tests/test_samples.py) ·
+[Delivery checkpoint #511](https://github.com/berkeleynerd/silver/issues/511)
 
 ## Tasking review
 

@@ -1,8 +1,8 @@
 # Singleton
 
-**Candidate: proofs likely to discharge automatically.** The anonymous protected type supplies a single instance and every operation reaches that same object. The retained Linux compiler run checked, proved, built and ran the three original units with exact output. [Sample](../../../samples/rosetta_singleton) · [Assessment and sample evidence](../../assessment-protected-objects-20261211.md)
+**Candidate: proofs likely to discharge automatically.** The anonymous protected type supplies a single instance and every operation reaches that same object. The Linux manifest checkpoint checked, proved, built and ran the three original Singleton units with exact output. [Sample](../../../samples/rosetta_singleton) · [Linux manifest checkpoint](../../assessment-protected-objects-20261211.md#linux-manifest-checkpoint--2026-12-13)
 
-Position 1576 in the [progression](../../progression.md#stage-45), in stage 45, which adds library-level protected scalar objects.
+Position 90 in the [progression](../../progression.md#stage-1), in stage 1.
 
 ## Approach
 

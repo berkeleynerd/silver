@@ -33,7 +33,8 @@
   "named-integer-array-parameters",
   "bounded-library-packages",
   "scalar-expression-calls",
-  "procedure-runtime-effects"
+  "procedure-runtime-effects",
+  "library-level-protected-objects"
  ],
  "tasks": {
   "100 doors": {
@@ -63494,7 +63495,7 @@
    ],
    "size": 46,
    "approach": "The package declares one library-level protected object of an anonymous type with an explicitly initialized private Integer and protected Set and Get operations. Main reads the initial value directly, writes and reads 42 through Store and Snapshot, then sets and reads the minimum Integer directly. Main prints each snapshot through Silver_IO.Put_Line.",
-   "summary": "The anonymous protected type supplies a single instance and every operation reaches that same object. The retained Linux compiler run checked, proved, built and ran the three original units with exact output. [Sample](../../../samples/rosetta_singleton) · [Assessment and sample evidence](../../assessment-protected-objects-20261211.md)",
+   "summary": "The anonymous protected type supplies a single instance and every operation reaches that same object. The Linux manifest checkpoint checked, proved, built and ran the three original Singleton units with exact output. [Sample](../../../samples/rosetta_singleton) · [Linux manifest checkpoint](../../assessment-protected-objects-20261211.md#linux-manifest-checkpoint--2026-12-13)",
    "confidence": "high",
    "review": {
     "date": "2026-12-12",
