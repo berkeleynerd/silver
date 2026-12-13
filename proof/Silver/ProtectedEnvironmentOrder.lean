@@ -9,13 +9,57 @@ namespace Silver.Packages.ProtectedObjects.EnvironmentTrace
 open Compose Predicate PackageBindings ScalarFunctions ScalarFunctions.Occurrence ScalarFunctions.Occurrence.Mixed
 open ExpressionFunctions ControlBlocks
 
+/-- Invert the successful whole-call operand, retaining the actual result
+before the destination write. Checking the Integer range cannot change it. -/
+theorem output_value {file position kind} {call : WrittenCall ReadExpression} {evaluate state value}
+    (ran : (call.materialize file position kind).term.evaluate evaluate state = some value) :
+    evaluate state (call.entry file position kind ReadExpression.term).key = some value := by
+  cases kind with
+  | integer =>
+    let key := (call.entry file position .integer ReadExpression.term).key
+    change ((IntegerOperand.call key).evaluate evaluate state).map Value.integer = some value at ran
+    obtain ⟨n, evaluated, rfl⟩ := Option.map_eq_some_iff.mp ran
+    rw [IntegerOperand.evaluate, ite_eq_right (fun h => h (show key.kind = .integer from rfl))] at evaluated
+    obtain ⟨v, root, checked⟩ := Option.bind_eq_some_iff.mp evaluated
+    cases v with
+    | integer m =>
+      change Integer.checkedValue m = some n at checked
+      unfold Integer.checkedValue at checked
+      split at checked
+      · cases checked
+        exact root
+      · contradiction
+    | boolean | array => contradiction
+  | boolean =>
+    let key := (call.entry file position .boolean ReadExpression.term).key
+    change ((BooleanOperand.call key).evaluate evaluate state).map Value.boolean = some value at ran
+    obtain ⟨b, evaluated, rfl⟩ := Option.map_eq_some_iff.mp ran
+    rw [BooleanOperand.evaluate, ite_eq_right (fun h => h (show key.kind = .boolean from rfl))] at evaluated
+    obtain ⟨v, root, checked⟩ := Option.bind_eq_some_iff.mp evaluated
+    cases v with
+    | boolean flag =>
+      change some flag = some b at checked
+      cases checked
+      exact root
+    | integer | array => contradiction
+
+/-- Recognition concerns the actual decoded statement and its context.
+A second parse at another cursor cannot turn a selected getter into a
+silent assignment, even when the two assignments have the same target. -/
+inductive GetterHead (file : OriginalFile) (catalog : Visibility.Catalog) :
+    ParseContext → Statements.Statement → Prop
+  | selected {site : BasicStatement.Site file} {call}
+      (read : ApplicationBasic.GetterReading site call) (scope : site.catalog = catalog) :
+      GetterHead file catalog site.ctx.model (ApplicationBasic.getterStatement site call)
+
 /-- Ordinary leaves use their ordinary reader. A whole-call assignment
 carries the original protected key and its actual evaluated vector. -/
 inductive BasicAt (file : OriginalFile) (catalog : Visibility.Catalog) (env : Statements.Environment)
     (layout : FrameLayout) (schema : StateSchema) (info : Metadata) (caller : Locking.Caller)
     (state : Statements.Runtime) : ParseContext → Statements.Statement → Statements.Runtime → List Visit → Prop
-  | ordinary {ctx item before after out static lengths}
-      (source : Statements.StepAt file ctx catalog static lengths before item after)
+  | ordinary {ctx item before after out reference lengths}
+      (source : Statements.StepAt file ctx catalog (env.functions.bodies reference) lengths before item after)
+      (absent : ¬ GetterHead file catalog ctx item)
       (ran : item.run ctx env layout state = some out) :
       BasicAt file catalog env layout schema info caller state ctx item out []
   | getter {site : BasicStatement.Site file} {call id args value out}
@@ -35,37 +79,52 @@ inductive BasicAt (file : OriginalFile) (catalog : Visibility.Catalog) (env : St
       BasicAt file catalog env layout schema info caller state site.ctx.model
         (ApplicationBasic.getterStatement site call) out [.getter id state.shared.globals args value]
 
-theorem getter_at {file site call} (read : ApplicationBasic.GetterReading (file := file) site call)
-    {catalog layout schema reference info caller} {env : Statements.Environment} {state out : Statements.Runtime}
-    (scope : site.catalog = catalog)
-    (same : site.sources.bodies site.catalog = env.functions.bodies reference)
-    (functions : env.functions.Valid schema)
-    (fits : state.Fits site.ctx.model layout schema (site.ctx.model.flow site.before.scan.facts))
-    (edges : Locking.BasicEdges info caller (ApplicationBasic.getterStatement site call))
-    (ran : (ApplicationBasic.getterStatement site call).run site.ctx.model env layout state = some out) :
-    ∃ events, BasicAt file catalog env layout schema info caller state site.ctx.model
-      (ApplicationBasic.getterStatement site call) out events := by
-  have range := ApplicationBasic.rhs_range site read.start read.bound read.assignment
-  have permission : (callerAt site.ctx.model).Allows (site.ctx.model.flow site.before.scan.facts) (state.state layout) :=
-    ⟨trivial, fits.strings, state.effects.contains .reject, fits.allowed⟩
-  have declarations : SameDeclarations (site.sources.bodies site.catalog) (env.functions.bodies state.shared.globals) := by
-    rw [same]
-    exact env.functions.bodies_declarations reference state.shared.globals
-  obtain ⟨value, executed, contained⟩ := read.source.execute_bodies range.1 range.2 read.valid
-    read.completed read.declarations
-    (fun _ _ _ later bound source =>
-      ApplicationBasic.input_checked site read.context (Nat.le_trans range.1 (Nat.le_of_lt later)) bound source)
-    declarations (fun _ _ selected _ => (Prefix.ready functions).sound fits.globals selected _) _ permission
-  change Locking.ExpressionEdges info caller (ApplicationBasic.getterRhs site call).expression at edges
-  rw [ApplicationBasic.getterRhs, Getter.assignmentRhs_expression] at edges
-  obtain ⟨id, selected, edge, positive, action⟩ := getter_edge read.source read.context.library edges
-  obtain ⟨args, reached⟩ := evaluated executed
-  refine ⟨_, .getter read scope edge positive (scope ▸ action) selected fits.globals (args := args) (value := value)
-    ?_ ?_ ran⟩
-  · rw [ApplicationBasic.getterRhs, Getter.assignmentRhs_expression]
+/-- Every valid trace must include the selected getter. The ordinary
+route is impossible regardless of what another condition reader accepts. -/
+theorem BasicAt.getter_required {file catalog env layout schema info caller state ctx item out events}
+    (trace : BasicAt file catalog env layout schema info caller state ctx item out events)
+    (selected : GetterHead file catalog ctx item) :
+    ∃ id args value, events = [.getter id state.shared.globals args value] := by
+  cases trace with
+  | ordinary _ absent => exact False.elim (absent selected)
+  | getter => exact ⟨_, _, _, rfl⟩
+
+/-- Invert the executed assignment itself. No independent starting frame
+or call evaluation may substitute for the one at this visit. -/
+theorem getter_at {file catalog ctx item layout info caller} {schema : StateSchema}
+    {env : Statements.Environment} {state out : Statements.Runtime}
+    (selected : GetterHead file catalog ctx item)
+    (fits : schema.Fits state.shared.globals)
+    (edges : Locking.BasicEdges info caller item)
+    (ran : item.run ctx env layout state = some out) :
+    ∃ events, BasicAt file catalog env layout schema info caller state ctx item out events := by
+  cases selected with
+  | @selected site call read scope =>
+    change Locking.ExpressionEdges info caller (ApplicationBasic.getterRhs site call).expression at edges
+    rw [ApplicationBasic.getterRhs, Getter.assignmentRhs_expression] at edges
+    obtain ⟨id, callee, edge, positive, action⟩ := getter_edge read.source read.context.library edges
+    have assignment := ran
+    rw [ApplicationBasic.getterStatement, Statements.Statement.run] at assignment
+    obtain ⟨value, wrote, _⟩ := Option.bind_eq_some_iff.mp assignment
+    have root := wrote
+    rw [Assignments.Rhs.evaluate, ApplicationBasic.getterRhs, Getter.assignmentRhs_expression] at root
+    obtain ⟨args, reached⟩ := evaluated (output_value (call := call) (file := file)
+      (position := (ApplicationBasic.frame site).rhs) (kind := (ApplicationBasic.frame site).kind) root)
+    refine ⟨_, .getter read scope edge positive (scope ▸ action) callee fits (args := args) (value := value)
+      ?_ wrote ran⟩
+    rw [ApplicationBasic.getterRhs, Getter.assignmentRhs_expression]
     exact reached
-  · exact Getter.assignmentRhs_evaluate read.source.header.result.1
-      (read.source.header.result_bounded read.context.library read.completed) executed contained
+
+theorem basic_at {file catalog ctx item layout info caller before after reference lengths}
+    {schema : StateSchema} {env : Statements.Environment} {state out : Statements.Runtime}
+    (source : Statements.StepAt file ctx catalog (env.functions.bodies reference) lengths before item after)
+    (fits : schema.Fits state.shared.globals)
+    (edges : Locking.BasicEdges info caller item)
+    (ran : item.run ctx env layout state = some out) :
+    ∃ events, BasicAt file catalog env layout schema info caller state ctx item out events := by
+  by_cases selected : GetterHead file catalog ctx item
+  · exact getter_at selected fits edges ran
+  · exact ⟨[], .ordinary source selected ran⟩
 
 /-- A structural execution on the actual program. The continuation starts
 after the selected child and after copy-back. Each loop contributes the

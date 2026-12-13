@@ -26,10 +26,11 @@ theorem traversal {file ctx catalog lengths before code after info caller}
   | empty => exact ⟨state, [], by rw [Order]; exact ⟨rfl, rfl⟩, fits⟩
   | basic head _ ih =>
     obtain ⟨_, next, _, _, ran, nextFits⟩ := head.checked_run readers prefixValid valid frame fits
+    obtain ⟨first, visited⟩ := basic_at head fits.globals edges.1 ran
     obtain ⟨out, events, later, final⟩ := ih readers matched frame nextFits locals edges.2
-    refine ⟨out, events, ?_, final⟩
+    refine ⟨out, first ++ events, ?_, final⟩
     rw [Order]
-    exact ⟨_, [], events, .ordinary head ran, later, rfl⟩
+    exact ⟨_, first, events, visited, later, rfl⟩
   | procedure head _ ih =>
     obtain ⟨arguments, checked, _, flow⟩ := head.facts
     obtain ⟨next, ran, nextFits, _⟩ := ProcedureCall.Statement.executed
@@ -42,7 +43,7 @@ theorem traversal {file ctx catalog lengths before code after info caller}
     exact ⟨_, _, _, visited, edges.1, ran, later, rfl⟩
   | getter head scope same _ ih =>
     obtain ⟨next, ran, nextFits, _⟩ := head.executed same prefixValid valid frame fits
-    obtain ⟨first, visited⟩ := getter_at head scope same prefixValid fits edges.1 ran
+    obtain ⟨first, visited⟩ := getter_at (.selected head scope) fits.globals edges.1 ran
     obtain ⟨out, events, later, final⟩ := ih readers matched frame nextFits locals edges.2
     refine ⟨out, first ++ events, ?_, final⟩
     rw [Order]

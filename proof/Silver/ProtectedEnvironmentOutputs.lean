@@ -11,40 +11,6 @@ open Compose Predicate PackageBindings ApplicationPackageBodies
 open ScalarFunctions ScalarFunctions.Occurrence ScalarFunctions.Occurrence.Mixed
 open ScalarFunctions.ExpressionFunctions OrdinaryOutputs
 
-/-- Invert the successful whole-call operand, retaining the actual result
-before the destination write. Checking the Integer range cannot change it. -/
-theorem output_value {file position kind} {call : WrittenCall ReadExpression} {evaluate state value}
-    (ran : (call.materialize file position kind).term.evaluate evaluate state = some value) :
-    evaluate state (call.entry file position kind ReadExpression.term).key = some value := by
-  cases kind with
-  | integer =>
-    let key := (call.entry file position .integer ReadExpression.term).key
-    change ((IntegerOperand.call key).evaluate evaluate state).map Value.integer = some value at ran
-    obtain ⟨n, evaluated, rfl⟩ := Option.map_eq_some_iff.mp ran
-    rw [IntegerOperand.evaluate, ite_eq_right (fun h => h (show key.kind = .integer from rfl))] at evaluated
-    obtain ⟨v, root, checked⟩ := Option.bind_eq_some_iff.mp evaluated
-    cases v with
-    | integer m =>
-      change Integer.checkedValue m = some n at checked
-      unfold Integer.checkedValue at checked
-      split at checked
-      · cases checked
-        exact root
-      · contradiction
-    | boolean | array => contradiction
-  | boolean =>
-    let key := (call.entry file position .boolean ReadExpression.term).key
-    change ((BooleanOperand.call key).evaluate evaluate state).map Value.boolean = some value at ran
-    obtain ⟨b, evaluated, rfl⟩ := Option.map_eq_some_iff.mp ran
-    rw [BooleanOperand.evaluate, ite_eq_right (fun h => h (show key.kind = .boolean from rfl))] at evaluated
-    obtain ⟨v, root, checked⟩ := Option.bind_eq_some_iff.mp evaluated
-    cases v with
-    | boolean flag =>
-      change some flag = some b at checked
-      cases checked
-      exact root
-    | integer | array => contradiction
-
 /-- A tagged output contributes exactly one getter. Its arguments are
 evaluated on the running state, after earlier output writes. -/
 inductive OutputVisit (file : OriginalFile) (frame : ParserState) (p : Prefix)
