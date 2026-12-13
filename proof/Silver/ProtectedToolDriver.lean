@@ -1,6 +1,8 @@
 module
 
-public import Silver.ProtectedToolInputs
+public import Silver.DriverSource
+public import Silver.AssessmentSource
+public import Silver.ApplicationReportMetadataSource
 public import Silver.ProtectedToolRoute
 public import Silver.ProtectedToolReceipt
 public meta import Silver.ProtectedToolLiterals

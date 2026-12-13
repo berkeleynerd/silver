@@ -1,7 +1,8 @@
 module
 
 public import Silver.ProtectedWhyOrder
-public import Silver.ProtectedReportInputs
+public import Silver.AssessmentBodySource
+public import Silver.ApplicationReportMetadataBodySource
 public meta import Silver.ProtectedToolLiterals
 public meta import Silver.CertificateWitness
 
