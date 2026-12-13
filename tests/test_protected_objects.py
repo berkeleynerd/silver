@@ -8,7 +8,7 @@ import tempfile
 from textwrap import dedent
 import unittest
 
-from tests.test_silver import ROOT, invoke
+from tests.test_silver import ROOT, invoke, linux_stack
 
 
 class ProtectedObjectTests(unittest.TestCase):
@@ -45,6 +45,89 @@ class ProtectedObjectTests(unittest.TestCase):
 
     def test_counter_saturates_across_wrapper_and_direct_calls(self) -> None:
         self.compile_sample("protected_counter", b" 2\n")
+
+    def test_counter_with_mixed_line_endings(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            sources = shutil.copytree(ROOT / "samples/protected_counter", Path(scratch) / "units")
+            for unit in sources.glob("*.ad?"):
+                unit.write_bytes(unit.read_bytes().replace(b"\n", b"\n\r", 1))
+            self.assert_run(self.compile(sources), b" 2\n")
+
+    @linux_stack(64)
+    def test_deep_action_and_wrapper_at_combined_source_limit(self) -> None:
+        spec = ("package P is pragma SPARK_Mode(On);protected N is procedure Step;"
+                "function Read return Integer;private B:Boolean:=True;V:Integer:=0;"
+                "end N;procedure W;end P;")
+        body = ("package body P is pragma SPARK_Mode(On);protected body N is "
+                "procedure Step is begin %send Step;function Read return Integer is "
+                "begin return V;end Read;end N;procedure W is begin %send W;end P;")
+        main = ("with P,Silver_IO;procedure Main is pragma SPARK_Mode(On);"
+                "X:Integer:=0;begin P.W;X:=P.N.Read;"
+                "Silver_IO.Put_Line(Integer'Image(X));end Main;")
+        # The action cannot loop. Exercise recursive conditionals there and
+        # counted loops around its call in an ordinary package procedure.
+        for site, opening, closing in (
+            ("action", "if B then ", "end if;"),
+            ("wrapper", "for I in 1..1 loop ", "end loop;"),
+        ):
+            with self.subTest(site=site), tempfile.TemporaryDirectory() as scratch:
+                statements = ["V:=1;", "N.Step;"]
+                room = 4096 - len(spec + body % tuple(statements) + main)
+                depth, padding = divmod(room, len(opening + closing))
+                self.assertGreater(depth, 120)
+                index = 0 if site == "action" else 1
+                inner = statements[index]
+                statements[index] = opening * depth + inner + closing * depth
+                sources = Path(scratch)
+                (sources / "p.ads").write_text(spec, encoding="ascii")
+                (sources / "p.adb").write_text(body % tuple(statements), encoding="ascii")
+                path = sources / "main.adb"
+                path.write_text(main + " " * padding, encoding="ascii")
+                self.assertEqual(sum(p.stat().st_size for p in sources.iterdir()), 4096)
+                self.assert_run(self.compile(sources), b" 1\n")
+                path.write_bytes(path.read_bytes() + b" ")
+                rejected = invoke("check", path)
+                self.assertEqual(rejected.returncode, 2, rejected.stdout)
+                # An in-budget malformed prefix reaches deeper recursive
+                # frames before the parser can discover the missing ends.
+                depth, padding = divmod(room, len(opening))
+                statements[index] = opening * depth + inner
+                (sources / "p.adb").write_text(body % tuple(statements), encoding="ascii")
+                path.write_text(main + " " * padding, encoding="ascii")
+                self.assertEqual(sum(p.stat().st_size for p in sources.iterdir()), 4096)
+                rejected = invoke("check", path)
+                self.assertEqual(rejected.returncode, 2, rejected.stdout)
+
+    @linux_stack(64)
+    def test_deep_boolean_export_and_private_literal_at_source_limit(self) -> None:
+        prefix = "package P is pragma SPARK_Mode(On);"
+        obj = "protected N is procedure S;private B:Boolean:="
+        body = ("package body P is pragma SPARK_Mode(On);protected body N is "
+                "procedure S is begin B:=%s;end S;end N;end P;")
+        main = "with P;procedure Main is pragma SPARK_Mode(On);begin P.N.S;end Main;"
+        for site, declarations, value in (
+            ("export", "K:constant Boolean:=%s;" + obj + "True", "K"),
+            ("component", obj + "%s", "True"),
+        ):
+            with self.subTest(site=site), tempfile.TemporaryDirectory() as scratch:
+                spec = prefix + declarations + ";end N;end P;"
+                room = 4096 - len(spec % "True" + body % value + main)
+                depth, padding = divmod(room, 2)
+                self.assertGreater(depth, 1800)
+                grouped = "(" * depth + "True" + ")" * depth
+                sources = Path(scratch)
+                (sources / "p.ads").write_text(spec % grouped, encoding="ascii")
+                (sources / "p.adb").write_text(body % value, encoding="ascii")
+                path = sources / "main.adb"
+                path.write_text(main + " " * padding, encoding="ascii")
+                self.assertEqual(sum(p.stat().st_size for p in sources.iterdir()), 4096)
+                if site == "export":
+                    self.assert_run(self.compile(sources), b"")
+                    path.write_bytes(path.read_bytes() + b" ")
+                # A component requires a literal even when a grouped constant
+                # with the same value would be valid outside the object.
+                rejected = invoke("check", path)
+                self.assertEqual(rejected.returncode, 2, rejected.stdout)
 
     def test_mailbox_retains_first_offer_and_clears_in_one_action(self) -> None:
         self.compile_sample("protected_mailbox", b" 17\n 0\n")

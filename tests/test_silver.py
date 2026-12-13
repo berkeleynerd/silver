@@ -1,6 +1,7 @@
 """End-to-end regression evidence for the actual SPARK executable."""
 from __future__ import annotations
 
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
@@ -19,6 +20,24 @@ ROOT = Path(__file__).resolve().parents[1]
 HOST = native_layout(ROOT)
 SILVER = HOST.compiler / "bin" / "silver"
 CANONICAL = b"procedure Main is pragma SPARK_Mode (On); begin null; end Main;"
+
+
+@contextmanager
+def linux_stack(mib: int):
+    """Run a stack-sensitive fixture at its recorded Linux soft limit."""
+    if not sys.platform.startswith("linux"):
+        yield
+        return
+    import resource
+    original = resource.getrlimit(resource.RLIMIT_STACK)
+    requested = mib * 1024 * 1024
+    if original[1] != resource.RLIM_INFINITY and original[1] < requested:
+        raise RuntimeError(f"native stack regressions require a {mib} MiB stack limit")
+    resource.setrlimit(resource.RLIMIT_STACK, (requested, original[1]))
+    try:
+        yield
+    finally:
+        resource.setrlimit(resource.RLIMIT_STACK, original)
 
 
 def invoke(*args: str | Path, cwd: Path = ROOT) -> subprocess.CompletedProcess[str]:
