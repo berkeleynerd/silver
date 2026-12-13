@@ -917,7 +917,7 @@ def audit_reports(report_dir: Path, expected_units: set[str],
     owned_names: set[str] = set()
     owned_locations: dict[str, set[str]] = {}
     diagnostics: Counter = Counter()
-    runtime_witnesses: Counter = Counter()
+    required_witnesses: Counter = Counter()
     assignment_diagnostics: Counter = Counter()
     math_diagnostics: Counter = Counter()
     image_diagnostics: Counter = Counter()
@@ -947,7 +947,7 @@ def audit_reports(report_dir: Path, expected_units: set[str],
         package_report = package_inventory is not None and unit == package_unit
         application = application_kind is not None and (unit == "main" or package_report)
         if application_kind is not None and unit in SELECTED_RUNTIME_PACKAGES:
-            runtime_witnesses.update(audit_selected_runtime(unit, report))
+            required_witnesses.update(audit_selected_runtime(unit, report))
         unit_kind = ("assigned" if package_assigned else "static") if package_report else application_kind
         assignment = application and unit_kind in ("assigned", "selected")
         comparison = application
@@ -1402,9 +1402,11 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                             f"{unit}: diagnostic references unknown entity")
                 diagnostic = (record["rule"], Path(record["file"]).name, record["line"], record["col"],
                               record.get("message", {}).get("text"))
-                if application and protected and (key == "proof" or termination or initialization):
+                # Package snapshots may use a short physical stem. Each required
+                # witness still names its full Ada owner, including ordinary calls.
+                if application and package_inventory is not None and (key == "proof" or termination or initialization):
                     witness = entities.get(f" {record['entity']}", entities.get(str(record["entity"])))
-                    runtime_witnesses[(diagnostic, witness["name"])] += 1
+                    required_witnesses[(diagnostic, witness["name"])] += 1
                 diagnostics[diagnostic] += 1
                 if advisory:
                     assignment_diagnostics[diagnostic] += 1
@@ -1467,8 +1469,8 @@ def audit_reports(report_dir: Path, expected_units: set[str],
     results = run.get("results")
     require(isinstance(results, list), "missing SARIF results")
     sarif_diagnostics: Counter = Counter()
-    runtime_witness_sites = {diagnostic for diagnostic, _ in runtime_witnesses}
-    sarif_runtime_witnesses: Counter = Counter()
+    required_witness_sites = {diagnostic for diagnostic, _ in required_witnesses}
+    sarif_required_witnesses: Counter = Counter()
     for result in results:
         reassociation_note = (result.get("ruleId") == "operator-reassociation"
                               or (isinstance(result.get("message"), dict)
@@ -1493,17 +1495,20 @@ def audit_reports(report_dir: Path, expected_units: set[str],
         diagnostic = (result.get("ruleId"), Path(location["artifactLocation"]["uri"]).name,
                       region["startLine"], region["startColumn"],
                       result.get("message", {}).get("text"))
-        if diagnostic in runtime_witness_sites:
+        if diagnostic in required_witness_sites:
             # The mandatory witnesses carry their SPARK owner at the original
             # source site. GNATprove emits that owner as one SARIF logical location.
-            owner = next((name for site, name in runtime_witnesses
-                          if site == diagnostic and locations[0].get("logicalLocations") == [{"name": name}]),
-                         None)
-            require(owner is not None and location["artifactLocation"]["uri"] == diagnostic[1]
+            logical = locations[0].get("logicalLocations")
+            owner = (logical[0].get("name") if isinstance(logical, list) and len(logical) == 1
+                     and isinstance(logical[0], dict) else None)
+            require(isinstance(owner, str) and logical == [{"name": owner}]
+                    and (diagnostic, owner) in required_witnesses
+                    and location["artifactLocation"]["uri"] == diagnostic[1]
                     and type(region["startLine"]) is int and type(region["startColumn"]) is int
                     and result.get("kind") == "pass" and result.get("level") == "none",
-                    "SARIF must preserve the required runtime postcondition owner, location and proof classification")
-            sarif_runtime_witnesses[(diagnostic, owner)] += 1
+                    "SARIF must preserve the required runtime postcondition owner or application owner, "
+                    "physical filename, location and proof classification")
+            sarif_required_witnesses[(diagnostic, owner)] += 1
         if reassociation_note:
             require(type(region["startLine"]) is int and type(region["startColumn"]) is int,
                     "SARIF operator-reassociation locations must be integers")
@@ -1555,8 +1560,8 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                 or ((limitation or image_note or array_note or reassociation_note) and suppressions == [{"kind": "external"}]),
                 "suppressed SARIF diagnostic")
         sarif_diagnostics[diagnostic] += 1
-    require(runtime_witnesses == sarif_runtime_witnesses,
-            "SARIF and SPARK required runtime postcondition multiplicities disagree")
+    require(required_witnesses == sarif_required_witnesses,
+            "SARIF and SPARK required runtime postcondition or package witness multiplicities disagree")
     require(diagnostics == sarif_diagnostics, "SARIF and SPARK diagnostic coverage disagree")
     total_rows = re.findall(r"(?m)^Total\s+.*$", summary)
     require(len(total_rows) == 1, "missing/ambiguous proof totals in coverage summary")

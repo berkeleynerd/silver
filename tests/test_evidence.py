@@ -1973,6 +1973,11 @@ class PackageReportEvidenceTests(unittest.TestCase):
                         "locations": [{"physicalLocation": {
                             "artifactLocation": {"uri": record["file"]},
                             "region": {"startLine": record["line"], "startColumn": record["col"]}}}]})
+                    if section in ("flow", "proof") and not warning:
+                        entity = str(record.get("entity"))
+                        owner = report["entities"].get(" " + entity, report["entities"].get(entity))
+                        if owner:
+                            diagnostics[-1]["locations"][0]["logicalLocations"] = [{"name": owner["name"]}]
                     if section == "warn_error" and record.get("suppressed") == "":
                         diagnostics[-1]["suppressions"] = [{"kind": "external"}]
         (self.path / "gnatprove.out").write_text(
