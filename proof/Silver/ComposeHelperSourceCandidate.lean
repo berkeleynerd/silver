@@ -143,9 +143,11 @@ private theorem string_helper_character_at_ordinary :
   body := by exact Eq.trans (by decide +kernel) NativeText.Contracts.checked_fragment.character.body
 
 
-private theorem string_helper_concatenated_last_ordinary :
+-- Compare the rendered tree in its source part, then check unique extraction
+-- over the complete implementation separately, as for the adjacent helpers.
+private theorem concatenated_last_part :
     BooleanDeclarationNative.SourceChecks.ordinaryFunction "concatenated_last"
-      Output.SourceShape.outputImplementation = some StringNative.concatenatedLastBody.render := by
+      Output.SourceShape.outputImplementationPart2 = some StringNative.concatenatedLastBody.render := by
   simp only [StringNative.concatenatedLastBody,
     StringNative.Body.render,
     StringNative.guard,
@@ -154,8 +156,12 @@ private theorem string_helper_concatenated_last_ordinary :
     List.foldr_nil,
     StringNative.Command.render,
     StringNative.Command.renderElse]
-  rfl
+  decide +kernel
 
+private theorem string_helper_concatenated_last_ordinary :
+    BooleanDeclarationNative.SourceChecks.ordinaryFunction "concatenated_last"
+      Output.SourceShape.outputImplementation = some StringNative.concatenatedLastBody.render :=
+  Eq.trans (by decide +kernel) concatenated_last_part
 
 private theorem string_helper_character_declaration_at_ordinary :
     BooleanDeclarationNative.SourceChecks.ordinaryFunction "character_declaration_at"
