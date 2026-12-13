@@ -130,16 +130,16 @@ def AcquiringAt (catalog : Visibility.Catalog) (id : Nat) : Prop :=
     catalog.allowsProtectedCalls = true ∧ catalog.library.protectedObject ≠ {} ∧
       ApplicationBasic.acquiring catalog (.libraryProcedure id) = true
 
-theorem SiteTrace.keeps {file catalog before code after getters}
-    (trace : SiteTrace file catalog before code after getters) : before = true → after = true := by
+theorem SiteTrace.keeps {file readers catalog before code after getters}
+    (trace : SiteTrace file readers catalog before code after getters) : before = true → after = true := by
   induction trace with
   | empty | ordinary | procedure => exact fun h => h
   | getter | acquiring => exact fun _ => rfl
   | append _ _ first second | conditional _ _ first second => exact fun h => second (first h)
   | iteration _ child => exact child
 
-theorem SiteTrace.getter_flag {file catalog before code after getters id}
-    (trace : SiteTrace file catalog before code after getters) : id ∈ getters → after = true := by
+theorem SiteTrace.getter_flag {file readers catalog before code after getters id}
+    (trace : SiteTrace file readers catalog before code after getters) : id ∈ getters → after = true := by
   induction trace with
   | empty | ordinary | procedure => exact fun h => (List.not_mem_nil h).elim
   | getter | acquiring => exact fun _ => rfl
@@ -148,13 +148,13 @@ theorem SiteTrace.getter_flag {file catalog before code after getters id}
     exact (List.mem_append.mp member).elim (fun h => next.keeps (first h)) second
   | iteration _ child => exact child
 
-theorem SiteTrace.procedure_flag {file catalog before code after getters id}
-    (trace : SiteTrace file catalog before code after getters) :
+theorem SiteTrace.procedure_flag {file readers catalog before code after getters id}
+    (trace : SiteTrace file readers catalog before code after getters) :
     CallsProcedure id code → AcquiringAt catalog id → after = true := by
   induction trace with
   | empty | ordinary => exact fun impossible => impossible.elim
   | getter | acquiring => exact fun _ _ => rfl
-  | @procedure site chosen payload fallback source =>
+  | @procedure site chosen payload _ fallback source =>
     intro called active
     cases chosen with
     | localProcedure =>

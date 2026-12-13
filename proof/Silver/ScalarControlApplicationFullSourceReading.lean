@@ -18,7 +18,7 @@ structure FullSourceBlock {file} (p : OriginalBody file) (scope : Scope) (flag :
   traits : p.Traits scope flag code
   masks : FullMaskTrace file scope.ctx scope.catalog (p.sources.bodies scope.catalog)
     (p.sources.lengths []) (Application.masks before) code (Application.masks after)
-  sites : ProtectedObjects.Locking.Sites file scope.catalog before.acquiresProtected code after.acquiresProtected
+  sites : ProtectedObjects.Locking.Sites file p.sources scope.catalog before.acquiresProtected code after.acquiresProtected
 
 theorem FullSourceBlock.empty {file} (p : OriginalBody file) (scope : Scope) (flag : Bool)
     (before : ApplicationScan) : FullSourceBlock p scope flag before before .empty :=

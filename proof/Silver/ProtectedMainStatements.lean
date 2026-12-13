@@ -40,8 +40,11 @@ structure FullBlockAt (w : PhysicalWorkers) (file : OriginalFile) (start : ScanR
   masks : ControlNative.Application.FullMaskTrace file (contextOf start) (mainCatalog start.state info)
     (env.functions.bodies (initialState info.stateSchema)) (initializerLengths file.prefixBytes)
     (ControlNative.Application.masks (applicationOf (bodyOf start))) code (ControlNative.Application.masks after)
-  sites : ProtectedObjects.Locking.Sites file (mainCatalog start.state info)
-    (applicationOf (bodyOf start)).acquiresProtected code after.acquiresProtected
+  sites : let scope := statementScope file start info
+    let tables := ControlNative.Ordinary.atCatalog (fun cat => CatalogDeclarations.lookup cat scope.ctx.arrayTypes)
+      scope.catalog (env.functions.bodies (initialState info.stateSchema))
+    ProtectedObjects.Locking.Sites file (statementMachine file (Adapter.contextOf start) tables).sources
+      (mainCatalog start.state info) (applicationOf (bodyOf start)).acquiresProtected code after.acquiresProtected
   binders : code.LocalBinders localLayout
   calls : code.CallsMatch env
   readers : Statements.ReaderFacts file (contextOf start) (mainCatalog start.state info)

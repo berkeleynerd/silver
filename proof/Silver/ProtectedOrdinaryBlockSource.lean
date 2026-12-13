@@ -103,7 +103,8 @@ structure FullBlockAt (w : PhysicalWorkers) (file : OriginalFile) (h : PackageHe
     (scope file h state) (input h state) after code
   masks : Application.FullMaskTrace file (bodyContext h state) h.catalog static (initializerLengths file.prefixBytes)
     (Application.masks (input h state)) code (Application.masks after)
-  sites : Locking.Sites file h.catalog (input h state).acquiresProtected code after.acquiresProtected
+  sites : Locking.Sites file (bodyMachine file h state static).sources h.catalog
+    (input h state).acquiresProtected code after.acquiresProtected
   shape : code.PackageShape
   silent : h.item.kind = .function → code.Silent
   binders : code.LocalBinders (layout file.prefixBytes.length h.signature.info (bodyContext h state))

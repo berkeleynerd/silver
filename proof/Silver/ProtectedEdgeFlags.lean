@@ -61,8 +61,8 @@ theorem output_getter_flag {file info catalog static indices s rows out id}
 /-- The physical block reader supplies its traversal before any file is
 observed. A producer can identify a procedure or a getter in that walk.
 It supplies neither a second trace nor an acquisition flag. -/
-def BlockSite {file catalog before code after}
-    (sites : Sites file catalog before code after) (id : Nat) : Prop :=
+def BlockSite {file readers catalog before code after}
+    (sites : Sites file readers catalog before code after) (id : Nat) : Prop :=
   CallsProcedure id code ∨ id ∈ Classical.choose sites
 
 def MainSite {w file start info env after code}

@@ -51,7 +51,7 @@ theorem full_basic_composition {file p scope before}
       p.Traits scope before.allowProcedureCalls code ∧
       FullMaskTrace file scope.ctx scope.catalog (p.sources.bodies scope.catalog) (p.sources.lengths [])
         (masks before) code (masks (ApplicationBasic.read (p.site scope before))) ∧
-      Locking.Sites file scope.catalog before.acquiresProtected code
+      Locking.Sites file p.sources scope.catalog before.acquiresProtected code
         (ApplicationBasic.read (p.site scope before)).acquiresProtected := by
   let site := p.site scope before
   have context := entry.procedureContext
@@ -69,7 +69,7 @@ theorem full_basic_composition {file p scope before}
     p.Traits scope before.allowProcedureCalls code ∧
     FullMaskTrace file scope.ctx scope.catalog (p.sources.bodies scope.catalog) (p.sources.lengths [])
       (masks before) code (masks (ApplicationBasic.read site)) ∧
-    Locking.Sites file scope.catalog before.acquiresProtected code (ApplicationBasic.read site).acquiresProtected
+    Locking.Sites file p.sources scope.catalog before.acquiresProtected code (ApplicationBasic.read site).acquiresProtected
   generalize ApplicationBasic.read site = out at original accepted ⊢
   cases original with
   | fallback fallthrough =>
@@ -102,7 +102,7 @@ theorem full_basic_composition {file p scope before}
     rw [model] at composed traced
     obtain ⟨id, selected, _⟩ := source.header.selected
     exact ⟨code, reading.block, composed, ⟨trivial, trivial, fun _ => trivial, trivial⟩,
-      traced, _, .getter reading selected⟩
+      traced, _, .getter rfl reading selected⟩
   | procedure enabled assignment permission id after head acquired start parsed entries checked source progress =>
     let trace := ApplicationBasic.procedure_trace site permission head entry.started entry.bounded source progress
     let reading : ApplicationBasic.ProcedureReading site p.layout id after trace :=
@@ -122,6 +122,6 @@ theorem full_basic_composition {file p scope before}
       (masks before) code (masks (ApplicationBasic.procedureResult site id after)) at traced
     rw [model] at composed chosen traced
     exact ⟨code, reading.block, composed, ⟨trivial, trivial,
-      fun disabled => (reading.impossible disabled).elim, chosen, trivial⟩, traced, _, .acquiring reading⟩
+      fun disabled => (reading.impossible disabled).elim, chosen, trivial⟩, traced, _, .acquiring rfl reading⟩
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Application
