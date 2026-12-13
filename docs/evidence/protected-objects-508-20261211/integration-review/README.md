@@ -206,6 +206,12 @@ tool identities matched build `20261213T013807-65ac74719b94`. All 156 tracked
 native inputs matched `b7707964a9`. The complete project result and its
 own generated-path and report checks are separate from the focused results.
 
+The [compiler memory increase](compiler-budget-513.md) applies to subsequent
+managed proofs. The focused declaration reader passed all 16 checks with
+the new 4,000 MiB per-solver allowance. The record also covers the refreshed
+Linux build, 153 tests and the cached complete Lean check with a fresh audit.
+The original full run retains its 1,000 MiB setting.
+
 ## Full-source extraction of Concatenated_Last
 
 Run `20261213T010710-642445830277` failed before audit at line 157 of

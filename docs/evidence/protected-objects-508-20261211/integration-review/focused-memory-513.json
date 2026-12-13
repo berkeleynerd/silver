@@ -1,0 +1,131 @@
+{
+  "run": "20261213T140456-56a1ac929c99",
+  "revision": "7f65cc4d1d9699cf536b3240c3fcaa0569174222",
+  "host": "linux-x86_64",
+  "affinity": [
+    0,
+    1,
+    4
+  ],
+  "workers": 3,
+  "seconds": 796.955382541,
+  "outcome": "success",
+  "options": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60",
+    "--memlimit=4000"
+  ],
+  "observations": {
+    "cvc5": {
+      "observed": "2026-12-13T14:06:10.902881+00:00",
+      "soft_bytes": 4194304000,
+      "hard_bytes": 4194304000,
+      "sampled_max_vm_kib": 1171728,
+      "sampled_max_rss_kib": 1053872,
+      "limit_sample_pid": "1587492",
+      "sampled_max_vm_pid": "1590098",
+      "sampled_max_vm_utc": "2026-12-13T14:16:08.464580+00:00",
+      "sampled_max_rss_pid": "1590098"
+    },
+    "z3": {
+      "observed": "2026-12-13T14:06:11.913228+00:00",
+      "soft_bytes": 4194304000,
+      "hard_bytes": 4194304000,
+      "sampled_max_vm_kib": 902120,
+      "sampled_max_rss_kib": 853464,
+      "limit_sample_pid": "1587516",
+      "sampled_max_vm_pid": "1590106",
+      "sampled_max_vm_utc": "2026-12-13T14:15:49.595382+00:00",
+      "sampled_max_rss_pid": "1590106"
+    },
+    "alt-ergo": {
+      "observed": "2026-12-13T14:06:13.679641+00:00",
+      "soft_bytes": 4194304000,
+      "hard_bytes": 4194304000,
+      "sampled_max_vm_kib": 1324832,
+      "sampled_max_rss_kib": 1179952,
+      "limit_sample_pid": "1587532",
+      "sampled_max_vm_pid": "1590117",
+      "sampled_max_vm_utc": "2026-12-13T14:15:50.299845+00:00",
+      "sampled_max_rss_pid": "1590117"
+    }
+  },
+  "coverage": [
+    "Silver_Output_Profile.Read_Declarations"
+  ],
+  "counts": {
+    "flow": 2,
+    "proof": 14
+  },
+  "problems": [],
+  "last_goals": [
+    [
+      "def'vc.191",
+      "true",
+      {
+        "altergo": {
+          "status": "valid",
+          "steps": "3858"
+        },
+        "CVC5": {
+          "status": "valid",
+          "steps": "867564"
+        },
+        "Z3": {
+          "status": "valid",
+          "steps": "3976276"
+        }
+      }
+    ],
+    [
+      "def'vc.192",
+      "true",
+      {
+        "altergo": {
+          "status": "valid",
+          "steps": "4261"
+        },
+        "CVC5": {
+          "status": "valid",
+          "steps": "867447"
+        },
+        "Z3": {
+          "status": "valid",
+          "steps": "3976679"
+        }
+      }
+    ],
+    [
+      "def'vc.193",
+      "true",
+      {
+        "altergo": {
+          "status": "valid",
+          "steps": "2091198"
+        },
+        "CVC5": {
+          "status": "highfailure"
+        },
+        "Z3": {
+          "status": "highfailure"
+        }
+      }
+    ]
+  ],
+  "hashes": {
+    "events.jsonl": "518030a5859b7e50e2fbdbeac330bc8f9b764a18b597dd945090301e63d2d66a",
+    "native.log": "3c18a2eb4f02410c1d4f9f24bbb373646e22fbe1f52adbfc4d803d45a5006534",
+    "gnatprove.sarif": "afff2bce87f2371b0d8583656df265c22e4f9d00d74fce3bcf21fc80348b8093",
+    "gnatprove.out": "63709dbc4c5d4937d9632f4ceb7160ec3a4b649fa65d7cf2b0564c73bff1fa1b",
+    "silver_output_profile.spark": "8eb4ea829da370fe5de2975e21243d187b7dffd5d05d7da63c483da8f96e4fab",
+    "why3session.xml": "08bcb0d5667c264068e382adf6c6f1c96dbb32c3c2ff9ee2979c4fb774ba0f26"
+  },
+  "sarif_matching_checks": 16,
+  "proved_subgoals": 194
+}
