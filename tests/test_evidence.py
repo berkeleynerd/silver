@@ -1249,6 +1249,42 @@ class ArrayInitializationAdvisoryTests(unittest.TestCase):
         with self.assertRaisesRegex(EvidenceError, "check totals disagree"):
             audit_reports(self.path, {self.unit})
 
+    def test_protected_report_reader_advisories_belong_to_its_own_compiler_body(self) -> None:
+        # Reaches_Singleton initializes the entire table before its loop.
+        # Ceiling_Goal uses three bounded end-index expressions.
+        unit = "silver_protected_report_evidence"
+        body = unit + ".adb"
+        self.reports = {unit: self.report}
+        self.report["entities"][" 1"].update(
+            name="Silver_Protected_Report_Evidence.Reaches_Singleton",
+            sloc=[{"file": unit + ".ads", "line": 76, "column": 13}])
+        check = self.report["proof"][0]
+        check.update(file=body, line=20, col=57)
+        self.note.update(file=body, line=19, col=10)
+        notes = self.report["warn_error"]
+        notes.extend(dict(self.note, rule="operator-reassociation", line=line, col=col,
+                          message={"text": "possible reassociation due to missing parentheses "
+                                           "[operator-reassociation]"})
+                     for line, col in ((494, 30), (495, 35), (499, 35)))
+        stats = self.audit()
+        self.assertEqual((stats["array_initialization_advisories"], stats["operator_reassociation_advisories"],
+                          stats["flow_checks"], stats["proof_checks"]), (1, 3, 0, 1))
+        for note in notes[:2]:
+            for filename in (unit + ".ads", "silver_output_profile.adb", "./" + body):
+                with self.subTest(rule=note["rule"], filename=filename), self.assertRaises(EvidenceError):
+                    note["file"] = filename
+                    self.audit()
+                note["file"] = body
+            with self.subTest(rule=note["rule"]), self.assertRaisesRegex(EvidenceError, "coverage disagree"):
+                self.write_reports()
+                results = self.sarif["runs"][0]["results"]
+                results.remove(next(row for row in results if row["ruleId"] == note["rule"]))
+                (self.path / "gnatprove.sarif").write_text(json.dumps(self.sarif))
+                audit_reports(self.path, {unit})
+        check.update(severity="medium", how_proved="unproved")
+        with self.assertRaisesRegex(EvidenceError, "not proved/info"):
+            self.audit()
+
     def test_compiler_advisory_requires_exact_native_metadata(self) -> None:
         changes = ({"rule": "numeric-variant"}, {"severity": "info"}, {"severity": "medium"},
                    {"how_proved": "prover"}, {"how_proved": "unproved"},

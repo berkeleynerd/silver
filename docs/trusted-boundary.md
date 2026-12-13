@@ -1175,7 +1175,12 @@ Earlier evidence remains in [greeting.md](greeting.md), [command-line.md](comman
 [command-line-review-repairs.md](command-line-review-repairs.md).
 
 The complete compiler audit also classifies the exact `array-initialization`
-information warning in `silver_output_profile.adb`. The pinned
+information warning in `silver_output_profile.adb` and
+`silver_protected_report_evidence.adb`, each in its own report. In the
+[protected reader](../src/silver_protected_report_evidence.adb),
+`Reaches_Singleton` initializes the entire `May_Lock` table to `False`
+before updating the prefix in declaration order. The loop invariant checks
+the result for each visited routine. The pinned
 [flow-limitations documentation](../references/spark/16.1/docs/ug/en/source/flow_limitations.rst)
 and [producer assessment](reviews/review-scalar-guard-array-initialization-advisory-20261026.md)
 establish that failed heuristic recognition withholds an initialization fact;
@@ -1183,8 +1188,9 @@ it does not assume initialization or omit a check. The classifier requires the
 reviewed compiler unit, exact JSON/SARIF metadata and matching diagnostic
 coverage, counting these notes separately from discharged obligations. Its
 external-suppression marker identifies the disabled-by-default information
-warning; source suppression remains forbidden. Application audits cannot use
-this class. Every initialization, safety and coverage check remains required.
+warning. Source suppression remains forbidden. Application Main has a
+separate rule for the same diagnostic. Every initialization, safety and
+coverage check remains required.
 
 Separately, the compiler audit classifies the exact `operator-reassociation`
 portability advisory under the existing pinned-GNAT boundary. The pinned
@@ -1196,10 +1202,13 @@ operators. This is an agreement about the fixed compiler's meaning, distinct
 from annotations or limitations that reduce available proof information. It
 does not establish portability to other Ada compilers.
 
-Only `silver_function_bindings.ads` and `silver_procedure_bindings.ads` in their
-own reports, `silver_library_reports.adb` in its own report, and
-`silver_output_profile.adb` or either imported bindings specification in the
-output-profile report qualify. The classifier requires the exact message,
+The permitted compiler origins are `silver_function_bindings.ads`,
+`silver_procedure_bindings.ads`, `silver_library_reports.adb`,
+`silver_protected_report_evidence.adb` and `silver_output_profile.adb` in
+their own reports. The output-profile report can also carry either imported
+bindings specification. The protected reader computes the inclusive end
+of a label or file prefix as `P + Length - 1` in `Ceiling_Goal`. Its range
+checks are still required. The classifier requires the exact message,
 native field set, warning/trivial metadata, positive integer location, unknown
 status, empty tree and empty suppression string, together with the exact
 matching SARIF open/warning record and producer-generated external marker.
@@ -1216,8 +1225,9 @@ trusted dependencies remain unchanged. The native classifier uses the existing
 record-field and projection policy. The Python evidence auditor additionally
 requires the exact producer field set and matching native/SARIF diagnostic
 multisets. This application allowance contributes no discharged check and
-permits no failed obligation, authored suppression or justification. Package
-Image and array-initialization advisories retain their existing exclusions.
+permits no failed obligation, authored suppression or justification. The
+package body can also carry the reviewed Image advisory. Array-initialization
+advisories remain excluded from package reports.
 
 ## Source identity and program proof evidence
 

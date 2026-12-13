@@ -71,10 +71,11 @@ IMAGE_ADVISORY_TEXTS = (IMAGE_ADVISORY_TEXT,
 # This pinned flow limitation withholds the full-array-initialization inference;
 # it neither assumes initialization nor removes a flow/proof obligation. Keep it
 # separate from proof limitations and application diagnostics, and restrict it to
-# the reviewed compiler body. See SPARK 16.1 UG flow_limitations.rst and
+# the reviewed compiler bodies. See SPARK 16.1 UG flow_limitations.rst and
 # Warn_Init_Array in the pinned producer's vc_kinds.ads.
 ARRAY_INITIALIZATION_ADVISORY_TEXT = (
     'initialization of an array in FOR loop is handled imprecisely [array-initialization]')
+ARRAY_INITIALIZATION_UNITS = {"silver_output_profile", "silver_protected_report_evidence"}
 # GNATprove and the pinned GNAT compiler use the same arithmetic association.
 # This portability advisory concerns other compilers, not withheld proof facts.
 # Restrict even imported-spec occurrences to the reviewed compiler origins.
@@ -84,6 +85,7 @@ OPERATOR_REASSOCIATION_SOURCES = {
     "silver_function_bindings": {"silver_function_bindings.ads"},
     "silver_procedure_bindings": {"silver_procedure_bindings.ads"},
     "silver_library_reports": {"silver_library_reports.adb"},
+    "silver_protected_report_evidence": {"silver_protected_report_evidence.adb"},
     "silver_output_profile": {"silver_output_profile.adb", "silver_function_bindings.ads",
                               "silver_procedure_bindings.ads"},
 }
@@ -1160,7 +1162,7 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                               or (isinstance(record.get("message"), dict)
                                   and record["message"].get("text") == ARRAY_INITIALIZATION_ADVISORY_TEXT))
                 if array_note:
-                    require(((application_kind is None and unit == "silver_output_profile") or application)
+                    require(((application_kind is None and unit in ARRAY_INITIALIZATION_UNITS) or application)
                             and key == "warn_error"
                             and set(record) == {"rule", "severity", "how_proved", "file", "line", "col",
                                                 "message", "unproved_status", "check_tree", "suppressed"}

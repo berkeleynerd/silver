@@ -1910,9 +1910,10 @@ reports by content. Inputs and tools must remain stable. Failed checks, missing
 coverage, suppressed/justified obligations, `pragma Assume` and unclassified
 warnings fail the audit. The documented `contracts-recursive` and
 `numeric-variant` limitation notes withhold prover information; they do not waive
-obligations. The exact compiler-only `array-initialization` information note in
-`silver_output_profile` likewise withholds a flow fact and is counted separately
-from required checks. The fixed-array extension separately classifies the
+obligations. The exact `array-initialization` information note in the compiler
+bodies of `silver_output_profile` and `silver_protected_report_evidence`
+likewise withholds a flow fact and is counted separately from required checks.
+The fixed-array extension separately classifies the
 same exact information note in Main; all required flow/proof checks remain.
 Exact rules and the pinned producer assessment are in [the trusted boundary](trusted-boundary.md).
 
