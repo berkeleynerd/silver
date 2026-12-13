@@ -449,7 +449,11 @@ package wrappers execute at its priority. The compiler owns the configuration
 file containing `Profile (Ravenscar)` and
 `Partition_Elaboration_Policy (Sequential)`. The generated project names it
 in `Builder.Global_Configuration_Pragmas` for proof and build. The driver checks
-the exact configuration and author unit bytes at the tool boundaries.
+the exact configuration, author units and selected runtime bytes at the tool
+boundaries. It writes the project once and passes the same path to both
+tools. The [workspace premise](../proof/Silver/ProtectedToolNative.lean)
+requires those project bytes to remain stable through both invocations.
+The driver does not reread the project after either tool.
 [Compiler driver](../src/silver.adb) · [Protected-object design](protected-objects.md)
 
 The target runtime supplies library elaboration, protected-call exclusion,
@@ -464,6 +468,12 @@ The external producer is responsible for authentic output for the selected
 job. The [ALI format](../proof/Silver/ProtectedAliFormat.lean) describes
 the phase-one and final streams, the two units' identities, owner inventory,
 resolved external spellings, direct targets and locking representatives.
+Each unit's two ALI copies must agree byte for byte. Both units must name
+the same FSF `16.1.<patch>` release. The release word fits in 4,112 bytes
+and the patch is a nonempty ASCII decimal numeral with no leading zero
+except for `0`. The independent Python audit also compares the SARIF
+release. [Header proof](../proof/Silver/ProtectedAliHeader.lean) ·
+[Version controls](../tests/test_protected_reports.py)
 The producer must identify retained original sites, including the caller
 of each runtime operation. It may eliminate calls. A retained locking row
 must name an original acquisition site even when the direct row no longer

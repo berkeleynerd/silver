@@ -89,6 +89,19 @@ exercise the production indexed names and selected runtime closure.
 | Ceiling | A retained reachable acquisition requires a Main-owned `VC_CEILING_PRIORITY_PROTOCOL` at the original Main declaration, with the proved message naming the selected package/object. The counter and mailbox each produce one, including wrapper calls. A getter can itself cause this obligation. A call-free protected action has an empty set of target locks. |
 | Blocking and sharing | The producer checks vertices of protected actions for potential blocking and external reentry. Successful absence of these paths needs no positive nonblocking message. A high `POTENTIALLY_BLOCKING_IN_PROTECTED`, `CONCURRENT_ACCESS`, unexpected task/entry entity or `VC_TASK_TERMINATION` rejects a #417 report. The #421 two-entry-caller run returned zero with unresolved `CONCURRENT_ACCESS` in `flow`. |
 
+For Main and the package on the protected route, the [producer][claims]
+accumulates a set of assumptions for each claim. A retained callee contributes
+one Effects token to an Effects claim. For an absence-of-run-time-errors
+claim it contributes Effects and AoRTE, plus Post exactly for the runtime
+operations `Put`, `Put_Line` and `First_Or_Default`. Those operations have
+postconditions in the selected runtime. A package procedure named `Put`
+keeps its own identity. Both readers reject duplicate tokens, incomplete
+groups and references to the current unit root or singleton as callees.
+The same token can occur in different claims. Repeated calls can contribute
+one group and elimination can remove a whole group. The audit checks the
+groups present in each claim. It relies on genuine generation for which
+calls survive. [Independent review](evidence/protected-objects-508-20261211/integration-review/pairs-rereview-513.md)
+
 The pinned generator recognizes a main-like routine only when it is a
 parameterless compilation-unit procedure or integer-returning function.
 It registers external function and procedure locks, closes the ordinary

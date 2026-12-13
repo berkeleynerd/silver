@@ -1,8 +1,9 @@
 # Protected object integration reviews
 
 These Linux x86-64 reviews cover specific concerns on PR #513. Each report
-identifies its original inputs and limits. The changes below are integrated
-at `5360f4a3ba`. Complete compiler verification, the whole Lean audit, the
+identifies its original inputs and limits. The first round covers the changes
+through `5360f4a3ba`. The December 13 follow-up covers repairs through
+`aff6ab568e`. Complete compiler verification, the whole Lean audit, the
 full regression suite and independent delivery review remain pending.
 
 ## Admission and report handling
@@ -54,3 +55,39 @@ The last three rows use the native sources from `02921c309e` with the
 individual test changes integrated in `c93288ee15` and `5360f4a3ba`.
 The [assurance account](../../../assurance.md) describes what the
 candidate proofs claim. Example results apply to the exercised inputs.
+
+## December 13 follow-up
+
+The [execution review](execution-review-513.md) at `2880e51fcc` accepted
+the single-caller trace, including getter placement, wrapper expansion,
+copy-back and locking. The [artifact review](artifact-review-513.md)
+identified a root substitution and a hard-coded tool patch. In the protected
+route both report readers now reject the package root and Main as assumption
+targets. They still allow claims owned by those roots. The ALI check accepts a
+common canonical FSF 16.1 patch across both units. The Python auditor checks
+the SARIF release as well. The retained real producers use 16.1.0. The
+16.1.12 variant is a synthetic control.
+
+The [recheck](review-repairs-513.md) accepted both repairs at `a5c5d5561b`
+and found that an individually permitted reference could duplicate a token
+or leave half of a retained call's assumptions. In `20261213T010128-57cf2efd21d0`
+both readers accepted all six corruptions. The [follow-up review](pairs-rereview-513.md)
+accepted the per-target check in `aff6ab568e`, including the independent raw
+and bounded specifications and the projection argument. The [producer account](../../../protected-objects-report-capacity.md)
+describes the exact combinations. The [stack record](../stack/) covers the
+separate recursive Boolean reader repair.
+
+| Focused Linux run | Result |
+| --- | --- |
+| `20261213T004407-6e34943b097d` | Four failures reproduced the two root substitutions in both readers. |
+| `20261213T004755-b92b3a1f70d6` | All 32 then-current report tests passed with the root guard. |
+| `20261213T005045-eb678e25dd31` | The version reader and observed receipt passed a fresh focused Lean audit of 231,740 declarations. |
+| `20261213T010019-4806ad2c0a3d` | GNATprove discharged all 242 checks in the protected report evidence unit. |
+| `20261213T005630-d127d5115925` | The Boolean candidate, expression semantics and reviewed shape passed a fresh focused audit of 23,724 declarations. |
+| `20261213T010237-39645f25df65` | All 18 Python report methods passed after the assumption-set repair. |
+| `20261213T010503-20f402613ef3` | All 38 Python and native report methods passed on the combined repair, including the original reports, reordering and whole-edge elimination. |
+
+The scoped independent reviewers and the proof designers were assigned
+GPT-6.3 Astra Max. GPT-6.2 Sol High prepared the stack guidance. Exact
+backend effort, token and billing telemetry were unavailable. These static
+reviews and focused runs leave the joint delivery checks open.
