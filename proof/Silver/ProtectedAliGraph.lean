@@ -146,8 +146,8 @@ theorem direct_step (row : DirectSet unit main g) (names : Identities unit) (siz
       all_targets row.distinct (row.permitted member bound) (Nat.zero_add _)⟩
   have size := Nat.le_trans (row.distinct.length_le_of_subset row.active) sizes.size
   simp only [step, directRow, show (prefixGraph front).finished = false from rfl, Bool.false_eq_true,
-    ne_eq, not_true_eq_false, or_self, ↓reduceIte, readDirect, names.resolve (owner_active row.owner),
-    row.canonical.number size, names.targets row.active, Option.bind_eq_bind, Option.bind_some,
+    ne_eq, not_true_eq_false, or_self, ↓reduceIte, readDirect, names.resolve sizes (owner_active row.owner),
+    row.canonical.number size, names.targets sizes row.active, Option.bind_eq_bind, Option.bind_some,
     accepted]
 
 theorem lock_step (row : DirectSet unit main g) (names : Identities unit)
@@ -164,12 +164,12 @@ theorem lock_step (row : DirectSet unit main g) (names : Identities unit)
     exact fresh (List.mem_map.mpr ⟨k, present, same⟩)
   have known : g.owner ∈ current.seen := by simp [current, Graph.add, Graph.seen]
   have accepted : lockOK unit main prior current g.owner (.caller (.routine id)) (objectName unit) :=
-    ⟨row.owner, known, ⟨first, unseen⟩, matches_self names.singleton, who, id, owner, rfl, action, allowed⟩
+    ⟨row.owner, known, ⟨first, unseen⟩, matches_self sizes.singleton, who, id, owner, rfl, action, allowed⟩
   have target := (row.locking.represents id mark).2.1
   change step unit main prior current _ = some (current.lock _)
   simp only [step, lockRow, show current.finished = false from rfl, Bool.false_eq_true,
     ne_eq, not_true_eq_false, or_self, ↓reduceIte, show word .locking ≠ word .direct by decide,
-    readLock, names.resolve (owner_active row.owner), names.resolve target, Option.bind_eq_bind,
+    readLock, names.resolve sizes (owner_active row.owner), names.resolve sizes target, Option.bind_eq_bind,
     Option.bind_some, accepted]
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application.CurrentTools.Protected.Ali

@@ -55,10 +55,10 @@ theorem groups_step (names : Identities unit) (sizes : Capacities unit)
 def finishedGraph (doc : Document) : Graph :=
   {prefixGraph doc.groups with hasInstance := registered doc, finished := true}
 
-theorem read_instance (names : Identities unit) (groups : List Group) :
+theorem read_instance (sizes : Capacities unit) (groups : List Group) :
     step unit main prior (prefixGraph groups) (instanceRow unit) =
       some {prefixGraph groups with hasInstance := true} := by
-  simp [step, instanceRow, readInstance, prefixGraph, matches_self names.singleton,
+  simp [step, instanceRow, readInstance, prefixGraph, matches_self sizes.singleton,
     show word .singleton ≠ word .direct by decide, show word .singleton ≠ word .locking by decide]
 
 theorem read_marker (s : Graph) (openGraph : s.finished = false) :
@@ -85,7 +85,7 @@ theorem Inventory.graph {doc : Document}
     rfl
   | true =>
     simp only [↓reduceIte, List.singleton_append, List.foldlM_cons,
-      read_instance names, Option.bind_eq_bind, Option.bind_some]
+      read_instance sizes, Option.bind_eq_bind, Option.bind_some]
     rw [read_marker _ (by rfl)]
     rfl
 

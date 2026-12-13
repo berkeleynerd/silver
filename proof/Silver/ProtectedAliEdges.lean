@@ -1,6 +1,7 @@
 module
 
 public import Silver.ProtectedAliHeader
+public import Silver.ProtectedAliWidths
 
 @[expose] public section
 noncomputable section
@@ -17,24 +18,25 @@ the five runtime names. A long word cannot resolve even if its prefix matches. -
 def resolve (unit : Job) (item : Bytes) : Option Symbol :=
   (symbols unit).find? fun s => matchesWord item (externalName unit s)
 
-theorem Identities.resolve {s} (names : Identities unit) (active : s ∈ symbols unit) :
+theorem Identities.resolve {s} (names : Identities unit) (sizes : Capacities unit)
+    (active : s ∈ symbols unit) :
     Ali.resolve unit (externalName unit s) = some s := by
   unfold Ali.resolve
   cases search : List.find? _ _ with
   | none =>
-    exact (List.find?_eq_none.mp search s active (matches_self (names.widths s active))).elim
+    exact (List.find?_eq_none.mp search s active (matches_self (sizes.widths s active))).elim
   | some a =>
     have hit := List.find?_some search
     have same : externalName unit s = externalName unit a := (of_decide_eq_true hit).2
     exact congrArg some (names.unique s active a (List.mem_of_find?_eq_some search) same).symm
 
-theorem Identities.targets (names : Identities unit) {targets : List Symbol}
+theorem Identities.targets (names : Identities unit) (sizes : Capacities unit) {targets : List Symbol}
     (within : targets ⊆ symbols unit) :
     (targets.map (externalName unit)).mapM (Ali.resolve unit) = some targets := by
   induction targets with
   | nil => rfl
   | cons t rest ih =>
-    rw [List.map_cons, List.mapM_cons, names.resolve (within (.head _)),
+    rw [List.map_cons, List.mapM_cons, names.resolve sizes (within (.head _)),
       ih (fun _ member => within (.tail _ member))]
     rfl
 

@@ -94,8 +94,6 @@ def externalName (unit : Job) : Symbol → Bytes
 No bit about the presence of a call in the Silver tables occurs here. -/
 structure Identities (unit : Job) : Prop where
   unique : ∀ a ∈ symbols unit, ∀ b ∈ symbols unit, externalName unit a = externalName unit b → a = b
-  widths : ∀ s ∈ symbols unit, (externalName unit s).length ≤ maxWord
-  singleton : (objectName unit).length ≤ maxWord
 
 structure Capacities (unit : Job) : Prop where
   complete : completeMetadata (text unit.sources) unit.analysis.packageInfo = true
