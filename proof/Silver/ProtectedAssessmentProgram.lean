@@ -1,6 +1,8 @@
 module
 
 public import Silver.ProtectedAssessment
+public import Silver.ProtectedAliNative
+public import Silver.ProtectedWhyNative
 
 @[expose] public section
 noncomputable section
@@ -89,40 +91,82 @@ theorem enabled_iff {unit : Job} {dir : Directory} (paths : Paths unit dir) :
   simp only [Program.enabled, program, List.forall_mem_cons, List.not_mem_nil, false_implies,
     implies_true, Guard.test, paths.1, paths.2, true_and, and_true, ready, and_assoc]
 
-abbrev PairReader := Bool → Bool → Job → Ali.Files → Ali.Result
-abbrev ModelReader := List Char → Why.Owner → Why.File → Option Bool
+/-- Read_Unit can update the graph, but never sets either success flag.
+A failed check does not give Read_Model an opportunity to change them. -/
+def incomplete (r : Receipt) : Receipt :=
+  {r with completeUnits := false, modelChecked := false, modelCeiling := false}
 
-/-- Projection through Last_Receipt on the resolved branch. A false Good
-from the first call prevents the second. A false Complete_Units prevents
-the work-order read. A failed model read leaves Model_Checked false.
-Each of those failures makes the Assessment expression unresolved. -/
-def Program.execute (p : Program) (readPair : PairReader) (readModel : ModelReader)
-    (unit : Job) (dir : Directory) : Option Receipt := by
+/-- Preserve the observed ceiling even on an unsuccessful close. -/
+def install (r : Receipt) (fields : Why.Native.Fields) : Receipt :=
+  {r with completeUnits := true, modelChecked := fields.checked, modelCeiling := fields.ceiling}
+
+/-- The last assignment to Last_Receipt is unconditional. Read_Unit
+itself sequences the two accesses, including the early stop after Main.
+For an unsuccessful ALI parse we only use the two status bits below. -/
+def Program.lastReceipt (p : Program) (unit : Job) (dir : Directory) : Receipt := by
   classical
   exact
     if p.enabled unit dir then
-      let pair := readPair p.first p.second unit (p.inputs unit dir)
+      let pair := Ali.Native.readUnitsWith p.first p.second unit (p.inputs unit dir)
       if pair.mainGood then
-        let completeUnits := ∀ test ∈ p.completeTests, test.holdsFor unit.analysis.packageInfo pair
-        if completeUnits then
-          (readModel (p.workOrder.path unit).toList (owner unit)
-            (dir.order (p.workOrder.path unit))).map (finished pair.receipt)
-        else none
-      else none
-    else none
+        if ∀ test ∈ p.completeTests, test.holdsFor unit.analysis.packageInfo pair then
+          let path := p.workOrder.path unit
+          install pair.receipt (Why.Native.readProgram.run (path.toList, owner unit, dir.order path))
+        else incomplete pair.receipt
+      else incomplete pair.receipt
+    else Ali.Graph.receipt {}
 
-theorem execute_eq {unit : Job} {dir : Directory} {readPair : PairReader} {readModel : ModelReader}
+/-- Project the successful values only for comparison with the parser
+model. The actual Assessment is always evaluated on the final record. -/
+def checked (r : Receipt) : Option Receipt :=
+  if r.completeUnits && r.modelChecked then some r else none
+
+theorem checked_install (r : Receipt) (fields : Why.Native.Fields) :
+    checked (install r fields) = fields.receipt.map (finished r) := by
+  rcases fields with ⟨ok, flag⟩
+  cases ok <;> rfl
+
+theorem checked_incomplete (r : Receipt) : checked (incomplete r) = none := rfl
+
+theorem failed_unresolved (unit : Job) {r : Receipt} (failure : checked r = none) :
+    Receipt.assessment unit.analysis r = none := by
+  classical
+  have no : ¬Receipt.resolved unit.analysis r := by
+    intro valid
+    obtain ⟨units, _, model, _⟩ := (Receipt.resolved_iff _ _).mp valid
+    simp [checked, units, model] at failure
+  exact ite_eq_right no
+
+theorem execute_eq {unit : Job} {dir : Directory}
     (paths : Paths unit dir)
-    (ali : readPair true false unit (units unit dir) = Ali.readUnits unit (units unit dir))
-    (why : readModel (Input.path unit .model).toList (owner unit) (model unit dir) =
+    (ali : Ali.Native.readUnits unit (units unit dir) = Ali.readUnits unit (units unit dir))
+    (why : Why.Native.readAt (Input.path unit .model).toList (owner unit) (model unit dir) =
       Why.read (owner unit) (model unit dir)) :
-    program.execute readPair readModel unit dir = read unit dir := by
+    checked (program.lastReceipt unit dir) = read unit dir := by
   classical
   have same : program.inputs unit dir = units unit dir := rfl
   have modelFile : dir.order (program.workOrder.path unit) = model unit dir := rfl
   have enabled := enabled_iff paths
-  simp only [Program.execute, enabled, same, modelFile, read, extract]
-  simp only [program, ali, why, complete]
-  cases (Ali.readUnits unit (units unit dir)).mainGood <;> simp
+  unfold Ali.Native.readUnits at ali
+  unfold Why.Native.readAt at why
+  simp only [Program.lastReceipt, enabled, same, modelFile, read]
+  by_cases readyNow : ready unit
+  · simp only [readyNow, ↓reduceIte, program, ali, extract, complete]
+    split
+    · split
+      · rename_i good completePair
+        rw [checked_install, why]
+        symm
+        exact ite_eq_left ⟨good, completePair⟩
+      · rename_i failed
+        rw [checked_incomplete]
+        symm
+        exact ite_eq_right (fun h => failed h.2)
+    · rename_i failed
+      rw [checked_incomplete]
+      symm
+      exact ite_eq_right (fun h => failed h.1)
+  · simp only [readyNow, ↓reduceIte]
+    rfl
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application.CurrentTools.Protected.Assess
