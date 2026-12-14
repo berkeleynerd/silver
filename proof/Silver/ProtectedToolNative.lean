@@ -72,7 +72,7 @@ structure Evidence where
 def packageReportPath (unit : Job) : String :=
   "obj/gnatprove/" ++ stem (packageName unit.sources unit.analysis.packageInfo) ++ "~1.spark"
 
-def mainReportPath := "obj/gnatprove/main~1.spark"
+def mainReportPath := Gate.mainFile
 
 /-- Accurate report identities and complete translation on this job are
 external producer premises. The independent work order selects a report

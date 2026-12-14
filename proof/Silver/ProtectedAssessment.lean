@@ -1,6 +1,7 @@
 module
 
 public import Silver.ProtectedAli
+public import Silver.ProtectedDriverGate
 public import Silver.ProtectedWhyOrder
 
 @[expose] public section
@@ -32,7 +33,7 @@ def Input.indexed : Input → Bool
 def extension := "~1.ali"
 
 def Input.path (unit : Job) (file : Input) : String :=
-  "obj/gnatprove" ++ file.head ++
+  Driver.Gate.directory ++ file.head ++
     if file.indexed then String.ofList (Ali.stem unit) ++ extension else ""
 
 structure Directory where

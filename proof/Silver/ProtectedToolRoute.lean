@@ -1,6 +1,6 @@
 module
 
-public import Silver.ProtectedToolProject
+public import Silver.ProtectedDriverGate
 
 @[expose] public section
 
@@ -39,6 +39,13 @@ def packageFiles (job : Job) (op : Access) : List Request :=
   [.author op job.specification, .author op job.body] ++
     job.configuration.toList.map (Request.configuration op)
 
+/-- Erasing the guards retains the requests on a successful return.
+The control flow and its rejection results are evaluated by Gate.Program.execute. -/
+def Gate.Statement.requests (job : Job) : Gate.Statement → List Request
+  | .assess _ => [.assess job]
+  | .readProof => [.mainReport job]
+  | .stopIf .. => []
+
 def Stage.requests (job : Job) : Stage → List Request
   | .packageFiles => Driver.packageFiles job .write ++ Driver.packageFiles job (.same .initial)
   | .mainFile => [.author .write job.main, .author (.same .initial) job.main]
@@ -46,8 +53,9 @@ def Stage.requests (job : Job) : Stage → List Request
   | .project => [.writeProject job.project]
   | .prove => [.prove job]
   | .packageReport => [.packageReport job]
-  | .assess => if mode job.analysis then [.assess job] else []
-  | .mainReport => [.mainReport job]
+  | .assess => if mode job.analysis then
+      Gate.program.protectedBody.flatMap (Gate.Statement.requests job) else []
+  | .mainReport => Gate.program.mainBody.flatMap (Gate.Statement.requests job)
   | .libraryReports => [.libraryReports job, .libraries (.same .afterProof) job.libraries]
   | .proofPackage => Driver.packageFiles job (.same .afterProof)
   | .proofMain => [.author (.same .afterProof) job.main]
@@ -91,7 +99,8 @@ theorem route_exact (job : Job) :
       writes job ++ [.prove job] ++ reports job ++ [.libraries (.same .afterProof) job.libraries] ++
       compared job .afterProof ++ [.build job] ++ compared job .afterBuild ++
       [.libraries (.same .afterBuild) job.libraries, .publish] := by
-  simp only [route, stages, List.flatMap_cons, List.flatMap_nil, Stage.requests, writes, reports, compared,
+  simp only [route, stages, List.flatMap_cons, List.flatMap_nil, Stage.requests, Gate.program,
+    Gate.Statement.requests, writes, reports, compared,
     List.append_assoc, List.cons_append, List.nil_append]
 
 theorem protected_files (host : Host) {ctx sources} (reading : Reading ctx sources) (declared : Declared reading)

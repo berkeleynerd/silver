@@ -5,6 +5,7 @@ public import Silver.AssessmentSource
 public import Silver.ApplicationReportMetadataSource
 public import Silver.ProtectedToolRoute
 public import Silver.ProtectedToolReceipt
+public import Silver.ProtectedWhyNativeWord
 public meta import Silver.ProtectedToolLiterals
 public meta import Silver.CertificateWitness
 
@@ -18,7 +19,7 @@ set_option maxHeartbeats 10000000
 
 /-- Exact original control blocks interpreted by Stage.requests. Each
 block returns before the next stage on a failed executable guard. -/
-noncomputable def Stage.render : Stage → List Char
+noncomputable def Stage.render (gate : Gate.Program) : Stage → List Char
   | .packageFiles => driver_chars% r###"         if Package_Mode then
             if not Valid_Path (Specification_Snapshot) or else not Valid_Path (Body_Snapshot)
               or else not Valid_Path (Package_Report_Name)
@@ -88,28 +89,8 @@ noncomputable def Stage.render : Stage → List Char
             end if;
          end if;
 "###
-  | .assess => driver_chars% r###"         if Protected_Mode then
-            Silver_Protected_Report_Evidence.Assess
-              (Report_Directory => Directory & "/obj/gnatprove", Package_Stem => Package_Stem,
-               Source => Source, Info => Analysis.Package_Info,
-               Main_Functions => Functions, Main_Procedures => Procedures,
-               Main_Own_Direct_Uses => Main_Own_Uses, Result => Main_Context.Ceiling);
-            if Main_Context.Ceiling = Package_Reports.Unresolved then
-               Failure ("Verification failure for admitted Silver: incomplete protected-call evidence.");
-               return;
-            end if;
-         end if;
-"###
-  | .mainReport => driver_chars% r###"         Read_Proof;
-         if not Report_Read or else Report_Too_Long then
-            Failure ("Verification failure for admitted Silver: missing or incomplete proof evidence.");
-            return;
-         end if;
-         if not Report_Complete then
-            Failure ("Verification failure for admitted Silver: missing or incomplete proof evidence.");
-            return;
-         end if;
-"###
+  | .assess => gate.renderProtected
+  | .mainReport => gate.renderMain
   | .libraryReports => driver_chars% r###"         if Output_Mode then
             Silver_Libraries.Check_Proof_Evidence (Directory, Runtime_Evidence_Complete);
             if not Runtime_Evidence_Complete then
@@ -184,7 +165,7 @@ noncomputable def Stage.render : Stage → List Char
 /-- Reconstruct all declarations, including the surrounding driver,
 guards, command wrappers and Compile invocation. The four concatenation
 trees are shared with the external tool inputs. -/
-noncomputable def driverSource : List Char :=
+noncomputable def driverWith (gate : Gate.Program) : List Char :=
   driver_chars% r###"with Ada.Command_Line;
 with Ada.Text_IO;
 with Interfaces.C;
@@ -380,7 +361,7 @@ procedure Silver with SPARK_Mode => On is
   driver_chars% r###"         Configuration_Name : constant String := "### ++ quoted configurationChars ++
   driver_chars% r###";
          Configuration_Path : constant String := Directory & "/" & Configuration_Name;
-         Report_Name : constant String := Directory & "/obj/gnatprove/main~1.spark";
+         Report_Name : constant String := Directory & "/"### ++ Gate.mainFile.toList ++ driver_chars% r###"";
          Executable : constant String := Directory & "/bin/main";
          --  Bootstrap quotes the fixed installation path. mkdtemp supplies
          --  only the checked six-character alphanumeric suffix below.
@@ -567,14 +548,14 @@ procedure Silver with SPARK_Mode => On is
                if Output_Mode then
                   Silver_Report_Projection_Audit.Application
                     (Silver_Report_Reader.Raw_Bytes, Silver_Report_Reader.Projected_Bytes,
-                     Silver_Report_Reader.Report_State, Report, Report_Last, Application_Kind, Source, Functions, Procedures, Main_Context);
+                     Silver_Report_Reader.Report_State, Report, Report_Last, Application_Kind, Source, Functions, Procedures, "### ++ gate.reportContext.name ++ driver_chars% r###");
                   Raw_Application_Report := Silver_Report_Reader.Raw_Bytes;
                   Application_Report_Read_Complete :=
                     Silver_Report_Reader.Report_Ended and then Silver_Report_Reader.Report_Closed;
                end if;
                Report_Complete := (if Output_Mode then
                  Silver_Library_Reports.Complete_Application_Proof
-                   (Report (1 .. Report_Last), Application_Kind, Source, Functions, Procedures, Main_Context)
+                   (Report (1 .. Report_Last), Application_Kind, Source, Functions, Procedures, "### ++ gate.reportContext.name ++ driver_chars% r###")
                 else Silver_Reports.Complete_Null_Proof (Report (1 .. Report_Last)));
             end if;
          end Read_Proof;
@@ -714,7 +695,7 @@ procedure Silver with SPARK_Mode => On is
             return;
          end if;
 "### ++
-  stages.flatMap Stage.render ++
+  stages.flatMap (Stage.render gate) ++
   driver_chars% r###"      end;
    end Compile;
 
@@ -833,6 +814,8 @@ begin
    end;
 end Silver;
 "###
+
+def driverSource := driverWith Gate.program
 
 theorem driver_exact : Source.driver = String.ofList driverSource := by
   kernel_exact (Eq.refl Source.driver)
@@ -1061,17 +1044,7 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
          (Position_At'Result in Unit.First .. Unit.After - 1
           and then Position_At'Result in Source'Range);
 
-   function Fold (C : Character) return Character is
-     (if C in 'A' .. 'Z' then Character'Val (Character'Pos (C) + 32) else C)
-     with Global => null;
-   function Folded (Text : String) return String is
-     (for I in Text'Range => Fold (Text (I)))
-     with Global => null,
-       Post => Folded'Result'First = Text'First
-         and then Folded'Result'Last = Text'Last
-         and then (for all I in Text'Range => Folded'Result (I) = Fold (Text (I)));
-
-   --  GNAT derives object, log and indexed report names from the physical
+"### ++ Why.Native.foldedSource ++ driver_chars% r###"   --  GNAT derives object, log and indexed report names from the physical
    --  stem. A fresh workspace holds exactly one package besides Main and
    --  the fixed runtime units. Its alias cannot collide with those units.
    Max_Package_Stem_Length : constant := 64;
