@@ -31,11 +31,7 @@ def conjunction (tests : List Check) : List Char :=
     | .checksum => driver_chars% " and then " ++ test.render
     | .release | .locks => driver_chars% "\n                    " ++ test.render
 
-/-- The physical paths and ordered checks are rendered from the same
-constructors interpreted by units, model, and complete. Ali.source and
-Why.source include every intervening helper, including the label scanner
-and a separate absence test for a missing work order. -/
-def Program.render (p : Program) : List Char :=
+def preamble : List Char :=
   driver_chars% r###"with Interfaces.C;
 with System;
 with Silver_Image_Model;
@@ -62,7 +58,9 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
         (for some I in 1 .. Info.Routine_Count => Evidence.Calls (0) (I) and then May_Lock (I));
    end Reaches_Singleton;
 
-"### ++ Ali.source ++ Why.source ++
+"###
+
+def Program.procedure (p : Program) : List Char :=
   driver_chars% r###"   procedure Assess
      (Report_Directory, Package_Stem, Source : String; Info : Packages.Metadata;
       Main_Functions : Functions.Metadata; Main_Procedures : Procedures.Metadata;
@@ -117,6 +115,13 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
    end Assess;
 end Silver_Protected_Report_Evidence;
 "###
+
+/-- The physical paths and ordered checks are rendered from the same
+constructors interpreted by units, model, and complete. Ali.source and
+Why.source include every intervening helper, including the label scanner
+and a separate absence test for a missing work order. -/
+def Program.render (p : Program) : List Char :=
+  preamble ++ (Ali.source ++ (Why.source ++ p.procedure))
 
 def source := program.render
 

@@ -90,7 +90,7 @@ theorem enabled_iff {unit : Job} {dir : Directory} (paths : Paths unit dir) :
     implies_true, Guard.test, paths.1, paths.2, true_and, and_true, ready, and_assoc]
 
 abbrev PairReader := Bool → Bool → Job → Ali.Files → Ali.Result
-abbrev ModelReader := Why.Owner → Why.File → Option Bool
+abbrev ModelReader := List Char → Why.Owner → Why.File → Option Bool
 
 /-- Projection through Last_Receipt on the resolved branch. A false Good
 from the first call prevents the second. A false Complete_Units prevents
@@ -105,7 +105,8 @@ def Program.execute (p : Program) (readPair : PairReader) (readModel : ModelRead
       if pair.mainGood then
         let completeUnits := ∀ test ∈ p.completeTests, test.holdsFor unit.analysis.packageInfo pair
         if completeUnits then
-          (readModel (owner unit) (dir.order (p.workOrder.path unit))).map (finished pair.receipt)
+          (readModel (p.workOrder.path unit).toList (owner unit)
+            (dir.order (p.workOrder.path unit))).map (finished pair.receipt)
         else none
       else none
     else none
@@ -113,7 +114,8 @@ def Program.execute (p : Program) (readPair : PairReader) (readModel : ModelRead
 theorem execute_eq {unit : Job} {dir : Directory} {readPair : PairReader} {readModel : ModelReader}
     (paths : Paths unit dir)
     (ali : readPair true false unit (units unit dir) = Ali.readUnits unit (units unit dir))
-    (why : readModel (owner unit) (model unit dir) = Why.read (owner unit) (model unit dir)) :
+    (why : readModel (Input.path unit .model).toList (owner unit) (model unit dir) =
+      Why.read (owner unit) (model unit dir)) :
     program.execute readPair readModel unit dir = read unit dir := by
   classical
   have same : program.inputs unit dir = units unit dir := rfl

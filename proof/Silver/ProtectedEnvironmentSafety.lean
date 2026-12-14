@@ -13,7 +13,7 @@ variable {ctx : Context} {sources : ApplicationUnits.Bundle}
 
 /-- The table belongs to this source reading. Its ordered execution is
 obtained for each process input, including failed argument validation.
-There is no independent choice of visits or of the call graph. -/
+Each acquisition belongs to a run of that table and has a corresponding visit. -/
 structure Reading.EnvironmentSafety (reading : Reading ctx sources) extends Reading.Safety reading where
   ordered : ∀ raw, ∃ actions, table.EnvironmentRun raw actions ∧
     ∀ a ∈ actions, ∃ visit, table.Acquired a.caller visit a ∧

@@ -105,7 +105,7 @@ written by Assess. A failing read cannot set Report_Complete. -/
 def readProof (p : Program) (report : Option Bool → Flags) (s : Frame) : Frame :=
   let context := p.reportContext.load s
   let f := report context
-  {s with inspected := some context,
+  {s with inspected := if f.read && !f.tooLong then some context else none,
           flags := {f with complete := f.read && !f.tooLong && f.complete}}
 
 def Statement.step (p : Program) (answer : Option Bool) (report : Option Bool → Flags)
