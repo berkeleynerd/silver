@@ -92,11 +92,22 @@ theorem resolved_iff (analysis : AnalysisResult) (r : Receipt) :
       (r.modelCeiling = true → analysis.packageInfo.mainAcquiresProtected = true) := by
   simp [resolved, guards, Guard.accepted]
 
+/-- The three branches of Assessment. The source renderer evaluates the
+success selector on both Boolean inputs when spelling the two Ada arms. -/
+structure Outcomes where
+  rejected : Option Bool
+  accepted : Bool → Option Bool
+
+def outcomes : Outcomes := ⟨none, some⟩
+
+@[simp] theorem rejected_outcome : outcomes.rejected = none := rfl
+@[simp] theorem accepted_outcome (required : Bool) : outcomes.accepted required = some required := rfl
+
 /-- Unresolved, Not_Required and Required correspond to none, some false
 and some true. The model work order is an independent channel. -/
 def assessment (analysis : AnalysisResult) (r : Receipt) : Option Bool := by
   classical
-  exact if resolved analysis r then some r.modelCeiling else none
+  exact if resolved analysis r then outcomes.accepted r.modelCeiling else outcomes.rejected
 
 /-- External ALI/Why translation obligations. They speak about the
 producer's own retained targets, complete phase-one/final evidence and its

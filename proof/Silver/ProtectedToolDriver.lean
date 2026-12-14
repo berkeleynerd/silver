@@ -313,7 +313,7 @@ procedure Silver with SPARK_Mode => On is
          Package_Name : constant String :=
            (if Package_Mode then Lower_Name (Source
              (Analysis.Package_Info.Name_First .. Analysis.Package_Info.Name_After - 1)) else "");
-         Package_Stem : constant String := Package_Reports.Package_Stem (Package_Name);
+         "### ++ Field.packageStem.spelling ++ driver_chars% r###" : constant String := Package_Reports.Package_Stem (Package_Name);
          Package_Context : constant Package_Reports.Context :=
            (if Package_Mode then Package_Reports.For_Package (Analysis.Package_Info)
             else Package_Reports.Empty_Context);
@@ -321,20 +321,22 @@ procedure Silver with SPARK_Mode => On is
            Package_Reports.Owned_Functions (Analysis.Package_Info);
          Package_Procedures : constant Silver_Library_Reports.Procedure_Metadata :=
            Package_Reports.Owned_Procedures (Analysis.Package_Info);
-         Functions : constant Silver_Library_Reports.Function_Metadata :=
-           (if Package_Mode then Analysis.Main_Functions
-            else Silver_Output_Profile.Local_Functions (Source));
-         Procedures : constant Silver_Library_Reports.Procedure_Metadata :=
-           (if Package_Mode then Analysis.Main_Procedures
-            else Silver_Output_Profile.Local_Procedures (Source));
-         Main_Own_Uses : constant Silver_Names.Operation_Set :=
-           (if Package_Mode then Analysis.Main_Own_Direct_Uses
-            else Silver_Output_Profile.Direct_Uses (Source, Include_Local_Procedures => False));
+         "### ++ Gate.Operand.functions.declaration
+    (driver_chars% "Silver_Library_Reports.Function_Metadata")
+    (driver_chars% "Silver_Output_Profile.Local_Functions (Source)") ++
+  driver_chars% "\n         " ++ Gate.Operand.procedures.declaration
+    (driver_chars% "Silver_Library_Reports.Procedure_Metadata")
+    (driver_chars% "Silver_Output_Profile.Local_Procedures (Source)") ++
+  driver_chars% "\n         " ++ Gate.Operand.ownUses.declaration
+    (driver_chars% "Silver_Names.Operation_Set")
+    (driver_chars% "Silver_Output_Profile.Direct_Uses (Source, Include_Local_Procedures => False)") ++
+  driver_chars% r###"
          Base_Main_Context : constant Package_Reports.Context :=
            (if Package_Mode then Package_Reports.For_Main (Analysis.Package_Info) else Package_Reports.Empty_Context);
-         Main_Context : Package_Reports.Context :=
-           (Base_Main_Context with delta Owner_Direct_Uses => Main_Own_Uses,
-              Direct_Uses => (if Package_Mode then Analysis.Main_Direct_Uses
+         "### ++ Gate.ContextSlot.main.name ++ driver_chars% r###" : Package_Reports.Context :=
+           (Base_Main_Context with delta Owner_Direct_Uses => "### ++ Gate.Operand.ownUses.name ++
+  driver_chars% ",\n              Direct_Uses => (if Package_Mode then " ++ Gate.Operand.directUses.expression ++
+  driver_chars% r###"
                 else Package_Reports.Procedures.Unit_Uses (Main_Own_Uses, Procedures)),
               IO_Loaded => (if Package_Mode then Analysis.Main_IO_Loaded else Output_Mode));
          Argument_Mode : constant Boolean :=
@@ -536,28 +538,7 @@ procedure Silver with SPARK_Mode => On is
          begin
             Application_Report_Read_Complete := False;
             Raw_Application_Report := Silver_Report_Reader.Model.Byte_Sequences.Empty_Sequence;
-            if Output_Mode then
-               Silver_Report_Reader.Read_Report
-                 (Report_Name, Report, Report_Last, Report_Too_Long, Report_Read);
-            else
-               --  The null recognizer has its own raw-text policy.
-               Read_File (Report_Name, Report, Report_Last, Report_Too_Long, Report_Read);
-            end if;
-            Report_Complete := False;
-            if Report_Read and then not Report_Too_Long then
-               if Output_Mode then
-                  Silver_Report_Projection_Audit.Application
-                    (Silver_Report_Reader.Raw_Bytes, Silver_Report_Reader.Projected_Bytes,
-                     Silver_Report_Reader.Report_State, Report, Report_Last, Application_Kind, Source, Functions, Procedures, "### ++ gate.reportContext.name ++ driver_chars% r###");
-                  Raw_Application_Report := Silver_Report_Reader.Raw_Bytes;
-                  Application_Report_Read_Complete :=
-                    Silver_Report_Reader.Report_Ended and then Silver_Report_Reader.Report_Closed;
-               end if;
-               Report_Complete := (if Output_Mode then
-                 Silver_Library_Reports.Complete_Application_Proof
-                   (Report (1 .. Report_Last), Application_Kind, Source, Functions, Procedures, "### ++ gate.reportContext.name ++ driver_chars% r###")
-                else Silver_Reports.Complete_Null_Proof (Report (1 .. Report_Last)));
-            end if;
+            "### ++ gate.readProof.render ++ driver_chars% r###"
          end Read_Proof;
 
          procedure Prove
@@ -793,7 +774,7 @@ begin
                   end if;
                   Put_Line ("Accepted: silver.");
                   if Command /= "check" then
-                     Compile (Sources.Pool (1 .. Sources.Used), True, Command = "run",
+                     Compile ("### ++ Gate.Operand.source.expression ++ driver_chars% r###", True, Command = "run",
                        Skip_Arguments, Sources, Analysis);
                   end if;
                   return;
@@ -899,8 +880,7 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
       Protected_State_Count => Info.Protected_State_Count,
       Main_Acquires_Protected => Info.Main_Acquires_Protected,
       Main_Direct_Callees => Info.Main_Direct_Callees,
-      Ceiling => (if Scope = Main_Report and then Info.Protected_Object /= Packages.No_Name then
-                    Unresolved else Not_Required),
+      Ceiling => "### ++ Gate.initial.render ++ driver_chars% r###",
       Integer_Initializers => (for I in Packages.State_Index =>
         (if I <= Info.Protected_State_Count and then Info.States (I).Kind = Functions.Integer_Kind then
            (Info.States (I).Initializer_First, Info.States (I).Initializer_After)
@@ -921,7 +901,7 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
      with Global => null;
 
    function For_Main (Info : Packages.Metadata) return Context is
-     (View (Info, Main_Report)) with Global => null;
+     (View (Info, "### ++ Gate.forMain.name ++ driver_chars% r###")) with Global => null;
    function For_Package (Info : Packages.Metadata) return Context is
      (View (Info, Package_Report)) with Global => null;
 
@@ -1213,8 +1193,9 @@ package Silver_Protected_Report_Evidence with SPARK_Mode => On is
      (Info : Packages.Metadata; Main_Procedures : Procedures.Metadata;
       Main_Own_Direct_Uses : Names.Operation_Set; Evidence : Receipt) return Metadata.Ceiling_Assessment is
      (if "### ++ rejected ++ driver_chars% r###"
-      then Metadata.Unresolved
-      elsif Evidence.Model_Ceiling then Metadata.Required else Metadata.Not_Required)
+      then Metadata."### ++ Gate.status Receipt.outcomes.rejected ++
+  driver_chars% "\n      elsif Evidence.Model_Ceiling then Metadata." ++ Gate.status (Receipt.outcomes.accepted true) ++
+  driver_chars% " else Metadata." ++ Gate.status (Receipt.outcomes.accepted false) ++ driver_chars% r###")
      with Global => null;
 
    Last_Receipt : Receipt := (others => <>) with Ghost => Static;

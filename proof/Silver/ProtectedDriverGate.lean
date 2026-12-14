@@ -1,6 +1,7 @@
 module
 
 public import Silver.ProtectedToolProject
+public import Silver.ProtectedToolReceiptCore
 
 @[expose] public section
 noncomputable section
@@ -8,13 +9,49 @@ noncomputable section
 namespace Silver.ScalarFunctions.Initializers.MainPhysical.Application.CurrentTools.Protected.Driver
 
 /-! The protected part of Compile, between Read_Package_Proof and the
-library report check. The two callbacks are the value returned by Assess
-and the report projection at the *current* context. The latter remains
-parametric, so the early returns apply to failed reads as well. -/
+library report check. Assess receives its evaluated actual parameters.
+The independent policy of Read_Proof remains parametric, so the early
+returns also cover failed and overlong reads. -/
 namespace Gate
 
-def directory := "obj/gnatprove"
-def mainFile := directory ++ "/main~1.spark"
+/-- For an accepted package Compile receives the packed source and
+Analysis. The local declarations select the package arms below. In
+particular the owner's uses differ from the unit-wide use summary. -/
+inductive Operand : Type → Type
+  | source : Operand ApplicationUnits.Bundle
+  | info : Operand PackageBindings.Metadata
+  | functions : Operand FunctionBindings.Metadata
+  | procedures : Operand ProcedureBindings.Metadata
+  | ownUses : Operand Names.OperationSet
+  | directUses : Operand Names.OperationSet
+
+def Operand.eval (unit : Job) : Operand α → α
+  | .source => unit.sources
+  | .info => unit.analysis.packageInfo
+  | .functions => unit.analysis.mainFunctions
+  | .procedures => unit.analysis.mainProcedures
+  | .ownUses => unit.analysis.mainOwnDirectUses
+  | .directUses => unit.analysis.mainDirectUses
+
+def Operand.expression : Operand α → List Char
+  | .source => driver_chars% "Sources.Pool (1 .. Sources.Used)"
+  | .info => driver_chars% "Analysis.Package_Info"
+  | .functions => driver_chars% "Analysis.Main_Functions"
+  | .procedures => driver_chars% "Analysis.Main_Procedures"
+  | .ownUses => driver_chars% "Analysis.Main_Own_Direct_Uses"
+  | .directUses => driver_chars% "Analysis.Main_Direct_Uses"
+
+def Operand.name : Operand α → List Char
+  | .source => driver_chars% "Source"
+  | .functions => driver_chars% "Functions"
+  | .procedures => driver_chars% "Procedures"
+  | .ownUses => driver_chars% "Main_Own_Uses"
+  | op => op.expression
+
+def Operand.declaration (op : Operand α) (kind fallback : List Char) : List Char :=
+  op.name ++ driver_chars% " : constant " ++ kind ++
+  driver_chars% " :=\n           (if Package_Mode then " ++ op.expression ++
+  driver_chars% "\n            else " ++ fallback ++ driver_chars% ");"
 
 inductive ContextSlot | main
 
@@ -22,6 +59,73 @@ def ContextSlot.name : ContextSlot → List Char
   | .main => driver_chars% "Main_Context"
 
 def ContextSlot.field (slot : ContextSlot) := slot.name ++ driver_chars% ".Ceiling"
+
+structure AssessCall where
+  folder : String
+  source : Operand ApplicationUnits.Bundle
+  info : Operand PackageBindings.Metadata
+  functions : Operand FunctionBindings.Metadata
+  procedures : Operand ProcedureBindings.Metadata
+  uses : Operand Names.OperationSet
+  result : ContextSlot
+
+def assessCall : AssessCall :=
+  ⟨"obj/gnatprove", .source, .info, .functions, .procedures, .ownUses, .main⟩
+
+/-- File keys in the proof directory are workspace-relative. The stem is
+the same Package_Stem field used by the naming and project expressions. -/
+def directory := assessCall.folder
+def mainFile := directory ++ "/main~1.spark"
+
+def AssessCall.inputs (call : AssessCall) (unit : Job) : Job :=
+  {unit with
+    sources := call.source.eval unit
+    analysis := {unit.analysis with
+      packageInfo := call.info.eval unit
+      mainFunctions := call.functions.eval unit
+      mainProcedures := call.procedures.eval unit
+      mainOwnDirectUses := call.uses.eval unit}}
+
+theorem assessCall_inputs (unit : Job) : assessCall.inputs unit = unit := rfl
+
+def AssessCall.render (call : AssessCall) : List Char :=
+  driver_chars% "Silver_Protected_Report_Evidence.Assess\n              (Report_Directory => Directory & " ++
+  quoted ('/' :: call.folder.toList) ++ driver_chars% ", Package_Stem => " ++ Field.packageStem.spelling ++
+  driver_chars% ",\n               Source => " ++ call.source.name ++ driver_chars% ", Info => " ++ call.info.name ++
+  driver_chars% ",\n               Main_Functions => " ++ call.functions.name ++
+  driver_chars% ", Main_Procedures => " ++ call.procedures.name ++
+  driver_chars% ",\n               Main_Own_Direct_Uses => " ++ call.uses.name ++
+  driver_chars% ", Result => " ++ call.result.field ++ driver_chars% ");\n"
+
+/-- The ceiling projection of For_Main and of the unchanged field in
+Compile's delta aggregate. The value is overwritten only by Assess. -/
+def status : Option Bool → List Char
+  | none => driver_chars% "Unresolved"
+  | some false => driver_chars% "Not_Required"
+  | some true => driver_chars% "Required"
+
+inductive Scope | main | packageUnit
+  deriving DecidableEq
+
+def Scope.name : Scope → List Char
+  | .main => driver_chars% "Main_Report"
+  | .packageUnit => driver_chars% "Package_Report"
+
+structure InitialCeiling where
+  scope : Scope
+  present : Option Bool
+  absent : Option Bool
+
+def initial : InitialCeiling := ⟨.main, none, some false⟩
+def forMain : Scope := .main
+
+def InitialCeiling.eval (init : InitialCeiling) (scope : Scope) (info : PackageBindings.Metadata) : Option Bool :=
+  if scope = init.scope ∧ info.protectedObject ≠ {} then init.present else init.absent
+
+def InitialCeiling.render (init : InitialCeiling) : List Char :=
+  driver_chars% "(if Scope = " ++ init.scope.name ++
+  driver_chars% " and then Info.Protected_Object /= Packages.No_Name then\n                    " ++
+  status init.present ++ driver_chars% " else " ++ status init.absent ++ [')']
 
 structure Flags where
   read : Bool
@@ -39,24 +143,125 @@ def ContextSlot.load (s : Frame) : ContextSlot → Option Bool
 def ContextSlot.store (s : Frame) (v : Option Bool) : ContextSlot → Frame
   | .main => {s with ceiling := v}
 
+inductive Flag | read | tooLong | complete
+
+def Flag.name : Flag → List Char
+  | .read => driver_chars% "Report_Read"
+  | .tooLong => driver_chars% "Report_Too_Long"
+  | .complete => driver_chars% "Report_Complete"
+
+def Flag.load (s : Frame) : Flag → Bool
+  | .read => s.flags.read
+  | .tooLong => s.flags.tooLong
+  | .complete => s.flags.complete
+
+def Flag.store (s : Frame) (v : Bool) : Flag → Frame
+  | .read => {s with flags.read := v}
+  | .tooLong => {s with flags.tooLong := v}
+  | .complete => {s with flags.complete := v}
+
 inductive Condition
-  | unresolved (slot : ContextSlot)
-  | unread | tooLong | incomplete
+  | equals (slot : ContextSlot) (value : Option Bool)
+  | get (flag : Flag)
+  | neg (flag : Flag)
+  | both (left right : Condition)
   | either (left right : Condition)
 
 def Condition.eval (s : Frame) : Condition → Bool
-  | .unresolved slot => (slot.load s).isNone
-  | .unread => !s.flags.read
-  | .tooLong => s.flags.tooLong
-  | .incomplete => !s.flags.complete
+  | .equals slot v => slot.load s == v
+  | .get flag => flag.load s
+  | .neg flag => !flag.load s
+  | .both l r => l.eval s && r.eval s
   | .either l r => l.eval s || r.eval s
 
 def Condition.render : Condition → List Char
-  | .unresolved slot => slot.field ++ driver_chars% " = Package_Reports.Unresolved"
-  | .unread => driver_chars% "not Report_Read"
-  | .tooLong => driver_chars% "Report_Too_Long"
-  | .incomplete => driver_chars% "not Report_Complete"
+  | .equals slot v => slot.field ++ driver_chars% " = Package_Reports." ++ status v
+  | .get flag => flag.name
+  | .neg flag => driver_chars% "not " ++ flag.name
+  | .both l r => l.render ++ driver_chars% " and then " ++ r.render
   | .either l r => l.render ++ driver_chars% " or else " ++ r.render
+
+/-- Executable assignments in the output arm of Read_Proof. The ghost
+audit and the executable policy both receive the same context. -/
+inductive Value
+  | constant (v : Bool)
+  | policy (context : ContextSlot)
+
+def Value.render : Value → List Char
+  | .constant v => if v then driver_chars% "True" else driver_chars% "False"
+  | .policy slot =>
+    driver_chars% r###"(if Output_Mode then
+                 Silver_Library_Reports.Complete_Application_Proof
+                   (Report (1 .. Report_Last), Application_Kind, "### ++ Operand.source.name ++
+    driver_chars% ", " ++ Operand.functions.name ++ driver_chars% ", " ++ Operand.procedures.name ++
+    driver_chars% ", " ++ slot.name ++
+    driver_chars% ")\n                else Silver_Reports.Complete_Null_Proof (Report (1 .. Report_Last)))"
+
+structure Assignment where
+  target : Flag
+  value : Value
+
+def Assignment.render (a : Assignment) : List Char :=
+  a.target.name ++ driver_chars% " := " ++ a.value.render ++ [';']
+
+def Assignment.run (a : Assignment) (report : Option Bool → Flags) (s : Frame) : Frame :=
+  match a.value with
+  | .constant v => a.target.store s v
+  | .policy slot =>
+    let context := slot.load s
+    a.target.store {s with inspected := some context} (report context).complete
+
+structure Reader where
+  tooLong : Flag
+  read : Flag
+  reset : Assignment
+  usable : Condition
+  auditContext : ContextSlot
+  finish : Assignment
+
+def reader : Reader :=
+  ⟨.tooLong, .read, ⟨.complete, .constant false⟩, .both (.get .read) (.neg .tooLong),
+    .main, ⟨.complete, .policy .main⟩⟩
+
+def Reader.render (r : Reader) : List Char :=
+  driver_chars% r###"if Output_Mode then
+               Silver_Report_Reader.Read_Report
+                 (Report_Name, Report, Report_Last, "### ++ r.tooLong.name ++ driver_chars% ", " ++ r.read.name ++
+  driver_chars% r###");
+            else
+               --  The null recognizer has its own raw-text policy.
+               Read_File (Report_Name, Report, Report_Last, Report_Too_Long, Report_Read);
+            end if;
+            "### ++ r.reset.render ++ driver_chars% "\n            if " ++ r.usable.render ++
+  driver_chars% r###" then
+               if Output_Mode then
+                  Silver_Report_Projection_Audit.Application
+                    (Silver_Report_Reader.Raw_Bytes, Silver_Report_Reader.Projected_Bytes,
+                     Silver_Report_Reader.Report_State, Report, Report_Last, Application_Kind, "### ++
+  Operand.source.name ++ driver_chars% ", " ++ Operand.functions.name ++ driver_chars% ", " ++
+  Operand.procedures.name ++ driver_chars% ", " ++ r.auditContext.name ++ driver_chars% r###");
+                  Raw_Application_Report := Silver_Report_Reader.Raw_Bytes;
+                  Application_Report_Read_Complete :=
+                    Silver_Report_Reader.Report_Ended and then Silver_Report_Reader.Report_Closed;
+               end if;
+               "### ++ r.finish.render ++ driver_chars% "\n            end if;"
+
+def Reader.run (r : Reader) (report : Option Bool → Flags) (s : Frame) : Frame :=
+  let f := report (r.auditContext.load s)
+  let received := r.read.store (r.tooLong.store s f.tooLong) f.read
+  let start := r.reset.run report received
+  if r.usable.eval start then r.finish.run report start else start
+
+/-- A failed or oversized read does not call the application policy, even
+when the supplied policy would otherwise return true. -/
+theorem reader_exact (report : Option Bool → Flags) (s : Frame) :
+    reader.run report s =
+      let f := report s.ceiling
+      if f.read && !f.tooLong then
+        {s with inspected := some s.ceiling, flags := f}
+      else {s with flags := {f with complete := false}} := by
+  simp only [reader, Reader.run, Assignment.run, ContextSlot.load, Flag.store,
+    Condition.eval, Flag.load]
 
 inductive Failure | assessment | report
 
@@ -65,26 +270,22 @@ def Failure.message : Failure → List Char
   | .report => driver_chars% "missing or incomplete proof evidence."
 
 inductive Statement
-  | assess (result : ContextSlot)
+  | assess (call : AssessCall)
   | readProof
   | stopIf (condition : Condition) (failure : Failure)
 
 structure Program where
   protectedBody : List Statement
   mainBody : List Statement
-  reportContext : ContextSlot
+  readProof : Reader
 
 def program : Program :=
-  ⟨[.assess .main, .stopIf (.unresolved .main) .assessment],
-   [.readProof, .stopIf (.either .unread .tooLong) .report, .stopIf .incomplete .report], .main⟩
+  ⟨[.assess assessCall, .stopIf (.equals .main none) .assessment],
+   [.readProof, .stopIf (.either (.neg .read) (.get .tooLong)) .report,
+    .stopIf (.neg .complete) .report], reader⟩
 
 def Statement.render (indent : List Char) : Statement → List Char
-  | .assess slot => indent ++ driver_chars% r###"Silver_Protected_Report_Evidence.Assess
-              (Report_Directory => Directory & "/"### ++ directory.toList ++
-    driver_chars% r###"", Package_Stem => Package_Stem,
-               Source => Source, Info => Analysis.Package_Info,
-               Main_Functions => Functions, Main_Procedures => Procedures,
-               Main_Own_Direct_Uses => Main_Own_Uses, Result => "### ++ slot.field ++ driver_chars% ");\n"
+  | .assess call => indent ++ call.render
   | .readProof => indent ++ driver_chars% "Read_Proof;\n"
   | .stopIf guard failure =>
     indent ++ driver_chars% "if " ++ guard.render ++ driver_chars% " then\n" ++
@@ -100,59 +301,69 @@ def Program.renderProtected (p : Program) : List Char :=
 def Program.renderMain (p : Program) : List Char :=
   p.mainBody.flatMap (Statement.render (driver_chars% "         "))
 
-/-- Use the argument of Complete_Application_Proof, including the result
-written by Assess. A failing read cannot set Report_Complete. -/
-def readProof (p : Program) (report : Option Bool → Flags) (s : Frame) : Frame :=
-  let context := p.reportContext.load s
-  let f := report context
-  {s with inspected := if f.read && !f.tooLong then some context else none,
-          flags := {f with complete := f.read && !f.tooLong && f.complete}}
-
-def Statement.step (p : Program) (answer : Option Bool) (report : Option Bool → Flags)
+def Statement.step (p : Program) (unit : Job) (answer : Job → Option Bool) (report : Option Bool → Flags)
     (s : Frame) : Statement → Except Failure Frame
-  | .assess slot => .ok (slot.store s answer)
-  | .readProof => .ok (Gate.readProof p report s)
+  | .assess call => .ok (call.result.store s (answer (call.inputs unit)))
+  | .readProof => .ok (p.readProof.run report s)
   | .stopIf guard failure => if guard.eval s then .error failure else .ok s
 
-def Program.execute (p : Program) (unit : Job) (answer : Option Bool)
+def Program.execute (p : Program) (unit : Job) (answer : Job → Option Bool)
     (report : Option Bool → Flags) : Except Failure Frame :=
-  let start : Frame := {ceiling := if unit.analysis.packageInfo.protectedObject = {} then some false else none}
+  let start : Frame := {ceiling := initial.eval forMain unit.analysis.packageInfo}
   let code := (if mode unit.analysis then p.protectedBody else []) ++ p.mainBody
-  code.foldlM (Statement.step p answer report) start
+  code.foldlM (Statement.step p unit answer report) start
 
-theorem unresolved {unit : Job} (selected : mode unit.analysis = true) (report : Option Bool → Flags) :
-    program.execute unit none report = .error .assessment := by
+private theorem protected_step {unit : Job} (selected : mode unit.analysis = true)
+    (answer : Job → Option Bool) (report : Option Bool → Flags) :
+    program.execute unit answer report =
+      if answer unit == none then .error .assessment
+      else program.mainBody.foldlM (Statement.step program unit answer report) {ceiling := answer unit} := by
   rw [Program.execute, ite_eq_left selected]
+  simp only [program, List.cons_append, List.nil_append, List.foldlM_cons, Statement.step,
+    assessCall_inputs, ContextSlot.store, Condition.eval, ContextSlot.load, Except.bind, bind]
+  cases answer unit <;> rfl
+
+theorem unresolved {unit : Job} {answer : Job → Option Bool} (selected : mode unit.analysis = true)
+    (answered : answer unit = none) (report : Option Bool → Flags) :
+    program.execute unit answer report = .error .assessment := by
+  rw [protected_step selected, answered]
   rfl
 
-theorem decided {unit : Job} (selected : mode unit.analysis = true) (decision : Bool)
-    (report : Option Bool → Flags) :
-    program.execute unit (some decision) report =
+private theorem main_step (unit : Job) (answer : Job → Option Bool) (report : Option Bool → Flags)
+    (decision : Bool) :
+    program.mainBody.foldlM (Statement.step program unit answer report) {ceiling := some decision} =
       let flags := report (some decision)
       if flags.read && !flags.tooLong && flags.complete then
         .ok ⟨some decision, some (some decision), flags⟩
       else .error .report := by
-  rw [Program.execute, ite_eq_left selected]
   generalize val : report (some decision) = f
   rcases f with ⟨r,t,c⟩
   cases r <;> cases t <;> cases c <;>
-    simp [program, List.foldlM, Statement.step, Condition.eval, ContextSlot.store, readProof,
-      ContextSlot.load, val, Except.bind, bind, pure, Except.pure]
+    simp [program, List.foldlM, Statement.step, Condition.eval, Flag.load,
+      reader_exact, val, Except.bind, bind, pure, Except.pure]
+
+theorem decided {unit : Job} {answer : Job → Option Bool}
+    (selected : mode unit.analysis = true) (decision : Bool)
+    (answered : answer unit = some decision) (report : Option Bool → Flags) :
+    program.execute unit answer report =
+      let flags := report (some decision)
+      if flags.read && !flags.tooLong && flags.complete then
+        .ok ⟨some decision, some (some decision), flags⟩
+      else .error .report := by
+  rw [protected_step selected, answered]
+  exact main_step unit answer report decision
 
 theorem ordinary {unit : Job} (selected : mode unit.analysis = false)
-    (absent : unit.analysis.packageInfo.protectedObject = {}) (answer : Option Bool)
+    (absent : unit.analysis.packageInfo.protectedObject = {}) (answer : Job → Option Bool)
     (report : Option Bool → Flags) :
     program.execute unit answer report =
       let flags := report (some false)
       if flags.read && !flags.tooLong && flags.complete then
         .ok ⟨some false, some (some false), flags⟩
       else .error .report := by
-  simp only [Program.execute, absent, selected, Bool.false_eq_true, ↓reduceIte]
-  generalize val : report (some false) = f
-  rcases f with ⟨r,t,c⟩
-  cases r <;> cases t <;> cases c <;>
-    simp [program, List.foldlM, Statement.step, Condition.eval, readProof, ContextSlot.load, val,
-      Except.bind, bind, pure, Except.pure]
+  simp only [Program.execute, selected, Bool.false_eq_true, ↓reduceIte, List.nil_append,
+    InitialCeiling.eval, initial, absent, ne_eq, not_true_eq_false, and_false]
+  exact main_step unit answer report false
 
 end Gate
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application.CurrentTools.Protected.Driver
