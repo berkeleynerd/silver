@@ -913,6 +913,62 @@
       "protected_example.ads": "6e8b5fb88b094678dc85d0e5cc114f350fae9bb0d19d766b806ea449bf889e02"
     }
   },
+  "integrated_protected_out": {
+    "build_artifacts": {
+      "b__main~1.ali": "fca2575f8f4d7a3bf082cf14a2f9de5c4a3839296d45430cfb0bb49735ce015f",
+      "main~1.ali": "83fa802fa1a16061aa14806da2aa9c1ed846af18afaf15b79063c0db9f13e116",
+      "protected_example~1.ali": "127db1997276e684e9b1c3a7392409f932b7eee4381bbea692aec69729e1a4bb"
+    },
+    "ceiling_records": 1,
+    "configuration": "8978989088fe08d3632c5d73ec43ca0a4d4bb3ebffaed25e6816a0fea300e62d",
+    "project": "0c6af98ad551a7e5c37da12e2389abe20facc21269f8a7a3da78de1680129ba8",
+    "receipt_source_sha256": "a03e45e1506bf52781ffbc1fbc36e7014bbc643eb3df00d6eb40249f0f971f21",
+    "reports": {
+      "gnatprove.out": "a1f9a8fae8eff592c26e51d20f0bb5587d0a2ea7f7bfdcc661517367cc1d6a78",
+      "gnatprove.sarif": "96009e43d0f4ce99df1383ee133082597fd270acb09032ed9364eabc8df329c5",
+      "main.gnat-json": "1d8b3978a54f415db5f73ba91aa47bee792972e2b5d3345aec623ff55e1717ab",
+      "main~1.ali": "3fcf6b35ab2642c8f9de28676366eca98c1947c41a1be8f7eb12e88f8ea86ce0",
+      "main~1.spark": "3d5228b873f3b706c370c4b048394860e14b1efeff85f6db6b04e96f9c596240",
+      "phase1/main~1.ali": "3fcf6b35ab2642c8f9de28676366eca98c1947c41a1be8f7eb12e88f8ea86ce0",
+      "phase1/protected_example~1.ali": "3b9a3e043fe991f99b65618bbe8ac67b648668f10b9036d606c72dc567bdb997",
+      "protected_example~1.ali": "3b9a3e043fe991f99b65618bbe8ac67b648668f10b9036d606c72dc567bdb997",
+      "protected_example~1.spark": "94373dbe8a124909d7ace1de9c8525326e0f4e2504036b24f522d2b46a2635ac",
+      "silver_arguments.spark": "bffb97eddba3dc815a4b02a89db0d3835ddbfc6e18555c954f18a74015b47a4b",
+      "silver_io.spark": "40c005731dd21b324e4238092505f55bb7924c5c2c700aead8ed6d724e784f15",
+      "silver_output_libc.spark": "45cda11e36ade2600a672d359f8c24c4c288a0bd6f64351b26aa085b9a68a2e1",
+      "silver_runtime.spark": "f7d31c1439b2cbc85627488bbdd5cbda673b25cfe6f80f55ae83d563ac535027"
+    },
+    "runs": {
+      "silver_run": {
+        "command": [
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/receipt-driver-532/.silver/linux-x86_64/compiler/bin/silver",
+          "run",
+          "/home/canto/src/github.com/berkeleynerd/silver/tmp/receipt-driver-532/.silver/537/author/main.adb"
+        ],
+        "cpu_affinity": [
+          6
+        ],
+        "duration_seconds": 28.19801139,
+        "returncode": 0,
+        "run_id": "20261214T152557-736dc8a3b3a5",
+        "transcript": "d7ebe075532266edba1c492876c555799a46a125fe1e40cd71d46b5feb4bab2e",
+        "workers": 1
+      }
+    },
+    "runtime_sources": {
+      "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    },
+    "sources": {
+      "main.adb": "6f9a9a4edc43ca189a616757b8f40f62d35bb115abfb4a57b82130266231b0e2",
+      "protected_example.adb": "19c8ceaee2099c735b66d12576f20ac78e05431761525581651ce01c8f732ffd",
+      "protected_example.ads": "16ccc010b42733661bc7a2a8be243b6ecdf0aaa1c91697f7ea0b7230efb9984f"
+    }
+  },
   "long_identifiers": {
     "build_artifacts": {
       "b__main~1.ali": "8b8961f982d97c8c647e4171cc161884853d0915ad6dcdd81d68b8bfebf9dd9f",

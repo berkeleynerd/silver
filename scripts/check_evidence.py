@@ -12,8 +12,10 @@ from collections import Counter
 from collections.abc import Mapping
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import stat
 import sys
 
 if __package__:
@@ -469,6 +471,27 @@ def protected_inventory(package_name: str, package_inventory: dict, main_invento
                 integer_initializer_sites=set(initializers))
 
 
+def read_main_work_order(path: Path) -> dict | None:
+    """Read a present work order and distinguish it from a genuinely absent one."""
+    try:
+        path.lstat()
+    except FileNotFoundError:
+        return None
+    except OSError as error:
+        raise EvidenceError(f"application: cannot inspect Main proof work order: {path}") from error
+
+    try:
+        with open(path, encoding="utf-8", opener=lambda name, flags: os.open(name, flags | os.O_NONBLOCK)) as stream:
+            require(stat.S_ISREG(os.fstat(stream.fileno()).st_mode),
+                    f"application: Main proof work order is not a regular file: {path}")
+            tree = json.load(stream)
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+        raise EvidenceError(f"application: cannot read Main proof work order: {path}") from error
+    require(isinstance(tree, dict) and isinstance(tree.get("theory_declarations"), list),
+            "application: malformed Main proof work order")
+    return tree
+
+
 def protected_call_evidence(report_dir: Path, package: str, package_stem: str, protected: dict,
                             main_inventory: dict, main_runtime: dict, package_runtime: dict) -> tuple[bool, str]:
     """Recover the per-target locking closure and producer version from the two units."""
@@ -497,7 +520,18 @@ def protected_call_evidence(report_dir: Path, package: str, package_stem: str, p
         require(before.is_file() and after.is_file(), "application: missing protected call evidence")
         contents = before.read_bytes()
         require(after.read_bytes() == contents, "application: inconsistent protected call evidence")
-        lines = [line.split() for line in contents.decode("ascii").splitlines() if line.strip()]
+        require(b"\0" not in contents, "application: NUL in protected ALI")
+        # Match Read_Unit's byte separators before decoding. An absolute D
+        # dependency (possibly quoted and containing spaces) cannot select
+        # the package spec. Preserve its opaque path bytes one for one.
+        lines = []
+        for line in contents.split(b"\n"):
+            fields = re.findall(rb"[^ \t\r]+", line)
+            if not fields:
+                continue
+            absolute = len(fields) >= 2 and fields[0] == b"D" and fields[1].startswith((b"/", b'"/'))
+            require(line.isascii() or absolute, "application: non-ASCII byte in protected ALI")
+            lines.append([field.decode("latin-1") for field in fields])
         headers = [row for row in lines if row[0] == "QQ"]
         require(len(headers) == 1 and len(headers[0]) == 4
                 and headers[0][:3] == ["QQ", "SPARKVERSION", "FSF"]
@@ -576,12 +610,9 @@ def protected_call_evidence(report_dir: Path, package: str, package_stem: str, p
     # This work order is the input to gnatwhy3. An external call in an
     # eliminated branch can lack every Main .spark dependency while retaining
     # both a phase-one locking row and the Main work order's check annotation.
-    model = report_dir / "main.gnat-json"
+    tree = read_main_work_order(report_dir / "main.gnat-json")
     sites = []
-    if model.is_file():
-        tree = read_json(model)
-        require(isinstance(tree, dict) and isinstance(tree.get("theory_declarations"), list),
-                "application: malformed Main proof work order")
+    if tree is not None:
         def tagged(node, tag, length):
             return isinstance(node, list) and len(node) >= length and node[0] == tag
 
