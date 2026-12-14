@@ -65,8 +65,9 @@ selections, five other whole units and two overlapping report selections.
 The [new reader selection](focused-repair-531.md) replaces the earlier
 caller-only result. The earlier successful results retain their original
 settings. The full proof independently uses the new policy on every unit.
-For the output profile, 2,568 physical or check coordinates were unchanged
-and 435 moved on byte-identical source lines. The separate 4,000 MiB
+For the output profile body, 2,568 physical or check coordinates were unchanged
+and 435 moved on byte-identical source lines. All 22 specification
+coordinates were unchanged. The separate 4,000 MiB
 declaration focus matched all 16 checks. The driver checks at
 `silver.adb` lines 546, 549, 551 and 624 passed.
 

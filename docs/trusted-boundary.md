@@ -1302,8 +1302,10 @@ to its private workspace and rechecked after capture, proof and build. Bootstrap
 generates the bindings; compiler audits reject stale bindings and Lean checks
 the authoritative files. Refresh bootstrap, rebuild and both audits after edits.
 This assumes a compiler built from those audited inputs; binary attestation
-remains deferred. The generated project explicitly selects only
-`main.adb` and those six files, excluding caller-planted library replacements.
+remains deferred. The generated project explicitly selects `main.adb`, those
+six files and, for package applications, the selected specification and body.
+It excludes caller-planted library replacements. The [protected route](#library-level-protected-object-boundary)
+also selects the compiler-owned configuration for proof and build.
 Null programs select no library files.
 
 `Silver_Reports.Complete_Null_Proof` checks the GNATprove 16.1 `.spark` format for
@@ -1377,12 +1379,16 @@ source grammar used for admission (static, argument, assigned or selected
 output), the source bytes, and the declared function/procedure metadata. Its
 independent ghost policy and executable traversal require completed analysis,
 full coverage of Main and every declared local subprogram, including unused
-ones, and no skipped/assumed/suppressed checks. Every
-emitted safety record must be proved/info `VC_RANGE_CHECK`, `VC_LENGTH_CHECK`,
+ones, and no skipped/assumed/suppressed checks. Each emitted value or
+bounds check must be proved/info `VC_RANGE_CHECK`, `VC_LENGTH_CHECK`,
 `VC_OVERFLOW_CHECK`, `VC_DIVISION_CHECK` or `VC_INDEX_CHECK`,
 with prover completion, filename `main.adb`, the exact Main or declared local
-subprogram entity and a positive location. Static
-folding may leave no safety checks. All four kinds require Main and every
+subprogram entity and a positive location. Static folding may eliminate
+all such checks. A [protected application](protected-objects-report-capacity.md)
+also requires one proved `VC_CEILING_PRIORITY_PROTOCOL` at the Main
+declaration exactly when a retained acquisition of the selected object is
+reachable from Main. The producer must faithfully identify retained calls,
+locks and applicable arithmetic checks. All four kinds require Main and every
 declared local function and procedure. Runtime entities must be a subset of the
 unit's source-derived direct operations, combining Main's own operations with
 those of its owned procedures, including unused bodies. Static/assigned kinds
@@ -1473,7 +1479,10 @@ these restrictions; the SPARK executable/ghost refinement shares the message
 classifier and does not independently prove that its acceptance is narrow enough.
 
 Package applications additionally audit the package root and all declared
-routines under a separate source-derived scope. Procedure runtime effects allow
+routines under a separate source-derived scope. This includes the singleton
+and every protected operation when present. The singleton owns component
+initialization checks and each operation owns its body checks.
+Procedure runtime effects allow
 only the runtime operations resolved in that original unit; package input
 acquisition and authored package postcondition claims remain excluded. Their
 warning list permits the exact Image and `operator-reassociation` advisories

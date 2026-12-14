@@ -434,8 +434,10 @@ Run `20261213T223647-e51b206cfa2b` took 27,601.789 managed seconds. It
 started with no prior normal sessions or solver cache entries. The
 [report policy](protected-objects-report-capacity.md) covers ownership,
 initialization, ceiling, termination and retained calls. The driver and
-independent auditor reject missing or unproved required records even on
-a successful tool exit.
+independent auditor reject missing mandatory witnesses and unproved records
+even on a successful tool exit. Coverage of variable arithmetic sites relies
+on faithful generation by GNATprove. The independent audit also compares
+the reports with SARIF and summaries.
 
 The [integrated proof review](evidence/protected-objects-508-20261211/integration-review/integrated-proof-review-5cd946.md)
 traced the component readers, ordered acquisitions and automatic discharge

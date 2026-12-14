@@ -1373,10 +1373,11 @@ output site, ruling out invalid-input output; this semantic schema does not add
 another accepted native safety-record class. Path-check refinement preserves the
 exact normalized schema and context; declaration checks retain their shared
 refinement rules.
-Every emitted safety obligation must correspond to the appropriate range,
-length, index, overflow or nonzero-divisor channel and its scalar, Image, loop or
-String/path schema;
-report acceptance is not that correspondence proof.
+Each emitted value or bounds obligation must correspond to the appropriate
+range, length, index, overflow or nonzero-divisor channel and its scalar,
+Image, loop or String/path schema. The [protected-object proof](#library-level-protected-scalar-object)
+also covers the ceiling obligation for reachable acquisitions. Correspondence
+requires the source proof in addition to report acceptance.
 
 The length argument bounds each admitted String value by 4096 bytes.
 `Guarded.RangeObligation` decides its conservative uniform length bound using
@@ -1580,14 +1581,18 @@ requirements still apply. This records unused copy-back; it supplies no
 initialization or safety evidence. The producer and separate capacity charge
 are documented in the [procedure account](scalar-procedures-report-capacity.md).
 
-Every emitted application safety record must be a proved/info `VC_RANGE_CHECK`,
+Each value or bounds check in Main must be a proved/info `VC_RANGE_CHECK`,
 `VC_LENGTH_CHECK`, `VC_OVERFLOW_CHECK`, `VC_DIVISION_CHECK` or `VC_INDEX_CHECK`,
 with filename `main.adb`, the exact Main or declared local-subprogram entity,
 valid positive location, prover completion and no suppression or justification. Empty safety
 lists are permitted when checks were eliminated. Required coverage, progress
 and dependency fields remain checked; dependencies must identify approved
-entities and effect, postcondition or absence-of-runtime-error claims. No other
-safety class is accepted.
+entities and effect, postcondition or absence-of-runtime-error claims.
+The only additional safety class is `VC_CEILING_PRIORITY_PROTOCOL`.
+The [protected route](protected-objects-report-capacity.md) requires exactly
+one proved witness at the Main declaration for a retained reachable lock
+on the singleton and rejects a witness otherwise. The ALIs and Why work
+order establish the expected count independently of the proof records.
 
 All four policies permit finite lists of the exact `INEFFECTIVE` message
 `initialization of "NAME" has no effect`. The name must have the checked Ada
@@ -1652,7 +1657,10 @@ template and provenance restrictions in both auditors.
 
 For a bounded package application, the same audit additionally selects a
 package scope from the original specification/body. That scope owns the package
-root and every source-declared routine, including unused ones. Package procedures
+root, every source-declared routine and, when present, the protected object
+and all its operations. Unused routines still require coverage. The object
+owns component initialization checks in the specification. Each protected
+operation owns its checks in its original body span. Ordinary package procedures
 may reference the runtime operations resolved in that original unit; package
 acquisition and authored package postcondition claims remain excluded. Its
 warning list permits the exact source-owned Image and operator-reassociation
@@ -1809,11 +1817,13 @@ producer, provenance and immutable-workspace premises remain essential.
 
 ## Source identity and automatic program verification
 
-Admission reads the author's actual Ada/SPARK bytes. The compiler writes those
-same bytes into a fresh private workspace as `main.adb`, rereads them after
-writing, proof and compilation, and uses one generated project for both tools.
-The project selects Ada 2022 and assertion/overflow checking without adding
-application contracts, declarations or pragmas.
+Admission reads the author's actual Ada/SPARK bytes. The compiler writes
+`main.adb` and any selected package specification and body byte for byte
+into a fresh private workspace. It rereads the snapshots after writing,
+proof and compilation. One generated project selects Ada 2022 and
+assertion/overflow checking for both tools. For a protected object it also
+selects a [separate compiler-owned configuration file](trusted-boundary.md#library-level-protected-object-boundary)
+for Ravenscar and sequential elaboration. The author units remain unchanged.
 
 SPARK Static ghost transcripts record actual read/write byte observations,
 EOF/closure, exact command text and returned status. `Same_Source` and the

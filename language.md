@@ -2030,6 +2030,7 @@ The catalogue uses these construct identifiers:
 | `integer_array_iteration` | Forward/reverse iteration over constant Integer arrays, with immutable nonstatic elements, declared component entry bounds and existing guard/statement compositions. |
 | `scalar_function`, `scalar_function_call` | Closed scalar-result functions with Integer/Boolean and read-only named Integer-array inputs, block or actual expression bodies, earlier-only typed calls throughout permitted expressions and snapshot initializers, full declared results and unchanged caller frames. |
 | `bounded_library_packages` | One original package specification/body plus Main, initialized private scalar state, ordered scalar routines, qualified exports and complete unit/entity assurance. |
+| `library_level_protected_objects` | One library-level protected object with initialized private Integer or Boolean components, nonblocking procedures and read-only functions called by Main directly or through ordinary package procedures. |
 | `scalar_procedure`, `scalar_procedure_call` | Zero-/input-only or writable-mode procedures with closed local object frames, read-only named Integer-array inputs, leading scalar output initialization, earlier-only positional/named/mixed calls and nonaliasing range-checked copy-back. |
 | `procedure_runtime_effects` | Existing output expressions, validity queries and returning rejection in ordinary local/package procedure statements, composed through calls with fresh invalid-output and guaranteed-rejection summaries. |
 | `named_boolean_constant`, `named_boolean_variable`, `boolean_assignment`, `boolean_expression`, `boolean_comparison` | Initialized scalar Boolean objects, snapshot copies, assignment, logical expressions and Boolean equality/inequality under the visibility, evaluation and xor restrictions above; stored flags retain no scalar or String/input facts. |
@@ -2120,19 +2121,26 @@ Literal/static expressions and plain name output may have no Main safety checks.
 Runtime concatenation and constrained scalar initialization/assignment can emit
 range checks; copied dynamic-length assignments can emit length checks; scalar
 arithmetic can emit overflow checks, division/remainder can emit nonzero-divisor
-checks, and indexed array/String reads and writes can emit index checks. Every emitted application
-safety record must be a proved/info `VC_RANGE_CHECK`, `VC_LENGTH_CHECK`,
-`VC_OVERFLOW_CHECK`, `VC_DIVISION_CHECK` or `VC_INDEX_CHECK`, with complete coverage, approved dependencies and no
-suppression. Length checks require the fixed-bound argument; their absence through
+checks, and indexed array/String reads and writes can emit index checks. These
+checks use `VC_RANGE_CHECK`, `VC_LENGTH_CHECK`, `VC_OVERFLOW_CHECK`,
+`VC_DIVISION_CHECK` or `VC_INDEX_CHECK`. A protected application also
+requires exactly one Main-owned `VC_CEILING_PRIORITY_PROTOCOL` at the Main
+declaration if a retained acquisition is reachable from Main, and none
+otherwise. The witness names the selected package and object. All emitted
+safety records require proved/info status, complete coverage, approved
+dependencies and no suppression. The [report policy](docs/protected-objects-report-capacity.md)
+relies on faithful generation of variable arithmetic checks by GNATprove.
+Length checks require the fixed-bound argument; their absence through
 static elimination is no longer a prerequisite for supporting copies.
 
 Subprogram-bearing programs use GNATprove's `--no-inlining` analysis on the same
 author source. Each declared subprogram, including an unused one, is checked
 over its complete formal domain. Each application report must cover its source-declared entities exactly: Main and
 its local functions/procedures, and, in a package application, the selected package
-and all its declared routines. The original package specification and body are
-audited as well as Main; the same safety classes and
-discharge requirements apply to their records. Successful
+and all its declared routines. The package also owns the protected object
+and each of its operations, including unused ones. The original package
+specification and body are audited alongside Main. Only Main can own the
+ceiling check. Successful
 `SUBPROGRAM_TERMINATION` flow records establish the reported termination checks.
 Local dependencies may name only the identified subprograms' effect and
 absence-of-runtime-error claims; no authored function contract is introduced.
@@ -2140,7 +2148,7 @@ Each unit's runtime references are limited to its own resolved direct operations
 including checked unused procedures. Transitive procedure effects do not grant
 a caller extra runtime imports. Runtime implementation evidence is audited
 separately, including the required Put, Put_Line and First_Or_Default
-postcondition witnesses. No new safety-check class or author contract is added.
+postcondition witnesses. Authors supply no contracts.
 
 Expression-function assurance must additionally cover the pinned producer's
 actual logical definitions, defining equalities, original-source context and
