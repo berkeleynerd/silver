@@ -78,8 +78,22 @@ inductive Lines : List Bytes → List Line → Prop
   | nil : Lines [] []
   | cons {line row rest rows} : Separated space line row → Lines rest rows → Lines (line :: rest) (row :: rows)
 
+def octet (c : Char) : Bool := decide (0 < c.toNat ∧ c.toNat ≤ 255)
+
+def absolute : Bytes → Bool
+  | '/' :: _ | '"' :: '/' :: _ => true
+  | _ => false
+
+/-- Path bytes after the opening slash of an absolute D dependency are
+opaque. All other records, including ignored records, remain ASCII. -/
+def supportedBytes (row : Line) : Bool :=
+  row.all (fun w => w.all ascii) || match row with
+    | ['D'] :: file :: _ => absolute file
+    | _ => false
+
 structure Layout (cs : Bytes) (rows : List Line) : Prop where
-  standard : ∀ c ∈ cs, ascii c = true
+  standard : ∀ c ∈ cs, octet c = true
+  characters : ∀ row ∈ rows, supportedBytes row = true
   fields : ∃ physical, Separated lf cs physical ∧ Lines physical rows
 
 def lex (cs : Bytes) := (splitFields lf cs).map (splitFields space)

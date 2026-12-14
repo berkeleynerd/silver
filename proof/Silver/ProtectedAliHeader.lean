@@ -72,11 +72,12 @@ private theorem graph_visible (unit : Job) (doc : Document) :
     simp [instanceRow, visible, show word .graph ≠ word .dependency by decide]
 
 /-- Pointwise equal bytes including simultaneous EOF imply the two opened
-files compare equal. The predicate on every byte excludes NUL and non-ASCII.
+files compare equal. Every byte is nonzero. Only absolute D paths allow high bytes.
 The I/O premise supplies both zero error indicators and both zero close
 results. No matching file or EOF flag is supplied by the parser. -/
 def input (unit : Job) (final phaseOne : Bytes) : Option (List Line) :=
-  if final = phaseOne ∧ final.all ascii = true then some ((lex final).filter (visible unit)) else none
+  if final = phaseOne ∧ final.all octet = true ∧ (lex final).all supportedBytes = true then
+    some ((lex final).filter (visible unit)) else none
 
 theorem Emitted.input {final phaseOne} (printed : Emitted unit main doc final phaseOne) :
     Ali.input unit final phaseOne =
@@ -87,7 +88,10 @@ theorem Emitted.input {final phaseOne} (printed : Emitted unit main doc final ph
       show word .version ≠ word .graph by decide]
   have marker : visible unit endMarker = true := by
     simp [visible, endMarker, show word .graph ≠ word .dependency by decide]
-  rw [Ali.input, ite_eq_left ⟨printed.identical, List.all_eq_true.mpr layout.standard⟩]
+  have chars : (lex final).all supportedBytes = true := by
+    rw [layout.lex]
+    exact List.all_eq_true.mpr layout.characters
+  rw [Ali.input, ite_eq_left ⟨printed.identical, List.all_eq_true.mpr layout.standard, chars⟩]
   simp only [layout.lex, List.filter_append,
     hn.erase headerNote_ignored, gn.erase graphNote_ignored, header_visible, graph_visible,
     List.filter_cons, version, marker, List.filter_nil, List.append_assoc, List.cons_append, List.nil_append, ↓reduceIte]
