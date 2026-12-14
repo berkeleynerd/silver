@@ -475,6 +475,9 @@ assumptions. Tasks, waiting entries and scheduling remain separate work.
 
 ### Linux x86-64 after review #532
 
+The [independent delivery review](evidence/protected-objects-508-20261211/integration-review/delivery-review-532.md#independent-delivery-decision)
+accepted `81ed002d96` for publication. The owner decides the feature merge.
+
 The [complete compiler verification](evidence/protected-objects-508-20261211/integration-review/native-full-532.md)
 at `397e1cf5ee` covers the native inputs in `8ad2d8bbf8`. All 23,304
 checks across 82 units passed and all 30,122 SARIF objects matched. The

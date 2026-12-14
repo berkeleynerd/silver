@@ -1,5 +1,15 @@
 # Session memory
 
+## 2026-12-14 — Renewed protected-object delivery review
+
+The [owner's direction](#2026-12-14--resolve-the-protected-object-proof-review)
+covers repair and independent review through merge readiness. The
+[renewed Linux decision](evidence/protected-objects-508-20261211/integration-review/delivery-review-532.md#independent-delivery-decision)
+accepts the [response to #532](protected-objects.md#response-to-the-december-14-review)
+on [PR #513](https://github.com/berkeleynerd/silver/pull/513).
+The owner retains the merge decision. Keep #417 open until the verified
+feature reaches main. CLI memory was not updated.
+
 ## 2026-12-14 — Protected-object delivery independently accepted
 
 The owner directed continuation of [#417](https://github.com/berkeleynerd/silver/issues/417)

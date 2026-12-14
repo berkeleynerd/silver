@@ -224,3 +224,11 @@ complete audits. Both decisions remained conditional on the full suite.
 | --- | --- | ---: | ---: | ---: |
 | Regression dependencies | GPT-6.3 Astra Extra High | 255 | 9,120 | 1.72 |
 | Composed delivery | GPT-6.3 Astra Max | 211 | 6,590 | 2.84 |
+
+The same reviewers returned after regression finished. The
+[terminal regression check](delivery-review-532.md#terminal-regression-decision)
+took at least 74 seconds and accepted all 1,015 assignments including
+Singleton. The [terminal delivery review](delivery-review-532.md#independent-delivery-decision)
+took at least 65 seconds and accepted the integrated candidate. These
+intervals exclude the gap between the reviews. Separate follow-up token
+counts and prices were unavailable at closeout.

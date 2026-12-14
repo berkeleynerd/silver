@@ -39,7 +39,7 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Linux validation complete on PR #513 — one library-level protected object
+**Independently accepted on PR #513 — one library-level protected object
 [#417](https://github.com/berkeleynerd/silver/issues/417).** The owner authorized
 delivery of the full protected-object increment. Its four sub-issues are in
 [milestone 28](https://github.com/berkeleynerd/silver/milestone/28), in dependency order.

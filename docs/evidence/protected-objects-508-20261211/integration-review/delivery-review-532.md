@@ -124,3 +124,27 @@ The read-only terminal review on CPU 2 took at least 74 seconds from
 19:00:20 through 19:01:34 UTC. The assignment retained GPT-6.3 Astra
 Extra High. Exact live settings, tokens and cost for this follow-up
 were unavailable to the reviewer. No additional validation ran.
+
+### Independent delivery decision
+
+**Accepted for publication and renewed merge readiness.** The independent
+delivery reviewer examined
+[`81ed002d96`](https://github.com/berkeleynerd/silver/tree/81ed002d96c52bd37824a190fd6d38d608c6d70a)
+against `c83ebc8f48`. The six files added or changed since `caf74b7e72`
+contain documentation and evidence. Both complete audits still apply.
+
+The reviewer verified the assignment hash above, the build and test
+journals and logs, both wrapper hashes, both terminal successes and the
+982 plus 33 assignments. The reviewer accepted the independent regression
+and Singleton decisions and reproduced the 83-run cost accounting,
+including the 40 failed iterations. The receipt and driver claims retain
+the documented limits. No required correction remains for the one-object,
+single-caller scope of #417. The owner decides the merge. Keep #417 open
+until the verified delivery reaches main. Native macOS validation remains
+independent.
+
+The read-only terminal review on CPU 3 took at least 65 seconds from
+19:02:13 through 19:03:18 UTC on December 14. GPT-6.3 Astra Max was
+selected. Exact live variant, effort, token count, CPU time and cost for
+the follow-up were unavailable to the reviewer. The reviewer made no
+edits and launched no builds, proofs or tests.
