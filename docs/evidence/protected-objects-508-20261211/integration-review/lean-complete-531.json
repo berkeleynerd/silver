@@ -1,0 +1,65 @@
+{
+  "run": "20261213T222942-92c70b1129fb",
+  "revision": "006bd7af114ff5feadc709bc6dd4d4e1a5884c5d",
+  "baseline": "7f65cc4d1d9699cf536b3240c3fcaa0569174222",
+  "changes": [
+    "proof/Silver/ProtectedAli.lean",
+    "proof/Silver/ProtectedWhySource.lean",
+    "scripts/proof_provenance.py",
+    "src/silver_protected_report_evidence.adb"
+  ],
+  "additions": [],
+  "comparison": "006bd7af114ff5feadc709bc6dd4d4e1a5884c5d",
+  "start": "2026-12-13T22:29:52.067005+00:00",
+  "finish": "2026-12-13T22:30:45.223007+00:00",
+  "seconds": 53.155746876,
+  "host": "linux-x86_64",
+  "lean": "4.34.1",
+  "mode": "incremental",
+  "targets": [
+    "Silver.Audit"
+  ],
+  "cpu_affinity": [
+    4,
+    5,
+    6
+  ],
+  "workers": 3,
+  "threads": 3,
+  "memory_mb": 16384,
+  "phases": [
+    {
+      "phase": "build",
+      "started_at": "2026-12-13T22:29:59.769684+00:00",
+      "finished_at": "2026-12-13T22:30:18.912893+00:00",
+      "elapsed_seconds": 19.143,
+      "exit_code": 0
+    },
+    {
+      "phase": "audit",
+      "started_at": "2026-12-13T22:30:24.419514+00:00",
+      "finished_at": "2026-12-13T22:30:34.548636+00:00",
+      "elapsed_seconds": 10.129,
+      "exit_code": 0
+    }
+  ],
+  "modules": 2932,
+  "project_modules": 2932,
+  "declarations": 280676,
+  "axiom_audit": "passed",
+  "kernel_recheck": null,
+  "clean_build": false,
+  "inputs": 3044,
+  "workspace_files": 2934,
+  "artifacts": 17584,
+  "inputs_digest": "c40114dbddee8d2cedfd1419277ffa07206da0399c769d11337b3f399b71b2f1",
+  "tools": {
+    ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d"
+  },
+  "receipts": {
+    "events.jsonl": "fc09232a9cfccc806a7d74ef05191596f794c766b9a0456a5eb63ebd2c22b769",
+    "lean-evidence.json": "a6bde6c87e3a0cd0149eb462ae2261c576884c719c62d5c219f9914b619d1d44",
+    "lean-proof.log": "0fcd209f34fd49f90c66fdc6257299cc300c3ced7ad1e0265ed53fb81dc964e9"
+  }
+}

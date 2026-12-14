@@ -1,0 +1,324 @@
+{
+  "build": {
+    "command": [
+      "gprbuild",
+      "-P",
+      "../../../silver.gpr",
+      "-p",
+      "-j4",
+      "-XSILVER_HOST=linux-x86_64"
+    ],
+    "cpu_affinity_recorded": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "finish": "2026-12-13T22:23:29.432839+00:00",
+    "journal_sha256": "7b64f22e053708662b100a6a90c69e8caf9ec9b2d3f1a602e0fb8ff4f5f75b56",
+    "managed_seconds": 21.802227942,
+    "native_log_sha256": "f9cac629499ccd88df4693faf78a907c31da80c485b5fb28e70dbec3655447cf",
+    "native_tool_finish_utc": "2026-12-13T22:23:29.027763+00:00",
+    "native_tool_seconds": 1.294387742,
+    "native_tool_start_utc": "2026-12-13T22:23:27.733387+00:00",
+    "outcome": "success",
+    "preflight_seconds": 11.145119815,
+    "prepared_fingerprint": "3e7beb54768f061bd20498cf223f04830cfe772b682bd808288de7617fc63fbc",
+    "resource_reason": "",
+    "run": "20261213T222258-23c2cf07fa3e",
+    "start": "2026-12-13T22:23:07.630639+00:00",
+    "worker_allocation": {
+      "actual": 4,
+      "automatic": 4,
+      "requested": 4
+    },
+    "workers": 4
+  },
+  "claim_comparison": {
+    "focus": "3b5f1a1f4290ec50b0d79f8938044b8061220e93ed1175d40a1e9b1cee2e5211",
+    "new_no_premises": [
+      [
+        "Silver_Protected_Report_Evidence.Append",
+        "[{\"column\": 14, \"file\": \"silver_protected_report_evidence.adb\", \"line\": 46}]",
+        "CLAIM_AORTE"
+      ],
+      [
+        "Silver_Protected_Report_Evidence.End_Line",
+        "[{\"column\": 14, \"file\": \"silver_protected_report_evidence.adb\", \"line\": 347}]",
+        "CLAIM_AORTE"
+      ],
+      [
+        "Silver_Protected_Report_Evidence.Reset",
+        "[{\"column\": 14, \"file\": \"silver_protected_report_evidence.adb\", \"line\": 40}]",
+        "CLAIM_AORTE"
+      ],
+      [
+        "Silver_Protected_Report_Evidence.Scope_Event.Advance",
+        "[{\"column\": 17, \"file\": \"silver_protected_report_evidence.adb\", \"line\": 520}]",
+        "CLAIM_AORTE"
+      ]
+    ],
+    "original": "e3b30968e9422f79097911eb598501ea6542f110515c227307156e8e4817802c",
+    "retained_claims": 38,
+    "unchanged_premises": 203
+  },
+  "host": "linux-x86_64",
+  "inputs": {
+    "changed": {
+      "scripts/proof_provenance.py": "2f54e3bf2fc860036f3deca5590967b6ead1be750ba565d22b67b35ce7663d6b",
+      "src/silver_protected_report_evidence.adb": "a03e45e1506bf52781ffbc1fbc36e7014bbc643eb3df00d6eb40249f0f971f21"
+    },
+    "count": 2724,
+    "sha256": "5eb367d56f55a5b4f302b6e055e4d6e855531bf26247ced6efbe6aa7198aed93",
+    "tool_binaries_sha256": {
+      "alr": "2e2b8de009b793ad2aed10096e162649bbcc5b0711e3c21785ebe8a1261c5d64",
+      "alt-ergo": "b21825912f28802662caee0005e4ea761a5087ce8c21f4dae510ae21bcc34189",
+      "cvc5": "eb2f46a6bc5fb8a3c81b3387fecb0e68ef5ed1a0c0c5908557254ceb8091b232",
+      "gcc": "238f4adafcb1425c84da6519068fdfcf33e57e406fc793e2958a9238789900de",
+      "gnat2why": "343682de485bb151e1817615acebab5b185504efdf2b082f1647cd41a14241f1",
+      "gnatls": "cdd3e2c74ca7d1f1e395d25523c3e233b206a880e4064e822f8015044d1715e2",
+      "gnatprove": "544e6da2eedc24ce87d9200d44f61e8e789726466e81e68bf8935489d7f5323e",
+      "gnatwhy3": "7c8c302f65a98e66159f6514045f4c2634aab5c556eea0a7d6fd1f39dc35a368",
+      "gprbuild": "aff9fde5ca766d5497da9dec185cb8b96878206a0d02512aa5685e1e56d0a4d3",
+      "python": "81d98c05d0d5ac32bc02a56e9354e7826556f94fbb2df9d399083ef38dbd1068",
+      "why3server": "143e182d167d3e290c974770d0b84b5f59cf70bf331de5208a36bd650b386a80",
+      "z3": "44c00197fc576e02775a493dad255a20bb41fa5b4c47378a5f9d090cbc1a25c5"
+    },
+    "tracked": 156
+  },
+  "manual_review": [
+    "The prior source review covers the four full subtype domains and finite call-free bodies, including structural termination.",
+    "Confirm applicability of the reviewed caller contracts, producer premise dependencies and Lean source bindings.",
+    "Compare against the new complete audit and exercise the new normal-cache path under #531."
+  ],
+  "mode": "focused-unit",
+  "path_note": "The validation checkout prefix in absolute paths is shown as $WORKTREE.",
+  "policy": {
+    "classification": "final-policy",
+    "namespace": "focused/68de436393e706d3",
+    "options": [
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=error",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60",
+      "--memlimit=4000"
+    ],
+    "sha256": "68de436393e706d31c083c3f2376e7757854f5584e2ecdc964af0547cbd3d6de"
+  },
+  "proof": {
+    "command": [
+      "gnatprove",
+      "-P",
+      "../../../silver.gpr",
+      "--mode=all",
+      "--report=all",
+      "--warnings=error",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60",
+      "--memlimit=4000",
+      "-u",
+      "silver_protected_report_evidence.adb",
+      "-j",
+      "4",
+      "--memcached-server=file:$WORKTREE/.silver/linux-x86_64/compiler/obj/focused/68de436393e706d3/cache/ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329",
+      "-f",
+      "--subdirs=focused/68de436393e706d3",
+      "-XSILVER_HOST=linux-x86_64"
+    ],
+    "cpu_affinity_recorded": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "finish": "2026-12-13T22:25:20.872866+00:00",
+    "journal_sha256": "143496660ad5e20fe8f9dc5c40a3db7cee8b4f86886fc2a9911f0b0cac68991e",
+    "managed_seconds": 101.47509391,
+    "native_log_sha256": "f0c6fa4d803f82880b0842b4cdc34af61deebb6a54e18a2ae2eb45226548e25f",
+    "native_tool_finish_utc": "2026-12-13T22:25:20.432394+00:00",
+    "native_tool_seconds": 90.190472684,
+    "native_tool_start_utc": "2026-12-13T22:23:50.241921+00:00",
+    "outcome": "success",
+    "preflight_seconds": 10.288847667,
+    "prepared_fingerprint": "fb66f7f95b8f34ae6c6557feb0d611def5e71ab1add473ea8913fd4101cbbce8",
+    "resource_reason": "host's eight-CPU allocation shared with the four-worker Lean check",
+    "run": "20261213T222329-b92a7a1e28a1",
+    "start": "2026-12-13T22:23:39.412255+00:00",
+    "worker_allocation": {
+      "actual": 4,
+      "automatic": 4,
+      "requested": 4
+    },
+    "workers": 4
+  },
+  "revision": "006bd7af114ff5feadc709bc6dd4d4e1a5884c5d",
+  "selector_entry": {
+    "entities": 28,
+    "flow": 60,
+    "proof": 179,
+    "reports_sha256": {
+      "gnatprove.out": "fcc10d56742dc403a72a8bcac6289c216453359e516dd23a9fa7a1f6a17b3ed2",
+      "gnatprove.sarif": "a03191090e65eb494b92360e017e534ac1fb84e3bc3faa6988b7e32ef7a451d0",
+      "silver_protected_report_evidence.spark": "3b5f1a1f4290ec50b0d79f8938044b8061220e93ed1175d40a1e9b1cee2e5211"
+    },
+    "run": "20261213T222329-b92a7a1e28a1",
+    "selector": "silver_protected_report_evidence"
+  },
+  "task": "#530",
+  "unknown_from_managed_records": [
+    "Actual child process affinity or solver resource limits, wrapper stack, and focused cache/session reuse.",
+    "Build output hash at build completion and exact live model, effort, token or cost figures."
+  ],
+  "verified": {
+    "diagnostics": {
+      "advisory_sites": [
+        [
+          "silver_protected_report_evidence.adb",
+          19,
+          10,
+          "array-initialization"
+        ],
+        [
+          "silver_protected_report_evidence.ads",
+          70,
+          13,
+          "numeric-variant"
+        ],
+        [
+          "silver_protected_report_evidence.adb",
+          494,
+          30,
+          "operator-reassociation"
+        ],
+        [
+          "silver_protected_report_evidence.adb",
+          495,
+          35,
+          "operator-reassociation"
+        ],
+        [
+          "silver_protected_report_evidence.adb",
+          499,
+          35,
+          "operator-reassociation"
+        ]
+      ],
+      "contextual_only": 0,
+      "informational_notices": 6,
+      "reviewed_advisories": {
+        "array-initialization": 1,
+        "numeric-variant": 1,
+        "operator-reassociation": 3
+      },
+      "sarif_matched": 250
+    },
+    "owners": {
+      "Append": {
+        "flow": 1,
+        "proof": 2,
+        "rules": {
+          "GLOBAL_WRONG": 1,
+          "VC_INDEX_CHECK": 1,
+          "VC_RANGE_CHECK": 1
+        }
+      },
+      "Assess": {
+        "flow": 9,
+        "proof": 27,
+        "rules": {
+          "GLOBAL_WRONG": 1,
+          "UNINITIALIZED": 8,
+          "VC_INDEX_CHECK": 3,
+          "VC_LENGTH_CHECK": 2,
+          "VC_POSTCONDITION": 1,
+          "VC_PRECONDITION": 3,
+          "VC_RANGE_CHECK": 18
+        }
+      },
+      "End_Line": {
+        "flow": 1,
+        "proof": 0,
+        "rules": {
+          "GLOBAL_WRONG": 1
+        }
+      },
+      "Event": {
+        "flow": 5,
+        "proof": 11,
+        "rules": {
+          "ALIASING": 1,
+          "GLOBAL_WRONG": 1,
+          "UNINITIALIZED": 3,
+          "VC_INDEX_CHECK": 1,
+          "VC_OVERFLOW_CHECK": 3,
+          "VC_POSTCONDITION": 1,
+          "VC_RANGE_CHECK": 6
+        }
+      },
+      "Model_Byte": {
+        "flow": 1,
+        "proof": 1,
+        "rules": {
+          "GLOBAL_WRONG": 1,
+          "VC_POSTCONDITION": 1
+        }
+      },
+      "Read_Model": {
+        "flow": 4,
+        "proof": 9,
+        "rules": {
+          "UNINITIALIZED": 4,
+          "VC_PRECONDITION": 4,
+          "VC_RANGE_CHECK": 5
+        }
+      },
+      "Read_Unit": {
+        "flow": 9,
+        "proof": 7,
+        "rules": {
+          "UNINITIALIZED": 9,
+          "VC_PRECONDITION": 5,
+          "VC_RANGE_CHECK": 2
+        }
+      },
+      "Reset": {
+        "flow": 1,
+        "proof": 0,
+        "rules": {
+          "GLOBAL_WRONG": 1
+        }
+      },
+      "Scope_Event": {
+        "flow": 1,
+        "proof": 4,
+        "rules": {
+          "GLOBAL_WRONG": 1,
+          "VC_OVERFLOW_CHECK": 1,
+          "VC_POSTCONDITION": 1,
+          "VC_RANGE_CHECK": 2
+        }
+      },
+      "Scope_Event.Advance": {
+        "flow": 1,
+        "proof": 1,
+        "rules": {
+          "GLOBAL_WRONG": 1,
+          "VC_RANGE_CHECK": 1
+        }
+      }
+    },
+    "reported_dependency_claims": 42,
+    "sarif_end_utc": "2026-12-13T22:25:20Z",
+    "termination_rows": {
+      "SUBPROGRAM_TERMINATION": 13,
+      "VC_SUBPROGRAM_VARIANT": 1
+    }
+  },
+  "worktree": "$WORKTREE"
+}
