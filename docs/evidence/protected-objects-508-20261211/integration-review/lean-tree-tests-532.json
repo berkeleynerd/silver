@@ -1,0 +1,27 @@
+{
+  "run": "20261214T160624-bb11645d521c",
+  "host": "linux-x86_64",
+  "revision": "8418b68bba8629237396ded536d3d87a80acafd6",
+  "affinity": [
+    6
+  ],
+  "workers": 1,
+  "stack_kib": 65536,
+  "binaries": {
+    "silver": "472bd6ae053582e3d3325837e92e40499ad687983a5511557be86542ea837053",
+    "silver_image_adapter": "21cdfcdf6eafbd4e74e44bdc273a078adb4967cee56d43e20c484480a170543c"
+  },
+  "inputs": 3323,
+  "inputs_fingerprint": "c24a9ded9a84acc416b25a89ebde98378004ccd8c228b2ac7dcc3726cdbd6852",
+  "started": "2026-12-14T16:06:35.755079+00:00",
+  "finished": "2026-12-14T16:15:56.391762+00:00",
+  "managed_seconds": 560.585893419,
+  "test_seconds": 547.059,
+  "methods": 33,
+  "source": "affected",
+  "sha256": {
+    "run.log": "9ae623e1f7dc2d6c510a69da74e0329e355efe7a378c7848a96eaf86ba90d664",
+    "native.log": "abdaf9863c74a83f55f70c0f58e5f47eafb45a9606833b08e729e1fb5c07a1c2",
+    "events.jsonl": "ccfa718a56279ba7f7018b00b27d5640d640ceebff8a1dfaabae2e1f88f7e5c8"
+  }
+}

@@ -1,0 +1,454 @@
+{
+  "revision": "397e1cf5eee6f6b8c876713f1605822ae3e227d8",
+  "implementation": "8ad2d8bbf802be8ac3068aa454db48770ba59a32",
+  "comparison": "8418b68bba8629237396ded536d3d87a80acafd6",
+  "host": "linux-x86_64",
+  "build": "20261214T153430-3bf5cbf682d1",
+  "stack_kib": 65536,
+  "run": "20261214T155520-2461d6aa5d38",
+  "timing": {
+    "start_utc": "2026-12-14T15:55:30.433743+00:00",
+    "finish_utc": "2026-12-14T16:09:41.838192+00:00",
+    "managed_seconds": 851.35353505,
+    "phase_seconds": {
+      "preflight": 9.970459594,
+      "native-tool": 824.917573148,
+      "audit": 7.372451968
+    },
+    "workers": 6,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      7
+    ],
+    "allocation": {
+      "workers": {
+        "actual": 6,
+        "automatic": 6,
+        "requested": 6
+      }
+    },
+    "resource_reason": "host's eight-CPU allocation shared with protected receipt Lean and regression workers"
+  },
+  "initial_state": {
+    "sessions_present": false,
+    "cache_entries_present": true
+  },
+  "cache": ".silver/linux-x86_64/proof-cache/gnatprove/policy-68de436393e706d31c083c3f2376e7757854f5584e2ecdc964af0547cbd3d6de/ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329",
+  "audit_summary": {
+    "units": 82,
+    "entities": 1510,
+    "flow_checks": 2324,
+    "proof_checks": 20980,
+    "limitation_notes": 420,
+    "imported_entities": 18,
+    "trusted_math_notes": 6276,
+    "vendor_spec_entities": 62,
+    "array_initialization_advisories": 7,
+    "operator_reassociation_advisories": 43
+  },
+  "sarif_count": 30122,
+  "diagnostics": 6818,
+  "caller_only": [
+    [
+      "silver",
+      "silver.adb",
+      32,
+      14,
+      {
+        "arguments": [
+          "Failure"
+        ],
+        "text": "local subprogram {0} only analyzed in the context of calls [info-unrolling-inlining]"
+      }
+    ],
+    [
+      "silver_image_model",
+      "silver_image_model.adb",
+      117,
+      14,
+      {
+        "arguments": [
+          "End_Theory"
+        ],
+        "text": "local subprogram {0} only analyzed in the context of calls [info-unrolling-inlining]"
+      }
+    ],
+    [
+      "silver_image_model",
+      "silver_image_model.adb",
+      142,
+      14,
+      {
+        "arguments": [
+          "Structural"
+        ],
+        "text": "local subprogram {0} only analyzed in the context of calls [info-unrolling-inlining]"
+      }
+    ],
+    [
+      "silver_image_model",
+      "silver_image_model.adb",
+      24,
+      14,
+      {
+        "arguments": [
+          "Match_Byte"
+        ],
+        "text": "local subprogram {0} only analyzed in the context of calls [info-unrolling-inlining]"
+      }
+    ],
+    [
+      "silver_image_model",
+      "silver_image_model.adb",
+      89,
+      14,
+      {
+        "arguments": [
+          "End_String"
+        ],
+        "text": "local subprogram {0} only analyzed in the context of calls [info-unrolling-inlining]"
+      }
+    ]
+  ],
+  "why3_session_count": 35,
+  "why3_unproved_goals": [],
+  "report_hashes": {
+    "gnatprove.out": "9ae7c61961ec3e2547d2c3556e719200594a55e965fdf9da4a10142d74b4f46c",
+    "gnatprove.sarif": "9ae1196b496cb46f38c78c5a62e1d6f8295876115562ad39c5dcac2b9b726bb7",
+    "silver.spark": "e38205d01d0c31a4f50cfaf7c71435b9496f7fac7f333ba793b5707151d826da",
+    "silver_application_report_metadata.spark": "67032f401b491496da422d3b024a0e2b97043515ac6d40d1b7370109a4143141",
+    "silver_application_units.spark": "9e20c010e8b3aea9d739830e5a8e0aba99056fe16ea4376cb0975730ccd3c8b5",
+    "silver_arguments.spark": "fb61c282071a47b6edcbf2bfe6d8578b01976277ca89651b06c926637c157cc0",
+    "silver_array_bindings.spark": "00f85f13fa1eea1029e0b6de7265548174e3d7bd86fbc26859c5bc8afa4da698",
+    "silver_build.spark": "3d6634a2bc977716ebb75008e5731c1df8b5a8a95feff1d4cd8e7ea61bc76ec7",
+    "silver_catalogue.spark": "72dfc572f2bfdba42be10fcd0cd862ef4a5d6e43a8a28bf9ee6a83fb964862b3",
+    "silver_function_bindings.spark": "e714e9d7befcf6c8cf89b25cb3758ec796b48c273e934b2fc05d3b157b5111a6",
+    "silver_image_adapter.spark": "dfd8886afb72e45739eca23d125f624875c5117dbf8d356b1c00c65444b143ba",
+    "silver_image_config.spark": "5753feecbfa178e1062670d6f76c999bc150158d3c7585dae3f7121549005ba8",
+    "silver_image_files.spark": "db0aaedbb0956f83e20e7c4cac52a509805d06dff49ed9eb260b86f4bc2e90a1",
+    "silver_image_install.spark": "07e4e968e1da3616c76feb2da57ce2a2fc69f3360983e0576d1ca95a9a8a34f1",
+    "silver_image_libc.spark": "97d610980302cfab7f2279b27e65c8053c670b1525c8eb0e6cb8abfeade37db8",
+    "silver_image_model.spark": "cd62abe5d7ede89e66fcfaaf96fdceb3820c6ed53ebd25e588c5eea0deed5965",
+    "silver_image_model_templates.spark": "71b4a4c99366a61d3ed77d636329dadbbd7ae4b620ee3969e07a110924f0fccc",
+    "silver_image_runtime.spark": "2d889ee0cbd7b52c6ca5b0705df9957b06dd2f9d2b669fed7b77576980b349c6",
+    "silver_image_theory.spark": "94b8527ef935f2fbef45a056f39592356884c693ce366cd405fb469fc7cd669c",
+    "silver_integer_image.spark": "87d72b561c833110b90d446b3721cf3d44a7318a07ef01ccc05e4fb8273777b4",
+    "silver_integer_literals.spark": "3c56d20a5a59c1603efc51d94c235c03d20efb7b1cc1e1c330b971a29a5c1410",
+    "silver_io.spark": "1c40b239917bea85b8c0347133785acf5428c53be581b9c3b0755f64031910bd",
+    "silver_length_intervals.spark": "4471c0173b20250b45357370cef783b7cd2ccd7f039b11fcb6394df25bccfa5a",
+    "silver_libc.spark": "00d8a977feb8f9593ad08d4a15d7bc6dc539dc2da3b529778de54d375f809a25",
+    "silver_libraries.spark": "1e5def2aca1fea864de4a93ef6645fd74ea7730acda5a652b28fc08e040b1129",
+    "silver_library_reports.spark": "24c99413ee920a652889a0592e9b2d00581efafce72ba92a2bbeb8d5e4b21fde",
+    "silver_library_sources.spark": "de7ad52335c83247f9ac2299d050f32d0ac178994ae9418beef3da94f18ac87d",
+    "silver_names.spark": "d0002db59e7ca9818a10c7867d8f7a23a30d3a736c61eb92fd8574d254512279",
+    "silver_numbers.spark": "fa6b9f536fd5c7503f3a7a16e7de11a60fb509749b82161f2e4f71e05e25e54d",
+    "silver_output_lexical.spark": "0765459841af0b1dd1d6dedd2afdff5ce30ff150dd2f49ba4eeb02961b313c69",
+    "silver_output_libc.spark": "b2c04836f4c976bef0f7e781df55a0633d29e7ac4b4bb1ff14f297900a4f2ae7",
+    "silver_output_profile.spark": "04f5212537208d225b3203ebcbe0eddbad0a1af7cd19336522058c0fd7bf561a",
+    "silver_package_bindings.spark": "4b43c26c0bd68bf34cf492fad06b3d58831447a0f859b48804d9f4d8085fc7de",
+    "silver_path_facts.spark": "ae8cf2f7a24966430a5ad64c323fb34d9ef03e3ad358c22581b9dcb2395c44ae",
+    "silver_platform.spark": "bbacc1338aaf6434e883558462f24aa21a22dd1ef3a75390feebbe4400387cef",
+    "silver_procedure_bindings.spark": "983fb013929358f62d869d01fc4a7b00524b80fc5de3498a4a03bc4664c62c38",
+    "silver_process_runtime.spark": "29209fab76a84f09c22c872ce9f6ae8d64946a23a40786875fd42b12958103f9",
+    "silver_profile.spark": "da49707e93165a50290ac6dba71172adce1ed73a7cf4a523dc8685e9ee68fc9b",
+    "silver_protected_report_evidence.spark": "d3ac42cb0e7ee06e77dd61a413eb2e555a0674ec59f02a1e1890c093c73be4c7",
+    "silver_report_observation_assembly.spark": "53469e5fa58844750776dacd38c0d52d0dc3301a93adafc07d94fa127d5430db",
+    "silver_report_observation_composition.spark": "0a7535d6ffa3cea31d8ddc21c666c7c6ba57e6bcac38a6259e34cd9627cfa97f",
+    "silver_report_observation_items.spark": "2013dcf99ba1bd75cdc461ed47fd70afc8efc7dc0afe17d84429b47cfc1c2661",
+    "silver_report_observation_traversal.spark": "ece6d01d38fb6f30f882a9743381c727b80e40f77402540c209a33ee61429398",
+    "silver_report_observation_windows.spark": "1357a1c177bf4ee45344eefeab24b7b9adadc61aa337d786eefee7c693fa7b9b",
+    "silver_report_observations.spark": "3c44d8f917266328b5fc036d7f8ead81841360af0d2ab5fa51d375bcbf53d203",
+    "silver_report_projection.spark": "e7095c206b710e98493dc49ea9606127bbebf387f0c089bc477417bb2b9d1cd0",
+    "silver_report_projection_audit.spark": "32b51b4a02f52c081b1977db0160ed8805d0e80d320599419c79d6cca53d9c4b",
+    "silver_report_projection_bridge.spark": "d17a65445b670687f95b985b7755d658496406dd409f62ddcc50bd60aeb3008a",
+    "silver_report_projection_composition.spark": "ef24522281afab6da037a902ba7b999c0d8200e842d8994ec72a2b3ed1cd05a8",
+    "silver_report_projection_container_mapping.spark": "b231fd775c0b14d8c030b60cad97c11e3ade959131d8ca55381cb0a2d5999662",
+    "silver_report_projection_continuations.spark": "cdb8b243e97966bcca906e27d476412f03ed0a53e40a82d544660306cd21cce4",
+    "silver_report_projection_emissions.spark": "568e5c1a9fa36895a4c922c494a6c53735b0852143bfcac8fb4a23698aa7b523",
+    "silver_report_projection_entry.spark": "3511b92147cd818b348380d3119f43f670f7ffcf178facc1c79f4e9447b998b9",
+    "silver_report_projection_item_mapping.spark": "a7d0c738e37689e799227b33811e75c935c9d73ccd32e7c8bb20210f6df97a11",
+    "silver_report_projection_keys.spark": "1cb4dfe86c681f1c9fde93be871b9997d1d13ef054bf01055d8e5c4bfa2db5b5",
+    "silver_report_projection_lists.spark": "7d7cc49d47a72ccd91e4809d2dfc11c3ec90465ab16ee9d702ccb284be935c08",
+    "silver_report_projection_mapping.spark": "76dd19d0a83aadc9af42bfad69803f2164f4cc5a73a4ecbf2b211ad48306a1a6",
+    "silver_report_projection_member_bounds.spark": "43a87e94468537aa725e08a8b894251ee7b84cb8105097aa80a5481fb14f43aa",
+    "silver_report_projection_member_mapping.spark": "55e60d5c987b044d24e04b63052e1a12e1ebc6ac8730b049fca7749a11077623",
+    "silver_report_projection_member_steps.spark": "9710fd76d59ab16281443b8c45145ae82efbee547b73a4820c4e564252064170",
+    "silver_report_projection_members.spark": "08bdaf2c89a5636312f14ce68abd663246ac3edc3563eec622555a916a6446b6",
+    "silver_report_projection_model.spark": "aaa41ac3ed75204a95e592df000d977bee1fcf4bd49f0340d126351dfa3cc1bc",
+    "silver_report_projection_nonobjects.spark": "28ba9332789f1d5662a1f7a6413f3ec0818d32fe7fdad638e816291f3c7e2cae",
+    "silver_report_projection_observations.spark": "69a8a6c55b0203c0d5ab11eb4fa335718112aaec0b0712ac9d9243921351f40d",
+    "silver_report_projection_parents.spark": "e597e6dd5d3aa1b1d16af61a52022266f5e3559e149adb87b91695d927cc9566",
+    "silver_report_projection_records.spark": "edcc404c68c53e5c9581e5ca4ace96ac20264cf8be3e3326fe4bc04e05ccc9aa",
+    "silver_report_projection_representation.spark": "ae02ac3bb19f71d3f737d3577245f5b8f8a1f893b8c8177221e7061adf2bc652",
+    "silver_report_projection_roots.spark": "638da1e7db231d414826252c0315212f34c028aa0184b51a5f1237032bd506aa",
+    "silver_report_projection_separators.spark": "7a049c2390deab7a66ac4cf372bda5348325c8ea84f489552ad9100b121c829e",
+    "silver_report_projection_spans.spark": "099db3149d176a9ffb69b87a460e1523e5ef447f02b442b84d104b0877dc864c",
+    "silver_report_projection_structure.spark": "76caa68bc7a20aead85241b24dd383ba01a248dc4ff3f10d09245c390d9988d7",
+    "silver_report_projection_syntax.spark": "a11b21b0ffe2a57223eb84665e02e68be8a4887f4a65c78884697f71f39b633b",
+    "silver_report_projection_tokens.spark": "c2ab68af87964d961fc3d010fc60b9fb3b8f5bdc12b3d666e7296002d15fff77",
+    "silver_report_projection_types.spark": "7434b4b9fd3c93e7257f7f4380f90e5bc7ac3cb742a1c39e8517439b46e94a18",
+    "silver_report_projection_value_mapping.spark": "8db90dbd78d98ed9db8885b96c1298060a235c62ca5b1c72a826ba38a021ae8c",
+    "silver_report_projection_values.spark": "8c45ce846ba7c6e917a665e89b102e076a22a85b15914bc1cb4ad65270dd4821",
+    "silver_report_projection_windows.spark": "0e1ab9ae6b0eee23d645bec2d73846a39cb914889ecccadd2fcb7efa1b486d7e",
+    "silver_report_reader.spark": "75e1cd41b0c4c39b9c895464206e394efee73aa95657944c1cf405e55c3ec4d5",
+    "silver_report_storage.spark": "faee662b334dcd5f0a526ca9ae9bc75f065c3e3a09ec3a10fb4598f397c11429",
+    "silver_reports.spark": "7245b7056a2ddac7c5bf0d09892ec166b75ae8a78b94c53ff36d89062da4905a",
+    "silver_runtime.spark": "cd14d7456152489aa0bd5ddd06d495fc764e9068c644e772cf2cb7e7c7b0803d",
+    "silver_scalar_expressions.spark": "7867a121d1f87308dfa29f50d3c3bc7eab00f54bbe63dd22f1c275c7994be6dd",
+    "silver_scalar_literals.spark": "19fd6af63e10db2b3aa5d07a15b54b69f1a910a5eed60b3ec54af72c5fcadbf6",
+    "silver_scalars.spark": "ed6f74e478c531dd080df77014fed9a8169be24741ef98e2c039fcdb9d2dde30",
+    "proof-inputs.json": "0079ab3dd8ac6c3b4628d6cd95be71df434b025cd7102e119698911480daafa1",
+    "proof-provenance.json": "b40cb2fa3490add55ef64ce5aaba141c05efc5be0e00b58e813792862632abd8"
+  },
+  "live_vs_retained": {},
+  "sarif_deltas": {
+    "checks": {},
+    "diagnostics": {}
+  },
+  "inputs": 2726,
+  "tracked": 156,
+  "tools": {
+    "alt-ergo": "b21825912f28802662caee0005e4ea761a5087ce8c21f4dae510ae21bcc34189",
+    "cvc5": "eb2f46a6bc5fb8a3c81b3387fecb0e68ef5ed1a0c0c5908557254ceb8091b232",
+    "gcc": "238f4adafcb1425c84da6519068fdfcf33e57e406fc793e2958a9238789900de",
+    "gnat2why": "343682de485bb151e1817615acebab5b185504efdf2b082f1647cd41a14241f1",
+    "gnatls": "cdd3e2c74ca7d1f1e395d25523c3e233b206a880e4064e822f8015044d1715e2",
+    "gnatprove": "544e6da2eedc24ce87d9200d44f61e8e789726466e81e68bf8935489d7f5323e",
+    "gnatwhy3": "7c8c302f65a98e66159f6514045f4c2634aab5c556eea0a7d6fd1f39dc35a368",
+    "gprbuild": "aff9fde5ca766d5497da9dec185cb8b96878206a0d02512aa5685e1e56d0a4d3",
+    "python": "81d98c05d0d5ac32bc02a56e9354e7826556f94fbb2df9d399083ef38dbd1068",
+    "why3server": "143e182d167d3e290c974770d0b84b5f59cf70bf331de5208a36bd650b386a80",
+    "z3": "44c00197fc576e02775a493dad255a20bb41fa5b4c47378a5f9d090cbc1a25c5",
+    "alr": "2e2b8de009b793ad2aed10096e162649bbcc5b0711e3c21785ebe8a1261c5d64"
+  },
+  "cache_seed": {
+    "directory": ".silver/linux-x86_64/proof-cache/gnatprove/policy-68de436393e706d31c083c3f2376e7757854f5584e2ecdc964af0547cbd3d6de/ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329",
+    "origin_run": "20261213T223647-e51b206cfa2b",
+    "entries": 162963,
+    "temporary_files_skipped": 135,
+    "sha256_manifest": "44aa24691fe8b44e2e47121d0daad01156834e783986b30bc17e61a3c85a1ab1",
+    "input_delta": [
+      ".silver/linux-x86_64/generated/silver_build.ads",
+      ".silver/linux-x86_64/generated/silver_image_config.ads",
+      ".tools/linux-x86_64/alire/settings/indexes/community/repo/index/ad/adalang_analyzer/adalang_analyzer-1.20.1.toml",
+      ".tools/linux-x86_64/alire/settings/indexes/community/repo/index/ra/rabbitmq/rabbitmq-0.4.0.toml",
+      ".tools/linux-x86_64/alire/settings/settings.toml",
+      "scripts/check_evidence.py",
+      "src/silver_catalogue.adb",
+      "src/silver_protected_report_evidence.adb"
+    ],
+    "policy": [
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=error",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60",
+      "--memlimit=4000"
+    ],
+    "session_files_copied": 0,
+    "reports_copied": 0,
+    "shared_inodes": 0,
+    "seconds": 127.3783950805664
+  },
+  "input_delta": {
+    ".silver/linux-x86_64/generated/silver_build.ads": [
+      "80001272a828c78049c1cf2669c21e743f73b32f5db024b3160242f0919786db",
+      "ee20c0d7c0955d975312bffcb29874ff79304bdfdb8a0d7c789257a2f310effb"
+    ],
+    ".silver/linux-x86_64/generated/silver_image_config.ads": [
+      "34b95245ee46d6b0d04ba6098807805946bc470ef42e40ca9d6ab447b5616d10",
+      "981b1bf1786f7564ebaceb1cb6312befe1ff5c30a52c46f52e4bda031ab908b4"
+    ],
+    ".tools/linux-x86_64/alire/settings/indexes/community/repo/index/ad/adalang_analyzer/adalang_analyzer-1.20.1.toml": [
+      null,
+      "8195b6d0fd139d3332f49aabb0186efb109e076679cd9a24b17ee59b907f8107"
+    ],
+    ".tools/linux-x86_64/alire/settings/indexes/community/repo/index/ra/rabbitmq/rabbitmq-0.4.0.toml": [
+      null,
+      "e74ef65827ae462a78e949a05c9d3da1b451c05280dd01748e9bfed8c2f1720b"
+    ],
+    ".tools/linux-x86_64/alire/settings/settings.toml": [
+      "c28187c9f2db1703edd9eb83cd0d216fb3628747c9d10ee356c9978eba298e54",
+      "a6aa01b06aab561ab6c5a19284e2c1701b6a51a834ff230814cfe1618a7d252e"
+    ],
+    "scripts/check_evidence.py": [
+      "75eb9e3f782a0cfdd4e2140d5c53933b75207065434afaabbffc38851fc864be",
+      "b3ae60363d0b4fc258c7aed52062ee09b8266c34174d4526c898678914d017b7"
+    ],
+    "src/silver_catalogue.adb": [
+      "397112b701baaf9cd58075f2020e56be020ef98fe4162e6df1c715e943b23254",
+      "efcf2cec67f185a64159b87dfd8279c6790a4c231d561d4afa8a99397d41da5b"
+    ],
+    "src/silver_protected_report_evidence.adb": [
+      "a03e45e1506bf52781ffbc1fbc36e7014bbc643eb3df00d6eb40249f0f971f21",
+      "b056f7d419189fec0ca84b570b9bbe08559393075fe51e7235c2c6bdc5459ac5"
+    ]
+  },
+  "solver": {
+    "groups": 66376,
+    "statuses": [
+      [
+        "CVC5",
+        "Failure (interrupted)",
+        13
+      ],
+      [
+        "CVC5",
+        "High failure (signaled)",
+        2884
+      ],
+      [
+        "CVC5",
+        "Timeout",
+        1
+      ],
+      [
+        "CVC5",
+        "Unknown (unknown + incomplete)",
+        135
+      ],
+      [
+        "CVC5",
+        "Valid",
+        55560
+      ],
+      [
+        "Trivial",
+        "Valid",
+        7783
+      ],
+      [
+        "Z3",
+        "Failure (interrupted)",
+        175
+      ],
+      [
+        "Z3",
+        "High failure (signaled)",
+        1962
+      ],
+      [
+        "Z3",
+        "Out of memory",
+        2
+      ],
+      [
+        "Z3",
+        "Timeout",
+        5
+      ],
+      [
+        "Z3",
+        "Valid",
+        56449
+      ],
+      [
+        "altergo",
+        "Failure (interrupted)",
+        585
+      ],
+      [
+        "altergo",
+        "High failure (signaled)",
+        7754
+      ],
+      [
+        "altergo",
+        "Timeout",
+        29
+      ],
+      [
+        "altergo",
+        "Valid",
+        50225
+      ]
+    ],
+    "unanswered": [],
+    "over_200_seconds": [
+      [
+        [
+          "silver_output_profile",
+          "proof",
+          "VC_POSTCONDITION",
+          "silver_output_profile.adb",
+          4344,
+          27,
+          "Silver_Output_Profile.Read_Declarations"
+        ],
+        0,
+        "altergo",
+        "Valid",
+        203.076,
+        2091199,
+        [
+          "altergo"
+        ]
+      ],
+      [
+        [
+          "silver_output_profile",
+          "proof",
+          "VC_ASSERT",
+          "silver_output_profile.adb",
+          10499,
+          16,
+          "Silver_Output_Profile.Package_Signature_At"
+        ],
+        2,
+        "CVC5",
+        "Valid",
+        205.642,
+        174283,
+        [
+          "CVC5"
+        ]
+      ]
+    ],
+    "time_meaning": "Reported proof attempts can reflect cached results. Signaled, interrupted, missing, zero and <=1 microsecond fields are excluded as timings."
+  },
+  "prior": "20261213T223647-e51b206cfa2b",
+  "raw_location_changes": {
+    "checks": 123,
+    "entities": 8,
+    "claims": 17,
+    "diagnostics": 4
+  },
+  "normalized_difference": {},
+  "receipts": {
+    "events.jsonl": "fb60f0f412d147922578235b89cf02854f410efed5a3d3929677fbb7611b727c",
+    "native.log": "b9883e61636b9e17816a7aa198415561bf5ef90eff46a0d8c7b50400eb53b223",
+    "proof-provenance.json": "b40cb2fa3490add55ef64ce5aaba141c05efc5be0e00b58e813792862632abd8",
+    "proof-inputs.json": "0079ab3dd8ac6c3b4628d6cd95be71df434b025cd7102e119698911480daafa1",
+    "full-20261214T155520-2461d6aa5d38.json": "0497f77398cb512d190084d71d111277d1495de947636ed19bf9d9897c805d0d"
+  },
+  "focused": [
+    {
+      "run": "20261214T152008-7514cfac7d17",
+      "flow": 9,
+      "proof": 7,
+      "additional_diagnostics": 10,
+      "check_deltas": {}
+    },
+    {
+      "run": "20261214T152734-549bec0b3055",
+      "flow": 6,
+      "proof": 27,
+      "additional_diagnostics": 0,
+      "check_deltas": {}
+    },
+    {
+      "run": "20261213T140456-56a1ac929c99",
+      "flow": 2,
+      "proof": 14,
+      "additional_diagnostics": 46,
+      "check_deltas": {}
+    }
+  ]
+}

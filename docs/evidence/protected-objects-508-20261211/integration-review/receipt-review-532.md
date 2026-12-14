@@ -63,3 +63,20 @@ the committed snapshot and the build workspace. The module inventory
 equals the prior complete inventory plus 32 new modules. Every changed
 input matches the Git delta from `006bd7af11`. The input and artifact
 comparisons are independent of the count of Lake jobs.
+
+## Regression inputs affected by the final Lean changes
+
+The separate full regression checkout at `397e1cf5ee` has the same
+compiler, scripts, samples, catalogue and test files. Its Lean source tree
+predates the final reader and gate changes. Two test modules scan that
+tree, including the platform fixture that copies the project sources.
+The lead therefore ran both entire modules again at `8418b68bba`.
+
+[Linux run `20261214T160624-bb11645d521c`](lean-tree-tests-532.json)
+passed all 33 methods selected by `-k test_lean_source. -k test_platforms.`.
+The runner used CPU 6 and a 64 MiB stack. The tests ran without mount
+privileges in private storage at `/tmp`, with fixture Git discovery checked
+before launch. The lead verified all 3,323 recorded input hashes and the
+unchanged compiler and image adapter hashes before and after the run.
+These are replacement results for the same 33 methods in the full
+inventory. They do not increase the number of distinct methods.

@@ -404,8 +404,12 @@ applicable checks. The shared delivery decision belongs to
 `e6743ccba0`. Its findings reopen the delivery decision. The earlier Linux
 results below identify the inputs reviewed at that time. The
 [renewed proof review and complete Lean check](evidence/protected-objects-508-20261211/integration-review/receipt-review-532.md)
-cover the repaired implementation at `8ad2d8bbf8`. The compiler evidence
-and regression suite require separate validation.
+cover the repaired implementation at `8ad2d8bbf8`. The
+[complete Linux compiler audit](evidence/protected-objects-508-20261211/integration-review/native-full-532.md)
+covers the matching native inputs. The
+[report and language review](evidence/protected-objects-508-20261211/integration-review/controls-review-532.md)
+checks the rejection controls, names and installation paths. Full regression
+and final delivery review remain separate.
 
 | Finding | Decision and scope |
 | --- | --- |
@@ -419,7 +423,7 @@ and regression suite require separate validation.
 | L7 | In the earlier full run CVC5 alone proved the assertion at `silver_output_profile.adb:10499:16` in 205.642 s and Alt-Ergo alone proved the postcondition at `4344:27` in 203.076 s (203.054 s in the raw attempt). The option was `--timeout=60`. Older measurements found a 241 CPU-second guard. That guard was not measured in this run. [#373](https://github.com/berkeleynerd/silver/issues/373) tracks headroom. |
 | L8 | The previous complete Lean audit used incremental objects and a fresh axiom audit. It gives no clean-build or separate kernel-replay result. |
 | L9 | The prior 984 methods comprised 815 retained and 169 refreshed results. An earlier 16 MiB stack overflow prompted the 64 MiB Linux validation setting. The new wrapper captures stack limits and executable hashes. [#541](https://github.com/berkeleynerd/silver/issues/541) tracks recording these in the managed journal. |
-| L10 | [#537](https://github.com/berkeleynerd/silver/issues/537) adds negative controls and distinguishes genuine absence from dangling or unreadable work orders. Check separately for five earlier caller-only notices, `Failure` in `silver.adb` and `Match_Byte`, `End_String`, `End_Theory`, `Structural` in `silver_image_model.adb`. [#435](https://github.com/berkeleynerd/silver/issues/435) tracks automatic detection. |
+| L10 | [#537](https://github.com/berkeleynerd/silver/issues/537) adds negative controls and distinguishes genuine absence from dangling or unreadable work orders. The full audit retained five caller-only notices, `Failure` in `silver.adb` and `Match_Byte`, `End_String`, `End_Theory`, `Structural` in `silver_image_model.adb`. [#435](https://github.com/berkeleynerd/silver/issues/435) tracks automatic detection. |
 | L11 | [#538](evidence/protected-objects-508-20261211/integration-review/utf8-roots-538.md) reproduces the rejection under a non-ASCII installation root. The two readers preserve opaque bytes on absolute dependency rows while checking the package specification separately. |
 | L12 | The [Oracle](../oracle.md) limits pragmas in author source. The compiler owns the separate configuration, used with identical author bytes for proof and build. This is the documented implementation reading. It records no additional owner quotation, waiver or Oracle amendment. |
 | L13 | [#539](https://github.com/berkeleynerd/silver/issues/539) documents and tests restrictions on repeating the enclosing package name. |
@@ -434,7 +438,7 @@ and regression suite require separate validation.
 | I9 | Stopped attempts carry placeholder times. Use completed solver answers for timing and the recorded command and policy for the memory limit. |
 | I10 | Ordinary protected-metadata fields have default values. No separate machine-checked historical equivalence is claimed. |
 | I11 | The [language rules](../language.md#library-level-protected-scalar-object) describe visible earlier constants, hiding by members and name sharing between body state and cells. |
-| I12 | Four array frame postconditions omit `Direct_Callees`. The report policy requires the actual direct-callee set. A missing required edge rejects the report. |
+| I12 | Four array frame postconditions omit `Direct_Callees`. Every retained package edge must occur in the source direct-callee set. The producer may eliminate written calls. |
 
 ## Boundaries of this increment
 
