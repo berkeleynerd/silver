@@ -12,8 +12,10 @@ from collections import Counter
 from collections.abc import Mapping
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import stat
 import sys
 
 if __package__:
@@ -469,6 +471,27 @@ def protected_inventory(package_name: str, package_inventory: dict, main_invento
                 integer_initializer_sites=set(initializers))
 
 
+def read_main_work_order(path: Path) -> dict | None:
+    """Read a present work order and distinguish it from a genuinely absent one."""
+    try:
+        path.lstat()
+    except FileNotFoundError:
+        return None
+    except OSError as error:
+        raise EvidenceError(f"application: cannot inspect Main proof work order: {path}") from error
+
+    try:
+        with open(path, encoding="utf-8", opener=lambda name, flags: os.open(name, flags | os.O_NONBLOCK)) as stream:
+            require(stat.S_ISREG(os.fstat(stream.fileno()).st_mode),
+                    f"application: Main proof work order is not a regular file: {path}")
+            tree = json.load(stream)
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+        raise EvidenceError(f"application: cannot read Main proof work order: {path}") from error
+    require(isinstance(tree, dict) and isinstance(tree.get("theory_declarations"), list),
+            "application: malformed Main proof work order")
+    return tree
+
+
 def protected_call_evidence(report_dir: Path, package: str, package_stem: str, protected: dict,
                             main_inventory: dict, main_runtime: dict, package_runtime: dict) -> tuple[bool, str]:
     """Recover the per-target locking closure and producer version from the two units."""
@@ -587,12 +610,9 @@ def protected_call_evidence(report_dir: Path, package: str, package_stem: str, p
     # This work order is the input to gnatwhy3. An external call in an
     # eliminated branch can lack every Main .spark dependency while retaining
     # both a phase-one locking row and the Main work order's check annotation.
-    model = report_dir / "main.gnat-json"
+    tree = read_main_work_order(report_dir / "main.gnat-json")
     sites = []
-    if model.is_file():
-        tree = read_json(model)
-        require(isinstance(tree, dict) and isinstance(tree.get("theory_declarations"), list),
-                "application: malformed Main proof work order")
+    if tree is not None:
         def tagged(node, tag, length):
             return isinstance(node, list) and len(node) >= length and node[0] == tag
 
