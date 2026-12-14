@@ -40,7 +40,7 @@ theorem target_rows (names : Identities u) (sizes : Capacities u) {seen rest : L
     rw [List.length_cons] at total
     have room : seen.length < count := by omega
     rw [List.map_cons, List.foldlM_cons, direct_target ge room fresh (sites _ (.head _))
-      (permittedTargets _ (.head _)) (names.resolve sizes (active (.head _)))]
+      (permittedTargets _ (.head _)) (resolve_active names sizes (active (.head _)))]
     simp only [Option.bind_eq_bind, Option.bind_some]
     have next : 4 ≤ increment field := Nat.le_trans ge (increment_mono field)
     have distinct : ((seen ++ [t]) ++ rest).Nodup := by
@@ -84,7 +84,7 @@ theorem lock_row (names : Identities u) (sizes : Capacities u) (h : d.phase = .g
   have mark : consume u m (atField ownerData .locking 4) target = some (atField (locked d who) .locking 5) := by
     change ((resolver.run u (capture target)).bind (fun t => lockTarget.run e p (.caller who) t)) = _
     have resolved : resolver.run u (capture target) = some (.caller (.routine id)) :=
-      (resolve_capture u target).trans (names.resolve sizes active)
+      resolve_active names sizes active
     rw [resolved, Option.bind_some]
     change (if 5 = 5 ∧ holds u.analysis.packageInfo (.routine id) = true ∧ sourceTest.run u who id = true then
       some (atField (locked d who) .locking 5) else none) = _

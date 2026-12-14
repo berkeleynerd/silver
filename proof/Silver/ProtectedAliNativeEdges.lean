@@ -19,7 +19,7 @@ def resolveItem : Expr (Option Symbol) :=
 def readOwner : Command :=
   let owner := put (driver_chars% "State.Owner") (fun p v => {p with data.owner := v}) resolveItem
   let belongs := check ⟨driver_chars% "Is_Owner (State.Owner, Main, Info, Main_Functions, Main_Procedures)",
-    fun e p => p.data.owner.any (ownerTest.run e.unit e.main)⟩
+    fun e p => p.data.owner.any (fun s => ownerTest.run e.unit e.main (code s))⟩
   let fresh := requireAlso ⟨driver_chars% "not State.Seen_Owners (State.Owner)",
     fun _ p => p.data.owner.any (fun s => decide (s ∉ p.data.seen))⟩
   let record := update (driver_chars% "State.Seen_Owners (State.Owner)")

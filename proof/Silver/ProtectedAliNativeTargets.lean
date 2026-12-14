@@ -59,10 +59,10 @@ def directCursor (d : Data) (s : Symbol) (seen : List Symbol) (count field : Nat
 theorem owner_direct (names : Identities u) (sizes : Capacities u) (owner : s ∈ owners u m)
     (fresh : s ∉ d.seen) :
     consume u m (atField d .direct 2) (externalName u s) = some (atField (disclosed d s) .direct 3) := by
-  have resolve := names.resolve sizes (owner_active owner)
-  have valid := (owner_iff _ _ _).mpr owner
+  have resolve := resolve_active names sizes (owner_active owner)
+  have valid := owner_pass owner
   change readOwner.run ⟨u, m, capture (externalName u s)⟩ (atField d .direct 3) = _
-  simp only [readOwner, seqLine, seqAt, put, resolveItem, resolve_capture, resolve, check,
+  simp only [readOwner, seqLine, seqAt, put, resolveItem, resolve, check,
     Option.bind_some, Option.any_some, valid, ↓reduceIte, branch, arm, Fragment.wrap,
     isKind, atField, decide_true, requireAlso, fresh]
   rfl
@@ -71,10 +71,10 @@ theorem owner_lock (names : Identities u) (sizes : Capacities u) {who}
     (owner : Symbol.caller who ∈ owners u m) (seen : .caller who ∈ d.seen) (unlocked : d.bits .locks who = false) :
     consume u m (atField d .locking 2) (externalName u (.caller who)) =
       some (atField (owning d (.caller who)) .locking 3) := by
-  have resolve := names.resolve sizes (owner_active owner)
-  have valid := (owner_iff _ _ _).mpr owner
+  have resolve := resolve_active names sizes (owner_active owner)
+  have valid := owner_pass owner
   change readOwner.run ⟨u, m, capture (externalName u (.caller who))⟩ (atField d .locking 3) = _
-  simp only [readOwner, seqLine, seqAt, put, resolveItem, resolve_capture, resolve, check,
+  simp only [readOwner, seqLine, seqAt, put, resolveItem, resolve, check,
     Option.bind_some, Option.any_some, valid, ↓reduceIte, branch, arm, Fragment.wrap,
     isKind, atField, requireAlso, els, seen, unlocked]
   rfl
@@ -107,7 +107,7 @@ private theorem advance {field : Nat} (ge : 4 ≤ field) : 4 < increment field :
 
 theorem direct_target {seen : List Symbol} {count field : Nat} (ge : 4 ≤ field)
     (room : seen.length < count) (fresh : t ∉ seen) (site : Site u m s t)
-    (allowed : permitted u m s t) (resolved : Ali.resolve u (externalName u t) = some t) :
+    (allowed : permitted u m s t) (resolved : resolver.run u (capture (externalName u t)) = some t) :
     consume u m (directCursor d s seen count field) (externalName u t) =
       some (directCursor d s (seen ++ [t]) count (increment field)) := by
   have h := advance ge
@@ -127,7 +127,7 @@ theorem direct_target {seen : List Symbol} {count field : Nat} (ge : 4 ≤ field
     change ((resolver.run u (capture (externalName u t))).bind
       fun x => (some s).bind fun y => if decide (Kind.direct = .locking) then
         lockTarget.run e q y x else directTarget.run e q y x) = _
-    rw [resolve_capture, resolved]
+    rw [resolved]
     rfl
   rw [next]
   let after := {q with targets := seen ++ [t], edges := seen.length + 1}

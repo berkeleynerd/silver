@@ -43,16 +43,16 @@ def finalCheck : FinalCheck → Fragment (Job → Bool → Return → Prop)
   | .coverage =>
     ⟨driver_chars% r###"
         and then (for all I in Symbol => State.Seen_Owners (I) = Is_Owner (I, Main, Info, Main_Functions, Main_Procedures))"###,
-     fun u m r => ∀ s, s ∈ r.data.seen ↔ ownerTest.run u m s = true⟩
+     fun u m r => ∀ n ≤ unknown, n ∈ r.data.seen.map code ↔ ownerTest.run u m n = true⟩
 
 def passed (u : Job) (m : Bool) (r : Return) := ∀ c ∈ checks, (finalCheck c).run u m r
 
 theorem pass {u m doc} (printed : Inventory u m doc) (base : Cells) :
     passed u m ⟨true, true, finalData m doc base⟩ := by
-  have covered : ∀ s, s ∈ doc.groups.map Group.owner ↔ ownerTest.run u m s = true := by
-    intro s
+  have covered : ∀ n ≤ unknown, n ∈ (doc.groups.map Group.owner).map code ↔ ownerTest.run u m n = true := by
+    intro n _
     rw [owner_iff]
-    exact printed.census.mem_iff
+    exact (printed.census.map code).mem_iff
   have spec : m = true ∨ (!m) = true := by cases m <;> simp
   simp only [passed, checks, List.forall_mem_cons, List.not_mem_nil, false_implies]
   exact ⟨rfl, rfl, rfl, rfl, spec, registered_iff doc, rfl, covered, fun _ => trivial⟩

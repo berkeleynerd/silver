@@ -16,23 +16,46 @@ Source_Edge uses the original source table and Local_Edge uses physical
 positions. They do not inspect the exported graph or the producer's
 classification of a site. -/
 
-def ownerTest : Fragment (Job → Bool → Symbol → Bool) :=
-  let fs : Fragment (Job → List Symbol) :=
+def ownerTest : Fragment (Job → Bool → Nat → Bool) :=
+  let fs : Fragment (Job → Nat → Bool) :=
     ⟨driver_chars% "Name in Function_Base + 1 .. Function_Base + Main_Functions.Count",
-     fun u => ordinals u.analysis.mainFunctions.items.length .fn⟩
-  let ps : Fragment (Job → List Symbol) :=
+     fun u n => decide (functions.run < n ∧ n ≤ functions.run + u.analysis.mainFunctions.items.length)⟩
+  let ps : Fragment (Job → Nat → Bool) :=
     ⟨driver_chars% "Name in Procedure_Base + 1 .. Procedure_Base + Main_Procedures.Count",
-     fun u => ordinals u.analysis.mainProcedures.items.length .proc⟩
-  let rs : Fragment (Job → List Symbol) :=
-    ⟨driver_chars% "Name in 1 .. Info.Routine_Count", packages⟩
+     fun u n => decide (procedures.run < n ∧ n ≤ procedures.run + u.analysis.mainProcedures.items.length)⟩
+  let rs : Fragment (Job → Nat → Bool) :=
+    ⟨driver_chars% "Name in 1 .. Info.Routine_Count",
+     fun u n => decide (0 < n ∧ n ≤ u.analysis.packageInfo.routines.length)⟩
   ⟨driver_chars% "(if Main then Name = 0 or else " +++ fs.source +++ driver_chars% "\n       or else " +++
     ps.source +++ driver_chars% "\n      else Name = Package_Root or else " +++ rs.source +++ [')'],
-    fun u main s => if main then decide (s = .caller .main ∨ s ∈ fs.run u ∨ s ∈ ps.run u)
-      else decide (s = .root ∨ s ∈ rs.run u)⟩
+    fun u main n => if main then decide (n = 0) || fs.run u n || ps.run u n
+      else decide (n = root.run) || rs.run u n⟩
 
-theorem owner_iff (u main s) : ownerTest.run u main s = true ↔ s ∈ owners u main := by
+private theorem ordinal_range (n size base : Nat) (make : Nat → Symbol)
+    (encoding : ∀ i, code (make i) = base + i) :
+    n ∈ (ordinals size make).map code ↔ base < n ∧ n ≤ base + size := by
+  simp only [ordinals, List.map_map, List.mem_map, Function.comp_def, encoding, List.mem_range]
+  constructor
+  · rintro ⟨i, before, rfl⟩
+    omega
+  · rintro ⟨pos, bound⟩
+    exact ⟨n - base - 1, by omega, by omega⟩
+
+theorem owner_iff (u m n) : ownerTest.run u m n = true ↔ n ∈ (owners u m).map code := by
   simp only [ownerTest]
-  cases main <;> simp [owners, locals]
+  cases m with
+  | false =>
+    simp only [owners, Bool.false_eq_true, ↓reduceIte, packages, List.map_cons, List.mem_cons,
+      Bool.or_eq_true, decide_eq_true_eq, code]
+    rw [ordinal_range _ _ 0 (fun i => .caller (.routine i)) (by intro i; simp [code]), Nat.zero_add]
+  | true =>
+    simp only [owners, ↓reduceIte, locals, List.map_cons, List.map_append,
+      List.mem_cons, List.mem_append, Bool.or_eq_true, decide_eq_true_eq, code, or_assoc]
+    rw [ordinal_range _ _ functions.run Symbol.fn (fun _ => rfl),
+      ordinal_range _ _ procedures.run Symbol.proc (fun _ => rfl)]
+
+theorem owner_pass {u m s} (owner : s ∈ owners u m) : ownerTest.run u m (code s) = true :=
+  (owner_iff _ _ _).mpr (List.mem_map.mpr ⟨s, owner, rfl⟩)
 
 def sourceTest : Fragment (Job → Caller → Nat → Bool) :=
   let inRange : Fragment (Job → Nat → Bool) :=

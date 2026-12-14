@@ -1,6 +1,6 @@
 module
 
-public import Silver.ProtectedAliNativeWords
+public import Silver.ProtectedAliNativeSymbols
 
 @[expose] public section
 noncomputable section
@@ -108,7 +108,8 @@ def search (table : List (Symbol × Bytes)) (item : Word) : Option Symbol :=
 
 def resolver : Fragment (Job → Word → Option Symbol) :=
   ⟨applicationLookup.source +++ driver_chars% "      return Runtime_Id (Item);\n",
-   fun u item => (search (applicationLookup.run u) item).or (search (runtimeLookup.run u) item)⟩
+   fun u item => ((search (applicationLookup.run u) item).or (search (runtimeLookup.run u) item)).bind
+     (fun s => decode (code s))⟩
 
 private theorem lookup_order (unit : Job) :
     applicationLookup.run unit ++ runtimeLookup.run unit =
@@ -118,15 +119,21 @@ private theorem lookup_order (unit : Job) :
   rfl
 
 theorem resolve_capture (unit : Job) (w : Bytes) :
-    resolver.run unit (capture w) = Ali.resolve unit w := by
-  have search_all : resolver.run unit (capture w) =
+    resolver.run unit (capture w) = (Ali.resolve unit w).bind (fun s => decode (code s)) := by
+  have search_all : (search (applicationLookup.run unit) (capture w)).or
+      (search (runtimeLookup.run unit) (capture w)) =
       search (applicationLookup.run unit ++ runtimeLookup.run unit) (capture w) := by
-    change (search _ _).or (search _ _) = _
     rw [search, search, search, List.find?_append]
     cases List.find? _ (applicationLookup.run unit) <;> rfl
+  change ((search (applicationLookup.run unit) (capture w)).or (search (runtimeLookup.run unit) (capture w))).bind (fun s => decode (code s)) = _
   rw [search_all, lookup_order, search, List.find?_map, Option.map_map]
   simp only [Function.comp_def, match_capture]
-  change (resolve unit w).map id = resolve unit w
-  rw [Option.map_id_fun]; rfl
+  rw [Option.map_id_fun']
+  rfl
+
+theorem resolve_active {unit s} (names : Identities unit) (sizes : Capacities unit)
+    (active : s ∈ symbols unit) :
+    resolver.run unit (capture (externalName unit s)) = some s := by
+  rw [resolve_capture, names.resolve sizes active, Option.bind_some, (recovered sizes active).1]
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application.CurrentTools.Protected.Ali.Native
