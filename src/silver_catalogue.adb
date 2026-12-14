@@ -152,10 +152,10 @@ package body Silver_Catalogue with SPARK_Mode => On is
       Put_Line ("        ""application"": ""one bounded library package and Main, sharing the package byte and operator budgets"",");
       Put_Line ("        ""specification_order"": ""scalar constants/subtypes, one protected object, ordinary signatures"",");
       Put_Line ("        ""body_order"": ""matching protected body, ordinary private state, ordinary package completions"",");
-      Put_Line ("        ""object_scope"": ""one or more scalar operation signatures and one or more private components; distinct names within the object"",");
+      Put_Line ("        ""object_scope"": ""one or more scalar operations and one or more private cells. Names differ from each other, the package and the object. Members may hide exported constants or subtypes. Ordinary package declarations may reuse member names in their own scope"",");
       Put_Line ("        ""components"": ""initialized Boolean or Integer cells, including visible named Integer subtypes and optional contained static Integer ranges"",");
       Put_Line ("        ""initializers"": ""Boolean literal or integer literal with optional leading sign; exact value within the declared domain"",");
-      Put_Line ("        ""operations"": ""call-free scalar block bodies in signature order, full component and readable-formal domains, fresh initialized locals per invocation"",");
+      Put_Line ("        ""operations"": ""call-free scalar blocks in signature order, full cell and readable-formal domains, fresh initialized locals per invocation. Earlier visible scalar constants are readable. Formals and locals may hide cells but cannot repeat the package name"",");
       Put_Line ("        ""statements"": ""bare scalar assignments, null and nested scalar conditionals; procedures initialize ordered outputs; functions preserve the shared store and end with one outer scalar return"",");
       Put_Line ("        ""callers"": ""Main using P.N.Op and ordinary package procedures using N.Op, including eligible branch and loop bodies"",");
       Put_Line ("        ""procedure_call"": ""standalone statement after the output initialization prefix; scalar association, nonaliasing and copy-back rules apply"",");

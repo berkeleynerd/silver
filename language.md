@@ -1126,9 +1126,16 @@ Each `protected_operation_body` is a block completion of the corresponding
 signature, in declaration order. It repeats the matching header, followed
 by `is`, any local declarations, `begin`, the statements and `end Op;`
 with the operation's name. Protected functions require this block form.
-Operations and cells share an object-local name scope. An ordinary package
-routine may have the same name as an operation. Only the object's operations
-can read its private cells.
+Operations and cells share a scope. Their names must differ from each
+other, the enclosing package name and the protected object name. Within
+the object a member may hide an earlier exported constant or subtype.
+An operation may read an earlier exported scalar constant that is still
+visible. An operation's formals and locals may hide a cell but cannot
+repeat the package name. Only the object's operations can access its cells.
+
+Ordinary package declarations follow their own scope's visibility and
+uniqueness rules. An ordinary routine may share a name with an operation,
+and ordinary body state may share a name with a cell.
 
 Each operation starts from the full declared domains of its cells and readable
 formals. It may declare initialized scalar locals. Its executable statements

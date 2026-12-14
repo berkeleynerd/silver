@@ -42,6 +42,30 @@ class ProtectedObjectReaderTests(unittest.TestCase):
             if not accepted:
                 self.assertIn("outside the Silver catalogue", result.stdout)
 
+    def test_protected_member_scope_and_shadowing(self):
+        # Keep declarations, completions and uses consistent for each collision.
+        for name in (b"p", b"bOx"):
+            with self.subTest(operation=name):
+                self.check(False, specification=SPEC.replace(b"Step", name),
+                           body=BODY.replace(b"Step", name), statements=STATEMENTS.replace(b"Step", name))
+            with self.subTest(cell=name):
+                self.check(False, specification=SPEC.replace(b"Flag", name), body=BODY.replace(b"Flag", name))
+        for name, accepted in ((b"p", False), (b"N", True)):
+            with self.subTest(formal=name):
+                self.check(accepted, specification=SPEC.replace(b"Ready", name),
+                           body=BODY.replace(b"Ready", name).replace(b"then N:=V;", b"then null;"),
+                           statements=STATEMENTS.replace(b"Ready", name))
+            with self.subTest(local=name):
+                self.check(accepted, body=BODY.replace(b"return Boolean is begin return Flag;",
+                    b"return Boolean is " + name + b":Boolean:=Flag;begin return " + name + b";"))
+
+        self.check(specification=SPEC.replace(b"protected Box", b"Limit:constant Small:=2;protected Box"),
+                   body=BODY.replace(b"if N<2", b"if N<Limit"))
+        self.check(specification=SPEC.replace(b"protected Box",
+                   b"Step:constant Integer:=0;subtype Flag is Integer range 0..1;protected Box"))
+        self.check(body=BODY.replace(b"end Box;procedure Read", b"end Box;N:Small:=0;procedure Read")
+                   .replace(b"R:=0;Read(R);", b"R:=N;Read(R);"))
+
     def test_selected_scopes_named_actuals_and_ordinary_wrappers(self):
         self.check()
         self.check(statements=b"null;")
