@@ -94,8 +94,12 @@ the new operation grammar. Ordinary routines retain their existing forms.
 
 Normal package visibility applies to the singleton and ordinary exports. The
 protected operations and components occupy the object's own declarative region.
-Their names are distinct in that region. The singleton name is fresh in the
-package, and all existing package-name and type-visibility restrictions apply.
+Each member name differs from all other members, the singleton and the
+package. A member can hide an earlier exported scalar constant or subtype.
+A formal or local can hide a member but cannot repeat the package name.
+Ordinary body state can reuse a component name. The singleton name is
+fresh in the package. The [language rules](../language.md#library-level-protected-scalar-object)
+also govern declaration order and type visibility.
 An ordinary routine and a protected operation may have the same spelling in their
 different scopes. Resolve every use with its actual scope, declaration order and
 nearest applicable binding, including formal, local and loop-binder hiding. A
@@ -215,9 +219,9 @@ caller guard on a previous result into a new action. For example, an in-range
 `Old` can justify `Old + 1` under a suitable guard. A second `New_Value :=
 P.N.Read;` has the full result domain and needs its own guard. A wrapper calling
 two getters gives two snapshots. A single procedure can return a coherent pair
-through distinct `out` actuals. The program execution theorem specializes the
-history argument to the environment task's actual call order, argument and
-environment outcomes, and external effects. Future task activation and scheduling
+through distinct `out` actuals. For each environment input the program execution
+theorem supplies an ordered trace. It applies the history argument at each
+acquisition in that trace. The acquisition records the caller. Future task activation and scheduling
 need their own source and progress arguments.
 [Environment execution proof](../proof/Silver/ProtectedEnvironmentSafety.lean)
 
@@ -384,7 +388,7 @@ applicable checks. The shared delivery decision belongs to
 | [#516 Boolean literal visibility](https://github.com/berkeleynerd/silver/issues/516) | Four false admissions reproduced. The declaration reader checks the binding before installing the new cell. |
 | [#517 Numeric owners](https://github.com/berkeleynerd/silver/issues/517) and [#518 Flow sites](https://github.com/berkeleynerd/silver/issues/518) | Both readers check protected body and initializer ownership and exact termination and output sites. The entire protected specification span is reserved, including private bounds. |
 | [#519 Direct call rows](https://github.com/berkeleynerd/silver/issues/519) | Both readers reject outgoing calls from a protected action and check direct runtime calls against their owner. The [trusted boundary](trusted-boundary.md) explains the scope and order check on closed Main-local callees. |
-| [#520 Obligation coverage](https://github.com/berkeleynerd/silver/issues/520) and [#521 File-derived receipt](https://github.com/berkeleynerd/silver/issues/521) | The source inventory, protected configuration, issued proof step and artifact share one job. The proof derives the reader results, source masks and spelling bounds from the selected inputs under the documented producer assumptions. |
+| [#520 Obligation coverage](https://github.com/berkeleynerd/silver/issues/520) and [#521 File-derived receipt](https://github.com/berkeleynerd/silver/issues/521) | The source inventory, protected configuration, issued proof step and artifact share one job. The #521 proof derives the model reader results, source masks and spelling bounds from the selected inputs under the documented producer assumptions. |
 | [#522 Acquisition order](https://github.com/berkeleynerd/silver/issues/522) and [#523 Completion](https://github.com/berkeleynerd/silver/issues/523) | Actual Main and wrapper execution supply the ordered acquisitions. The Boolean getter must have a visit. The public field uses the physical protected continuation and getter accumulator. |
 | [#524 Tool versions](https://github.com/berkeleynerd/silver/issues/524) | The readers compare a common canonical FSF 16.1 patch across both units. The second patch was a synthetic control. |
 | [#525 Unit roots](https://github.com/berkeleynerd/silver/issues/525) and [#526 Assumption sets](https://github.com/berkeleynerd/silver/issues/526) | The two report policies reject root targets, duplicate tokens and partial predicate sets per retained callee. The producer can eliminate a whole call. |

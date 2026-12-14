@@ -466,11 +466,32 @@ default protected ceiling is 97. The unprivileged producer runs used
 inequality. Fairness, dispatch latency and hard deadlines require further
 runtime guarantees. [Runtime observations](evidence/ravenscar-feasibility-421-20261122/README.md)
 
+The [packed endpoint](../proof/Silver/ProtectedCurrentSourceSafety.lean)
+assumes the physical worker execution and return contracts described in
+[assurance](assurance.md#library-level-protected-scalar-object). The
+[tool contract](../proof/Silver/ProtectedToolPipeline.lean) assumes front-end
+acceptance for every admitted reading, completion and fidelity of generation,
+legitimate eliminations, completion of the checked bounded proof and fixed
+library proof, native build and preservation and realization of observable
+results. Lean's source proofs do not depend on the producer omitting a check.
+The model of the driver reaches the publication stage. The actual file
+publication and the binary implementation of locking remain outside this
+trace.
+
 The external producer is responsible for authentic output for the selected
 job. The [ALI format](../proof/Silver/ProtectedAliFormat.lean) describes
 the phase-one and final streams, the two units' identities, owner inventory,
 resolved external spellings, direct targets and locking representatives.
-Each unit's two ALI copies must agree byte for byte. Both units must name
+Each expected owner has exactly one direct-call row, with targets from
+the Silver symbol inventory. Each caller retaining a direct protected
+target has a locking representative. The reader checks both conditions.
+Each unit's two ALI copies must agree byte for byte. Bytes are nonzero
+ASCII (1–127), except in the ignored tail of an absolute dependency row.
+After the leading slash of an unquoted or quoted absolute path in field
+two of a `D` row, bytes 128–255 are also permitted until the line feed.
+Such a row cannot select the package specification. The
+[installation checks](evidence/protected-objects-508-20261211/integration-review/utf8-roots-538.md)
+include a quoted path with a space before the UTF-8 bytes. Both units must name
 the same FSF `16.1.<patch>` release. The release word fits in 4,112 bytes
 and the patch is a nonempty ASCII decimal numeral with no leading zero
 except for `0`. The independent Python audit also compares the SARIF
@@ -506,7 +527,11 @@ reachability of a lock in the exported groups. The report projection assumes
 faithful entity, file and ceiling rows. File opens, reads and closes must
 succeed in the stable private workspace, including the directory and file
 path bounds. A genuinely absent zero-obligation work order is permitted.
-An unreadable file or dangling link fails the absence check.
+After a failed open, the native reader shell-quotes the path and calls
+`C_System`. Only a zero status from the conjunction of the shell tests
+for a nonexistent path and for the absence of a symbolic link confirms
+absence. An unreadable file or dangling link fails this check. The shell,
+filesystem and private directory must provide reliable, stable observations.
 
 Silver owns receipt extraction, checksum comparison, the retained direct
 call and lock check, work-order decoding and agreement with source effects.
@@ -542,7 +567,7 @@ entry points; none has a Silver-owned implementation body.
 | `C_Put` | `fputc` | Write a byte |
 | `C_Error` | `ferror` | Distinguish EOF from a read error |
 | `C_Close` | `fclose` | Close a stream and detect close/write errors |
-| `C_System` | `system` | Invoke the configured proof/build tools |
+| `C_System` | `system` | Invoke the configured proof/build tools and check absence of the protected Main work order using shell `test` |
 | `C_Mkdir` | `mkdir` | Create the `.silver` and native host parent directories |
 | `C_Mkdtemp` | `mkdtemp` | Atomically create a unique private workspace |
 

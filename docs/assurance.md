@@ -183,22 +183,38 @@ the enclosing package reader. It requires no successful admission.
 
 The [packed endpoint](../proof/Silver/ProtectedCurrentSourceSafety.lean)
 uses one accepted physical reading for the declaration, action table,
-initialized program, tool job and execution. For every argument vector the
+initialized program, tool job and execution. It takes the physical workers,
+their execution equations and native return contracts, the outer readers,
+the unit source interpretation and the backing storage as parameters.
+The tool model for a supplied context does not construct a physical library
+or exhibit a closed protected example satisfying all these premises.
+The [current reader comparison](../proof/Silver/ProtectedCurrentPhysicalReads.lean)
+compares whole scans for each installation, ordinary or protected. The older
+per-callee `RoutineBodyWalk` formulation has no proved equivalence to this
+one. The current assurance claim concerns the current language.
+
+For every argument vector the
 [environment trace](../proof/Silver/ProtectedEnvironmentSafety.lean)
 follows the selected branches, loop iterations, wrapper calls and output
-prefixes. A visit identifies the actual caller, operation ordinal, incoming
-state, arguments and result. Ordinary assignments can occur between visits.
-Each acquisition has an edge from the original caller and satisfies the
-target priority inequality. An action cannot acquire a second lock.
+prefixes. A visit gives the operation ordinal, incoming state, arguments
+and result. Ordinary assignments can occur between visits. Each acquisition
+identifies the actual caller, has an edge from that caller and satisfies the
+target priority inequality. An action cannot acquire a second lock. The
+theorem supplies a trace for each input without asserting uniqueness.
 
 The [obligation inventory](../proof/Silver/ProtectedToolDomain.lean)
 covers elaboration, Main, every routine and action, direct calls and
 potential acquisitions. This includes unused operations and syntactically
 present calls in dead branches. The [tool pipeline](../proof/Silver/ProtectedToolPipeline.lean)
-pairs scalar checks with positions in the source inventory. Every position
-has a refinement or an external elimination justification. Every required
-structural obligation must occur in the generated workload. The source
-proof discharges the inventory independently of report pruning.
+assumes faithful external generation. Its `generationFaithful` premise
+requires every generated scalar check to refine a source position and every
+source position to have a refinement or a permitted elimination. The external
+`eliminated` predicate carries no certificate. The same premise requires
+exact coverage of Silver's structural duties in the generated model. It
+does not map each duty to a particular GNATprove record. Lean discharges
+every source occurrence and proves the semantic duties independently of
+pruning. Successful physical proof of the bounded workload is a separate
+tool assumption.
 [Tool assumptions](trusted-boundary.md#library-level-protected-object-boundary)
 
 For the protected route the [assessment](../proof/Silver/ProtectedAssessment.lean)
