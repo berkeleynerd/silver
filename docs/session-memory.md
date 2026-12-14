@@ -50,6 +50,17 @@ first work covers admission, static ceiling and lock rules, runtime assumptions
 and capacity. Carry the counter, mailbox and any faithful Rosetta additions
 through the shared final checkpoint. The owner decides the feature merge.
 
+## 2026-12-14 — Disposition of the second protected-object review
+
+After considering [review #543](https://github.com/berkeleynerd/silver/issues/543),
+the owner directed **“Proceed and respond accordingly driving again to merge readiness.”**
+Record the seven dispositions, clarify the assurance and tooling guidance,
+and track the concurrency prerequisite and deferred native contract work.
+This covers verification and publication on [PR #513](https://github.com/berkeleynerd/silver/pull/513).
+The owner retains the feature merge decision. Implementation of
+[static tasks](https://github.com/berkeleynerd/silver/issues/418) and the
+proposed compiler changes remains separate.
+
 ## 2026-12-14 — Resolve the protected-object proof review
 
 After considering [review #532](https://github.com/berkeleynerd/silver/issues/532),
