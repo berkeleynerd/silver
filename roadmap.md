@@ -39,7 +39,7 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Under revision after Linux review in PR #513 — one library-level protected object
+**Linux validation complete on PR #513 — one library-level protected object
 [#417](https://github.com/berkeleynerd/silver/issues/417).** The owner authorized
 delivery of the full protected-object increment. Its four sub-issues are in
 [milestone 28](https://github.com/berkeleynerd/silver/milestone/28), in dependency order.
@@ -52,17 +52,18 @@ delivery of the full protected-object increment. Its four sub-issues are in
 | 4 | Verify the composed feature, review the evidence, deliver applicable samples and reconcile every parent criterion | [#511](https://github.com/berkeleynerd/silver/issues/511) |
 
 The [December 14 review](https://github.com/berkeleynerd/silver/issues/532)
-reopened the final checkpoint. First check the installation paths
-([#538](https://github.com/berkeleynerd/silver/issues/538)) and derive the
+reopened the final checkpoint. The repair covers installation paths
+([#538](https://github.com/berkeleynerd/silver/issues/538)) and derives the
 ALI and Why reader results ([#534](https://github.com/berkeleynerd/silver/issues/534),
-[#535](https://github.com/berkeleynerd/silver/issues/535)). Then connect
-both to the protected driver and Main report
+[#535](https://github.com/berkeleynerd/silver/issues/535)). Both results now feed
+the protected driver and Main report
 ([#536](https://github.com/berkeleynerd/silver/issues/536)). The negative
 controls ([#537](https://github.com/berkeleynerd/silver/issues/537)),
 naming rules ([#539](https://github.com/berkeleynerd/silver/issues/539))
 and assurance record ([#540](https://github.com/berkeleynerd/silver/issues/540))
-join that work for renewed Linux validation and independent review.
-The owner decides the feature merge.
+are part of the [renewed Linux validation and review](docs/evidence/protected-objects-508-20261211/integration-review/delivery-review-532.md).
+The owner decides the feature merge. Keep #417 open until the verified
+feature reaches main.
 
 The environment task is the sole caller of the singleton's nonblocking
 procedures and read-only functions. PR #513 includes the long package name

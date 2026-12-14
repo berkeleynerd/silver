@@ -1,5 +1,16 @@
 # Protected object integration reviews
 
+## December 14 receipt repair
+
+[Review #532](../../../protected-objects.md#response-to-the-december-14-review)
+reopened the Linux decision on PR #513. The [renewed delivery record](delivery-review-532.md)
+connects the [reader and gate proofs](receipt-review-532.md), [compiler audit](native-full-532.md),
+[control review](controls-review-532.md) and [1,015 regression assignments](applicability-532.json).
+The [cost record](validation-cost-513.md#receipt-review-and-repairs-under-532)
+includes failed iterations and identifies overlapping runs.
+
+## Earlier Linux delivery
+
 The [independent delivery review](final-delivery-review.md) and
 [independent native review](terminal-native-review.md) accepted the Linux
 implementation and evidence at `5e8a4a7a2e`. The lead confirmed the

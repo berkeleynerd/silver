@@ -151,3 +151,76 @@ Exact variant, effort, token usage and cost were unavailable.
 | [Terminal native verification](terminal-native-review.md) | ≥447 | Accepted provenance, report coverage and solver results. The summary now separates body and specification coordinates. |
 | [Delivery against the parent criteria](final-delivery-review.md) | ≥313 | Accepted the implementation and Linux assurance. Required the general language and report descriptions to include the protected route. |
 | [Documentation follow-up](final-delivery-review.md#follow-up-on-the-documentation-correction) | 37 | Confirmed the corrections in `c524313cea` and cleared publication. |
+
+## Receipt review and repairs under #532
+
+The December 14 review reopened the delivery decision. The table covers
+the 83 Linux invocations from 15:16:08 through 18:24:31 UTC on
+December 14. The elapsed 11,303.5 seconds include parallel work on
+eight CPUs. The regression ran on CPU 4 throughout both complete audits.
+A managed second counts once per invocation irrespective of worker count.
+The last column sums the journaled tool phases, including unsuccessful
+attempts. For Lean it combines build and audit phases.
+
+| Work | Passed | Failed | Managed seconds | Of which failed | Tool seconds |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Compiler builds | 10 | 1 | 284.538 | 28.951 | 78.247 |
+| Receipt generation and path probes | 3 | 0 | 167.244 | 0 | 111.899 |
+| ALI targets | 6 | 15 | 1,413.391 | 1,042.281 | 1,091.579 |
+| Why targets | 7 | 15 | 821.360 | 419.241 | 396.712 |
+| Assessment, driver and integration targets | 6 | 8 | 1,244.600 | 451.788 | 982.926 |
+| Assessment call and projected result | 2 | 1 | 212.082 | 29.694 | 151.660 |
+| Focused compiler checks | 2 | 0 | 169.901 | 0 | 90.715 |
+| Selected tests | 4 | 0 | 659.701 | 0 | 588.212 |
+| [Complete compiler audit](native-full-532.md) | 1 | 0 | 851.354 | 0 | 824.918 |
+| [Complete Lean audit](receipt-review-532.md) | 1 | 0 | 96.879 | 0 | 61.232 |
+| [Full regression](applicability-532.json) | 1 | 0 | 9,906.657 | 0 | 9,896.113 |
+| **Total** | **43** | **40** | **15,827.706** | **1,971.955** | **14,274.212** |
+
+The build at 15:28 detected changed inputs. The controls checkout was
+rebuilt at 15:31 before the report tests. The focused Lean failures include
+elaboration and integration errors and a 302.579 s ALI rendering probe
+whose Lean process exited with code 143. Splitting the comparison into
+sections let the final source check cover both readers. All failed runs
+retain their original status. The complete audits used the matching
+solver cache and incremental Lean build described in their reports.
+
+### Team effort
+
+The intervals below span individual archived subthreads, rounded to
+seconds. They overlap each other and the tool runs. The archive identified
+the model variants. Efforts are launch selections where recorded. Separate
+runtime confirmation of effort was unavailable. The prices are estimates
+from the archive's token pricing. They include input and cache costs as
+well as output. They give no measurement of the owner's bill.
+
+| Review or implementation | Model and selected effort | Result | Seconds | Output tokens | Estimated USD |
+| --- | --- | --- | ---: | ---: | ---: |
+| Initial proof, premise and path assessments | GPT-6.3 Astra, effort unavailable | Required M1, bounded the claims and identified the path probe | 135, 132, 140 | 12,444 | 4.03 |
+| ALI and Why | GPT-6.3 Astra Max | Connected both native scans to the source proof | 2,478, 2,118 | 151,436 | 33.21 |
+| Installation paths | GPT-6.3 Astra Extra High | Reproduced the rejection and verified the repair | 743 | 22,780 | 5.78 |
+| Report controls | GPT-6.2 Sol Extra High | Exercised ten rejection families | 411 | 15,419 | 0.65 |
+| Native applicability | GPT-6.3 Astra, effort unavailable | Identified the need for the current compiler audit | 294 | 9,731 | 3.23 |
+| Driver critique and implementation | GPT-6.3 Astra, effort unavailable | Connected the actual selectors and receipt fields. Independent review followed separately. | 879 | 27,617 | 7.39 |
+| Compiler comparison | GPT-6.2 Sol Extra High | Matched reports and focused results | 323 | 13,751 | 0.42 |
+| [Proof review](receipt-review-532.md) | GPT-6.3 Astra Max | Clarified partial writes on failure | 217 | 6,721 | 3.58 |
+| [Control review](controls-review-532.md) | GPT-6.3 Astra Extra High | Confirmed the controls and language scope | 174 | 5,022 | 1.76 |
+| [Native review](native-full-532.md#independent-terminal-review) | GPT-6.3 Astra Max | Confirmed the archive, cache and complete reports | 363 | 13,671 | 2.75 |
+
+These 13 subthreads account for 278,592 recorded output tokens and an
+estimated USD 62.80 through the terminal native review. The lead integrated
+the changes, proved the assessment and gate, and checked the complete
+audits. The lead's round-specific effort, token and cost totals were
+unavailable. The independent regression and delivery reviews follow
+separately. No whole-team price can be inferred from this subtotal.
+
+The first [independent regression and delivery reviews](delivery-review-532.md)
+overlapped the suite. The regression reviewer found a local counting
+error in the handling of multiline test descriptions. The delivery
+reviewer verified the proof, issue scope and applicability of the two
+complete audits. Both decisions remained conditional on the full suite.
+
+| Review | Selected model and effort | Archived seconds | Output tokens | Estimated USD |
+| --- | --- | ---: | ---: | ---: |
+| Regression dependencies | GPT-6.3 Astra Extra High | 255 | 9,120 | 1.72 |
+| Composed delivery | GPT-6.3 Astra Max | 211 | 6,590 | 2.84 |

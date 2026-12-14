@@ -401,15 +401,16 @@ applicable checks. The shared delivery decision belongs to
 ### Response to the December 14 review
 
 [Review #532](https://github.com/berkeleynerd/silver/issues/532) examined
-`e6743ccba0`. Its findings reopen the delivery decision. The earlier Linux
+`e6743ccba0`. Its findings reopened the delivery decision. The earlier Linux
 results below identify the inputs reviewed at that time. The
 [renewed proof review and complete Lean check](evidence/protected-objects-508-20261211/integration-review/receipt-review-532.md)
 cover the repaired implementation at `8ad2d8bbf8`. The
 [complete Linux compiler audit](evidence/protected-objects-508-20261211/integration-review/native-full-532.md)
 covers the matching native inputs. The
 [report and language review](evidence/protected-objects-508-20261211/integration-review/controls-review-532.md)
-checks the rejection controls, names and installation paths. Full regression
-and final delivery review remain separate.
+checks the rejection controls, names and installation paths. The
+[renewed delivery record](evidence/protected-objects-508-20261211/integration-review/delivery-review-532.md)
+covers the full regression and the independent reviews.
 
 | Finding | Decision and scope |
 | --- | --- |
@@ -471,6 +472,24 @@ protected operation bodies and the ordinary language compositions.
 The [trusted boundary](trusted-boundary.md#library-level-protected-object-boundary)
 identifies the runtime, physical reader, stable workspace and producer
 assumptions. Tasks, waiting entries and scheduling remain separate work.
+
+### Linux x86-64 after review #532
+
+The [complete compiler verification](evidence/protected-objects-508-20261211/integration-review/native-full-532.md)
+at `397e1cf5ee` covers the native inputs in `8ad2d8bbf8`. All 23,304
+checks across 82 units passed and all 30,122 SARIF objects matched. The
+six workers used a private copy of the same-policy solver cache and fresh
+sessions. The incremental [complete Lean build and fresh audit](evidence/protected-objects-508-20261211/integration-review/receipt-review-532.md)
+at `8ad2d8bbf8` covered 2,964 modules and 283,047 declarations.
+
+The [full Linux suite](evidence/protected-objects-508-20261211/integration-review/applicability-532.json)
+passed all 1,015 methods. The final assignment uses 982 of those results
+and the 33 same-method passes on the integrated Lean sources. It includes
+the saturating counter, the nonblocking mailbox and the [Singleton sample](../rosetta/s/singleton/silver.md).
+The [delivery review](evidence/protected-objects-508-20261211/integration-review/delivery-review-532.md)
+explains the input comparisons, applicability and remaining assumptions.
+[Validation costs](evidence/protected-objects-508-20261211/integration-review/validation-cost-513.md#receipt-review-and-repairs-under-532)
+include unsuccessful attempts. Native macOS validation remains independent.
 
 ### Linux x86-64 before review #532
 
