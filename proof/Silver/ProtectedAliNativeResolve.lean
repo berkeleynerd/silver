@@ -17,6 +17,23 @@ resolved symbols we keep the summand and the original ordinal, so that
 subtracting a base in the Ada index is a projection. Unknown is none.
 No order or density assumption about active declarations is needed. -/
 
+def spellingCode : Fragment (Job → NameSpan → Bytes) :=
+  let valid : Fragment (Job → NameSpan → Bool) :=
+    ⟨driver_chars% "Packages.Valid_Name (Source, Name)", fun u span => validName (text u.sources) span⟩
+  let value : Fragment (Job → NameSpan → Bytes) :=
+    ⟨driver_chars% "Metadata.Folded (Source (Name.First .. Name.After - 1))",
+     fun u span => (Why.Native.folded ((text u.sources).slice span.first (span.after - 1)).bytes).map Char.ofNat⟩
+  ⟨driver_chars% "if not " ++ valid.source ++ driver_chars% r###" then return ""; end if;
+      declare
+         Result : constant String (1 .. Name.After - Name.First) :=
+           "### ++ value.source ++ driver_chars% ";\n      begin\n         return Result;\n      end;",
+   fun u span => if valid.run u span then value.run u span else []⟩
+
+theorem spelling_eq : spellingCode.run = Ali.spelling := by
+  funext u span
+  simp only [spellingCode, Why.Native.folded_eq, List.map_map, Ali.spelling]
+  rfl
+
 abbrev Search := Fragment (Job → List (Symbol × Bytes))
 
 def one (who : Fragment Symbol) (name : Fragment (Job → Bytes)) : Search :=
@@ -42,7 +59,7 @@ def routineLookup := loop
     driver_chars% " else Unit_Name & " ++ quote separator ++
     driver_chars% ") &\n           Spelling (Source, Info.Routines (I).Spec_Name)",
     fun u i => (if i ≤ u.analysis.packageInfo.protectedRoutineCount then objectName u ++ protectedSuffix
-      else unitName u ++ separator) ++ spelling u (u.analysis.packageInfo.routineAt i).specName⟩
+      else unitName u ++ separator) ++ spellingCode.run u (u.analysis.packageInfo.routineAt i).specName⟩
   ⟨['I'], fun i => .caller (.routine i)⟩
 
 def functionLookup := loop
@@ -51,7 +68,7 @@ def functionLookup := loop
     driver_chars% " & Spelling (Source, (Main_Functions.Items (I).First, Main_Functions.Items (I).After))",
     fun u i =>
       let item := FunctionBindings.signature u.analysis.mainFunctions i
-      localPrefix ++ spelling u ⟨item.first, item.after⟩⟩
+      localPrefix ++ spellingCode.run u ⟨item.first, item.after⟩⟩
   ⟨driver_chars% "Function_Base + I", .fn⟩
 
 def procedureLookup := loop
@@ -60,7 +77,7 @@ def procedureLookup := loop
     driver_chars% " & Spelling (Source, (Main_Procedures.Items (I).First, Main_Procedures.Items (I).After))",
     fun u i =>
       let item := ProcedureBindings.signature u.analysis.mainProcedures i
-      localPrefix ++ spelling u ⟨item.first, item.after⟩⟩
+      localPrefix ++ spellingCode.run u ⟨item.first, item.after⟩⟩
   ⟨driver_chars% "Procedure_Base + I", .proc⟩
 
 def applicationLookup : Search :=
@@ -95,7 +112,8 @@ def resolver : Fragment (Job → Word → Option Symbol) :=
 private theorem lookup_order (unit : Job) :
     applicationLookup.run unit ++ runtimeLookup.run unit =
       (symbols unit).map (fun s => (s, externalName unit s)) := by
-  simp only [symbols, packages, ordinals, locals, List.map_append, List.map_map]
+  simp only [symbols, packages, ordinals, locals, List.map_append, List.map_map,
+    applicationLookup, followedBy, routineLookup, functionLookup, procedureLookup, loop, spelling_eq]
   rfl
 
 theorem resolve_capture (unit : Job) (w : Bytes) :
