@@ -312,6 +312,56 @@ class ProtectedReports(unittest.TestCase):
                 with self.assertRaises(EvidenceError):
                     self.audit(path)
 
+    def test_absolute_configuration_dependency_uses_filesystem_bytes(self):
+        # Both readers split on LF, space, HT and CR only. In particular,
+        # 0x85 in a path cannot introduce a new QQ or GG row.
+        for name in (b"/plain/ravenscar.adc", "/café/ravenscar.adc".encode(),
+                     b"/with spaces/caf\xc3\xa9/ravenscar.adc", b'"/with spaces/caf\xc3\xa9/ravenscar.adc"',
+                     b"/\x80\x85QQ SPARKVERSION\xa0\xff/ravenscar.adc"):
+            with self.subTest(name=name):
+                path = self.reports("integrated_getter")
+                for unit in ("main", "protected_example"):
+                    for directory in (path, path / "phase1"):
+                        ali = directory / (unit + "~1.ali")
+                        payload = ali.read_bytes()
+                        original, = re.findall(rb"^D (/.*?/ravenscar\.adc) ", payload, re.M)
+                        ali.write_bytes(payload.replace(original, name))
+                self.assertEqual(self.audit(path)["units"], 6)
+
+    def test_absolute_dependency_does_not_relax_other_ali_bytes(self):
+        for original, replacement in (
+            (b"D /", b"D /caf\0/"),
+            (b"D /", b"D rel/caf\xc3\xa9/"),
+            (b"D /", b"D /caf\xc3\xa9/\nX \xff"),
+            (b"U main%b", b"U main%\xff"),
+            # The timestamp of the selected spec is otherwise opaque. A
+            # preceding absolute dependency must not license its high byte.
+            (b"D protected_example.ads\t",
+             b"D /caf\xc3\xa9/ravenscar.adc  20261211052907 00000000\nD protected_example.ads\t\xff"),
+            (b"QQ SPARKVERSION", b"QQ SPARKVERSION\xff"),
+            (b"GG EK_DIRECT_CALLS main ", b"GG EK_DIRECT_CALLS main\xff "),
+            (b"GG EK_DIRECT_CALLS main ", b"GG EK_DIRECT_CALLS\vmain "),
+        ):
+            with self.subTest(replacement=replacement):
+                path = self.reports("integrated_getter")
+                for directory in (path, path / "phase1"):
+                    ali = directory / "main~1.ali"
+                    payload = ali.read_bytes()
+                    self.assertEqual(payload.count(original), 1)
+                    ali.write_bytes(payload.replace(original, replacement))
+                with self.assertRaises(EvidenceError):
+                    self.audit(path)
+
+    def test_configuration_dependency_must_match_in_both_ali_copies(self):
+        path = self.reports("integrated_getter")
+        for directory, name in ((path, b"/caf\xc3\xa9/"), (path / "phase1", b"/caf\xc3\xa8/")):
+            ali = directory / "protected_example~1.ali"
+            payload = ali.read_bytes()
+            self.assertEqual(payload.count(b"D /"), 1)
+            ali.write_bytes(payload.replace(b"D /", b"D " + name))
+        with self.assertRaisesRegex(EvidenceError, "inconsistent protected call evidence"):
+            self.audit(path)
+
     def test_same_supported_producer_patch_in_both_ali_pairs(self):
         # Retain the producer bytes except for the version fields. These
         # controls exercise the version policy, not a second toolchain.

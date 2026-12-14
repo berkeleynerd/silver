@@ -383,6 +383,7 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
       A, B : Interfaces.C.int;
       C : Character := ASCII.NUL;
       EOF : Boolean := False;
+      Absolute_Dependency : Boolean := False;
    begin
       Left := C_Open (Interfaces.C.To_C (Final), Interfaces.C.To_C ("rb"));
       Right := C_Open (Interfaces.C.To_C (Phase_One), Interfaces.C.To_C ("rb"));
@@ -395,10 +396,17 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
             A := C_Error (Left); B := C_Error (Right);
             EOF := True;
             State.Good := A = 0 and then B = 0;
-         elsif A > 127 or else A = 0 then
+         elsif A = 0 or else A > 255 or else (A > 127 and then not Absolute_Dependency) then
             State.Good := False;
          else
             C := Character'Val (A);
+            --  GNAT records the absolute configuration path on a D row.
+            --  Its bytes, including spaces, cannot name the selected spec.
+            if State.Kind = Dependency and then State.Field = 1 and then C = '/'
+              and then (Item.Last = 0 or else (Item.Last = 1 and then Item.Data (1) = '"'))
+            then
+               Absolute_Dependency := True;
+            end if;
             if C not in ' ' | ASCII.HT | ASCII.CR | ASCII.LF then Append (Item, C); end if;
          end if;
          if State.Good and then (EOF or else C in ' ' | ASCII.HT | ASCII.CR | ASCII.LF) then
@@ -407,7 +415,10 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
                              Main_Functions, Main_Procedures, Evidence);
                Reset (Item);
             end if;
-            if State.Good and then (EOF or else C = ASCII.LF) then End_Line (State); end if;
+            if State.Good and then (EOF or else C = ASCII.LF) then
+               End_Line (State);
+               Absolute_Dependency := False;
+            end if;
          end if;
       end loop;
       if Left /= System.Null_Address then A := C_Close (Left); State.Good := State.Good and then A = 0; end if;

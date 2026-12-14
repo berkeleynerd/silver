@@ -497,7 +497,18 @@ def protected_call_evidence(report_dir: Path, package: str, package_stem: str, p
         require(before.is_file() and after.is_file(), "application: missing protected call evidence")
         contents = before.read_bytes()
         require(after.read_bytes() == contents, "application: inconsistent protected call evidence")
-        lines = [line.split() for line in contents.decode("ascii").splitlines() if line.strip()]
+        require(b"\0" not in contents, "application: NUL in protected ALI")
+        # Match Read_Unit's byte separators before decoding. An absolute D
+        # dependency (possibly quoted and containing spaces) cannot select
+        # the package spec. Preserve its opaque path bytes one for one.
+        lines = []
+        for line in contents.split(b"\n"):
+            fields = re.findall(rb"[^ \t\r]+", line)
+            if not fields:
+                continue
+            absolute = len(fields) >= 2 and fields[0] == b"D" and fields[1].startswith((b"/", b'"/'))
+            require(line.isascii() or absolute, "application: non-ASCII byte in protected ALI")
+            lines.append([field.decode("latin-1") for field in fields])
         headers = [row for row in lines if row[0] == "QQ"]
         require(len(headers) == 1 and len(headers[0]) == 4
                 and headers[0][:3] == ["QQ", "SPARKVERSION", "FSF"]
