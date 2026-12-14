@@ -311,8 +311,9 @@ procedure Silver with SPARK_Mode => On is
          Main_Source : constant String :=
            (if Package_Mode then Units.Unit_Source (Sources, Units.Main_Body) else Source);
          Package_Name : constant String :=
-           (if Package_Mode then Lower_Name (Source
-             (Analysis.Package_Info.Name_First .. Analysis.Package_Info.Name_After - 1)) else "");
+           (if Package_Mode then Lower_Name ("### ++ Gate.Operand.source.name ++
+  driver_chars% "\n             (" ++ Gate.Operand.info.name ++ driver_chars% ".Name_First .. " ++
+  Gate.Operand.info.name ++ driver_chars% r###".Name_After - 1)) else "");
          "### ++ Field.packageStem.spelling ++ driver_chars% r###" : constant String := Package_Reports.Package_Stem (Package_Name);
          Package_Context : constant Package_Reports.Context :=
            (if Package_Mode then Package_Reports.For_Package (Analysis.Package_Info)
@@ -332,7 +333,8 @@ procedure Silver with SPARK_Mode => On is
     (driver_chars% "Silver_Output_Profile.Direct_Uses (Source, Include_Local_Procedures => False)") ++
   driver_chars% r###"
          Base_Main_Context : constant Package_Reports.Context :=
-           (if Package_Mode then Package_Reports.For_Main (Analysis.Package_Info) else Package_Reports.Empty_Context);
+           (if Package_Mode then Package_Reports.For_Main ("### ++ Gate.Operand.info.name ++
+  driver_chars% r###") else Package_Reports.Empty_Context);
          "### ++ Gate.ContextSlot.main.name ++ driver_chars% r###" : Package_Reports.Context :=
            (Base_Main_Context with delta Owner_Direct_Uses => "### ++ Gate.Operand.ownUses.name ++
   driver_chars% ",\n              Direct_Uses => (if Package_Mode then " ++ Gate.Operand.directUses.expression ++
@@ -822,8 +824,10 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
    use type Procedures.Metadata;
    use type Procedures.Parameter_Mode;
 
-   type Report_Scope is (Main_Report, Package_Report);
-   type Ceiling_Assessment is (Unresolved, Not_Required, Required);
+   type Report_Scope is ("### ++ Gate.Scope.main.name ++ driver_chars% ", " ++ Gate.Scope.packageUnit.name ++
+  driver_chars% ");\n   type Ceiling_Assessment is (" ++
+  List.intercalate (driver_chars% ", ") ([none, some false, some true].map Gate.status) ++
+  driver_chars% r###");
    type Routine_Identity is record
       Name, Body_Range : Packages.Name_Span := Packages.No_Name;
       Kind : Packages.Routine_Kind := Packages.Procedure_Routine;

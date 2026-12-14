@@ -1,7 +1,6 @@
 module
 
-public import Silver.ProtectedToolProject
-public import Silver.ProtectedToolReceiptCore
+public import Silver.ProtectedAliProducer
 
 @[expose] public section
 noncomputable section
@@ -88,9 +87,17 @@ def AssessCall.inputs (call : AssessCall) (unit : Job) : Job :=
 
 theorem assessCall_inputs (unit : Job) : assessCall.inputs unit = unit := rfl
 
+/-- Compile computes this local before the call. Its evaluated value
+selects the ALI stem even when the full package name needs an alias. -/
+def stemArgument : Field := .packageStem
+
+theorem assessCall_stem (host : Host) (unit : Job) :
+    let locals : Locals := ⟨host, packageName unit.sources unit.analysis.packageInfo, mode unit.analysis⟩
+    (stemArgument.eval locals).toList = Ali.stem (assessCall.inputs unit) := rfl
+
 def AssessCall.render (call : AssessCall) : List Char :=
   driver_chars% "Silver_Protected_Report_Evidence.Assess\n              (Report_Directory => Directory & " ++
-  quoted ('/' :: call.folder.toList) ++ driver_chars% ", Package_Stem => " ++ Field.packageStem.spelling ++
+  quoted ('/' :: call.folder.toList) ++ driver_chars% ", Package_Stem => " ++ stemArgument.spelling ++
   driver_chars% ",\n               Source => " ++ call.source.name ++ driver_chars% ", Info => " ++ call.info.name ++
   driver_chars% ",\n               Main_Functions => " ++ call.functions.name ++
   driver_chars% ", Main_Procedures => " ++ call.procedures.name ++
@@ -121,6 +128,10 @@ def forMain : Scope := .main
 
 def InitialCeiling.eval (init : InitialCeiling) (scope : Scope) (info : PackageBindings.Metadata) : Option Bool :=
   if scope = init.scope ∧ info.protectedObject ≠ {} then init.present else init.absent
+
+theorem initial_main (info : PackageBindings.Metadata) :
+    initial.eval forMain info = if info.protectedObject = {} then some false else none := by
+  simp [InitialCeiling.eval, initial, forMain]
 
 def InitialCeiling.render (init : InitialCeiling) : List Char :=
   driver_chars% "(if Scope = " ++ init.scope.name ++
@@ -361,8 +372,8 @@ theorem ordinary {unit : Job} (selected : mode unit.analysis = false)
       if flags.read && !flags.tooLong && flags.complete then
         .ok ⟨some false, some (some false), flags⟩
       else .error .report := by
-  simp only [Program.execute, selected, Bool.false_eq_true, ↓reduceIte, List.nil_append,
-    InitialCeiling.eval, initial, absent, ne_eq, not_true_eq_false, and_false]
+  rw [Program.execute, initial_main, ite_eq_left absent, ite_eq_right (Bool.eq_false_iff.mp selected),
+    List.nil_append]
   exact main_step unit answer report false
 
 end Gate
