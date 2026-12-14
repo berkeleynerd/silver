@@ -536,9 +536,14 @@ filesystem and private directory must provide reliable, stable observations.
 Silver owns receipt extraction, checksum comparison, the retained direct
 call and lock check, work-order decoding and agreement with source effects.
 The [source comparison](../proof/Silver/ProtectedAssessmentSource.lean)
-reconstructs the two reader bodies with the interpreted path expressions,
-guards, tags and pattern. The successful projection concerns the supported
-producer layout. It does not classify every possible damaged file or
+reconstructs both readers using the same typed operations that evaluate
+their byte and word transitions, file selection and checks. The
+[Main gate](../proof/Silver/ProtectedDriverGate.lean) shares its operand
+selectors, receipt destination and report guards with the driver rendering.
+The interpretation of individual native operations, source-bound
+expressions, fixed declarations and SPARK contracts still needs review.
+The proof takes the raw report policy as a separate response and covers
+the successful receipt projection on the supported producer layout. It does not classify every possible damaged file or
 establish that the remaining native gates accepted a particular invocation.
 Those claims require the native policy, its SPARK checks and the relevant
 real-tool and corruption controls.

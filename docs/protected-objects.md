@@ -398,6 +398,42 @@ applicable checks. The shared delivery decision belongs to
 | [#530 Standalone report helpers](https://github.com/berkeleynerd/silver/issues/530) | [Independent review](evidence/protected-objects-508-20261211/integration-review/native-coverage-530.md) found four private procedures checked only in their callers. Explicit global contracts preserve their parameter domains and request separate analysis. |
 | [#531 Solver cache budgets](https://github.com/berkeleynerd/silver/issues/531) | The [cache review](evidence/protected-objects-508-20261211/integration-review/cache-budget-531.md) identified reused failures from the lower budget. Normal compiler proofs now select their solver cache by proof options and toolchain lock. |
 
+### Response to the December 14 review
+
+[Review #532](https://github.com/berkeleynerd/silver/issues/532) examined
+`e6743ccba0`. Its findings reopen the delivery decision. The earlier Linux
+results below identify the inputs reviewed at that time. The correspondence
+repair needs its own integrated checks and independent review.
+
+| Finding | Decision and scope |
+| --- | --- |
+| M1 | Require a source-linked assessment before merge. [#534](https://github.com/berkeleynerd/silver/issues/534) and [#535](https://github.com/berkeleynerd/silver/issues/535) give the ALI and Why steps a shared rendering and interpretation. [#536](https://github.com/berkeleynerd/silver/issues/536) connects those steps, the final receipt and the Main report gate. The claim concerns supported producer files and the selected driver path. It excludes a general Ada interpreter and a classification of every damaged file. |
+| L1 | The [assurance statement](assurance.md#library-level-protected-scalar-object) names the physical worker equations, native contracts, outer readers, storage, source interpretation and external tools. This delivery constructs no closed Lean witness to all of these premises. [#542](https://github.com/berkeleynerd/silver/issues/542) tracks that work. |
+| L2 | Faithful generation is an external premise. An elimination has no Lean certificate. Structural tokens have no general mapping to GNATprove records. The source argument covers the full inventory independently. Termination follows from total execution functions. |
+| L3 | The [producer boundary](trusted-boundary.md#library-level-protected-object-boundary) specifies layout, byte ranges, locking coverage, direct symbols, owner inventory and cross-channel agreement. The successful request projection uses workspace stability. The Main gate is conditional on the raw report response. Publication effects are external. |
+| L4 | A source trace exists for each input. Each acquisition identifies a caller and gives a checked step on the incoming state. Ordinary assignments can intervene. Uniqueness is open in [#542](https://github.com/berkeleynerd/silver/issues/542). |
+| L5 | Admission combines interpreted fragments, exact source pins and hand-paired meanings. A pin checks the selected text. Its interpretation still needs review against that text. |
+| L6 | Current ordinary and protected installations use whole-scan equations. There is no equivalence theorem to the earlier per-callee walk or historical acceptance. The older packed source and native execution lemmas now take a physical library. |
+| L7 | In the earlier full run CVC5 alone proved the assertion at `silver_output_profile.adb:10499:16` in 205.642 s and Alt-Ergo alone proved the postcondition at `4344:27` in 203.076 s (203.054 s in the raw attempt). The option was `--timeout=60`. Older measurements found a 241 CPU-second guard. That guard was not measured in this run. [#373](https://github.com/berkeleynerd/silver/issues/373) tracks headroom. |
+| L8 | The previous complete Lean audit used incremental objects and a fresh axiom audit. It gives no clean-build or separate kernel-replay result. |
+| L9 | The prior 984 methods comprised 815 retained and 169 refreshed results. An earlier 16 MiB stack overflow prompted the 64 MiB Linux validation setting. The new wrapper captures stack limits and executable hashes. [#541](https://github.com/berkeleynerd/silver/issues/541) tracks recording these in the managed journal. |
+| L10 | [#537](https://github.com/berkeleynerd/silver/issues/537) adds negative controls and distinguishes genuine absence from dangling or unreadable work orders. Check separately for five earlier caller-only notices, `Failure` in `silver.adb` and `Match_Byte`, `End_String`, `End_Theory`, `Structural` in `silver_image_model.adb`. [#435](https://github.com/berkeleynerd/silver/issues/435) tracks automatic detection. |
+| L11 | [#538](evidence/protected-objects-508-20261211/integration-review/utf8-roots-538.md) reproduces the rejection under a non-ASCII installation root. The two readers preserve opaque bytes on absolute dependency rows while checking the package specification separately. |
+| L12 | The [Oracle](../oracle.md) limits pragmas in author source. The compiler owns the separate configuration, used with identical author bytes for proof and build. This is the documented implementation reading. It records no additional owner quotation, waiver or Oracle amendment. |
+| L13 | [#539](https://github.com/berkeleynerd/silver/issues/539) documents and tests restrictions on repeating the enclosing package name. |
+| I1 | Default priority 48 and ceiling 97 come from the target model. Non-nesting rests on the caller and call-free action rules. There is no dynamic lock-state model. |
+| I2 | The source trace does not observe binary lock operations. The compilation premise concerns status and output bytes. |
+| I3 | The protected derivation does not use `Contract.parseFaithful`. |
+| I4 | The trusted libc boundary includes `C_System` and the two shell absence tests for missing entries and links. |
+| I5 | Binder locking and dispatch settings are retained observations. The driver does not check them on every compile. |
+| I6 | The source policy scans annotation pragmas. The separate `Logical_Equal` aspect on `Same_Coordinate_Digits` was reviewed directly. |
+| I7 | `No_Functions` and three record declarations have whole-file coverage only. |
+| I8 | Lean locates bodies by name. The selected reader names are unique on the reviewed input. General Ada scope resolution remains outside this selection. |
+| I9 | Stopped attempts carry placeholder times. Use completed solver answers for timing and the recorded command and policy for the memory limit. |
+| I10 | Ordinary protected-metadata fields have default values. No separate machine-checked historical equivalence is claimed. |
+| I11 | The [language rules](../language.md#library-level-protected-scalar-object) describe visible earlier constants, hiding by members and name sharing between body state and cells. |
+| I12 | Four array frame postconditions omit `Direct_Callees`. The report policy requires the actual direct-callee set. A missing required edge rejects the report. |
+
 ## Boundaries of this increment
 
 The [language rules](../language.md#library-level-protected-scalar-object)
@@ -430,7 +466,7 @@ The [trusted boundary](trusted-boundary.md#library-level-protected-object-bounda
 identifies the runtime, physical reader, stable workspace and producer
 assumptions. Tasks, waiting entries and scheduling remain separate work.
 
-### Linux x86-64
+### Linux x86-64 before review #532
 
 The [independent delivery review](evidence/protected-objects-508-20261211/integration-review/final-delivery-review.md)
 accepted the implementation and assurance at `5e8a4a7a2e` for one object

@@ -227,6 +227,17 @@ calls. The independent Why work order counts only annotated, correctly
 located Main ceiling checks. A missing work order requires a successful
 absence check. The [projected driver route](../proof/Silver/ProtectedObserved.lean)
 links these files to the same proof invocation as the generated obligations.
+The [ALI transitions](../proof/Silver/ProtectedAliNative.lean) and
+[Why reader](../proof/Silver/ProtectedWhyNative.lean) refine the two
+file models on the declared producer domains. The [assessment program](../proof/Silver/ProtectedAssessmentProgram.lean)
+evaluates the ordered checks and writes the final receipt even on a
+failed read. A missing success flag prevents resolution regardless of the
+ceiling bit. The [Main gate](../proof/Silver/ProtectedGateExecution.lean)
+uses the rendered driver and receipt sources. For the same packet the
+assessed bit determines the projected ceiling rows and the context
+inspected on a successful Main read. Ordinary packages skip assessment.
+The gate quantifies over read, size and completeness responses and returns
+early on failure.
 The native raw report policy, flow witnesses, tool completion and publication
 effects have separate verification and environmental requirements.
 [Delivery assurance and validation](protected-objects.md#delivery-assurance-and-validation)
