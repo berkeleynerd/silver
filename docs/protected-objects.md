@@ -402,8 +402,10 @@ applicable checks. The shared delivery decision belongs to
 
 [Review #532](https://github.com/berkeleynerd/silver/issues/532) examined
 `e6743ccba0`. Its findings reopen the delivery decision. The earlier Linux
-results below identify the inputs reviewed at that time. The correspondence
-repair needs its own integrated checks and independent review.
+results below identify the inputs reviewed at that time. The
+[renewed proof review and complete Lean check](evidence/protected-objects-508-20261211/integration-review/receipt-review-532.md)
+cover the repaired implementation at `8ad2d8bbf8`. The compiler evidence
+and regression suite require separate validation.
 
 | Finding | Decision and scope |
 | --- | --- |

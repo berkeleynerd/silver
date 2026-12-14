@@ -180,6 +180,10 @@ carry the frame through each member and field. The comparison covers a
 rejected attempt before the literal check and preserves metadata written by
 earlier declarations. It uses the same source prefix, library and storage as
 the enclosing package reader. It requires no successful admission.
+The [binding review](protected-objects.md#response-to-the-december-14-review)
+distinguishes interpreted steps from pinned statements whose meaning
+is paired by hand. See the [declaration](../proof/Silver/ProtectedDeclarationNative.lean)
+and [operation](../proof/Silver/ProtectedOperationNative.lean) readers.
 
 The [packed endpoint](../proof/Silver/ProtectedCurrentSourceSafety.lean)
 uses one accepted physical reading for the declaration, action table,
@@ -230,9 +234,12 @@ links these files to the same proof invocation as the generated obligations.
 The [ALI transitions](../proof/Silver/ProtectedAliNative.lean) and
 [Why reader](../proof/Silver/ProtectedWhyNative.lean) refine the two
 file models on the declared producer domains. The [assessment program](../proof/Silver/ProtectedAssessmentProgram.lean)
-evaluates the ordered checks and writes the final receipt even on a
+evaluates the ordered checks and assesses the final receipt even on a
 failed read. A missing success flag prevents resolution regardless of the
-ceiling bit. The [Main gate](../proof/Silver/ProtectedGateExecution.lean)
+ceiling bit. On ALI parse failure the proof covers this rejection. Ada
+may retain partial array writes that the [reader model](../proof/Silver/ProtectedAliNativeState.lean)
+discards. Receipt equality applies to the supported producer files.
+The [Main gate](../proof/Silver/ProtectedGateExecution.lean)
 uses the rendered driver and receipt sources. For the same packet the
 assessed bit determines the projected ceiling rows and the context
 inspected on a successful Main read. Ordinary packages skip assessment.
