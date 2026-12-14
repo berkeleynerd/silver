@@ -74,13 +74,13 @@ def openedProgram : Expr (List Char × Owner × Opened) Fields :=
        let result := loopProgram.run (o,initialReaders.run,cs)
        finishProgram.run ⟨result.1,result.2,eof,closed⟩⟩
 
-def readProgram : Expr (List Char × Owner × File) Fields :=
+def readBody : Expr (List Char × Owner × File) Fields :=
   ⟨initialReaders.text ++ driver_chars% "\n      C, Error : Interfaces.C.int;\n   begin\n      " ++
     openCall.text ++ nl 6 ++ openedProgram.text,
     fun (path,o,file) => openedProgram.run (path,o,openCall.run file)⟩
 
-def readSource : List Char :=
-  driver_chars% r###"   procedure Read_Model
+def readRoutine : Expr (List Char × Owner × File) Fields :=
+  enclose (driver_chars% r###"   procedure Read_Model
      (Path, Source : String; Info : Packages.Metadata; Evidence : in out Receipt)
      with Pre => Silver_Platform.Valid_Path (Path);
    procedure Read_Model
@@ -88,7 +88,30 @@ def readSource : List Char :=
    is
       use Silver_Libc;
       File : System.Address;
-      "### ++ readProgram.text ++ driver_chars% "\n   end Read_Model;\n\n"
+      "###) (driver_chars% "\n   end Read_Model;\n\n") readBody
+
+/-- This is the complete reader section embedded in the checked Ada
+body. The executable projection writes both receipt fields. -/
+def readProgram : Expr (List Char × Owner × File) Fields :=
+  enclose (
+  driver_chars% r###"   --  GNAT's typed Why input encodes this path to a verification-condition label
+   --  as arrays. Tokens inside a quoted Silver literal cannot act as brackets,
+   --  commas or AST tags. Node numbers and the check number vary between runs.
+   type Mark is (Left_Array, Right_Array, Left_Object, Right_Object, Comma, Node_Number, Assert_Tag, Location_Tag,
+                 Main_File, Line_Number, Label_Tag, Annotation, Other);
+   type Marks is array (Positive range <>) of Mark;
+   Pattern : constant Marks :=
+     ("### ++
+  patternSource ++
+  driver_chars% r###");
+   subtype Field_Number is Natural range 0 .. 10;
+"### ++
+  initialScan.text ++ decimalSource ++ ceilingSource ++
+  scopeSource ++ eventSource ++ byteSource ++
+  shellSource) [] readRoutine
+
+theorem readProgram_eval (path : List Char) (o : Owner) (file : File) :
+    readProgram.run (path,o,file) = openedProgram.run (path,o,openCall.run file) := rfl
 
 /-- File denotes the observation at path. The argument is also used in
 the shell fallback and must designate that same file. -/
@@ -109,7 +132,7 @@ theorem failed_open (path : List Char) (o : Owner) (entry : Entry) :
 theorem readAt_eq (path : List Char) (o : Owner) (f : File) :
     readAt path o f = read o f := by
   cases f with
-  | absent | inaccessible => simp only [read, readAt, readProgram, openCall, failed_open]
+  | absent | inaccessible => simp only [read, readAt, readProgram_eval, openCall, failed_open]
   | contents => rfl
 
 theorem checked (o : Owner) (valid : o.sources.Valid)
@@ -120,7 +143,7 @@ theorem checked (o : Owner) (valid : o.sources.Valid)
   obtain ⟨clean,quoted,found⟩ := native_scan o valid cs ts ns spelling layout (by rw [result])
   have final := found.trans result
   have done := loop_complete o ⟨{},{}⟩ cs (document_bytes document) clean
-  simp only [read, readAt, readProgram, openCall, openedProgram, loopProgram, initial_eq, done,
+  simp only [read, readAt, readProgram_eval, openCall, openedProgram, loopProgram, initial_eq, done,
     finishProgram, both, neg, final, quoted, finish_valid document]
   rfl
 
@@ -131,10 +154,21 @@ theorem read_exact {owner : Owner} {file : File} {ceiling : Bool}
     (valid : owner.sources.Valid) (issued : Emitted owner file ceiling) :
     read owner file = some ceiling := by
   cases issued with
-  | absent => simp only [read, readAt, readProgram, openCall, failed_open]
+  | absent => simp only [read, readAt, readProgram_eval, openCall, failed_open]
   | @contents cs ts theories document spelling layout located unique =>
     apply checked owner valid cs ts (theories.flatMap Theory.events) _ document spelling layout
     simpa only [Nat.zero_add] using theories_fold owner theories located {} 0 rfl (by simpa using unique)
+
+theorem fields_exact (path : List Char) {owner : Owner} {file : File} {ceiling : Bool}
+    (valid : owner.sources.Valid) (issued : Emitted owner file ceiling) :
+    readProgram.run (path,owner,file) = ⟨true,ceiling⟩ := by
+  have accepted := (readAt_eq path owner file).trans (read_exact valid issued)
+  unfold readAt at accepted
+  cases eq : readProgram.run (path,owner,file) with
+  | mk checked found =>
+    rw [eq] at accepted
+    cases checked <;> simp [Fields.receipt] at accepted ⊢
+    exact accepted
 
 theorem refines {owner : Owner} {file : File} {ceiling : Bool}
     (valid : owner.sources.Valid) (issued : Emitted owner file ceiling) :

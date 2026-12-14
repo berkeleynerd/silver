@@ -18,22 +18,7 @@ set_option maxHeartbeats 10000000
 from the typed steps evaluated by Native.readAt, including the model
 scan defaults and the shell fallback. The shared Word, Number and Fold
 operations occur in the surrounding ALI and metadata source sections. -/
-def source : List Char :=
-  driver_chars% r###"   --  GNAT's typed Why input encodes this path to a verification-condition label
-   --  as arrays. Tokens inside a quoted Silver literal cannot act as brackets,
-   --  commas or AST tags. Node numbers and the check number vary between runs.
-   type Mark is (Left_Array, Right_Array, Left_Object, Right_Object, Comma, Node_Number, Assert_Tag, Location_Tag,
-                 Main_File, Line_Number, Label_Tag, Annotation, Other);
-   type Marks is array (Positive range <>) of Mark;
-   Pattern : constant Marks :=
-     ("### ++
-  patternSource ++
-  driver_chars% r###");
-   subtype Field_Number is Natural range 0 .. 10;
-"### ++
-  Native.initialScan.text ++ Native.decimalSource ++ Native.ceilingSource ++
-  Native.scopeSource ++ Native.eventSource ++ Native.byteSource ++
-  Native.shellSource ++ Native.readSource
+def source : List Char := Native.readProgram.text
 
 def metadataBodySource : List Char :=
   driver_chars% r###"package body Silver_Application_Report_Metadata with SPARK_Mode => On is

@@ -116,14 +116,21 @@ def positionProgram : Expr PositionArgs Nat :=
    fun a => if badBounds.run a then 0
       else positionLoop a.line a.column ⟨1,1,none⟩ a.unit.first (selected.run a)⟩
 
-def positionSource : List Char :=
-  driver_chars% r###"   function Position_At
+/-- Bind a body to its enclosing declarations and named terminator.
+The enclosing text contributes no additional executable statements. -/
+def Code.enclose {α : Type} (head tail : List Char) (body : Code α) : Code α :=
+  ⟨head ++ body.text ++ tail, body.run⟩
+
+def positionRoutine : Expr PositionArgs Nat :=
+  enclose (driver_chars% r###"   function Position_At
      (Source : String; Unit : Units.Span; Line, Column : Natural) return Natural
    is
-      "### ++ positionProgram.text ++ driver_chars% "\n   end Position_At;\n\n"
+      "###) (driver_chars% "\n   end Position_At;\n\n") positionProgram
+
+def positionSource : List Char := positionRoutine.text
 
 def positionAt (o : Owner) (line column : Nat) :=
-  positionProgram.run ⟨1, o.sources.pool.take o.sources.used, o.sources.units .mainBody, line, column⟩
+  positionRoutine.run ⟨1, o.sources.pool.take o.sources.used, o.sources.units .mainBody, line, column⟩
 
 theorem positionAt_eq (o : Owner) (valid : o.sources.Valid) (line column : Nat) :
     positionAt o line column =
@@ -141,7 +148,7 @@ theorem positionAt_eq (o : Owner) (valid : o.sources.Valid) (line column : Nat) 
         o.sources.unitSource .mainBody := by
     rw [ApplicationUnits.Bundle.unitSource, List.drop_take, List.take_take]
     rw [Nat.min_eq_left (by omega)]
-  simp only [positionAt, positionProgram, badBounds, either, length, Nat.not_lt_of_ge after,
+  simp only [positionAt, positionRoutine, enclose, positionProgram, badBounds, either, length, Nat.not_lt_of_ge after,
     Nat.not_lt_of_ge wide, decide_false, selected, loop_position]
   rfl
 

@@ -12,24 +12,30 @@ open Code ImageModel.JSON
 For the two digit loops the left component is Item.Data (Start .. P - 1).
 The first loop only checks nonemptiness. It never converts a check number. -/
 
-def scanDigits : List Nat → List Nat × List Nat
+def scanWhile (test : Nat → Bool) : List Nat → List Nat × List Nat
   | [] => ([], [])
   | c :: cs =>
-    if digit c then
-      let tail := scanDigits cs
+    if test c then
+      let tail := scanWhile test cs
       (c :: tail.1, tail.2)
     else ([], c :: cs)
 
+/-- With P at the first byte of a suffix the bound P <= Item.Last
+means the suffix is nonempty. Incrementing P consumes exactly its head.
+Both P loops execute the predicate rendered after the short circuit. -/
+def whileAvailable (test : Expr Nat Bool) : Expr (List Nat) (List Nat × List Nat) :=
+  ⟨driver_chars% "while P <= Item.Last and then " ++ test.text ++ driver_chars% " loop P := P + 1; end loop;",
+    scanWhile test.run⟩
+
 def scanProgram : Expr (List Nat) (List Nat × List Nat) :=
-  ⟨driver_chars% "while P <= Item.Last and then Item.Data (P) in '0' .. '9' loop P := P + 1; end loop;",
-    scanDigits⟩
+  whileAvailable ⟨driver_chars% "Item.Data (P) in '0' .. '9'", fun c => decide (48 ≤ c ∧ c ≤ 57)⟩
 
 theorem scan_eq (cs) : scanProgram.run cs = (cs.takeWhile digit, cs.dropWhile digit) := by
-  change scanDigits cs = _
+  change scanWhile digit cs = _
   induction cs with
   | nil => rfl
   | cons c cs ih =>
-    rw [scanDigits, List.takeWhile_cons, List.dropWhile_cons, ih]
+    rw [scanWhile, List.takeWhile_cons, List.dropWhile_cons, ih]
     cases digit c <;> rfl
 
 private theorem checkedSlice (a cs : List Nat) :
