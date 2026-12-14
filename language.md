@@ -1126,7 +1126,8 @@ Each `protected_operation_body` is a block completion of the corresponding
 signature, in declaration order. It repeats the matching header, followed
 by `is`, any local declarations, `begin`, the statements and `end Op;`
 with the operation's name. Protected functions require this block form.
-Operations and cells share a scope. Their names must differ from each
+The object name must differ from the enclosing package name and all earlier
+exports. Operations and cells share a scope. Their names must differ from each
 other, the enclosing package name and the protected object name. Within
 the object a member may hide an earlier exported constant or subtype.
 An operation may read an earlier exported scalar constant that is still
