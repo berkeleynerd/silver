@@ -192,10 +192,11 @@ uses one accepted physical reading for the declaration, action table,
 initialized program, tool job and execution. It takes `PhysicalWorkers`,
 `PhysicalSource.Execution` and `PhysicalSource.NativeContracts` as
 parameters, along with the outer readers, unit source interpretation,
-backing storage and tool contract. The tool model for a supplied context does not construct
-a physical library or exhibit a closed protected example satisfying all
-these premises. [#542](https://github.com/berkeleynerd/silver/issues/542)
-tracks a proposed example and the separate question of trace uniqueness.
+backing storage and tool contract. The tool model for a supplied context
+does not construct a physical library or exhibit a closed protected
+example satisfying all these premises. [#542](https://github.com/berkeleynerd/silver/issues/542)
+tracks an example with the worker equations and contracts instantiated
+and the separate question of trace uniqueness.
 The [current reader comparison](../proof/Silver/ProtectedCurrentPhysicalReads.lean)
 compares whole scans for each installation, ordinary or protected. The older
 per-callee `RoutineBodyWalk` formulation has no proved equivalence to this
