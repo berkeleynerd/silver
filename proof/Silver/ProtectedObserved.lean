@@ -1,7 +1,6 @@
 module
 
-public import Silver.ProtectedEmission
-public import Silver.ProtectedApplicationExecution
+public import Silver.ProtectedGateExecution
 
 @[expose] public section
 noncomputable section
@@ -27,7 +26,7 @@ structure Packet where
 
 def Packet.receipt (packet : Packet) (unit : Job) : Receipt :=
   if mode unit.analysis then
-    (Assess.read unit packet.directory).getD (Ali.Graph.receipt {})
+    Assess.program.lastReceipt unit packet.directory
   else Ali.Graph.receipt {}
 
 def Packet.evidence (packet : Packet) (unit : Job) : Evidence :=
@@ -45,16 +44,21 @@ structure Emitted (host : Host) (reading : Reading ctx sources) (packet : Packet
     packet.mainCeiling = ceilingRows reading.metadata ceiling
   runtime : packet.runtime = (job host reading).libraries
 
-/-- This strengthens the intermediate guard interface. In particular,
-every retained direct protected call has a locking row even when the
-report itself did not claim a ceiling. -/
+/-- The indexed source execution, public decision and report identities
+use the same job, directory, final receipt and ceiling bit. Ordinary
+packages skip the assessment and inspect the default Main context. -/
 structure Decoded (host : Host) (reading : Reading ctx sources) (packet : Packet) : Prop where
-  body : Source.assessmentBody = String.ofList Assess.source
-  metadata : Source.applicationReportMetadataBody = String.ofList Why.metadataBodySource
   result : let unit := job host reading
            Faithful unit (packet.evidence unit) reading.acquisitionEdge
+  gate : let unit := job host reading
+         ∃ ceiling, mainAssessment unit (packet.evidence unit) = some ceiling ∧
+           packet.mainCeiling = ceilingRows reading.metadata ceiling ∧
+           ThroughMain unit packet.directory
+             (if mode unit.analysis then some (packet.receipt unit) else none) ceiling
   extracted : let unit := job host reading
               mode unit.analysis = true →
+                Assess.checked (Assess.program.lastReceipt unit packet.directory) =
+                  some (packet.receipt unit) ∧
                 Assess.read unit packet.directory = some (packet.receipt unit) ∧
                 ∀ caller id, (packet.receipt unit).calls caller id = true →
                   holds reading.metadata (.routine id) = true → (packet.receipt unit).locks caller = true
@@ -63,6 +67,7 @@ theorem Emitted.decode {reading : Reading ctx sources} {packet : Packet}
     (emitted : Emitted host reading packet) : Decoded host reading packet := by
   let unit := job host reading
   have physical (selected : mode unit.analysis = true) :
+      Assess.checked (Assess.program.lastReceipt unit packet.directory) = some (packet.receipt unit) ∧
       Assess.read unit packet.directory = some (packet.receipt unit) ∧
       Receipt.Producer unit.analysis (packet.receipt unit) ∧
       Receipt.Written reading.metadata (packet.receipt unit) reading.acquisitionEdge ∧
@@ -71,21 +76,43 @@ theorem Emitted.decode {reading : Reading ctx sources} {packet : Packet}
         holds reading.metadata (.routine id) = true → (packet.receipt unit).locks caller = true := by
     obtain ⟨exports, ceiling, translated, names⟩ := emitted.protectedReport selected
     obtain ⟨read, produced, written⟩ := translated.decoded selected
+    have native := Assess.execute_eq translated.paths
+      (Ali.Native.refines translated.layout
+        (translated.original.sourceBound translated.layout.representative)
+        (Ali.capacities host reading) translated.original.lockSource)
+      ((Why.Native.readAt_eq ..).trans (Why.Native.refines reading.valid translated.order))
+    have evaluated := native.trans read
     have computed : packet.receipt unit = Assess.finished exports.receipt ceiling := by
-      unfold Packet.receipt
-      rw [ite_eq_left selected, read]
-      rfl
+      rw [Packet.receipt, ite_eq_left selected]
+      unfold Assess.checked at evaluated
+      split at evaluated
+      · exact Option.some.inj evaluated
+      · contradiction
     rw [computed]
-    exact ⟨read, produced, written, names, translated.layout.locked⟩
-  refine ⟨Assess.body_exact, Why.metadata_body_exact, ?_, ?_⟩
+    exact ⟨evaluated, read, produced, written, names, translated.layout.locked⟩
+  refine ⟨?_, ?_, ?_⟩
   · refine ⟨emitted.packagePath, emitted.mainPath, emitted.routines, emitted.packageCeiling,
       emitted.ordinary, ?_, emitted.runtime⟩
     intro selected
-    obtain ⟨_, produced, written, names, _⟩ := physical selected
+    obtain ⟨_, _, produced, written, names, _⟩ := physical selected
     exact ⟨produced, written, names⟩
+  · change ∃ ceiling, mainAssessment unit (packet.evidence unit) = some ceiling ∧
+      packet.mainCeiling = ceilingRows reading.metadata ceiling ∧
+      ThroughMain unit packet.directory (if mode unit.analysis then some (packet.receipt unit) else none) ceiling
+    cases selected : mode unit.analysis with
+    | false =>
+      refine ⟨false, ?_, emitted.ordinary selected, report_ordinary reading selected⟩
+      rw [mainAssessment, ite_eq_right (by rw [selected]; decide)]
+    | true =>
+      obtain ⟨_, _, produced, written, names, _⟩ := physical selected
+      have decided := Receipt.assessed reading produced written reading.scan_closure
+      refine ⟨(packet.receipt unit).modelCeiling, ?_, names, report_decided selected ?_ decided⟩
+      · rw [mainAssessment, ite_eq_left selected]
+        exact decided
+      · rw [Packet.receipt, ite_eq_left selected]
   · intro _ selected
-    obtain ⟨read, _, _, _, locked⟩ := physical selected
-    exact ⟨read, locked⟩
+    obtain ⟨native, read, _, _, _, locked⟩ := physical selected
+    exact ⟨native, read, locked⟩
 
 /-- A file observation belongs to the proof invocation with this job,
 generated work and step index. The external relation describes what

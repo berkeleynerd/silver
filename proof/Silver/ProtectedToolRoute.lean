@@ -42,7 +42,7 @@ def packageFiles (job : Job) (op : Access) : List Request :=
 /-- Erasing the guards retains the requests on a successful return.
 The control flow and its rejection results are evaluated by Gate.Program.execute. -/
 def Gate.Statement.requests (job : Job) : Gate.Statement → List Request
-  | .assess _ => [.assess job]
+  | .assess call => [.assess (call.inputs job)]
   | .readProof => [.mainReport job]
   | .stopIf .. => []
 
@@ -100,7 +100,7 @@ theorem route_exact (job : Job) :
       compared job .afterProof ++ [.build job] ++ compared job .afterBuild ++
       [.libraries (.same .afterBuild) job.libraries, .publish] := by
   simp only [route, stages, List.flatMap_cons, List.flatMap_nil, Stage.requests, Gate.program,
-    Gate.Statement.requests, writes, reports, compared,
+    Gate.Statement.requests, Gate.assessCall_inputs, writes, reports, compared,
     List.append_assoc, List.cons_append, List.nil_append]
 
 theorem protected_files (host : Host) {ctx sources} (reading : Reading ctx sources) (declared : Declared reading)
