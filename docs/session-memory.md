@@ -1,5 +1,17 @@
 # Session memory
 
+## 2026-12-14 — Protected-object delivery independently accepted
+
+The owner directed continuation of [#417](https://github.com/berkeleynerd/silver/issues/417)
+through a validated, independently reviewed PR, including the native
+audit and [Singleton](https://github.com/berkeleynerd/silver/issues/515).
+The [independent delivery review](evidence/protected-objects-508-20261211/integration-review/final-delivery-review.md)
+accepted the Linux implementation and the documentation corrections for
+[PR #513](https://github.com/berkeleynerd/silver/pull/513). The
+[delivery record](protected-objects.md#delivery-assurance-and-validation)
+describes the evidence and scope. The owner retains the merge decision.
+Keep #417 open until verified integration on main. CLI memory was not updated.
+
 ## 2026-12-13 — Increase compiler proof memory
 
 During [#417](https://github.com/berkeleynerd/silver/issues/417), the owner

@@ -1,5 +1,15 @@
 # Protected object integration reviews
 
+The [independent delivery review](final-delivery-review.md) and
+[independent native review](terminal-native-review.md) accepted the Linux
+implementation and evidence at `5e8a4a7a2e`. The lead confirmed the
+omitted catalogue entry and ceiling exception in the language summary.
+The [documentation correction](https://github.com/berkeleynerd/silver/commit/c524313cea)
+also reconciles report ownership, configuration, the producer completeness
+assumption and the profile body and specification counts. The delivery
+reviewer checked the exact correction and cleared the publication condition.
+The compiler, Lean sources, tests and sample inputs did not change.
+
 These Linux x86-64 reviews cover specific concerns on PR #513. Each report
 identifies its original inputs and limits. The first round covers the changes
 through `5360f4a3ba`. The December 13 reviews cover the later Ada changes

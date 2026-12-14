@@ -428,6 +428,15 @@ assumptions. Tasks, waiting entries and scheduling remain separate work.
 
 ### Linux x86-64
 
+The [independent delivery review](evidence/protected-objects-508-20261211/integration-review/final-delivery-review.md)
+accepted the implementation and assurance at `5e8a4a7a2e` for one object
+and a single environment caller. The reviewer confirmed that
+[`c524313cea`](https://github.com/berkeleynerd/silver/commit/c524313cea)
+resolved the publication condition. The language summary now lists the
+catalogue entry, the protected owners and the conditional Main ceiling
+witness. The assurance and trust descriptions identify the original package
+snapshots and the separate compiler-owned configuration.
+
 The [complete compiler audit](evidence/protected-objects-508-20261211/integration-review/native-full-531.md)
 on `006bd7af11` passed 2,324 flow and 20,980 proof checks across 82 units.
 Run `20261213T223647-e51b206cfa2b` took 27,601.789 managed seconds. It
@@ -438,6 +447,12 @@ independent auditor reject missing mandatory witnesses and unproved records
 even on a successful tool exit. Coverage of variable arithmetic sites relies
 on faithful generation by GNATprove. The independent audit also compares
 the reports with SARIF and summaries.
+
+The [independent native review](evidence/protected-objects-508-20261211/integration-review/terminal-native-review.md)
+matched all 30,122 SARIF entries and resolved the premises of all 2,457
+claims. Every group of solver attempts had a valid result. This includes
+goals on which an individual solver timed out or exhausted memory. The
+two earlier failed audits remain in the [cache investigation](evidence/protected-objects-508-20261211/integration-review/cache-budget-531.md).
 
 The [integrated proof review](evidence/protected-objects-508-20261211/integration-review/integrated-proof-review-5cd946.md)
 traced the component readers, ordered acquisitions and automatic discharge

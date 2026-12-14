@@ -138,3 +138,16 @@ and 8 minutes 14 seconds. The [helper review](independent-530.md) and
 respectively. Their reports identify selected settings and measurement
 limits. These intervals overlap. Runtime variant, effort, token and cost
 telemetry were unavailable to the lead.
+
+## Final independent acceptance
+
+Both reviewers selected GPT-6.3 Astra Max and inspected retained Linux
+evidence at `5e8a4a7a2e`. They confirmed only the GPT-6 family at runtime.
+The observed intervals overlap and exclude the earlier managed runs.
+Exact variant, effort, token usage and cost were unavailable.
+
+| Review | Observed seconds | Outcome |
+| --- | ---: | --- |
+| [Terminal native verification](terminal-native-review.md) | ≥447 | Accepted provenance, report coverage and solver results. The summary now separates body and specification coordinates. |
+| [Delivery against the parent criteria](final-delivery-review.md) | ≥313 | Accepted the implementation and Linux assurance. Required the general language and report descriptions to include the protected route. |
+| [Documentation follow-up](final-delivery-review.md#follow-up-on-the-documentation-correction) | 37 | Confirmed the corrections in `c524313cea` and cleared publication. |
