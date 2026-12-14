@@ -2,15 +2,17 @@
 
 ## Status and scope
 
-The #417 candidate implements the #508 design for a single library-level
-protected object. #509 covers original-source declarations, initialization
-and profile selection. #510 covers operations, callers and their proofs.
-The counter, mailbox and [Rosetta Singleton](../samples/rosetta_singleton/)
-have run through the Linux compiler. [Review findings and repairs](evidence/protected-objects-508-20261211/integration-review/)
-describe the scoped reviews. Complete validation and independent delivery
-acceptance under #511 are still pending.
+The reviewed Linux x86-64 implementation supports one library-level protected
+object of an anonymous type. The environment task is its sole caller.
+#508 defined the admitted forms. #509 implemented declarations,
+initialization and profile selection.
+#510 implemented operations and callers with their proofs. #511 covers the
+composed delivery, including the #514 package filename repair and the #515
+Rosetta Singleton mapping.
+[PR #513](https://github.com/berkeleynerd/silver/pull/513) ·
+[Oracle](../oracle.md) · [Language rules](../language.md#library-level-protected-scalar-object) ·
 [Capability plan](ravenscar-tasking-plan.md#protected-object-delivery) ·
-[Oracle](../oracle.md) · [Current package language](../language.md#bounded-library-packages)
+[Delivery assurance and validation](#delivery-assurance-and-validation)
 
 ## Source and elaboration
 
@@ -23,9 +25,9 @@ Token boundaries, identifiers, ASCII case folding, per-expression operand limits
 and file-local comment termination follow the current language. Single-file and
 ordinary package programs select their existing admission and tool policies.
 
-The new package form has the following order. Each repetition consumes original
-source in its own unit. `N` and `P` stand for author identifiers, and each closing
-identifier is mandatory and must match its opening declaration.
+The protected package form has the following order. Each repetition consumes
+original source in its own unit. `N` and `P` stand for author identifiers. Each
+closing identifier must match its opening declaration.
 
 ```text
 specification
@@ -152,9 +154,9 @@ call may occur only as the complete right-hand side of an assignment to a
 writable **bare ordinary scalar** in an eligible caller. The result kind and full
 declared result interval must fit the target. A parenthesized call, a protected
 read in an initializer, an arithmetic operand, comparison, guard, nested actual,
-Image, array component assignment or return is outside the
-selected new syntax. SPARK treats a protected function as volatile and restricts
-its external use to non-interfering contexts. Whole-scalar assignment supplies
+Image, array component assignment or return is outside the admitted protected
+call forms. SPARK treats a protected function as volatile and restricts its
+external use to non-interfering contexts. Whole-scalar assignment supplies
 one such context with an explicit snapshot and a stable destination. Subsequent
 arithmetic, guards and existing I/O may use the captured caller value.
 [SPARK RM, external state and non-interfering contexts](../references/spark/16.1/docs/lrm/source/packages.rst)
@@ -203,28 +205,29 @@ preservation of all cells outside its possible writes, and the ordinary caller
 frame and I/O trace across the operation. A function preserves the entire shared
 store. A fresh call may use either kind of operation regardless of prior calls.
 Induction on arbitrary serial selections of permitted actions gives the same
-invariant for every finite history. Ada permits simultaneous read-only actions,
-which can overlap because neither writes. Each writer excludes readers and
-other writers. Scalar input snapshots, result values and copy-back to ordinary
-caller locations still follow the actual Ada call boundaries.
+invariant for every finite history. Ada permits readers to overlap and requires
+writers to exclude both readers and other writers. In this fragment the sole
+environment task issues one call at a time. Scalar input snapshots, result
+values and copy-back to ordinary caller locations follow Ada call boundaries.
 
 Separate calls may observe different cell values. The analysis never imports a
 caller guard on a previous result into a new action. For example, an in-range
 `Old` can justify `Old + 1` under a suitable guard. A second `New_Value :=
 P.N.Read;` has the full result domain and needs its own guard. A wrapper calling
 two getters gives two snapshots. A single procedure can return a coherent pair
-through distinct `out` actuals. The complete program execution theorem for #417
-must specialize the history argument to the actual environment task, its concrete
-call order, argument/environment outcomes and external effects. Future task
-activation and scheduling need their own source and progress arguments.
+through distinct `out` actuals. The program execution theorem specializes the
+history argument to the environment task's actual call order, argument and
+environment outcomes, and external effects. Future task activation and scheduling
+need their own source and progress arguments.
+[Environment execution proof](../proof/Silver/ProtectedEnvironmentSafety.lean)
 
 All calls from Main reach a protected action with no action held. All protected
 procedures and functions are call-free. Consequently the held-application-lock
 depth along every source call path is at most one, and acquiring another lock
 while holding it is unreachable. No permitted action contains a potentially
-blocking Ada operation. This property concerns the body. A competing caller
-can wait for the object before beginning its action. A schedule-independent
-bound on waiting time would require additional assumptions.
+blocking Ada operation. With one caller there is no contention for the object.
+A future concurrent caller could have to wait before entering an action.
+A schedule-independent waiting bound would require additional assumptions.
 
 Author source specifies no priority, interrupt, scheduler, CPU or dynamic
 priority-setting operation. Ada gives the environment task the default base
@@ -289,8 +292,8 @@ configuration. Its outcomes characterize the native producer on those inputs.
 | Specification and body | Derive object identity, the private boundary, declaration/type/initializer spans, each signature and its original completion from the unit slices. Retain body and spec name occurrences, full formal slices including the zero case, and the membership of every operation and cell in its actual owner. Connect each typed cell to its evaluated initial value and declared domain. Ordinary body-private state has a different declaration site and owner. [Native package bindings](../src/silver_package_bindings.ads) |
 | Statements and calls | The physical readers must resolve every component, qualifier, formal association, return, assignment and wrapper edge. Accumulate direct reads/writes from those uses, including conditions, local initialization, output prefixes and syntactically present branches. Compute potential acquisitions, state reads/writes, outputs, I/O and blocking effects in ordinary completion order through the existing call graph. Preserve the distinction between the source read of a component and the synchronized object as a report/global identity. Enforce the separate body, runtime-context and alias restrictions at every source entry point. |
 | Actual semantics | Derive the initialized store by elaborating this source. Derive each operation transfer from its own body on every admissible incoming store and input tuple. Update the actual store and actual caller locations in source order, with the stipulated copy-in, lock, completion, copy-back and result semantics. Every placement inside Main or a wrapper must use that transfer, including repeated calls along branches and loops. Preserve the existing output prefix/failure semantics and complete ordinary scalar/frame behavior. |
-| Configuration and binary | Select the protected tool route from the accepted object's specification span. Keep the same byte-for-byte author units and selected runtime units throughout proof and build. Write an exact compiler-owned configuration containing `pragma Profile (Ravenscar);` and `pragma Partition_Elaboration_Policy (Sequential);`. The same GPR `Builder.Global_Configuration_Pragmas` and source closure must feed GNATprove and compilation. Bind the corresponding ALIs. Use the same project path under the [stable workspace premise](trusted-boundary.md#library-level-protected-object-boundary-under-verification), recheck the configuration bytes at both tool boundaries and retain the proof/build flags, ALI restrictions, sequential elaboration selection, binder locking and dispatch policies (`C` and `F`) and blocking detection on the real protected route. [Actual driver](../src/silver.adb) · [Retained proof/build/binder route](evidence/ravenscar-feasibility-421-20261122/README.md#configuration-and-exact-producer-route) |
-| Complete proof | Extend the public pipeline on the original bundle and protected configuration. Prove decidable membership, correct acceptance and rejection, finite execution under the runtime premises, complete source-derived Bronze/Silver obligations and their automatic discharge, and preservation by the bound native source/tool route. Include unused operations and ordinary functions/procedures, globals, caller/lock/termination checks, range and flow checks. Construct the source interpretation from the physical readers, their complete helper contracts and actual callees. A premise declaring the whole parse, correct effects, initialized state, coverage or discharge of the requested result would leave that conclusion open. [Existing physical source endpoint](../proof/Silver/ScalarExpressionCurrentSourceEndpoints.lean) · [Trusted producer premises](trusted-boundary.md#trusted-computing-base) |
+| Configuration and binary | Select the protected tool route from the accepted object's specification span. Keep the same byte-for-byte author units and selected runtime units throughout proof and build. Write an exact compiler-owned configuration containing `pragma Profile (Ravenscar);` and `pragma Partition_Elaboration_Policy (Sequential);`. The same GPR `Builder.Global_Configuration_Pragmas` and source closure must feed GNATprove and compilation. Bind the corresponding ALIs. Use the same project path under the [stable workspace premise](trusted-boundary.md#library-level-protected-object-boundary), recheck the configuration bytes at both tool boundaries and retain the proof/build flags, ALI restrictions, sequential elaboration selection, binder locking and dispatch policies (`C` and `F`) and blocking detection on the real protected route. [Actual driver](../src/silver.adb) · [Retained proof/build/binder route](evidence/ravenscar-feasibility-421-20261122/README.md#configuration-and-exact-producer-route) |
+| Complete proof | Use the original bundle and protected configuration throughout the pipeline. Establish decidable membership, correct acceptance and rejection, finite execution under the runtime premises, complete source-derived Bronze/Silver obligations and their automatic discharge, and preservation under the documented native and tool premises. Include unused operations and ordinary functions/procedures, globals, caller/lock/termination checks, range and flow checks. Construct the source interpretation from the physical readers, their complete helper contracts and actual callees. A premise declaring the whole parse, correct effects, initialized state, coverage or discharge of the requested result would leave that conclusion open. [Protected source endpoint](../proof/Silver/ProtectedCurrentSourceSafety.lean) · [Assurance and premises](assurance.md#library-level-protected-scalar-object) · [Delivery evidence](#delivery-assurance-and-validation) |
 
 A memory-safe parser, a changed source hash, or a proof over an independently
 supplied list of operations cannot provide the link between these rows. Tests
@@ -367,14 +370,6 @@ reproduced the bound under the documented producer assumptions.
 [Protected-report derivation](protected-objects-report-capacity.md) ·
 [Preceding package envelope](procedure-runtime-effects-report-capacity.md#successor-calculation)
 
-Delivery requires the focused native helper and caller checks, the complete
-native compiler/runtime proof, actual-source Lean and axiom audit, exact-route
-application proof/build/run positives, rejection and corrupted-report controls,
-dense source/stack frontiers and ordinary regressions. Record the applicable
-Linux inputs, runtime assumptions, capacity arithmetic, independent review and
-disposition. #511 reconciles language, catalogue, examples, assurance, Rosetta
-and remaining task/entry milestones against this design.
-
 ## Review findings and repairs
 
 The [independent reviews and controls](evidence/protected-objects-508-20261211/integration-review/)
@@ -417,3 +412,51 @@ author units. The following choices keep the scope of #417 explicit.
 | Waiting entries, queues and Boolean barriers | [#419](https://github.com/berkeleynerd/silver/issues/419) covers permissible blocking, caller sets and bounded queue storage. The present mailbox reports success or failure without waiting on a barrier. |
 | Real-time clocks and absolute delay | [#420](https://github.com/berkeleynerd/silver/issues/420) covers the clock boundary and safe timing arithmetic. |
 | Scheduling, profile integration and output ownership | [#421](https://github.com/berkeleynerd/silver/issues/421) covers the integrated target and runtime decisions. Explicit priorities, interrupt handlers and dynamic ceiling changes are excluded here because this proof uses one environment caller at the default priority and one fixed ceiling. |
+
+## Delivery assurance and validation
+
+[PR #513](https://github.com/berkeleynerd/silver/pull/513) implements the
+[admission and capacity rules](https://github.com/berkeleynerd/silver/issues/508),
+[original declarations, initialization and configuration](https://github.com/berkeleynerd/silver/issues/509)
+and [protected execution](https://github.com/berkeleynerd/silver/issues/510).
+The [integration checkpoint](https://github.com/berkeleynerd/silver/issues/511)
+covers the sole environment task, both direct and wrapped calls, the
+protected operation bodies and the ordinary language compositions.
+The [trusted boundary](trusted-boundary.md#library-level-protected-object-boundary)
+identifies the runtime, physical reader, stable workspace and producer
+assumptions. Tasks, waiting entries and scheduling remain separate work.
+
+### Linux x86-64
+
+The [complete compiler audit](evidence/protected-objects-508-20261211/integration-review/native-full-531.md)
+on `006bd7af11` passed 2,324 flow and 20,980 proof checks across 82 units.
+Run `20261213T223647-e51b206cfa2b` took 27,601.789 managed seconds. It
+started with no prior normal sessions or solver cache entries. The
+[report policy](protected-objects-report-capacity.md) covers ownership,
+initialization, ceiling, termination and retained calls. The driver and
+independent auditor reject missing or unproved required records even on
+a successful tool exit.
+
+The [integrated proof review](evidence/protected-objects-508-20261211/integration-review/integrated-proof-review-5cd946.md)
+traced the component readers, ordered acquisitions and automatic discharge
+argument for the original sources and selected tool job. After the four
+reader contract edits, the [independent recheck](evidence/protected-objects-508-20261211/integration-review/independent-530.md)
+confirmed full-domain coverage and exact Lean source bindings.
+[Lean 4.34.1](evidence/protected-objects-508-20261211/integration-review/lean-complete-531.json)
+checked all 2,932 project modules on `006bd7af11` with an incremental build
+and fresh audit of 280,676 declarations. The audit allowed only
+`propext`, `Classical.choice` and `Quot.sound`.
+
+The [independent regression review](evidence/protected-objects-508-20261211/integration-review/independent-984.md)
+accepted [984 methods](evidence/protected-objects-508-20261211/integration-review/affected-regressions-531.md)
+across 70 modules at `bcfaec64f1`. The manifest checks cover 97 ordinary
+programs, the counter, mailbox and [Singleton](../samples/rosetta_singleton/).
+Singleton uses the same private Integer through direct and wrapper calls.
+It is the only [newly supported Rosetta task](../rosetta/assessment-protected-objects-20261211.md).
+The render places it at rank 90, bringing Stage 1 to 96 candidates and
+the supported catalogue of Rosetta constructs to 22. The fourteen
+tasking assessments retain their earlier requirements.
+
+The [cost record](evidence/protected-objects-508-20261211/integration-review/validation-cost-513.md)
+includes failed checks, rebuilds and overlapping work. Native macOS
+validation is independent. The owner decides the feature merge.

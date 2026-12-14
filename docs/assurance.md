@@ -161,14 +161,14 @@ of the tool model assumes that reader interpretation for its context. A
 construction of a `PhysicalLibrary` for all raw worker arguments remains a
 separate claim. [Physical reader review and response](reviews/review-scalar-physical-library-20261202/README.md)
 
-### Protected object extension under verification
+### Library-level protected scalar object
 
-The candidate #417 extension gives the package one protected singleton with
-private initialized scalar fields. The specification reader's two loops have
-a source-cursor termination proof. A successful private declaration sequence
-appends the original names, types, initializer spans and computed values to
-the state table in declaration order. Boolean initialization checks visibility
-at each declaration before adding the new component.
+The #417 package form has one protected singleton with initialized private
+scalar fields. The environment task is the sole caller. The specification
+reader's two loops have a source-cursor termination proof. A successful private
+declaration sequence appends the original names, types, initializer spans and
+computed values to the state table in declaration order. Boolean initialization
+checks visibility at each declaration before adding the new component.
 [Initializer origins](../proof/Silver/ProtectedComponentOrigins.lean) ·
 [Visibility checks](evidence/protected-objects-508-20261211/component-literal/) ·
 [Feature record](protected-objects.md)
@@ -199,7 +199,7 @@ pairs scalar checks with positions in the source inventory. Every position
 has a refinement or an external elimination justification. Every required
 structural obligation must occur in the generated workload. The source
 proof discharges the inventory independently of report pruning.
-[Tool assumptions](trusted-boundary.md#library-level-protected-object-boundary-under-verification)
+[Tool assumptions](trusted-boundary.md#library-level-protected-object-boundary)
 
 For the protected route the [assessment](../proof/Silver/ProtectedAssessment.lean)
 uses both indexed ALIs and their phase-one copies. It requires matching
@@ -213,8 +213,7 @@ absence check. The [projected driver route](../proof/Silver/ProtectedObserved.le
 links these files to the same proof invocation as the generated obligations.
 The native raw report policy, flow witnesses, tool completion and publication
 effects have separate verification and environmental requirements.
-The complete integrated Linux checkpoint and independent acceptance remain
-pending.
+[Delivery assurance and validation](protected-objects.md#delivery-assurance-and-validation)
 
 The integrated Linux compiler proved, built, bound and ran the saturating
 counter, two-field mailbox and Rosetta Singleton. These controls exercise the

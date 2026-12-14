@@ -8,10 +8,11 @@ records complete Linux x86-64 native and Lean/actual-source assurance, applicabl
 regression and application validation, and independent acceptance. The rules
 below cover sequential effects in local and package procedures.
 
-The protected-object rules in the bounded library package section are
-implemented in the candidate for [#417](https://github.com/berkeleynerd/silver/issues/417)
-and remain under verification. Delivery requires integrated native and Lean
-validation and independent review.
+The reviewed Linux x86-64 implementation of #417 supports one library-level
+protected scalar object in the bounded package form. The environment task is its
+sole caller, directly from Main or through ordinary package procedures.
+[Language rules](#library-level-protected-scalar-object) ·
+[Delivery record](docs/protected-objects.md#delivery-assurance-and-validation)
 
 The scalar expression-call, initializer and expression-function rules for
 [#444](https://github.com/berkeleynerd/silver/issues/444) are implemented within the
@@ -987,8 +988,9 @@ package_scalar_mark ::= "Integer" | "Boolean" | earlier_exported_integer_subtype
 `package_initializer` is a scalar Integer expression or Boolean condition,
 according to its mark, using only earlier visible package declarations and the
 existing static arithmetic and range rules. Every private state declaration
-requires an exact initial value within its declared domain. Elaboration follows
-source order: specification constants and subtypes, then private body state.
+requires an exact initial value within its declared domain. Specification
+constants and subtypes elaborate in source order before ordinary private body
+state. The protected form below adds its own declaration order.
 An optional object-local range applies only to Integer state/constants and must
 be a static nonempty subset of the selected subtype. There is no executable
 package-body elaboration statement sequence or callable initializer in this fragment.
@@ -1011,10 +1013,10 @@ Every signature has exactly one body completion, in the same order as the
 signatures. Name, routine kind, formal names, modes, subtype identities and result
 subtype must match, ignoring ASCII case where Ada does. Equal bounds do not
 permit substituting a different subtype name in a completion. Extra private
-helper routines, forward calls and recursion are excluded. An internal call uses an unqualified name and can
-name only an earlier completed routine, including in unreachable statements and
-empty loops. This source order gives a finite call chain without requiring a
-separate recursive-call proof.
+helper routines, forward calls and recursion are excluded. An internal call to
+an ordinary package routine uses an unqualified name for an earlier completed
+routine, including in unreachable statements and empty loops. This source order
+gives a finite call chain without requiring a separate recursive-call proof.
 
 An ordinary package function completion may use a block body or the Ada
 expression-function alternative `function F (...) return R is (E);`. Existing
@@ -1096,7 +1098,7 @@ or adding author annotations.
 
 #### Library-level protected scalar object
 
-The candidate protected package form permits a single shared object. The
+The protected package form permits one shared object of an anonymous type. The
 package specification and body use these alternatives to their ordinary
 declaration lists. The existing byte, expression and operator budgets apply
 across the same three author units.
@@ -1153,9 +1155,11 @@ call starts with the full result domain.
 
 The environment task is the sole caller. The compiler selects Ravenscar and
 sequential partition elaboration for proof and compilation. The object uses
-Ada's default ceiling. User tasks, protected entries, scheduling and timing
-are later increments. The counter, two-field mailbox and Singleton exercise
-this scope. [Admission, runtime assumptions and controls](docs/protected-objects.md)
+Ada's default ceiling. Static tasks, protected entries, time and integrated
+tasking assurance belong to #418–#421. The counter, two-field mailbox and
+Singleton exercise this scope.
+[Admission, runtime assumptions and controls](docs/protected-objects.md) ·
+[Later increments](docs/ravenscar-tasking-plan.md#ordered-increments-and-completion-boundaries)
 
 ### Named scalar argument associations
 

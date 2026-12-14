@@ -103,3 +103,38 @@ the cross-references to refresh when support changes. Both were static
 inspections. These are selected settings and observed intervals.
 The lead runtime identified the GPT-6 family. Exact backend settings,
 token usage and cost were unavailable.
+
+## Final Linux validation on December 14
+
+The following 15 invocations complete the accounting above through
+06:16:59 UTC. They include the active run excluded from the earlier
+totals. Durations include setup, failed attempts and overlapping work.
+
+| Additional managed work | Passed | Failed | Recorded seconds |
+| --- | ---: | ---: | ---: |
+| Builds | 3 | 0 | 52.019 |
+| Lean | 3 | 1 | 403.686 |
+| GNATprove, focused and complete | 3 | 2 | 96,075.762 |
+| Tests | 3 | 0 | 563.660 |
+| Total | 12 | 3 | 97,095.128 |
+
+The original full audit took 44,095.741 seconds. The second used the
+higher limit and shared cache and took 23,479.801 seconds. The
+[successful audit](native-full-531.md) took 27,601.789 seconds. The three
+audit durations differ in inputs, worker allocation or cache state.
+They cannot isolate the cost of a particular limit. The Lean source
+equality failed again with 8,192 MiB, costing 90.243 managed seconds.
+The unchanged [16,384 MiB retry](focused-repair-531.md) passed. The
+[fresh regression selection](affected-regressions-531.md) retained
+815 earlier method assignments and replaced 169.
+
+The compiler budget and cache diagnosis, proof design fallback, independent
+helper review, regression and Singleton assessment were separate from the
+managed runs. The solver review took 6 minutes 58 seconds. The alternative
+proof design remained unused. Two GPT-6.2 Sol Extra High evidence
+subthreads prepared the native comparisons in at least 4 minutes 50 seconds
+and 8 minutes 14 seconds. The [helper review](independent-530.md) and
+[regression review](independent-984.md) took at least 179 and 221 seconds,
+respectively. Their reports identify selected settings and measurement
+limits. These intervals overlap. Runtime variant, effort, token and cost
+telemetry were unavailable to the lead.

@@ -23,7 +23,7 @@ The [historical verification record](evidence/tutorial-macos-20261105/README.md)
 distinguishes those observations from the December documentation and Linux
 admission checks. The updated setup and shell function have not been rerun
 natively on macOS. The [protected counter](#try-a-protected-counter-on-linux)
-at the end is a separate Linux exercise for the extension under verification.
+at the end is a separate exercise for the Linux x86-64 compiler.
 
 ## 1 Check the host and choose the checkout
 
@@ -716,9 +716,9 @@ replace the language's complete assurance requirements.
 
 ## Try a protected counter on Linux
 
-This lesson uses the Linux x86-64 compiler from
-[PR #513](https://github.com/berkeleynerd/silver/pull/513). Full verification
-and independent review are pending in [#511](https://github.com/berkeleynerd/silver/issues/511).
+This lesson uses the protected-object support reviewed for Linux x86-64 in
+[PR #513](https://github.com/berkeleynerd/silver/pull/513).
+[Delivery assurance and validation](protected-objects.md#delivery-assurance-and-validation)
 
 Follow the [Linux setup and 64 MiB stack guidance](../README.md#set-up-verify-and-build).
 Then run the counter from the checkout root.
@@ -742,4 +742,4 @@ Main assigns the result of `Read` to `Captured` before printing it.
 The environment task makes all calls. User tasks and protected entries are
 later increments. See the [mailbox sample](../samples/protected_mailbox/),
 [Rosetta Singleton sample](../samples/rosetta_singleton/) and
-[protected-object design](protected-objects.md).
+[protected-object rules](protected-objects.md).

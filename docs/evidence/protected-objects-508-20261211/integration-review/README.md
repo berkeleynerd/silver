@@ -4,11 +4,16 @@ These Linux x86-64 reviews cover specific concerns on PR #513. Each report
 identifies its original inputs and limits. The first round covers the changes
 through `5360f4a3ba`. The December 13 reviews cover the later Ada changes
 through `aff6ab568e` and the independent report auditor through `14c5b2dbe7`.
-The [whole-project Lean check](#complete-lean-check-on-the-repaired-sources)
-and independent proof review passed on the repaired sources. The
-[regression review](#regression-coverage-before-rosetta-promotion) accounts
-for all 984 methods on the staged inputs. The full native audit, Rosetta
-promotion and overall delivery review remain pending.
+The [complete native audit](native-full-531.md) passed on
+`006bd7af11` after [standalone helper verification](focused-repair-531.md)
+and [cache separation](cache-budget-531.md). The
+[independent source review](independent-530.md) and
+[complete Lean audit](lean-complete-531.json) cover the same governed inputs.
+The [independent regression review](independent-984.md) accepted all
+[984 assignments](affected-regressions-531.md) including the Singleton
+update at `bcfaec64f1`. The
+[delivery record](../../../protected-objects.md#delivery-assurance-and-validation)
+connects the final inputs and the earlier scoped reviews.
 The [finding dispositions](../../../protected-objects.md#review-findings-and-repairs)
 link each repair to its issue and evidence. The
 [validation cost record](validation-cost-513.md) distinguishes managed
@@ -38,7 +43,7 @@ The [tool recheck](lead-tool-rereview.md) confirmed the inventory and
 job changes and found two gaps in the receipt argument. The
 [receipt review and addendum](receipt-recheck-417.md) cover the
 file-derived receipt, direct and runtime masks, getter sites, name widths
-and exact proof step. The [external assumptions](../../../trusted-boundary.md#library-level-protected-object-boundary-under-verification)
+and exact proof step. The [external assumptions](../../../trusted-boundary.md#library-level-protected-object-boundary)
 include the producer's identification of retained original sites.
 
 The [ordered execution recheck](ordered-recheck-417.md) confirmed the
@@ -98,7 +103,7 @@ separate recursive Boolean reader repair.
 The scoped independent reviewers and the proof designers were assigned
 GPT-6.3 Astra Max. GPT-6.2 Sol High prepared the stack guidance. Exact
 backend effort, token and billing telemetry were unavailable. These static
-reviews and focused runs leave the joint delivery checks open.
+reviews and focused runs preceded the complete delivery checks above.
 
 ## Native verification and independent report checks
 
@@ -401,6 +406,6 @@ check also contributes no methods.
 
 The runs overlapped. The terminal review took at least 135 seconds with
 GPT-6.3 Astra Extra High selected. Exact live model, effort, token count
-and cost were unavailable. Promotion of Singleton under #515 changes
-Rosetta coverage. Recheck the render, links, stage and affected inputs,
-then replace the 12 Rosetta results with a fresh run.
+and cost were unavailable. The [later coverage record](affected-regressions-531.md) replaces
+the 12 Rosetta results for Singleton and identifies the affected reader
+and cache checks on the delivery inputs.

@@ -41,8 +41,11 @@ The root documents provide the main review entry points:
 
 Start learning with the [step-by-step tutorial](docs/tutorial.md), including
 native setup and convenient zsh commands for an Apple Silicon Mac.
-The [Linux counter example](docs/tutorial.md#try-a-protected-counter-on-linux)
-introduces the protected-object extension under verification.
+On Linux x86-64, Silver supports one library-level protected object with
+initialized private scalar state. The environment task calls its procedures and
+captures getter results in scalar assignments.
+[Linux counter lesson](docs/tutorial.md#try-a-protected-counter-on-linux) ·
+[Delivery record](docs/protected-objects.md#delivery-assurance-and-validation)
 
 Migration restored local evidence, caches and toolchains into the ignored
 `.silver/` and `.tools/` directories used by development. After verified recovery,
@@ -349,12 +352,17 @@ The compiler is implemented in SPARK. Its authors may use full SPARK contracts
 and proof annotations; Silver program authors do not supply them. Python scripts
 provide setup, evidence auditing and tests. GNATprove verifies the compiler.
 Lean connects the restricted recognizer source to the language model and the
-runtime wrappers to their effect models. Every output shell selects a complete
-application report policy: static, argument, assigned or selected result. Emitted
-Main and declared local-subprogram safety checks must all be proved range,
-length, index, scalar overflow or nonzero-divisor checks under their selected policy. All output forms
-precisely classify initializer advisories; assignment-bearing forms additionally
-classify the exact unused-assignment advisory. All sequence policies classify
+runtime wrappers to their effect models. Each output shell selects the static,
+argument, assigned or selected result policy. Main and local routines must
+discharge all emitted range, length, index, scalar overflow and nonzero-divisor
+checks. For a protected application, Main must also supply the proved
+`VC_CEILING_PRIORITY_PROTOCOL` witness when the caller analysis requires it.
+The package report covers the object and its operations as well as ordinary
+routines, including applicable termination and output initialization checks.
+[Protected report requirements](docs/protected-objects.md#acceptance-diagnostics-and-capacity)
+
+All output forms precisely classify initializer advisories. Assignment-bearing
+forms additionally classify the exact unused-assignment advisory. All sequence policies classify
 two exact statically known predicate advisories and four exact overwritten ghost-output
 messages for each of Put and Put_Line. Local subprograms also permit the exact
 unused-formal advisory, and unused-copy-back advisories name a declared procedure.
@@ -402,9 +410,11 @@ passed at 16 MiB. Callable bodies used more stack than the Main-body fixtures.
 
 Retained application audit data uses a 256 MiB library-level buffer, and the auditor reads that buffer
 without a report-sized stack copy. A streaming reader validates and omits only
-unaudited proof-tree metadata; original reports remain on disk. The
-[package capacity account](docs/bounded-library-packages-report-capacity.md)
-derives the per-report allocation; package and Main audits reuse that buffer.
+unaudited proof-tree metadata. Original reports remain on disk. The package and
+Main audits reuse the buffer.
+[Ordinary package capacity](docs/bounded-library-packages-report-capacity.md) ·
+[Protected package capacity](docs/protected-objects-report-capacity.md)
+
 The earlier
 2 MiB stack allocation produced
 `Storage_Error` with a 2 MiB stack even for the null and Hello World samples;
@@ -500,16 +510,21 @@ silver_executable=$(python3 scripts/dev.py paths --field executable)
 "$silver_executable" run samples/release_report.adb -- production
 ```
 
-`check` decides membership without invoking a prover. `compile` first admits the
-source, then creates a fresh private `.silver/<host>/program-XXXXXX/` workspace, proves
-its byte-identical `main.adb` snapshot and selected library sources, checks their
-proof reports, and builds those same snapshots. It prints the snapshot,
-proof-report, and executable paths.
-`run` additionally executes the resulting program. No annotations are inserted.
+`check` decides membership without invoking a prover. After admission, `compile`
+creates a fresh private `.silver/<host>/program-XXXXXX/` workspace with
+byte-identical snapshots of Main, the selected library sources and, for a
+package application, its specification and body. It proves those sources,
+checks the reports and builds the same snapshots without adding annotations.
+It prints the Main snapshot, proof report and executable paths. Package
+applications also print both package snapshot paths and the package report
+path. `run` then executes the program.
 
-Membership rejection currently prints `Rejected: source is outside the Silver
-catalogue.` without a source location or the particular rule that failed.
-This is a diagnostic limitation; the admission rules remain those in language.md.
+A rejected single source or oversized Main produces
+`Rejected: source is outside the Silver catalogue.` Rejection of the selected
+three-unit application produces
+`Rejected: application sources are outside the Silver catalogue.`
+Both return status 2 without identifying the source location or failed rule.
+See the [admission rules](language.md).
 
 The Image proof adapter creates separate `imagews-XXXXXX` scratch directories
 under the same host artifact root. Calls remove their own scratch after the

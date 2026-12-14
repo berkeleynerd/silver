@@ -211,7 +211,7 @@ Scoped successors and deliberate limits retain their reasons under
 | Ada-static bounds, choices and guard thresholds | Ordinary operator spelling/`abs` subject to static legality; user calls remain nonstatic even for singleton result ranges. | #461/#463; retained Ada-static boundary |
 | Same-level operator chains | Checked left association selected from the first producer round. The narrow application advisory classification and complete semantic/source/discharge evidence are included in the final checkpoint. Preserve explicit grouping and all intermediate checks. | #461 |
 | Broader signatures, effects and routine frames | No new String/Character/array results, writable arrays, captures, nested declarations, I/O, early returns or general recursion; these are independent forms rather than prerequisites for this typed surface. | Deliberate bounded scope; #446 retains its frame remit |
-| Protected/time calls and operators | No such application construct is currently admitted; review composition when the subsequent Ravenscar increments select them. | #417/#420 and their shared assurance |
+| Protected getters and time operators | A protected getter occupies the whole right-hand side of an eligible scalar assignment. Time operators remain planned. | [#417 getter rules](protected-objects.md#operations-and-callers) · [#420](https://github.com/berkeleynerd/silver/issues/420) |
 
 ## External design review decisions — 2026-11-30
 
@@ -476,8 +476,9 @@ specifications contain function declarations. A matching package-body
 completion may be an expression function. Package
 object elaboration stays call-free. Calls remain nonstatic in Ada-static
 positions. Wider signatures, writable arrays, captures, routine I/O, early
-returns and recursion remain independent capabilities. Protected/time
-interactions are tracked by #417/#420 and their shared assurance.
+returns and recursion remain independent capabilities. The protected package
+form defines the eligible whole-assignment use of a getter. Time operators
+remain in #420. [Protected getter rules](protected-objects.md#operations-and-callers)
 
 The final required managed test ended 73 hours, 35 minutes and 54 seconds
 after authorization PR #460 merged. That wall interval includes the recorded

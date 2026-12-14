@@ -444,7 +444,7 @@ malformed-prefix capacity theorem or all-route primary-stack bound. Sufficient
 stack and memory remain environmental premises; deferred capacity work stays
 deferred.
 
-## Library-level protected object boundary under verification
+## Library-level protected object boundary
 
 For the #417 package form, the environment task is the only caller. Ordinary
 package wrappers execute at its priority. The compiler owns the configuration
@@ -456,7 +456,7 @@ boundaries. It writes the project once and passes the same path to both
 tools. The [workspace premise](../proof/Silver/ProtectedToolNative.lean)
 requires those project bytes to remain stable through both invocations.
 The driver does not reread the project after either tool.
-[Compiler driver](../src/silver.adb) · [Protected-object design](protected-objects.md)
+[Compiler driver](../src/silver.adb) · [Protected-object rules](protected-objects.md)
 
 The target runtime supplies library elaboration, protected-call exclusion,
 visibility of completed updates to later calls, and Ada scalar parameter

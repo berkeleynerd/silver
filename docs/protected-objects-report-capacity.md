@@ -1,12 +1,11 @@
 # Protected objects — source, report ownership and capacity
 
-For the protected singleton candidate, **265,326,519 bytes per retained
+For an application with a protected singleton, **265,326,519 bytes per retained
 application report** fit the existing **268,435,456-byte buffer** with
 **3,108,937 bytes** to spare. This calculation uses the source grammar and the
 pinned producer's report shapes. The earlier 264,041,915-byte bound covers
-ordinary package applications. Integrated implementation assurance for
-#417 remains under verification.
-[Admission design](protected-objects.md) · [Previous envelope](procedure-runtime-effects-report-capacity.md)
+ordinary package applications.
+[Protected-object rules](protected-objects.md) · [Ordinary package envelope](procedure-runtime-effects-report-capacity.md)
 
 ## Source-derived inventories
 
@@ -119,7 +118,7 @@ absence of nested acquisitions. The #421 Linux observations report
 The protected audit derives the required ceiling set independently of the
 `proof` array. It compares the phase-one and final ALIs and checks the
 Why work order against Main's reachable singleton set. The
-[producer identifies the original sites](trusted-boundary.md#library-level-protected-object-boundary-under-verification)
+[producer identifies the original sites](trusted-boundary.md#library-level-protected-object-boundary)
 of retained `EK_DIRECT_CALLS` and `EK_LOCKING_CALL` observations. Silver
 derives the caller masks from the source reading. The controls cover getter-only calls,
 procedure wrappers, unused operations and statically eliminated calls. Unit
@@ -275,10 +274,11 @@ The #511 capacity regressions implement the serializer and the independent
 integer maximum. The dense bundle test exercises the combined 4,096/4,097-byte
 boundary, long qualified names, equal operation spellings in different
 owners, dense private components, repeated calls and an unused getter. The
-calculation covers projected report storage. Delivery also requires complete
-native and Lean actual-source validation of the raw and projected report
-policies and the original-source operation induction.
-[Capacity regressions](../tests/test_capacity.py)
+calculation covers projected report storage. The feature record links the
+assurance for the raw and projected report policies and the operation proof
+on the original source.
+[Capacity regressions](../tests/test_capacity.py) ·
+[Delivery assurance and validation](protected-objects.md#delivery-assurance-and-validation)
 
 [why-filenames]: https://github.com/AdaCore/spark2014/blob/42554fc241fcd1fdf08d3a2feccb3f86912acbc0/src/why/gnat2why-driver.adb#L316-L357
 [main-like]: https://github.com/AdaCore/spark2014/blob/42554fc241fcd1fdf08d3a2feccb3f86912acbc0/src/spark/spark_util-subprograms.adb#L1851-L1884
