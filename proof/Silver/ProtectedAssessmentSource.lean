@@ -1,6 +1,6 @@
 module
 
-public import Silver.ProtectedAssessment
+public import Silver.ProtectedAssessmentProgram
 public import Silver.ProtectedWhySource
 
 @[expose] public section
@@ -25,8 +25,8 @@ def Check.render : Check → List Char
                       (if (for some T in 1 .. Info.Protected_Routine_Count => Evidence.Calls (R) (T))
                        then Evidence.Locks (R)))"###
 
-def conjunction : List Char :=
-  checks.flatMap fun test => match test with
+def conjunction (tests : List Check) : List Char :=
+  tests.flatMap fun test => match test with
     | .good => test.render
     | .checksum => driver_chars% " and then " ++ test.render
     | .release | .locks => driver_chars% "\n                    " ++ test.render
@@ -35,7 +35,7 @@ def conjunction : List Char :=
 constructors interpreted by units, model, and complete. Ali.source and
 Why.source include every intervening helper, including the label scanner
 and a separate absence test for a missing work order. -/
-def source : List Char :=
+def Program.render (p : Program) : List Char :=
   driver_chars% r###"with Interfaces.C;
 with System;
 with Silver_Image_Model;
@@ -71,10 +71,8 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
    is
       Evidence : Receipt;
    begin
-      if Info.Protected_Object /= Packages.No_Name and then Packages.Complete_Metadata (Source, Info)
-        and then Packages.Has_Main_Declaration (Source, Info)
-        and then Silver_Platform.Valid_Path (Report_Directory)
-        and then Package_Stem'Length in 1 .. Packages.Max_Source_Length
+      if "### ++ List.intercalate (driver_chars% " and then ") ((p.outer.take 2).map Guard.render) ++
+  driver_chars% "\n        and then " ++ guardText 8 (p.outer.drop 2) ++ driver_chars% r###"
       then
          declare
             Directory : constant String (1 .. Report_Directory'Length) := Report_Directory;
@@ -95,19 +93,21 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
             Main_Release, Unit_Release : Word;
             Good : Boolean;
          begin
-            if Metadata.Package_File (Source, Metadata.For_Main (Info)) = Stem & ".ads"
-              and then Silver_Platform.Valid_Path (Main) and then Silver_Platform.Valid_Path (Main_Phase_One)
-              and then Silver_Platform.Valid_Path (Unit_File) and then Silver_Platform.Valid_Path (Unit_Phase_One)
-              and then Silver_Platform.Valid_Path (Model)
+            if "### ++ guardText 14 (p.inner.take 1) ++
+  driver_chars% "\n              and then " ++
+  List.intercalate (driver_chars% " and then ") (((p.inner.drop 1).take 2).map Guard.render) ++
+  driver_chars% "\n              and then " ++
+  List.intercalate (driver_chars% " and then ") (((p.inner.drop 3).take 2).map Guard.render) ++
+  driver_chars% "\n              and then " ++ guardText 14 (p.inner.drop 5) ++
+  driver_chars% r###"
             then
-               Read_Unit (Main, Main_Phase_One, True, Source, Stem, P, Obj, Info,
-                          Main_Functions, Main_Procedures, Evidence, Main_Checksum, Main_Release, Good);
+               "### ++ invokeUnit p.first 26 ++ driver_chars% r###"
                if Good then
-                  Read_Unit (Unit_File, Unit_Phase_One, False, Source, Stem, P, Obj, Info,
-                             Main_Functions, Main_Procedures, Evidence, Unit_Checksum, Unit_Release, Good);
-                  Evidence.Complete_Units := "### ++ conjunction ++
+                  "### ++ invokeUnit p.second 29 ++ driver_chars% r###"
+                  Evidence.Complete_Units := "### ++ conjunction p.completeTests ++
   driver_chars% r###";
-                  if Evidence.Complete_Units then Read_Model (Model, Source, Info, Evidence); end if;
+                  if Evidence.Complete_Units then Read_Model ("### ++ p.workOrder.variable ++
+  driver_chars% r###", Source, Info, Evidence); end if;
                end if;
             end if;
          end;
@@ -117,6 +117,8 @@ package body Silver_Protected_Report_Evidence with SPARK_Mode => On is
    end Assess;
 end Silver_Protected_Report_Evidence;
 "###
+
+def source := program.render
 
 theorem body_exact : Source.assessmentBody = String.ofList source := by
   kernel_exact (Eq.refl Source.assessmentBody)

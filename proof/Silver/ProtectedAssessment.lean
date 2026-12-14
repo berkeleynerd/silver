@@ -37,6 +37,7 @@ def Input.path (unit : Job) (file : Input) : String :=
     if file.indexed then String.ofList (Ali.stem unit) ++ extension else ""
 
 structure Directory where
+  validPath : String → Bool
   bytes : String → Ali.Bytes
   order : String → Why.File
 

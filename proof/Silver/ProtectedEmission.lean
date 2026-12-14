@@ -59,6 +59,7 @@ ceiling check is issued, and retained sites must be original sites.
 All Silver reader results and masks are proved below. -/
 structure Translation (host : Driver.Host) (reading : Reading ctx sources)
     (dir : Directory) (exports : Ali.Exports) (ceiling : Bool) : Prop where
+  paths : Paths (Driver.job host reading) dir
   layout : Ali.Format (Driver.job host reading) (units (Driver.job host reading) dir) exports
   checksum : exports.main.hash = exports.packageUnit.hash
   original : Receipt.Retained reading exports.receipt exports.lockTarget
