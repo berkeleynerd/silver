@@ -35,7 +35,7 @@ def readOwner : Command :=
 def countBlock : Command :=
   let number : Expr (Option Nat) := ⟨driver_chars% "Number (Item, Unknown, N)", fun e _ => readCount e.item⟩
   let load : Command :=
-    ⟨driver_chars% "State.Good := " ++ number.source ++ driver_chars% ";\n                  State.Expected := N;",
+    ⟨driver_chars% "State.Good := " +++ number.source +++ driver_chars% ";\n                  State.Expected := N;",
       fun e p => (number.run e p).map (fun n => {p with expected := n})⟩
   let noCalls : Test :=
     ⟨driver_chars% "State.Owner = Package_Root or else State.Owner in 1 .. Info.Protected_Routine_Count",
@@ -61,7 +61,7 @@ def assignment (c : Column) : Fragment (Cells → c.Index → Cells) :=
     | .locks => driver_chars% "Evidence.Locks (State.Owner)"
     | .runtime => driver_chars% "Evidence.Runtime_Calls (State.Owner) (Op)"
     | .localRuntime => driver_chars% "Evidence.Local_Runtime_Calls (State.Owner - Procedure_Base) (Op)"
-  ⟨name ++ driver_chars% " := True;", fun a i => a.write c i⟩
+  ⟨name +++ driver_chars% " := True;", fun a i => a.write c i⟩
 
 def testSource : Fragment (Job → Caller → Nat → Bool) :=
   ⟨driver_chars% "Source_Edge (State.Owner, T, Info)", sourceTest.run⟩
@@ -70,9 +70,9 @@ def lockTarget : Target :=
   let lock := assignment .locks
   let set := update (driver_chars% "State.Has_Locking_Call") (fun p => {p with data.locked := true})
   ⟨driver_chars% r###"State.Good := State.Field = 5 and then State.Owner <= Info.Routine_Count
-                       and then T in 1 .. Info.Protected_Routine_Count and then "### ++ testSource.source ++
-    driver_chars% ";\n                     if State.Good then\n                        " ++ lock.source ++
-    nl 24 ++ set.source ++ driver_chars% "\n                     end if;",
+                       and then T in 1 .. Info.Protected_Routine_Count and then "### +++ testSource.source +++
+    driver_chars% ";\n                     if State.Good then\n                        " +++ lock.source +++
+    nl 24 +++ set.source +++ driver_chars% "\n                     end if;",
    fun e p owner target => match owner, target with
     | .caller who, .caller (.routine i) =>
       if p.field = 5 ∧ holds e.unit.analysis.packageInfo (.routine i) = true ∧ testSource.run e.unit who i = true
@@ -81,9 +81,9 @@ def lockTarget : Target :=
 
 def packageTarget : Fragment (Job → Parser → Symbol → Nat → Option Parser) :=
   let call := assignment .calls
-  ⟨driver_chars% "State.Good := " ++ testSource.source ++
-    driver_chars% ";\n                           if State.Good and then State.Owner <= Info.Routine_Count then\n                              " ++
-    call.source ++ driver_chars% "\n                           end if;",
+  ⟨driver_chars% "State.Good := " +++ testSource.source +++
+    driver_chars% ";\n                           if State.Good and then State.Owner <= Info.Routine_Count then\n                              " +++
+    call.source +++ driver_chars% "\n                           end if;",
    fun u p owner target => match owner with
     | .caller who => if testSource.run u who target
       then some {p with data.bits := call.run p.data.bits (who, target)} else none
@@ -96,10 +96,10 @@ def runtimeTarget : Fragment (Parser → Symbol → Names.Operation → Option P
                               Op : constant Names.Operation_Kind := Names.Operation_Kind'Val (T - Runtime_Symbol'First);
                            begin
                               if State.Owner in Owner_Id then
-                                 "### ++ runtime.source ++ driver_chars% r###"
+                                 "### +++ runtime.source +++ driver_chars% r###"
                               elsif State.Owner in Procedure_Base + 1 .. Procedure_Base + Main_Procedures.Count then
-                                 "### ++ localRuntime.source ++ driver_chars% "\n                              else\n                                 " ++
-    reject.source ++ driver_chars% "\n                              end if;\n                           end;",
+                                 "### +++ localRuntime.source +++ driver_chars% "\n                              else\n                                 " +++
+    reject.source +++ driver_chars% "\n                              end if;\n                           end;",
    fun p owner op => match owner with
      | .caller who => some {p with data.bits := runtime.run p.data.bits (who, op)}
      | .proc i => some {p with data.bits := localRuntime.run p.data.bits (i, op)}
@@ -108,9 +108,9 @@ def runtimeTarget : Fragment (Parser → Symbol → Names.Operation → Option P
 def dispatch : Target :=
   let localEdge : Fragment (Job → Symbol → Symbol → Bool) :=
     ⟨driver_chars% "Local_Edge (State.Owner, T, Main_Functions, Main_Procedures)", localTest.run⟩
-  ⟨driver_chars% "if T in 1 .. Info.Routine_Count then\n                           " ++ packageTarget.source ++
-    driver_chars% "\n                        elsif T in Runtime_Symbol then\n                           " ++ runtimeTarget.source ++
-    driver_chars% "\n                        else\n                           State.Good := Main and then " ++ localEdge.source ++
+  ⟨driver_chars% "if T in 1 .. Info.Routine_Count then\n                           " +++ packageTarget.source +++
+    driver_chars% "\n                        elsif T in Runtime_Symbol then\n                           " +++ runtimeTarget.source +++
+    driver_chars% "\n                        else\n                           State.Good := Main and then " +++ localEdge.source +++
     driver_chars% ";\n                        end if;",
     fun e p s t => match t with
      | .caller (.routine i) => packageTarget.run e.unit p s i
@@ -126,18 +126,18 @@ def directTarget : Target :=
     ⟨driver_chars% "State.Targets (T) := True;", fun p t => {p with targets := p.targets ++ [t]}⟩
   let bump : Fragment (Parser → Parser) :=
     ⟨driver_chars% "State.Edges := State.Edges + 1;", fun p => {p with edges := p.edges + 1}⟩
-  ⟨driver_chars% "State.Good := " ++ room.source ++ driver_chars% " and then " ++ fresh.source ++
-    driver_chars% " and then T /= Unknown;\n                     if State.Good then\n                        " ++
-    record.source ++ nl 24 ++ bump.source ++ nl 24 ++ dispatch.source ++
+  ⟨driver_chars% "State.Good := " +++ room.source +++ driver_chars% " and then " +++ fresh.source +++
+    driver_chars% " and then T /= Unknown;\n                     if State.Good then\n                        " +++
+    record.source +++ nl 24 +++ bump.source +++ nl 24 +++ dispatch.source +++
     driver_chars% "\n                     end if;",
    fun e p s t => if room.run p && fresh.run p t then dispatch.run e (bump.run (record.run p t)) s t else none⟩
 
 def targetBlock : Command :=
   let locking := isKind .locking
-  ⟨driver_chars% "declare\n                  T : constant Symbol := " ++ resolveItem.source ++
-    driver_chars% ";\n               begin\n                  if " ++ locking.source ++
-    driver_chars% " then\n                     " ++ lockTarget.source ++
-    driver_chars% "\n                  else\n                     " ++ directTarget.source ++
+  ⟨driver_chars% "declare\n                  T : constant Symbol := " +++ resolveItem.source +++
+    driver_chars% ";\n               begin\n                  if " +++ locking.source +++
+    driver_chars% " then\n                     " +++ lockTarget.source +++
+    driver_chars% "\n                  else\n                     " +++ directTarget.source +++
     driver_chars% "\n                  end if;\n               end;",
    fun e p => do
      let t ← resolveItem.run e p

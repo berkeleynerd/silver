@@ -131,8 +131,12 @@ structure Fragment (α : Type) where
   source : Bytes
   run : α
 
+-- A rendering may contain thousands of characters. Associate to the right
+-- so that each prefix is reduced once during the actual-source comparison.
+scoped infixr:65 " +++ " => List.append
+
 def Fragment.wrap {α} (before after : Bytes) (x : Fragment α) : Fragment α :=
-  ⟨before ++ x.source ++ after, x.run⟩
+  ⟨before +++ x.source +++ after, x.run⟩
 
 def quote (cs : Bytes) := ['"'] ++ cs ++ ['"']
 

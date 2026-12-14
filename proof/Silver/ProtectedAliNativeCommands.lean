@@ -31,20 +31,20 @@ abbrev Command := Expr (Option Parser)
 def nl (indent : Nat) : Bytes := '\n' :: List.replicate indent ' '
 
 def seqAt (a : Command) (gap : Bytes) (b : Command) : Command :=
-  ⟨a.source ++ gap ++ b.source, fun e p => (a.run e p).bind (b.run e)⟩
+  ⟨a.source +++ gap +++ b.source, fun e p => (a.run e p).bind (b.run e)⟩
 
 def seqLine (a : Command) (indent : Nat) (b : Command) := seqAt a (nl indent) b
 
 def skip : Command := ⟨[], fun _ p => some p⟩
 
 def put {α} (place : Bytes) (set : Parser → α → Parser) (value : Expr α) : Command :=
-  ⟨place ++ driver_chars% " := " ++ value.source ++ [';'], fun e p => some (set p (value.run e p))⟩
+  ⟨place +++ driver_chars% " := " +++ value.source +++ [';'], fun e p => some (set p (value.run e p))⟩
 
 def update (place : Bytes) (set : Parser → Parser) : Command :=
   put place (fun p _ => set p) (α := Bool) ⟨driver_chars% "True", fun _ _ => true⟩
 
 def check (g : Test) : Command :=
-  ⟨driver_chars% "State.Good := " ++ g.source ++ [';'], fun e p => if g.run e p then some p else none⟩
+  ⟨driver_chars% "State.Good := " +++ g.source +++ [';'], fun e p => if g.run e p then some p else none⟩
 
 def requireAlso (g : Test) : Command :=
   check (g.wrap (driver_chars% "State.Good and then ") [])
@@ -52,29 +52,29 @@ def requireAlso (g : Test) : Command :=
 def reject := check ⟨driver_chars% "False", fun _ _ => false⟩
 
 def arm (intro : Bytes) (g : Test) (gap : Bytes) (yes : Command) (tail : Command) : Command :=
-  ⟨intro ++ g.source ++ driver_chars% " then" ++ gap ++ yes.source ++ tail.source,
+  ⟨intro +++ g.source +++ driver_chars% " then" +++ gap +++ yes.source +++ tail.source,
    fun e p => if g.run e p then yes.run e p else tail.run e p⟩
 
 def branch (n : Nat) (g : Test) (yes tail : Command) :=
-  (arm (driver_chars% "if ") g (nl (n+3)) yes tail).wrap [] (nl n ++ driver_chars% "end if;")
+  (arm (driver_chars% "if ") g (nl (n+3)) yes tail).wrap [] (nl n +++ driver_chars% "end if;")
 
 def elsif (n : Nat) (g : Test) (yes tail : Command) :=
-  arm (nl n ++ driver_chars% "elsif ") g (nl (n+3)) yes tail
+  arm (nl n +++ driver_chars% "elsif ") g (nl (n+3)) yes tail
 
 def els (n : Nat) (body : Command) :=
-  body.wrap (nl n ++ driver_chars% "else" ++ nl (n+3)) []
+  body.wrap (nl n +++ driver_chars% "else" +++ nl (n+3)) []
 
 def shortIf (n : Nat) (g : Test) (yes tail : Command) :=
-  (arm (driver_chars% "if ") g [' '] yes tail).wrap [] (nl n ++ driver_chars% "end if;")
+  (arm (driver_chars% "if ") g [' '] yes tail).wrap [] (nl n +++ driver_chars% "end if;")
 
 def shortElsif (n : Nat) (g : Test) (yes tail : Command) :=
-  arm (nl n ++ driver_chars% "elsif ") g [' '] yes tail
+  arm (nl n +++ driver_chars% "elsif ") g [' '] yes tail
 
 def shortElse (n : Nat) (body : Command) :=
-  body.wrap (nl n ++ driver_chars% "else ") []
+  body.wrap (nl n +++ driver_chars% "else ") []
 
 def both (a b : Test) : Test :=
-  ⟨a.source ++ driver_chars% " and then " ++ b.source, fun e p => a.run e p && b.run e p⟩
+  ⟨a.source +++ driver_chars% " and then " +++ b.source, fun e p => a.run e p && b.run e p⟩
 
 def kindName (k : Kind) : Bytes :=
   match k with
@@ -89,17 +89,22 @@ def kindName (k : Kind) : Bytes :=
     | .marker => driver_chars% "End_Marker"
 
 def isKind (k : Kind) : Test :=
-  ⟨driver_chars% "State.Kind = " ++ kindName k, fun _ p => decide (p.kind = k)⟩
+  ⟨driver_chars% "State.Kind = " +++ kindName k, fun _ p => decide (p.kind = k)⟩
 
 def fieldIs (n : Nat) : Test :=
-  ⟨driver_chars% "State.Field = " ++ (toString n).toList, fun _ p => decide (p.field = n)⟩
+  ⟨driver_chars% "State.Field = " +++ [Char.ofNat ('0'.toNat + n)], fun _ p => decide (p.field = n)⟩
+
+theorem field_numerals (n : Nat) (used : n ∈ [1, 2, 3, 4, 5]) :
+    digit (Char.ofNat ('0'.toNat + n)) = n := by
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at used
+  rcases used with rfl | rfl | rfl | rfl | rfl <;> rfl
 
 def setKind (k : Kind) : Command :=
   put (driver_chars% "State.Kind") (fun p v => {p with kind := v})
     ⟨kindName k, fun _ _ => k⟩
 
 def has (value : Expr Bytes) : Test :=
-  ⟨driver_chars% "Matches (Item, " ++ value.source ++ [')'], fun e p => matchBytes e.item (value.run e p)⟩
+  ⟨driver_chars% "Matches (Item, " +++ value.source +++ [')'], fun e p => matchBytes e.item (value.run e p)⟩
 
 def tag (t : Tag) : Test := has ⟨quote (word t), fun _ _ => word t⟩
 
@@ -129,24 +134,24 @@ def singleton : Command :=
     (shortElse 12 reject)
 
 def specMark : Test :=
-  has ⟨driver_chars% "Unit_Name & " ++ quote (word .specMark), fun e _ => unitName e.unit ++ word .specMark⟩
+  has ⟨driver_chars% "Unit_Name & " +++ quote (word .specMark), fun e _ => unitName e.unit ++ word .specMark⟩
 
 def specFile : Test :=
-  has ⟨driver_chars% "Stem & " ++ quote (word .ads), fun e _ => stem e.unit ++ word .ads⟩
+  has ⟨driver_chars% "Stem & " +++ quote (word .ads), fun e _ => stem e.unit ++ word .ads⟩
 
 def unitNameField : Command :=
-  let bodyMark := has ⟨driver_chars% "(if Main then " ++ quote mainName ++ driver_chars% " else Unit_Name) & " ++
+  let bodyMark := has ⟨driver_chars% "(if Main then " +++ quote mainName +++ driver_chars% " else Unit_Name) & " +++
     quote (word .bodyMark), fun e _ => (if e.main then mainName else unitName e.unit) ++ word .bodyMark⟩
   seqLine (put (driver_chars% "State.Is_Spec") (fun p b => {p with data.isSpec := b})
     (both ⟨driver_chars% "not Main", fun e _ => !e.main⟩ specMark)) 15 <|
-  check ⟨driver_chars% "(State.Is_Spec and then not State.Unit_Spec)\n                 or else (not State.Unit_Body and then " ++
-    bodyMark.source ++ [')'], fun e p => (p.data.isSpec && !p.data.header.specSeen) ||
+  check ⟨driver_chars% "(State.Is_Spec and then not State.Unit_Spec)\n                 or else (not State.Unit_Body and then " +++
+    bodyMark.source +++ [')'], fun e p => (p.data.isSpec && !p.data.header.specSeen) ||
       (!p.data.header.bodySeen && bodyMark.run e p)⟩
 
 def unitFileField : Command :=
-  let file : Expr Bytes := ⟨driver_chars% "(if Main then " ++ quote (word .mainFile) ++
-    driver_chars% " elsif State.Is_Spec then Stem & " ++ quote (word .ads) ++
-    driver_chars% " else Stem & " ++ quote (word .adb) ++ [')'],
+  let file : Expr Bytes := ⟨driver_chars% "(if Main then " +++ quote (word .mainFile) +++
+    driver_chars% " elsif State.Is_Spec then Stem & " +++ quote (word .ads) +++
+    driver_chars% " else Stem & " +++ quote (word .adb) +++ [')'],
     fun e p => if e.main then word .mainFile else if p.data.isSpec then stem e.unit ++ word .ads
       else stem e.unit ++ word .adb⟩
   let spec := update (driver_chars% "State.Unit_Spec") fun p => {p with data.header.specSeen := true}
@@ -196,9 +201,9 @@ def version : Command :=
   let four := seqLine (check releaseTest) 18 <|
     put (driver_chars% "State.Release") (fun p w => {p with data.header.release := w})
       ⟨driver_chars% "Item", fun e _ => chars e.item⟩
-  ⟨driver_chars% "case State.Field is\n               when 2 => " ++ two.source ++
-    driver_chars% "\n               when 3 => " ++ three.source ++ driver_chars% "\n               when 4 =>\n                  " ++
-    four.source ++ driver_chars% "\n               when others => " ++ reject.source ++
+  ⟨driver_chars% "case State.Field is\n               when 2 => " +++ two.source +++
+    driver_chars% "\n               when 3 => " +++ three.source +++ driver_chars% "\n               when 4 =>\n                  " +++
+    four.source +++ driver_chars% "\n               when others => " +++ reject.source +++
     driver_chars% "\n            end case;",
    fun e p => match p.field with
      | 2 => two.run e p

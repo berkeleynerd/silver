@@ -25,8 +25,8 @@ def ownerTest : Fragment (Job → Bool → Symbol → Bool) :=
      fun u => ordinals u.analysis.mainProcedures.items.length .proc⟩
   let rs : Fragment (Job → List Symbol) :=
     ⟨driver_chars% "Name in 1 .. Info.Routine_Count", packages⟩
-  ⟨driver_chars% "(if Main then Name = 0 or else " ++ fs.source ++ driver_chars% "\n       or else " ++
-    ps.source ++ driver_chars% "\n      else Name = Package_Root or else " ++ rs.source ++ [')'],
+  ⟨driver_chars% "(if Main then Name = 0 or else " +++ fs.source +++ driver_chars% "\n       or else " +++
+    ps.source +++ driver_chars% "\n      else Name = Package_Root or else " +++ rs.source +++ [')'],
     fun u main s => if main then decide (s = .caller .main ∨ s ∈ fs.run u ∨ s ∈ ps.run u)
       else decide (s = .root ∨ s ∈ rs.run u)⟩
 
@@ -50,9 +50,9 @@ def sourceTest : Fragment (Job → Caller → Nat → Bool) :=
   let packageRead : Fragment (Job → Nat → Nat → Bool) :=
     ⟨driver_chars% "Info.Routines (Owner).Direct_Callees (Target)",
      fun u owner i => RoutineSet.get (u.analysis.packageInfo.routineAt owner).directCallees i⟩
-  ⟨driver_chars% "(if " ++ inRange.source ++ driver_chars% " then False\n      elsif Owner = 0 then " ++
-    mainRead.source ++ driver_chars% "\n      elsif " ++ ordinary.source ++ driver_chars% " then\n        " ++
-    earlier.source ++ driver_chars% " and then " ++ packageRead.source ++ driver_chars% "\n      else False)",
+  ⟨driver_chars% "(if " +++ inRange.source +++ driver_chars% " then False\n      elsif Owner = 0 then " +++
+    mainRead.source +++ driver_chars% "\n      elsif " +++ ordinary.source +++ driver_chars% " then\n        " +++
+    earlier.source +++ driver_chars% " and then " +++ packageRead.source +++ driver_chars% "\n      else False)",
     fun u owner i => if inRange.run u i then false else match owner with
       | .main => mainRead.run u i
       | .routine j => if ordinary.run u j then earlier.run j i && packageRead.run u j i else false⟩
@@ -86,13 +86,13 @@ def localTest : Fragment (Job → Symbol → Symbol → Bool) :=
   ⟨driver_chars% r###"(if Target in Function_Base + 1 .. Function_Base + Main_Functions.Count then
         Owner = 0
         or else (Owner in Function_Base + 1 .. Function_Base + Main_Functions.Count
-                 and then "### ++ ff.source ++ driver_chars% r###")
+                 and then "### +++ ff.source +++ driver_chars% r###")
         or else (Owner in Procedure_Base + 1 .. Procedure_Base + Main_Procedures.Count
-                 and then "### ++ fp.source ++ driver_chars% r###")
+                 and then "### +++ fp.source +++ driver_chars% r###")
       elsif Target in Procedure_Base + 1 .. Procedure_Base + Main_Procedures.Count then
         Owner = 0
         or else (Owner in Procedure_Base + 1 .. Procedure_Base + Main_Procedures.Count
-                 and then "### ++ pp.source ++ driver_chars% ")\n      else False)",
+                 and then "### +++ pp.source +++ driver_chars% ")\n      else False)",
    fun u owner target => match target, owner with
      | .fn _, .caller .main | .proc _, .caller .main => true
      | .fn i, .fn j => ff.run u i j

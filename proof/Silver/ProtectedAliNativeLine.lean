@@ -30,10 +30,10 @@ def armSource (k : Kind) : Bytes :=
   match k with
   | .locking => []
   | _ =>
-    let label := if k = .direct then kindName .direct ++ driver_chars% " | " ++ kindName .locking
+    let label := if k = .direct then kindName .direct +++ driver_chars% " | " +++ kindName .locking
       else kindName k
     let gap := if k = .marker ∨ k = .other then [' '] else nl 12
-    nl 9 ++ driver_chars% "when " ++ label ++ driver_chars% " =>" ++ gap ++ (caseKind k).source
+    nl 9 +++ driver_chars% "when " +++ label +++ driver_chars% " =>" +++ gap +++ (caseKind k).source
 
 def consumeWord : Command :=
   let bump : Command :=
@@ -42,9 +42,9 @@ def consumeWord : Command :=
         ⟨driver_chars% "State.Field + 1", fun _ p => p.field + 1⟩) skip).wrap [] (driver_chars% " end if;")
   let start := fieldIs 1
   seqLine bump 6
-    ⟨driver_chars% "if " ++ start.source ++ driver_chars% " then\n         " ++ first.source ++
-      driver_chars% "\n         return;\n      end if;\n      case State.Kind is" ++
-      branches.flatMap armSource ++ driver_chars% "\n      end case;",
+    ⟨driver_chars% "if " +++ start.source +++ driver_chars% " then\n         " +++ first.source +++
+      driver_chars% "\n         return;\n      end if;\n      case State.Kind is" +++
+      branches.flatMap armSource +++ driver_chars% "\n      end case;",
      fun e p => if start.run e p then first.run e p else (caseKind p.kind).run e p⟩
 
 def consume (unit : Job) (main : Bool) (p : Parser) (word : Bytes) : Option Parser :=
@@ -77,8 +77,8 @@ def setPhase : Fragment (Parser → Parser) :=
     ⟨driver_chars% "State.Section := Graph;", fun p => {p with data.phase := .graph}⟩
   let finish : Fragment (Parser → Parser) :=
     ⟨driver_chars% "State.Section := Finished;", fun p => {p with data.phase := .finished}⟩
-  ⟨driver_chars% "if State.Kind = " ++ kindName .version ++ driver_chars% " then " ++ graph.source ++
-   driver_chars% "\n      elsif State.Kind = " ++ kindName .marker ++ driver_chars% " then " ++ finish.source ++
+  ⟨driver_chars% "if State.Kind = " +++ kindName .version +++ driver_chars% " then " +++ graph.source +++
+   driver_chars% "\n      elsif State.Kind = " +++ kindName .marker +++ driver_chars% " then " +++ finish.source +++
    driver_chars% "\n      end if;",
    fun p => if p.kind = .version then graph.run p else if p.kind = .marker then finish.run p else p⟩
 
@@ -90,16 +90,16 @@ def clearRow : Fragment (Parser → Parser) :=
      ⟨driver_chars% "State.Edges := 0;", fun p => {p with edges := 0}⟩,
      ⟨driver_chars% "State.Targets := (others => False);", fun p => {p with targets := []}⟩,
      ⟨driver_chars% "State.Selected_Dependency := False;", fun p => {p with selected := false}⟩]
-  ⟨resets.flatMap (fun r => nl 6 ++ r.source), fun p => resets.foldl (fun q r => r.run q) p⟩
+  ⟨resets.flatMap (fun r => nl 6 +++ r.source), fun p => resets.foldl (fun q r => r.run q) p⟩
 
 def endLine : Fragment (Parser → Option Parser) :=
   let test : Fragment (Parser → Bool) :=
-    ⟨driver_chars% "(case State.Kind is" ++ branches.flatMap (fun k =>
-      nl 9 ++ driver_chars% "when " ++ kindName k ++ driver_chars% " => " ++
-      (checkLine k).source ++ (if k = .other then [')'] else [','])),
+    ⟨driver_chars% "(case State.Kind is" +++ branches.flatMap (fun k =>
+      nl 9 +++ driver_chars% "when " +++ kindName k +++ driver_chars% " => " +++
+      (checkLine k).source +++ (if k = .other then [')'] else [','])),
      fun p => (checkLine p.kind).run p⟩
-  ⟨driver_chars% "if State.Field = 0 then return; end if;\n      State.Good := State.Good and then " ++
-    test.source ++ [';'] ++ nl 6 ++ setPhase.source ++ clearRow.source,
+  ⟨driver_chars% "if State.Field = 0 then return; end if;\n      State.Good := State.Good and then " +++
+    test.source +++ [';'] +++ nl 6 +++ setPhase.source +++ clearRow.source,
    fun p => if p.field = 0 then some p else if test.run p then some (clearRow.run (setPhase.run p)) else none⟩
 
 theorem endLine_eq (p : Parser) :

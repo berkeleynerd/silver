@@ -30,7 +30,7 @@ def forbidden : Fragment (Stream → Char → Bool) :=
   let high : Fragment (Char → Bool) := ⟨driver_chars% "A > 127", fun c => decide (127 < c.toNat)⟩
   let outside : Fragment (Char → Bool) := ⟨driver_chars% "A = 0 or else A > 255",
     fun c => decide (c.toNat = 0 ∨ 255 < c.toNat)⟩
-  ⟨outside.source ++ driver_chars% " or else (" ++ high.source ++
+  ⟨outside.source +++ driver_chars% " or else (" +++ high.source +++
     driver_chars% " and then not Absolute_Dependency)",
    fun s c => outside.run c || (high.run c && !s.absolutePath)⟩
 
@@ -42,8 +42,8 @@ def latch : Fragment (Stream → Char → Stream) :=
   let opening : Fragment (Word → Bool) :=
     ⟨driver_chars% r###"(Item.Last = 0 or else (Item.Last = 1 and then Item.Data (1) = '"'))"###,
       fun item => decide (item.data = [] ∨ item.data = ['"'.toNat])⟩
-  ⟨driver_chars% "if " ++ position.source ++ driver_chars% " and then " ++ slash.source ++
-    driver_chars% "\n              and then " ++ opening.source ++
+  ⟨driver_chars% "if " +++ position.source +++ driver_chars% " and then " +++ slash.source +++
+    driver_chars% "\n              and then " +++ opening.source +++
     driver_chars% "\n            then\n               Absolute_Dependency := True;\n            end if;",
    fun s c => if position.run s.parser && slash.run c && opening.run s.item then
      {s with absolutePath := true} else s⟩
@@ -52,7 +52,7 @@ def delimiter : Fragment (Char → Bool) :=
   ⟨driver_chars% "' ' | ASCII.HT | ASCII.CR | ASCII.LF", fun c => space c || lf c⟩
 
 def appendByte : Fragment (Stream → Char → Stream) :=
-  ⟨driver_chars% "if C not in " ++ delimiter.source ++
+  ⟨driver_chars% "if C not in " +++ delimiter.source +++
     driver_chars% " then Append (Item, C); end if;",
    fun s c => if delimiter.run c then s else {s with item := Why.Native.append s.item c.toNat}⟩
 
@@ -65,8 +65,8 @@ def flush : Fragment Transition :=
     ⟨driver_chars% r###"Consume_Word (State, Item, Main, Source, Stem, Unit_Name, Object_Name, Info,
                              Main_Functions, Main_Procedures, Evidence);"###, consumeWord.run⟩
   let reset : Fragment (Word → Word) := ⟨driver_chars% "Reset (Item);", Why.Native.reset⟩
-  ⟨driver_chars% "if " ++ pending.source ++ driver_chars% " then\n               " ++ consumeCall.source ++
-    nl 15 ++ reset.source ++ driver_chars% "\n            end if;",
+  ⟨driver_chars% "if " +++ pending.source +++ driver_chars% " then\n               " +++ consumeCall.source +++
+    nl 15 +++ reset.source +++ driver_chars% "\n            end if;",
     fun u m s => if pending.run s.item then
       (consumeCall.run ⟨u, m, s.item⟩ s.parser).map (fun p => {s with parser := p, item := reset.run s.item})
       else some s⟩
@@ -76,7 +76,7 @@ def closeLine : Fragment Transition :=
     ⟨driver_chars% "End_Line (State);", endLine.run⟩
   let reset : Fragment (Stream → Stream) := ⟨driver_chars% "Absolute_Dependency := False;",
     fun s => {s with absolutePath := false}⟩
-  ⟨ending.source ++ nl 15 ++ reset.source,
+  ⟨ending.source +++ nl 15 +++ reset.source,
    fun _ _ s => (ending.run s.parser).map (fun p => reset.run {s with parser := p})⟩
 
 def finish (u : Job) (m : Bool) (s : Stream) : Option Stream :=
@@ -84,17 +84,17 @@ def finish (u : Job) (m : Bool) (s : Stream) : Option Stream :=
 
 def tick : Fragment (Job → Bool → Stream → Option Char → Option Stream) :=
   let lineFeed : Fragment (Char → Bool) := ⟨driver_chars% "C = ASCII.LF", lf⟩
-  ⟨driver_chars% "elsif " ++ forbidden.source ++ driver_chars% r###" then
+  ⟨driver_chars% "elsif " +++ forbidden.source +++ driver_chars% r###" then
             State.Good := False;
          else
             C := Character'Val (A);
             --  GNAT records the absolute configuration path on a D row.
             --  Its bytes, including spaces, cannot name the selected spec.
-            "### ++ latch.source ++ nl 12 ++ appendByte.source ++
-    driver_chars% "\n         end if;\n         if State.Good and then (EOF or else C in " ++
-    delimiter.source ++ driver_chars% ") then\n            " ++ flush.source ++
-    driver_chars% "\n            if State.Good and then (EOF or else " ++ lineFeed.source ++
-    driver_chars% ") then\n               " ++ closeLine.source ++
+            "### +++ latch.source +++ nl 12 +++ appendByte.source +++
+    driver_chars% "\n         end if;\n         if State.Good and then (EOF or else C in " +++
+    delimiter.source +++ driver_chars% ") then\n            " +++ flush.source +++
+    driver_chars% "\n            if State.Good and then (EOF or else " +++ lineFeed.source +++
+    driver_chars% ") then\n               " +++ closeLine.source +++
     driver_chars% "\n            end if;\n         end if;",
     fun u m s next => match next with
      | none => finish u m s
@@ -123,7 +123,7 @@ def readerLoop : Fragment (Job → Bool → Bytes → Bytes → Stream → Optio
             A := C_Error (Left); B := C_Error (Right);
             EOF := True;
             State.Good := A = 0 and then B = 0;
-         "### ++ tick.source ++ driver_chars% "\n      end loop;",
+         "### +++ tick.source +++ driver_chars% "\n      end loop;",
    fun u m => compareLoop (tick.run u m)⟩
 
 theorem readerLoop_eq (u m cs s) :

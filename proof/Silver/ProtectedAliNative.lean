@@ -63,11 +63,11 @@ def outputs : Fragment (Job → Bool → Return → Output) :=
     ⟨driver_chars% "Spec_Checksum := State.Spec_Hash;", fun d => d.header.checksum⟩
   let release : Fragment (Data → Bytes) :=
     ⟨driver_chars% "Release := State.Release;", fun d => d.header.release⟩
-  ⟨checksum.source ++ nl 6 ++ release.source ++ driver_chars% r###"
+  ⟨checksum.source +++ nl 6 +++ release.source +++ driver_chars% r###"
       --  Phase one serializes the union of this unit's registered locking
       --  calls. Declaring a singleton with only call-free operations
       --  contributes no instance row to its package ALI.
-      Good := "### ++ checks.flatMap (fun c => (finalCheck c).source) ++ [';'],
+      Good := "### +++ checks.flatMap (fun c => (finalCheck c).source) +++ [';'],
     fun u m r => ⟨decide (passed u m r), checksum.run r.data, release.run r.data, r.data.bits⟩⟩
 
 inductive Handle | left | right
@@ -80,14 +80,14 @@ def opening (h : Handle) : Fragment (Bytes → Bytes → Bytes) :=
   let input : Fragment (Bytes → Bytes → Bytes) := match h with
     | .left => ⟨driver_chars% "Final", fun f _ => f⟩
     | .right => ⟨driver_chars% "Phase_One", fun _ p => p⟩
-  ⟨h.name ++ driver_chars% " := C_Open (Interfaces.C.To_C (" ++ input.source ++
+  ⟨h.name +++ driver_chars% " := C_Open (Interfaces.C.To_C (" +++ input.source +++
     driver_chars% r###"), Interfaces.C.To_C ("rb"));"###, input.run⟩
 
 def closing (h : Handle) : Fragment (Return → Int → Return) :=
   let code := match h with | .left => 'A' | .right => 'B'
-  ⟨driver_chars% "if " ++ h.name ++ driver_chars% " /= System.Null_Address then " ++ [code] ++
-    driver_chars% " := C_Close (" ++ h.name ++ driver_chars% "); State.Good := State.Good and then " ++
-    [code] ++ driver_chars% " = 0; end if;",
+  ⟨driver_chars% "if " +++ h.name +++ driver_chars% " /= System.Null_Address then " +++ [code] +++
+    driver_chars% " := C_Close (" +++ h.name +++ driver_chars% "); State.Good := State.Good and then " +++
+    [code] +++ driver_chars% " = 0; end if;",
     fun r status => {r with good := r.good && decide (status = 0)}⟩
 
 def reader : Fragment (Job → Bool → Cells → Bytes → Bytes → Output) :=
@@ -95,9 +95,9 @@ def reader : Fragment (Job → Bool → Cells → Bytes → Bytes → Output) :=
   let right := opening .right
   let closeLeft := closing .left
   let closeRight := closing .right
-  ⟨left.source ++ nl 6 ++ right.source ++
-    driver_chars% "\n      State.Good := Left /= System.Null_Address and then Right /= System.Null_Address;\n      " ++
-    readerLoop.source ++ nl 6 ++ closeLeft.source ++ nl 6 ++ closeRight.source ++ nl 6 ++ outputs.source,
+  ⟨left.source +++ nl 6 +++ right.source +++
+    driver_chars% "\n      State.Good := Left /= System.Null_Address and then Right /= System.Null_Address;\n      " +++
+    readerLoop.source +++ nl 6 +++ closeLeft.source +++ nl 6 +++ closeRight.source +++ nl 6 +++ outputs.source,
     fun u m a f p =>
       let start := initial a
       let returned : Return :=
