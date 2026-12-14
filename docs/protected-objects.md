@@ -172,6 +172,11 @@ prefix RHS has the same pre-output visibility and ordinary scalar facts. Its
 actuals cannot read any `out` formal or use a runtime effect. Each getter
 takes its own snapshot of the protected store at its own source position. A
 prefix with two such assignments does not acquire a common protected snapshot.
+The [`OutputOrder` relation](../proof/Silver/ProtectedEnvironmentOutputs.lean)
+uses one entry frame for these separate acquisitions because only the
+environment task runs, getters preserve the protected store and prefix
+assignments write only to locals. [Concurrent callers](ravenscar-tasking-plan.md#getter-observations-across-task-switches)
+will need a proof about the state at each acquisition.
 The protected procedure's own prefix executes inside its action and is call-free.
 
 The complete actual list uses the existing positional and named association
@@ -440,6 +445,23 @@ covers the full regression and the independent reviews.
 | I10 | Ordinary protected-metadata fields have default values. No separate machine-checked historical equivalence is claimed. |
 | I11 | The [language rules](../language.md#library-level-protected-scalar-object) describe visible earlier constants, hiding by members and name sharing between body state and cells. |
 | I12 | Four array frame postconditions omit `Direct_Callees`. Every retained package edge must occur in the source direct-callee set. The producer may eliminate written calls. |
+
+### Response to review #543
+
+[Review #543](https://github.com/berkeleynerd/silver/issues/543) examined
+`e6743ccba0`. We checked its seven findings against `00f9b2357b`, which
+includes the [#532 repairs](#response-to-the-december-14-review). The
+review identified no blocking defect in the single-caller scope of #417.
+
+| Finding | Decision and evidence |
+| --- | --- |
+| F1. Physical workers and producer | The [assurance statement](assurance.md#library-level-protected-scalar-object) names the physical reader, execution, contract, producer and workspace assumptions. A closed example instantiating them remains a proposal under [#542](https://github.com/berkeleynerd/silver/issues/542). |
+| F2. Correspondence | The earlier classification predates the [ALI and Why refinements](../proof/Silver/ProtectedObserved.lean) and the [Main gate](../proof/Silver/ProtectedGateExecution.lean). They now connect the supported producer files to the same assessed receipt. Interpreted steps and manually reviewed meanings of pinned text both remain. [SPARK contracts](../src/silver_library_reports.ads) separately cover the raw report policy and its audited projection. |
+| F3. Getter order | Keep the [sequential equality](../proof/Silver/ProtectedOrdinaryPrelude.lean). Both [initialization paths](../proof/Silver/ScalarControlPackageStart.lean) already use the entry store. Before admitting concurrent callers, [#418](ravenscar-tasking-plan.md#getter-observations-across-task-switches) must account for intervening writes through return and copy-back or prove that they cannot occur. |
+| F4. Receipt equality | The [driver](../src/silver.adb#L622-L641) checks the result of `Assess` and rejects an unresolved ceiling. [#545](https://github.com/berkeleynerd/silver/issues/545) tracks making the equality with the assessment of `Last_Receipt` explicit in the static preconditions of both `Build` and `Publish`. |
+| F5. Environment and layout | Retain the [stable project and typed layout assumptions](trusted-boundary.md#library-level-protected-object-boundary). The driver does not reread `program.gpr`. The work-order absence test depends on the shell and filesystem. Revisit the ceiling inequality with #418 and #421 before extending the Linux priority assumptions to other callers or targets. |
+| F6. Solver cache | The provers share worker slots. [Cache evidence](evidence/protected-objects-508-20261211/integration-review/cache-budget-531.md) shows reuse of memory failures. It does not establish that contention caused a timeout to persist across worker counts. Use the [diagnostic procedure](proof-iteration.md#managed-interface) and track narrow prover margins in [#373](https://github.com/berkeleynerd/silver/issues/373). |
+| F7. Capacity and validation | The [Linux evidence](#linux-x86-64-after-review-532) records a 64 MiB validation stack. This setting gives no general capacity bound. [#541](https://github.com/berkeleynerd/silver/issues/541) tracks evidence capture and [#119](https://github.com/berkeleynerd/silver/issues/119) retains the broader capacity work. The Lean audit used incremental objects and a fresh axiom check. |
 
 ## Boundaries of this increment
 

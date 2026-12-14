@@ -182,6 +182,24 @@ and effects. Repeated `Next := Next + Period` requires an explicit full-domain
 argument at the finite Time limit. Do not silently presume an unbounded clock,
 weaken input domains or add author proof annotations to discharge this case.
 
+### Getter observations across task switches
+
+Before [#418](https://github.com/berkeleynerd/silver/issues/418) admits
+concurrent calls, extend the [ordinary procedure output prefix](protected-objects.md#response-to-review-543)
+argument to all permitted schedules. Each getter must read the protected
+state at its own acquisition. A task resuming the wrapper or copying back
+its outputs must preserve intervening changes to shared state. Where the
+rules exclude an intervening writer, prove that exclusion before applying
+the sequential result. Keep ordinary output visibility and alias checks.
+
+Use a deterministic schedule in the regression. Start a cell at zero.
+One wrapper initializes two `out` formals with separate calls to the same
+getter. Between calls a second task sets the cell to one. For that schedule
+the outputs must be `(0, 1)` and the final cell must be one. Without the
+writer the outputs must be `(0, 0)` and the cell must remain zero. If the
+first tasking fragment excludes this interference, check that exclusion
+instead. These examples complement the safety proof over all schedules.
+
 ## Feasibility and validation plan
 
 At the start of #421, confirm the pinned GNAT/SPARK runtime and configuration

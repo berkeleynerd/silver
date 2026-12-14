@@ -110,6 +110,21 @@ budget leaves the previous cache intact and selects a separate directory.
 Changing the worker count or editing a source file keeps the directory.
 GNATprove decides which tasks match.
 
+The three compiler provers [share the Why3 server's worker slots](evidence/scalar-expression-calls-444-20261130/resources-20261202/README.md#current-resource-observations).
+Eight workers give the portfolio eight slots in total. A warm retry
+with fewer workers can reuse [out-of-memory replies](evidence/protected-objects-508-20261211/integration-review/cache-budget-531.md).
+A successful cached check can also contain individual timeout attempts.
+The [reported timeout](evidence/bounded-library-packages-416-20261128/native-performance-diagnosis/timeout-semantics.md#reported-timeout-times-are-normalized)
+can be a normalized value. Neither a fast retry nor a timeout label
+establishes that contention caused a failure.
+
+For suspected reuse, compare the selected policy, toolchain lock, task
+identity, cache origin and raw replies before changing limits. When a
+fresh full measurement is warranted, `python3 scripts/dev.py prove --cold`
+isolates outputs, sessions and cache while preserving the warm evidence.
+Record the worker allocation and concurrent load alongside the result.
+Keep cold mode separate from focused selectors.
+
 Focused proof uses the reserved `compiler/obj/focused/<policy-digest>/` namespace
 under the native compiler workspace, with its own sessions and lock-keyed cache.
 The namespace is initialized empty for that policy; an existing unmarked or

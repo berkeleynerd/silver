@@ -185,13 +185,17 @@ distinguishes interpreted steps from pinned statements whose meaning
 is paired by hand. See the [declaration](../proof/Silver/ProtectedDeclarationNative.lean)
 and [operation](../proof/Silver/ProtectedOperationNative.lean) readers.
 
-The [packed endpoint](../proof/Silver/ProtectedCurrentSourceSafety.lean)
+At the [packed endpoint](../proof/Silver/ProtectedCurrentSourceSafety.lean),
+`packed_declaration` takes the physical readers through `SourceLibraries`
+and compares declarations without requiring admission. `packed_safety`
 uses one accepted physical reading for the declaration, action table,
-initialized program, tool job and execution. It takes the physical workers,
-their execution equations and native return contracts, the outer readers,
-the unit source interpretation and the backing storage as parameters.
-The tool model for a supplied context does not construct a physical library
-or exhibit a closed protected example satisfying all these premises.
+initialized program, tool job and execution. It takes `PhysicalWorkers`,
+`PhysicalSource.Execution` and `PhysicalSource.NativeContracts` as
+parameters, along with the outer readers, unit source interpretation,
+backing storage and tool contract. The tool model for a supplied context does not construct
+a physical library or exhibit a closed protected example satisfying all
+these premises. [#542](https://github.com/berkeleynerd/silver/issues/542)
+tracks a proposed example and the separate question of trace uniqueness.
 The [current reader comparison](../proof/Silver/ProtectedCurrentPhysicalReads.lean)
 compares whole scans for each installation, ordinary or protected. The older
 per-callee `RoutineBodyWalk` formulation has no proved equivalence to this
@@ -231,6 +235,11 @@ calls. The independent Why work order counts only annotated, correctly
 located Main ceiling checks. A missing work order requires a successful
 absence check. The [projected driver route](../proof/Silver/ProtectedObserved.lean)
 links these files to the same proof invocation as the generated obligations.
+The `Observed` conclusion quantifies over `Driver.Producer` and
+`Driver.Stable`. The former requires authentic output for that invocation,
+including the declared ALI and Why formats on the protected route. The
+latter requires stable workspace observations. The theorem derives the
+reader results under those premises and supplies neither premise itself.
 The [ALI transitions](../proof/Silver/ProtectedAliNative.lean) and
 [Why reader](../proof/Silver/ProtectedWhyNative.lean) refine the two
 file models on the declared producer domains. The [assessment program](../proof/Silver/ProtectedAssessmentProgram.lean)
@@ -245,8 +254,14 @@ assessed bit determines the projected ceiling rows and the context
 inspected on a successful Main read. Ordinary packages skip assessment.
 The gate quantifies over read, size and completeness responses and returns
 early on failure.
-The native raw report policy, flow witnesses, tool completion and publication
-effects have separate verification and environmental requirements.
+The [SPARK report contracts](../src/silver_library_reports.ads) connect
+the executable scanner to `Application_Report_Policy`. For an audited
+projection within the declared bounds, that policy agrees with
+`Unbounded_Application_Report_Policy` on the raw input.
+The Lean gate takes the report response as an input. It does not
+derive acceptance of arbitrary raw reports. Flow witnesses, tool completion
+and publication effects have separate verification and environmental
+requirements.
 [Delivery assurance and validation](protected-objects.md#delivery-assurance-and-validation)
 
 The integrated Linux compiler proved, built, bound and ran the saturating

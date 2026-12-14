@@ -62,6 +62,11 @@ controls ([#537](https://github.com/berkeleynerd/silver/issues/537)),
 naming rules ([#539](https://github.com/berkeleynerd/silver/issues/539))
 and assurance record ([#540](https://github.com/berkeleynerd/silver/issues/540))
 are part of the [renewed Linux validation and review](docs/evidence/protected-objects-508-20261211/integration-review/delivery-review-532.md).
+The [second review response](docs/protected-objects.md#response-to-review-543)
+records the remaining assumptions and the deferred driver contract work
+in [#545](https://github.com/berkeleynerd/silver/issues/545). Before
+admitting concurrent callers, #418 must establish [what each getter can
+observe across task switches](docs/ravenscar-tasking-plan.md#getter-observations-across-task-switches).
 The owner decides the feature merge. Keep #417 open until the verified
 feature reaches main.
 
