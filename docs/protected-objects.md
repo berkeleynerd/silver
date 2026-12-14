@@ -452,6 +452,8 @@ covers the full regression and the independent reviews.
 `e6743ccba0`. We checked its seven findings against `00f9b2357b`, which
 includes the [#532 repairs](#response-to-the-december-14-review). The
 review identified no blocking defect in the single-caller scope of #417.
+The [independent response review](evidence/protected-objects-508-20261211/integration-review/delivery-review-532.md#independent-review-of-the-response-to-543)
+confirmed that the Linux evidence remains applicable.
 
 | Finding | Decision and evidence |
 | --- | --- |
