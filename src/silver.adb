@@ -13,6 +13,8 @@ with Silver_Catalogue;
 with Silver_Numbers;
 with Silver_Report_Storage;
 with Silver_Protected_Report_Evidence;
+with Silver_Static_Tasks;
+with Silver_Static_Task_Evidence;
 with Silver_Report_Reader;
 with Silver_Report_Projection_Audit;
 with Silver_Application_Units;
@@ -27,6 +29,7 @@ procedure Silver with SPARK_Mode => On is
    package Package_Reports renames Silver_Application_Report_Metadata;
    use type Package_Reports.Ceiling_Assessment;
    use type Silver_Output_Profile.Analysis_Result;
+   use type Silver_Static_Tasks.Topology;
    use type Units.Span_Array;
 
    procedure Failure (Message : String; Status : Ada.Command_Line.Exit_Status := 3)
@@ -110,12 +113,26 @@ procedure Silver with SPARK_Mode => On is
       return "";
    end Sibling_Prefix;
 
+   --  The persistent reading retains the worker inventory separately
+   --  from the finite analysis. Its only Main statement is null.
+   function Original_Application
+     (Sources : Units.Bundle; Analysis : Silver_Output_Profile.Analysis_Result;
+      Workers : Silver_Static_Tasks.Topology) return Boolean is
+     (if Workers.Count = 0 then Analysis = Silver_Output_Profile.Analyze_Model (Sources)
+      else Workers = Silver_Output_Profile.Inspect_Tasks (Sources).Workers
+        and then Analysis = (Accepted => True,
+          Package_Info => Silver_Output_Profile.Inspect_Tasks (Sources).Package_Info,
+          others => <>))
+     with Ghost => Static, Global => null;
+
    procedure Compile
      (Source : String; Output_Mode, Run_After : Boolean; Skip_Arguments : Natural;
       Sources : Units.Bundle := (others => <>);
-      Analysis : Silver_Output_Profile.Analysis_Result := Silver_Output_Profile.Invalid_Analysis)
+      Analysis : Silver_Output_Profile.Analysis_Result := Silver_Output_Profile.Invalid_Analysis;
+      Workers : Silver_Static_Tasks.Topology := Silver_Static_Tasks.Empty)
      with Pre => (Runtime => Source'Length <= Silver_Profile.Max_Source_Length
                     and then Skip_Arguments <= Silver_Runtime.Argument_Count
+                    and then (if Workers.Count > 0 then Analysis.Accepted)
                     and then (if Analysis.Accepted then
                       Output_Mode and then Units.Valid (Sources)
                       and then Source = Sources.Pool (1 .. Sources.Used)
@@ -124,7 +141,7 @@ procedure Silver with SPARK_Mode => On is
                         (Source, Analysis.Package_Info))
                     and then (if not Output_Mode then Silver_Profile.Is_Member (Source)),
                   Static => (if Analysis.Accepted then
-                      Analysis = Silver_Output_Profile.Analyze_Model (Sources)
+                      Original_Application (Sources, Analysis, Workers)
                     elsif Output_Mode then Silver_Output_Profile.Is_Member (Source)
                     else Silver_Profile.Is_Member (Source)))
    is
@@ -147,8 +164,10 @@ procedure Silver with SPARK_Mode => On is
              (Analysis.Package_Info.Name_First .. Analysis.Package_Info.Name_After - 1)) else "");
          Package_Stem : constant String := Package_Reports.Package_Stem (Package_Name);
          Package_Context : constant Package_Reports.Context :=
-           (if Package_Mode then Package_Reports.For_Package (Analysis.Package_Info)
+           (if Package_Mode then
+              (Package_Reports.For_Package (Analysis.Package_Info) with delta Workers => Workers)
             else Package_Reports.Empty_Context);
+         Task_Evidence_Complete : Boolean := Workers.Count = 0;
          Package_Functions : constant Silver_Library_Reports.Function_Metadata :=
            Package_Reports.Owned_Functions (Analysis.Package_Info);
          Package_Procedures : constant Silver_Library_Reports.Procedure_Metadata :=
@@ -165,7 +184,7 @@ procedure Silver with SPARK_Mode => On is
          Base_Main_Context : constant Package_Reports.Context :=
            (if Package_Mode then Package_Reports.For_Main (Analysis.Package_Info) else Package_Reports.Empty_Context);
          Main_Context : Package_Reports.Context :=
-           (Base_Main_Context with delta Owner_Direct_Uses => Main_Own_Uses,
+           (Base_Main_Context with delta Workers => Workers, Owner_Direct_Uses => Main_Own_Uses,
               Direct_Uses => (if Package_Mode then Analysis.Main_Direct_Uses
                 else Package_Reports.Procedures.Unit_Uses (Main_Own_Uses, Procedures)),
               IO_Loaded => (if Package_Mode then Analysis.Main_IO_Loaded else Output_Mode));
@@ -444,6 +463,7 @@ procedure Silver with SPARK_Mode => On is
              and then Report_Read and then not Report_Too_Long
              and then Report_Last <= Report'Length
              and then Report_Complete and then Package_Evidence_Complete
+             and then Task_Evidence_Complete
              and then (if Output_Mode then Runtime_Evidence_Complete),
              Static => Source_Written and then Initial_Source_Matched and then Project_Written
                and then Package_Sources_Written and then Initial_Package_Matched
@@ -483,6 +503,7 @@ procedure Silver with SPARK_Mode => On is
              and then Report_Read and then not Report_Too_Long
              and then Report_Last <= Report'Length
              and then Report_Complete and then Package_Evidence_Complete
+             and then Task_Evidence_Complete
              and then (if Output_Mode then Runtime_Evidence_Complete)
              and then (if not Output_Mode then Silver_Profile.Is_Member (Source))
              and then Success and then Observed_Last <= Observed'Length
@@ -501,7 +522,7 @@ procedure Silver with SPARK_Mode => On is
                and then Build_Returned_Success and then Build_Command_Matched
                and then Build_Package_Matched
                and then (if Output_Mode then
-                 (if Package_Mode then Analysis = Silver_Output_Profile.Analyze_Model (Sources)
+                 (if Package_Mode then Original_Application (Sources, Analysis, Workers)
                   else Silver_Output_Profile.Is_Member (Source))
                  and then Initial_Libraries_Matched and then Proof_Libraries_Matched
                  and then Build_Libraries_Matched else Silver_Profile.Is_Member (Source))
@@ -619,7 +640,19 @@ procedure Silver with SPARK_Mode => On is
                return;
             end if;
          end if;
-         if Protected_Mode then
+         if Workers.Count > 0 then
+            --  Every worker unconditionally acquires its one target. The
+            --  package report owns both task checks. Null Main has no call.
+            Silver_Static_Task_Evidence.Assess
+              (Report_Directory => Directory & "/obj/gnatprove", Package_Stem => Package_Stem,
+               Source => Source, Info => Analysis.Package_Info, Workers => Workers,
+               Complete => Task_Evidence_Complete);
+            if not Task_Evidence_Complete then
+               Failure ("Verification failure for admitted Silver: incomplete task-call evidence.");
+               return;
+            end if;
+            Main_Context.Ceiling := Package_Reports.Not_Required;
+         elsif Protected_Mode then
             Silver_Protected_Report_Evidence.Assess
               (Report_Directory => Directory & "/obj/gnatprove", Package_Stem => Package_Stem,
                Source => Source, Info => Analysis.Package_Info,
@@ -792,14 +825,29 @@ begin
                   Analysis : constant Silver_Output_Profile.Analysis_Result :=
                     Silver_Output_Profile.Analyze (Sources);
                begin
-                  if not Analysis.Accepted then
-                     Failure ("Rejected: application sources are outside the Silver catalogue.", 2);
-                     return;
-                  end if;
-                  Put_Line ("Accepted: silver.");
-                  if Command /= "check" then
-                     Compile (Sources.Pool (1 .. Sources.Used), True, Command = "run",
-                       Skip_Arguments, Sources, Analysis);
+                  if Analysis.Accepted then
+                     Put_Line ("Accepted: silver.");
+                     if Command /= "check" then
+                        Compile (Sources.Pool (1 .. Sources.Used), True, Command = "run",
+                          Skip_Arguments, Sources, Analysis);
+                     end if;
+                  else
+                     declare
+                        Tasks : constant Silver_Output_Profile.Task_Inventory :=
+                          Silver_Output_Profile.Inspect_Tasks (Sources);
+                     begin
+                        if Tasks.Workers.Count = 0 then
+                           Failure ("Rejected: application sources are outside the Silver catalogue.", 2);
+                           return;
+                        end if;
+                        Put_Line ("Accepted: silver.");
+                        if Command /= "check" then
+                           Compile (Sources.Pool (1 .. Sources.Used), True, Command = "run",
+                             Skip_Arguments, Sources,
+                             (Accepted => True, Package_Info => Tasks.Package_Info, others => <>),
+                             Tasks.Workers);
+                        end if;
+                     end;
                   end if;
                   return;
                end;
