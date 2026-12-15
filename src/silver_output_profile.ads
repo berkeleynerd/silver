@@ -4,6 +4,7 @@ with Silver_Procedure_Bindings;
 with Silver_Names;
 with Silver_Application_Units;
 with Silver_Package_Bindings;
+with Silver_Static_Tasks;
 
 package Silver_Output_Profile
   with SPARK_Mode => On
@@ -154,4 +155,27 @@ is
    function Accepts_Application (Sources : Silver_Application_Units.Bundle) return Boolean
      with Global => null,
        Post => (Static => Accepts_Application'Result = Is_Application_Member (Sources));
+
+   --  A nonzero count identifies a complete static task source inventory.
+   --  Keep this result separate from the terminating application analysis.
+   type Task_Inventory is record
+      Workers : Silver_Static_Tasks.Topology := Silver_Static_Tasks.Empty;
+      Package_Info : Silver_Package_Bindings.Metadata :=
+        Silver_Package_Bindings.Empty_Metadata;
+   end record;
+   No_Tasks : constant Task_Inventory := (others => <>);
+
+   function Inspect_Tasks (Sources : Silver_Application_Units.Bundle)
+      return Task_Inventory
+     with Global => null,
+       Post => (if Inspect_Tasks'Result.Workers.Count > 0 then
+         Silver_Application_Units.Valid (Sources)
+         and then Inspect_Tasks'Result.Package_Info.Units = Sources.Units
+         and then Silver_Package_Bindings.Complete_Metadata
+           (Sources.Pool (1 .. Sources.Used), Inspect_Tasks'Result.Package_Info)
+         and then Silver_Package_Bindings.Has_Main_Declaration
+           (Sources.Pool (1 .. Sources.Used), Inspect_Tasks'Result.Package_Info)
+         and then (for all I in 1 .. Inspect_Tasks'Result.Workers.Count =>
+           Inspect_Tasks'Result.Workers.Items (I).Target in
+             1 .. Inspect_Tasks'Result.Package_Info.Protected_Routine_Count));
 end Silver_Output_Profile;
