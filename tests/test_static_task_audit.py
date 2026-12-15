@@ -336,7 +336,9 @@ class StaticTaskAuditTests(unittest.TestCase):
         original = path.read_text()
         unit, spec, dependency, version = original.splitlines()[:4]
         direct, lock = ["GG " + row for row in self.package_rows[-2:]]
-        for old, new in ((dependency, dependency + "\nD " + SPEC + " bad"),
+        for old, new in ((version, "D\n" + version),
+                         (version, "GG EK_TASK_INSTANCE bogusTK bogus 1\n" + version),
+                         (dependency, dependency + "\nD " + SPEC + " bad"),
                          (unit, unit.rsplit(" ", 1)[0]),
                          (spec + "\n" + dependency, dependency + "\n" + spec),
                          (version, version[:-1] + "1" * 4108),
