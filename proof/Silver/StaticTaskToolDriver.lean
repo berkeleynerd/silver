@@ -196,11 +196,11 @@ theorem task_requests_iff {r : OriginalPrefix ctx sources} {reading : Reading r 
       rcases List.mem_append.mp member with source | config
       · simp only [List.mem_cons, List.not_mem_nil, or_false] at source
         rcases source with rfl | rfl
-        · exact stable.author op unit.specification (by simp)
-        · exact stable.author op unit.body (by simp)
+        · exact stable.author op unit.specification (by simp [unit])
+        · exact stable.author op unit.body (by simp [unit])
       · obtain ⟨file, present, rfl⟩ := List.mem_map.mp config
         exact stable.configuration op file (Option.mem_toList.mp present)
-    have main (op : Access) : ok (.author op unit.main) := stable.author op unit.main (by simp)
+    have main (op : Access) : ok (.author op unit.main) := stable.author op unit.main (by simp [unit])
     have library (op : Access) : ok (.libraries op unit.libraries) := stable.libraries op
     have project : ok (.writeProject unit.project) := stable.project .initial
     have proof : ok (.prove unit) := ⟨stable.project .afterProof, p, g, v, parsed, generated, proved⟩
