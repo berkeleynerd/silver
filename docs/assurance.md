@@ -294,6 +294,7 @@ the preceding finite analysis and the task inspection. The protected body
 reader starts at the frame reached by the package header. This lets the
 comparison cover success and rejection even though the finite package
 reader expects a footer where a task declaration begins. The
+[inspection checks](../proof/Silver/StaticTaskInspectChecks.lean),
 [inspection program](../proof/Silver/StaticTaskInspectSource.lean) and
 [worker traversal](../proof/Silver/StaticTaskTraversal.lean) account for the
 complete task suffixes. A finite acceptance takes precedence.
@@ -336,8 +337,15 @@ from the original declarations, operation table and calls. The
 [worker checks](../proof/Silver/StaticTaskPolicy.lean) require one ceiling
 and one nontermination record per declaration. The [claim checks](../proof/Silver/StaticTaskClaims.lean)
 count the two predicates separately for each of the seven possible owners.
-A flow advisory affects only the corresponding action's Effects claim.
-Each worker still needs its own references to the action it calls.
+The [decoded dependency loop](../proof/Silver/StaticTaskDispatch.lean)
+selects each claim owner, checks freshness, checks that claim's references
+and records the claim. The [assumption scan](../proof/Silver/StaticTaskReferences.lean)
+checks the direct target, rejects duplicate tokens and compares the final
+predicate set for each target. A flow advisory affects only the corresponding
+action's Effects claim. Each worker still needs its own references to the
+action it calls. The [source comparison](../proof/Silver/StaticTaskPolicySource.lean)
+uses the task branches of the shared string policy and the task report
+unit, including the selectors for both advisory scans.
 
 For the producer layout, the [paired ALI byte loop](../proof/Silver/StaticTaskAliBytes.lean)
 reads matching final and first-phase files. The [section transitions](../proof/Silver/StaticTaskAliRows.lean)

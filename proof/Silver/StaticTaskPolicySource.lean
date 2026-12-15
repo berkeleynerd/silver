@@ -1,7 +1,7 @@
 module
 
 public import Silver.StaticTaskBoundSyntax
-public import Silver.StaticTaskClaims
+public import Silver.StaticTaskDispatch
 public import Silver.TaskReportsSpecSource
 public import Silver.TaskReportsBodySource
 public import Silver.ApplicationPolicyBodySource
@@ -73,26 +73,357 @@ def exactCode : List Char :=
                      if Kind in Exact_Witness and then Found then return False; end if;
                      Found := True;"###
 
-/-- The unchanged parts and the worker branches reconstruct the complete
-shared source in order. A single join avoids four kernel reductions of
-the full source through String.toList, drop and take. -/
-private theorem join (a b c d e : List Char) :
-    String.ofList (a ++ (witness.render ++ (b ++ (siteCode ++ (c ++ (recordCode ++
-      (d ++ (exactCode ++ e)))))))) =
-    String.ofList a ++ (String.ofList witness.render ++ (String.ofList b ++
-      (String.ofList siteCode ++ (String.ofList c ++ (String.ofList recordCode ++
-        (String.ofList d ++ (String.ofList exactCode ++ String.ofList e))))))) := by
+namespace Dispatch
+
+def Field.render : Field → List Char
+  | .flow => driver_chars% "JSON_flow"
+  | .proof => driver_chars% "JSON_proof"
+  | .assumptions => driver_chars% "JSON_assumptions"
+
+def CleanKind.render : CleanKind → List Char
+  | .first => driver_chars% "First_Action_Clean"
+  | .second => driver_chars% "Second_Action_Clean"
+
+def ownerLabel : Owner → List Char
+  | .unit => driver_chars% "Unit_Owner"
+  | .singleton => driver_chars% "Singleton"
+  | .action i => driver_chars% "Action_" ++ (toString i).toList
+  | .worker i => driver_chars% "Worker_" ++ (toString i).toList
+  | .other => driver_chars% "Other"
+
+def ownerCode : List Char :=
+  driver_chars% r###"   function Task_Owner (Name : Entity_Kind) return Task_Reports.Owner is
+     (case Name is
+        when Main_Entity => Task_Reports."### ++ ownerLabel Entity.main.owner ++
+  driver_chars% r###",
+        when Protected_Entity => Task_Reports."### ++ ownerLabel Entity.protectedObject.owner ++
+  driver_chars% r###",
+        when Procedure_Entity_Base + 1 => Task_Reports."### ++ ownerLabel Entity.procedureOne.owner ++
+  driver_chars% r###",
+        when Procedure_Entity_Base + 2 => Task_Reports."### ++ ownerLabel Entity.procedureTwo.owner ++
+  driver_chars% r###",
+        when Protected_Entity + 1 => Task_Reports."### ++ ownerLabel Entity.workerOne.owner ++
+  driver_chars% r###",
+        when Protected_Entity + 2 => Task_Reports."### ++ ownerLabel Entity.workerTwo.owner ++
+  driver_chars% r###",
+        when others => Task_Reports."### ++ ownerLabel Entity.unknown.owner ++
+  driver_chars% r###");"###
+
+def linkCode : List Char :=
+  driver_chars% r###"   function Live_Main (Kind : Audit_Kind; Context : Application_Context) return Boolean is
+     (Context.Workers.Count = 0 and then not Application_Metadata.Owns_Package (Context)
+      and then Kind in Static_Main | Argument_Main | Assigned_Main | Selected_Main);
+
+   --  First validate every claim and assumption. On that same report, excluding
+   --  one kind of Main edge changes acceptance exactly when that edge survived.
+   function Check_Required
+     (Check : Main_Dependency_Check; Kind : Audit_Kind; Context : Application_Context) return Boolean is
+     (declare
+        Argument_Main_Live : constant Boolean :=
+          Live_Main (Kind, Context) and then Kind in Argument_Main | Selected_Main;
+        Need_Acquisition : constant Boolean := Argument_Main_Live and then Context.Owner_Direct_Uses (Names.Argument_Call);
+        Need_Rejection : constant Boolean := Argument_Main_Live and then Context.Owner_Direct_Uses (Names.Reject_Call);
+      begin (case Check is
+        when All_Links => True,
+        when Without_Main => Live_Main (Kind, Context) and then not Need_Acquisition and then not Need_Rejection,
+        when Without_Acquisition => Need_Acquisition,
+        when Without_Rejection => Need_Rejection));"###
+
+def kindCode : List Char :=
+  driver_chars% r###"   subtype List_Kind is Natural range
+     0 .. 17 + Function_Bindings.Max_Functions + Procedure_Bindings.Max_Formals;
+   Checks : constant List_Kind := 0;
+   Main_Checks : constant List_Kind := 1;
+   Binding_Diagnostics : constant List_Kind := 2;
+   Argument_Diagnostics : constant List_Kind := 3;
+   Assignment_Diagnostics : constant List_Kind := 4;
+   Selected_Diagnostics : constant List_Kind := 5;
+   Main_Advisories : constant List_Kind := 6;
+   References : constant List_Kind := 7;
+   Postconditions : constant List_Kind := 8;
+   Put_Postconditions : constant List_Kind := 9;
+   Argument_Postconditions : constant List_Kind := 10;
+   subtype Termination_Witness is List_Kind range 11 .. 10 + Function_Bindings.Max_Functions;
+   Initialization_Witness_Base : constant List_Kind := Termination_Witness'Last;
+   Ceiling_Witness : constant List_Kind := List_Kind'Last - 6;
+   subtype Initialization_Witness is List_Kind range Initialization_Witness_Base + 1 .. Ceiling_Witness - 1;
+   subtype Worker_Witness is List_Kind range Ceiling_Witness + 1 .. Ceiling_Witness + 4;
+   subtype Exact_Witness is List_Kind range Termination_Witness'First .. Worker_Witness'Last;
+   First_Action_Clean : constant List_Kind := List_Kind'Last - 1;
+   Second_Action_Clean : constant List_Kind := List_Kind'Last;"###
+
+def rowCode : List Char :=
+  driver_chars% r###"   function Record_Policy (Text : String; Item, Entities : Span; Kind : List_Kind;
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope)
+     return Boolean is
+     (if Kind = References then Reference_Policy (Text, Entities, Item, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope)
+      elsif Kind in First_Action_Clean | Second_Action_Clean then
+        Entity_Name_Spec (Text, Referenced_Entity_Spec
+             (Text, Entities, Field_Spec (Text, Item, JSON_entity)), Source, Functions, Procedures, Context) /=
+          Procedure_Entity_Base + (if Kind = First_Action_Clean then "### ++ (toString scans.firstSlot).toList ++ driver_chars% " else " ++ (toString scans.secondSlot).toList ++
+  driver_chars% r###")
+      elsif Kind in Worker_Witness then
+        Worker_Proof
+          (Kind, Entity_Name_Spec (Text, Referenced_Entity_Spec
+             (Text, Entities, Field_Spec (Text, Item, JSON_entity)), Source, Functions, Procedures, Context),
+           String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_VC_Ceiling),
+           String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_VC_Task_Termination))"###
+
+def listCode : List Char :=
+  driver_chars% r###"   function List_From
+     (Text : String; Items, Entities : Span; Kind : List_Kind; Position : Offset;
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Scope : Reference_Scope := Library_Scope)
+     return List_Summary is
+     (declare M : constant Member := Item_Spec (Text, Items, Position);
+      begin
+        (case M.State is
+           when Broken => (False, False, False),
+           when Finished => (True, True, False),
+           when Present =>
+             (declare Rest : constant List_Summary :=
+                 List_From (Text, Items, Entities, Kind, M.Next, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope);
+                      Good : constant Boolean := Record_Policy (Text, M.Value, Entities, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope);
+              begin (Rest.Well_Formed and (Kind not in Exact_Witness or else not (Good and Rest.Has_OK)),
+                     Good and Rest.Every_OK, Good or Rest.Has_OK))));
+
+   function List_Policy (Summary : List_Summary; Kind : List_Kind;
+                         Found : Boolean := False) return Boolean
+     with Ghost => Static, Global => null;
+
+   function List_Policy (Summary : List_Summary; Kind : List_Kind;
+                         Found : Boolean := False) return Boolean is
+     (Summary.Well_Formed and then
+        (if Kind in Postconditions | Put_Postconditions | Argument_Postconditions | Exact_Witness
+         then (Found or Summary.Has_OK)
+           and then (Kind not in Exact_Witness or else not (Found and Summary.Has_OK))
+         else Summary.Every_OK));"###
+
+def effectsCode : List Char :=
+  driver_chars% r###"   function Required_Effects_Spec
+     (Text : String; Flow, Entities : Span; Source : String;
+      Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context)
+      return Task_Reports.Action_Effects is
+     (if Context.Workers.Count = 0 or else not Application_Metadata.Owns_Package (Context) then Task_Reports.No_Actions
+      else (First => List_Spec (Text, Flow, Entities, "### ++ scans.firstCall.render ++
+  driver_chars% r###", Source, Functions, Procedures, Context),
+            Second => Context.Protected_Routine_Count = 2 and then
+              List_Spec (Text, Flow, Entities, "### ++ scans.secondCall.render ++
+  driver_chars% r###", Source, Functions, Procedures, Context)))
+     with Ghost => Static, Global => null,
+       Pre => Text'First = 1 and then Text'Length <= Max_Report_Length;"###
+
+def nextCode : List Char :=
+  driver_chars% r###"   function Dependencies_From
+     (Text : String; Items, Entities : Span; Position : Offset;
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Kind : Audit_Kind; Check : Main_Dependency_Check; Required : Task_Reports.Action_Effects;
+      Seen : Task_Reports.Claims) return Boolean is
+     (declare M : constant Member := Item_Spec (Text, Items, Position);
+      begin
+        (case M.State is
+           when Broken => False,
+           when Finished => Task_Reports.Complete (Seen, Context, Required),
+           when Present =>
+             (declare Claim : constant Span := Field_Spec (Text, M.Value, JSON_claim);
+                      Owner : constant Entity_Kind := Reference_Target_Spec
+                        (Text, Entities, Claim, Source, Functions, Procedures, Context);
+                      Effects : constant Boolean :=
+                        String_Equal (Text, Field_Spec (Text, Claim, JSON_predicate), Atom_CLAIM_EFFECTS);
+              begin Reference_Policy (Text, Entities, Claim, Source, Functions, Procedures, Context, Claim_Scope (Kind))
+                and then Task_Reports.Fresh (Seen, Task_Owner (Owner), Effects, Context)
+                and then List_Spec
+                  (Text, Field_Spec (Text, M.Value, "### ++ claimField.render ++
+  driver_chars% r###"), Entities, References,
+                   Source, Functions, Procedures, Context,
+                   Assumption_Scope (Owner, Kind, Check, Procedures, Context, Effects))
+                and then Dependencies_From
+                  (Text, Items, Entities, M.Next, Source, Functions, Procedures, Context, Kind, Check, Required,
+                   Task_Reports.Add (Seen, Task_Owner (Owner), Effects, Context)))));"###
+
+def entryCode : List Char :=
+  driver_chars% r###"   function Dependencies_Spec (Text : String; Items, Entities : Span;
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
+      Kind : Audit_Kind; Check : Main_Dependency_Check; Required : Task_Reports.Action_Effects) return Boolean is
+     (Valid (Text, Items) and then Text (Items.First) = '['
+      and then Text (Items.Last) = ']'
+      and then Dependencies_From (Text, Items, Entities, Items.First + 1,
+        Source, Functions, Procedures, Context, Kind, Check, Required, Task_Reports.No_Claims));"###
+
+def fieldCode : List Char :=
+  driver_chars% r###"        and then List_Spec (Text, Field_Spec (Text, Object, "### ++ diagnosticField.render ++
+  driver_chars% r###"), Entities,
+          Flow_List (Kind), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
+        and then List_Spec (Text, Field_Spec (Text, Object, "### ++ workerField.render ++
+  driver_chars% r###"), Entities,
+                           (if Kind in Application_Audit then Main_Checks else Checks), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
+        and then (if Kind in Application_Audit then
+          (for all I in 1 .. Worker_Witness_Count (Context) => List_Spec
+            (Text, Field_Spec (Text, Object, "### ++ workerField.render ++
+  driver_chars% r###"), Entities, Ceiling_Witness + I,
+             Source, Functions, Procedures, Context)) and then
+          (if Context.Ceiling = Application_Metadata.Required then List_Spec
+            (Text, Field_Spec (Text, Object, "### ++ workerField.render ++
+  driver_chars% r###"), Entities, Ceiling_Witness, Source, Functions, Procedures, Context)) and then
+          (for all I in 1 .. Functions.Count => List_Spec
+            (Text, Field_Spec (Text, Object, "### ++ diagnosticField.render ++
+  driver_chars% r###"), Entities, Argument_Postconditions + I, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)) and then
+          (for all I in 1 .. Procedures.Parameter_Count =>
+             (if Required_Output (I, Procedures) then List_Spec
+               (Text, Field_Spec (Text, Object, "### ++ diagnosticField.render ++
+  driver_chars% r###"), Entities, Initialization_Witness_Base + I,
+                Source => Source, Functions => Functions, Procedures => Procedures, Context => Context))))
+        and then (for all Check in Main_Dependency_Check =>
+          (if Check_Required (Check, Kind, Context) then
+            Dependencies_Spec (Text, Field_Spec (Text, Object, "### ++ claimField.render ++
+  driver_chars% r###"), Entities,
+              Source, Functions, Procedures, Context, Kind, Check,
+              Required_Effects_Spec (Text, Field_Spec (Text, Object, "### ++ diagnosticField.render ++
+  driver_chars% r###"), Entities,
+                Source, Functions, Procedures, Context)) = (Check = All_Links)))"###
+
+end Dispatch
+
+/-- The task arms of the string policy are checked together. Intervening
+characters are witnesses for the rest of the unit. The full equality
+checks order and every boundary without reducing a repeated drop/take
+over the complete source for each arm. -/
+private theorem join (s0 s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 s17 s18 : List Char) :
+    String.ofList (s0 ++
+      (Dispatch.ownerCode ++
+      (s1 ++
+      (Dispatch.linkCode ++
+      (s2 ++
+      (referenceScopeCode ++
+      (s3 ++
+      (referencePolicyCode ++
+      (s4 ++
+      (Dispatch.kindCode ++
+      (s5 ++
+      (witness.render ++
+      (s6 ++
+      (siteCode ++
+      (s7 ++
+      (Dispatch.rowCode ++
+      (s8 ++
+      (recordCode ++
+      (s9 ++
+      (assumptionSetsCode ++
+      (s10 ++
+      (assumptionSetsFromCode ++
+      (s11 ++
+      (Dispatch.listCode ++
+      (s12 ++
+      (referenceListCode ++
+      (s13 ++
+      (exactCode ++
+      (s14 ++
+      (Dispatch.effectsCode ++
+      (s15 ++
+      (Dispatch.nextCode ++
+      (s16 ++
+      (Dispatch.entryCode ++
+      (s17 ++
+      (Dispatch.fieldCode ++
+      (s18))))))))))))))))))))))))))))))))))))) =
+    String.ofList s0 ++
+    (String.ofList Dispatch.ownerCode ++
+    (String.ofList s1 ++
+    (String.ofList Dispatch.linkCode ++
+    (String.ofList s2 ++
+    (String.ofList referenceScopeCode ++
+    (String.ofList s3 ++
+    (String.ofList referencePolicyCode ++
+    (String.ofList s4 ++
+    (String.ofList Dispatch.kindCode ++
+    (String.ofList s5 ++
+    (String.ofList witness.render ++
+    (String.ofList s6 ++
+    (String.ofList siteCode ++
+    (String.ofList s7 ++
+    (String.ofList Dispatch.rowCode ++
+    (String.ofList s8 ++
+    (String.ofList recordCode ++
+    (String.ofList s9 ++
+    (String.ofList assumptionSetsCode ++
+    (String.ofList s10 ++
+    (String.ofList assumptionSetsFromCode ++
+    (String.ofList s11 ++
+    (String.ofList Dispatch.listCode ++
+    (String.ofList s12 ++
+    (String.ofList referenceListCode ++
+    (String.ofList s13 ++
+    (String.ofList exactCode ++
+    (String.ofList s14 ++
+    (String.ofList Dispatch.effectsCode ++
+    (String.ofList s15 ++
+    (String.ofList Dispatch.nextCode ++
+    (String.ofList s16 ++
+    (String.ofList Dispatch.entryCode ++
+    (String.ofList s17 ++
+    (String.ofList Dispatch.fieldCode ++
+    (String.ofList s18)))))))))))))))))))))))))))))))))))) := by
   simp only [String.ofList_append]
 
 theorem shared_exact : Silver.Source.applicationPolicyBody =
-    policy_text% 0 113005 ++ (String.ofList witness.render ++
-      (policy_text% 113666 128554 ++ (String.ofList siteCode ++
-        (policy_text% 129723 146361 ++ (String.ofList recordCode ++
-          (policy_text% 146758 168246 ++ (String.ofList exactCode ++
-            policy_text% 168834 432176))))))) := by
-  kernel_exact (join (policy_chars% 0 113005) (policy_chars% 113666 128554)
-    (policy_chars% 129723 146361) (policy_chars% 146758 168246)
-    (policy_chars% 168834 432176))
+    policy_text% 0 51528 ++
+    (String.ofList Dispatch.ownerCode ++
+    (policy_text% 52023 56787 ++
+    (String.ofList Dispatch.linkCode ++
+    (policy_text% 58016 58018 ++
+    (String.ofList referenceScopeCode ++
+    (policy_text% 60013 91133 ++
+    (String.ofList referencePolicyCode ++
+    (policy_text% 91980 111706 ++
+    (String.ofList Dispatch.kindCode ++
+    (policy_text% 113003 113005 ++
+    (String.ofList witness.render ++
+    (policy_text% 113666 128554 ++
+    (String.ofList siteCode ++
+    (policy_text% 129723 133096 ++
+    (String.ofList Dispatch.rowCode ++
+    (policy_text% 134269 146361 ++
+    (String.ofList recordCode ++
+    (policy_text% 146758 157233 ++
+    (String.ofList assumptionSetsCode ++
+    (policy_text% 158802 159384 ++
+    (String.ofList assumptionSetsFromCode ++
+    (policy_text% 160642 163403 ++
+    (String.ofList Dispatch.listCode ++
+    (policy_text% 165142 165526 ++
+    (String.ofList referenceListCode ++
+    (policy_text% 166459 168246 ++
+    (String.ofList exactCode ++
+    (policy_text% 168834 169387 ++
+    (String.ofList Dispatch.effectsCode ++
+    (policy_text% 170153 171761 ++
+    (String.ofList Dispatch.nextCode ++
+    (policy_text% 173504 173921 ++
+    (String.ofList Dispatch.entryCode ++
+    (policy_text% 174492 197435 ++
+    (String.ofList Dispatch.fieldCode ++
+    (policy_text% 199413 432176)))))))))))))))))))))))))))))))))))) := by
+  kernel_exact (join
+    (policy_chars% 0 51528)
+    (policy_chars% 52023 56787)
+    (policy_chars% 58016 58018)
+    (policy_chars% 60013 91133)
+    (policy_chars% 91980 111706)
+    (policy_chars% 113003 113005)
+    (policy_chars% 113666 128554)
+    (policy_chars% 129723 133096)
+    (policy_chars% 134269 146361)
+    (policy_chars% 146758 157233)
+    (policy_chars% 158802 159384)
+    (policy_chars% 160642 163403)
+    (policy_chars% 165142 165526)
+    (policy_chars% 166459 168246)
+    (policy_chars% 168834 169387)
+    (policy_chars% 170153 171761)
+    (policy_chars% 173504 173921)
+    (policy_chars% 174492 197435)
+    (policy_chars% 199413 432176))
 
 inductive Slot | worker | action
 

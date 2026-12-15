@@ -1,6 +1,6 @@
 module
 
-public import Silver.StaticTaskClaims
+public import Silver.StaticTaskPolicySource
 public import Silver.StaticTaskBoundSource
 public import Silver.StaticTaskWidths
 public import Silver.ProtectedToolNative
@@ -37,15 +37,20 @@ structure Projection where
   entries : List Entry
   rows : List Row
 
+def Projection.column (p : Projection) : (f : Dispatch.Field) → f.value
+  | .flow => p.flow
+  | .proof => p.rows
+  | .assumptions => p.entries
+
 def Projection.claims (p : Projection) (owns : Bool) (input : Gate.ReportInput) : Prop :=
   Accepted owns input.workers input.unit.analysis.packageInfo.protectedRoutineCount (warned p.flow) p.entries
 
 def Projection.flags (p : Projection) (owns : Bool) (input : Gate.ReportInput) : Gate.Flags :=
   ⟨p.readable, p.tooLong, decide (Bounds.report.run input) &&
-    p.flow.all (inScope owns input.unit.analysis.packageInfo.protectedRoutineCount) &&
-    checks owns input.workers p.rows &&
-    dependencies owns input.workers input.unit.analysis.packageInfo.protectedRoutineCount
-      p.flow p.entries⟩
+    (p.column Dispatch.diagnosticField).all (inScope owns input.unit.analysis.packageInfo.protectedRoutineCount) &&
+    checks owns input.workers (p.column Dispatch.workerField) &&
+    Dispatch.visit owns input.workers input.unit.analysis.packageInfo.protectedRoutineCount
+      (p.column Dispatch.diagnosticField) (p.column Dispatch.claimField) []⟩
 
 /-- The shared JSON and scalar policy is checked separately by SPARK.
 These projections use only audited records. Report and ALI observations
@@ -89,10 +94,11 @@ theorem Printed.usable {p q owns} (faithful : Printed p q owns) (context : Valid
     cases owns with
     | false => rw [faithful.main rfl]; rfl
     | true => exact Policy.complete faithful.valid (faithful.pairs rfl)
-  have verified := (dependencies_iff domain).mpr seen
+  have verified := (Dispatch.visit_iff domain).mpr seen
   have flow := List.all_eq_true.mpr faithful.advisories
   have checksPassed := (Bounds.report_iff q).mpr context
-  simp only [Gate.Flags.usable, Projection.flags, faithful.io, faithful.bounded, decide_eq_true checksPassed,
+  simp only [Gate.Flags.usable, Projection.flags, Projection.column,
+    Dispatch.diagnosticField, Dispatch.claimField, Dispatch.workerField, faithful.io, faithful.bounded, decide_eq_true checksPassed,
     flow, selected, verified, Bool.not_false, Bool.and_self]
 
 /-- Source- and job-specific producer assumptions. In particular the
@@ -154,11 +160,44 @@ theorem report_match (admitted : inspect ctx sources bounded = some a)
   exact Graph.matched e.mainLayout e.packageLayout capacity
     (Graph.widths capacity a.bound_worker) e.distinct e.checksum e.release
 
+/-- The active task rows select the physical pair of indices used by
+Direct_Target. In particular a second worker may also use action one. -/
+def SelectedTarget (ws : Gate.Workers) (i : Fin ws.length) : Prop :=
+  let caller := Owner.worker (i.val + 1)
+  let callee := Owner.action (ws.get i).target
+  let k := Slot.worker.resolve caller callee
+  let t := Slot.action.resolve caller callee
+  k ≤ ws.length ∧ ∃ w, ws[k - 1]? = some w ∧ w.target = t
+
+theorem selected_target {q : Gate.ReportInput} (valid : ValidReport q)
+    (domain : Counts q.unit.analysis.packageInfo.protectedRoutineCount q.workers.length)
+    (i : Fin q.workers.length) : SelectedTarget q.workers i := by
+  obtain ⟨positive, bounded, top⟩ := domain
+  have active := valid.resolve_left (by omega)
+  have worker := active.workers _ (List.get_mem q.workers i)
+  have lo := worker.positive
+  have hi := worker.bounded
+  have caller : i.val + 1 = 1 ∨ i.val + 1 = 2 := by omega
+  have callee : (q.workers.get i).target = 1 ∨ (q.workers.get i).target = 2 := by omega
+  exact ((native_direct q.workers _ _ true caller callee).mp
+    ((direct_iff i _).mpr rfl)).2
+
+theorem inventory_target (host : Host) (admitted : inspect ctx sources bounded = some a)
+    (i : Fin a.original.workers.length) : SelectedTarget a.original.workers i := by
+  have valid := a.package_valid host admitted
+  rw [Gate.package_input] at valid
+  apply selected_target valid _ i
+  change Counts a.original.finalInfo.protectedRoutineCount a.original.workers.length
+  rw [← a.bound.routines]
+  have count := a.count
+  exact ⟨a.bound.positive, a.bound.bounded, by omega⟩
+
 theorem assessed_worker (ok : ReportsMatch o.responses unit ws) (i : Fin ws.length) (rule : Rule) :
     let p := o.report (packageReportPath unit) (Gate.packageInput unit ws)
     (p.rows.filter (pair i.val rule)).length = 1 := by
   have good := ok.1
-  simp only [Observation.responses, Gate.Flags.usable, Projection.flags, Bool.and_eq_true] at good
+  simp only [Observation.responses, Gate.Flags.usable, Projection.flags, Projection.column,
+    Dispatch.diagnosticField, Dispatch.claimField, Dispatch.workerField, Bool.and_eq_true] at good
   have seen := good.2.1.2
   rw [Gate.package_input] at seen ⊢
   exact witnessed seen i rule

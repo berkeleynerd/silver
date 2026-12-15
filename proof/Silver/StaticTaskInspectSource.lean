@@ -4,12 +4,14 @@ public import Silver.StaticTaskInspectChecks
 public import Silver.ApplicationAdmissionBudget
 public import Silver.StaticTaskNativeSource
 public import Silver.StaticTaskAccepted
+
 @[expose] public section
 noncomputable section
 
 namespace Silver.Packages.ProtectedObjects.StaticTasks.InspectNative
 open Compose PackageBindings ApplicationUnits ApplicationPackageNames ApplicationPackageDeclarations
 open ScalarFunctions.Initializers.MainPhysical.Application.CurrentTools (Context)
+
 set_option maxRecDepth 100000
 set_option maxHeartbeats 10000000
 

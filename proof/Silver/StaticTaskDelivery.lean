@@ -48,6 +48,7 @@ structure Delivery (host : Host) (a : Inventory ctx sources)
       issued unit output v o ∧ ReportsMatch o.responses unit a.original.workers ∧
       o.libraries = unit.libraries ∧
       (∀ i : Fin a.original.workers.length,
+        SelectedTarget a.original.workers i ∧
         (∀ k, Duty.worker i (a.reading.site i) k ∈ output.extra ∧
           Duty.Valid a.reading (.worker i (a.reading.site i) k)) ∧
         ∀ rule, ((o.report (packageReportPath unit) (Gate.packageInput unit a.original.workers)).rows.filter
@@ -78,7 +79,7 @@ theorem delivered {tools : Tools a.original.workers.length Artifact} {issued}
     execution, output, p, g, v, l, b, o, ran, covered, parsed, generated, proved, libraries, built,
     total, observed, matched, e.runtime, ?_, publication.mpr ⟨matched, e.runtime⟩⟩
   intro i
-  refine ⟨?_, fun rule => assessed_worker matched i rule⟩
+  refine ⟨inventory_target host admitted i, ?_, fun rule => assessed_worker matched i rule⟩
   intro k
   have present := (duties _).mpr (Required.worker i k)
   exact ⟨present, valid _ present⟩
