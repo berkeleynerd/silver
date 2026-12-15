@@ -2181,6 +2181,12 @@ def outputBodyTokens_line_601be4b9b1c4a56497a13c60bb2c8d382ef7f21468a61b591afbe4
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_60351074f1b81649254f852294b0940f7fc2c5defe7527bfdfd59eb2e22204fe : LineCertificate where
+  text := "              Scan_Suffix (Text, Form, Next_Token, Scan)"
+  tokens := ["scan_suffix", "(", "text", ",", "form", ",", "next_token", ",", "scan", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_603bd1c2c3b31eed9e37c74074c543f46c1af74699c131b7f23cc4aa2753d666 : LineCertificate where
   text := "     (if First = 0 or else After <= First or else Index = 0 then 0"
   tokens := ["(", "if", "first", "=", "0", "or", "else", "after", "<=", "first", "or", "else", "index", "=", "0", "then", "0"]

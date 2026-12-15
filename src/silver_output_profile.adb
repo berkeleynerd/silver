@@ -9710,8 +9710,8 @@ is
          while Next_Token <= Tokens (Form)'Last loop
             pragma Loop_Invariant (Scan.State.Position > 0 and then Valid_State (Text, Scan.State));
             pragma Loop_Invariant (Static =>
-              Scan_Suffix (Text, Form, 1, Initial_Scan)
-              = Scan_Suffix (Text, Form, Next_Token, Scan));
+              Scan_Suffix (Text, Form, Next_Token, Scan)
+              = Form_Result (Source, Form));
             pragma Loop_Variant (Increases => Next_Token);
             Scan := Scan_Step (Text, Form, Tokens (Form) (Next_Token), Scan);
             if Scan.State.Position = 0 then return Invalid_Scan; end if;

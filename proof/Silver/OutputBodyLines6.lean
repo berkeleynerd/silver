@@ -2271,12 +2271,6 @@ def outputBodyTokens_line_66363854c1db5f2f5016ca5a243e37f4a0eaab15ffa8080225bbdc
   correct := by decide +kernel
   noNewline := by decide +kernel
 
-def outputBodyTokens_line_663e1bbb9d52b3bac7232b75925a4e5adacd14383ed1ebe892abec343042d9c7 : LineCertificate where
-  text := "              Scan_Suffix (Text, Form, 1, Initial_Scan)"
-  tokens := ["scan_suffix", "(", "text", ",", "form", ",", "1", ",", "initial_scan", ")"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
 def outputBodyTokens_line_663ec4531e5846bcabfbf6f36d8542b925cfaa13a8b441ff3f88d8e0e99382c8 : LineCertificate where
   text := "      Catalog : Function_Catalog := No_Functions; Policy : Input_Policy := Ordinary_Input) return Condition_Result is"
   tokens := ["catalog", ":", "function_catalog", ":=", "no_functions", ";", "policy", ":", "input_policy", ":=", "ordinary_input", ")", "return", "condition_result", "is"]
@@ -4674,6 +4668,12 @@ def outputBodyTokens_line_d6a4f56ecc59ec1078b97df59c5b58c1cbe7fae26fcaabc4436662
 def outputBodyTokens_line_d6a54d877d3a50d809439b3056ac6bca538424c356e17bb36c22520dfec4de21 : LineCertificate where
   text := "        Scalar_Names => Scalar_Expressions.Body_Environment (Globals.Scalar_Names));"
   tokens := ["scalar_names", "=>", "scalar_expressions", ".", "body_environment", "(", "globals", ".", "scalar_names", ")", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_d6ae252918d895e0bfea164a6ea4c25a432b4171080c246ce38a32b0a7072e28 : LineCertificate where
+  text := "              = Form_Result (Source, Form));"
+  tokens := ["=", "form_result", "(", "source", ",", "form", ")", ")", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

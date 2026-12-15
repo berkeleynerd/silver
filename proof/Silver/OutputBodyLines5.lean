@@ -3105,12 +3105,6 @@ def outputBodyTokens_line_857102510a327f7447314c0baae11e3e916d766b9774045ac363f2
   correct := by decide +kernel
   noNewline := by decide +kernel
 
-def outputBodyTokens_line_85719338b2b12407cf9b733aa8a9ce57a9fbf6f861760ea165259df0323dcf5f : LineCertificate where
-  text := "              = Scan_Suffix (Text, Form, Next_Token, Scan));"
-  tokens := ["=", "scan_suffix", "(", "text", ",", "form", ",", "next_token", ",", "scan", ")", ")", ";"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
 def outputBodyTokens_line_8574fca577f41b3891756c5e12f91cce20930b5d5484b4629e015ab739f9a1bc : LineCertificate where
   text := "         pragma Loop_Invariant (Static => Expected = Group_Tail_Model"
   tokens := ["pragma", "loop_invariant", "(", "static", "=>", "expected", "=", "group_tail_model"]
