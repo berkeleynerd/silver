@@ -27,8 +27,9 @@ def ReportsMatch (responses : Gate.TaskReports) (unit : Job) (workers : Gate.Wor
 
 /-- Normalized application evidence at the native raw/string policy
 boundary. All names here are ordinals after checking the original name
-and site. The common application policy also checks the non-worker
-records, profile, diagnostic values and permitted eliminations. -/
+and site. The proof concerns the projection only. The separate native
+application policy checks all common records, profile, coverage, sites,
+messages, suppression, scalar results and permitted eliminations. -/
 structure Projection where
   readable : Bool
   tooLong : Bool
@@ -40,7 +41,9 @@ def Projection.claims (p : Projection) (owns : Bool) (input : Gate.ReportInput) 
   Accepted owns input.workers input.unit.analysis.packageInfo.protectedRoutineCount (warned p.flow) p.entries
 
 def Projection.flags (p : Projection) (owns : Bool) (input : Gate.ReportInput) : Gate.Flags :=
-  ⟨p.readable, p.tooLong, decide (Bounds.report.run input) && checks owns input.workers p.rows &&
+  ⟨p.readable, p.tooLong, decide (Bounds.report.run input) &&
+    p.flow.all (inScope owns input.unit.analysis.packageInfo.protectedRoutineCount) &&
+    checks owns input.workers p.rows &&
     dependencies owns input.workers input.unit.analysis.packageInfo.protectedRoutineCount
       p.flow p.entries⟩
 
@@ -50,6 +53,7 @@ are indexed by their physical job paths. A missing or unreadable input
 is never reconstructed from the inventory. -/
 structure Observation where
   report : String → Gate.ReportInput → Projection
+  validPath : String → Bool
   lookup : String → Option CurrentTools.Protected.Ali.Bytes
   libraries : List (String × String)
 
@@ -58,7 +62,7 @@ def boundInput (q : Gate.TaskInput) : Prop :=
 
 def Observation.responses (o : Observation) : Gate.TaskReports where
   packageProof q := (o.report (packageReportPath q.unit) q).flags true q
-  assess q := Graph.program.execute q (decide (boundInput q)) (Graph.openFiles q o.lookup)
+  assess q := Graph.program.execute q (decide (boundInput q)) o.validPath (Graph.openFiles q o.lookup)
   mainProof q := (o.report mainReportPath q).flags false q
 
 variable {unit : Job} {ws : Gate.Workers} {o : Observation}
@@ -66,6 +70,7 @@ variable {unit : Job} {ws : Gate.Workers} {o : Observation}
 structure Printed (p : Projection) (input : Gate.ReportInput) (owns : Bool) : Prop where
   io : p.readable = true
   bounded : p.tooLong = false
+  advisories : ∀ d ∈ p.flow, inScope owns input.unit.analysis.packageInfo.protectedRoutineCount d = true
   valid : ∀ row ∈ p.rows, row.valid input.workers = true
   main : owns = false → p.rows = []
   pairs : owns = true → ∀ i : Fin input.workers.length, ∀ rule,
@@ -76,17 +81,19 @@ structure Printed (p : Projection) (input : Gate.ReportInput) (owns : Bool) : Pr
       input.workers.length (warned p.flow) c = true
   edges : ∀ e ∈ p.entries, e.premises.Perm (assumptions input.workers e.claim)
 
-theorem Printed.usable {p q owns} (faithful : Printed p q owns) (context : ValidReport q) :
+theorem Printed.usable {p q owns} (faithful : Printed p q owns) (context : ValidReport q)
+    (domain : Counts q.unit.analysis.packageInfo.protectedRoutineCount q.workers.length) :
     (p.flags owns q).usable = true := by
   have seen : p.claims owns q := ⟨faithful.distinct, faithful.census, faithful.edges⟩
   have selected : checks owns q.workers p.rows = true := by
     cases owns with
     | false => rw [faithful.main rfl]; rfl
     | true => exact Policy.complete faithful.valid (faithful.pairs rfl)
-  have verified := dependencies_iff.mpr seen
+  have verified := (dependencies_iff domain).mpr seen
+  have flow := List.all_eq_true.mpr faithful.advisories
   have checksPassed := (Bounds.report_iff q).mpr context
   simp only [Gate.Flags.usable, Projection.flags, faithful.io, faithful.bounded, decide_eq_true checksPassed,
-    selected, verified, Bool.not_false, Bool.and_self]
+    flow, selected, verified, Bool.not_false, Bool.and_self]
 
 /-- Source- and job-specific producer assumptions. In particular the
 phase streams need not be assumed to pass a Silver assessment. -/
@@ -96,6 +103,7 @@ structure Evidence (o : Observation) (unit : Job) (ws : Gate.Workers) where
   mainReport : Printed (o.report mainReportPath (Gate.mainInput unit ws (some false)))
     (Gate.mainInput unit ws (some false)) false
   runtime : o.libraries = unit.libraries
+  paths : Graph.Paths (Gate.taskCall.inputs unit ws) o.validPath
   files : Files
   observed : ∀ f : Graph.File,
     o.lookup (f.path (Gate.taskCall.inputs unit ws)) = some (f.read files)
@@ -131,13 +139,18 @@ report inputs follow from inspection. GNAT supplies no such success bits. -/
 theorem report_match (admitted : inspect ctx sources bounded = some a)
     (e : Evidence o (a.reading.job host) a.original.workers) :
     ReportsMatch o.responses (a.reading.job host) a.original.workers := by
-  refine ⟨e.packageReport.usable (a.package_valid host admitted), ?_,
-    e.mainReport.usable (a.main_valid host)⟩
+  have domain : Counts a.original.finalInfo.protectedRoutineCount a.original.workers.length := by
+    rw [← a.bound.routines]
+    have count := a.count
+    exact ⟨a.bound.positive, a.bound.bounded, by omega⟩
+  refine ⟨e.packageReport.usable (a.package_valid host admitted) (by rw [Gate.package_input]; exact domain),
+    ?_, e.mainReport.usable (a.main_valid host) (by rw [Gate.main_input]; exact domain)⟩
   have bound : boundInput (Gate.taskCall.inputs (a.reading.job host) a.original.workers) :=
     (Bounds.evidence_iff _ _ _).mpr a.bound
   have capacity := job_capacity host a
   dsimp only [Observation.responses]
-  rw [decide_eq_true bound, Graph.calls_at_paths _ _ _ _ e.observed]
+  rw [decide_eq_true bound, Graph.calls_at_paths _ _ _ _ _ e.observed e.paths
+    e.mainLayout e.packageLayout capacity (Graph.widths capacity a.bound_worker) e.distinct]
   exact Graph.matched e.mainLayout e.packageLayout capacity
     (Graph.widths capacity a.bound_worker) e.distinct e.checksum e.release
 

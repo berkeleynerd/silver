@@ -1,0 +1,350 @@
+module
+
+public import Silver.ProtectedAliNativeResolve
+public meta import Silver.ProtectedToolLiterals
+
+@[expose] public section
+noncomputable section
+
+namespace Silver.Packages.ProtectedObjects.StaticTasks.Graph.Native
+open ScalarFunctions.Initializers.MainPhysical.Application.CurrentTools.Protected
+open Ali (Bytes Line Layout Separated Lines space lf octet ascii absolute supportedBytes)
+open Ali.Native (capture matchBytes Fragment)
+open Ali.Tag (word)
+
+set_option maxRecDepth 8192
+set_option maxHeartbeats 650000
+
+/-- The mathematical words witness the bytes supplied to Append. The
+active native word is reset at a separator. A sixth or later word never
+writes a slot. The comparison operations only see the five captured
+slices, their overflow flags and the saturated field count. -/
+structure Stream (α : Type) where
+  state : α
+  done : Line
+  item : Bytes
+  stored : Why.Word
+  absolutePath : Bool
+
+variable {α : Type}
+
+def pending (d : α) (done : Line) (item : Bytes) (path : Bool) : Stream α :=
+  ⟨d, done, item, if done.length < 5 then capture item else {}, path⟩
+
+def clean (d : α) : Stream α := pending d [] [] false
+
+def fields (s : Stream α) : Line :=
+  if s.item = [] then s.done else s.done ++ [s.item]
+
+def count (row : Line) := min row.length 6
+
+theorem count_enter (row : Line) (w : Bytes) :
+    count (row ++ [w]) = if count row ≤ 5 then count row + 1 else count row := by
+  split <;> simp only [count, List.length_append, List.length_singleton] at * <;> omega
+
+def latch : Fragment (Stream α → Char → Bool) :=
+  ⟨driver_chars% r###"Row.Count = 2 and then C = '/' and then Matches (Row.Fields (1), "### ++
+    Ali.Native.quote (word .dependency) ++ driver_chars% r###")
+        and then (Row.Fields (2).Last = 0
+          or else (Row.Fields (2).Last = 1 and then Row.Fields (2).Data (1) = '"'))"###,
+   fun s c =>
+     match s.done with
+     | [tag] => decide (c = '/') && matchBytes (capture tag) (word .dependency) &&
+         decide (s.stored.data = [] ∨ s.stored.data = ['"'.toNat])
+     | _ => false⟩
+
+def append : Fragment (Stream α → Char → Stream α) :=
+  ⟨driver_chars% r###"if not Row.In_Word then
+         Row.In_Word := True;
+         if Row.Count <= Word_Array'Last then Row.Count := Row.Count + 1; end if;
+         if Row.Count in Word_Array'Range then
+            Row.Fields (Row.Count).Last := 0;
+            Row.Fields (Row.Count).Long := False;
+         end if;
+      end if;
+      if Row.Count not in Word_Array'Range then return; end if;
+      --  Only an absolute configuration dependency can contain high bytes.
+      --  Its path may be quoted and contain spaces.
+      if "### ++ (latch (α := α)).source ++ driver_chars% r###"
+      then
+         Row.Absolute_Dependency := True;
+      end if;
+      declare
+         Index : constant Positive := Row.Count;
+         Item : Word renames Row.Fields (Index);
+      begin
+         if Item.Last = Max_Word then
+            Item.Long := True;
+         else
+            Item.Last := Item.Last + 1;
+            Item.Data (Item.Last) := C;
+         end if;
+      end;"###,
+   fun s c =>
+     {s with item := s.item ++ [c]
+             stored := if s.done.length < 5 then Why.Native.append s.stored c.toNat else {}
+             absolutePath := s.absolutePath || latch.run s c}⟩
+
+theorem append_pending (d : α) (done : Line) (item : Bytes) (path : Bool) (c : Char) :
+    append.run (pending d done item path) c =
+      pending d done (item ++ [c]) (path || latch.run (pending d done item path) c) := by
+  by_cases fits : done.length < 5 <;>
+    simp only [append, pending, fits, ↓reduceIte, Why.Native.append_eq, Ali.Native.capture_append]
+
+def endWord (s : Stream α) := pending s.state (fields s) [] s.absolutePath
+
+abbrev Step (α : Type) := α → Line → Option α
+
+def finish (step : Step α) (s : Stream α) : Option (Stream α) :=
+  (step s.state (fields s)).map clean
+
+def forbidden : Fragment (Stream α → Char → Bool) :=
+  ⟨driver_chars% "A = 0 or else A > 255 or else (A > 127 and then not Row.Absolute_Dependency)",
+   fun s c => decide (c.toNat = 0 ∨ 255 < c.toNat) ||
+     (decide (127 < c.toNat) && !s.absolutePath)⟩
+
+def delimiter : Fragment (Char → Bool) :=
+  ⟨driver_chars% "' ' | ASCII.HT | ASCII.CR | ASCII.LF", fun c => space c || lf c⟩
+
+def byte (step : Step α) (s : Stream α) (c : Char) : Option (Stream α) :=
+  if forbidden.run s c then none
+  else if delimiter.run c then
+    if lf c then finish step s else some (endWord s)
+  else some (append.run s c)
+
+def compareLoop (step : Step α) : Bytes → Bytes → Stream α → Option (Stream α)
+  | [], [], s => finish step s
+  | a :: left, b :: right, s =>
+    if a ≠ b then none else (byte step s a).bind (compareLoop step left right)
+  | _, _, _ => none
+
+/-- Normal-return C interface. A missing stream or an error at open,
+read, EOF or close is represented by the failed path lookup in Assess.
+The two streams advance in lockstep through their simultaneous EOF. -/
+def readerLoop {β : Type} (dispatch : Fragment (β → Step α)) :
+    Fragment (β → Bytes → Bytes → Stream α → Option (Stream α)) :=
+  ⟨driver_chars% r###"while State.Good and then not EOF loop
+         A := C_Get (Left); B := C_Get (Right);
+         if A /= B then
+            State.Good := False;
+         elsif A < 0 then
+            A := C_Error (Left); B := C_Error (Right);
+            EOF := True;
+            State.Good := A = 0 and then B = 0;
+         elsif "### ++ (forbidden (α := α)).source ++ driver_chars% r###" then
+            State.Good := False;
+         else
+            C := Character'Val (A);
+            if C in "### ++ delimiter.source ++ driver_chars% r###" then
+               Row.In_Word := False;
+            else
+               Append (Row, C);
+            end if;
+         end if;
+         if State.Good and then (EOF or else C = ASCII.LF) and then Row.Count > 0 then
+            "### ++ dispatch.source ++ driver_chars% r###"
+            Row.Count := 0;
+            Row.Absolute_Dependency := False;
+         end if;
+      end loop;"###,
+   fun input => compareLoop (dispatch.run input)⟩
+
+variable {step : Step α} {d e : α} {done row : Line} {b : Bool} {cs : Bytes} {c : Char}
+
+theorem compare_same (step : Step α) (cs : Bytes) (s : Stream α) :
+    compareLoop step cs cs s = (cs.foldlM (byte step) s).bind (finish step) := by
+  induction cs generalizing s with
+  | nil => rfl
+  | cons c cs ih =>
+    rw [compareLoop, ite_eq_right (by simp), List.foldlM_cons]
+    change (byte step s c).bind _ = ((byte step s c).bind _).bind _
+    cases byte step s c with
+    | none => rfl
+    | some t => exact ih t
+
+theorem byte_lf (step : Step α) (s : Stream α) : byte step s '\n' = finish step s := by rfl
+
+theorem byte_space (gap : space c = true) (step : Step α) (s : Stream α) :
+    byte step s c = some (endWord s) := by
+  simp only [space, Bool.or_eq_true, beq_iff_eq] at gap
+  rcases gap with (rfl | rfl) | rfl <;> rfl
+
+private theorem permitted {s : Stream α} (valid : octet c = true)
+    (safe : ascii c = true ∨ s.absolutePath = true) : forbidden.run s c = false := by
+  change (decide (c.toNat = 0 ∨ 255 < c.toNat) || (decide (127 < c.toNat) && !s.absolutePath)) = false
+  obtain ⟨low, high⟩ := of_decide_eq_true valid
+  rw [decide_eq_false (show ¬(c.toNat = 0 ∨ 255 < c.toNat) by omega)]
+  rcases safe with h | h
+  · have within := (of_decide_eq_true h).2
+    rw [decide_eq_false (show ¬127 < c.toNat by omega)]
+    rfl
+  · rw [h]; simp
+
+private theorem data_word {w : Bytes} (valid : ∀ c ∈ w, octet c = true)
+    (safe : ∀ c ∈ w, ascii c = true ∨ b = true) (normal : ∀ c ∈ w, space c = false)
+    (within : ∀ c ∈ w, lf c = false) (item : Bytes) :
+    ∃ b', w.foldlM (byte step) (pending d done item b) =
+      some (pending d done (item ++ w) b') ∧ (b = true → b' = true) := by
+  induction w generalizing b item with
+  | nil => rw [List.append_nil]; exact ⟨b, rfl, id⟩
+  | cons c w ih =>
+    let b' := b || latch.run (pending d done item b) c
+    have keep : b = true → b' = true := by intro h; simp [b', h]
+    have first : byte step (pending d done item b) c = some (pending d done (item ++ [c]) b') := by
+      have ok := permitted (s := pending d done item b) (valid c (.head _)) (safe c (.head _))
+      have plain : delimiter.run c = false := by
+        change (space c || lf c) = false
+        rw [normal c (.head _), within c (.head _)]
+        rfl
+      rw [byte, ok, plain, append_pending]
+      rfl
+    obtain ⟨b'', tail, keep'⟩ := ih (b := b') (fun _ h => valid _ (.tail _ h))
+      (fun _ h => (safe _ (.tail _ h)).imp_right keep) (fun _ h => normal _ (.tail _ h))
+      (fun _ h => within _ (.tail _ h)) (item ++ [c])
+    rw [List.append_assoc, List.singleton_append] at tail
+    rw [List.foldlM_cons, first]
+    exact ⟨b'', tail, keep' ∘ keep⟩
+
+private theorem absolute_word {w : Bytes} (valid : ∀ c ∈ w, octet c = true)
+    (normal : ∀ c ∈ w, space c = false) (within : ∀ c ∈ w, lf c = false)
+    (start : absolute w = true) :
+    w.foldlM (byte step) (pending d [word .dependency] [] b) =
+      some (pending d [word .dependency] w true) := by
+  have rest (opening tail : Bytes) (eq : w = opening ++ '/' :: tail)
+      (quote : opening = [] ∨ opening = ['"']) :
+      w.foldlM (byte step) (pending d [word .dependency] [] b) =
+        some (pending d [word .dependency] w true) := by
+    subst w
+    have sub : tail ⊆ opening ++ '/' :: tail := fun _ h => List.mem_append_right _ (.tail _ h)
+    obtain ⟨b', more, keep⟩ := data_word (step := step) (d := d) (done := [word .dependency]) (b := true)
+      (fun c h => valid c (sub h)) (fun _ _ => .inr rfl)
+      (fun c h => normal c (sub h)) (fun c h => within c (sub h)) (opening ++ ['/'])
+    rw [keep rfl, List.append_assoc, List.singleton_append] at more
+    rcases quote with rfl | rfl <;> cases b <;> exact more
+  unfold absolute at start
+  split at start
+  · exact rest [] _ rfl (.inl rfl)
+  · exact rest ['"'] _ rfl (.inr rfl)
+  · contradiction
+
+inductive Safe : Line → Bool → Line → Prop
+  | ordinary {done : Line} {b : Bool} {row : Line} : (∀ w ∈ row, w.all ascii = true) → Safe done b row
+  | latched {done row : Line} : Safe done true row
+  | atFile {b : Bool} {w : Bytes} {row : Line} : absolute w = true → Safe [word .dependency] b (w :: row)
+  | atTag {b : Bool} {w : Bytes} {row : Line} : absolute w = true → Safe [] b (word .dependency :: w :: row)
+
+private theorem initial_safe (allowed : supportedBytes row = true) : Safe [] false row := by
+  rcases Bool.or_eq_true_iff.mp allowed with ordinary | path
+  · exact .ordinary (List.all_eq_true.mp ordinary)
+  · split at path
+    · exact .atTag path
+    · contradiction
+
+private theorem token {w : Bytes} (valid : ∀ c ∈ w, octet c = true)
+    (normal : ∀ c ∈ w, space c = false) (within : ∀ c ∈ w, lf c = false)
+    (safe : Safe done b (w :: row)) :
+    ∃ path, w.foldlM (byte step) (pending d done [] b) = some (pending d done w path) ∧
+      Safe (done ++ [w]) path row := by
+  cases safe with
+  | ordinary words =>
+    obtain ⟨path, run, _⟩ := data_word (step := step) (d := d) (done := done) (b := b) valid
+      (fun _ h => .inl (List.all_eq_true.mp (words _ (.head _)) _ h)) normal within []
+    exact ⟨path, run, .ordinary (fun _ h => words _ (.tail _ h))⟩
+  | latched =>
+    obtain ⟨path, run, keep⟩ := data_word (step := step) (d := d) (done := done) (b := true)
+      valid (fun _ _ => .inr rfl) normal within []
+    rw [keep rfl] at run
+    exact ⟨true, run, .latched⟩
+  | atFile start => exact ⟨true, absolute_word valid normal within start, .latched⟩
+  | atTag start =>
+    have all : (word .dependency).all ascii = true := by decide
+    obtain ⟨path, run, _⟩ := data_word (step := step) (d := d) (done := []) (b := b)
+      valid (fun _ h => .inl (List.all_eq_true.mp all _ h)) normal within []
+    exact ⟨path, run, .atFile start⟩
+
+private theorem line_words (layout : Separated space cs row)
+    (valid : ∀ c ∈ cs, octet c = true) (within : ∀ c ∈ cs, lf c = false)
+    (safe : Safe done b row) :
+    ∃ t, cs.foldlM (byte step) (pending d done [] b) = some t ∧ t.state = d ∧ fields t = done ++ row := by
+  induction layout generalizing done b with
+  | empty => exact ⟨_, rfl, rfl, by simp [fields, pending]⟩
+  | skip gap _ ih =>
+    rw [List.foldlM_cons, byte_space gap]
+    exact ih (fun _ h => valid _ (.tail _ h)) (fun _ h => within _ (.tail _ h)) safe
+  | last nonempty normal =>
+    obtain ⟨path, run, _⟩ := token (step := step) (d := d) valid normal within safe
+    exact ⟨_, run, rfl, by simp only [fields, pending, nonempty, ↓reduceIte]⟩
+  | @next w c cs ws nonempty normal gap _ ih =>
+    obtain ⟨path, run, next⟩ := token (step := step) (d := d)
+      (fun _ h => valid _ (List.mem_append_left _ h)) normal
+      (fun _ h => within _ (List.mem_append_left _ h)) safe
+    have sub : cs ⊆ w ++ c :: cs := fun _ h => List.mem_append_right _ (.tail _ h)
+    obtain ⟨t, tail, state, final⟩ := ih (fun _ h => valid _ (sub h)) (fun _ h => within _ (sub h)) next
+    rw [List.foldlM_append, run]
+    have moved : endWord (pending d done w path) = pending d (done ++ [w]) [] path := by
+      simp only [endWord, fields, pending, nonempty, ↓reduceIte]
+    simp only [Option.bind_eq_bind, Option.bind_some, List.foldlM_cons, byte_space gap, moved]
+    rw [List.append_assoc, List.singleton_append] at final
+    exact ⟨t, tail, state, final⟩
+
+theorem run_lines {physical : List Bytes} {rows : List Line} (raw : Separated lf cs physical)
+    (valid : ∀ c ∈ cs, octet c = true) (words : Lines physical rows)
+    (allowed : ∀ line ∈ rows, supportedBytes line = true)
+    (idle : ∀ state, step state [] = some state) (ok : rows.foldlM step d = some e) :
+    (cs.foldlM (byte step) (clean d)).bind (finish step) = some (clean e) := by
+  induction raw generalizing d rows with
+  | empty =>
+    cases words
+    have same : d = e := by simpa using ok
+    subst e
+    change (step d []).map clean = _
+    rw [idle]; rfl
+  | skip gap _ ih =>
+    have lfChar := beq_iff_eq.mp gap
+    cases lfChar
+    have same : finish step (clean d) = some (clean d) := by
+      change (step d []).map clean = _
+      rw [idle]; rfl
+    rw [List.foldlM_cons, byte_lf, same]
+    exact ih (fun _ h => valid _ (.tail _ h)) words allowed ok
+  | last _ within =>
+    cases words with
+    | @cons _ row _ _ layout tail =>
+      cases tail
+      obtain ⟨t, run, state, final⟩ := line_words (step := step) (d := d) layout valid within
+        (initial_safe (allowed _ (.head _)))
+      have advance : step d row = some e := by
+        simpa only [List.foldlM_cons, List.foldlM_nil, bind_pure] using ok
+      rw [clean, run, Option.bind_some, finish, state, final, List.nil_append, advance]
+      rfl
+  | @next w c cs lines _ within gap _ ih =>
+    have lfChar := beq_iff_eq.mp gap
+    subst c
+    cases words with
+    | @cons _ row _ _ layout tail =>
+      obtain ⟨t, run, state, final⟩ := line_words (step := step) (d := d) layout
+        (fun _ h => valid _ (List.mem_append_left _ h)) within (initial_safe (allowed _ (.head _)))
+      rw [List.foldlM_cons] at ok
+      cases advance : step d row with
+      | none => rw [advance] at ok; contradiction
+      | some r =>
+        rw [advance, Option.bind_eq_bind, Option.bind_some] at ok
+        have later := ih (fun _ h => valid _ (List.mem_append_right _ (.tail _ h))) tail
+          (fun _ h => allowed _ (.tail _ h)) ok
+        have first : finish step t = some (clean r) := by
+          rw [finish, state, final, List.nil_append, advance]; rfl
+        rw [List.foldlM_append, show clean d = pending d [] [] false by rfl, run]
+        simp only [Option.bind_some, List.foldlM_cons, byte_lf, first, Option.bind_eq_bind]
+        exact later
+
+theorem run_layout {β : Type} {final phase : Bytes} {rows : List Line} (same : final = phase)
+    (layout : Layout final rows) (dispatch : Fragment (β → Step α)) (input : β)
+    (idle : ∀ state, dispatch.run input state [] = some state)
+    (ok : rows.foldlM (dispatch.run input) d = some e) :
+    (readerLoop dispatch).run input final phase (clean d) = some (clean e) := by
+  obtain ⟨physical, lines, words⟩ := layout.fields
+  change compareLoop (dispatch.run input) final phase _ = _
+  rw [← same, compare_same]
+  exact run_lines lines layout.standard words layout.characters idle ok
+
+end Silver.Packages.ProtectedObjects.StaticTasks.Graph.Native

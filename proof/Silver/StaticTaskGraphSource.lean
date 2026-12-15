@@ -1,9 +1,7 @@
 module
 
 public import Silver.StaticTaskBoundSyntax
-public import Silver.StaticTaskAli
-public import Silver.ProtectedAliNativeResolve
-public import Silver.ProtectedToolRoute
+public import Silver.StaticTaskAliProgram
 public import Silver.TaskEvidenceSpecSource
 public import Silver.TaskEvidenceBodySource
 public meta import Silver.ProtectedToolLiterals
@@ -14,232 +12,9 @@ noncomputable section
 
 namespace Silver.Packages.ProtectedObjects.StaticTasks.Graph
 open ScalarFunctions.Initializers.MainPhysical.Application.CurrentTools.Protected
-open Driver (Job)
-open Ali (Files Bytes)
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 10000000
-
-def literal := Ali.Native.quote
-
-/-- Both routes use the same name validator and fold the original
-one-based slice. The task route supplies its own declaration and call
-spans to the shared, rendered Spelling function. -/
-theorem native_names (unit : Job) (workers : List Reader.Worker) :
-    names (String.ofList ∘ Ali.Native.spellingCode.run unit) unit.analysis.packageInfo workers =
-      forJob unit workers := by
-  rw [Ali.Native.spelling_eq, forJob]
-
-/-- The active data slice and Long flag are the same as in the finite
-reader. A field longer than Max_Word cannot equal even its own prefix. -/
-def matchesFields : List String → List String → Bool
-  | [], [] => true
-  | item :: rest, value :: tail =>
-    Ali.Native.matchBytes (Ali.Native.capture item.toList) value.toList && matchesFields rest tail
-  | _, _ => false
-
-theorem fields_exact (row expected : List String) :
-    matchesFields row expected = true ↔ fits row = true ∧ row = expected := by
-  induction row generalizing expected with
-  | nil => cases expected <;> simp [matchesFields, fits]
-  | cons field rest ih =>
-    cases expected with
-    | nil => simp [matchesFields]
-    | cons value tail =>
-      have same : field.toList = value.toList ↔ field = value := by
-        exact ⟨fun h => by simpa only [String.ofList_toList] using congrArg String.ofList h,
-          fun h => h ▸ rfl⟩
-      have width : fits (field :: rest) = true ↔ field.length ≤ Ali.maxWord ∧ fits rest = true := by
-        simp [fits]
-      rw [matchesFields, Bool.and_eq_true, Ali.Native.match_capture, Ali.matchesWord,
-        decide_eq_true_eq, String.length_toList, same, ih, width, List.cons.injEq]
-      exact ⟨fun h => ⟨⟨h.1.1, h.2.1⟩, h.1.2, h.2.2⟩,
-        fun h => ⟨⟨h.1.1, h.2.1⟩, h.1.2, h.2.2⟩⟩
-
-/-- The native counter saturates at six. Every selected record checks
-an exact count strictly below saturation before reading the operands. -/
-theorem saturated_count (ns : Names) (main : Bool) (key : Key) (row : List String) :
-    min row.length 6 = (physical ns main key).length ↔
-      row.length = (physical ns main key).length := by
-  have short : (physical ns main key).length < 6 := by
-    cases key with
-    | worker k i => cases k <;> exact (by decide : 5 < 6)
-    | _ => exact (by decide : 4 < 6)
-  omega
-
-def Operand.render : Operand → List Char
-  | .worker => driver_chars% "Worker_Name"
-  | .one => ['"', '1', '"']
-  | .target => driver_chars% "Target"
-  | .objectName => driver_chars% "Object_Name"
-
-def Kind.label : Kind → List Char
-  | .instanceRow => driver_chars% "Instance"
-  | .direct => driver_chars% "Direct"
-  | .locking => driver_chars% "Locking"
-
-def Kind.register : Kind → List Char
-  | .instanceRow => driver_chars% "State.Instances (I)"
-  | .direct => driver_chars% "State.Calls (I)"
-  | .locking => driver_chars% "State.Locks (I)"
-
-def Kind.branch (k : Kind) (p : Pattern) : List Char :=
-  driver_chars% "when " ++ k.label ++ driver_chars% " =>\n                     State.Good := " ++
-  (if p.needsCall then Kind.direct.register ++ driver_chars% " and then " else []) ++
-  driver_chars% "not " ++ k.register ++ driver_chars% "\n                       and then Matches (F (4), " ++
-  p.first.render ++ driver_chars% ") and then Matches (F (5), " ++ p.second.render ++
-  driver_chars% ");\n                     " ++ k.register ++ driver_chars% " := True;"
-
-inductive File | main | mainPhase | library | libraryPhase
-
-def File.read (files : Files) : File → Bytes
-  | .main => files.main
-  | .mainPhase => files.mainPhaseOne
-  | .library => files.packageFinal
-  | .libraryPhase => files.packagePhaseOne
-
-def File.head : File → String
-  | .main => "/main~1.ali"
-  | .mainPhase => "/phase1/main~1.ali"
-  | .library => "/"
-  | .libraryPhase => "/phase1/"
-
-def File.indexed : File → Bool
-  | .main | .mainPhase => false
-  | .library | .libraryPhase => true
-
-def extension := "~1.ali"
-
-def File.path (input : Driver.Gate.TaskInput) (f : File) : String :=
-  input.directory ++ f.head ++ (if f.indexed then input.stem ++ extension else "")
-
-/-- A stream is available only when opening, reading through EOF and
-closing that path succeed. This is the stable I/O interpretation of the
-same four path expressions used by the source reconstruction. -/
-def openFiles (input : Driver.Gate.TaskInput) (lookup : String → Option Bytes) : Option Files := do
-  let main ← lookup (File.main.path input)
-  let mainPhase ← lookup (File.mainPhase.path input)
-  let library ← lookup (File.library.path input)
-  let libraryPhase ← lookup (File.libraryPhase.path input)
-  return ⟨main, mainPhase, library, libraryPhase⟩
-
-def File.render (f : File) : List Char :=
-  driver_chars% "Directory & " ++ ['"'] ++ f.head.toList ++ ['"'] ++
-    (if f.indexed then driver_chars% " & Stem & " ++ ['"'] ++ extension.toList ++ ['"'] else [])
-
-def File.label : File → List Char
-  | .main => driver_chars% "Main"
-  | .mainPhase => driver_chars% "Main_Phase_One"
-  | .library => driver_chars% "Unit_File"
-  | .libraryPhase => driver_chars% "Unit_Phase_One"
-
-structure Call where
-  main : Bool
-  final : File
-  phase : File
-
-def first : Call := ⟨true, .main, .mainPhase⟩
-def second : Call := ⟨false, .library, .libraryPhase⟩
-
-def Call.invoke (call : Call) (unit : Job) (workers : List Reader.Worker) (files : Files) :=
-  read unit workers call.main (call.final.read files) (call.phase.read files)
-
-def Call.render (call : Call) : List Char :=
-  driver_chars% "Read_Unit (" ++ call.final.label ++ driver_chars% ", " ++ call.phase.label ++
-    (if call.main then driver_chars% ", True," else driver_chars% ", False,") ++
-    driver_chars% " Source, Stem, Unit_Name, Info, Workers,\n" ++
-    (if call.main then driver_chars% "                       Main_Checksum, Main_Release, Good);"
-     else driver_chars% "                          Unit_Checksum, Unit_Release, Good);")
-
-structure Program where
-  one : Call
-  two : Call
-
-def program : Program := ⟨first, second⟩
-
-/-- An invalid inventory, missing file, open/read/close failure or invalid
-path fails before either checksum can authorize the driver. Files are stable
-observations at the four paths of this particular driver invocation. -/
-def Program.execute (p : Program) (input : Driver.Gate.TaskInput)
-    (valid : Bool) (files : Option Files) : Bool :=
-  if !valid then false else
-  match files with
-  | none => false
-  | some streams =>
-    if input.stem = Driver.stem (Driver.packageName input.unit.sources input.unit.analysis.packageInfo) then
-      match p.one.invoke input.unit input.workers streams with
-      | none => false
-      | some one =>
-        match p.two.invoke input.unit input.workers streams with
-        | none => false
-        | some two => compare one two
-    else false
-
-theorem calls (unit : Job) (workers : List Reader.Worker) (files : Files) :
-    program.execute (Driver.Gate.taskCall.inputs unit workers) true (some files) =
-      assess unit workers files := by
-  rw [Driver.Gate.taskCall_inputs, Program.execute]
-  simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
-  rfl
-
-theorem calls_at_paths (unit : Job) (workers : List Reader.Worker) (files : Files)
-    (lookup : String → Option Bytes)
-    (stable : ∀ f : File, lookup (f.path (Driver.Gate.taskCall.inputs unit workers)) =
-      some (f.read files)) :
-    let input := Driver.Gate.taskCall.inputs unit workers
-    program.execute input true (openFiles input lookup) = assess unit workers files := by
-  dsimp only
-  have readAll : openFiles (Driver.Gate.taskCall.inputs unit workers) lookup = some files := by
-    rw [openFiles, stable .main, stable .mainPhase, stable .library, stable .libraryPhase]
-    rfl
-  rw [readAll, calls]
-
-theorem fail_closed (input : Driver.Gate.TaskInput) (files : Option Files) :
-    program.execute input false files = false ∧ program.execute input true none = false :=
-  ⟨rfl, rfl⟩
-
-/-- After the exact final marker the native root and singleton bits,
-action array and three independent worker arrays must agree with these
-tests. All positive indices beyond the active counts remain clear. -/
-def CoveredFlags (main : Bool) (actions workers : Nat) (s : State) : Prop :=
-  Key.root ∈ s ∧ (Key.singleton ∈ s ↔ main = false) ∧
-  (∀ r, 0 < r → (Key.action r ∈ s ↔ main = false ∧ r ≤ actions)) ∧
-  ∀ i, 0 < i →
-    (Key.worker .instanceRow i ∈ s ↔ main = false ∧ i ≤ workers) ∧
-    (Key.worker .direct i ∈ s ↔ Key.worker .instanceRow i ∈ s) ∧
-    (Key.worker .locking i ∈ s ↔ Key.worker .instanceRow i ∈ s)
-
-theorem covered_flags {ns main actions workers rows s}
-    (scan : List.foldlM (consume ns main actions workers) [] rows = some s) :
-    covered main actions workers s = true ↔ CoveredFlags main actions workers s := by
-  constructor
-  · intro full
-    have cell := (covered_exact scan).mp full
-    refine ⟨(cell .root).mpr rfl, ?_, ?_, ?_⟩
-    · simp [cell, active]
-    · intro r positive
-      simp [cell, active, positive]
-    · intro i positive
-      simp [cell, active, positive]
-  · intro valid
-    apply List.all_eq_true.mpr
-    intro key member
-    have enabled := selected_exact.mp member
-    apply decide_eq_true
-    cases key with
-    | root => exact valid.1
-    | singleton => exact valid.2.1.mpr (by simpa [active] using enabled)
-    | action i =>
-      simp [active] at enabled
-      exact (valid.2.2.1 i enabled.2.1).mpr ⟨enabled.1, enabled.2.2⟩
-    | worker kind i =>
-      simp [active] at enabled
-      obtain ⟨registered, calls, locks⟩ := valid.2.2.2 i enabled.2.1
-      have present := registered.mpr ⟨enabled.1, enabled.2.2⟩
-      cases kind with
-      | instanceRow => exact present
-      | direct => exact calls.mpr present
-      | locking => exact locks.mpr present
 
 /-- Complete declarations and bodies, including the selection of the initial
 instance, direct call and locking columns. The two input selectors drive
@@ -327,36 +102,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
 
    procedure Append (Row : in out Line; C : Character) with Global => null is
    begin
-      if not Row.In_Word then
-         Row.In_Word := True;
-         if Row.Count <= Word_Array'Last then Row.Count := Row.Count + 1; end if;
-         if Row.Count in Word_Array'Range then
-            Row.Fields (Row.Count).Last := 0;
-            Row.Fields (Row.Count).Long := False;
-         end if;
-      end if;
-      if Row.Count not in Word_Array'Range then return; end if;
-      --  Only an absolute configuration dependency can contain high bytes.
-      --  Its path may be quoted and contain spaces.
-      if Row.Count = 2 and then C = '/' and then Matches (Row.Fields (1), "### ++
-  literal (Ali.Tag.word .dependency) ++
-  driver_chars% r###")
-        and then (Row.Fields (2).Last = 0
-          or else (Row.Fields (2).Last = 1 and then Row.Fields (2).Data (1) = '"'))
-      then
-         Row.Absolute_Dependency := True;
-      end if;
-      declare
-         Index : constant Positive := Row.Count;
-         Item : Word renames Row.Fields (Index);
-      begin
-         if Item.Last = Max_Word then
-            Item.Long := True;
-         else
-            Item.Last := Item.Last + 1;
-            Item.Data (Item.Last) := C;
-         end if;
-      end;
+      "### ++
+  (Native.append (α := Native.Parser)).source ++
+  driver_chars% r###"
    end Append;
 
    Version_Prefix : constant String := "### ++
@@ -565,13 +313,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
 
    function Covered
      (State : Parser; Main : Boolean; Info : Packages.Metadata; Workers : Tasks.Topology) return Boolean is
-     (State.Part = Finished and then State.Root and then State.Singleton = (not Main)
-      and then (for all R in Packages.Routine_Index =>
-        State.Actions (R) = (not Main and then R <= Info.Protected_Routine_Count))
-      and then (for all I in Tasks.Worker_Index =>
-        State.Instances (I) = (not Main and then I <= Workers.Count)
-        and then State.Calls (I) = State.Instances (I)
-        and then State.Locks (I) = State.Instances (I)))
+     ("### ++
+  Native.coverage.source ++
+  driver_chars% r###")
      with Global => null;
 
    procedure Read_Unit
@@ -590,42 +334,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
       C : Character := ASCII.NUL;
       EOF : Boolean := False;
    begin
-      Left := C_Open (Interfaces.C.To_C (Final), Interfaces.C.To_C ("rb"));
-      Right := C_Open (Interfaces.C.To_C (Phase_One), Interfaces.C.To_C ("rb"));
-      State.Good := Left /= System.Null_Address and then Right /= System.Null_Address;
-      while State.Good and then not EOF loop
-         A := C_Get (Left); B := C_Get (Right);
-         if A /= B then
-            State.Good := False;
-         elsif A < 0 then
-            A := C_Error (Left); B := C_Error (Right);
-            EOF := True;
-            State.Good := A = 0 and then B = 0;
-         elsif A = 0 or else A > 255 or else (A > 127 and then not Row.Absolute_Dependency) then
-            State.Good := False;
-         else
-            C := Character'Val (A);
-            if C in ' ' | ASCII.HT | ASCII.CR | ASCII.LF then
-               Row.In_Word := False;
-            else
-               Append (Row, C);
-            end if;
-         end if;
-         if State.Good and then (EOF or else C = ASCII.LF) and then Row.Count > 0 then
-            case State.Part is
-               when Need_Body .. Need_Version => Header_Row (State, Row, Main, Stem, Unit_Name);
-               when Graph => Graph_Row (State, Row, Main, Source, Unit_Name, Info, Workers);
-               when Finished => State.Good := False;
-            end case;
-            Row.Count := 0;
-            Row.Absolute_Dependency := False;
-         end if;
-      end loop;
-      if Left /= System.Null_Address then A := C_Close (Left); State.Good := State.Good and then A = 0; end if;
-      if Right /= System.Null_Address then B := C_Close (Right); State.Good := State.Good and then B = 0; end if;
-      Spec_Checksum := State.Spec_Hash;
-      Release := State.Release;
-      Good := State.Good and then EOF and then Covered (State, Main, Info, Workers);
+      "### ++
+  Native.reader.source ++
+  driver_chars% r###"
    end Read_Unit;
 
    procedure Assess
@@ -635,9 +346,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
    is
    begin
       Complete := False;
-      if not Bound_Inventory (Source, Info, Workers)
-        or else not Silver_Platform.Valid_Path (Report_Directory)
-        or else Package_Stem'Length not in 1 .. Metadata.Max_Package_Stem_Length
+      if not Bound_Inventory (Source, Info, Workers)"### ++
+  p.outerSource ++
+  driver_chars% r###"
       then return; end if;
       declare
          Directory : constant String (1 .. Report_Directory'Length) := Report_Directory;
@@ -659,9 +370,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
          Main_Release, Unit_Release : Word;
          Good : Boolean;
       begin
-         if Stem = Metadata.Package_Stem (Unit_Name)
-           and then Silver_Platform.Valid_Path (Main) and then Silver_Platform.Valid_Path (Main_Phase_One)
-           and then Silver_Platform.Valid_Path (Unit_File) and then Silver_Platform.Valid_Path (Unit_Phase_One)
+         if "### ++
+  p.innerSource ++
+  driver_chars% r###"
          then
             "### ++
   p.one.render ++
