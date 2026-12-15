@@ -2,16 +2,20 @@
 
 ## Delivery scope
 
-This is the design under validation in [draft PR #553](https://github.com/berkeleynerd/silver/pull/553).
-The [current language](../language.md) remains the reference for published
-support. The existing finite single-unit and package routes retain their
-membership, termination and output guarantees.
+[#418](https://github.com/berkeleynerd/silver/issues/418) adds the
+[static protected task form](../language.md#static-tasks-and-persistent-protected-calls).
+The existing finite single-unit and package forms retain their membership,
+termination and output guarantees.
 
-A shared bounded counter is the smallest useful example. One worker calls
-Increment repeatedly, another calls Decrement. Each checks the corresponding
-endpoint inside the same protected action as its update. The workers can
-also call the same operation. Neither the number of calls nor their relative
-order is fixed. See the [three original programs and Linux results](evidence/static-tasks-547-20261215/README.md).
+In the [shared bounded counter](../samples/static_task_counter/main.adb)
+one worker repeatedly calls `Increment` and another repeatedly calls
+`Decrement`. Each protected action checks its endpoint before updating the
+counter. Two workers can also call the same operation. The
+[checkpoint synchronization sample](../samples/rosetta_checkpoint_synchronization/main.adb)
+uses the protected object to ensure a worker advances only after its peer
+has completed the previous step. The
+[Linux producer evidence](evidence/static-tasks-547-20261215/README.md)
+covers the single-worker, distinct-target and shared-target topologies.
 
 ## Original units
 
@@ -81,10 +85,11 @@ end Main;
 * A malformed context, unmatched declaration or body, missing or extra
   statement, unresolved call, unowned operation or inconsistent unit
   boundary fails membership before invoking the prover. The three packed
-  original units share the current 4,096-byte source and 63-operation lexical
-  budget. No token, separator, annotation or runtime call is inserted.
+  original units share the current 4,096-byte source and 63 arithmetic and
+  concatenation operator limits. No token, separator, annotation or runtime
+  call is inserted.
 
-The one-object, two-task and one-call limits are choices for this delivery.
+The one-object limit, two-worker maximum and one-call loop are Silver scope limits.
 They cover real contention with a single lock, a finite set of source call
 sites and no caller-owned values crossing an acquisition. The
 [capacity ledger](evidence/static-tasks-547-20261215/capacity.md) accounts for
@@ -102,8 +107,13 @@ with the [SPARK tasking rules](../references/spark/16.1/docs/lrm/source/tasks-an
 The compiler-owned project configuration selects Ravenscar and sequential
 partition elaboration on both proof and build.
 
-The initial component values are elaborated once in source order. All
-library units finish elaborating before task activation. A worker can run
+Declarations elaborate in source order. Ada permits different orders of
+initialization subject to its dependencies. Each component has a separate
+cell and an independent literal default. The model can therefore visit
+them in declaration order with the same result for every permitted order.
+See [RM 9.4](../references/ada/2022/RM-9-4.html) and
+[RM 3.3.1](../references/ada/2022/RM-3-3-1.html).
+All library units finish elaborating before task activation. A worker can run
 while another is still activating. The environment reaches Main only after
 activation completes. Returning from the null Main leaves the partition
 active because the workers never reach their ends.
@@ -126,5 +136,21 @@ proved priority comparison does not establish privileged priority protection.
 The runtime and deployment must supply successful creation, activation,
 stacks, exclusion, memory and other resources described in the
 [Linux evidence](evidence/static-tasks-547-20261215/README.md).
-A bounded observation ends by an explicit external stop. It tests executable
-persistence and cannot establish a particular interleaving or universal safety.
+The sample harness invokes `silver check` and `silver compile`, audits the
+reports against the original source snapshots, and observes the published
+binary for one second. It checks both output streams and, on Linux, checks
+for one environment thread and one thread per worker. It stops the process
+group with SIGTERM and reaps the executable. The observation establishes
+persistence for that interval under those conditions. The schedule and
+history proofs establish the corresponding universal safety claims.
+
+## Delivery checks
+
+The [independent admission review](evidence/static-tasks-547-20261215/admission-review.md)
+covers the worker reader, its schedule semantics and the bounded
+grammar at `6e7b4512df`. It prompted the clarification of initialization
+order above. The reader must check all the bodies and the package footer.
+Matching an operation name during one iteration is insufficient.
+[Assurance](assurance.md#static-tasks-and-persistent-loops) ·
+[Trusted runtime and producer](trusted-boundary.md#static-task-boundary) ·
+[Rosetta assessment](../rosetta/assessment-static-tasks-20261215.md)

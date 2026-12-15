@@ -2,7 +2,7 @@
 
 **Candidate: proofs plausibly discharge automatically.** Every index and length is bounded by declared subtypes and explicit capacity guards, and all while loops are in procedures, so no annotation is needed, though the file-reading loop and binary-search bounds need careful shaping.
 
-Position 1466 in the [progression](../../progression.md#stage-27), in stage 27.
+Position 1467 in the [progression](../../progression.md#stage-27), in stage 27.
 
 ## Failure paths to test
 

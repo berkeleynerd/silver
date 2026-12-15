@@ -457,7 +457,14 @@ not acceptance thresholds.
 specification references and expected output/exit status. Proposed examples stay
 in the roadmap; rejected fixtures stay in tests. The manifest-driven test admits,
 proves, builds and executes every supported sample, comparing application output
-separately from compiler diagnostics.
+separately from compiler diagnostics. A persistent sample records its
+worker count and expected streams in place of a normal exit. Use the
+[bounded observer](tests/test_static_task_execution.py) on the compiled
+executable. It observes the process for one second, checks the Linux
+thread count and terminates and reaps the process group. Never wait
+unboundedly for a persistent sample to return. An external stop checks
+persistence over the interval only. It establishes neither scheduling
+progress nor completion of a particular call.
 
 Linux is primary; native macOS validation is independent and nonblocking.
 Distinguish native evidence, mocked routing and configured-but-unrun CI.
