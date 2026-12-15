@@ -17,7 +17,58 @@ namespace Silver.ScalarFunctions.Initializers.MainPhysical.Application.CurrentTo
 set_option maxRecDepth 100000
 set_option maxHeartbeats 10000000
 
-/-- Exact original control blocks interpreted by Stage.requests. Each
+namespace Gate
+
+def Arguments.render (indent : List Char) (args : Arguments) : List Char :=
+  indent ++ driver_chars% "Put_Line (\"Accepted: silver.\");\n" ++
+  indent ++ driver_chars% "if Command /= \"check\" then\n" ++
+  indent ++ driver_chars% "   Compile (" ++ Operand.source.expression ++ driver_chars% ", True, Command = \"run\",\n" ++
+  indent ++ driver_chars% "     Skip_Arguments, Sources," ++
+    (match args with
+     | .finite => driver_chars% " Analysis"
+     | .persistent =>
+       ['\n'] ++ indent ++ driver_chars% "     (Accepted => True, Package_Info => Tasks.Package_Info, others => <>),\n" ++
+       indent ++ driver_chars% "     " ++ args.workers.render) ++
+  driver_chars% ");\n" ++ indent ++ driver_chars% "end if;\n"
+
+def Selection.render (s : Selection) : List Char :=
+  driver_chars% "                  if Analysis.Accepted then\n" ++
+  s.accepted.render (driver_chars% "                     ") ++ driver_chars% r###"                  else
+                     declare
+                        Tasks : constant Silver_Output_Profile.Task_Inventory :=
+                          Silver_Output_Profile.Inspect_Tasks (Sources);
+                     begin
+                        if "### ++ s.empty.render .inspected ++ driver_chars% r###" then
+                           Failure ("Rejected: application sources are outside the Silver catalogue.", 2);
+                           return;
+                        end if;
+"### ++ s.fallback.render (driver_chars% "                        ") ++
+  driver_chars% "                     end;\n                  end if;\n"
+
+def TaskCall.render (call : TaskCall) : List Char :=
+  driver_chars% "Silver_Static_Task_Evidence.Assess\n              (Report_Directory => Directory & " ++
+  quoted ('/' :: call.folder.toList) ++ driver_chars% ", Package_Stem => " ++ stemArgument.spelling ++
+  driver_chars% ",\n               Source => " ++ call.source.name ++ driver_chars% ", Info => " ++ call.info.name ++
+  driver_chars% ", Workers => " ++ call.workers.render ++ driver_chars% ",\n               Complete => " ++
+  evidenceFlag ++ driver_chars% ");\n"
+
+def TaskArm.render (p : Program) (arm : TaskArm) : List Char :=
+  driver_chars% "         if " ++ arm.enabled.render .formal ++ driver_chars% r###" then
+            --  Every worker unconditionally acquires its one target. The
+            --  package report owns both task checks. Null Main has no call.
+            "### ++ arm.call.render ++ driver_chars% "            if not " ++ evidenceFlag ++
+  driver_chars% r###" then
+               Failure ("Verification failure for admitted Silver: incomplete task-call evidence.");
+               return;
+            end if;
+            "### ++ arm.destination.field ++ driver_chars% " := Package_Reports." ++ status arm.value ++
+  driver_chars% ";\n         elsif " ++ Test.protectedMode.spelling ++ driver_chars% " then\n" ++
+  p.protectedBody.flatMap (Statement.render (driver_chars% "            ")) ++
+  driver_chars% "         end if;\n"
+
+end Gate
+
+/-- Exact original control blocks interpreted by Stage.requestsWith. Each
 block returns before the next stage on a failed executable guard. -/
 noncomputable def Stage.render (gate : Gate.Program) : Stage → List Char
   | .packageFiles => driver_chars% r###"         if Package_Mode then
@@ -89,7 +140,7 @@ noncomputable def Stage.render (gate : Gate.Program) : Stage → List Char
             end if;
          end if;
 "###
-  | .assess => gate.renderProtected
+  | .assess => Gate.taskArm.render gate
   | .mainReport => gate.renderMain
   | .libraryReports => driver_chars% r###"         if Output_Mode then
             Silver_Libraries.Check_Proof_Evidence (Directory, Runtime_Evidence_Complete);
@@ -181,6 +232,8 @@ with Silver_Catalogue;
 with Silver_Numbers;
 with Silver_Report_Storage;
 with Silver_Protected_Report_Evidence;
+with Silver_Static_Tasks;
+with Silver_Static_Task_Evidence;
 with Silver_Report_Reader;
 with Silver_Report_Projection_Audit;
 with Silver_Application_Units;
@@ -195,6 +248,7 @@ procedure Silver with SPARK_Mode => On is
    package Package_Reports renames Silver_Application_Report_Metadata;
    use type Package_Reports.Ceiling_Assessment;
    use type Silver_Output_Profile.Analysis_Result;
+   use type Silver_Static_Tasks.Topology;
    use type Units.Span_Array;
 
    procedure Failure (Message : String; Status : Ada.Command_Line.Exit_Status := 3)
@@ -278,12 +332,26 @@ procedure Silver with SPARK_Mode => On is
       return "";
    end Sibling_Prefix;
 
+   --  The persistent reading retains the worker inventory separately
+   --  from the finite analysis. Its only Main statement is null.
+   function Original_Application
+     (Sources : Units.Bundle; Analysis : Silver_Output_Profile.Analysis_Result;
+      Workers : Silver_Static_Tasks.Topology) return Boolean is
+     (if "### ++ Gate.CountTest.zero.render .formal ++ driver_chars% r###" then Analysis = Silver_Output_Profile.Analyze_Model (Sources)
+      else Workers = Silver_Output_Profile.Inspect_Tasks (Sources).Workers
+        and then Analysis = (Accepted => True,
+          Package_Info => Silver_Output_Profile.Inspect_Tasks (Sources).Package_Info,
+          others => <>))
+     with Ghost => Static, Global => null;
+
    procedure Compile
      (Source : String; Output_Mode, Run_After : Boolean; Skip_Arguments : Natural;
       Sources : Units.Bundle := (others => <>);
-      Analysis : Silver_Output_Profile.Analysis_Result := Silver_Output_Profile.Invalid_Analysis)
+      Analysis : Silver_Output_Profile.Analysis_Result := Silver_Output_Profile.Invalid_Analysis;
+      Workers : Silver_Static_Tasks.Topology := "### ++ Gate.Arguments.finite.workers.render ++ driver_chars% r###")
      with Pre => (Runtime => Source'Length <= Silver_Profile.Max_Source_Length
                     and then Skip_Arguments <= Silver_Runtime.Argument_Count
+                    and then (if "### ++ Gate.taskArm.enabled.render .formal ++ driver_chars% r###" then Analysis.Accepted)
                     and then (if Analysis.Accepted then
                       Output_Mode and then Units.Valid (Sources)
                       and then Source = Sources.Pool (1 .. Sources.Used)
@@ -292,7 +360,7 @@ procedure Silver with SPARK_Mode => On is
                         (Source, Analysis.Package_Info))
                     and then (if not Output_Mode then Silver_Profile.Is_Member (Source)),
                   Static => (if Analysis.Accepted then
-                      Analysis = Silver_Output_Profile.Analyze_Model (Sources)
+                      Original_Application (Sources, Analysis, Workers)
                     elsif Output_Mode then Silver_Output_Profile.Is_Member (Source)
                     else Silver_Profile.Is_Member (Source)))
    is
@@ -316,8 +384,12 @@ procedure Silver with SPARK_Mode => On is
   Gate.Operand.info.name ++ driver_chars% r###".Name_After - 1)) else "");
          "### ++ Field.packageStem.spelling ++ driver_chars% r###" : constant String := Package_Reports.Package_Stem (Package_Name);
          Package_Context : constant Package_Reports.Context :=
-           (if Package_Mode then Package_Reports.For_Package (Analysis.Package_Info)
+           (if Package_Mode then
+              (Package_Reports.For_Package ("### ++ Gate.Operand.info.name ++
+  driver_chars% ") with delta Workers => " ++ Gate.packageWorkers.render ++ driver_chars% r###")
             else Package_Reports.Empty_Context);
+         "### ++ Gate.evidenceFlag ++ driver_chars% " : Boolean := " ++
+  Gate.evidenceInitial.render .formal ++ driver_chars% r###";
          Package_Functions : constant Silver_Library_Reports.Function_Metadata :=
            Package_Reports.Owned_Functions (Analysis.Package_Info);
          Package_Procedures : constant Silver_Library_Reports.Procedure_Metadata :=
@@ -336,7 +408,8 @@ procedure Silver with SPARK_Mode => On is
            (if Package_Mode then Package_Reports.For_Main ("### ++ Gate.Operand.info.name ++
   driver_chars% r###") else Package_Reports.Empty_Context);
          "### ++ Gate.ContextSlot.main.name ++ driver_chars% r###" : Package_Reports.Context :=
-           (Base_Main_Context with delta Owner_Direct_Uses => "### ++ Gate.Operand.ownUses.name ++
+           (Base_Main_Context with delta Workers => "### ++ Gate.mainWorkers.render ++
+  driver_chars% ", Owner_Direct_Uses => " ++ Gate.Operand.ownUses.name ++
   driver_chars% ",\n              Direct_Uses => (if Package_Mode then " ++ Gate.Operand.directUses.expression ++
   driver_chars% r###"
                 else Package_Reports.Procedures.Unit_Uses (Main_Own_Uses, Procedures)),
@@ -565,6 +638,7 @@ procedure Silver with SPARK_Mode => On is
              and then Report_Read and then not Report_Too_Long
              and then Report_Last <= Report'Length
              and then Report_Complete and then Package_Evidence_Complete
+             and then "### ++ Gate.evidenceFlag ++ driver_chars% r###"
              and then (if Output_Mode then Runtime_Evidence_Complete),
              Static => Source_Written and then Initial_Source_Matched and then Project_Written
                and then Package_Sources_Written and then Initial_Package_Matched
@@ -604,6 +678,7 @@ procedure Silver with SPARK_Mode => On is
              and then Report_Read and then not Report_Too_Long
              and then Report_Last <= Report'Length
              and then Report_Complete and then Package_Evidence_Complete
+             and then "### ++ Gate.evidenceFlag ++ driver_chars% r###"
              and then (if Output_Mode then Runtime_Evidence_Complete)
              and then (if not Output_Mode then Silver_Profile.Is_Member (Source))
              and then Success and then Observed_Last <= Observed'Length
@@ -622,7 +697,7 @@ procedure Silver with SPARK_Mode => On is
                and then Build_Returned_Success and then Build_Command_Matched
                and then Build_Package_Matched
                and then (if Output_Mode then
-                 (if Package_Mode then Analysis = Silver_Output_Profile.Analyze_Model (Sources)
+                 (if Package_Mode then Original_Application (Sources, Analysis, Workers)
                   else Silver_Output_Profile.Is_Member (Source))
                  and then Initial_Libraries_Matched and then Proof_Libraries_Matched
                  and then Build_Libraries_Matched else Silver_Profile.Is_Member (Source))
@@ -770,16 +845,7 @@ begin
                   Analysis : constant Silver_Output_Profile.Analysis_Result :=
                     Silver_Output_Profile.Analyze (Sources);
                begin
-                  if not Analysis.Accepted then
-                     Failure ("Rejected: application sources are outside the Silver catalogue.", 2);
-                     return;
-                  end if;
-                  Put_Line ("Accepted: silver.");
-                  if Command /= "check" then
-                     Compile ("### ++ Gate.Operand.source.expression ++ driver_chars% r###", True, Command = "run",
-                       Skip_Arguments, Sources, Analysis);
-                  end if;
-                  return;
+"### ++ Gate.selection.render ++ driver_chars% r###"                  return;
                end;
             end;
          end if;
@@ -809,6 +875,7 @@ with Silver_Function_Bindings;
 with Silver_Procedure_Bindings;
 with Silver_Package_Bindings;
 with Silver_Names;
+with Silver_Static_Tasks;
 
 --  Source-derived report identities. These are views of admitted original
 --  declarations, never identities inferred from the producer's report.
@@ -850,6 +917,7 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
       Protected_Routine_Count : Packages.Routine_Count_Type := 0;
       Protected_State_Count : Packages.State_Count_Type := 0;
       Main_Acquires_Protected : Boolean := False;
+      Workers : Silver_Static_Tasks.Topology := "### ++ Gate.viewWorkers.render ++ driver_chars% r###";
       Main_Direct_Callees : Packages.Routine_Set := Packages.Empty_Routine_Set;
       --  The caller supplies the independent retained locking closure for this
       --  proof invocation. It can be empty after ordinary-call elimination.
@@ -883,6 +951,7 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
       Protected_Routine_Count => Info.Protected_Routine_Count,
       Protected_State_Count => Info.Protected_State_Count,
       Main_Acquires_Protected => Info.Main_Acquires_Protected,
+      Workers => "### ++ Gate.viewWorkers.render ++ driver_chars% r###",
       Main_Direct_Callees => Info.Main_Direct_Callees,
       Ceiling => "### ++ Gate.initial.render ++ driver_chars% r###",
       Integer_Initializers => (for I in Packages.State_Index =>
@@ -907,7 +976,7 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
    function For_Main (Info : Packages.Metadata) return Context is
      (View (Info, "### ++ Gate.forMain.name ++ driver_chars% r###")) with Global => null;
    function For_Package (Info : Packages.Metadata) return Context is
-     (View (Info, Package_Report)) with Global => null;
+     (View (Info, "### ++ Gate.forPackage.name ++ driver_chars% r###")) with Global => null;
 
    --  These predicates are total over all typed contexts, including empty and
    --  malformed metadata. Package admission supplies their stronger source facts.
