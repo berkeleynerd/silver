@@ -470,10 +470,11 @@ depend on the application reaching its end.
 
 The pinned producer assigns an identity to each declared task, including
 separate owners on a shared target. It records the direct protected call,
-locking edge and instance for each such identity. A worker's two proof
-records have distinct rules at its declaration. The relationship between
-these records and the program depends on the producer's faithful generation
-and file format. The [ALI reader](../src/silver_static_task_evidence.adb)
+locking edge and instance for each such identity. In the supported ALI
+layout each worker's direct-call row precedes its locking row. A worker's
+two proof records have distinct rules at its declaration. The relationship
+between these records and the program depends on the producer's faithful
+generation and file format. The [ALI reader](../src/silver_static_task_evidence.adb)
 compares both phases of each unit byte for byte, including the specification
 checksum and release agreement across the units. The [report policy](../src/silver_static_task_reports.ads)
 requires the per-worker claims and the selected action's dependencies.
