@@ -99,8 +99,8 @@ the Singleton sample and Rosetta progression.
 [#515](https://github.com/berkeleynerd/silver/issues/515) ·
 [PR #513](https://github.com/berkeleynerd/silver/pull/513)
 
-Keep #417 open through all four sub-issues and verified delivery on `main`.
-Record any missing parent requirement against its owning sub-issue. Tasks and
+All four sub-issues are complete. The [verified merge on `main`](https://github.com/berkeleynerd/silver/commit/85de4bb2f68364bb3b517197eda95da02041637d)
+delivered #417 on 2026-12-15. Tasks and
 activation belong to #418, waiting entries and queue bounds to #419, time and
 delay to #420, and integrated runtime and output ownership to #421. The mailbox
 operations for #417 can be exercised by ordinary sequential callers.

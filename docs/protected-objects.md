@@ -500,7 +500,9 @@ assumptions. Tasks, waiting entries and scheduling remain separate work.
 ### Linux x86-64 after review #532
 
 The [independent delivery review](evidence/protected-objects-508-20261211/integration-review/delivery-review-532.md#independent-delivery-decision)
-accepted `81ed002d96` for publication. The owner decides the feature merge.
+accepted `81ed002d96` for publication. After the [response to #543](#response-to-review-543),
+the owner authorized the [December 15 merge](https://github.com/berkeleynerd/silver/commit/85de4bb2f68364bb3b517197eda95da02041637d).
+The merge preserved the complete tree of `8c510b4033`.
 
 The [complete compiler verification](evidence/protected-objects-508-20261211/integration-review/native-full-532.md)
 at `397e1cf5ee` covers the native inputs in `8ad2d8bbf8`. All 23,304
@@ -568,4 +570,4 @@ tasking assessments retain their earlier requirements.
 
 The [cost record](evidence/protected-objects-508-20261211/integration-review/validation-cost-513.md)
 includes failed checks, rebuilds and overlapping work. Native macOS
-validation is independent. The owner decides the feature merge.
+validation is independent.
