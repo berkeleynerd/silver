@@ -1,5 +1,6 @@
 module
 
+public import Silver.StaticTaskBoundSyntax
 public import Silver.StaticTaskAli
 public import Silver.ProtectedAliNativeResolve
 public import Silver.ProtectedToolRoute
@@ -65,10 +66,6 @@ theorem saturated_count (ns : Names) (main : Bool) (key : Key) (row : List Strin
     | worker k i => cases k <;> exact (by decide : 5 < 6)
     | _ => exact (by decide : 4 < 6)
   omega
-
-def WorkerName.render : WorkerName → Bytes
-  | .declaration => driver_chars% "Item.Declaration"
-  | .operation => driver_chars% "Item.Operation_Name"
 
 def Operand.render : Operand → List Char
   | .worker => driver_chars% "Worker_Name"
@@ -282,43 +279,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
    use type Packages.Routine_Kind;
    use type Packages.Routine_Set;
 
-   function Bound_Worker
-     (Source : String; Info : Packages.Metadata; Item : Tasks.Worker) return Boolean is
-     (Packages.In_Unit ("### ++
-  WorkerName.declaration.render ++
-  driver_chars% r###", Info.Units (Units.Package_Specification))
-      and then Packages.In_Unit (Item.Completion, Info.Units (Units.Package_Body))
-      and then Packages.In_Unit (Item.Closing, Info.Units (Units.Package_Body))
-      and then Packages.In_Unit (Item.Object_Name, Info.Units (Units.Package_Body))
-      and then Packages.In_Unit ("### ++
-  WorkerName.operation.render ++
-  driver_chars% r###", Info.Units (Units.Package_Body))
-      and then Packages.Same_Name (Source, Item.Completion, "### ++
-  WorkerName.declaration.render ++
-  driver_chars% r###")
-      and then Packages.Same_Name (Source, Item.Closing, "### ++
-  WorkerName.declaration.render ++
-  driver_chars% r###")
-      and then Packages.Same_Name (Source, Item.Object_Name, Info.Protected_Object)
-      and then Item.Target in 1 .. Info.Protected_Routine_Count
-      and then Packages.Same_Name (Source, "### ++
-  WorkerName.operation.render ++
-  driver_chars% r###", Info.Routines (Item.Target).Spec_Name))
-     with Global => null;
-
-   function Bound_Inventory
-     (Source : String; Info : Packages.Metadata; Workers : Tasks.Topology) return Boolean is
-     (Packages.Complete_Metadata (Source, Info) and then Packages.Has_Main_Declaration (Source, Info)
-      and then Info.Export_Count = 0 and then Info.Parameter_Count = 0
-      and then Info.State_Count = Info.Protected_State_Count and then Info.State_Count > 0
-      and then Info.Routine_Count = Info.Protected_Routine_Count
-      and then Info.Routine_Count in 1 .. Workers.Count
-      and then not Info.Main_Acquires_Protected and then Info.Main_Direct_Callees = Packages.Empty_Routine_Set
-      and then (for all I in 1 .. Workers.Count => Bound_Worker (Source, Info, Workers.Items (I)))
-      and then (for all R in 1 .. Info.Routine_Count =>
-        Info.Routines (R).Kind = Packages.Procedure_Routine and then Info.Routines (R).Count = 0
-        and then (for some I in 1 .. Workers.Count => Workers.Items (I).Target = R)))
-     with Global => null;
+"### ++
+  Bounds.evidence.render ++
+  driver_chars% r###"
 
    function Spelling (Source : String; Name : Packages.Name_Span) return String
      with Global => null,
