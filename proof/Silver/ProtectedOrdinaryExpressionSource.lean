@@ -44,7 +44,7 @@ theorem original_expression_function {file : OriginalFile} {globals : ParserStat
   have entered : ApplicationPackageRoutineFrame.routineFrame routineFrameReaders file.prefixBytes globals
       h.signature.info h.index h.signature.header.position = h.frame := rfl
   have closed : Closed h.frame := routineFrame_closed (calls := routineFrameReaders) rfl rfl history.frame.tables present
-  obtain ⟨sourceRows, bounded⟩ := PackageSeed.Current.source_rows specified acceptedSpec
+  obtain ⟨sourceRows, bounded⟩ := PackageSeed.Current.source_rows (.package specified) acceptedSpec
     (calls := routineFrameReaders) rfl rfl rfl (sameStates ▸ history.frame.source) (sameStates ▸ history.frame.origins)
     window history.separated order.bounded entered present
   have declaredRows := sourceRows.body_ready (routine_frame_ready (calls := routineFrameReaders) rfl rfl rfl entered present)

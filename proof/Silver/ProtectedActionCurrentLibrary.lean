@@ -74,7 +74,7 @@ theorem ParsedPackage.action_library {sources : Bundle}
   have initial : saved.completed = 0 := entry.name ▸ entry.empty
   have starts := completion_starts history (parsed.action_entry_first valid entry)
   have rowsSource := parsed.action_row_sources valid entry history positive
-  have accepted := completion_library specified parsed.specificationAccepted
+  have accepted := completion_library (.package specified) parsed.specificationAccepted
     (specification_prefix_valid sources valid .packageSpecification) (specification_seed_typed sources valid.1)
     (file := .packed sources .packageBody) valid (specification_prefix_valid sources valid .packageBody)
     history positive rowsSource starts (parsed.action_schema valid entry) (PrefixFacts.initial saved initial) rfl
