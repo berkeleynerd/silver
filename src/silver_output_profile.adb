@@ -11759,14 +11759,18 @@ is
       end;
       declare
          Impl : constant String := Units.Prefix (Sources, Units.Package_Body);
-         Start : constant Literal_Position := Sources.Units (Units.Package_Body).First;
+         Start : constant Cursor := Sources.Units (Units.Package_Body).First;
+         Clauses : constant Names.Context_Result := Names.Read_Context (Impl, Start);
          First : constant Literal_Position := Skip_At (Impl,
-           Package_Word (Impl, Package_Word (Impl, Start, "package"), "body"));
+           Package_Word (Impl, Package_Word (Impl, Clauses.After, "package"), "body"));
          Last : constant Literal_Position := Name_After (Impl, First);
       begin
-         if not Packages.Same_Name (Impl, (First, Last), (Info.Name_First, Info.Name_After)) then
+         if not Valid_State (Impl, Frame) or else Clauses.After /= Start
+           or else not Packages.Same_Name (Impl, (First, Last), (Info.Name_First, Info.Name_After))
+         then
             return No_Tasks;
          end if;
+         Info.IO_Loaded := Clauses.IO_With or Clauses.Arguments_With;
          Info.Body_Name_First := First;
          Info.Body_Name_After := Last;
          Frame.Context_First := Start;
@@ -11787,6 +11791,7 @@ is
       declare
          Text : constant String := Sources.Pool (1 .. Sources.Used);
       begin
+         if not Packages.Complete_Metadata (Text, Info) then return No_Tasks; end if;
          Info.Main_Name := Task_Main (Text, Sources.Units (Units.Main_Body).First,
            (Info.Name_First, Info.Name_After));
          if Info.Units /= Sources.Units or else not Packages.Has_Main_Declaration (Text, Info)
