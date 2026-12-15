@@ -17,6 +17,15 @@ from scripts.check_evidence import audit_reports, static_task_inventory
 from tests.test_silver import HOST, ROOT, invoke
 
 
+CASES = ROOT / "docs/evidence/static-tasks-547-20261215/cases"
+SINGLE = CASES / "single-production-io/src"
+PACKAGE = "Protected_Example"
+
+
+def application_units(directory: Path, stem: str) -> tuple[Path, Path, Path]:
+    return directory / "main.adb", directory / f"{stem}.ads", directory / f"{stem}.adb"
+
+
 def check_static_task_execution(test: unittest.TestCase, executable: Path,
                                 sources: tuple[Path, Path, Path], *, workers: int,
                                 stdout: str = "", stderr: str = "") -> None:
@@ -65,10 +74,40 @@ def check_static_task_execution(test: unittest.TestCase, executable: Path,
 class StaticTaskExecutionTests(unittest.TestCase):
     def test_single_worker_and_shared_target(self) -> None:
         # The sample manifest covers the distinct-target pair and checkpoint.
-        cases = ROOT / "docs/evidence/static-tasks-547-20261215/cases"
         for case, workers in (("single-production-io", 1), ("shared-production-io", 2)):
             with self.subTest(case=case):
-                self.check_application(cases / case / "src", workers)
+                self.check_application(CASES / case / "src", workers)
+
+    def test_long_logical_package_uses_physical_alias(self) -> None:
+        package = "Task_Package_" + "X" * 60
+        self.check_variant((PACKAGE.encode("ascii"), package.encode("ascii")),
+                           package=package, snapshot_stem="pkg_unit")
+
+    def test_mixed_task_and_finite_package_is_rejected_before_tools(self) -> None:
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            main, spec, body = application_units(SINGLE, PACKAGE.lower())
+            task_declaration = b"   task Producer;"
+            task_body = b"   task body Producer is"
+            spec_bytes, body_bytes = spec.read_bytes(), body.read_bytes()
+            self.assertEqual(spec_bytes.count(task_declaration), 1)
+            self.assertEqual(body_bytes.count(task_body), 1)
+            spec_bytes = spec_bytes.replace(task_declaration, b"   procedure Advance;\n" + task_declaration)
+            body_bytes = body_bytes.replace(task_body, b"   procedure Advance is\n   begin\n"
+                                            b"      Counter.Increment;\n   end Advance;\n" + task_body)
+            originals = main.read_bytes(), spec_bytes, body_bytes
+            units = application_units(root, PACKAGE.lower())
+            for path, data in zip(units, originals):
+                path.write_bytes(data)
+            before = set(HOST.artifacts.glob("program-*"))
+            for command in ("check", "compile"):
+                with self.subTest(command=command):
+                    result = invoke(command, units[0])
+                    self.assertEqual(result.returncode, 2, result.stdout)
+                    self.assertIn("Rejected: application sources are outside the Silver catalogue.", result.stdout)
+                    self.assertNotIn("Executable:", result.stdout)
+                    self.assertEqual(set(HOST.artifacts.glob("program-*")), before)
+                    self.assertEqual(tuple(path.read_bytes() for path in units), originals)
 
     def test_why_keyword_as_action_name(self) -> None:
         self.check_variant((b"Increment", b"Check"))
@@ -82,23 +121,25 @@ class StaticTaskExecutionTests(unittest.TestCase):
                            (b"         if Value", b"         B := B" + b" or B" * 550 +
                             b";\n         if Value"), timeout=600)
 
-    def check_variant(self, *changes: tuple[bytes, bytes], timeout: int = 120) -> None:
-        original = ROOT / "docs/evidence/static-tasks-547-20261215/cases/single-production-io/src"
+    def check_variant(self, *changes: tuple[bytes, bytes], package: str = PACKAGE,
+                      snapshot_stem: str | None = None, timeout: int = 120) -> None:
         with TemporaryDirectory() as directory:
             root = Path(directory)
-            for name in ("main.adb", "protected_example.ads", "protected_example.adb"):
-                data = (original / name).read_bytes()
+            author_units = application_units(root, package.lower())
+            for original, author in zip(application_units(SINGLE, PACKAGE.lower()), author_units):
+                data = original.read_bytes()
                 for old, new in changes:
                     data = data.replace(old, new)
-                (root / name).write_bytes(data)
+                author.write_bytes(data)
             for _, new in changes:
-                self.assertTrue(any(new in path.read_bytes() for path in root.iterdir()))
-            self.check_application(root, 1, timeout=timeout)
+                self.assertTrue(any(new in path.read_bytes() for path in author_units))
+            self.check_application(root, 1, package=package, snapshot_stem=snapshot_stem, timeout=timeout)
 
-    def check_application(self, directory: Path, workers: int, *, timeout: int = 120) -> None:
-        originals = {name: (directory / name).read_bytes()
-                     for name in ("main.adb", "protected_example.ads", "protected_example.adb")}
-        source = directory / "main.adb"
+    def check_application(self, directory: Path, workers: int, *, package: str = PACKAGE,
+                          snapshot_stem: str | None = None, timeout: int = 120) -> None:
+        author_units = application_units(directory, package.lower())
+        originals = tuple(path.read_bytes() for path in author_units)
+        source = author_units[0]
         admission = invoke("check", source)
         self.assertEqual(admission.returncode, 0, admission.stdout)
         compilation = invoke("compile", source, timeout=timeout)
@@ -109,17 +150,18 @@ class StaticTaskExecutionTests(unittest.TestCase):
         workspace = executable.parent.parent
         self.assertEqual(workspace.parent, HOST.artifacts)
         self.addCleanup(shutil.rmtree, workspace)
-        for name, data in originals.items():
-            self.assertEqual((workspace / name).read_bytes(), data, name)
+        snapshots = application_units(workspace, snapshot_stem or package.lower())
+        for path, data in zip(snapshots, originals):
+            self.assertEqual(path.read_bytes(), data, path.name)
         self.assertEqual((workspace / "ravenscar.adc").read_bytes(),
                          b"pragma Profile (Ravenscar);\n"
                          b"pragma Partition_Elaboration_Policy (Sequential);\n")
-        self.assertIn('for Global_Configuration_Pragmas use "ravenscar.adc";',
-                      (workspace / "program.gpr").read_text())
-        check_static_task_execution(self, executable, tuple(workspace / name for name in originals),
-                                    workers=workers)
-        for name, data in originals.items():
-            self.assertEqual((directory / name).read_bytes(), data, name)
+        project = (workspace / "program.gpr").read_text()
+        self.assertIn('for Global_Configuration_Pragmas use "ravenscar.adc";', project)
+        self.assertIn(f'for Spec ("{package.lower()}") use "{snapshots[1].name}" at 1;', project)
+        self.assertIn(f'for Body ("{package.lower()}") use "{snapshots[2].name}" at 1;', project)
+        check_static_task_execution(self, executable, snapshots, workers=workers)
+        self.assertEqual(tuple(path.read_bytes() for path in author_units), originals)
 
 
 if __name__ == "__main__":
