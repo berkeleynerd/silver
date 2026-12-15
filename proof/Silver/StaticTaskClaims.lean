@@ -160,14 +160,29 @@ def cells : List Claim :=
   ([.other, .unit, .singleton, .action 1, .action 2, .worker 1, .worker 2] : List Owner).flatMap
     fun owner => [⟨owner, .effects⟩, ⟨owner, .aorte⟩]
 
-def cellValue (owns : Bool) (actions n : Nat) (flow : List Diagnostic) : Claim → Bool
-  | ⟨.unit, .effects⟩ => !owns
-  | ⟨.unit, .aorte⟩ | ⟨.singleton, .aorte⟩ | ⟨.action 1, .aorte⟩ | ⟨.worker 1, _⟩ => owns
-  | ⟨.action 1, .effects⟩ => owns && clean flow 1
-  | ⟨.action 2, .effects⟩ => owns && decide (actions = 2) && clean flow 2
-  | ⟨.action 2, .aorte⟩ => owns && decide (actions = 2)
-  | ⟨.worker 2, _⟩ => owns && decide (n = 2)
-  | _ => false
+inductive Demand
+  | never | main | packageUnit | firstClean | secondClean | secondAction | secondWorker
+
+def demand : Claim → Demand
+  | ⟨.unit, .effects⟩ => .main
+  | ⟨.unit, .aorte⟩ | ⟨.singleton, .aorte⟩ | ⟨.action 1, .aorte⟩ | ⟨.worker 1, _⟩ => .packageUnit
+  | ⟨.action 1, .effects⟩ => .firstClean
+  | ⟨.action 2, .effects⟩ => .secondClean
+  | ⟨.action 2, .aorte⟩ => .secondAction
+  | ⟨.worker 2, _⟩ => .secondWorker
+  | _ => .never
+
+def Demand.test (owns : Bool) (actions n : Nat) (flow : List Diagnostic) : Demand → Bool
+  | .never => false
+  | .main => !owns
+  | .packageUnit => owns
+  | .firstClean => owns && clean flow 1
+  | .secondClean => owns && decide (actions = 2) && clean flow 2
+  | .secondAction => owns && decide (actions = 2)
+  | .secondWorker => owns && decide (n = 2)
+
+def cellValue (owns : Bool) (actions n : Nat) (flow : List Diagnostic) (c : Claim) :=
+  (demand c).test owns actions n flow
 
 def Counts (actions n : Nat) := 1 ≤ actions ∧ actions ≤ n ∧ n ≤ 2
 
@@ -183,11 +198,11 @@ theorem cell_value {actions n} (domain : Counts actions n) (owns : Bool) (flow :
   | action i | worker i =>
     match i with
     | 0 | 1 | 2 =>
-      cases role <;> simp [cellValue, required, warned, lo, lo', two, second, Bool.and_assoc]
+      cases role <;> simp [cellValue, demand, Demand.test, required, warned, lo, lo', two, second, Bool.and_assoc]
     | k + 3 =>
       have a : ¬ k + 3 ≤ actions := by omega
       have w : ¬ k + 3 ≤ n := by omega
-      cases role <;> simp [cellValue, required, a, w]
+      cases role <;> simp [cellValue, demand, Demand.test, required, a, w]
   | _ => cases role <;> rfl
 
 theorem selected_cell {actions n owns flow c} (domain : Counts actions n)

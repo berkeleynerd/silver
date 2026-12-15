@@ -481,6 +481,17 @@ A flow warning can remove that action's own Effects claim. The independent
 audit also checks the Why and SARIF records and exact original snapshots.
 Its caller is responsible for identifying those snapshots in the proof job.
 
+The [delivery theorem](../proof/Silver/StaticTaskDelivery.lean) assumes
+that each proof invocation issues authentic, stable observations at the
+selected paths. It quantifies over observations for the same generated
+work and proof step count. Successful reads, suitable installation paths,
+the pinned producer layout and the correspondence between normalized
+records and actual diagnostics remain external premises. The worker and
+claim comparisons operate on those normalized records. The raw policy,
+proof of the native consumer and independent audit have the separate
+roles described in [assurance](assurance.md#static-tasks-and-persistent-loops).
+Publishing the executable also relies on the workspace and filesystem.
+
 ## Library-level protected object boundary
 
 For the #417 package form, the environment task is the only caller. Ordinary

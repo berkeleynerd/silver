@@ -288,6 +288,16 @@ uses the fixed keyword, punctuation and operation operands. The complete
 suffix traversal through the package footer matters. A helper that
 identifies one worker alone cannot establish acceptance.
 
+The [physical comparison](../proof/Silver/StaticTaskPhysical.lean)
+uses the same packed originals, source libraries and scratch storage for
+the preceding finite analysis and the task inspection. The protected body
+reader starts at the frame reached by the package header. This lets the
+comparison cover success and rejection even though the finite package
+reader expects a footer where a task declaration begins. The
+[inspection program](../proof/Silver/StaticTaskInspectSource.lean) and
+[worker traversal](../proof/Silver/StaticTaskTraversal.lean) account for the
+complete task suffixes. A finite acceptance takes precedence.
+
 The [source argument](../proof/Silver/StaticTaskSourceSafety.lean) gives
 each worker a resolved, parameterless action and gives every action the
 protected state invariant for all component values in its declared domain.
@@ -316,6 +326,27 @@ Ravenscar job and derives finite proof completion under the
 [external contract](trusted-boundary.md#static-task-boundary). Its compiled
 execution result concerns arbitrary finite prefixes, including prefixes
 where a particular worker never ran.
+
+[Delivery](../proof/Silver/StaticTaskDelivery.lean) takes the observation
+issued for that job, generated work and proof step count. It compares the
+observed library identities and uses the report inputs of the selected
+worker route. The [inventory bounds](../proof/Silver/StaticTaskBoundSource.lean)
+and [expanded name bounds](../proof/Silver/StaticTaskWidths.lean) follow
+from the original declarations, operation table and calls. The
+[worker checks](../proof/Silver/StaticTaskPolicy.lean) require one ceiling
+and one nontermination record per declaration. The [claim checks](../proof/Silver/StaticTaskClaims.lean)
+count the two predicates separately for each of the seven possible owners.
+A flow advisory affects only the corresponding action's Effects claim.
+Each worker still needs its own references to the action it calls.
+
+The [report projection](../proof/Silver/StaticTaskProjection.lean) starts
+with decoded records. Its successful driver trace reaches the request to
+publish. The [SPARK contracts](../src/silver_library_reports.ads) separately
+relate the executable report audit and its bounded string policy to the
+raw policy. The common audit checks JSON structure, source locations,
+coverage, messages, scalar checks and suppressed or unproved results.
+The Lean projection alone establishes neither acceptance of raw bytes
+nor success of publication I/O.
 
 [Producer observations](evidence/static-tasks-547-20261215/README.md) and
 [report capacity](evidence/static-tasks-547-20261215/capacity.md) distinguish

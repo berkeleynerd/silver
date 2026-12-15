@@ -2212,7 +2212,7 @@ range checks; copied dynamic-length assignments can emit length checks; scalar
 arithmetic can emit overflow checks, division/remainder can emit nonzero-divisor
 checks, and indexed array/String reads and writes can emit index checks. These
 checks use `VC_RANGE_CHECK`, `VC_LENGTH_CHECK`, `VC_OVERFLOW_CHECK`,
-`VC_DIVISION_CHECK` or `VC_INDEX_CHECK`. A protected application also
+`VC_DIVISION_CHECK` or `VC_INDEX_CHECK`. A finite protected application
 requires exactly one Main-owned `VC_CEILING_PRIORITY_PROTOCOL` at the Main
 declaration if a retained acquisition is reachable from Main, and none
 otherwise. The witness names the selected package and object. All emitted
@@ -2228,9 +2228,13 @@ over its complete formal domain. Each application report must cover its source-d
 its local functions/procedures, and, in a package application, the selected package
 and all its declared routines. The package also owns the protected object
 and each of its operations, including unused ones. The original package
-specification and body are audited alongside Main. Only Main can own the
-ceiling check. Successful
-`SUBPROGRAM_TERMINATION` flow records establish the reported termination checks.
+specification and body are audited alongside Main. In a finite package,
+only Main can own the ceiling check. In the [static task form](#static-tasks-and-persistent-protected-calls)
+the package also owns each worker. Each task declaration requires exactly
+one `VC_CEILING_PRIORITY_PROTOCOL` and one `VC_TASK_TERMINATION` proof of
+nontermination. This holds even when two workers call the same action.
+The null Main has no ceiling check. Successful `SUBPROGRAM_TERMINATION`
+flow records establish the reported subprogram termination checks.
 Local dependencies may name only the identified subprograms' effect and
 absence-of-runtime-error claims; no authored function contract is introduced.
 Each unit's runtime references are limited to its own resolved direct operations,

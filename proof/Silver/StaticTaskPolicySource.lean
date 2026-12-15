@@ -1,7 +1,7 @@
 module
 
 public import Silver.StaticTaskBoundSyntax
-public import Silver.StaticTaskPolicy
+public import Silver.StaticTaskClaims
 public import Silver.TaskReportsSpecSource
 public import Silver.TaskReportsBodySource
 public import Silver.ApplicationPolicyBodySource
@@ -110,6 +110,33 @@ theorem target_slots (i j : Nat) (caller : i = 1 ∨ i = 2) (callee : j = 1 ∨ 
       Slot.action.resolve (.worker i) (.action j) = j := by
   rcases caller with rfl | rfl <;> rcases callee with rfl | rfl <;> decide
 
+/-- The selector operands in Complete are the same cells as in the
+interpreted table, including the two separate advisory scans. -/
+def Demand.render : Demand → List Char
+  | .never => driver_chars% "False"
+  | .main => driver_chars% "not Metadata.Owns_Package (Item)"
+  | .packageUnit => driver_chars% "Metadata.Owns_Package (Item)"
+  | .firstClean => driver_chars% "Required.First"
+  | .secondClean => driver_chars% "Required.Second"
+  | .secondAction => driver_chars% "Metadata.Owns_Package (Item)\n                                 and then Item.Protected_Routine_Count = 2"
+  | .secondWorker => driver_chars% "Metadata.Owns_Package (Item) and then Item.Workers.Count = 2"
+
+theorem native_direct (ws : List Reader.Worker) (i j : Nat) (owns : Bool)
+    (caller : i = 1 ∨ i = 2) (callee : j = 1 ∨ j = 2) :
+    direct owns ws (.worker i) (.action j) = true ↔
+      owns = true ∧
+      let k := Slot.worker.resolve (.worker i) (.action j)
+      let t := Slot.action.resolve (.worker i) (.action j)
+      k ≤ ws.length ∧ ∃ w, ws[k - 1]? = some w ∧ w.target = t := by
+  obtain ⟨c, a⟩ := target_slots i j caller callee
+  have positive : 0 < i := by omega
+  rw [c, a]
+  by_cases h : i - 1 < ws.length
+  · have le : i ≤ ws.length := by omega
+    simp [direct, positive, le, List.getElem?_eq_getElem h]
+  · have gt : ¬ i ≤ ws.length := by omega
+    simp [direct, gt, List.getElem?_eq_none (Nat.le_of_not_gt h)]
+
 def specification : List Char :=
   driver_chars% r###"with Silver_Application_Report_Metadata;
 with Silver_Static_Tasks;
@@ -165,18 +192,31 @@ package Silver_Static_Task_Reports with SPARK_Mode => On is
    function Complete (Seen : Claims; Item : Context; Required : Action_Effects) return Boolean is
      (Item.Workers.Count = 0 or else
         Seen = Claims'
-               (Other      => (Effects => False, AoRTE => False),
-                Unit_Owner => (Effects => not Metadata.Owns_Package (Item),
-                               AoRTE => Metadata.Owns_Package (Item)),
-                Singleton  => (Effects => False, AoRTE => Metadata.Owns_Package (Item)),
-                Action_1   => (Effects => Required.First,
-                               AoRTE => Metadata.Owns_Package (Item)),
-                Action_2   => (Effects => Required.Second,
-                               AoRTE => Metadata.Owns_Package (Item)
-                                 and then Item.Protected_Routine_Count = 2),
-                Worker_1   => (Effects => Metadata.Owns_Package (Item), AoRTE => Metadata.Owns_Package (Item)),
-                Worker_2   => (Effects => Metadata.Owns_Package (Item) and then Item.Workers.Count = 2,
-                               AoRTE => Metadata.Owns_Package (Item) and then Item.Workers.Count = 2)))
+               (Other      => (Effects => "### ++ (demand ⟨.other, .effects⟩).render ++
+  driver_chars% r###", AoRTE => "### ++ (demand ⟨.other, .aorte⟩).render ++
+  driver_chars% r###"),
+                Unit_Owner => (Effects => "### ++ (demand ⟨.unit, .effects⟩).render ++
+  driver_chars% r###",
+                               AoRTE => "### ++ (demand ⟨.unit, .aorte⟩).render ++
+  driver_chars% r###"),
+                Singleton  => (Effects => "### ++ (demand ⟨.singleton, .effects⟩).render ++
+  driver_chars% r###", AoRTE => "### ++ (demand ⟨.singleton, .aorte⟩).render ++
+  driver_chars% r###"),
+                Action_1   => (Effects => "### ++ (demand ⟨.action 1, .effects⟩).render ++
+  driver_chars% r###",
+                               AoRTE => "### ++ (demand ⟨.action 1, .aorte⟩).render ++
+  driver_chars% r###"),
+                Action_2   => (Effects => "### ++ (demand ⟨.action 2, .effects⟩).render ++
+  driver_chars% r###",
+                               AoRTE => "### ++ (demand ⟨.action 2, .aorte⟩).render ++
+  driver_chars% r###"),
+                Worker_1   => (Effects => "### ++ (demand ⟨.worker 1, .effects⟩).render ++
+  driver_chars% r###", AoRTE => "### ++ (demand ⟨.worker 1, .aorte⟩).render ++
+  driver_chars% r###"),
+                Worker_2   => (Effects => "### ++ (demand ⟨.worker 2, .effects⟩).render ++
+  driver_chars% r###",
+                               AoRTE => "### ++ (demand ⟨.worker 2, .aorte⟩).render ++
+  driver_chars% r###")))
      with Global => null;
 
    --  Only workers have outgoing application edges. The enclosing auditor
