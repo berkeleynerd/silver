@@ -9,6 +9,7 @@ public import Silver.PackageDefinitions
 public import Silver.ScalarExpressionCurrentSourceEndpoints
 public import Silver.ProtectedCurrentSourceSafety
 public import Silver.StaticTaskHistory
+public import Silver.StaticTaskInventory
 
 public import Silver.Source
 -- Retained conditional model lemmas; not the current scanner interpretation.
