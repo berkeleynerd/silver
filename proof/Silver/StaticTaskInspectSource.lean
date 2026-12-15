@@ -1,6 +1,7 @@
 module
 
 public import Silver.StaticTaskInspectChecks
+public import Silver.StaticTaskMain
 public import Silver.ApplicationAdmissionBudget
 public import Silver.StaticTaskNativeSource
 public import Silver.StaticTaskAccepted
@@ -66,47 +67,6 @@ theorem correspondence (ctx : Context) (sources : Bundle) (bounded : sources.Rep
     StaticTasks.Native.specification_checked, StaticTasks.Native.implementation_checked,
     fun d => ⟨StaticTasks.Native.declared_eq .., d.entry_eq⟩, fun _ => read_workers ..,
     run_eq ..⟩
-
-/-- The sole statement must consume the null keyword and its semicolon.
-The closing name and last semicolon are followed only by trivia. -/
-def NullMain (text : Source) (start : Nat) (unitName name : NameSpan) : Prop :=
-  let first := skipAt text (tokenAfter text start (.word "with"))
-  let last := nameAfter text first
-  let entry := skipAt text (tokenAfter text (tokenAfter text last (.symbol ";")) (.word "procedure"))
-  let after := tokenAfter text entry (.word "main")
-  let p := sparkPragmaAfter text (tokenAfter text after (.word "is"))
-  let next := tokenAfter text (tokenAfter text (tokenAfter text p (.word "begin")) (.word "null")) (.symbol ";")
-  let done := tokenAfter text (tokenAfter text (tokenAfter text next (.word "end")) (.word "main")) (.symbol ";")
-  sameName (metadataText text) ⟨first, last⟩ unitName = true ∧
-    name = ⟨entry, after⟩ ∧ next ≠ 0 ∧ skipAt text done = text.length + 1
-
-private theorem null_consumed {text next}
-    (ok : skipAt text (tokenAfter text (tokenAfter text (tokenAfter text next (.word "end"))
-      (.word "main")) (.symbol ";")) = text.length + 1) : next ≠ 0 := by
-  intro zero
-  subst next
-  change 0 = text.length + 1 at ok
-  omega
-
-private theorem selected_null {agreed : Bool} {complete : Prop} [Decidable complete]
-    {span name : NameSpan}
-    (selected : (if !agreed then {} else if complete then span else {}) = name)
-    (live : name ≠ {}) : agreed = true ∧ name = span ∧ complete := by
-  cases agreed with
-  | false => exact (live selected.symm).elim
-  | true =>
-    by_cases h : complete
-    · simp [h] at selected
-      exact ⟨rfl, selected.symm, h⟩
-    · simp [h] at selected
-      exact (live selected.symm).elim
-
-theorem main_source {text start unitName name} (selected : taskMain text start unitName = name)
-    (live : name ≠ {}) : NullMain text start unitName name := by
-  simp only [taskMain, Main.eval, mainBody, Lexeme.token, takeAll, List.foldl_cons,
-    List.foldl_nil] at selected
-  obtain ⟨agreed, exactName, done⟩ := selected_null selected live
-  exact ⟨agreed, exactName, null_consumed done, done⟩
 
 /-- Review #543 F3. No ordinary wrapper, getter or output prefix can
 execute here. All active operation rows belong to this singleton and every
