@@ -114,12 +114,13 @@ operations for #417 can be exercised by ordinary sequential callers.
 [#418](https://github.com/berkeleynerd/silver/issues/418) starts from
 the [Linux feasibility evidence](evidence/ravenscar-feasibility-421-20261122/README.md)
 and the [protected operation proof](protected-objects.md#delivery-assurance-and-validation).
-The first experiment uses one or two named library tasks, each repeating
-a direct protected procedure call, and a Main with a null statement.
-Resolve task declaration placement, permitted local state, calls per
-iteration, name and report bounds, and the required stack and runtime
-assumptions from the language rules and actual producer observations.
-No task form is admitted by this plan.
+The [bounded task design](static-tasks.md) fixes the declaration order,
+name rules, calls, diagnostics, ownership and Main form under validation.
+The [Linux producer record](evidence/static-tasks-547-20261215/README.md)
+covers distinct and shared targets and the
+[resource calculation](evidence/static-tasks-547-20261215/capacity.md)
+bounds the chosen forms. Public admission awaits the integrated proofs,
+evidence checks, controls and review.
 
 Check complete sequential elaboration before activation. Account for a
 worker running while another is still activating, for waiting at a busy
