@@ -1,5 +1,16 @@
 # Session memory
 
+## 2026-12-15 — Merge the protected-object delivery
+
+After the [independent review of the response to #543](evidence/protected-objects-508-20261211/integration-review/delivery-review-532.md#independent-review-of-the-response-to-543),
+the owner instructed **“Please merge.”** [PR #513](https://github.com/berkeleynerd/silver/pull/513)
+merged at [`85de4bb2f6`](https://github.com/berkeleynerd/silver/commit/85de4bb2f68364bb3b517197eda95da02041637d).
+Its tree matches the published head `8c510b4033` exactly. All four
+children of [#417](https://github.com/berkeleynerd/silver/issues/417)
+are complete. The [delivered scope](protected-objects.md#delivery-assurance-and-validation)
+has one environment caller. Milestone 28 remains open for #418–#421.
+This decision selects no successor work. CLI memory was not updated.
+
 ## 2026-12-14 — Renewed protected-object delivery review
 
 The [owner's direction](#2026-12-14--resolve-the-protected-object-proof-review)

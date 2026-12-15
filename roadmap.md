@@ -39,7 +39,7 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Independently accepted on PR #513 — one library-level protected object
+**Merged on 2026-12-15 — one library-level protected object
 [#417](https://github.com/berkeleynerd/silver/issues/417).** The owner authorized
 delivery of the full protected-object increment. Its four sub-issues are in
 [milestone 28](https://github.com/berkeleynerd/silver/milestone/28), in dependency order.
@@ -67,8 +67,8 @@ records the remaining assumptions and the deferred driver contract work
 in [#545](https://github.com/berkeleynerd/silver/issues/545). Before
 admitting concurrent callers, #418 must establish [what each getter can
 observe across task switches](docs/ravenscar-tasking-plan.md#getter-observations-across-task-switches).
-The owner decides the feature merge. Keep #417 open until the verified
-feature reaches main.
+The [merge on main](https://github.com/berkeleynerd/silver/commit/85de4bb2f68364bb3b517197eda95da02041637d)
+has the same tree as `8c510b4033` and completes all four increments of #417.
 
 The environment task is the sole caller of the singleton's nonblocking
 procedures and read-only functions. PR #513 includes the long package name
@@ -235,9 +235,8 @@ The selected language delivery sequence is
 its [bounded plan](docs/ravenscar-tasking-plan.md) records scope, dependencies,
 assurance questions and completion criteria. The package increment is complete
 as recorded below. The completed #444 and #445 batches preceded #417. The
-reviewed #417 increment is recorded in the near-term queue. #418–#420 remain
+merged #417 increment is recorded in the near-term queue. #418–#420 remain
 planned. #421 began with feasibility and remains open for integrated assurance.
-Feature merge is a separate owner decision.
 
 **Complete on Linux, 2026-11-30 (PR #424):** the
 [repaired checkpoint](docs/bounded-library-packages.md#external-review-validation--2026-11-30)
