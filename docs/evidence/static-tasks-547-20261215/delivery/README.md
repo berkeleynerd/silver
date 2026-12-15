@@ -9,6 +9,12 @@ The [first delivery review](delivery-review-a17f.md) covered
 The [form-reader repair](focused.md#repair-of-the-form-reader) is the
 only later implementation change. The [independent repair review](repair-proof-review.md)
 covers that change, the focused helper proof and both Lean runs.
+The [independent closing review](qualification-review.md) accepted
+the Linux evidence at [`0cc110e03f`](https://github.com/berkeleynerd/silver/tree/0cc110e03fe446cfb9354767b1fd6b1e4d5f36e1)
+with no blocking findings. The final record adds that review and
+this summary. The owner retains the merge decision. Keep #418 open
+until the reviewed change reaches main.
+
 The results here apply to Linux x86-64. No macOS run is claimed.
 
 | Item | Evidence |
@@ -199,6 +205,11 @@ checks. Independent work overlapped. The recorded worker affinities
 were disjoint during concurrent runs and covered at most eight CPUs.
 The interruption's lease observation bounds overlap only. The interval
 includes waiting and recovery and excludes the closing review.
+The closing review took 345 seconds and finished at 22:59 UTC,
+about 21 hours 24 minutes after the planning merge. The reviewer
+checked the retained results without rerunning builds, tests or proofs.
+The PR description clarifies that a separate Main imports the package
+and executes only `null`.
 
 This delivery adds one Rosetta mapping, Checkpoint synchronization.
 The long compiler attempts and repeated source-proof work support
