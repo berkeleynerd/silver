@@ -444,6 +444,43 @@ malformed-prefix capacity theorem or all-route primary-stack bound. Sufficient
 stack and memory remain environmental premises; deferred capacity work stays
 deferred.
 
+## Static task boundary
+
+The [persistent fragment](static-tasks.md) selects the same compiler-owned
+Ravenscar configuration and sequential partition elaboration as the
+[finite protected form](#library-level-protected-object-boundary). The
+tool inputs and the environment and workspace assumptions below apply to
+both. The task form relies on the runtime to complete elaboration before
+activation, create the declared workers, preserve their lifetimes when
+Main returns, provide adequate stacks, and implement the default-priority
+and protected exclusion rules. On the observed Linux configuration,
+priority 48 and the conservative ceiling comparison 97 ≤ 97 are separate
+from the OS scheduling policy. The [experiments](evidence/static-tasks-547-20261215/README.md)
+ran unprivileged. There is no assumption of fairness, bounded waiting or
+real-time scheduling success.
+
+The [external tool contract](../proof/Silver/StaticTaskToolPipeline.lean)
+requires successful parsing of the original job, faithful obligation
+generation, legitimate elimination of any absent scalar checks, completion
+of bounded proofs and verification of the selected libraries. Compilation
+must preserve the initial partition and each individual step at a safe
+state. Deriving the invariant over all finite schedules is Silver's
+responsibility. Completion of the verification and build steps does not
+depend on the application reaching its end.
+
+The pinned producer assigns an identity to each declared task, including
+separate owners on a shared target. It records the direct protected call,
+locking edge and instance for each such identity. A worker's two proof
+records have distinct rules at its declaration. The relationship between
+these records and the program depends on the producer's faithful generation
+and file format. The [ALI reader](../src/silver_static_task_evidence.adb)
+compares both phases of each unit byte for byte, including the specification
+checksum and release agreement across the units. The [report policy](../src/silver_static_task_reports.ads)
+requires the per-worker claims and the selected action's dependencies.
+A flow warning can remove that action's own Effects claim. The independent
+audit also checks the Why and SARIF records and exact original snapshots.
+Its caller is responsible for identifying those snapshots in the proof job.
+
 ## Library-level protected object boundary
 
 For the #417 package form, the environment task is the only caller. Ordinary

@@ -17,6 +17,7 @@ import xml.etree.ElementTree as ET
 
 from scripts.check_evidence import audit_reports
 from tests.test_silver import HOST, ROOT, SILVER, invoke
+from tests.test_static_task_execution import check_static_task_execution
 
 
 def _manifest_runtime(runtime: dict) -> dict:
@@ -229,12 +230,12 @@ class MaximumExpressionProcessTests(unittest.TestCase):
 
 
 class SupportedSampleTests(unittest.TestCase):
-    def assert_application_proof_policy(self, report: Path, *, output: bool,
+    def assert_application_proof_policy(self, report: Path, *, selected_runtime: bool,
                                         functions: bool = False) -> None:
         command = json.loads(report.read_text())["runs"][0]["invocations"][0]["commandLine"].split()
         options = {
             "mode": "all", "report": "all", "checks-as-errors": "on",
-            "warnings": "continue" if output else "error", "level": "2",
+            "warnings": "continue" if selected_runtime else "error", "level": "2",
             "prover": "cvc5,z3,altergo", "steps": "100000", "timeout": "0",
             "memlimit": "1000",
         }
@@ -251,7 +252,7 @@ class SupportedSampleTests(unittest.TestCase):
         steps = {"altergo": "100000", "CVC5": "3515000", "Z3": "80450000"}
         attempted = set()
         sessions = list(report.parent.rglob("why3session.xml"))
-        if output:
+        if selected_runtime:
             self.assertTrue(sessions, "missing effective application prover limits")
         for path in sessions:
             session = ET.parse(path).getroot()
@@ -272,7 +273,7 @@ class SupportedSampleTests(unittest.TestCase):
                                 "memlimit": "1000"}
                     self.assertEqual({key: proof.get(key, prover.get(key)) for key in expected},
                                      expected, path)
-        if output:
+        if selected_runtime:
             # Serial proving can discharge every goal with the first configured
             # solver. Require observed effective limits, not redundant attempts.
             self.assertTrue(attempted, "missing external application proof results")
@@ -316,19 +317,22 @@ class SupportedSampleTests(unittest.TestCase):
                 self.assertTrue(fragment)
                 data = source.read_bytes()
                 package = sample.get("application_package")
-                self.assertEqual(protected, bool(package and "protected" in package))
+                persistent = "static_protected_task_loops" in sample["capabilities"]
+                self.assertEqual(persistent, "persistent_observation" in sample)
+                self.assertEqual(protected, bool(package and ("protected" in package or persistent)))
                 originals = {"main.adb": (source, data)}
                 if package is not None:
-                    package = _manifest_routines(package)
-                    package["writes"] = {name: tuple(states) for name, states in package["writes"].items()}
-                    package["runtime"] = _manifest_runtime(package["runtime"])
                     for key, extension in (("specification", ".ads"), ("body", ".adb")):
                         original = directory / package[key]
                         self.assertEqual(original.parent, source.parent)
                         self.assertEqual(original.name, package["name"].lower() + extension)
                         originals[original.name] = (original, original.read_bytes())
-                    if protected:
-                        package["protected"] = _manifest_protected(package, originals)
+                    if not persistent:
+                        package = _manifest_routines(package)
+                        package["writes"] = {name: tuple(states) for name, states in package["writes"].items()}
+                        package["runtime"] = _manifest_runtime(package["runtime"])
+                        if protected:
+                            package["protected"] = _manifest_protected(package, originals)
                 admission = invoke("check", source)
                 self.assertEqual(admission.returncode, 0, admission.stdout)
                 compilation = invoke("compile", source)
@@ -355,6 +359,17 @@ class SupportedSampleTests(unittest.TestCase):
                                   (workspace / "program.gpr").read_text())
                 reports = list(workspace.rglob("gnatprove.sarif"))
                 self.assertEqual(len(reports), 1)
+                if persistent:
+                    self.assertNotIn("expected", sample)
+                    self.assertNotIn("argument_cases", sample)
+                    self.assert_application_proof_policy(reports[0], selected_runtime=True,
+                                                         functions=True)
+                    check_static_task_execution(self, executable, tuple(workspace / name for name in originals),
+                                                **sample["persistent_observation"])
+                    for original, original_data in originals.values():
+                        self.assertEqual(original.read_bytes(), original_data,
+                                         "compilation modified an original application unit")
+                    continue
                 # Every admitted write selects the existing assignment policy
                 # and its advisories, including Character and String elements.
                 assignment = bool({"string_assignment", "integer_assignment", "integer_array_assignment",
@@ -365,7 +380,7 @@ class SupportedSampleTests(unittest.TestCase):
                 functions = tuple(sample.get("application_functions", []))
                 procedures = {name: tuple(outputs) for name, outputs in
                               sample.get("application_procedures", {}).items()}
-                self.assert_application_proof_policy(reports[0], output=output,
+                self.assert_application_proof_policy(reports[0], selected_runtime=output,
                                                      functions=bool(functions or procedures or package))
                 units = {snapshots[0].stem}
                 if package is not None:
@@ -441,7 +456,7 @@ class SupportedSampleTests(unittest.TestCase):
             self.assertEqual(len(snapshots), 1, "missing byte-identical proof/build source")
             reports = list(workspace.rglob("gnatprove.sarif"))
             self.assertEqual(len(reports), 1)
-            self.assert_application_proof_policy(reports[0], output=True)
+            self.assert_application_proof_policy(reports[0], selected_runtime=True)
             statistics = audit_reports(reports[0].parent,
                                        {snapshots[0].stem, "silver_io", "silver_output_libc",
                                         "silver_arguments", "silver_runtime"},

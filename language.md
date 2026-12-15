@@ -9,10 +9,16 @@ regression and application validation, and independent acceptance. The rules
 below cover sequential effects in local and package procedures.
 
 The reviewed Linux x86-64 implementation of #417 supports one library-level
-protected scalar object in the bounded package form. The environment task is its
-sole caller, directly from Main or through ordinary package procedures.
+protected scalar object in the finite bounded package form. The environment
+task calls it directly from Main or through ordinary package procedures.
 [Language rules](#library-level-protected-scalar-object) ·
 [Delivery record](docs/protected-objects.md#delivery-assurance-and-validation)
+
+[#418](https://github.com/berkeleynerd/silver/issues/418) adds a bounded package
+form with one or two persistent workers calling a library-level protected
+object. The [language rules](#static-tasks-and-persistent-protected-calls) fix
+the worker topology and separate finite-prefix safety from scheduling progress.
+[Static task execution and evidence](docs/static-tasks.md)
 
 The scalar expression-call, initializer and expression-function rules for
 [#444](https://github.com/berkeleynerd/silver/issues/444) are implemented within the
@@ -160,10 +166,12 @@ Ada's minimum implementation requirements alone do not establish it. See the
 
 ## Grammar and capabilities
 
-The language has the separate null program and two output-capable shells:
-static statements and argument-input statements. They share ordered declarations and finite statement sequences.
+The finite language has the separate null program and two output-capable
+shells for static statements and argument-input statements. They share
+ordered declarations and finite statement sequences.
 An output-capable shell need not actually call output. Earlier output, assignment
-and branch-selected samples are instances of these shared rules.
+and branch-selected samples are instances of these shared rules. A separate
+bounded package form admits persistent protected calls from static workers.
 
 All programs contain exactly one library-level `procedure Main`, without
 parameters or exception handlers, and exactly one `pragma SPARK_Mode (On);` in Main, at
@@ -198,10 +206,10 @@ These are grammar metavariables; authors write ordinary Ada source.
 
 ### Context clauses and call names
 
-Before `procedure Main`, or before the selected application package body,
-programs may arrange the two approved runtime packages in grouped or separate
-clauses. Each physical unit uses its own contexts; Main's imports do not make
-operations visible in a package body:
+In a finite application the context before `procedure Main` or before the
+selected application package body may name the two approved runtime packages
+in grouped or separate clauses. Each physical unit draws runtime visibility
+from its own context clauses.
 
 ```text
 context_clause ::= "with" package_name { "," package_name } ";"
@@ -968,7 +976,8 @@ filenames and imposes no additional language-level identifier limit.
 
 ```text
 package_specification ::= "package" name "is" spark_pragma
-                          (package_export* | protected_package_spec_items) "end" same_name ";"
+                          (package_export* | protected_package_spec_items | task_package_spec_items)
+                          "end" same_name ";"
 package_export ::= package_integer_subtype | package_constant | package_signature
 package_integer_subtype ::= "subtype" name "is" "Integer" "range"
                             static_scalar_expression ".." static_scalar_expression ";"
@@ -979,6 +988,7 @@ package_signature ::= "function" name [ "(" package_formals ")" ]
                     | "procedure" name [ "(" package_formals ")" ] ";"
 package_body ::= { context_clause } "package" "body" same_name "is" spark_pragma
                  (package_state* package_completion* | protected_package_body_items) "end" same_name ";"
+               | "package" "body" same_name "is" spark_pragma task_package_body_items "end" same_name ";"
 package_state ::= name ":" package_scalar_mark [ package_integer_constraint ]
                   ":=" package_initializer ";"
 package_integer_constraint ::= "range" static_scalar_expression ".." static_scalar_expression
@@ -1063,8 +1073,9 @@ ranges; a prior guard cannot justify an operation on state the callee may have
 changed. Read-only state retains applicable facts. Hidden state remains private
 to the package; Main cannot name it directly.
 
-Main may import the application package in grouped or separate `with` clauses,
-with repeated references to the same package allowed. It can additionally use
+In a finite package application Main may import the application package in
+grouped or separate `with` clauses, with repeated references to the same
+package allowed. It can additionally use
 the existing runtime contexts and argument shell. `Silver_IO` is needed when an
 I/O operation is used, not merely to call a package. Exported constants, subtype
 marks and calls use qualified names `P.Name`; `use P` is excluded. The package
@@ -1086,9 +1097,8 @@ Package arrays, Character/String package interfaces or state, package private
 parts and private types, nested/child/generic/renamed packages, additional
 application dependencies, effectful package functions, author contracts and
 other pragmas are excluded. These are the
-current scalar-package scope limits, not restrictions inherited from Ada/SPARK.
-The purpose is to establish exact multiunit identity, ordered elaboration and
-shared scalar-state composition before adding larger library and tasking forms.
+current scalar-package scope limits. They bound multiunit identity, ordered
+elaboration and shared scalar-state composition to one application package.
 
 All selected package and Main entities, including unused routine bodies, are
 proved and audited. A successful Main-only report is insufficient. The compiler
@@ -1149,9 +1159,10 @@ conditions and return expressions. Loops are excluded even when empty.
 These restrictions bound lock depth to one and keep a protected action
 finite and free of potentially blocking operations.
 
-Main invokes a public operation as `P.N.Op`. An ordinary procedure in package
-`P` uses `N.Op`. A procedure call is a standalone statement after any output
-prefix. A getter call occupies the whole right-hand side of an assignment to a
+In the finite protected package form, Main invokes a public operation as
+`P.N.Op`. An ordinary procedure in package `P` uses `N.Op`. A procedure call
+is a standalone statement after any output prefix. A getter call occupies the
+whole right-hand side of an assignment to a
 writable bare ordinary scalar, including an `out` initialization in an
 ordinary package procedure. Parenthesizing the getter or using it in an
 initializer, guard, arithmetic expression, return or nested actual is
@@ -1161,13 +1172,79 @@ the scalar parameter, range and alias rules. For example,
 `X := P.N.Read;` captures a value on which a later guard may rely. A second
 call starts with the full result domain.
 
-The environment task is the sole caller. The compiler selects Ravenscar and
+The finite form has one environment task. The compiler selects Ravenscar and
 sequential partition elaboration for proof and compilation. The object uses
-Ada's default ceiling. Static tasks, protected entries, time and integrated
-tasking assurance belong to #418–#421. The counter, two-field mailbox and
-Singleton exercise this scope.
+Ada's default ceiling. The counter, two-field mailbox and Singleton exercise
+this scope.
 [Admission, runtime assumptions and controls](docs/protected-objects.md) ·
 [Later increments](docs/ravenscar-tasking-plan.md#ordered-increments-and-completion-boundaries)
+
+#### Static tasks and persistent protected calls
+
+This alternative uses the same three original files, package naming rules
+and shared 4,096-byte and 63-operator limits. The specification and body
+use the task alternatives together. The specification starts with `package`
+and the body starts with `package body`. Main has exactly one `with` clause
+naming that package, the required pragma, and one `null;` statement.
+
+```text
+task_package_spec_items ::= "protected" object_name "is"
+                            task_procedure_signature [ task_procedure_signature ]
+                            "private" protected_component+ "end" same_object_name ";"
+                            task_declaration [ task_declaration ]
+task_procedure_signature ::= "procedure" operation_name ";"
+task_declaration ::= "task" task_name ";"
+task_package_body_items ::= "protected" "body" same_object_name "is"
+                            protected_operation_body [ protected_operation_body ]
+                            "end" same_object_name ";" task_body [ task_body ]
+task_body ::= "task" "body" same_task_name "is" "begin"
+              "loop" same_object_name "." operation_name ";" "end" "loop" ";"
+              "end" same_task_name ";"
+task_main ::= "with" package_name ";" "procedure" "Main" "is" spark_pragma
+              "begin" "null" ";" "end" "Main" ";"
+```
+
+The one or two single task declarations create one object each. The bodies
+match their declarations in order, including the closing identifiers. Task
+names follow the ordinary identifier rules, differ from the package and
+protected object names and from one another, and exclude `Integer`,
+`Boolean`, `True` and `False`. All name matching and exclusions ignore
+ASCII case. Each task body has one unlabelled, unconditional loop containing
+the direct call shown, without actual arguments or parentheses. Both
+workers may use the same procedure. Each declared operation has at least
+one worker. The one-object and two-worker bounds give a fixed set of call
+sites and a single lock.
+
+The protected scalar component and operation rules apply in an empty
+package export environment. Private cells are initialized Integer or
+Boolean variables. Integer constraints and initializers follow the
+protected component rules. Matching parameterless procedure bodies appear
+in signature order. An action may declare fresh initialized scalar locals
+and execute null statements, scalar assignments and scalar conditionals.
+Every action is checked over the full declared cell domains, including
+states established by its peer. Only private cells carry application
+state across calls. The closed grammar excludes ordinary package exports
+and routines, package-body state, getters, task entries and task types.
+It also excludes an ordinary procedure acquiring an output-prefix result
+in the presence of a worker.
+
+The compiler selects Ravenscar and sequential partition elaboration for
+proof and compilation. The object and tasks use Ada's default ceiling and
+priority rules. Library elaboration initializes the private cells before
+activation. A worker can run during activation of its peer. The
+environment enters Main after activation completes and waits for the
+dependent tasks when Main returns. Since every worker loops indefinitely,
+the partition stays active under the documented runtime assumptions. It
+produces no application output and reads no command-line arguments.
+
+Each completed protected action runs exclusively on the state it acquires
+and publishes its updates on release. The safety guarantee covers every
+permitted finite prefix, including arbitrarily long waits. Progress depends
+on scheduling and lock acquisition. Each worker needs its own
+nontermination and ceiling witnesses at its declaration, including workers
+that share a target. The [execution and evidence account](docs/static-tasks.md)
+gives the trusted runtime assumptions and distinguishes bounded observation
+from universal safety.
 
 ### Named scalar argument associations
 
@@ -2038,7 +2115,8 @@ The catalogue uses these construct identifiers:
 | `integer_array_iteration` | Forward/reverse iteration over constant Integer arrays, with immutable nonstatic elements, declared component entry bounds and existing guard/statement compositions. |
 | `scalar_function`, `scalar_function_call` | Closed scalar-result functions with Integer/Boolean and read-only named Integer-array inputs, block or actual expression bodies, earlier-only typed calls throughout permitted expressions and snapshot initializers, full declared results and unchanged caller frames. |
 | `bounded_library_packages` | One original package specification/body plus Main, initialized private scalar state, ordered scalar routines, qualified exports and complete unit/entity assurance. |
-| `library_level_protected_objects` | One library-level protected object with initialized private Integer or Boolean components, nonblocking procedures and read-only functions called by Main directly or through ordinary package procedures. |
+| `library_level_protected_objects` | One library-level protected object with initialized private Integer or Boolean components and nonblocking scalar operations. In the finite form, Main calls directly or through ordinary package procedures. |
+| `static_protected_task_loops` | One or two single tasks declared in the package specification, each repeatedly calling one parameterless protected procedure in a closed package form with null Main. |
 | `scalar_procedure`, `scalar_procedure_call` | Zero-/input-only or writable-mode procedures with closed local object frames, read-only named Integer-array inputs, leading scalar output initialization, earlier-only positional/named/mixed calls and nonaliasing range-checked copy-back. |
 | `procedure_runtime_effects` | Existing output expressions, validity queries and returning rejection in ordinary local/package procedure statements, composed through calls with fresh invalid-output and guaranteed-rejection summaries. |
 | `named_boolean_constant`, `named_boolean_variable`, `boolean_assignment`, `boolean_expression`, `boolean_comparison` | Initialized scalar Boolean objects, snapshot copies, assignment, logical expressions and Boolean equality/inequality under the visibility, evaluation and xor restrictions above; stored flags retain no scalar or String/input facts. |
@@ -2099,6 +2177,9 @@ supplies no application arguments. Ordinary application exit statuses are
 preserved; status 1 alone does not identify Reject, output failure or a failed
 launch. The [CLI documentation](README.md#use-the-compiler) specifies diagnostics
 and the external process/resource boundary.
+Running a persistent application waits on its active partition. The sample
+harness compiles it and then observes and stops the published executable
+externally.
 
 Successful output requires every byte write and the final `fflush(NULL)` to
 succeed. Completion means host-stream acceptance, not reader consumption or
@@ -2249,7 +2330,8 @@ compilation use the same source bytes. Main is snapshotted as `main.adb`.
 Package applications copy their original specification and body under the
 physical workspace stem defined in the bounded library package section.
 All three snapshots are rechecked after proof and build. Every output
-shell selects the same six library files: the `Silver_IO` spec/body,
+shell and persistent task application selects the same six library files:
+the `Silver_IO` spec/body,
 `Silver_Output_Libc` spec, `Silver_Arguments` spec/body and `Silver_Runtime` spec.
 The compiler copies them unchanged, checks their identity after proof and build,
 and audits all four library-unit reports. Null selects no libraries. A proof or
@@ -2267,7 +2349,12 @@ zero-formal operations. Their delivery checks are tracked in the
 [package capability record](docs/bounded-library-packages.md).
 
 The [sample manifest](samples/manifest.json) records each supported sample's
-capabilities and expected output/status. Existing null, literal, named, command-line,
+capabilities and either finite output and exit expectations or a bounded
+persistent observation. The [static task counter](samples/static_task_counter/main.adb)
+has two workers calling guarded counter updates. The
+[checkpoint synchronization sample](samples/rosetta_checkpoint_synchronization/main.adb)
+uses the same protected object to coordinate two workers' successive steps.
+Existing null, literal, named, command-line,
 greeting, assignment and branching samples remain instances of the complete shells
 above. Tests admit, prove, build and execute the samples; examples exercise the rules
 without replacing universal assurance. The [triangle](samples/for_loop_triangle.adb),

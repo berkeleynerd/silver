@@ -342,6 +342,7 @@ SURFACE_LABELS = {"integer-for-loops": "Integer range for loops",
                   "fixed-integer-arrays": "fixed-size Integer arrays",
                   "bounded-library-packages": "bounded scalar library packages and original application units",
                   "library-level-protected-objects": "library-level protected scalar objects",
+                  "static-protected-task-loops": "static tasks with persistent protected calls",
                   "named-integer-array-parameters": "named constrained Integer-array inputs and static bounds queries",
                   "fixed-boolean-arrays": "fixed-size Boolean arrays",
                   "constant-integer-array-iteration": "constant Integer-array iteration",
@@ -377,6 +378,10 @@ USES = {"stdin": "standard input", "files": "files", "arguments": "arguments", "
 # The question each construct's admission must answer: the decidable rule under which every program
 # using it proves automatically.
 ADMISSION = {
+    "static-protected-task-loops": "How do one or two named single tasks repeatedly call one parameterless "
+                                   "protected procedure each, keep the singleton's private state safe under every finite "
+                                   "schedule prefix and account for each worker's ceiling and nontermination "
+                                   "checks on the original sources?",
     "library-level-protected-objects": "How do one library-level protected object, explicitly initialized private Integer and Boolean cells, finite call-free operations and direct and wrapper calls preserve object identity, full-domain safety and caller state? How do the original source and compiler-owned Ravenscar configuration account for every applicable initialization, flow, termination, priority-ceiling and proof obligation?",
     "bounded-library-packages": "How do one original package specification/body plus Main, exact unit boundaries and retained source bytes compose with exported scalar declarations, initialized private state, zero-formal operations and earlier-completed calls to establish elaboration, full declared formal/state-domain safety, initialization, alias exclusion, effect invalidation, termination and complete automatic discharge? Direct runtime calls in package procedures additionally use procedure-runtime-effects. Private types, package arrays and executable package elaboration remain outside this fragment.",
     "named-integer-array-parameters": "How do ordered nominal identities, nonempty static bounds, immutable symbolic inputs with full declared component domains and exact same-type actuals compose with existing closed function/procedure bodies, scalar writable outputs and static First/Last/Length/Range queries to preserve source correspondence, safety, termination and complete automatic discharge? Writable, unconstrained and returned arrays, Boolean named arrays/queries and an independent local-array expansion remain outside this fragment.",

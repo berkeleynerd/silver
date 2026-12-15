@@ -34,7 +34,8 @@
   "bounded-library-packages",
   "scalar-expression-calls",
   "procedure-runtime-effects",
-  "library-level-protected-objects"
+  "library-level-protected-objects",
+  "static-protected-task-loops"
  ],
  "tasks": {
   "100 doors": {
@@ -1705,15 +1706,15 @@
     "subprograms",
     "packages"
    ],
-   "summary": "The integrator must keep updating while clients set the input or read the result. The protected-object configuration supplies Ravenscar, but this design still needs a concurrent worker, clock and delay operations, and bounds on the floating-point integration steps and accumulator.",
+   "summary": "The integrator must keep updating while clients set the input or read the result. The assessed design needs concurrent client access, clock and delay effects, and bounds on the floating-point integration steps and accumulator.",
    "confidence": "medium",
    "review": {
-    "date": "2026-12-13",
-    "record": "assessment-protected-objects-20261211.md#tasking-review",
-    "model": "gpt-6.3-astra",
+    "date": "2026-12-15",
+    "record": "assessment-static-tasks-20261215.md#review-of-the-remaining-tasking-candidates",
+    "model": "gpt-6.2-sol",
     "effort": "xhigh",
     "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
-    "method": "Compared the captured task with the protected-object grammar, compiler configuration, pinned SPARK tasking rules and Rosetta rubric. Static review only."
+    "method": "Compared the captured task requirements and the assessed design with the bounded static protected task grammar."
    }
   },
   "Add a variable to a class instance at runtime": {
@@ -4592,15 +4593,15 @@
    ],
    "size": 110,
    "approach": "A protected object holds an array of 13 buckets, each with capacity equal to the initial total, and provides a getter, a snapshot operation and atomic transfers. Two persistent workers use local modular generators to pick pairs for equalization or arbitrary redistribution. Main repeatedly takes a snapshot and prints its total and bucket values.",
-   "summary": "The two transfer workers must preserve the total under every interleaving. The protected-object grammar allows only the environment task to call the singleton and only scalar cells in its private state.",
+   "summary": "The two transfer workers must preserve the total under every interleaving. The required bucket lookup and parameterized clamped transfers, plus the proposed concurrent snapshot reader, extend beyond the fixed protected-call loops and their scalar state.",
    "confidence": "medium",
    "review": {
-    "date": "2026-12-13",
-    "record": "assessment-protected-objects-20261211.md#tasking-review",
-    "model": "gpt-6.3-astra",
+    "date": "2026-12-15",
+    "record": "assessment-static-tasks-20261215.md#review-of-the-remaining-tasking-candidates",
+    "model": "gpt-6.2-sol",
     "effort": "xhigh",
     "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
-    "method": "Compared the captured task with the protected-object grammar, compiler configuration, pinned SPARK tasking rules and Rosetta rubric. Static review only."
+    "method": "Compared the captured task requirements and the assessed design with the bounded static protected task grammar."
    }
   },
   "Attractive numbers": {
@@ -10578,50 +10579,35 @@
    "model": "claude-opus-5-5",
    "effort": "high",
    "conflicts": [],
-   "effects": [
-    {
-     "effect": "console-output",
-     "explanation": "Main reports the observed phase of the checkpoint."
-    }
-   ],
+   "effects": [],
    "surface": [
-    "tasking",
-    "packages",
-    "integers",
-    "ranged-subtypes",
-    "booleans",
-    "characters",
-    "arrays",
-    "for-loops",
-    "while-loops",
-    "procedures"
+    "bounded-library-packages",
+    "library-level-protected-objects",
+    "scalar-boolean-objects",
+    "static-protected-task-loops"
    ],
-   "outlook": "unlikely",
+   "outlook": "likely",
    "risks": [
     {
      "obligation": "tasking",
-     "explanation": "Ravenscar permits one protected entry per object and one distinct caller per entry, while this checkpoint uses two entries shared by all workers."
-    },
-    {
-     "obligation": "overflow",
-     "explanation": "Guard the count against the fixed team size on arrival and against zero on departure."
+     "explanation": "Exclusive protected actions preserve the one-arrival-per-round relation under every ordering of acquisitions, including repeated polling by an early worker."
     },
     {
      "obligation": "tasking",
-     "explanation": "Each worker must arrive exactly once per round, and no worker may start another round until the whole team has arrived."
+     "explanation": "Each original task declaration needs a separate ceiling and nontermination witness for its unconditional protected call loop."
     }
    ],
-   "size": 90,
-   "approach": "Use a fixed team of persistent workers and a protected checkpoint with separate arrival and departure entries under Jorvik. Each worker alternates the two calls. The last arrival opens departures and closes arrivals until the last departure resets the checkpoint.",
-   "summary": "Real workers must synchronize repeatedly without losing a notification or counting a fast worker twice. The protected-object grammar excludes worker tasks and waiting entries.",
-   "confidence": "medium",
+   "size": 63,
+   "approach": "Two single tasks repeatedly call their own protected step procedures. A worker with its ready bit set polls without changing state. Otherwise it flips its part bit and either marks its own arrival or consumes the peer's pending arrival to close the round.",
+   "summary": "The second arrival closes the round inside the same exclusive action as its work step, and an early worker can only poll until then. The task permits a fixed pair of workers, with progress conditional on continued acquisitions by both. [Sample](../../../samples/rosetta_checkpoint_synchronization/main.adb) · [Source transition review](../../assessment-static-tasks-20261215.md#what-a-round-does)",
+   "confidence": "high",
    "review": {
-    "date": "2026-12-13",
-    "record": "assessment-protected-objects-20261211.md#tasking-review",
-    "model": "gpt-6.3-astra",
+    "date": "2026-12-15",
+    "record": "assessment-static-tasks-20261215.md#source-review--2026-12-15",
+    "model": "gpt-6.2-sol",
     "effort": "xhigh",
     "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
-    "method": "Compared the captured task with the protected-object grammar, compiler configuration, pinned SPARK tasking rules and Rosetta rubric. Static review only."
+    "method": "Compared the captured task and static task grammar with the three sample units and derived all six source transitions at protected-action boundaries."
    }
   },
   "Checksumcolor": {
@@ -13470,15 +13456,15 @@
    ],
    "size": 45,
    "approach": "Use three library-level workers, one per word, with bounded pseudo-random delays and checked absolute wake times. Each reports its word to a protected buffer and then waits. Main prints the words in arrival order.",
-   "summary": "The three lines must appear in random order using real concurrency. This design needs workers and synchronized reporting, and the current policy excludes its clock and delay effects.",
+   "summary": "The three lines must appear in random order using real concurrency. The proposed three workers and Main's synchronized reporting exceed the fixed task form, and clock and delay remain outside the current effect policy.",
    "confidence": "medium",
    "review": {
-    "date": "2026-12-13",
-    "record": "assessment-protected-objects-20261211.md#tasking-review",
-    "model": "gpt-6.3-astra",
+    "date": "2026-12-15",
+    "record": "assessment-static-tasks-20261215.md#review-of-the-remaining-tasking-candidates",
+    "model": "gpt-6.2-sol",
     "effort": "xhigh",
     "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
-    "method": "Compared the captured task with the protected-object grammar, compiler configuration, pinned SPARK tasking rules and Rosetta rubric. Static review only."
+    "method": "Compared the captured task requirements and the assessed design with the bounded static protected task grammar."
    }
   },
   "Conditional structures": {
@@ -21749,15 +21735,15 @@
     "records",
     "packages"
    ],
-   "summary": "A task must wait on a manual-reset event that another unit signals after one second. The protected-object grammar excludes worker tasks and entries, and the current policy excludes the delay.",
+   "summary": "A manual-reset event must release a waiting worker after a one-second delay. The example needs a delay and a continuation after notification, beyond the fixed protected call loop.",
    "confidence": "high",
    "review": {
-    "date": "2026-12-13",
-    "record": "assessment-protected-objects-20261211.md#tasking-review",
-    "model": "gpt-6.3-astra",
+    "date": "2026-12-15",
+    "record": "assessment-static-tasks-20261215.md#review-of-the-remaining-tasking-candidates",
+    "model": "gpt-6.2-sol",
     "effort": "xhigh",
     "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
-    "method": "Compared the captured task with the protected-object grammar, compiler configuration, pinned SPARK tasking rules and Rosetta rubric. Static review only."
+    "method": "Compared the captured task requirements and the assessed design with the bounded static protected task grammar."
    }
   },
   "Evolutionary algorithm": {
@@ -41400,8 +41386,16 @@
     "subprograms",
     "packages"
    ],
-   "summary": "The task requires concurrent units coordinated by a counting semaphore. SPARK can express this under the Jorvik tasking profile: library-level worker tasks and a protected object with an Acquire entry guarded by Count < Max, plus Release and Count operations. The guard proves the increment cannot overflow, and the decrement is guarded too, so no fixed Oracle rule is broken. Silver would first need tasking, protected types, delay and an output operation safe for concurrent tasks.",
-   "confidence": "medium"
+   "summary": "Concurrent units must acquire a counting semaphore, report, delay and release. The proposed waiting entry and worker output and delay require additional operations and effects.",
+   "confidence": "medium",
+   "review": {
+    "date": "2026-12-15",
+    "record": "assessment-static-tasks-20261215.md#review-of-the-remaining-tasking-candidates",
+    "model": "gpt-6.2-sol",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured task requirements and the assessed design with the bounded static protected task grammar."
+   }
   },
   "Metronome": {
    "revision": 414906,
@@ -48683,9 +48677,17 @@
     }
    ],
    "size": 130,
-   "approach": "The program has its own single-block SHA-256: a mod 2**32 word type, a constant 64-word K array, and a compression procedure that pads the 5-byte message into 16 words (adding the 0x80 byte and a bit length of 40), expands the schedule with a for loop, and runs 64 rounds using rotate and shift operations on the modular type. Five nested for loops over Character range 'a' .. 'z' fill a 5-character String and its word block, hash it, and compare the 8-word digest with three embedded target digests. On a match, the program prints the target's embedded hex string and the password through Put_Line. It runs sequentially, because the task asks for concurrency only where the language supports it, and Silver can never admit tasking.",
+   "approach": "The program has its own single-block SHA-256: a mod 2**32 word type, a constant 64-word K array, and a compression procedure that pads the 5-byte message into 16 words (adding the 0x80 byte and a bit length of 40), expands the schedule with a for loop, and runs 64 rounds using rotate and shift operations on the modular type. Five nested for loops over Character range 'a' .. 'z' fill a 5-character String and its word block, hash it, and compare the 8-word digest with three embedded target digests. On a match, the program prints the target's embedded hex string and the password through Put_Line. This design uses the task's sequential fallback because the admitted persistent workers cannot report results or return them to Main.",
    "summary": "Every check is either wrapping modular arithmetic, an array index taken from a static for-loop range, or a Character-to-word conversion bounded by its type. There are no while loops, no recursion and no loop-carried integer accumulators, so nothing needs an annotation. Leaving out the optional parallelism keeps the program faithful.",
-   "confidence": "high"
+   "confidence": "high",
+   "review": {
+    "date": "2026-12-15",
+    "record": "assessment-static-tasks-20261215.md#review-of-the-remaining-tasking-candidates",
+    "model": "gpt-6.2-sol",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured task requirements and the assessed design with the bounded static protected task grammar."
+   }
   },
   "Parallel calculations": {
    "revision": 414379,
@@ -48741,15 +48743,15 @@
    ],
    "size": 110,
    "approach": "Use one library-level factorization worker per example number and a protected result store. Each worker guards the trial divisions, divisor increment and factor stores, publishes its result and then waits. Main waits for all six results, searches for the largest minimum prime factor and prints the winning number and factors.",
-   "summary": "The task calls for parallel factorization across processors followed by a search of the results. This requires workers, synchronization and multicore execution beyond the protected scalar singleton.",
+   "summary": "The task requires parallel factorization across processors followed by a search of the results. The fixed worker form serializes all action bodies under one lock and supplies no result collection by Main.",
    "confidence": "medium",
    "review": {
-    "date": "2026-12-13",
-    "record": "assessment-protected-objects-20261211.md#tasking-review",
-    "model": "gpt-6.3-astra",
+    "date": "2026-12-15",
+    "record": "assessment-static-tasks-20261215.md#review-of-the-remaining-tasking-candidates",
+    "model": "gpt-6.2-sol",
     "effort": "xhigh",
     "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
-    "method": "Compared the captured task with the protected-object grammar, compiler configuration, pinned SPARK tasking rules and Rosetta rubric. Static review only."
+    "method": "Compared the captured task requirements and the assessed design with the bounded static protected task grammar."
    }
   },
   "Parameterized SQL statement": {

@@ -273,6 +273,56 @@ the instance and ceiling evidence, while the declaring package carried the
 operation rows. [Integrated control results](https://github.com/berkeleynerd/silver/issues/511#issuecomment-7611196901) ·
 [Producer evidence](evidence/protected-call-reports-511-20261211/README.md)
 
+### Static tasks and persistent loops
+
+The [task package](static-tasks.md) has a different execution endpoint
+from the finite package. The latter retains its original analysis,
+termination and external-result theorems. The driver tries that analysis
+first. On failure, the [inventory](../proof/Silver/StaticTaskInventory.lean)
+uses the original package specification, body and Main. It follows the
+successful protected declaration and operation readers up to the two
+task suffixes, verifies the declaration and body order, and requires a
+null Main. Its identity checks use offsets in the same packed pool.
+The [loop and target interpretation](../proof/Silver/StaticTaskNative.lean)
+uses the fixed keyword, punctuation and operation operands. The complete
+suffix traversal through the package footer matters. A helper that
+identifies one worker alone cannot establish acceptance.
+
+The [source argument](../proof/Silver/StaticTaskSourceSafety.lean) gives
+each worker a resolved, parameterless action and gives every action the
+protected state invariant for all component values in its declared domain.
+No getter, wrapper, output prefix, copy-back destination or unprotected
+mutable state is in the worker form. This discharges the exclusion case
+of [#543 F3](ravenscar-tasking-plan.md#getter-observations-across-task-switches).
+Every call sees the state at that acquisition. Calls on the same action
+still have separate owners.
+
+[Prefix safety](../proof/Silver/StaticTaskPrefix.lean) covers activation,
+waiting, acquisition, execution, release and repetition. The
+[history](../proof/Silver/StaticTaskHistory.lean) retains each completed
+operation and the shared state across every finite schedule prefix.
+Each action terminates. There is no transition to a task end. Returning
+from Main leaves the partition active. Neither eventual scheduling nor
+a bound on waiting is needed for safety.
+
+The [obligation inventory](../proof/Silver/StaticTaskToolDomain.lean)
+counts each worker's activation, effects, call, acquisition, ceiling and
+nontermination obligations separately. These are semantic obligations.
+Only the ceiling and nontermination pair must appear as per-worker VC
+records. [Validity and bounded discharge](../proof/Silver/StaticTaskToolSafety.lean)
+apply to the initializer and action checks as well. The
+[pipeline](../proof/Silver/StaticTaskToolPipeline.lean) uses the actual
+Ravenscar job and derives finite proof completion under the
+[external contract](trusted-boundary.md#static-task-boundary). Its compiled
+execution result concerns arbitrary finite prefixes, including prefixes
+where a particular worker never ran.
+
+[Producer observations](evidence/static-tasks-547-20261215/README.md) and
+[report capacity](evidence/static-tasks-547-20261215/capacity.md) distinguish
+source obligations, retained checks and permitted eliminations. The
+[bounded observer](../tests/test_static_task_execution.py) checks the
+original inputs and output streams and then explicitly stops the application.
+
 ## Small nonrecursive scalar functions
 
 The [function increment](scalar-functions.md) extends ordered Main declarations
