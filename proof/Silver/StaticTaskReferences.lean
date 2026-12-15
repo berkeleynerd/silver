@@ -241,7 +241,7 @@ private theorem final_sets (role : Predicate) (cs : List Claim) (runtime : Owner
       rw [noPost c member]
       exact .inr ((exact_row role cs c.owner).mpr (ok c member))
     · have clear (p : Predicate) : (⟨target, p⟩ : Claim) ∉ cs := fun h => written ⟨_, h, rfl⟩
-      exact .inl (by simp [row_eq, clear, emptyRow])
+      exact .inl (by rw [row_eq]; simp [clear, emptyRow])
 
 def workerPresent (e : Entry) : Bool :=
   match e.claim.owner with
@@ -316,6 +316,7 @@ def decodedReferences (owns : Bool) (ws : List Reader.Worker) (e : Entry) : Bool
 
 theorem decodedReferences_eq (owns : Bool) (ws : List Reader.Worker) (e : Entry) :
     decodedReferences owns ws e = references owns ws e := by
+  classical
   apply Bool.eq_iff_iff.mpr
   rw [references, decide_eq_true_eq]
   exact Reference.run_iff (fun _ => false) (fun _ => rfl) owns ws e
