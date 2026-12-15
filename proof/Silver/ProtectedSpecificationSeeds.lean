@@ -88,4 +88,49 @@ theorem ExportSource.seeds_checked {reader text info result}
       some (initializerDomains entry (source.seeds.map ConstantSeed.initializer)) :=
   constant_seeds_check _ entry (source.seeds_valid valid typed)
 
+/-- The protected operations need the constants visible at their declaration.
+An ordinary package supplies the complete export history. When the protected
+object immediately follows the package header, its own reader establishes
+an empty constant prefix before any later task declarations are consumed. -/
+inductive ActionSeeds (reader : BooleanElaboration.Native.Reader) (text : Source)
+    (info : Metadata) (result : SpecificationResult) where
+  | package (source : ExportSource reader text info result)
+  | direct (first : SpecificationState)
+      (entered : specificationStart (modelSpecificationCalls reader) text info = .loop first)
+      (declared : read reader text first.exports first.info = result)
+
+namespace ActionSeeds
+variable {reader text info result}
+
+def seeds : ActionSeeds reader text info result → List ConstantSeed
+  | .package source => source.seeds
+  | .direct .. => []
+
+theorem seed_bounds (source : ActionSeeds reader text info result) :
+    ∀ seed ∈ source.seeds, seed.identity ≤ text.length := by
+  cases source with
+  | package packageSource => exact packageSource.seed_bounds
+  | direct => simp [seeds]
+
+theorem seeds_valid (source : ActionSeeds reader text info result)
+    (valid : ValidText text) (typed : info.Typed) : ∀ seed ∈ source.seeds, seed.Valid := by
+  cases source with
+  | package packageSource => exact packageSource.seeds_valid valid typed
+  | direct => simp [seeds]
+
+theorem seed_rows (source : ActionSeeds reader text info result) (accepted : result.exports.position ≠ 0)
+    (ranges : SharedRanges) :
+    ConstantRangeRows (seedRanges ranges source.seeds) result.exports.scalarNames := by
+  cases source with
+  | package packageSource => exact packageSource.seed_rows accepted ranges
+  | direct first entered declared =>
+    subst result
+    have empty := (initial_empty entered).1
+    rw [read_exports reader text first.exports first.info accepted]
+    intro row member
+    change row ∈ first.exports.scalarNames at member
+    rw [empty] at member
+    cases member
+
+end ActionSeeds
 end Silver.Packages.ProtectedObjects.Specification

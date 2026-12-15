@@ -69,7 +69,7 @@ reset summary at the new ordinal. Earlier callable slots keep their meaning.
 All legal caller validity flags, private stores and input vectors are covered. -/
 theorem physical_library {file : OriginalFile} {length reader cells base expression row}
     {specText : Silver.Source} {specInfo : Metadata} {specResult : SpecificationResult}
-    (specified : Specification.ExportSource reader specText specInfo specResult)
+    (specified : Specification.ActionSeeds reader specText specInfo specResult)
     (acceptedSpec : specResult.exports.position ≠ 0)
     (specValid : ValidText specText) (specTyped : specInfo.Typed)
     (valid : file.Valid) (size : ValidText file.prefixBytes)

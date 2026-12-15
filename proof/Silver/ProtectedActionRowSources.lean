@@ -210,7 +210,7 @@ decreasing_by
   obtain ⟨advance, bound⟩ := member_progress (reader := reader) ‹_›
   omega
 
-private theorem protected_modes (reader : BooleanElaboration.Native.Reader)
+theorem protected_modes (reader : BooleanElaboration.Native.Reader)
     (text : Source) (frame : ParserState) (info : Metadata) (known : DeclaredFormalModes info) :
     DeclaredFormalModes (read reader text frame info).info := by
   have started : MemberModes (start text frame info) := by
