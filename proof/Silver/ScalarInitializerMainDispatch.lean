@@ -107,7 +107,7 @@ def readTokens : List String :=
   expectedTokens "Result := Declaration_At (Text, Result, Arguments, Library_Info); end loop; return Invalid_State; end Read_Declarations;"
 
 def catalogTokens : List String :=
-  expectedTokens "(Formal_Count => 0, Role => Main_Unit, Locals => Frame.Functions, Library_Info => Library_Info," ++
+  expectedTokens "(Formal_Count => 0, Role => Main_Unit, Allows_Protected_Calls => True, Locals => Frame.Functions, Library_Info => Library_Info," ++
   expectedTokens "Type_Names => Frame.Subtype_Names, Formals => (others => Packages.No_Name))"
 
 def declarationContract := signature ++ expectedTokens "with Global => null, Pre =>" ++ validInputs ++

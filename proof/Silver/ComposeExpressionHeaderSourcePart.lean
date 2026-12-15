@@ -1,9 +1,9 @@
 module
 
-public import Silver.ScalarOutputTextWorkerContracts
+public import Silver.ScalarOutputTextWorkerNormalization
 public import Silver.SourceDeclarations
 public import Silver.ReviewedOutputShape
-import all Init.Data.Repr
+meta import Silver.CertificateWitness
 
 @[expose] public section
 
@@ -17,6 +17,8 @@ open Silver.SourceBridge
 
 theorem expression_header :
   functionHeader "expression_at" ";" Output.SourceShape.outputImplementation =
-    some ScalarFunctions.Occurrence.Mixed.NativeText.WorkerSource.expressionSpecification := by decide +kernel
+    some ScalarFunctions.Occurrence.Mixed.NativeText.WorkerSource.expressionSpecification := by
+  rw [ScalarFunctions.Occurrence.Mixed.NativeText.WorkerSource.Normalization.expression_declaration]
+  kernel_exact (Eq.refl (some ScalarFunctions.Occurrence.Mixed.NativeText.WorkerSource.Normalization.expressionSpecificationTokens))
 
 end Silver.Compose.SourceBridge.ContextSourceParts

@@ -37,7 +37,8 @@ theorem procedure_coverage {file} {s : Sources file} {site id payload out frame 
     let hidden := c.id.hiddenReads info
     have reads : out.reads = stateUnion read hidden := trace.effects.1
     have writes : out.writes = stateUnion c.site.before.writes trace.parsed.writes := trace.effects.2
-    have returned : masks out = ⟨stateUnion read hidden, stateUnion c.site.before.writes trace.parsed.writes⟩ := by
+    have returned : masks out =
+        ⟨stateUnion read hidden, stateUnion c.site.before.writes trace.parsed.writes, out.directCallees⟩ := by
       unfold masks
       rw [reads, writes]
     rw [returned]
@@ -57,7 +58,8 @@ theorem procedure_coverage {file} {s : Sources file} {site id payload out frame 
         unfold ProcedureCall.Payload.allWrites
         rw [same.globalCells]
         exact used
-      have written := (trace.call.write_cells context.library (Or.inr env.role) (p := p) args bound cell).mpr physical
+      have role := env.role.resolve_right (trace.header.not_protectedAction trace.originBound)
+      have written := (trace.call.write_cells context.library (Or.inr role) (p := p) args bound cell).mpr physical
       exact union_right (info := info) env.capacity c.site.before.writes trace.parsed.writes cell written
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Application

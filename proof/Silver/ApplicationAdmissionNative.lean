@@ -20,6 +20,8 @@ inductive Fn : Ty → Type
   | unitSource : Fn (.arrow .bundle (.arrow .unitKind .source))
   | prefix : Fn (.arrow .bundle (.arrow .unitKind .source))
   | stateValid : Fn (.arrow .source (.arrow .state .truth))
+  | noName : Fn .nameSpan
+  | hasMainDeclaration : Fn (.arrow .source (.arrow .metadata .truth))
   | completeMetadata : Fn (.arrow .source (.arrow .metadata .truth))
   | functionsValid : Fn (.arrow .source (.arrow .functions .truth))
   | proceduresValid : Fn (.arrow .source (.arrow .procedures .truth))
@@ -35,6 +37,8 @@ def functionNames : FunctionNames Fn
   | _, .unitSource => ["units", ".", "unit_source"]
   | _, .prefix => ["units", ".", "prefix"]
   | _, .stateValid => ["valid_state"]
+  | _, .noName => ["packages", ".", "no_name"]
+  | _, .hasMainDeclaration => ["packages", ".", "has_main_declaration"]
   | _, .completeMetadata => ["packages", ".", "complete_metadata"]
   | _, .functionsValid => ["functions", ".", "valid_metadata"]
   | _, .proceduresValid => ["procedures", ".", "valid_metadata"]

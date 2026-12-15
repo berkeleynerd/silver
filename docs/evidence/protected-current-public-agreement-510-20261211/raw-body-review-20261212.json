@@ -1,0 +1,19 @@
+{
+  "reviewed_commit": "90aae592cbd69ea854efdd4d25a2e0abc426ddab",
+  "imported_commit": "07c95af4ed",
+  "reviewer": "recover_operations (parent review of independent child implementation)",
+  "selected_policy": "Astra Max",
+  "runtime_model_effort": "unavailable",
+  "elapsed_time": "not separately measured",
+  "token_cost_telemetry": "unavailable",
+  "sha256": {
+    "proof/Silver/PredicateRawBody.lean": "1f19c914dd647f56a67d9d6871ed715533c979ef4ce1bbb04b2817446dfc8d13",
+    "proof/Silver/PredicateProcedureCallGhostSource.lean": "fc4c52a68a43a7ec98dcaf257dc501faab83daf1c5e9c7162d29991d670e4e06",
+    "proof/Silver/PredicateBodyWrappers.lean": "00d83255fba28174c8fba429d047f7cc24afd459ddfb3668f7809d6aa7c9971d",
+    "proof/Silver/PredicateAdapter.lean": "1c5bec420ab8592233f0ff83dec1c56b9c6cd58f297799218f667b4be53a64e9"
+  },
+  "findings": [],
+  "scope": "Complete routine-index cells in RawBody/RawReadEffect, native-order Same_Read_Effect syntax and full-domain equality, complete storage constructor, initial/invalid wrapper defaults, complete application projection and arbitrary enclosing acquisition flag.",
+  "conclusion": "No concrete gap found in static review. RoutineCells is fixed at the existing maxRoutines without count-based erasure; incoming read effects copy every cell. No_Reads and native fresh/invalidation defaults clear the routine set. Raw application invalidation retains the arbitrary enclosing acquisition flag. Dormant path bounds, complete vectors and unconditional helper domains remain represented.",
+  "limits": "Static source/semantic review. Focused helper/source validation and final aggregate/source transport remain required."
+}

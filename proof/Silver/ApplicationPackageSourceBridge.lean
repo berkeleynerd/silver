@@ -6,6 +6,7 @@ public import Silver.ApplicationAdmissionChargeBinding
 public import Silver.ApplicationPackageDeclarationsReaderSourceRequirements
 public import Silver.ApplicationPackageMainSourceShape
 public import Silver.ApplicationPackageUnitNativeImports
+public import Silver.ProtectedPackageSpecificationSource
 
 @[expose] public section
 
@@ -22,7 +23,7 @@ structure SharedChecks (specification implementation scalarSpec packageSpec : Li
   object : ObjectSourceChecks.Checked implementation scalarSpec
   signature : ReaderSourceChecks.SignatureChecked implementation packageSpec
   append : ReaderSourceChecks.AppendChecked implementation scalarSpec
-  specification : ReaderSourceChecks.SpecificationChecked implementation packageSpec
+  specification : Packages.ProtectedObjects.Specification.Native.PackageChecked implementation packageSpec
 
 structure InterpretedSource (specification implementation scalarSpec packageSpec : List String) where
   source : SharedChecks specification implementation scalarSpec packageSpec
@@ -147,9 +148,11 @@ theorem signature_call (source : InterpretedSource specification implementation 
     (backing : Control.Backing) (prior : ApplicationNative.Locals)
     {text : Source} (valid : ValidText text) (outer : ParserState) (framed : ReaderFrame text outer)
     (info : PackageBindings.Metadata) (completing : Bool) :
-    SignatureNative.body.Exec
-      ({assertions with base := source.completion.objects.names.signatureValidity modelSignatureCalls} : SignatureNative.Calls).get
-      {procedures with appendFormal := appendFormal} backing (SignatureNative.inputLocals prior text outer info completing)
+    SignatureNative.Current.body.Exec
+      (SignatureNative.Current.functions
+        ({assertions with base := source.completion.objects.names.signatureValidity modelSignatureCalls} : SignatureNative.Calls)
+        (SignatureNative.Current.freshName source.completion.objects.names.header.names))
+      {procedures with appendFormal := appendFormal} backing (SignatureNative.Current.inputLocals prior text outer info completing false)
       (fun store => source.completion.signature.call text outer info completing = SignatureNative.projectResult store) :=
   source.completion.signature.native assertions procedures backing prior valid outer framed info completing
 

@@ -1,5 +1,6 @@
 module
 
+public import Silver.PackageBindingsCompletionFacts
 public import Silver.ApplicationPackageRoutineSourceEntries
 
 @[expose] public section
@@ -80,7 +81,7 @@ theorem original_frame_facts {reader : BooleanElaboration.Native.Reader} {comple
         rw [initial.empty, entry.1]
         exact GlobalScalarOrigins.initial _)
   have declarations := stateHistory_declarations (reader := reader) parsed.history.declarations (fun _ _ => rfl)
-    initial.frame (initial.empty ▸ StateDeclarations.empty (sources.prefix .packageBody))
+    initial.frame (initial.empty ▸ StateDeclarations.empty (sources.prefix .packageBody)) initial.ordinaryStates
   have clear := stateHistory_clear (reader := reader) parsed.history.declarations (fun _ _ => rfl) initial.frame
     (show GlobalRowsClear (sources.prefix .packageBody) parsed.history.entry.info.states
       (integerRows parsed.history.entry.globals) by
@@ -93,12 +94,12 @@ theorem original_frame_facts {reader : BooleanElaboration.Native.Reader} {comple
     (congrArg (List.map formalDeclaration) routineTables.2)
     (congrArg (List.map routineDeclaration) routineTables.1)
   have interfaces := (parsed.history.completions.interfaces
-    (InterfaceDomains.of_metadata finalTyped (Bool.and_eq_true_iff.mp parsed.complete).1)).1
+    (InterfaceDomains.of_metadata finalTyped (PackageBindings.completeMetadata_valid parsed.complete))).1
   have statesOuter := parsed.history.declarations.outer_metadata
   have routineOuter := parsed.history.completions.outer_metadata
   have units : parsed.body.info.units = sources.units :=
     routineOuter.1.trans (statesOuter.1.trans initial.units)
-  have exports := metadata_exports_before_body (Bool.and_eq_true_iff.mp parsed.complete).1
+  have exports := metadata_exports_before_body (PackageBindings.completeMetadata_valid parsed.complete)
   rw [routineOuter.2, units] at exports
   have progress := parsed.history.declarations.cursor_order.1
   exact ⟨framed, typed, tables, frame, origins, Nat.lt_of_lt_of_le entry.2.1 progress,

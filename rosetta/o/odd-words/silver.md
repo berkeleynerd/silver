@@ -2,7 +2,7 @@
 
 **Candidate: proofs plausibly discharge automatically.** Every check follows from bounded types and guards, and no recursion, heap or annotation is needed, but the file-read, nonlinear odd-index arithmetic and binary-search cursors need careful shape, so the outlook is plausible rather than likely.
 
-Position 1472 in the [progression](../../progression.md#stage-27), in stage 27.
+Position 1473 in the [progression](../../progression.md#stage-27), in stage 27.
 
 ## Failure paths to test
 

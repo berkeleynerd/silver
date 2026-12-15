@@ -26,9 +26,14 @@ def packageHeader (text : Source) (globals : ParserState) (info : PackageBinding
 
 def PackageHeader.item (h : PackageHeader) : PackageBindings.Routine := h.signature.info.routineAt h.index
 
+def PackageHeader.inAction (h : PackageHeader) : Bool := decide (h.index ≤ h.signature.info.protectedRoutineCount)
+
+def PackageHeader.allowsEffects (h : PackageHeader) : Bool := decide (h.item.kind = .procedure) && !h.inAction
+
 def PackageHeader.catalog (h : PackageHeader) : Visibility.Catalog :=
-  ⟨.packageRoutine, {}, h.signature.info, h.frame.subtypeNames,
-    (ApplicationPackageBodies.formalIndices h.item).map (fun i => (h.signature.info.parameterAt i).bodyName)⟩
+  ⟨if h.inAction then .protectedAction else .packageRoutine, {}, h.signature.info, h.frame.subtypeNames,
+    (ApplicationPackageBodies.formalIndices h.item).map (fun i => (h.signature.info.parameterAt i).bodyName),
+    !h.inAction && decide (h.item.kind = .procedure)⟩
 
 def PackageHeader.context (h : PackageHeader) : ParseContext :=
   {contextOf ⟨h.frame, false, false⟩ with declarationCount := 0}
@@ -182,31 +187,32 @@ theorem packageFunction_sound {file : OriginalFile} {grammars globals info prior
 
 /-- The expression completion has no statement or output-initializer phase.
 The native operand supplies the state-read mask written at this routine slot. -/
-def PackageHeader.finishedItem (h : PackageHeader) (following : Nat) (stateReads : PackageBindings.StateSet) :
+def PackageHeader.finishedItem (h : PackageHeader) (following : Nat) (reads : ScalarReadEffects.ReadEffect) :
     PackageBindings.Routine :=
   {h.item with
     bodyAfter := following
-    mayRead := stateReads
+    mayRead := reads.stateReads
+    directCallees := reads.directCallees
     mayWrite := PackageBindings.emptyStateSet
     assigned := false}
 
 def PackageHeader.finish (h : PackageHeader) (globals : ParserState) (following : Nat)
-    (stateReads : PackageBindings.StateSet) : ApplicationPackageBodies.CompletionResult :=
+    (reads : ScalarReadEffects.ReadEffect) : ApplicationPackageBodies.CompletionResult :=
   ⟨{globals with position := following},
-    ApplicationPackageBodies.finishedInfo h.signature.info h.index (h.finishedItem following stateReads)⟩
+    ApplicationPackageBodies.finishedInfo h.signature.info h.index (h.finishedItem following reads)⟩
 
 theorem finish_package_fields {text globals info} (eligible : (packageHeader text globals info).Eligible text info)
-    (following : Nat) (stateReads : PackageBindings.StateSet) :
+    (following : Nat) (reads : ScalarReadEffects.ReadEffect) :
     let h := packageHeader text globals info
-    let out := h.finish globals following stateReads
+    let out := h.finish globals following reads
     out.globals = {globals with position := following} ∧ out.info.completed = info.completed + 1 ∧
       out.info.assigned = h.signature.info.assigned ∧
-      out.info.routineAt (info.completed + 1) = h.finishedItem following stateReads ∧
+      out.info.routineAt (info.completed + 1) = h.finishedItem following reads ∧
       CompletedTables info out.info := by
   let h := packageHeader text globals info
   have signed : CompletedTables info h.signature.info := readSignature_tables text globals info
   have within : info.completed < h.signature.info.routines.length := by rw [signed.lengths.2]; exact eligible.1
-  let item := h.finishedItem following stateReads
+  let item := h.finishedItem following reads
   have unchanged : routineDeclaration item = routineDeclaration h.item := rfl
   have preserved := SignatureTables.map_set_same routineDeclaration h.signature.info.routines
     (h.index - 1) item {} unchanged
@@ -223,7 +229,7 @@ def readPackageCompletion (file : OriginalFile)
     Option ApplicationPackageBodies.CompletionResult :=
   let h := packageHeader file.prefixBytes globals info
   (readPackage file grammars globals info prior).map fun body =>
-    h.finish globals body.after (h.bodyReads body).stateReads
+    h.finish globals body.after (h.bodyReads body)
 
 /-- The original punctuation and nested call sites determine the completed
 routine's source extent and the operand used to compute its stored mask. -/
@@ -239,12 +245,12 @@ theorem readPackageCompletion_source {file : OriginalFile} {grammars globals inf
       PayloadFacts file (callerAt h.context) start body.result.originalInput ∧
       globals.position < body.after ∧ out.globals = {globals with position := body.after} ∧
       out.info.completed = info.completed + 1 ∧
-      out.info.routineAt (info.completed + 1) = h.finishedItem body.after (h.bodyReads body).stateReads ∧
+      out.info.routineAt (info.completed + 1) = h.finishedItem body.after (h.bodyReads body) ∧
       CompletedTables info out.info := by
   obtain ⟨body, parsed, rfl⟩ := Option.map_eq_some_iff.mp completed
   obtain ⟨eligible, advanced, start, close, source, _, _, _⟩ := readPackage_source started grammatical parsed
   have fields := finish_package_fields eligible body.after
-    ((packageHeader file.prefixBytes globals info).bodyReads body).stateReads
+    ((packageHeader file.prefixBytes globals info).bodyReads body)
   exact ⟨body, start, close, parsed, source, Result.payloadFacts source.operand, advanced, fields.1,
     fields.2.1, fields.2.2.2.1, fields.2.2.2.2⟩
 

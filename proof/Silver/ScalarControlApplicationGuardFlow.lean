@@ -21,27 +21,29 @@ theorem caller_at {file p scope before} (entry : OriginalBody.Entry (file := fil
   rwa [entry.model] at caller
 
 theorem package_frame {site layout} (source : ProcedureCallNative.CallerFrame site layout)
-    (role : site.catalog.role = .packageRoutine) :
+    (role : (site.catalog.role = .packageRoutine ∨ site.catalog.role = .protectedAction)) :
     ∃ bound, layout = ApplicationPackageFrameLayout.layout bound site.catalog.library site.ctx ∧
-      StateDeclarations site.text.bytes site.catalog.library.states ∧
+      OrdinaryState.StateNames site.text.bytes site.catalog.library.states ∧
       ScalarStateFields site.catalog.library.states site.ctx.scalarNames ∧
       Hidden site.text.bytes site.ctx layout (site.ctx.flow site.before.scan.facts) := by
   cases source with
-  | main _ other _ _ | closed other => rw [other] at role; contradiction
-  | packageBody bound _ declarations fields prior => exact ⟨bound, rfl, declarations, fields, prior⟩
+  | main _ other _ _ | closed other => simp only [other, reduceCtorEq, or_self] at role
+  | packageBody bound _ declarations fields prior | protectedAction bound _ declarations fields prior =>
+      exact ⟨bound, rfl, declarations, fields, prior⟩
 
 private theorem next_caller {site layout} (source : ProcedureCallNative.CallerFrame site layout) (next : ApplicationScan)
-    (kept : site.catalog.role = .packageRoutine → Hidden site.text.bytes site.ctx layout (site.ctx.flow next.scan.facts)) :
+    (kept : (site.catalog.role = .packageRoutine ∨ site.catalog.role = .protectedAction) → Hidden site.text.bytes site.ctx layout (site.ctx.flow next.scan.facts)) :
     ProcedureCallNative.CallerFrame {site with before := next} layout := by
   cases source with
   | main first role names states => exact .main first role names states
   | closed role => exact .closed role
-  | packageBody bound role declarations fields _ => exact .packageBody bound role declarations fields (kept role)
+  | packageBody bound role declarations fields _ => exact .packageBody bound role declarations fields (kept (.inl role))
+  | protectedAction bound role declarations fields _ => exact .protectedAction bound role declarations fields (kept (.inr role))
 
 theorem entry_with_facts {file p scope before} (entry : OriginalBody.Entry (file := file) p scope before)
     (next : ApplicationScan) (starts : file.first ≤ next.scan.position) (limit : next.scan.position ≤ file.prefixBytes.length + 1)
     (facts : ReaderDomain scope.ctx next.scan.facts)
-    (kept : scope.catalog.role = .packageRoutine → Hidden file.prefixBytes scope.ctx p.layout (scope.ctx.flow next.scan.facts)) :
+    (kept : (scope.catalog.role = .packageRoutine ∨ scope.catalog.role = .protectedAction) → Hidden file.prefixBytes scope.ctx p.layout (scope.ctx.flow next.scan.facts)) :
     p.Entry scope next := by
   refine {entry with started := starts, bounded := limit, compatible := facts.cells, path := facts.path, caller := ?_}
   change ProcedureCallNative.CallerFrame
@@ -50,13 +52,13 @@ theorem entry_with_facts {file p scope before} (entry : OriginalBody.Entry (file
   exact next_caller (caller_at entry) next kept
 
 def NonemptyStates (catalog : Visibility.Catalog) :=
-  catalog.role = .packageRoutine → ∀ state ∈ catalog.library.states, state.declaredBounds.isEmpty = false
+  (catalog.role = .packageRoutine ∨ catalog.role = .protectedAction) → ∀ state ∈ catalog.library.states, state.declaredBounds.isEmpty = false
 
 def LengthSources (text : Source) (ctx : ParseContext) (lengths : ConditionGrammar text) :=
   ∀ slot, OriginalRow ctx (.integer slot) → ¬OriginalLookup text ctx (.integer slot) → HiddenTargets slot lengths
 
 private theorem global_bounds {ctx : ParseContext} {catalog : Visibility.Catalog} {bound slot identity}
-    (states : NonemptyStates catalog) (role : catalog.role = .packageRoutine)
+    (states : NonemptyStates catalog) (role : (catalog.role = .packageRoutine ∨ catalog.role = .protectedAction))
     (base : ScalarMetadata.BaseReady ctx.scalarNames ctx.declarationCount)
     (fields : ScalarStateFields catalog.library.states ctx.scalarNames)
     (global : (layout bound catalog.library ctx).integers slot = .global identity) :
@@ -66,7 +68,7 @@ private theorem global_bounds {ctx : ParseContext} {catalog : Visibility.Catalog
   exact ⟨_, known.1, states role _ (catalog.library.stateAt_mem identity active.1 active.2.1)⟩
 
 theorem joined_hidden {file p scope before} (entry : OriginalBody.Entry (file := file) p scope before)
-    (states : NonemptyStates scope.catalog) (role : scope.catalog.role = .packageRoutine) {a b : Flow}
+    (states : NonemptyStates scope.catalog) (role : (scope.catalog.role = .packageRoutine ∨ scope.catalog.role = .protectedAction)) {a b : Flow}
     (left : Hidden file.prefixBytes scope.ctx p.layout a) (right : Hidden file.prefixBytes scope.ctx p.layout b) :
     Hidden file.prefixBytes scope.ctx p.layout (a.join b) := by
   obtain ⟨bound, same, _, fields, _⟩ := package_frame (caller_at entry) role
@@ -77,7 +79,7 @@ theorem joined_hidden {file p scope before} (entry : OriginalBody.Entry (file :=
     ((right slot identity selected missing).trans declared) nonempty).trans declared.symm
 
 theorem condition_hidden {file p scope before r} (entry : OriginalBody.Entry (file := file) p scope before)
-    (states : NonemptyStates scope.catalog) (role : scope.catalog.role = .packageRoutine)
+    (states : NonemptyStates scope.catalog) (role : (scope.catalog.role = .packageRoutine ∨ scope.catalog.role = .protectedAction))
     (lengths : LengthSources file.prefixBytes scope.ctx (p.sources.lengths [] scope.ctx))
     (source : ((reachedSource file scope.ctx scope.catalog ⟨0, 0⟩ scope.ctx.flow (p.sources.bodies scope.catalog)
       (p.sources.lengths [] scope.ctx)).condition .allElements).At before.scan.facts before.scan.position r)
@@ -86,7 +88,7 @@ theorem condition_hidden {file p scope before r} (entry : OriginalBody.Entry (fi
   obtain ⟨bound, same, declarations, fields, prior⟩ := package_frame (caller_at entry) role
   intro slot identity selected missing
   have physical : (layout bound scope.catalog.library scope.ctx).integers slot = .global identity := same ▸ selected
-  have row := global_integer_original declarations physical
+  have row := OrdinaryState.global_integer_original declarations physical
   obtain ⟨_, declared, nonempty⟩ := global_bounds states role (entry.mode ▸ entry.ready.scalars).toBaseReady fields physical
   have excluded := reached_targets row missing (lengths slot row missing) .allElements source
   exact (excluded.preserved checked.branches.checked ((prior slot identity selected missing).trans declared)

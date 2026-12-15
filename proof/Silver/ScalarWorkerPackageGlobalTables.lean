@@ -111,7 +111,7 @@ private theorem spelling_word {text word : Source} {a b c d : Nat}
 /-- On a Boolean table hit, neither a scalar hit nor the bare abs operator
 can preempt the static Boolean binding. Its spelling misses the declaring mask. -/
 theorem GlobalNames.boolean_hit {text : Source} {s : ParserState} {first after p : Nat} {ref : QualifiedNames.Reference}
-    (rows : GlobalNames text s.scalarNames s.booleanNames) (fresh : newNameAllowed text s first after false = true)
+    (rows : GlobalNames text s.scalarNames s.booleanNames) (mask : DeclarationMask text s first after)
     (source : QualifiedNames.At text p ref)
     (found : BooleanBindings.lookup text s.booleanNames ref.first ref.after ref.qualifierFirst ref.qualifierAfter ≠ 0) :
     ScalarExpression.lookup text s.scalarNames ref.first ref.after ref.qualifierFirst ref.qualifierAfter = 0 ∧
@@ -165,18 +165,14 @@ theorem GlobalNames.boolean_hit {text : Source} {s : ParserState} {first after p
         List.any_eq_true.mpr ⟨[97,98,115], (by decide : [97,98,115] ∈ Named.forbiddenNames), spelling_word spelled abs⟩
       rw [(rows.boolean _ fmem).2] at reserved
       contradiction
-    · have span := newNameAllowed_span _ _ _ _ _ fresh
-      simp only [initializationContext, span.1, span.2, and_self, ↓reduceIte]
+    · simp only [initializationContext, mask.span.1, mask.span.2.1, and_self, ↓reduceIte]
       intro masked
       cases source with
       | @bare bytes last positive identifier undotted =>
-        have missing : BooleanBindings.lookup text s.booleanNames first after = 0 := by
-          simp only [newNameAllowed, Bool.and_eq_true, decide_eq_true_eq] at fresh
-          exact fresh.1.1.2.2.2.2.2.1
         have domain := Named.identifier_bounds identifier
         have equal := ApplicationPackageEffects.booleanLookup_retarget (names := s.booleanNames)
-          (Nat.ne_of_gt span.1) span.2 (Nat.ne_of_gt positive) domain.2.2.1 masked.2
-        exact found (equal.symm.trans missing)
+          (Nat.ne_of_gt mask.span.1) mask.span.2.1 (Nat.ne_of_gt positive) domain.2.2.1 masked.2
+        exact found (equal.symm.trans mask.boolean)
       | qualified positive _ _ _ _ => exact (Nat.ne_of_gt positive) bare
 
 end Silver.ScalarFunctions.Initializers.PackageNoCalls

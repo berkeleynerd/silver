@@ -234,6 +234,8 @@ def IntegerDeclarationRead.nextState (read : IntegerDeclarationRead) (caller : C
     position := read.following
     directUses := state.directUses.withValidityQuery
       (ReadEffects.queries (.integer read.value.original.value.term) read.value.original.value.entries)
+    directCallees := PackageBindings.unionCallees state.directCallees
+      (ReadEffects.directCallees (.integer read.value.original.value.term) read.value.original.value.entries)
     scalarNames := state.scalarNames ++ [read.head.binding caller read.value]}
 
 def IntegerDeclarationRead.row (file : OriginalFile) (state : Compose.ParserState) (s : Scope) (read : IntegerDeclarationRead) : Declaration :=

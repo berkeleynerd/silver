@@ -131,22 +131,27 @@ private theorem nested_unique {file : OriginalFile} {caller : Caller} {args : Li
     rw [endEq] at leftBounds
     omega
 
-private theorem source_facts {file : OriginalFile} {caller ctx catalog mask} {g : InputGrammar file.prefixBytes ReadExpression}
-    {position kind call} (source : WrittenCallAt file.text ctx catalog mask g position kind call)
-    (started : file.first ≤ position) (bounded : position ≤ file.prefixBytes.length + 1) (valid : file.Valid)
+/-- The occurrence table depends on the actual spans and argument order,
+not on the syntax used to resolve its outer head. Both ordinary and protected
+heads supply these facts from their own original reader. -/
+theorem WrittenCall.materialize_facts {file : OriginalFile} {caller : Caller}
+    (call : WrittenCall ReadExpression) (position : Nat) (kind : FunctionBindings.ScalarKind)
+    (skipped : position ≤ Compose.skipAt file.prefixBytes position)
+    (bounds : let root := call.entry file position kind ReadExpression.term
+      0 < root.key.site.span.first ∧ root.key.site.span.first < root.key.site.span.after ∧
+      root.key.site.span.after ≤ file.source.length + 1 ∧
+      ∀ arg ∈ root.written, root.key.site.span.first < arg.2.span.first ∧
+        arg.2.span.first < arg.2.span.after ∧ arg.2.span.after < root.key.site.span.after)
+    (sep : call.args.written.Pairwise (fun a b => a.input.after < b.selection.payloadFirst))
     (payloads : ∀ arg ∈ call.args.written, PayloadFacts file caller arg.selection.payloadFirst arg.input) :
     PayloadFacts file caller position ⟨call.args.after, call.materialize file position kind⟩ := by
   let root := call.entry file position kind ReadExpression.term
-  have bounds := source.entry_bounds started bounded valid ReadExpression.term
-  have sep := source.args.separated source.header.opening (head_bounds bounded source.header.head).2
-  have skipped := (head_first bounded source.header.head).1
-  change position ≤ Compose.skipAt file.prefixBytes position at skipped
   have rootBefore (a : WrittenInput ReadExpression) (mem : a ∈ call.args.written) :
       root.key.site.span.first < (file.site ⟨a.selection.payloadFirst, a.input.after⟩).span.first ∧
         (file.site ⟨a.selection.payloadFirst, a.input.after⟩).span.first <
           (file.site ⟨a.selection.payloadFirst, a.input.after⟩).span.after ∧
         (file.site ⟨a.selection.payloadFirst, a.input.after⟩).span.after < root.key.site.span.after :=
-    bounds.2.2.2.2 _ (List.mem_map.mpr ⟨a, mem, rfl⟩)
+    bounds.2.2.2 _ (List.mem_map.mpr ⟨a, mem, rfl⟩)
   have later (entry : Entry ExpressionActual) (m : entry ∈ call.nested) :
       entry.key.site.unit = file.kind ∧ root.key.site.span.first < entry.key.site.span.first ∧
       entry.key.site.span.first < entry.key.site.span.after ∧ entry.key.site.span.after < root.key.site.span.after := by
@@ -191,6 +196,16 @@ private theorem source_facts {file : OriginalFile} {caller ctx catalog mask} {g 
       simp only [ReadExpression.call] at present
       cases h : root.key.kind <;> simp [h, ExpressionActual.calls, IntegerOperand.calls, BooleanOperand.calls] at present <;> exact present
     exact ⟨root, List.mem_cons_self, same.symm⟩
+
+private theorem source_facts {file : OriginalFile} {caller ctx catalog mask} {g : InputGrammar file.prefixBytes ReadExpression}
+    {position kind call} (source : WrittenCallAt file.text ctx catalog mask g position kind call)
+    (started : file.first ≤ position) (bounded : position ≤ file.prefixBytes.length + 1) (valid : file.Valid)
+    (payloads : ∀ arg ∈ call.args.written, PayloadFacts file caller arg.selection.payloadFirst arg.input) :
+    PayloadFacts file caller position ⟨call.args.after, call.materialize file position kind⟩ := by
+  have bounds := source.entry_bounds started bounded valid ReadExpression.term
+  exact call.materialize_facts position kind (head_first bounded source.header.head).1
+    ⟨bounds.1, bounds.2.1, bounds.2.2.1, bounds.2.2.2.2⟩
+    (source.args.separated source.header.opening (head_bounds bounded source.header.head).2) payloads
 
 theorem WrittenCallAt.materialize {file : OriginalFile} {caller ctx catalog mask} {g : InputGrammar file.prefixBytes ReadExpression}
     {position kind call} (source : WrittenCallAt file.text ctx catalog mask g position kind call)

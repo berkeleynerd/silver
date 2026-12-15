@@ -1,0 +1,61 @@
+{
+  "run": "20261213T140839-00799bd79bc9",
+  "revision": "7f65cc4d1d9699cf536b3240c3fcaa0569174222",
+  "baseline": "5cd94615316ad2ce3676d47a52d16e7d4d94d0ca",
+  "changes": [
+    "scripts/check_evidence.py"
+  ],
+  "additions": [],
+  "comparison": "7f65cc4d1d9699cf536b3240c3fcaa0569174222",
+  "start": "2026-12-13T14:10:12.260424+00:00",
+  "finish": "2026-12-13T14:12:11.308909+00:00",
+  "seconds": 119.046598841,
+  "host": "linux-x86_64",
+  "lean": "4.34.1",
+  "mode": "incremental",
+  "targets": [
+    "Silver.Audit"
+  ],
+  "cpu_affinity": [
+    6,
+    7
+  ],
+  "workers": 2,
+  "threads": 2,
+  "memory_mb": 16384,
+  "phases": [
+    {
+      "phase": "build",
+      "started_at": "2026-12-13T14:10:29.596544+00:00",
+      "finished_at": "2026-12-13T14:11:21.762329+00:00",
+      "elapsed_seconds": 52.166,
+      "exit_code": 0
+    },
+    {
+      "phase": "audit",
+      "started_at": "2026-12-13T14:11:30.247859+00:00",
+      "finished_at": "2026-12-13T14:11:51.660527+00:00",
+      "elapsed_seconds": 21.413,
+      "exit_code": 0
+    }
+  ],
+  "modules": 2932,
+  "project_modules": 2932,
+  "declarations": 280676,
+  "axiom_audit": "passed",
+  "kernel_recheck": null,
+  "clean_build": false,
+  "inputs": 3044,
+  "workspace_files": 2934,
+  "artifacts": 17584,
+  "inputs_digest": "d325efc1c713f0f28035fd2f50229b5bdc76b637379eab979850856c0fa6b2b7",
+  "tools": {
+    ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d"
+  },
+  "receipts": {
+    "events.jsonl": "28cf1fcaa4cc25d833ed9a551ecf5b653343d4d178f7803e308f18ed8f7d62be",
+    "lean-evidence.json": "a13a151d9e7df4e6484bb41ddcc784128be2846fd45e70765a5331a57ce8fce6",
+    "lean-proof.log": "8a7aa2a133952e10e37f095649d81d1cf093a7e8ef4b49ef9c33d4b2a6dd8314"
+  }
+}

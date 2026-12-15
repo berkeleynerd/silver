@@ -64,9 +64,36 @@ theorem boolean_reads {calls : Calls} {s out : Frame} (read : booleanStep calls 
   all_goals try contradiction
   all_goals cases read; rfl
 
+theorem scalar_callees {calls : Calls} {s out : Frame} (read : scalarStep calls s = some out) :
+    out.result.object.frame.directCallees = PackageBindings.unionCallees s.original.directCallees
+      (scalarValue calls s).reads.directCallees := by
+  dsimp only [scalarStep] at read
+  split at read
+  · contradiction
+  · cases read; rfl
+
+theorem boolean_callees {calls : Calls} {s out : Frame} (localObject : s.localObject = true)
+    (read : booleanStep calls s = some out) :
+    out.result.object.frame.directCallees = PackageBindings.unionCallees s.original.directCallees
+      (calls.boolean s.text s.result.object.frame s.result.object.initFirst s.first s.last
+        {s.catalog with subtypes := s.result.object.frame.subtypeNames}).2.directCallees := by
+  unfold booleanStep at read
+  repeat' first | (dsimp only [Bind.bind, Option.bind] at read) | (split at read)
+  all_goals try contradiction
+  all_goals cases read; simp only [booleanFields, localObject, ↓reduceIte]
+
 theorem finish_reads {calls : Calls} {s : Frame}
     (accepted : (finish calls s).object.frame.position ≠ 0) :
     (finish calls s).reads = s.result.reads := by
+  dsimp only [finish] at accepted ⊢
+  split at accepted
+  · exact False.elim (accepted rfl)
+  · rename_i live
+    rw [ite_eq_right live]
+
+theorem finish_callees {calls : Calls} {s : Frame}
+    (accepted : (finish calls s).object.frame.position ≠ 0) :
+    (finish calls s).object.frame.directCallees = s.result.object.frame.directCallees := by
   dsimp only [finish] at accepted ⊢
   split at accepted
   · exact False.elim (accepted rfl)

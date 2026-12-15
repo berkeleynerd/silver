@@ -75,11 +75,19 @@ def allowedEquation (calls : Calls) (text : Source) (name : PackageBindings.Name
     !calls.nameIs text name.first name.after "ascii"
 
 def freshEquation (calls : Calls) (text : Source) (info : PackageBindings.Metadata)
-    (name : PackageBindings.NameSpan) : Bool :=
+    (name : PackageBindings.NameSpan) (member : Bool := false) : Bool :=
   calls.validName text name && !calls.forbidden text name.first name.after &&
-    !calls.sameName text name ⟨info.nameFirst,info.nameAfter⟩ &&
-    decide (calls.lookupExport text info name = 0) && decide (calls.lookupState text info name = 0) &&
-    (List.range info.routines.length).all (fun index => !calls.sameName text name (info.routineAt (index+1)).specName)
+    !calls.sameName text name ⟨info.nameFirst, info.nameAfter⟩ &&
+    !calls.sameName text name info.protectedObject &&
+    (member || decide (calls.lookupExport text info name = 0)) &&
+    (List.range info.states.length).all (fun index =>
+      if decide (index + 1 ≤ info.protectedStateCount) = member then
+        !calls.sameName text name (info.stateAt (index + 1)).name
+      else true) &&
+    (List.range info.routines.length).all (fun index =>
+      if decide (index + 1 ≤ info.protectedRoutineCount) = member then
+        !calls.sameName text name (info.routineAt (index + 1)).specName
+      else true)
 
 def typeEquation (calls : Calls) (text : Source) (frame : ParserState)
     (info : PackageBindings.Metadata) (position : Nat) : PackageTypeResult :=
@@ -110,8 +118,8 @@ theorem allowed_denotation (calls : Calls) (text : Source) (name : PackageBindin
   rfl
 
 theorem fresh_denotation (calls : Calls) (text : Source) (info : PackageBindings.Metadata)
-    (name : PackageBindings.NameSpan) :
-    nameFreshBody.eval calls.get ({text,info,name} : Inputs).locals = freshEquation calls text info name := by
+    (name : PackageBindings.NameSpan) (member : Bool := false) :
+    nameFreshBody.eval calls.get ({text,info,name, protectedMember := member} : Inputs).locals = freshEquation calls text info name member := by
   dsimp only [nameFreshBody, conjunction, apply2, apply3, Expr.eval, Calls.get, Inputs.locals, Locals.set,
     Native.text, Native.info, Native.name, Field.get, Index.get, freshEquation, List.foldl, List.foldr]
   simp [Nat.add_comm]

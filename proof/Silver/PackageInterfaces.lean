@@ -132,7 +132,7 @@ theorem Routine.result_scalar (routine : Routine) : routine.resultDomain.IsScala
 theorem Metadata.parameterAt_typed {info : Metadata} (typed : info.Typed) {identity : Nat}
     (positive : 0 < identity) (bounded : identity ≤ info.parameters.length) : (info.parameterAt identity).Typed := by
   have index : identity - 1 < info.parameters.length := by omega
-  rcases typed with ⟨_, _, _, _, _, _, _, _, _, _, _, parameters⟩
+  rcases typed with ⟨_, _, _, _, _, _, _, _, _, _, _, parameters, _⟩
   apply parameters
   simp only [Metadata.parameterAt, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem index, Option.getD_some]
   exact List.getElem_mem index
@@ -177,7 +177,7 @@ theorem routine_formal_index {text : Text} {info : Metadata} {identity offset : 
     0 < (info.routineAt identity).formalFirst + offset ∧
       (info.routineAt identity).formalFirst + offset ≤ info.parameters.length := by
   simp only [routineValid, Bool.and_eq_true] at valid
-  have formals := valid.1.1.1.1.2
+  have formals := valid.1.1.1.1.1.1.2
   split at formals
   · omega
   · simp only [decide_eq_true_eq] at formals

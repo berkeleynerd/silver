@@ -121,6 +121,7 @@ def scalarBody : C := .list [
           (.field .upper (.field .scalarValueBounds value.expression))))))
     (.eq (.field .scalarCount scalars) (.function .maxScalars))),
   set (.field .objectInitAfter result) (.field .scalarValueAfter value.expression),
+  .globalScalarCallees resultFrame frame value.expression,
   set (.field .objectInitialBounds result) (.field .scalarValueBounds value.expression),
   set (.field .stateScalarNames resultFrame)
     (app2 .appendScalar scalars (.scalarBindingValue first last (.field .scalarValueBounds value.expression)

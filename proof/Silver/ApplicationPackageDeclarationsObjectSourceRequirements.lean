@@ -33,9 +33,9 @@ Local and Catalog arguments. The global Integer branch omits the remaining
 arguments of Output_Profile.Read_Integer_Expression. -/
 structure Checked (profile scalarSpec : List String) : Prop where
   object : PackageObjectNative.Checked profile
-  stages : ∀ calls text frame info localObject catalog,
-    PackageObjectNative.run calls text frame info localObject catalog =
-      ((PackageObjectNative.parsed calls (PackageObjectNative.initial calls text frame info localObject catalog)).map
+  stages : ∀ calls text frame info localObject catalog protectedComponent,
+    PackageObjectNative.run calls text frame info localObject catalog protectedComponent =
+      ((PackageObjectNative.parsed calls (PackageObjectNative.initial calls text frame info localObject catalog protectedComponent)).map
         (PackageObjectNative.finish calls)).getD {}
   constraintType : Silver.Lexical.SourceBridge.recordDeclaration "scalar_constraint_result" profile = some constraintRecord
   staticType : Silver.Lexical.SourceBridge.recordDeclaration "static_boolean_result" profile = some staticRecord

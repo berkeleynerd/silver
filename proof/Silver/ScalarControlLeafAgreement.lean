@@ -64,7 +64,8 @@ theorem OutputStatement.At.successor {file ctx catalog static lengths before pay
         outputOnInvalid := before.scan.outputOnInvalid || before.scan.facts.path.invalidReachable}
       reads := PackageBindings.stateUnion before.reads (payload.reads ctx catalog).stateReads
       watchedObject := before.watchedObject || (payload.reads ctx catalog).watchedObject
-      queriesValidity := before.queriesValidity || (payload.reads ctx catalog).queriesValidity} := by
+      queriesValidity := before.queriesValidity || (payload.reads ctx catalog).queriesValidity
+      directCallees := PackageBindings.unionCallees before.directCallees (payload.reads ctx catalog).directCallees} := by
   cases source with
   | step native _ chosen _ _ operand accepted =>
     rw [(OutputStatement.finish_success accepted).2.2]

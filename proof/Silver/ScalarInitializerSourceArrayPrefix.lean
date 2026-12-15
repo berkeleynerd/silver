@@ -25,6 +25,7 @@ def ArrayReading.nextControl (file : OriginalFile) (state : Compose.ParserState)
   { state with
     position := read.following file.prefixBytes
     directUses := Compose.bindingUses state.directUses read.queriesValidity
+    directCallees := read.effects.foldl DeclarationEffects.accumulate state.directCallees
     arrayNames := { state.arrayNames with
       names := state.arrayNames.names ++ [parts.binding state]
       used := state.arrayNames.used + parts.length } }

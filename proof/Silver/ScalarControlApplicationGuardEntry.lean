@@ -18,11 +18,11 @@ structure Family {file} (p : OriginalBody file) (scope : Scope) : Prop where
   flow : ∀ names, let c := {scope.ctx with scalarNames := names}; p.sources.model [] c = c.flow
   lengths : ∀ names, let c := {scope.ctx with scalarNames := names}
     (p.sources.lengths [] c).Valid c c.flow (p.sources.bodies scope.catalog)
-  lengthSource : scope.catalog.role = .packageRoutine → ∀ names, let c := {scope.ctx with scalarNames := names}
+  lengthSource : (scope.catalog.role = .packageRoutine ∨ scope.catalog.role = .protectedAction) → ∀ names, let c := {scope.ctx with scalarNames := names}
     LengthSources file.prefixBytes c (p.sources.lengths [] c)
 
 def PriorStates (scope : Scope) (before : ApplicationScan) : Prop :=
-  scope.catalog.role = .packageRoutine → ∀ state ∈ scope.catalog.library.states, state.name.first < before.scan.position
+  (scope.catalog.role = .packageRoutine ∨ scope.catalog.role = .protectedAction) → ∀ state ∈ scope.catalog.library.states, state.name.first < before.scan.position
 
 theorem PriorStates.forward {scope before after} (prior : PriorStates scope before)
     (advanced : before.scan.position ≤ after.scan.position) : PriorStates scope after :=
@@ -78,7 +78,7 @@ theorem guard_frames {file : OriginalFile} {p : OriginalBody file} {scope : Scop
     have typed := entry.readers.readers.condition .allElements entry.started entry.bounded entry.compatible entry.path source
     let arm : Control.Arm := ⟨r, positiveScan p scope state⟩
     have yes : (positiveScan p scope state).scan.facts = r.whenTrue := by rw [positiveScan, raw]; rfl
-    have ranges (role : scope.catalog.role = .packageRoutine) (truth : Bool) :
+    have ranges (role : (scope.catalog.role = .packageRoutine ∨ scope.catalog.role = .protectedAction)) (truth : Bool) :
         Hidden file.prefixBytes scope.ctx p.layout (scope.ctx.flow (outcome r.result truth)) :=
       condition_hidden entry family.bounds role (family.lengthSource role scope.ctx.scalarNames) source typed truth
     have entered : p.Entry scope (positiveScan p scope state) := by

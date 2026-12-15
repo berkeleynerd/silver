@@ -19,6 +19,24 @@ import Silver.ScalarInitializerArrayBoundCalls
 import Silver.ScalarInitializerMainProcess
 import Silver.ScalarInitializerPackageNoCallsPrimary
 import Silver.ScalarPrecedenceUnarySource
+-- Retain the protected-operation lemmas and the earlier conditional
+-- package readers in the full audit alongside the public source endpoints.
+import Silver.ProtectedActionCalls
+import Silver.ProtectedActionSummaryDiagnostic
+import Silver.ProtectedCompletionPrefix
+import Silver.ProtectedCompletionReader
+import Silver.ProtectedComponentObjectExecution
+import Silver.ProtectedControlMaskWidth
+import Silver.ScalarExpressionFunctionPackageCompletionCandidate
+import Silver.ScalarInitializerApplicationObservations
+import Silver.ScalarInitializerApplicationUnitSource
+import Silver.ScalarInitializerPackedExpressionRows
+import Silver.ScalarInitializerPackedRoutineWalk
+import Silver.ScalarInitializerPackedSourceExecution
+import Silver.ScalarWorkerApplicationAction
+import Silver.ScalarWorkerDeclarationPacked
+import Silver.ScalarWorkerPackageCompletion
+import Silver.ScalarWorkerPackageGlobalUnits
 import Silver.AxiomAudit
 
 -- Audit every declaration in the complete project, including private and

@@ -1,5 +1,7 @@
 module
 
+public import Silver.ProtectedOperationSourceChecks
+
 public import Silver.ScalarCallPhysicalSource
 public import Silver.ScalarExpressionSourceChecks
 public import Silver.ScalarCallFunctionInputSourceChecks
@@ -32,6 +34,7 @@ theorem actualSources : Sources Silver.Source.outputBodyTokens := by
     integerLoops := integers.workers,
     arguments := {
       catalog := RoutineCatalogNative.actual_checked, head := FunctionHeadNative.actual_checked,
+      getterHead := Packages.ProtectedObjects.Resolution.GetterHead.actual_checked,
       formals := FunctionHeadNative.actual_formals_checked, input := NativeInput.actual_checked,
       step := NativeArguments.actual_step_checked, loop := NativeArguments.actual_loop_checked,
       included := by rw [shape]; exact FunctionSourceCandidate.Parts.calls_included_body

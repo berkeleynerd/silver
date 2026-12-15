@@ -13,7 +13,7 @@ set_option backward.dsimp.instances true
 No valid-name, signature or successful selection is required. -/
 theorem parameter_typed (info : PackageBindings.Metadata) (typed : info.Typed) (index : Nat) :
     (info.parameterAt index).Typed := by
-  rcases typed with ⟨_, _, _, _, _, _, _, _, _, _, _, parameters⟩
+  rcases typed with ⟨_, _, _, _, _, _, _, _, _, _, _, parameters, _⟩
   unfold PackageBindings.Metadata.parameterAt
   cases found : info.parameters[index - 1]? with
   | none =>

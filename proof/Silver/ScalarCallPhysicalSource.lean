@@ -21,6 +21,7 @@ open Silver.SourceBridge
 structure ArgumentSources (tokens : List String) : Prop where
   catalog : RoutineCatalogNative.Checked tokens
   head : FunctionHeadNative.Checked tokens
+  getterHead : Packages.ProtectedObjects.Resolution.GetterHead.Checked tokens
   formals : FunctionHeadNative.FormalsChecked tokens
   input : NativeInput.Checked tokens
   step : NativeArguments.StepChecked tokens

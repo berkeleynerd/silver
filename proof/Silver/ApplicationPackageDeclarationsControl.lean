@@ -29,15 +29,16 @@ def localDeclaration (ty : Ty) (name : String) (spelling : List String)
     (additionalNames : List String := []) (initial : Option (Expr Fn ty) := none) : Declaration Fn :=
   ⟨ty, name, spelling, false, initial, additionalNames, none⟩
 
-inductive TableKind | parameters | routines | exports
+inductive TableKind | parameters | routines | exports | states
 
 structure Backing where
   formal : Locals → Nat → PackageBindings.Formal
   routine : Locals → Nat → PackageBindings.Routine
   exportItem : Locals → Nat → PackageBindings.ExportDeclaration
+  state : Locals → Nat → PackageBindings.StateDeclaration
 
 def TableKind.count : TableKind → Field .metadata .number
-  | .parameters => .parameterCount | .routines => .routineCount | .exports => .exportCount
+  | .parameters => .parameterCount | .routines => .routineCount | .exports => .exportCount | .states => .stateCount
 
 def TableKind.resize (kind : TableKind) (backing : Backing) (locals : Locals)
     (info : PackageBindings.Metadata) (count : Nat) : PackageBindings.Metadata :=
@@ -45,6 +46,7 @@ def TableKind.resize (kind : TableKind) (backing : Backing) (locals : Locals)
   | .parameters => {info with parameters := Storage.resize info.parameters (backing.formal locals) count}
   | .routines => {info with routines := Storage.resize info.routines (backing.routine locals) count}
   | .exports => {info with exports := Storage.resize info.exports (backing.exportItem locals) count}
+  | .states => {info with states := Storage.resize info.states (backing.state locals) count}
 
 /-- The loop-entry invariants retain original unit spans and formal-table
 bounds. Annotations affect native verification, not executable state. -/

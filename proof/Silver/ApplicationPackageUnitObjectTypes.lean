@@ -202,4 +202,57 @@ theorem object_state_typed (reader : BooleanElaboration.Native.Reader) {text : S
   · exact Nat.le_trans cursors.1 (Nat.add_le_add_right valid.2 1)
   · exact Nat.le_trans cursors.2 (Nat.add_le_add_right valid.2 1)
 
+
+/-- The shared typed suffix supplies every native state-row field bound for
+arbitrary accepted entry seeds and either object mode. -/
+theorem objectTyped_state_typed (reader : BooleanElaboration.Native.Reader) {text : Source}
+    (valid : ValidText text) (original : ParserState) (info : Metadata)
+    (capacity : info.exports.length ≤ maxExports) (first last colon constant : Nat)
+    (localObject : Bool) (seed : ObjectResult) (name : seed.name = ⟨first,last⟩)
+    (span : ValidName text first last)
+    (framed : seed.frame.position ≠ 0 → ReaderFrame text seed.frame)
+    (colonBound : ValidCursor text colon) (constantBound : ValidCursor text constant)
+    (present : (objectTyped (modelObjectCalls reader) text original info first last colon constant localObject seed).frame.position ≠ 0) :
+    (stateDeclaration
+      (objectTyped (modelObjectCalls reader) text original info first last colon constant localObject seed)).Typed := by
+  let out := objectTyped (modelObjectCalls reader) text original info first last colon constant localObject seed
+  let position := if decide (constant = 0) then colon else constant
+  let mark := packageTypeAt text seed.frame info position
+  let range := if mark.kind = .integer then scalarConstraintAt text mark.after seed.frame.scalarNames mark.bounds
+    else ⟨mark.after, mark.bounds⟩
+  have header := objectTyped_header_calls reader text original info first last colon constant localObject seed
+    framed colonBound constantBound present
+  change ValidCursor text position ∧ mark.after ≠ 0 ∧ ValidCursor text mark.after ∧ range.after ≠ 0 ∧
+    out.mark = {mark with bounds := range.bounds} ∧ _ at header
+  have baseLive : seed.frame.position ≠ 0 := by
+    intro zero
+    apply present
+    dsimp only [objectTyped]
+    rw [ite_eq_left (by simpa only [decide_eq_true_eq] using zero)]
+    rfl
+  have domain := (package_type_domain text seed.frame info position (framed baseLive) header.1).resolve_left header.2.1
+  have bound : range.bounds.Bounded := by
+    dsimp only [range]
+    split
+    · exact scalarConstraintAt_bounded_all text mark.after seed.frame.scalarNames domain.cursor domain.bounded
+    · exact domain.bounded
+  have rows := objectTyped_rows reader text original info first last colon constant localObject seed name present
+  have cursors := objectTyped_initializer_bounds reader text original info first last colon constant localObject seed present
+  refine ⟨?_, ?_, ?_, initial_typed reader text original info first last colon constant localObject seed
+    framed colonBound constantBound present, ?_, ?_, ?_⟩
+  · change out.name.Typed
+    rw [rows.nameEq]
+    exact MetadataTypes.span valid _ span
+  · change out.mark.name.Typed
+    rw [header.2.2.2.2.1]
+    exact MetadataTypes.type_name valid seed.frame info position
+  · change out.mark.bounds.Bounded
+    rw [header.2.2.2.2.1]
+    exact bound
+  · change out.mark.identity ≤ _
+    rw [header.2.2.2.2.1]
+    exact type_identity text seed.frame info capacity position
+  · exact Nat.le_trans cursors.1 (Nat.add_le_add_right valid.2 1)
+  · exact Nat.le_trans cursors.2 (Nat.add_le_add_right valid.2 1)
+
 end Silver.ApplicationPackageBodies

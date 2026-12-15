@@ -30,9 +30,12 @@ def bodyRejected : Expr Fn .truth :=
     (.not (.app (.app (.function .stateValid) sourceText) exports))
 
 def resultRejected : Expr Fn .truth :=
-  .orElse (.orElse (.orElse (.orElse
+  .orElse (.orElse (.orElse (.orElse (.orElse
       (.not (.field .analysisAccepted result))
       (.unitMapNe (.field .infoUnits (.field .analysisPackageInfo result)) (.field .bundleUnits sourceBundle)))
+      (.group (.andThen
+        (.nameNe (.field .protectedObject (.field .analysisPackageInfo result)) (.function .noName))
+        (.not (.app (.app (.function .hasMainDeclaration) sourceText) (.field .analysisPackageInfo result))))))
       (.not (.app (.app (.function .completeMetadata) sourceText) (.field .analysisPackageInfo result))))
       (.not (.app (.app (.function .functionsValid) sourceText) (.field .analysisMainFunctions result))))
       (.not (.app (.app (.function .proceduresValid) sourceText) (.field .analysisMainProcedures result)))
@@ -84,6 +87,8 @@ def modelFunctions (calls : ApplicationAdmission.Calls) : ApplicationNative.Call
   | _, .unitSource => ApplicationUnits.Bundle.unitSource
   | _, .prefix => ApplicationUnits.Bundle.prefix
   | _, .stateValid => calls.stateValid
+  | _, .noName => {}
+  | _, .hasMainDeclaration => fun text info => PackageBindings.hasMainDeclaration ⟨1, text⟩ info
   | _, .completeMetadata => fun text info => PackageBindings.completeMetadata ⟨1, text⟩ info
   | _, .functionsValid => fun text functions => decide (FunctionBindings.ValidMetadata text functions)
   | _, .proceduresValid => fun text procedures => decide (ProcedureBindings.ValidMetadata text procedures)

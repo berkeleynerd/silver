@@ -19,6 +19,8 @@ structure ApplicationScan where
   writes : PackageBindings.StateSet := PackageBindings.emptyStateSet
   watchedObject : Bool := false
   queriesValidity : Bool := false
+  directCallees : PackageBindings.RoutineSet := PackageBindings.emptyRoutineSet
+  acquiresProtected : Bool := false
   deriving DecidableEq, Repr
 
 /-- The native Completed_Effects reads the complete declaration scan. The
@@ -47,7 +49,8 @@ def invalidApplication (value : ApplicationScan) : ApplicationScan :=
     reads := PackageBindings.emptyStateSet
     writes := PackageBindings.emptyStateSet
     watchedObject := false
-    queriesValidity := false}
+    queriesValidity := false
+    directCallees := PackageBindings.emptyRoutineSet}
 
 structure PackageActual where
   first : Nat := 0

@@ -1,0 +1,23 @@
+Lean phase build started at 2026-12-12T06:30:52.038944+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=2 -K silverMemoryMb=8192 build +Silver.PredicateRawBody +Silver.PredicateProcedureCallGhostSource +Silver.PredicateBodyWrappers +Silver.PredicateAdapter +Silver.AxiomAudit
+✔ [253/259] Built Silver.PredicateRawBody (904ms)
+✖ [254/259] Building Silver.PredicateProcedureCallGhostSource (1.7s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j2 -M8192 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/Silver/PredicateProcedureCallGhostSource.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/PredicateProcedureCallGhostSource.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/PredicateProcedureCallGhostSource.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/PredicateProcedureCallGhostSource.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/PredicateProcedureCallGhostSource.setup.json --json
+error: Silver/PredicateProcedureCallGhostSource.lean:63:28: Application type mismatch: The argument
+  bits ⟨i, bound⟩ (List.mem_finRange ⟨i, bound⟩)
+has type
+  Vector.get left ⟨i, bound⟩ = Vector.get right ⟨i, bound⟩
+but is expected to have type
+  decide (left[i] = right[i]) = true
+in the application
+  of_decide_eq_true (bits ⟨i, bound⟩ (List.mem_finRange ⟨i, bound⟩))
+✔ [255/259] Built Silver.PredicateBodyWrappers (1.7s)
+✔ [256/259] Built Silver.PredicateBodyExpressions (2.2s)
+✔ [257/259] Built Silver.PredicateBodyEquations (4.0s)
+✔ [258/259] Built Silver.PredicateBodyCorrespondence (2.3s)
+✔ [259/259] Built Silver.PredicateAdapter (8.2s)
+Some required targets logged failures:
+- Silver.PredicateProcedureCallGhostSource
+error: build failed
+
+Lean phase build finished at 2026-12-12T06:31:15.528654+00:00; elapsed 23.490s; exit 1

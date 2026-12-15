@@ -12,7 +12,8 @@ theorem loop_coverage {file} {s : Loop.Site file} {r header frame prior}
     (env : FootprintFrame s.ctx s.catalog frame prior)
     (source : Loop.Checks s header r) (selected : Loop.Selected s header r) :
     MaskCoverage s.catalog.library (masks s.before) ⟨header.reads frame prior, []⟩ (masks (s.enter r)) := by
-  have entered : masks (s.enter r) = ⟨Loop.reads s header, s.before.writes⟩ := congrArg masks source.input
+  have entered : masks (s.enter r) =
+      ⟨Loop.reads s header, s.before.writes, (Loop.readEffect s header).directCallees⟩ := congrArg masks source.input
   rw [entered]
   cases selected with
   | array _ allowed => simp [loopArrayAllowed, env.closed.pure] at allowed

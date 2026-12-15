@@ -126,7 +126,7 @@ theorem subtype (reader : BooleanElaboration.Native.Reader) {text : Source} (val
       have allowed : packageNameFresh text state.info ⟨item.first,item.after⟩ = true :=
         Bool.of_not_eq_false (fun failed => fresh (by simp only [failed, Bool.not_false]))
       have named : PackageBindings.validName (metadataText text) ⟨item.first,item.after⟩ = true := by
-        simp only [packageNameFresh, Bool.and_eq_true, and_assoc] at allowed
+        simp only [packageNameFresh, scopedNameFresh, Bool.and_eq_true, and_assoc] at allowed
         exact allowed.1
       apply append reader text state typed.1 room next frame.typed
       exact ⟨MetadataTypes.span valid _ (ApplicationPackageNames.Native.validName_domain named).2,

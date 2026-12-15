@@ -1,6 +1,7 @@
 module
 
 public import Silver.ScalarWorkerApplicationArms
+public import Silver.ScalarWorkerApplicationBasic
 
 @[expose] public section
 
@@ -8,6 +9,10 @@ namespace Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.Applica
 open Compose Predicate Occurrence Occurrence.Mixed ConditionNative ConditionNative.Reached ControlNative
 open ApplicationPackages ApplicationPackageBodies ControlNative.Application
 open ControlNative.Ordinary (OriginalBody)
+
+/- Retained agreement for the earlier fallback-only semantic scanner. This
+is not the current Application_Basic implementation or its public caller. -/
+namespace Fallback
 
 def statement {file} (w : PhysicalWorkers) (p : OriginalBody file) (child : ControlNative.Application.Tail) (scope : Ordinary.Scope)
     (before : ApplicationScan) : ApplicationScan :=
@@ -129,11 +134,7 @@ private theorem read_equal_step {file : OriginalFile} (lib : PhysicalLibrary) (p
       exact congrArg (fun raw : ApplicationScan => {raw with allowProcedureCalls := before.allowProcedureCalls}) leaf
     | loop => exact loop_output lib lengths s (fun r frame => tails frame (p.innerScope scope before r))
     | conditional =>
-      have opened : Keyword.conditional.after scope before ≠ 0 := by
-        intro absent
-        simp only [select, absent, ne_eq, not_true_eq_false, ite_false] at choice
-        split at choice <;> try contradiction
-        split at choice <;> contradiction
+      have opened : Keyword.conditional.after scope before ≠ 0 := selected_conditional_open choice
       exact conditional_equal lib lengths s (tails p.layout scope) opened
 
 /-- Every source-selected guard, basic statement, counted header and child
@@ -145,5 +146,53 @@ theorem read_equal {file : OriginalFile} (lib : PhysicalLibrary) (p : OriginalBo
   intro machine child smaller grammar ready
   exact read_equal lib machine child grammar ready
 termination_by site.weight file
+
+end Fallback
+
+/-- The actual application statement invokes the full getter/procedure/basic
+wrapper. Every recursive child below uses this same statement definition. -/
+def statement {file} (w : PhysicalWorkers) (p : OriginalBody file) (child : ControlNative.Application.Tail)
+    (scope : Ordinary.Scope) (before : ApplicationScan) : ApplicationScan :=
+  match select scope before with
+  | .invalid => Basic.invalid before
+  | .conditional => conditional w p child scope before
+  | .loop => loopStatement w (p.native scope) .application (p.loopSite scope before) (loopCalls child scope)
+  | .basic => applicationBasicRead w (p.site scope before)
+
+def transition {file} (w : PhysicalWorkers) (p : OriginalBody file) (sub : Invocation → ApplicationScan)
+    (site : Invocation) : ApplicationScan :=
+  match site.routine with
+  | .statement => statement w p (tailOf sub) site.scope site.before
+  | .tail stop required => tail (stepOf sub) site.scope site.before stop required
+
+noncomputable def ranked {file : OriginalFile} (w : PhysicalWorkers) (root : Predicate.Native.Context)
+    (sources : ArrayWriteNative.Sources file) (site : Invocation) : ApplicationScan :=
+  transition w ⟨root, sources, localLayout⟩ (fun child =>
+    if child.weight file < site.weight file then ranked w root sources child else Basic.invalid child.before) site
+termination_by site.weight file
+
+noncomputable def read {file} (w : PhysicalWorkers) (p : OriginalBody file) (site : Invocation) : ApplicationScan :=
+  ranked w p.root p.sources site
+
+theorem read_eq {file} (w : PhysicalWorkers) (p : OriginalBody file) (site : Invocation) :
+    read w p site = transition w p (below file site (read w p)) site := by
+  unfold read
+  rw [ranked]
+  cases site with
+  | mk routine scope before => cases routine <;> rfl
+
+/-- The selected public caller agrees with the complete original wrapper on
+the same native entry domain, independently of whether that wrapper accepts. -/
+theorem statement_basic {file} (lib : PhysicalLibrary) (p : OriginalBody file)
+    (child : ControlNative.Application.Tail) (scope : Ordinary.Scope) (before : ApplicationScan)
+    (lengths : Ordinary.PhysicalLengths p) (entry : PhysicalEntry lib.toPhysicalWorkers p scope before)
+    (selected : select scope before = .basic) :
+    statement lib.toPhysicalWorkers p child scope before =
+      Packages.ProtectedObjects.ApplicationBasic.read (p.site scope before) := by
+  rw [statement, selected]
+  have model := entry.entry.scalarFlow
+  rw [← entry.entry.model] at model
+  exact application_basic_from_frame (p.site scope before) entry.workers model (lengths _)
+    entry.entry.started entry.entry.bounded
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.ApplicationScanReader

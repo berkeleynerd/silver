@@ -84,7 +84,7 @@ private theorem parsed_end {file : OriginalFile} {reader cells s out}
       exact operand_end within (position ▸ live)
   · let v := booleanValue c s
     have position : v.1 = ((CatalogOperands.calls file ctx cat ⟨0, 0⟩ facts cells).boolean s.result.object.initFirst).1.after := by
-      simp only [v, booleanValue, localObject, ↓reduceIte, c, PackagePhysical.calls, CatalogOperands.condition,
+      simp only [v, booleanValue, booleanFields, localObject, ↓reduceIte, c, PackagePhysical.calls, CatalogOperands.condition,
         selected, ctx, facts, cat]
     simp only [booleanStep, localObject, Bool.not_true, Bool.false_eq_true, ↓reduceIte] at parsed
     split at parsed

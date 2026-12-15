@@ -3,6 +3,7 @@ module
 public import Silver.ScalarWorkerPackageGlobalObjects
 public import Silver.ScalarWorkerPackageGlobalScope
 public import Silver.ScalarInitializerStaticBooleanReaders
+public import Silver.StaticBooleanActualSource
 
 @[expose] public section
 noncomputable section

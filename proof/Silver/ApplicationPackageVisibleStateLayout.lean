@@ -60,7 +60,7 @@ theorem StateDeclarations.after_state {reader : BooleanElaboration.Native.Reader
     {text : Source} {frame : ParserState} {info : PackageBindings.Metadata} {out : ObjectResult}
     (prior : StateDeclarations text info.states) (source : StateFrame info.states frame)
     (parsed : objectStep (modelObjectCalls reader) text frame info false = out)
-    (present : out.frame.position ≠ 0) :
+    (present : out.frame.position ≠ 0) (ordinaryStates : info.protectedStateCount = 0) :
     StateDeclarations text (info.states ++ [stateDeclaration out]) := by
   have positions := parsed ▸ objectStep_positions reader text frame info false (parsed ▸ present)
   have valid := objectStep_rows reader text frame info false (parsed ▸ present)
@@ -84,29 +84,38 @@ theorem StateDeclarations.after_state {reader : BooleanElaboration.Native.Reader
     cases List.mem_singleton.mp fresh
     obtain ⟨offset, offsetBound, atOffset⟩ := List.mem_iff_getElem.mp member
     have guards := (objectStep_name_guards (parsed ▸ present)).1
-    simp only [ApplicationPackageNames.packageNameFresh, Bool.and_eq_true,
-      decide_eq_true_eq] at guards
-    have noName := metadataLookup_zero_apart guards.1.2
-      (by omega : 0 < offset + 1) (by omega)
+    simp only [ApplicationPackageNames.packageNameFresh, ApplicationPackageNames.scopedNameFresh,
+      Bool.and_eq_true] at guards
+    have noName := List.all_eq_true.mp guards.1.2 offset (List.mem_range.mpr offsetBound)
+    have ordinaryIndex : decide (offset + 1 ≤ info.protectedStateCount) = false := by simp [ordinaryStates]
+    simp only [ordinaryIndex, ite_true, Bool.not_eq_true'] at noName
     have oldAt : info.stateAt (offset + 1) = old := by
       simp only [PackageBindings.Metadata.stateAt, Nat.add_sub_cancel,
         List.getD_eq_getElem?_getD, List.getElem?_eq_getElem offsetBound, Option.getD_some, atOffset]
     have current : (objectName text frame) = out.name := by
       exact (parsed ▸ valid.2.nameEq).symm
-    change PackageBindings.sameName _ (info.stateAt (offset + 1)).name _ = false at noName
     rw [oldAt, current] at noName
-    simp only [PackageBindings.sameName, prior.names old member, named, Bool.true_and] at noName
-    simpa only [ApplicationPackageNames.metadataText, stateDeclaration] using noName
+    have oldNamed := prior.names old member
+    simp only [PackageBindings.sameName, ApplicationPackageNames.metadataText] at noName
+    simp only [ApplicationPackageNames.metadataText] at named oldNamed
+    simp only [named, oldNamed, Bool.true_and] at noName
+    change Named.equalName text old.name.first old.name.after out.name.first out.name.after = false
+    apply Bool.eq_false_iff.mpr
+    intro same
+    rw [equalName_symm same] at noName
+    contradiction
 
-/-- Strict source progression and each successful Object name guard supply
-state identity uniqueness and name validity at the actual declaration prefix. -/
+/-- The ordinary specification starts with no protected state rows. Its actual
+Object history retains that scope, so each successful name guard supplies
+global spelling uniqueness as well as declaration identity and validity. -/
 theorem stateHistory_declarations {reader : BooleanElaboration.Native.Reader} {calls : UnitCalls}
     {text : Source} {before after : UnitState} {rows : List StateObject}
     (history : StateObjects calls text before rows after)
     (original : ∀ row ∈ rows, calls.objectAt text row.before.globals row.before.info false =
       objectStep (modelObjectCalls reader) text row.before.globals row.before.info false)
     (initial : StateFrame before.info.states before.globals)
-    (declarations : StateDeclarations text before.info.states) :
+    (declarations : StateDeclarations text before.info.states)
+    (ordinaryStates : before.info.protectedStateCount = 0) :
     StateDeclarations text after.info.states := by
   induction history with
   | finished => exact declarations
@@ -114,7 +123,8 @@ theorem stateHistory_declarations {reader : BooleanElaboration.Native.Reader} {c
     have object := ((original row List.mem_cons_self).symm.trans parsed)
     have present : row.object.frame.position ≠ 0 := by omega
     exact ih (fun seen member => original seen (List.mem_cons_of_mem _ member))
-      (initial.after_state object present writable) (declarations.after_state initial object present)
+      (initial.after_state object present writable) (declarations.after_state initial object present ordinaryStates)
+      ordinaryStates
 
 theorem StateDeclarations.identity {text : Source} {info : PackageBindings.Metadata}
     (source : StateDeclarations text info.states) {left right : Nat}

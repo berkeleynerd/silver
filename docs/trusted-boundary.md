@@ -45,7 +45,7 @@ that a configured pathname selects the intended executable.
 | SPARKlib shipped with the selected GNATprove release | Sound ghost-container contracts and GNATprove's mathematical interpretation of unbounded integers and sequences | The report-projection model uses these only as Static ghost observations. The reviewed source-only project selects the pinned installation and keeps build objects under the native host's artifact directory. This is part of the GNATprove trust boundary, not new Silver-owned runtime code or a claim that Silver re-proves the vendor library. |
 | Alire 2.1.1 and its release index | Dependency resolution, deployment, environment setup, and integrity of published packages | Pinned Alire archive SHA256 values, checked tool version families and origin hashes, host-specific settings/cache/toolchains. |
 | OS, libc, and runtime services | Filesystem and process semantics, private workspace creation, resource allocation, command-line ABI, and exception behavior | Explicit imports and observed I/O contracts below. Stable files, sufficient resources, and functioning services are premises. Ordinary Ada I/O exceptions are not proved impossible. |
-| Shell and inherited environment | `/bin/sh` interpretation behind `system` for proof/build tools, native utility discovery, dynamic loading, and SDK selection | Setup quotes fixed paths; the driver appends only a checked workspace suffix. Application arguments use direct runtime spawning. Alire/GPR overrides listed below are removed. Other state, including `PATH`, loader settings and macOS developer/SDK settings, remains trusted. |
+| Shell and inherited environment | `/bin/sh` interpretation behind `system` for proof and build tools and the protected work-order absence check, native utility discovery, dynamic loading and SDK selection | For tool commands, setup quotes fixed paths and the driver appends a checked workspace suffix. After an open failure, [`Read_Model`](#library-level-protected-object-boundary) quotes the work-order path with `Shell_Argument` and uses `C_System` to check both absence and lack of a symbolic link. Application arguments use direct runtime spawning. Alire/GPR overrides listed below are removed. Other state, including `PATH`, loader settings and macOS developer/SDK settings, remains trusted. |
 | Python setup and generated `Silver_Build`/`Silver_Image_Config` | Correct installation anchoring, byte encoding, shell quoting, external command prefix and original Image support-tool selection | Generated declarations are included in SPARK verification and evidence hashes. Bootstrap and provenance check the private Image overlay and original vendor binding. External-tool selection is reviewed configuration, not a proved property of those tools. Python is not a runtime Silver dispatcher. |
 | Python evidence and replay scripts | Honest collection, comparison, and reporting of inputs, tools, diagnostics and artifacts | Tests and content-bound results detect stale/mismatched evidence; detailed Lean provenance is optional. Scripts are trusted for evidence reporting; hashes do not authenticate against an actor who can rewrite both evidence and manifests. |
 | Lean 4.34.1 kernel, local object cache and source embedding | Kernel checking, correctly built imported objects, source literals, and Lean's standard logical foundations | Handwritten authoritative bindings, candidate reconstruction checks, source dependencies and fresh actual-import/axiom audit. Separate `leanchecker` replay is optional for investigations and explicit audits. No project-specific axioms or unfinished proofs are permitted. |
@@ -91,8 +91,10 @@ comments and punctuation preserve the ordinary ASCII literal. This restriction
 keeps the pinned frontend premise consistent with the admitted bytes.
 
 The recorded Linux report-capacity checks used an 8 MiB process stack. `compile`
-and `run` use a 256 MiB library-level buffer for retained audit data. Their
-one-based report slices take the auditor's direct path without a report-sized stack copy. The
+and `run` reuse a 256 MiB library-level buffer for retained Main and package
+audit data. The four runtime reports reuse a separate 262,144-byte local
+buffer. The driver's one-based application report slices take the auditor's
+direct path without a report-sized stack copy. The
 generic non-one-based path retains a rebasing copy in a separate frame; the
 driver does not use it. See the [capacity repair](report-capacity.md) and
 [fixed-array envelope](fixed-integer-arrays-report-capacity.md) and the
@@ -146,10 +148,8 @@ sources with 2,001, 1,993 and 1,765 nested condition parentheses. All fail with
 all pass at 16,384 KiB. Their 4,097-byte companions remain rejected as outside
 the source limit. Object-code inspection and direct debugger stack-pointer
 measurements identify 6,416 bytes per nested group along this route. These
-measurements establish the cause and a sufficient setting for these cases,
-not an all-route or cross-platform stack bound. The setup instructions now use
-16 MiB for Linux ARM64; the existing sufficient-stack
-premise and unchanged source membership remain in force.
+measurements establish the cause and a sufficient setting for these cases
+on that build. The Linux ARM64 setup instructions used 16 MiB at that checkpoint.
 
 The [2026-11-21 named-array observations](evidence/named-array-parameters-410-20261121/stack/README.md)
 measure the new Linux x86_64 metadata layout: `Body_Context` grows from 38,900
@@ -160,10 +160,21 @@ record tracks the separate managed full-route follow-up and the November 22
 external review's callable-body measurements. Counted loops in a function and
 procedure need 13,436 and 13,564 KiB respectively in that review's 64 KiB-resolution
 admission measurements; a formal-array Range nest needs 12,349 KiB. All fit the
-16 MiB setting. Setup guidance retains 16 MiB for both Linux architectures, but
-the named-array layout and callable cases have not been measured on ARM64.
-Record sizes and passing inputs do not establish a universal stack bound;
-source membership is unchanged.
+16 MiB setting on that build. The named-array layout and callable measurements
+are specific to x86_64.
+
+On December 13, Linux x86_64 measurements found that a 4,096-byte protected
+action with 211 nested conditionals and its truncated counterpart with
+360 unclosed conditionals each exhausted a 16 MiB stack. The existing
+named-array regression's counted-loop procedure also exhausted 16 MiB when
+the compiler reread its source after admission. Before the Boolean reader
+repair, deeply grouped static Boolean expressions exhausted 64 MiB. The
+non-inlined Boolean atom helper builds the large parser context outside the
+recursive primary reader. Focused controls at 64 MiB exercised these routes
+on the repaired compiler, including normal rejection of malformed inputs.
+The setup guidance uses `ulimit -S -s 65536` on Linux. The December
+measurements cover specific x86_64 inputs and builds. A universal stack bound
+remains unproved. [December stack evidence](evidence/protected-objects-508-20261211/stack/README.md)
 
 Per-level environment-copy redesign remains deferred with #119.
 The external
@@ -433,6 +444,113 @@ malformed-prefix capacity theorem or all-route primary-stack bound. Sufficient
 stack and memory remain environmental premises; deferred capacity work stays
 deferred.
 
+## Library-level protected object boundary
+
+For the #417 package form, the environment task is the only caller. Ordinary
+package wrappers execute at its priority. The compiler owns the configuration
+file containing `Profile (Ravenscar)` and
+`Partition_Elaboration_Policy (Sequential)`. The generated project names it
+in `Builder.Global_Configuration_Pragmas` for proof and build. The driver checks
+the exact configuration, author units and selected runtime bytes at the tool
+boundaries. It writes the project once and passes the same path to both
+tools. The [workspace premise](../proof/Silver/ProtectedToolNative.lean)
+requires those project bytes to remain stable through both invocations.
+The driver does not reread the project after either tool.
+[Compiler driver](../src/silver.adb) · [Protected-object rules](protected-objects.md)
+
+The target runtime supplies library elaboration, protected-call exclusion,
+visibility of completed updates to later calls, and Ada scalar parameter
+passing. On the pinned Linux target the default task priority is 48 and the
+default protected ceiling is 97. The unprivileged producer runs used
+`SCHED_OTHER`. Safety depends on mutual exclusion and the static ceiling
+inequality. Fairness, dispatch latency and hard deadlines require further
+runtime guarantees. [Runtime observations](evidence/ravenscar-feasibility-421-20261122/README.md)
+
+The [packed endpoint](../proof/Silver/ProtectedCurrentSourceSafety.lean)
+assumes the physical worker execution and return contracts described in
+[assurance](assurance.md#library-level-protected-scalar-object). The
+[tool contract](../proof/Silver/ProtectedToolPipeline.lean) assumes front-end
+acceptance for every admitted reading, completion and fidelity of generation,
+legitimate eliminations, completion of the checked bounded proof and fixed
+library proof, native build and preservation and realization of observable
+results. Lean's source proofs do not depend on the producer omitting a check.
+The model of the driver reaches the publication stage. The actual file
+publication and the binary implementation of locking remain outside this
+trace.
+
+The external producer is responsible for authentic output for the selected
+job. The [ALI format](../proof/Silver/ProtectedAliFormat.lean) describes
+the phase-one and final streams, the two units' identities, owner inventory,
+resolved external spellings, direct targets and locking representatives.
+Each expected owner has exactly one direct-call row, with targets from
+the Silver symbol inventory. Each caller retaining a direct protected
+target has a locking representative. The reader checks both conditions.
+Each unit's two ALI copies must agree byte for byte. Bytes are nonzero
+ASCII (1–127), except in the ignored tail of an absolute dependency row.
+After the leading slash of an unquoted or quoted absolute path in field
+two of a `D` row, bytes 128–255 are also permitted until the line feed.
+Such a row cannot select the package specification. The
+[installation checks](evidence/protected-objects-508-20261211/integration-review/utf8-roots-538.md)
+include a quoted path with a space before the UTF-8 bytes. Both units must name
+the same FSF `16.1.<patch>` release. The release word fits in 4,112 bytes
+and the patch is a nonempty ASCII decimal numeral with no leading zero
+except for `0`. The independent Python audit also compares the SARIF
+release. [Header proof](../proof/Silver/ProtectedAliHeader.lean) ·
+[Version controls](../tests/test_protected_reports.py)
+The producer must identify retained original sites, including the caller
+of each runtime operation. It may eliminate calls. A retained locking row
+must name an original acquisition site even when the direct row no longer
+lists that target. The [source-site proof](../proof/Silver/ProtectedReportSites.lean)
+derives the corresponding masks from the physical reading. For a retained
+getter in a statement block the producer identifies an operation in the
+[site list](../proof/Silver/ProtectedEdgeFlags.lean) chosen from the block's
+source traversal. The traversal fixes the original readers. The proof uses
+membership in that list and does not establish uniqueness of every possible
+list. Silver derives the acquisition bit and
+[name buffer bounds](../proof/Silver/ProtectedAliWidths.lean) internally.
+The external names must have distinct spellings.
+
+For calls to closed Main-local routines, the [native ALI reader](../src/silver_protected_report_evidence.adb)
+and [Python auditor](../scripts/check_evidence.py) check the scope,
+kind and declaration order of the target. They rely on genuine producer
+output for the presence of each such call in the caller's body. For
+example, those checks alone allow a fabricated row from Main to an
+unused local. A closed local cannot call into the package or acquire
+the protected object. Calls to the runtime have a separate check against
+the direct operations of the actual owner.
+[Independent review](evidence/protected-objects-508-20261211/integration-review/lead-review-repairs-511.md)
+
+The [work-order assumption](../proof/Silver/ProtectedWhyOrder.lean) describes
+the supported typed Why document, spelling, layout, label locations and
+at most one Main ceiling obligation. The [header matcher](../proof/Silver/ProtectedWhyLayout.lean)
+retains a new opening bracket on mismatch and otherwise resets. Its
+correspondence depends on the producer's typed layout. Its guarantee
+does not extend to arbitrary nested JSON. The ceiling occurrence must agree with
+reachability of a lock in the exported groups. The report projection assumes
+faithful entity, file and ceiling rows. File opens, reads and closes must
+succeed in the stable private workspace, including the directory and file
+path bounds. A genuinely absent zero-obligation work order is permitted.
+After a failed open, the native reader shell-quotes the path and calls
+`C_System`. Only a zero status from the conjunction of the shell tests
+for a nonexistent path and for the absence of a symbolic link confirms
+absence. An unreadable file or dangling link fails this check. The shell,
+filesystem and private directory must provide reliable, stable observations.
+
+Silver owns receipt extraction, checksum comparison, the retained direct
+call and lock check, work-order decoding and agreement with source effects.
+The [source comparison](../proof/Silver/ProtectedAssessmentSource.lean)
+reconstructs both readers using the same typed operations that evaluate
+their byte and word transitions, file selection and checks. The
+[Main gate](../proof/Silver/ProtectedDriverGate.lean) shares its operand
+selectors, receipt destination and report guards with the driver rendering.
+The interpretation of individual native operations, source-bound
+expressions, fixed declarations and SPARK contracts still needs review.
+The proof takes the raw report policy as a separate response and covers
+the successful receipt projection on the supported producer layout. It does not classify every possible damaged file or
+establish that the remaining native gates accepted a particular invocation.
+Those claims require the native policy, its SPARK checks and the relevant
+real-tool and corruption controls.
+
 ## Compiler implementation and runtime imports
 
 All Silver-owned executable implementation is in the SPARK bodies under `src/`:
@@ -457,7 +575,7 @@ entry points; none has a Silver-owned implementation body.
 | `C_Put` | `fputc` | Write a byte |
 | `C_Error` | `ferror` | Distinguish EOF from a read error |
 | `C_Close` | `fclose` | Close a stream and detect close/write errors |
-| `C_System` | `system` | Invoke the configured proof/build tools |
+| `C_System` | `system` | Invoke the configured proof/build tools and check absence of the protected Main work order using shell `test` |
 | `C_Mkdir` | `mkdir` | Create the `.silver` and native host parent directories |
 | `C_Mkdtemp` | `mkdtemp` | Atomically create a unique private workspace |
 
@@ -1047,14 +1165,18 @@ statement and case-sensitive string; other Annotate pragmas and all existing
 assumption, suppression and check-policy exclusions remain rejected. This
 compiler-owned proof annotation does not change Silver application pragma rules.
 
-The logical proof configuration is explicit: full flow/proof, all reports,
-warnings/checks as errors, level 2, bundled `cvc5,z3,altergo`, and a 60-second
-per-prover timeout. Worker count is configurable and defaults to all detected cores.
-GNATprove's native filesystem solver cache is host-local and keyed by the Alire
-lock. Native tool caching, including correct matching of proof tasks and results,
-remains part of the trusted GNATprove dependency. Managed warm sessions and
-caches are intended for the fixed logical configuration; arbitrary exploratory
-commands use separate output and cache paths.
+Compiler verification uses full flow/proof, all reports, warnings/checks as
+errors, level 2 and bundled `cvc5,z3,altergo`. The per-prover settings are
+`--timeout=60 --memlimit=4000`. Linux enforces the 4,000 MiB address-space
+limit. Worker count is configurable and defaults to the available managed
+allocation.
+The normal full and incremental compiler runs select a host-local solver
+cache by the complete proof options and the Alire lock. A budget change
+therefore selects a separate directory even when the solver wrapper would
+reuse a cached resource failure. Focused runs already isolate the cache
+under their proof options. GNATprove remains responsible for matching proof
+tasks and results within each directory. Exploratory commands use separate
+output and cache paths.
 
 `dev.py prove --full` forces unit analysis and removes old report outputs before
 the run, while retaining solver/session caches. Only scheduling, the managed
@@ -1102,7 +1224,12 @@ Earlier evidence remains in [greeting.md](greeting.md), [command-line.md](comman
 [command-line-review-repairs.md](command-line-review-repairs.md).
 
 The complete compiler audit also classifies the exact `array-initialization`
-information warning in `silver_output_profile.adb`. The pinned
+information warning in `silver_output_profile.adb` and
+`silver_protected_report_evidence.adb`, each in its own report. In the
+[protected reader](../src/silver_protected_report_evidence.adb),
+`Reaches_Singleton` initializes the entire `May_Lock` table to `False`
+before updating the prefix in declaration order. The loop invariant checks
+the result for each visited routine. The pinned
 [flow-limitations documentation](../references/spark/16.1/docs/ug/en/source/flow_limitations.rst)
 and [producer assessment](reviews/review-scalar-guard-array-initialization-advisory-20261026.md)
 establish that failed heuristic recognition withholds an initialization fact;
@@ -1110,8 +1237,9 @@ it does not assume initialization or omit a check. The classifier requires the
 reviewed compiler unit, exact JSON/SARIF metadata and matching diagnostic
 coverage, counting these notes separately from discharged obligations. Its
 external-suppression marker identifies the disabled-by-default information
-warning; source suppression remains forbidden. Application audits cannot use
-this class. Every initialization, safety and coverage check remains required.
+warning. Source suppression remains forbidden. Application Main has a
+separate rule for the same diagnostic. Every initialization, safety and
+coverage check remains required.
 
 Separately, the compiler audit classifies the exact `operator-reassociation`
 portability advisory under the existing pinned-GNAT boundary. The pinned
@@ -1123,10 +1251,13 @@ operators. This is an agreement about the fixed compiler's meaning, distinct
 from annotations or limitations that reduce available proof information. It
 does not establish portability to other Ada compilers.
 
-Only `silver_function_bindings.ads` and `silver_procedure_bindings.ads` in their
-own reports, `silver_library_reports.adb` in its own report, and
-`silver_output_profile.adb` or either imported bindings specification in the
-output-profile report qualify. The classifier requires the exact message,
+The permitted compiler origins are `silver_function_bindings.ads`,
+`silver_procedure_bindings.ads`, `silver_library_reports.adb`,
+`silver_protected_report_evidence.adb` and `silver_output_profile.adb` in
+their own reports. The output-profile report can also carry either imported
+bindings specification. The protected reader computes the inclusive end
+of a label or file prefix as `P + Length - 1` in `Ceiling_Goal`. Its range
+checks are still required. The classifier requires the exact message,
 native field set, warning/trivial metadata, positive integer location, unknown
 status, empty tree and empty suppression string, together with the exact
 matching SARIF open/warning record and producer-generated external marker.
@@ -1137,14 +1268,15 @@ or missing obligations receive no allowance.
 
 The [ordinary-operator extension](scalar-expression-calls.md) separately admits
 this exact advisory in application reports owned by Main (`main.adb`) or the
-selected package body (its lowercase `.adb` filename). It adds ordinary
-Integer syntax under the same pinned association premise; proof switches and
+selected package body (the physical workspace stem plus `.adb`). It adds
+ordinary Integer syntax under the same pinned association premise; proof switches and
 trusted dependencies remain unchanged. The native classifier uses the existing
 record-field and projection policy. The Python evidence auditor additionally
 requires the exact producer field set and matching native/SARIF diagnostic
 multisets. This application allowance contributes no discharged check and
-permits no failed obligation, authored suppression or justification. Package
-Image and array-initialization advisories retain their existing exclusions.
+permits no failed obligation, authored suppression or justification. The
+package body can also carry the reviewed Image advisory. Array-initialization
+advisories remain excluded from package reports.
 
 ## Source identity and program proof evidence
 
@@ -1203,8 +1335,10 @@ to its private workspace and rechecked after capture, proof and build. Bootstrap
 generates the bindings; compiler audits reject stale bindings and Lean checks
 the authoritative files. Refresh bootstrap, rebuild and both audits after edits.
 This assumes a compiler built from those audited inputs; binary attestation
-remains deferred. The generated project explicitly selects only
-`main.adb` and those six files, excluding caller-planted library replacements.
+remains deferred. The generated project explicitly selects `main.adb`, those
+six files and, for package applications, the selected specification and body.
+It excludes caller-planted library replacements. The [protected route](#library-level-protected-object-boundary)
+also selects the compiler-owned configuration for proof and build.
 Null programs select no library files.
 
 `Silver_Reports.Complete_Null_Proof` checks the GNATprove 16.1 `.spark` format for
@@ -1278,12 +1412,16 @@ source grammar used for admission (static, argument, assigned or selected
 output), the source bytes, and the declared function/procedure metadata. Its
 independent ghost policy and executable traversal require completed analysis,
 full coverage of Main and every declared local subprogram, including unused
-ones, and no skipped/assumed/suppressed checks. Every
-emitted safety record must be proved/info `VC_RANGE_CHECK`, `VC_LENGTH_CHECK`,
+ones, and no skipped/assumed/suppressed checks. Each emitted value or
+bounds check must be proved/info `VC_RANGE_CHECK`, `VC_LENGTH_CHECK`,
 `VC_OVERFLOW_CHECK`, `VC_DIVISION_CHECK` or `VC_INDEX_CHECK`,
 with prover completion, filename `main.adb`, the exact Main or declared local
-subprogram entity and a positive location. Static
-folding may leave no safety checks. All four kinds require Main and every
+subprogram entity and a positive location. Static folding may eliminate
+all such checks. A [protected application](protected-objects-report-capacity.md)
+also requires one proved `VC_CEILING_PRIORITY_PROTOCOL` at the Main
+declaration exactly when a retained acquisition of the selected object is
+reachable from Main. The producer must faithfully identify retained calls,
+locks and applicable arithmetic checks. All four kinds require Main and every
 declared local function and procedure. Runtime entities must be a subset of the
 unit's source-derived direct operations, combining Main's own operations with
 those of its owned procedures, including unused bodies. Static/assigned kinds
@@ -1354,8 +1492,8 @@ bind names and eligible scope/order, not exact source call sites or graph edges.
 
 The exact flow/warning `INEFFECTIVE` message `subprogram "NAME" has no effect`
 also requires its own declared procedure's exact name, positive declaration
-location in `main.adb` or the original package `.ads`, and no suppression,
-annotation or justification. It discharges no check.
+location in `main.adb` or the selected package specification snapshot, and
+absence of suppression, annotation or justification. It discharges no check.
 The exact `INEFFECTIVE` unused-copy-back message additionally permits a bare target identifier and the
 exact declared procedure callee in `"TARGET" is set by "PROCEDURE" but not used
 after the call`. It supplies no initialization or safety evidence.
@@ -1374,16 +1512,40 @@ these restrictions; the SPARK executable/ghost refinement shares the message
 classifier and does not independently prove that its acceptance is narrow enough.
 
 Package applications additionally audit the package root and all declared
-routines under a separate source-derived scope. Procedure runtime effects allow
+routines under a separate source-derived scope. This includes the singleton
+and every protected operation when present. The singleton owns component
+initialization checks and each operation owns its body checks.
+Procedure runtime effects allow
 only the runtime operations resolved in that original unit; package input
 acquisition and authored package postcondition claims remain excluded. Their
 warning list permits the exact Image and `operator-reassociation` advisories
-at the selected package's lowercase `.adb` origin under their existing field
-and provenance rules, never at its `.ads` origin. Their formal,
-termination and `out` initialization records must originate in `package.ads`;
-ordinary body advisories in `package.adb`; safety records may use either original
-package file. Main's optional package imports must name declared routines at
-the specification origin. Indexed report filenames do not change these origins.
+at the selected package body snapshot's `.adb` origin under their existing field
+and provenance rules. Formal, termination and `out` initialization records
+use the selected package specification snapshot. Ordinary body advisories use
+the body snapshot. Safety records may use either snapshot at the original
+coordinates. Main's optional package imports must name declared routines at
+the specification origin.
+
+The driver reads the author siblings using the full lowercase package name.
+The private workspace holds one selected package and uses that lowercase name
+as its physical stem through 64 ASCII bytes, inclusive. Longer names use
+`pkg_unit` for their two snapshots and the indexed report `pkg_unit~1.spark`.
+The GPR selects the full package unit name at index one. Both auditors use
+full source-declared owner names, physical snapshot filenames and unchanged
+source coordinates. The author sibling paths must be usable on the host.
+The pinned tools require a stable workspace and sufficient capacity for full
+paths and their own files.
+[Package artifact ledger and assumptions](evidence/package-artifact-names-20261211/README.md#physical-package-components)
+
+In the independent Python audit, when a package inventory is present, each
+applicable proof, termination or `out` initialization witness for either Main
+or the package must match a SARIF result in multiplicity and at the same rule,
+message and location. SARIF must carry the exact physical snapshot URI,
+integer coordinates, one logical location with the full source-declared
+owner, and the `pass`/`none` classification. The native audit reads the
+selected SPARK reports. The independent comparison relies on the pinned
+producer to generate the complete obligation set.
+[Evidence auditor](../scripts/check_evidence.py) · [Filename controls](../tests/test_library_packages.py)
 
 Hidden-state unused-write messages require the exact procedure spelling from
 the specification and a member of its source-derived transitive `May_Write` set.
@@ -1402,13 +1564,13 @@ state: warning severity, trivial provenance, `main.adb`, positive location,
 unknown status, no entity or justification, empty suppression string and empty
 proof tree, with the corresponding SARIF classification. These notes withhold
 information and waive no check. Package bodies also permit the Image note with
-the same exact producer/SARIF state and their original `.adb` filename;
-array-initialization remains excluded from package reports.
+the same exact producer/SARIF state and their physical body snapshot filename.
+Array-initialization remains excluded from package reports.
 
 Main and the selected package body additionally permit only the exact
 `operator-reassociation` message `possible reassociation due to missing
 parentheses [operator-reassociation]`. The origin is `main.adb` or the selected
-package's lowercase `.adb`, respectively; package `.ads` origins are excluded.
+package body snapshot's physical `.adb` filename, respectively.
 It retains warning severity, trivial provenance, positive integer line and
 column, unknown status, no `entity`, `justification`, `justified`, `annot_kind`
 or `justif_msg` field, an empty suppression string and an empty proof tree.

@@ -11,7 +11,7 @@ open ApplicationPackageRoutineSources ApplicationPackageRoutineClosedFrames Appl
 open ApplicationPackageFormalStorage ApplicationPackageObjectRows ApplicationPackageFrameLayout
 open ExpressionFunctions ExpressionFunctions.PackageNative Initializers
 
-private theorem locals_fields {file : OriginalFile} {length reader cells base h catalog state last}
+theorem locals_fields {file : OriginalFile} {length reader cells base h catalog state last}
     (size : ValidText file.prefixBytes)
     (walk : LocalsAt (ordinaryCalls file length reader cells base) file.prefixBytes h catalog state last)
     (before : ObjectFields file.prefixBytes h.signature.info state.frame) (first : file.first ≤ state.frame.position)

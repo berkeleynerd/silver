@@ -828,4 +828,53 @@ theorem object_global_boolean_call (reader : BooleanElaboration.Native.Reader) (
       · exact rejected_boolean_call _ _ _
   exact calls present kind
 
+
+/-- Public suffix interface for the exact original type and optional constraint
+calls; it does not prescribe the entry policy or substitute a final scope. -/
+theorem objectTyped_header_calls (reader : BooleanElaboration.Native.Reader) (text : Source)
+    (original : ParserState) (info : PackageBindings.Metadata) (first last colon constant : Nat)
+    (localObject : Bool) (seed : ObjectResult)
+    (framed : seed.frame.position ≠ 0 → ReaderFrame text seed.frame)
+    (colonBound : ValidCursor text colon) (constantBound : ValidCursor text constant)
+    (present : (objectTyped (modelObjectCalls reader) text original info first last colon constant localObject seed).frame.position ≠ 0) :
+    HeaderCalls reader text seed.frame info colon constant
+      (objectTyped (modelObjectCalls reader) text original info first last colon constant localObject seed) :=
+  typed_header reader text original info first last colon constant localObject seed
+    framed colonBound constantBound present
+
+
+/-- The unchanged typed suffix retains its original initializer calls in the
+entry seed's scope, for both local and static objects. -/
+theorem objectTyped_value_calls (reader : BooleanElaboration.Native.Reader) (text : Source)
+    (original : ParserState) (info : PackageBindings.Metadata) (first last colon constant : Nat)
+    (localObject : Bool) (seed : ObjectResult)
+    (framed : seed.frame.position ≠ 0 → ReaderFrame text seed.frame)
+    (colonBound : ValidCursor text colon) (constantBound : ValidCursor text constant)
+    (present : (objectTyped (modelObjectCalls reader) text original info first last colon constant localObject seed).frame.position ≠ 0) :
+    ValueCalls text seed.frame first last
+      (objectTyped (modelObjectCalls reader) text original info first last colon constant localObject seed) :=
+  typed_value reader text original info first last colon constant localObject seed
+    framed colonBound constantBound present
+
+/-- Static typed suffixes keep the exact singleton initializer value required
+by the original scalar guard. -/
+theorem objectTyped_global_singleton (reader : BooleanElaboration.Native.Reader) (text : Source)
+    (original : ParserState) (info : PackageBindings.Metadata) (first last colon constant : Nat)
+    (seed : ObjectResult)
+    (present : (objectTyped (modelObjectCalls reader) text original info first last colon constant false seed).frame.position ≠ 0) :
+    let out := objectTyped (modelObjectCalls reader) text original info first last colon constant false seed
+    out.initialBounds.lower = out.initialBounds.upper :=
+  singleton_typed reader text original info first last colon constant seed present
+
+/-- A static Boolean suffix stores precisely the result of its original
+Boolean reader in the entry seed's scope. -/
+theorem objectTyped_global_boolean_call (reader : BooleanElaboration.Native.Reader) (text : Source)
+    (original : ParserState) (info : PackageBindings.Metadata) (first last colon constant : Nat)
+    (seed : ObjectResult)
+    (present : (objectTyped (modelObjectCalls reader) text original info first last colon constant false seed).frame.position ≠ 0)
+    (kind : (objectTyped (modelObjectCalls reader) text original info first last colon constant false seed).mark.kind = .boolean) :
+    let out := objectTyped (modelObjectCalls reader) text original info first last colon constant false seed
+    reader text seed.frame out.initFirst = ⟨out.initAfter, out.booleanValue⟩ :=
+  typed_boolean_call reader text original info first last colon constant seed present kind
+
 end Silver.ApplicationPackageInitializers

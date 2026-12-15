@@ -55,7 +55,7 @@ theorem StatementFrame.family {file start info} (frame : StatementFrame file sta
 theorem statement_prior (file : OriginalFile) (start : ScanResult) (info : PackageBindings.Metadata) :
     ControlNative.Application.PriorStates (statementScope file start info) (applicationOf (bodyOf start)) := by
   intro role
-  change Visibility.Role.main = .packageRoutine at role
-  contradiction
+  change Visibility.Role.main = .packageRoutine ∨ Visibility.Role.main = .protectedAction at role
+  cases role <;> contradiction
 
 end Silver.ScalarFunctions.Initializers.MainPhysical

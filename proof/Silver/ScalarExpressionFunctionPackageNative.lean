@@ -18,6 +18,7 @@ structure ArmResult where
   writes : PackageBindings.StateSet
   assigned : Bool
   runtimeEffects : Option ProcedureBindings.EffectSummary := none
+  directCallees : PackageBindings.RoutineSet := PackageBindings.emptyRoutineSet
 
 def ArmResult.routine (a : ArmResult) (h : PackageHeader) : PackageBindings.Routine :=
   {h.item with
@@ -25,6 +26,7 @@ def ArmResult.routine (a : ArmResult) (h : PackageHeader) : PackageBindings.Rout
     mayRead := a.reads
     mayWrite := a.writes
     assigned := a.assigned
+    directCallees := a.directCallees
     effectSummary := a.runtimeEffects.getD h.item.effectSummary}
 
 def ArmResult.install (a : ArmResult) (h : PackageHeader) (globals : ParserState) : CompletionResult :=
@@ -41,7 +43,8 @@ theorem ArmResult.installed_routine (a : ArmResult) (h : PackageHeader) (globals
   simp only [List.getD_eq_getElem?_getD, List.getElem?_set_self room, Option.getD_some]
 
 def expressionResult (globals : ParserState) (v : NativeInput.Result) : Option ArmResult :=
-  if v.after ≤ globals.position then none else some ⟨v.after, v.reads.stateReads, PackageBindings.emptyStateSet, false, none⟩
+  if v.after ≤ globals.position then none else
+    some ⟨v.after, v.reads.stateReads, PackageBindings.emptyStateSet, false, none, v.reads.directCallees⟩
 
 def complete (h : PackageHeader) (globals : ParserState) : Option ArmResult → CompletionResult
   | none => completionFailed h.signature.info
@@ -79,8 +82,9 @@ theorem eligible_dispatch {text globals before expression ordinary}
   have chosen : selected text (packageHeader text globals before) := ⟨kind, opening⟩
   simp only [dispatch, Nat.not_le_of_gt room, signed, formals, Bool.false_eq_true, frame, chosen, ↓reduceIte]
 
-private theorem expression_install (h : PackageHeader) (globals : ParserState) (after : Nat) (reads : PackageBindings.StateSet) :
-    ArmResult.install ⟨after, reads, PackageBindings.emptyStateSet, false, none⟩ h globals = h.finish globals after reads := rfl
+private theorem expression_install (h : PackageHeader) (globals : ParserState) (after : Nat) (reads : ScalarReadEffects.ReadEffect) :
+    ArmResult.install ⟨after, reads.stateReads, PackageBindings.emptyStateSet, false, none, reads.directCallees⟩ h globals =
+      h.finish globals after reads := rfl
 
 private theorem projected_some (h : PackageHeader) (body : CheckedBody) :
     NativeBody.projected ⟨h.context, h.catalog, none⟩ (some body) = ⟨body.after, h.bodyReads body⟩ := rfl
@@ -88,7 +92,7 @@ private theorem projected_some (h : PackageHeader) (body : CheckedBody) :
 private theorem projected_finish (h : PackageHeader) (globals : ParserState) (answer : Option CheckedBody) :
     complete h globals (expressionResult globals (NativeBody.projected ⟨h.context, h.catalog, none⟩ answer)) =
       ((do let body ← answer
-           if globals.position < body.after then some (h.finish globals body.after (h.bodyReads body).stateReads)
+           if globals.position < body.after then some (h.finish globals body.after (h.bodyReads body))
            else none) : Option CompletionResult).getD (completionFailed h.signature.info) := by
   cases answer with
   | none =>
@@ -123,7 +127,7 @@ theorem matched_dispatch {file : OriginalFile} {globals : ParserState} {info : P
   have fromHeader : file.first ≤ h.frame.position := cursor ▸ Nat.le_trans started (Nat.le_of_lt order.progress)
   rw [eligible_dispatch eligible, physical, NativeBody.package_body_record h prior original valid entered fromHeader, projected_finish]
   change _ = (((readPackage file (fun _ _ => readers) globals info prior).map
-    (fun body => h.finish globals body.after (h.bodyReads body).stateReads)).getD (completionFailed h.signature.info))
+    (fun body => h.finish globals body.after (h.bodyReads body))).getD (completionFailed h.signature.info))
   unfold readPackage
   rw [ite_eq_left eligible]
   generalize (readBody readers (callerAt h.context) (prior.bodies (initialState h.signature.info.stateSchema))

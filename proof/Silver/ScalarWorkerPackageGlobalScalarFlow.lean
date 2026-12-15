@@ -108,11 +108,11 @@ theorem initial_scalar (text : Source) (s : ParserState) (p first last : Nat) (e
   rw [table, names]
   exact table_read_empty text p s.scalarNames 0 0 true [] true .allElements
 
-/-- On any valid flow reached inside a fresh global object's Boolean initializer,
+/-- On any valid flow reached inside a nonlocal object's Boolean initializer,
 Read_Scalar_In_Flow recovers the old four scalar fields, while using the current
 worker, both native masks and the caller's real backing. This covers failure. -/
 theorem condition_scalar (lib : PhysicalLibrary) {text : Source} (s : ParserState) (first last : Nat)
-    (rows : PackageNoCalls.ScalarNames text s.scalarNames) (fresh : newNameAllowed text s first last false = true)
+    (rows : PackageNoCalls.ScalarNames text s.scalarNames) (mask : PackageNoCalls.DeclarationMask text s first last)
     (empty : s.arrayNames.table = {}) (cells : Storage) (facts : ActiveFlow) (p : Nat) (bound : p ≤ text.length + 1)
     (valid : (⟨text, initializerContext s first last, cells, PackageNoCalls.noFunctions, NativeInput.ordinary⟩ : Workers.Inputs).valid)
     (flow : Predicate.Native.ValidFlow (initializerContext s first last) facts) :
@@ -133,13 +133,12 @@ theorem condition_scalar (lib : PhysicalLibrary) {text : Source} (s : ParserStat
     (lib.contracts.loops args facts valid flow) bound true .allElements
   have free : MissesScalars f text := by
     intro q within r masked
-    have spelling := newNameAllowed_span text s first last false fresh
     have forward : sameName ⟨1, text⟩ (PackageNoCalls.head r) ⟨first, last⟩ = true := by
       change sameName ⟨1, text⟩ ⟨(initializationContext s first last).maskFirst,
         (initializationContext s first last).maskAfter⟩ (PackageNoCalls.head r) = true at masked
-      simp only [initializationContext, spelling.1, spelling.2, and_self, ↓reduceIte, sameName, Bool.and_eq_true] at masked
+      simp only [initializationContext, mask.span.1, mask.span.2.1, and_self, ↓reduceIte, sameName, Bool.and_eq_true] at masked
       exact Bool.and_eq_true_iff.mpr ⟨Bool.and_eq_true_iff.mpr ⟨masked.1.2, masked.1.1⟩, equalName_symm masked.2⟩
-    exact PackageNoCalls.hidden_scalar_absent rows fresh within forward
+    exact PackageNoCalls.hidden_scalar_absent rows mask within forward
   have erased := global_read lib.user (f := f) ⟨rfl, rfl⟩ empty role free _ bound true .allElements
   have counted : facts.count = f.names.length := flow.2.compatible.count
   have names : ValidEnvironment text (AtomSource.projectedNames (withoutMask f)) := by

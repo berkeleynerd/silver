@@ -16,7 +16,7 @@ theorem name_local_frame {calls : Calls} {s out : Frame}
     calls.base.validName s.text ⟨s.first, s.last⟩ = true ∧ s.colonEnd ≠ 0 ∧
       out.result.object.frame = calls.base.hideOuter s.text s.original s.info ⟨s.first, s.last⟩ ∧
       out.result.object.frame.position ≠ 0 := by
-  simp only [nameStep, localObject, ↓reduceIte, Option.bind_eq_bind, Option.bind_some] at read
+  simp only [nameStep, localObject, Bool.true_or, ↓reduceIte, Option.bind_eq_bind, Option.bind_some] at read
   split at read
   · contradiction
   · rename_i named
@@ -31,9 +31,11 @@ theorem name_local_frame {calls : Calls} {s out : Frame}
       simp only [zero, decide_true, Bool.or_true]
     split at read
     · contradiction
-    · rename_i live
-      cases read
-      exact ⟨valid, colon, rfl, live⟩
+    · split at read
+      · contradiction
+      · rename_i live
+        cases read
+        exact ⟨valid, colon, rfl, live⟩
 
 /-- Type and constraint checks do not mutate the hidden frame. -/
 theorem type_frame {calls : Calls} {s out : Frame} (read : typeStep calls s = some out) :

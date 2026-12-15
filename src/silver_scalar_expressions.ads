@@ -123,36 +123,46 @@ package Silver_Scalar_Expressions with SPARK_Mode => On is
    type Read_Effect is record
       State_Reads : Packages.State_Set;
       Watched_Object, Queries_Validity : Boolean;
+      Direct_Callees : Packages.Routine_Set;
    end record;
-   No_Reads : constant Read_Effect := (Packages.Empty_State_Set, False, False);
+   No_Reads : constant Read_Effect :=
+     (Packages.Empty_State_Set, False, False, Packages.Empty_Routine_Set);
    Validity_Read : constant Read_Effect := (No_Reads with delta Queries_Validity => True);
    function Union_Reads (Left, Right : Read_Effect) return Read_Effect is
      ((Packages.Union (Left.State_Reads, Right.State_Reads),
-       Left.Watched_Object or Right.Watched_Object, Left.Queries_Validity or Right.Queries_Validity))
+       Left.Watched_Object or Right.Watched_Object, Left.Queries_Validity or Right.Queries_Validity,
+       Packages.Union_Callees (Left.Direct_Callees, Right.Direct_Callees)))
      with Global => null,
        Post => (Static => Union_Reads'Result.Watched_Object = (Left.Watched_Object or Right.Watched_Object)
          and then Union_Reads'Result.Queries_Validity = (Left.Queries_Validity or Right.Queries_Validity)
+         and then (for all I in Packages.Routine_Index =>
+           Union_Reads'Result.Direct_Callees (I) = (Left.Direct_Callees (I) or Right.Direct_Callees (I)))
          and then (for all State in Packages.State_Index =>
            Union_Reads'Result.State_Reads (State) =
              (Left.State_Reads (State) or Right.State_Reads (State))));
 
    function Callee_Reads
-     (Info : Packages.Metadata; Watch : Watched_Object; May_Read : Packages.State_Set)
+     (Info : Packages.Metadata; Watch : Watched_Object; Callee : Packages.Routine_Index)
       return Read_Effect is
      (declare State : constant Packages.State_Id := Private_State_Of (Info, Watch);
-      begin (May_Read, State /= 0 and then May_Read (State), False))
+              May_Read : constant Packages.State_Set := Info.Routines (Callee).May_Read;
+      begin (May_Read, State /= 0 and then May_Read (State), False,
+             (Packages.Empty_Routine_Set with delta Callee => True)))
      with Global => null,
        Post => (Static => not Callee_Reads'Result.Queries_Validity
-         and then Callee_Reads'Result.State_Reads = May_Read
+         and then (for all I in Packages.Routine_Index =>
+           Callee_Reads'Result.Direct_Callees (I) = (I = Callee))
+         and then Callee_Reads'Result.State_Reads = Info.Routines (Callee).May_Read
          and then Callee_Reads'Result.Watched_Object =
            (declare State : constant Packages.State_Id := Private_State_Of (Info, Watch);
-            begin State /= 0 and then May_Read (State)));
+            begin State /= 0 and then Info.Routines (Callee).May_Read (State)));
 
    function Object_Read
      (Info : Packages.Metadata; Watch : Watched_Object; Definition : Packages.Name_Span;
       Kind : Functions.Scalar_Kind; Qualified : Boolean) return Read_Effect
      with Global => null,
        Post => (Static => not Object_Read'Result.Queries_Validity
+         and then (for all I in Packages.Routine_Index => not Object_Read'Result.Direct_Callees (I))
          and then Packages.Within (Object_Read'Result.State_Reads, Info.State_Count)
          and then (for all State in Packages.State_Index =>
            Object_Read'Result.State_Reads (State) =

@@ -1,0 +1,6 @@
+{
+  "full_sha256": "48d7e6ca9cdced649610d87fe170e94eb1a7a85e1fb55fd4225a2b38cca460ec",
+  "checked_prefix_sha256": "e3f8a9d3c68f598126ad714e9b5f2a7daaf1a7f5d7484222b5e40300baccb874",
+  "excluded_start": "/-- Compare the actual current native procedure",
+  "scope": "Complete generic helper and concrete suffix contracts; excludes public equal_of_completions"
+}

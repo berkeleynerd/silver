@@ -51,7 +51,7 @@ private theorem state_name {text : Source} {info : PackageBindings.Metadata}
     PackageBindings.validName (ApplicationPackageNames.metadataText text) (info.stateAt identity).name = true := by
   have state := PackageBindings.validMetadata_state valid identity positive active
   simp only [PackageBindings.stateValid, Bool.and_eq_true] at state
-  exact state.1.1.1.1
+  exact state.1.1.1.1.1
 
 theorem condition_integer_global_read {text : Source} {context : ParseContext}
     {info : PackageBindings.Metadata} {bound position limit slot identity : Nat}

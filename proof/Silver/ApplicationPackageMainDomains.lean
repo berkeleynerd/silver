@@ -50,8 +50,9 @@ theorem imported_header_domain {text : Source} {info : PackageBindings.Metadata}
     (complete : PackageBindings.completeMetadata (ApplicationPackageNames.metadataText text) info = true) :
     Names.ValidNameState text info.nameFirst info.nameAfter ∧
       1 ≤ (info.units .mainBody).first ∧ (info.units .mainBody).first ≤ text.length + 1 := by
-  have accepted : PackageBindings.validMetadata (ApplicationPackageNames.metadataText text) info = true :=
-    (Bool.and_eq_true_iff.mp complete).1
+  have accepted : PackageBindings.validMetadata (ApplicationPackageNames.metadataText text) info = true := by
+    simp only [PackageBindings.completeMetadata, Bool.and_eq_true] at complete
+    exact complete.1.1.1
   have metadata := PackageBindings.SourceBridge.validMetadata_name_and_main
     PackageBindings.Native.modelCalls PackageBindings.Native.model_primitives
     PackageBindings.Native.model_equations (ApplicationPackageNames.metadataText text) info accepted

@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarWorkerApplicationSourceTree
 public import Silver.ScalarWorkerApplicationScanner
+public import Silver.ScalarControlApplicationFullStatement
 
 @[expose] public section
 
@@ -94,19 +95,18 @@ structure Imports (file : OriginalFile) where
 def physical {file} (w : PhysicalWorkers) (p : Ordinary.OriginalBody file) : Imports file where
   test := ApplicationScanReader.condition w p
   bound := fun scope s => Loop.Program.boundWorker w (p.native scope) s
-  basic := fun scope input =>
-    let result := basicRead w (p.site scope input)
-    {result with allowProcedureCalls := input.allowProcedureCalls}
+  basic := fun scope input => applicationBasicRead w (p.site scope input)
 
 noncomputable def original {file} (p : Ordinary.OriginalBody file) : Imports file where
   test := p.condition
   bound := fun _ s => Counted.read file s.ctx s.catalog s.binder none s.before.scan.facts s.bodies s.lengths
-  basic := Application.basic p
+  basic := fun scope input => Packages.ProtectedObjects.ApplicationBasic.read (p.site scope input)
 
 def Action.run {file} (imports : Imports file) (p : Ordinary.OriginalBody file) (child : Tail)
     (scope : Ordinary.Scope) (input : ApplicationScan) : Action → ApplicationScan
   | .branched c => c.execute imports.test child scope input
   | .iteration tree =>
+    if scope.catalog.role = .protectedAction then Basic.invalid input else
     let s := p.loopSite scope input
     tree.execute .application s (imports.bound scope s) (loopCalls child scope)
   | .basic => imports.basic scope input
@@ -122,7 +122,8 @@ def execute {file} (tree : Dispatch) (imports : Imports file) (p : Ordinary.Orig
   if input.scan.position = 0 then Basic.invalid input else tree.run imports p child scope input
 
 /-- The same dispatch tree renders the complete current application statement
-and executes it with the installed condition, Integer and Basic_Body calls. -/
+and executes it with the installed condition, Integer and complete
+Application_Basic calls. -/
 theorem worker_execution {file} (w : PhysicalWorkers) (p : Ordinary.OriginalBody file) (child : Tail)
     (scope : Ordinary.Scope) (input : ApplicationScan) :
     execute dispatch (physical w p) p child scope input = ApplicationScanReader.statement w p child scope input := by
@@ -137,12 +138,15 @@ theorem worker_execution {file} (w : PhysicalWorkers) (p : Ordinary.OriginalBody
   rw [ite_eq_right guarded, ite_eq_right guarded]
   by_cases iter : Keyword.loop.after scope input ≠ 0
   · rw [ite_eq_left iter, ite_eq_left iter]
-    exact Loop.Program.worker w (p.native scope) .application (p.loopSite scope input) (loopCalls child scope)
+    by_cases action : scope.catalog.role = .protectedAction
+    · simp only [Action.run, action, ↓reduceIte]
+    · simp only [Action.run, action, ↓reduceIte]
+      exact Loop.Program.worker w (p.native scope) .application (p.loopSite scope input) (loopCalls child scope)
   · rw [ite_eq_right iter, ite_eq_right iter] <;> rfl
 
 theorem execution {file} (p : Ordinary.OriginalBody file) (child : Tail) (scope : Ordinary.Scope) (input : ApplicationScan) :
-    execute dispatch (original p) p child scope input = Application.statement p child scope input := by
-  unfold execute Application.statement select
+    execute dispatch (original p) p child scope input = Application.fullStatement p child scope input := by
+  unfold execute Application.fullStatement select
   by_cases zero : input.scan.position = 0
   · rw [ite_eq_left zero, ite_eq_left zero] <;> rfl
   rw [ite_eq_right zero, ite_eq_right zero]
@@ -153,7 +157,10 @@ theorem execution {file} (p : Ordinary.OriginalBody file) (child : Tail) (scope 
   rw [ite_eq_right guarded, ite_eq_right guarded]
   by_cases iter : Keyword.loop.after scope input ≠ 0
   · rw [ite_eq_left iter, ite_eq_left iter]
-    exact Loop.Program.execution .application (p.loopSite scope input) (loopCalls child scope)
+    by_cases action : scope.catalog.role = .protectedAction
+    · simp only [Action.run, action, ↓reduceIte]
+    · simp only [Action.run, action, ↓reduceIte]
+      exact Loop.Program.execution .application (p.loopSite scope input) (loopCalls child scope)
   · rw [ite_eq_right iter, ite_eq_right iter] <;> rfl
 
 theorem worker_transition {file} (w : PhysicalWorkers) (p : Ordinary.OriginalBody file)

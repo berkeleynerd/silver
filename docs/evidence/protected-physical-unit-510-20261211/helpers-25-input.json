@@ -1,0 +1,84 @@
+{
+  "full_sha256": "90d7af72ec152498200cd35bbcaa9785a369512aabf604f3590f1337b2470826",
+  "checked_prefix_sha256": "1d78713f9fd4a065099e2fad35ba4ed3c66406cab8261b55dee59ea029d1b313",
+  "excluded_start": "private theorem ordinary_equal",
+  "shared_replacements": {
+    "proof/Silver/ApplicationPackageMainEntryCursors.lean": {
+      "old_sha256": "9e07d22e011ad9774df904283bf635edd34e620b4a88487a6d56aab38b010fbb",
+      "new_sha256": "5b750de889d39c3d699b02a6009cda8a53ddc743ad0d62f763f9ca91f4d3993d"
+    },
+    "proof/Silver/ApplicationPackageMainExpressions.lean": {
+      "old_sha256": "b40f9282c1f546c0d9c5b174961100195a324791c52ba686c957782a57814db8",
+      "new_sha256": "b423cb91359a35d4856e49f859084fa0b52860c6a79d3a0bd9f340b57c3faaf1"
+    },
+    "proof/Silver/ApplicationPackageMainImports.lean": {
+      "old_sha256": "545c90359c3088850169110b153242a065ff4cbca06667554a8baa2ea541f7d5",
+      "new_sha256": "d4098d2e50d29ae1110ceb84f8c6333dec5b31645dabf078f16311bbf59302d4"
+    },
+    "proof/Silver/ApplicationPackageMainModel.lean": {
+      "old_sha256": "ae8c05fb5ae74af6a7a0ff1e00d8c165b86f628fee8abc73dff49c91014508a7",
+      "new_sha256": "c3c518701aa3b731eafc5387d132c9ac0bcdaa5b9abe5e1d405478eb5704c1a8"
+    },
+    "proof/Silver/ApplicationPackageMainNative.lean": {
+      "old_sha256": "04a121a76911dba12c7171de20802afc87f6541a28258ca4c70ec4a866fd5d2d",
+      "new_sha256": "8362d7267aab3fd8c5e14e100b6fe314a870b76a28fbc790a6f3f28f5b70a583"
+    },
+    "proof/Silver/ApplicationPackageMainSourceCandidate.lean": {
+      "old_sha256": "f40bd004ec82c1a1b979e51359696b3ffa8bb45de8a8c8bfd860629464a86057",
+      "new_sha256": "39fb25a31f4427e28b58a535fe0dd43e87d56d964624a26f51fafba7fed7a0fd"
+    },
+    "proof/Silver/ApplicationPackageMainSourceShape.lean": {
+      "old_sha256": "af767d55e700ef6205d765e4873bbbd16fd67d049fad49711d308dfb1138e771",
+      "new_sha256": "99d6db389345e3440d00d11e7108abaf29b6ba68c90e9f732c1500734415f23b"
+    },
+    "proof/Silver/ProtectedCurrentReading.lean": {
+      "old_sha256": "21f7a1cc78a6dbf6a7c594654c176d23eb50442bd1e2a2ea82eae91c110824d2",
+      "new_sha256": "e01fef11b1d29c82451dd669de3b55e0d5cdf2c15ecd16ad146aeb943eef5279"
+    },
+    "proof/Silver/ProtectedMainPackage.lean": {
+      "old_sha256": "30c95b727b03de30d07263ade62337333b7196a22f487e196769e52b32fc4090",
+      "new_sha256": "f81877fd680b865673c1f6a163efac97cdad632b5720aac9cb7cfe0c89d4ef17"
+    },
+    "proof/Silver/ScalarInitializerApplicationProgram.lean": {
+      "old_sha256": "5755b1a28b411502bf7bb6e24644327ecea0febed5700da7abbb36666adee139",
+      "new_sha256": "280c07d01649e8804cd13fd3664538dcaadd4f531f03024a96a9f9f9c3b0333a"
+    },
+    "proof/Silver/ScalarInitializerPackageMainAccepted.lean": {
+      "old_sha256": "06ae267257b7607f225a1025d2276bae1b74051c68b29ec1c8da823a9de2da37",
+      "new_sha256": "8e58655d875aeda7c7339b9b2bf080a285f33fba871b4968966a9ad7fc850cb6"
+    },
+    "proof/Silver/ScalarInitializerPackageMainEquations.lean": {
+      "old_sha256": "14e67089adc1108050378bd07454020f93781d005236df0da884cace4f5449ee",
+      "new_sha256": "9e8bfced0594018f6e1513aaa66d6891258fc0802adf993ecd0ba3cdfb2448c9"
+    },
+    "proof/Silver/ScalarInitializerPackageMainFooter.lean": {
+      "old_sha256": "b690b50f210d6d78ca78ff5071c5d1ab4bfc31c90deb505ccdfb13864cf2b59d",
+      "new_sha256": "3baca92e862268c1543c659c39dc72aee0d6046065d7d7ff13f4717ebb8e467e"
+    },
+    "proof/Silver/ScalarInitializerPackageMainResult.lean": {
+      "old_sha256": "79225d50d5af6d93b45d1a7a095d37f89beb8db4da9b398bf86dbef6a37bc670",
+      "new_sha256": "384a637b3c2f3f2d503bbd07f70a01f03f0cb02bca5b8151e224e9d2066a455d"
+    },
+    "proof/Silver/ScalarInitializerPackageMainSyntax.lean": {
+      "old_sha256": "6060ed028dbf876b5233628b3e5538d43ee782c9d322407dffd693f23ee05234",
+      "new_sha256": "afd61850db7acd33a50b3f93ed82f3cdca2a2740f344a9c07d469b2486f2ed37"
+    },
+    "proof/Silver/ScalarInitializerPackedExecution.lean": {
+      "old_sha256": "9ecb2d055a6f55956061de448701370a3f1f9e9aa89a2e96e59a898a528ba2d0",
+      "new_sha256": "46d90002844d398ef5305c3719a83a93d8d2a4618028531e5836d6667c4300c6"
+    },
+    "proof/Silver/ScalarInitializerPackedSelectedExecution.lean": {
+      "old_sha256": "9f3156e2d4e8f4bbe5634ed59c95290034144b55db11df9350c8c885222e7c35",
+      "new_sha256": "cb0a60d67b81cdd2da949e6969c400ff4a269237fb2e6b2e958d8158ec511bc8"
+    },
+    "proof/Silver/ScalarWorkerPackedReplay.lean": {
+      "old_sha256": "2e392806caf43cdee65dfe1bce43752cb63c4a93238a4fc9ce89ef752cb0efca",
+      "new_sha256": "72a5a03b2dfa05055f904945561973ad6363b7e19efc4ec70fe815c16f20693d"
+    },
+    "proof/Silver/ProtectedCurrentUnitSource.lean": {
+      "old_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "new_sha256": "804545bf59d8bf21eb519fdd4c62e2f2e3a8fedd9b51fd8ac2c96ae4f90295ce"
+    }
+  },
+  "scope": "Complete helper contracts preceding marker; final concrete composition excluded"
+}

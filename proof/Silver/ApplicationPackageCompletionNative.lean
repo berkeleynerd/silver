@@ -4,9 +4,12 @@ public import Silver.ApplicationPackageProcedureControl
 
 @[expose] public section
 
-/-! Exact typed native routine-completion tree. Every output prefix is evaluated
+/-! Typed ordinary routine-completion tree. Every output prefix is evaluated
 before any output formal is appended. Partial signature writes and all original
-failure returns remain in their source order. -/
+failure returns remain in their source order. This interface has no prefix-call
+callback; its input seeding retains the arbitrary frame's direct callees with
+the empty prefix. The full current completion tree additionally carries the
+computed prefix callees and acquisition flag. -/
 namespace Silver.ApplicationPackageCompletion.Native
 open ApplicationNative ApplicationPackageProcedure
 
@@ -30,6 +33,8 @@ inductive Fn : Ty → Type
       (.arrow .bodyStop (.arrow .truth (.arrow .functions (.arrow .procedures .appScan))))))))
   | functionReturnAfter : Fn (.arrow .source (.arrow .parseContext (.arrow .bodyScan (.arrow .functionType .number))))
   | union : Fn (.arrow .stateSet (.arrow .stateSet .stateSet))
+  | unionCallees : Fn (.arrow .routineSet (.arrow .routineSet .routineSet))
+  | emptyRoutineSet : Fn .routineSet
   | emptyFunctions : Fn .functions
   | emptyProcedures : Fn .procedures
 
@@ -51,6 +56,8 @@ def functionNames : FunctionNames Fn
   | _, .applicationTail => ["application_tail"]
   | _, .functionReturnAfter => ["function_return_after"]
   | _, .union => ["packages", ".", "union"]
+  | _, .unionCallees => ["packages", ".", "union_callees"]
+  | _, .emptyRoutineSet => ["packages", ".", "empty_routine_set"]
   | _, .emptyFunctions => ["functions", ".", "empty_metadata"]
   | _, .emptyProcedures => ["procedures", ".", "empty_metadata"]
 
@@ -80,6 +87,8 @@ def modelFunctions (calls : ApplicationPackageBodies.CompletionCalls) : Calls Fn
   | _, .applicationTail => calls.applicationTail
   | _, .functionReturnAfter => calls.functionReturnAfter
   | _, .union => PackageBindings.stateUnion
+  | _, .unionCallees => PackageBindings.unionCallees
+  | _, .emptyRoutineSet => PackageBindings.emptyRoutineSet
   | _, .emptyFunctions => {}
   | _, .emptyProcedures => {}
 
@@ -232,9 +241,24 @@ def bodyDeclarations : List (Declaration Fn) := [
     constraint := some (.variable "input_count")
     initial := none}]
 
+/-- The actual nested assignment, parameterized by the prefix effect expression. -/
+def seedInputCallees (callees : Expr Fn .routineSet) : ApplicationPackageProcedure.Command Fn :=
+  .primitive (.setApplicationDirectCallees (.variable "input")
+    (.app (.app (.function .unionCallees) (.field .stateDirectCallees frame)) callees))
+
+theorem seedInputCallees_render :
+    (seedInputCallees (.variable "prefix_callees")).render functionNames =
+      ["input", ".", "scan", ".", "reads", ".", "direct_callees", ":=",
+       "packages", ".", "union_callees", "(", "frame", ".", "direct_callees", ",",
+       "prefix_callees", ")", ";"] := by
+  simp only [seedInputCallees, ApplicationPackageProcedure.Command.render.eq_3, Primitive.render]
+  dsimp only [Place.expression, Expr.render, functionNames, frame, Field.name]
+  decide +kernel
+
 def dispatchCommands : ApplicationPackageProcedure.Command Fn := .list [
   .assign (.field .applicationAllowProcedureCalls (.variable "input")) procedureRoutine,
   .assign (.field .applicationReads (.variable "input")) (.variable "reads"),
+  seedInputCallees (.function .emptyRoutineSet),
   .assign (.variable "result") (.app (.app (.app (.app (.app (.app (.app (.app (.function .applicationTail)
     text) context) input) info) (.group (.ite functionRoutine (.bodyStop .returnOnly) (.bodyStop .endOnly))))
     (.andThen procedureRoutine (.not (.variable "initialized")))) (.function .emptyFunctions)) (.function .emptyProcedures)),

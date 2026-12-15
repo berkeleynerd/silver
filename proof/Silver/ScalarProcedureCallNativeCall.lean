@@ -47,7 +47,8 @@ def Invocation.finish (c : Invocation) (f : Frame) (checked : ApplicationScan) :
   let result := {merged with reads := stateUnion checked.reads (c.id.hiddenReads info), writes := stateUnion checked.writes f.writes}
   let result := match c.id with
     | .localProcedure _ => result
-    | .libraryProcedure _ => (List.range' 1 info.states.length).foldl (c.site.resetState f.writes) result
+    | .libraryProcedure id => (List.range' 1 info.states.length).foldl (c.site.resetState f.writes)
+        {result with directCallees := result.directCallees.set (id - 1) true}
   let packageCall := match c.id with | .localProcedure _ => false | .libraryProcedure _ => true
   {result with scan := {result.scan with assigned := result.scan.assigned || packageCall, position := f.cursor}}
 
@@ -150,6 +151,7 @@ def CallBody.render (b : CallBody) : List String :=
       ProcedureEffects.CallTransfer.rendered ++
       expectedTokens "Result.Writes := Packages.Union (Result.Writes, Writes);" ++
       expectedTokens "if Head.Origin = Library_Procedure then" ++
+      expectedTokens "Result.Reads.Direct_Callees (Head.Library_Id) := True;" ++
       expectedTokens "for S in 1 .. Catalog.Library_Info.State_Count loop" ++
       expectedTokens "if Writes (S) and then Catalog.Library_Info.States (S).Kind = Functions.Integer_Kind" ++
       expectedTokens "and then Visible_State (Text, Context, Catalog.Library_Info, S)" ++

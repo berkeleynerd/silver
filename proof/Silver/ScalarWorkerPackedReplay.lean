@@ -21,8 +21,8 @@ theorem packed_invocation (actual original : PackageMain.Calls) (helpers : actua
         PackageMain.scanned original (textOf sources) info (PackageMain.entered original sources exports info)) :
     PackageMain.invoke actual ambient sources exports info = PackageMain.invoke original ambient sources exports info := by
   have finish (frame : ParserState) (arguments : Bool) (out : ApplicationScan) :
-      PackageMain.finish actual (textOf sources) info frame arguments out =
-        PackageMain.finish original (textOf sources) info frame arguments out := by
+      PackageMain.finish actual (textOf sources) info (mainDeclaration original.helpers sources info) frame arguments out =
+        PackageMain.finish original (textOf sources) info (mainDeclaration original.helpers sources info) frame arguments out := by
     cases actual with
     | mk left readLeft tailLeft =>
       cases original with

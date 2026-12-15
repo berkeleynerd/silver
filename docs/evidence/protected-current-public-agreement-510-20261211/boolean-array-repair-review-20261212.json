@@ -1,0 +1,30 @@
+{
+  "reviewed_base": "988595012753dc57817085b09e285baf685f2c74",
+  "reviewer": "main_composition_design",
+  "selected_model": "GPT-6 Astra",
+  "selected_effort": "Max",
+  "runtime_model_effort": "unavailable",
+  "token_cost_telemetry": "unavailable",
+  "started_at": "2026-12-12T09:23:45Z",
+  "finished_at": "2026-12-12T09:25:32Z",
+  "elapsed_seconds": 107,
+  "scope": "Read-only comparison of exact six-file Boolean-array source factoring patch; no edits or proof jobs.",
+  "findings": [],
+  "verified": [
+    "All 14 private claims preserved except the corrected Reads Read_Effect header.",
+    "All three public assemblies byte-identical.",
+    "97 lexical leaves match 91 original literals and six exact dynamic strings.",
+    "Complete token lists match original Ada: 370/420/329/375/808/923 tokens.",
+    "All guards, rejected paths, contracts and assertions retained.",
+    "Models, Ada, kernel support and proof budgets unchanged."
+  ],
+  "sha256": {
+    "ComposeBooleanArraySourceCandidate.lean": "ef67bb1840554421b5832fe09ce1b63d1de26e7a06c5c30e5209c2084034f3a3",
+    "ComposeBooleanArrayModelsSourcePart.lean": "b3033537946831e0a2645177b89d020c52efdfea654c15e35ce4a7e870432ed5",
+    "ComposeBooleanArrayContractsSourcePart.lean": "b735c3be384cf31fddebfa9f03429e53125e637069dbfd9fb816d3746666db30",
+    "ComposeBooleanArrayWorkersSourcePart.lean": "884f2fef9a1498e4b0b351513ea4cd8837c517d6b33d558410524b8685c7735f",
+    "ScalarInitializerArraySourceLexing.lean": "4c1ed72089364fa7ac7f5da17fc7e989fc1177d0474020b252895e55d15427e8",
+    "ScalarInitializerArraySourceNormalization.lean": "dfb5dbc17186b17ab9091f5a6d2cb22374dad8ea88a801748cfec8c72a4f1f84"
+  },
+  "remaining": "Complete helper/source compilation, fresh audits and measured memory behavior remain required."
+}

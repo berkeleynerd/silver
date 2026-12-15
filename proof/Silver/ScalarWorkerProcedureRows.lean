@@ -152,10 +152,10 @@ private theorem check (id : Identity) (after : Nat) (allSlots : List Nat) (rows 
     | some next => exact ih next
 
 include model reads in
-private theorem run_equal (id : Identity) (after : Nat)
+theorem run_equal (id : Identity) (after : Nat)
     (first : file.first ≤ after) (limit : after ≤ file.prefixBytes.length + 1) :
     let c : ProcedureCallNative.Invocation := ⟨s.procedure, id, after⟩
-    run c (actual lib s) = run c (original s) := by
+    run c (procedure lib.toPhysicalWorkers file s.ctx) = run c (originalRead s.sources) := by
   let c : ProcedureCallNative.Invocation := ⟨s.procedure, id, after⟩
   change run c (actual lib s) = run c (original s)
   unfold run CallBody.eval
@@ -193,14 +193,10 @@ theorem attempt_equal (first : file.first ≤ s.before.scan.position)
     | none => simp only [Option.map_none]
     | some head =>
       obtain ⟨id, after⟩ := head
-      obtain ⟨ref, _, source, visible, _, endEq⟩ := (resolve_iff bound).mp selected
-      have same := QualifiedNames.read_complete source
-      have positive : (QualifiedNames.read s.procedure.text.bytes s.procedure.before.scan.position).after ≠ 0 := same ▸ visible.1
-      have extent := (QualifiedNames.read_success s.procedure.text.bytes s.procedure.before.scan.position bound positive).2.2
-      rw [same, endEq] at extent
+      have extent := resolve_post bound selected
       simp only [Option.map_some]
       exact congrArg (fun result => some (Basic.finish s.procedure.text.bytes s.procedure.before result))
-        (run_equal lib s model reads id after (Nat.le_trans first (Nat.le_of_lt extent.1)) extent.2)
+        (run_equal lib s model reads id after (Nat.le_trans first (Nat.le_of_lt extent.1)) extent.2.1)
   · rfl
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.WorkerScanner.Procedure

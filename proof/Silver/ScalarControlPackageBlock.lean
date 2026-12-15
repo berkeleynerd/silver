@@ -40,7 +40,8 @@ theorem header_tables {file : OriginalFile} {globals : ParserState} {info : Meta
     rfl
   · constructor
     · intro bad
-      simp only [Ordinary.Scope.tables, ProcedureTables.localScope, scope, PackageHeader.catalog, reduceCtorEq, or_self] at bad
+      change h.catalog.role = .main ∨ h.catalog.role = .closedLocal at bad
+      cases held : h.inAction <;> simp [PackageHeader.catalog, held] at bad
     · intro _ i positive within kind
       have row := ApplicationPackageCalls.completedEnvironment_lookup h.signature.info i positive within available
       have effect : Packages.lookupRoutine env.library.effects i = some ⟨(h.signature.info.routineAt i).signature h.signature.info,
@@ -118,7 +119,9 @@ theorem block_at {file : OriginalFile} {globals info s} {env : Statements.Enviro
   have inputs := frame.entry valid tables
   obtain ⟨code, anchored, recovered⟩ := Application.body_source p (frame.family tables) inputs frame.prior success
   obtain ⟨source, traits, trace⟩ := recovered
-  have covered := trace.coverage (Application.footprint_frame inputs rfl frame.closed_body_context stored)
+  have privateRole : h.catalog.role = .packageRoutine ∨ h.catalog.role = .protectedAction := by
+    cases held : h.inAction <;> simp [PackageHeader.catalog, held]
+  have covered := trace.coverage (Application.footprint_frame inputs privateRole frame.closed_body_context stored)
   have calls := procs.block traits.2.2.2
   obtain ⟨scan, stopped, advanced⟩ := Application.body_reading p (frame.family tables) inputs frame.prior success
   have result := scan.entry

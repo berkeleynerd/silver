@@ -33,19 +33,22 @@ structure Frame where
   constantEnd : Nat
   result : Result := {}
   constraint : ScalarConstraintResult := ⟨0, .empty⟩
+  protectedComponent : Bool := false
 
 def initial (calls : Calls) (text : Source) (original : ParserState) (info : PackageBindings.Metadata)
-    (localObject : Bool) (catalog : Visibility.Catalog) : Frame :=
+    (localObject : Bool) (catalog : Visibility.Catalog) (protectedComponent : Bool := false) : Frame :=
   let first := calls.base.skip text original.position
   let last := calls.base.nameAfter text first
   let colonEnd := calls.base.take text last (.symbol ":")
   ⟨text, original, info, localObject, catalog, first, last, colonEnd,
-    calls.base.take text colonEnd (.word "constant"), {}, ⟨0, .empty⟩⟩
+    calls.base.take text colonEnd (.word "constant"), {}, ⟨0, .empty⟩, protectedComponent⟩
 
 def nameStep (calls : Calls) (s : Frame) : Option Frame := do
   if !calls.base.validName s.text ⟨s.first, s.last⟩ || s.colonEnd = 0 then none else
     let name : PackageBindings.NameSpan := ⟨s.first, s.last⟩
-    let frame ← if s.localObject then some (calls.base.hideOuter s.text s.original s.info name)
+    let frame ← if s.localObject || s.protectedComponent then
+        if s.protectedComponent && !ApplicationPackageNames.scopedNameFresh s.text s.info name true then none
+        else some (calls.base.hideOuter s.text s.original s.info name)
       else if calls.base.fresh s.text s.info name && calls.base.newName s.text s.original s.first s.last false then
         some {s.original with «hiding» := calls.base.hide s.text s.original.hiding s.first s.last}
       else none
@@ -80,15 +83,21 @@ def scalarStep (calls : Calls) (s : Frame) : Option Frame := do
         s.constraint.bounds, decide (s.constantEnd = 0), 0, 0⟩
     some {s with result := ⟨{s.result.object with
         initAfter := value.after, initialBounds := value.bounds,
-        frame := {s.result.object.frame with scalarNames := names}}, value.reads.stateReads⟩}
+        frame := {s.result.object.frame with
+          scalarNames := names
+          directCallees := PackageBindings.unionCallees s.original.directCallees value.reads.directCallees}}, value.reads.stateReads⟩}
 
-def booleanValue (calls : Calls) (s : Frame) : Nat × PackageBindings.StateSet :=
+def booleanFields (calls : Calls) (s : Frame) : Nat × PackageBindings.StateSet × PackageBindings.RoutineSet :=
   if s.localObject then
     let value := calls.boolean s.text s.result.object.frame s.result.object.initFirst s.first s.last
       {s.catalog with subtypes := s.result.object.frame.subtypeNames}
-    (value.1.after, value.2.stateReads)
+    (value.1.after, value.2.stateReads, PackageBindings.unionCallees s.original.directCallees value.2.directCallees)
   else (calls.base.booleanInitializer s.text s.result.object.frame s.result.object.initFirst s.first s.last,
-    s.result.reads)
+    s.result.reads, s.result.object.frame.directCallees)
+
+def booleanValue (calls : Calls) (s : Frame) : Nat × PackageBindings.StateSet :=
+  let value := booleanFields calls s
+  (value.1, value.2.1)
 
 def booleanStep (calls : Calls) (s : Frame) : Option Frame := do
   let value := booleanValue calls s
@@ -102,7 +111,9 @@ def booleanStep (calls : Calls) (s : Frame) : Option Frame := do
     some {s with result := ⟨{s.result.object with
         initAfter := value.1, booleanValue := flag,
         initialBounds := calls.base.singleton (if flag then 1 else 0),
-        frame := {s.result.object.frame with booleanNames := s.result.object.frame.booleanNames ++ [binding]}}, value.2⟩}
+        frame := {s.result.object.frame with
+          booleanNames := s.result.object.frame.booleanNames ++ [binding]
+          directCallees := (booleanFields calls s).2.2}}, value.2⟩}
 
 def finish (calls : Calls) (s : Frame) : Result :=
   let position := calls.base.take s.text s.result.object.initAfter (.symbol ";")
@@ -126,8 +137,8 @@ def Tree.eval (calls : Calls) (s : Frame) : Tree → Result
 def implementation : Tree := .name (.typed (.values .finished))
 
 def run (calls : Calls) (text : Source) (frame : ParserState) (info : PackageBindings.Metadata)
-    (localObject : Bool) (catalog : Visibility.Catalog) : Result :=
-  implementation.eval calls (initial calls text frame info localObject catalog)
+    (localObject : Bool) (catalog : Visibility.Catalog) (protectedComponent : Bool := false) : Result :=
+  implementation.eval calls (initial calls text frame info localObject catalog protectedComponent)
 
 def parsed (calls : Calls) (s : Frame) : Option Frame := do
   let named ← nameStep calls s
@@ -152,11 +163,11 @@ private theorem boolean_original {calls s out} (read : booleanStep calls s = som
 
 
 theorem run_eq (calls : Calls) (text : Source) (frame : ParserState) (info : PackageBindings.Metadata)
-    (localObject : Bool) (catalog : Visibility.Catalog) :
-    run calls text frame info localObject catalog =
-      ((parsed calls (initial calls text frame info localObject catalog)).map (finish calls)).getD {} := by
+    (localObject : Bool) (catalog : Visibility.Catalog) (protectedComponent : Bool := false) :
+    run calls text frame info localObject catalog protectedComponent =
+      ((parsed calls (initial calls text frame info localObject catalog protectedComponent)).map (finish calls)).getD {} := by
   simp only [run, implementation, Tree.eval, parsed, Option.bind_eq_bind]
-  cases first : nameStep calls (initial calls text frame info localObject catalog) with
+  cases first : nameStep calls (initial calls text frame info localObject catalog protectedComponent) with
   | none => rfl
   | some named =>
     simp only [Option.map_some, Option.getD_some, Option.bind_some]
@@ -166,17 +177,17 @@ theorem run_eq (calls : Calls) (text : Source) (frame : ParserState) (info : Pac
 
 /-- Every successful parse exposes its actual hidden frame and branch value.
 No semantic interpretation or proof success is a parsing premise. -/
-theorem source {calls text frame info localObject catalog} (accepted : (run calls text frame info localObject catalog).object.frame.position ≠ 0) :
+theorem source {calls text frame info localObject catalog protectedComponent} (accepted : (run calls text frame info localObject catalog protectedComponent).object.frame.position ≠ 0) :
     ∃ named typed value,
-      nameStep calls (initial calls text frame info localObject catalog) = some named ∧
+      nameStep calls (initial calls text frame info localObject catalog protectedComponent) = some named ∧
       typeStep calls named = some typed ∧
       (if typed.result.object.mark.kind = .integer then scalarStep calls typed else booleanStep calls typed) = some value ∧
-      finish calls value = run calls text frame info localObject catalog ∧ frame.position < (finish calls value).object.frame.position := by
-  rw [run_eq] at accepted ⊢
-  cases p : parsed calls (initial calls text frame info localObject catalog) with
+      finish calls value = run calls text frame info localObject catalog protectedComponent ∧ frame.position < (finish calls value).object.frame.position := by
+  rw [run_eq calls text frame info localObject catalog protectedComponent] at accepted ⊢
+  cases p : parsed calls (initial calls text frame info localObject catalog protectedComponent) with
   | none => simp only [p, Option.map_none, Option.getD_none] at accepted; exact False.elim (accepted rfl)
   | some value =>
-    have done : ((parsed calls (initial calls text frame info localObject catalog)).map (finish calls)).getD {} = finish calls value := by rw [p]; rfl
+    have done : ((parsed calls (initial calls text frame info localObject catalog protectedComponent)).map (finish calls)).getD {} = finish calls value := by rw [p]; rfl
     rw [done] at accepted
     simp only [Option.map_some, Option.getD_some]
     unfold parsed at p
@@ -200,10 +211,10 @@ theorem source {calls text frame info localObject catalog} (accepted : (run call
 The token primitive supplies this bound on its full domain. -/
 theorem position_bound (calls : Calls) (text : Source) (frame : ParserState)
     (info : PackageBindings.Metadata) (localObject : Bool) (catalog : Visibility.Catalog)
-    (bounded : ∀ t p token, calls.base.take t p token ≤ maxSourceLength + 1) :
-    (run calls text frame info localObject catalog).object.frame.position ≤ maxSourceLength + 1 := by
-  rw [run_eq]
-  cases parsed calls (initial calls text frame info localObject catalog) with
+    (bounded : ∀ t p token, calls.base.take t p token ≤ maxSourceLength + 1) (protectedComponent : Bool := false) :
+    (run calls text frame info localObject catalog protectedComponent).object.frame.position ≤ maxSourceLength + 1 := by
+  rw [run_eq calls text frame info localObject catalog protectedComponent]
+  cases parsed calls (initial calls text frame info localObject catalog protectedComponent) with
   | none => exact Nat.zero_le _
   | some value =>
     change (finish calls value).object.frame.position ≤ _

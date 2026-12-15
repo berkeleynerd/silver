@@ -3,6 +3,7 @@ module
 public import Silver.ApplicationPackageMainDeclarationOrigins
 public import Silver.ApplicationPackageMainDeclarationComposition
 public import Silver.ApplicationPackageUnitContext
+public import Silver.ProcedureNameTraceTraversal
 
 @[expose] public section
 
@@ -35,7 +36,11 @@ theorem main_start_after (other : Calls) (sources : ApplicationUnits.Bundle) (in
   let text := textOf sources
   let context := Names.readContext text (sources.units .mainBody).first info.nameFirst info.nameAfter
   let header := fixedAfter text (fixedAfter text (fixedAfter text context.after "procedure" true) "main" true) "is" true
-  change sparkPragmaAfter text header ≠ 0 at present
+  have normalized : mainStart (DeclarationLibraries.model other) sources info = sparkPragmaAfter text header := by
+    change sparkPragmaAfter text
+      (fixedAfter text (fixedAfter text (skipAt text (fixedAfter text context.after "procedure" true)) "main" true) "is" true) = _
+    rw [Predicate.fixedAfter_skipped (fixedAfter_result_bound text context.after "procedure" true (by decide))]
+  rw [normalized] at present ⊢
   have headerPresent : header ≠ 0 := by
     intro zero
     simp only [zero, sparkPragmaAfter, fixedAfter] at present

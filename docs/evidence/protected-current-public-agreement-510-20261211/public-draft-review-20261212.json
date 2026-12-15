@@ -1,0 +1,17 @@
+{
+  "review_target": "58774db55d plus the six uncommitted drafts below",
+  "reviewer": "/root/recover_operations/main_composition_design",
+  "selected_policy": "Astra Max; runtime model/effort and token/cost unavailable",
+  "read_only": true,
+  "findings": [],
+  "reviewed_sha256": {
+    "proof/Silver/ProtectedCurrentPhysicalReads.lean": "80806085f4311f151b59de983ec2409e07e009862c1b709a883915c51dd680e2",
+    "proof/Silver/ScalarWorkerPackedApplication.lean": "5a0ff448a50b094cdd35a779154e90a2dfd902113fe630a910eaad3f185a9a4e",
+    "proof/Silver/ScalarInitializerPackedExecutionBounds.lean": "83340fd359b000c07d3fb126a13c3de6ad8855c55868de0a5b3f89c64504031e",
+    "proof/Silver/ScalarInitializerPackedSourceExecution.lean": "5713ce798cadc6cf27c788718377093d3af61e0d1a91a8fdc707aab69a36b119",
+    "proof/Silver/ScalarExpressionSourceEndpoints.lean": "83688d56d9fc7d2117f5cf6b5c9c866715e8d02fb672317f22dad8f26c69c3cb",
+    "proof/Silver/ScalarExpressionCurrentSourceEndpoints.lean": "b6bac46defa2666193eb53c1c2775dd9023e953fe9fe28d15eef9595c0141db8"
+  },
+  "scope": "Actual backing stores, complete rejected results, source-derived protected and ordinary histories and unused routines, full Main trace, same physical library for each independent reading, and reading/tool agreement. Child APIs02844855ba/46f926519f/40da69b48a inspected directly.",
+  "limits": "Focused implementation review only; source gates, integrated validation and delivery review remain required."
+}

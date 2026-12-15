@@ -45,7 +45,7 @@ def queries (term : ExpressionActual) (entries : List (Entry ExpressionActual)) 
 @[simp] theorem binding_queries (ctx : Context) (name : PackageBindings.NameSpan)
     (kind : PackageBindings.ScalarKind) (qualified : Bool) :
     (bindingRead ctx name kind qualified).queriesValidity = false := by
-  cases h : ctx.catalog.role <;> simp [bindingRead, h]
+  cases h : ctx.catalog.role <;> simp [bindingRead, h, noReads]
 
 @[simp] theorem scalar_queries (ctx : Context) (slot : Nat) :
     (scalarRead ctx slot).queriesValidity = false := by

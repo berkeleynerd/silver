@@ -68,4 +68,11 @@ theorem LocalsAt.initialized {c text h catalog state final}
   | done => rfl
   | step _ _ _ _ _ _ ih => exact ih
 
+theorem LocalsAt.prefixes {c text h catalog state final}
+    (source : LocalsAt c text h catalog state final) :
+    final.prefixCallees = state.prefixCallees ∧ final.prefixAcquires = state.prefixAcquires := by
+  induction source with
+  | done => exact ⟨rfl, rfl⟩
+  | step _ _ _ _ _ _ ih => exact ih
+
 end Silver.ScalarFunctions.ExpressionFunctions.PackageNative

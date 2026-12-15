@@ -43,11 +43,9 @@ structure Interpreted (tokens : List String) (lib : PhysicalLibrary) : Prop wher
       some Basic.applicationBodyTokens ∧
     ∀ {file} (p : Ordinary.OriginalBody file) scope input,
       (ControlNative.Application.StatementSource.physical lib.toPhysicalWorkers p).basic scope input =
-        Basic.ApplicationAction.basic.run
-          (fun text ctx scan catalog procedures allow =>
-            basicRead lib.toPhysicalWorkers
-              (p.site ⟨text, ctx, catalog, procedures⟩ {scan with allowProcedureCalls := allow}))
-          scope.text scope.ctx input scope.catalog scope.procedures
+        Packages.ProtectedObjects.ApplicationBasic.implementation.eval
+          (applicationBasicCalls lib.toPhysicalWorkers (p.site scope input))
+          (Packages.ProtectedObjects.ApplicationBasic.frame (p.site scope input))
   loopBody : ∀ {file} (p : Ordinary.OriginalBody file) run scope before,
     OrdinaryScan.transition lib.toPhysicalWorkers p run .loopBody scope before =
       Loop.Program.body.execute .ordinary (p.loopSite scope before)

@@ -1,0 +1,323 @@
+Lean phase build started at 2026-12-12T03:05:10.833865+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=8192 build +Silver.ApplicationPackageFramesCandidate +Silver.ApplicationPackageFrameImports +Silver.ApplicationPackageHideImports +Silver.AxiomAudit
+✔ [153/161] Built Silver.ApplicationPackageFrames (1.2s)
+✔ [157/162] Built Silver.ApplicationNativeInitialization (1.5s)
+✔ [159/190] Built Silver.ApplicationNativeCommands (2.7s)
+✔ [193/209] Built Silver.ApplicationPackageFrameLoops (947ms)
+✔ [199/217] Built Silver.ApplicationNativeLoopFacts (1.2s)
+✔ [203/219] Built Silver.ApplicationPackageFrameValidity (935ms)
+✔ [205/219] Built Silver.ApplicationStateValidityNative (2.9s)
+✔ [206/221] Built Silver.ApplicationPackageFramesNative (3.1s)
+✔ [210/221] Built Silver.ApplicationStateValidityTables (3.1s)
+✔ [211/222] Built Silver.ApplicationPackageFrameInterpretation (2.0s)
+✔ [214/222] Built Silver.ApplicationStateValidityPrimitives (2.9s)
+✔ [215/226] Built Silver.ApplicationPackageImportedFrame (25s)
+✔ [217/226] Built Silver.ApplicationPackageHideOuter (2.7s)
+✔ [219/229] Built Silver.ApplicationPackageHideInterpretation (8.2s)
+✔ [221/229] Built Silver.ApplicationPackageHideModel (1.2s)
+✔ [225/232] Built Silver.ApplicationPackageFramesSource (774ms)
+✔ [230/250] Built Silver.ApplicationPackageFramesCandidate (39s)
+✔ [248/256] Built Silver.ApplicationPackageNamesExpressions (5.0s)
+✔ [249/256] Built Silver.ApplicationStateValidityImports (2.1s)
+✔ [250/257] Built Silver.ApplicationPackageNamesBodies (2.5s)
+✖ [252/257] Building Silver.ApplicationPackageFrameImports (1.1s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M8192 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/Silver/ApplicationPackageFrameImports.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ApplicationPackageFrameImports.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ApplicationPackageFrameImports.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ApplicationPackageFrameImports.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ApplicationPackageFrameImports.setup.json --json
+error: Silver/ApplicationPackageFrameImports.lean:43:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  withStateValidity imports other (Ty.source.arrow (Ty.state.arrow Ty.truth)) Function.validState
+    (locals Ty.source "text")
+    (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info") (locals Ty.number "position"))
+in the target expression
+  (if
+        withStateValidity imports other (Ty.source.arrow (Ty.state.arrow Ty.truth)) Function.validState
+            (locals Ty.source "text")
+            {
+              position :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).position,
+              names :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).names,
+              dynamicFirst :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).dynamicFirst,
+              dynamicAfter :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).dynamicAfter,
+              target :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).target,
+              capacity :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).capacity,
+              scalarNames :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).scalarNames,
+              arrayNames :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).arrayNames,
+              subtypeNames :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).subtypeNames,
+              booleanNames :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).booleanNames,
+              functions :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).functions,
+              pure :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).pure,
+              assignedInFunctions :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).assignedInFunctions,
+              directUses :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).directUses,
+              directCallees := withStateValidity imports other Ty.routineSet Function.emptyCallees,
+              «hiding» :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).hiding,
+              firstParameter :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).firstParameter,
+              procedures :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).procedures,
+              firstProcedureParameter :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).firstProcedureParameter,
+              contextFirst :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).contextFirst,
+              packageFirst :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).packageFirst,
+              packageAfter :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).packageAfter } =
+          true then
+      {
+        position :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).position,
+        names :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).names,
+        dynamicFirst :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).dynamicFirst,
+        dynamicAfter :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).dynamicAfter,
+        target :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).target,
+        capacity :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).capacity,
+        scalarNames :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).scalarNames,
+        arrayNames :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).arrayNames,
+        subtypeNames :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).subtypeNames,
+        booleanNames :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).booleanNames,
+        functions :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).functions,
+        pure :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info") (locals Ty.number "position")).pure,
+        assignedInFunctions :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).assignedInFunctions,
+        directUses :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).directUses,
+        directCallees := withStateValidity imports other Ty.routineSet Function.emptyCallees,
+        «hiding» :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).hiding,
+        firstParameter :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).firstParameter,
+        procedures :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).procedures,
+        firstProcedureParameter :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).firstProcedureParameter,
+        contextFirst :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).contextFirst,
+        packageFirst :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).packageFirst,
+        packageAfter :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).packageAfter }
+    else invalidState) =
+    if
+        stateValid (locals Ty.source "text")
+            (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info") (locals Ty.number "position")) =
+          true then
+      importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info") (locals Ty.number "position")
+    else invalidState
+
+imports : ValidityNative.Imports
+other : Calls Function
+locals : Locals
+valid : Expressions.ValidText (locals Ty.source "text")
+typed : ValidityNative.ImportedTypes (locals Ty.state "exports")
+⊢ (if
+        withStateValidity imports other (Ty.source.arrow (Ty.state.arrow Ty.truth)) Function.validState
+            (locals Ty.source "text")
+            {
+              position :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).position,
+              names :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).names,
+              dynamicFirst :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).dynamicFirst,
+              dynamicAfter :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).dynamicAfter,
+              target :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).target,
+              capacity :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).capacity,
+              scalarNames :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).scalarNames,
+              arrayNames :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).arrayNames,
+              subtypeNames :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).subtypeNames,
+              booleanNames :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).booleanNames,
+              functions :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).functions,
+              pure :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).pure,
+              assignedInFunctions :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).assignedInFunctions,
+              directUses :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).directUses,
+              directCallees := withStateValidity imports other Ty.routineSet Function.emptyCallees,
+              «hiding» :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).hiding,
+              firstParameter :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).firstParameter,
+              procedures :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).procedures,
+              firstProcedureParameter :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).firstProcedureParameter,
+              contextFirst :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).contextFirst,
+              packageFirst :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).packageFirst,
+              packageAfter :=
+                (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+                    (locals Ty.number "position")).packageAfter } =
+          true then
+      {
+        position :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).position,
+        names :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).names,
+        dynamicFirst :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).dynamicFirst,
+        dynamicAfter :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).dynamicAfter,
+        target :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).target,
+        capacity :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).capacity,
+        scalarNames :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).scalarNames,
+        arrayNames :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).arrayNames,
+        subtypeNames :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).subtypeNames,
+        booleanNames :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).booleanNames,
+        functions :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).functions,
+        pure :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info") (locals Ty.number "position")).pure,
+        assignedInFunctions :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).assignedInFunctions,
+        directUses :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).directUses,
+        directCallees := withStateValidity imports other Ty.routineSet Function.emptyCallees,
+        «hiding» :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).hiding,
+        firstParameter :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).firstParameter,
+        procedures :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).procedures,
+        firstProcedureParameter :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).firstProcedureParameter,
+        contextFirst :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).contextFirst,
+        packageFirst :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).packageFirst,
+        packageAfter :=
+          (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info")
+              (locals Ty.number "position")).packageAfter }
+    else invalidState) =
+    if
+        stateValid (locals Ty.source "text")
+            (importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info") (locals Ty.number "position")) =
+          true then
+      importedFrameRaw (locals Ty.state "exports") (locals Ty.metadata "info") (locals Ty.number "position")
+    else invalidState
+✔ [253/258] Built Silver.ApplicationPackageNamesEquations (6.6s)
+✔ [256/271] Built Silver.ApplicationPackageNamesMeaning (2.9s)
+✔ [301/302] Built Silver.ApplicationPackagePrimitiveImports (1.1s)
+Some required targets logged failures:
+- Silver.ApplicationPackageFrameImports
+error: build failed
+
+Lean phase build finished at 2026-12-12T03:07:17.843591+00:00; elapsed 127.010s; exit 1

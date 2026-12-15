@@ -1,0 +1,1034 @@
+{
+  "assumptions": [
+    {
+      "assumptions": [
+        {
+          "arg": 2,
+          "predicate": "CLAIM_POST"
+        },
+        {
+          "arg": 3,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 4,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 5,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 6,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 7,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 8,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 2,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 3,
+          "predicate": "CLAIM_AORTE"
+        },
+        {
+          "arg": 4,
+          "predicate": "CLAIM_AORTE"
+        },
+        {
+          "arg": 5,
+          "predicate": "CLAIM_AORTE"
+        },
+        {
+          "arg": 6,
+          "predicate": "CLAIM_AORTE"
+        },
+        {
+          "arg": 7,
+          "predicate": "CLAIM_AORTE"
+        },
+        {
+          "arg": 8,
+          "predicate": "CLAIM_AORTE"
+        },
+        {
+          "arg": 2,
+          "predicate": "CLAIM_AORTE"
+        }
+      ],
+      "claim": {
+        "arg": 1,
+        "predicate": "CLAIM_AORTE"
+      }
+    }
+  ],
+  "entities": {
+    " 1": {
+      "name": "Main",
+      "sloc": [
+        {
+          "column": 11,
+          "file": "main.adb",
+          "line": 2
+        }
+      ]
+    },
+    " 2": {
+      "name": "Silver_IO.Put_Line",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_io.ads",
+          "line": 18
+        }
+      ]
+    },
+    " 3": {
+      "name": "Protected_Example.Mailbox.Clear",
+      "sloc": [
+        {
+          "column": 17,
+          "file": "protected_example.ads",
+          "line": 5
+        }
+      ]
+    },
+    " 4": {
+      "name": "Protected_Example.Mailbox.Is_Full",
+      "sloc": [
+        {
+          "column": 16,
+          "file": "protected_example.ads",
+          "line": 7
+        }
+      ]
+    },
+    " 5": {
+      "name": "Protected_Example.Mailbox.Put",
+      "sloc": [
+        {
+          "column": 17,
+          "file": "protected_example.ads",
+          "line": 4
+        }
+      ]
+    },
+    " 6": {
+      "name": "Protected_Example.Mailbox.Read",
+      "sloc": [
+        {
+          "column": 16,
+          "file": "protected_example.ads",
+          "line": 6
+        }
+      ]
+    },
+    " 7": {
+      "name": "Protected_Example.Snapshot",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "protected_example.ads",
+          "line": 13
+        }
+      ]
+    },
+    " 8": {
+      "name": "Protected_Example.Store",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "protected_example.ads",
+          "line": 12
+        }
+      ]
+    }
+  },
+  "flow": [
+    {
+      "check_tree": {
+      },
+      "col": 4,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 4,
+      "message": {
+        "text": "initialization of \"Result\" has no effect"
+      },
+      "msg_id": 0,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__0.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 4,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 5,
+      "message": {
+        "text": "initialization of \"Occupied\" has no effect"
+      },
+      "msg_id": 1,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__1.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 8,
+      "message": {
+        "text": "\"Written_Count\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 2,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__2.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 8,
+      "message": {
+        "text": "\"Flushed\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 3,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__3.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 8,
+      "message": {
+        "text": "\"Succeeded\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 4,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__4.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 8,
+      "message": {
+        "text": "\"Written_Bytes\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 5,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__5.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 9,
+      "message": {
+        "text": "\"Written_Count\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 6,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__6.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 9,
+      "message": {
+        "text": "\"Flushed\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 7,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__7.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 9,
+      "message": {
+        "text": "\"Succeeded\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 8,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__8.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 9,
+      "message": {
+        "text": "\"Written_Bytes\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 9,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__9.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 13,
+      "message": {
+        "text": "\"Written_Count\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 10,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__10.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 13,
+      "message": {
+        "text": "\"Flushed\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 11,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__11.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 13,
+      "message": {
+        "text": "\"Succeeded\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 12,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__12.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 13,
+      "message": {
+        "text": "\"Written_Bytes\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 13,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__13.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 14,
+      "message": {
+        "text": "\"Written_Count\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 14,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__14.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 14,
+      "message": {
+        "text": "\"Flushed\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 15,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__15.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 14,
+      "message": {
+        "text": "\"Succeeded\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 16,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__16.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 14,
+      "message": {
+        "text": "\"Written_Bytes\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 17,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__17.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 17,
+      "message": {
+        "text": "\"Written_Count\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 18,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__18.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 17,
+      "message": {
+        "text": "\"Flushed\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 19,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__19.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 17,
+      "message": {
+        "text": "\"Succeeded\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 20,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__20.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 17,
+      "message": {
+        "text": "\"Written_Bytes\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 21,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__21.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 18,
+      "message": {
+        "text": "\"Written_Count\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 22,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__22.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 18,
+      "message": {
+        "text": "\"Flushed\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 23,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__23.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 18,
+      "message": {
+        "text": "\"Succeeded\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 24,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__24.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 18,
+      "message": {
+        "text": "\"Written_Bytes\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 25,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__25.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 22,
+      "message": {
+        "text": "\"Written_Count\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 26,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__26.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 22,
+      "message": {
+        "text": "\"Flushed\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 27,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__27.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 22,
+      "message": {
+        "text": "\"Succeeded\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 28,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__28.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 22,
+      "message": {
+        "text": "\"Written_Bytes\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 29,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main__flow__29.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ],
+  "pragma_assume": [
+  ],
+  "progress": "PROGRESS_PROOF",
+  "proof": [
+    {
+      "check_col": 11,
+      "check_file": "main.adb",
+      "check_line": 2,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.09870000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.00000000000000E-06
+            },
+            "altergo": {
+              "result": "High failure (signaled)",
+              "steps": 1,
+              "time": 1.00000000000000E-06
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 11,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "prover",
+      "line": 2,
+      "message": {
+        "text": "ceiling priority protocol is respected for \"Protected_Example.Mailbox\""
+      },
+      "msg_id": 30,
+      "rule": "VC_CEILING_PRIORITY_PROTOCOL",
+      "severity": "info",
+      "stats": {
+        "Z3": {
+          "count": 1,
+          "max_steps": 1,
+          "max_time": 9.99999997475243E-07
+        }
+      },
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ],
+  "skip_flow_proof": [
+  ],
+  "skip_proof": [
+  ],
+  "spark": {
+    " 1": "all"
+  },
+  "stop_reason": "STOP_REASON_NONE",
+  "timings": {
+    " 1": {
+      "gnat2why.vc_generation": 2.36900011077523E-03,
+      "gnatwhy3.init": 3.15174013376236E-01,
+      "gnatwhy3.register_vcs": 1.88740007579327E-02,
+      "gnatwhy3.run_vcs": 1.40000001920271E-05,
+      "gnatwhy3.save_session": 4.52800001949072E-03,
+      "gnatwhy3.schedule_vcs": 1.54240000993013E-02,
+      "gnatwhy3.transformations.counterexamples_dependent_intros": 1.47200003266335E-03,
+      "gnatwhy3.transformations.detect_polymorphism": 3.70000016118865E-05,
+      "gnatwhy3.transformations.discriminate_if_poly": 1.99900000552589E-06,
+      "gnatwhy3.transformations.eliminate_algebraic": 3.56000004103407E-04,
+      "gnatwhy3.transformations.eliminate_algebraic_if_poly": 3.41000006301329E-04,
+      "gnatwhy3.transformations.eliminate_builtin": 2.02200002968311E-03,
+      "gnatwhy3.transformations.eliminate_definition_conditionally": 8.19990018499084E-05,
+      "gnatwhy3.transformations.eliminate_epsilon": 1.65000004926696E-04,
+      "gnatwhy3.transformations.eliminate_gnatprove_guard_epsilon": 2.43000002228655E-04,
+      "gnatwhy3.transformations.eliminate_inductive": 9.30000023799948E-05,
+      "gnatwhy3.transformations.eliminate_literal": 3.72000009519979E-04,
+      "gnatwhy3.transformations.eliminate_projections_sums": 1.25998994917609E-04,
+      "gnatwhy3.transformations.eliminate_recursion": 9.00000031833770E-06,
+      "gnatwhy3.transformations.encoding_smt_if_poly": 9.99000008050643E-07,
+      "gnatwhy3.transformations.inline_trivial": 5.37700019776821E-03,
+      "gnatwhy3.transformations.introduce_premises": 2.99990006169537E-05,
+      "gnatwhy3.transformations.monomorphise_goal": 6.00000021222513E-06,
+      "gnatwhy3.transformations.remove_unused": 1.62100000306964E-03,
+      "gnatwhy3.transformations.simplify_formula": 3.79000004613772E-04,
+      "gnatwhy3.transformations.split_goal_wp_conj": 1.03890001773834E-02,
+      "gnatwhy3.transformations.split_premise_right": 9.99990006675944E-05
+    },
+    "global": {
+      "flow analysis": 7.06099998205900E-03,
+      "globals (advanced)": 1.24730002135038E-02,
+      "globals (basic)": 1.79420001804829E-02,
+      "init_why_sections": 5.90000010561198E-04,
+      "marking": 7.37999973352998E-04,
+      "properties (advanced)": 8.60000000102445E-05,
+      "translation of standard": 9.03000007383525E-04
+    }
+  },
+  "warn_error": [
+    {
+      "check_tree": {
+      },
+      "col": 31,
+      "file": "main.adb",
+      "how_proved": "trivial",
+      "line": 9,
+      "message": {
+        "text": "attribute \"Image\" has an implementation-defined length [image-attribute-length]"
+      },
+      "rule": "image-attribute-length",
+      "severity": "warning",
+      "suppressed": "",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 31,
+      "file": "main.adb",
+      "how_proved": "trivial",
+      "line": 14,
+      "message": {
+        "text": "attribute \"Image\" has an implementation-defined length [image-attribute-length]"
+      },
+      "rule": "image-attribute-length",
+      "severity": "warning",
+      "suppressed": "",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 31,
+      "file": "main.adb",
+      "how_proved": "trivial",
+      "line": 18,
+      "message": {
+        "text": "attribute \"Image\" has an implementation-defined length [image-attribute-length]"
+      },
+      "rule": "image-attribute-length",
+      "severity": "warning",
+      "suppressed": "",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 31,
+      "file": "main.adb",
+      "how_proved": "trivial",
+      "line": 23,
+      "message": {
+        "text": "attribute \"Image\" has an implementation-defined length [image-attribute-length]"
+      },
+      "rule": "image-attribute-length",
+      "severity": "warning",
+      "suppressed": "",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 31,
+      "file": "main.adb",
+      "how_proved": "trivial",
+      "line": 8,
+      "message": {
+        "text": "references to the \"Image\" attribute are handled in an imprecise way, so nothing will be known about the evaluation of the attribute reference apart from a bound on its length [imprecise-image]"
+      },
+      "rule": "imprecise-image",
+      "severity": "warning",
+      "suppressed": "",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 31,
+      "file": "main.adb",
+      "how_proved": "trivial",
+      "line": 9,
+      "message": {
+        "text": "references to the \"Image\" attribute are handled in an imprecise way, so nothing will be known about the evaluation of the attribute reference apart from a bound on its length [imprecise-image]"
+      },
+      "rule": "imprecise-image",
+      "severity": "warning",
+      "suppressed": "",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 31,
+      "file": "main.adb",
+      "how_proved": "trivial",
+      "line": 13,
+      "message": {
+        "text": "references to the \"Image\" attribute are handled in an imprecise way, so nothing will be known about the evaluation of the attribute reference apart from a bound on its length [imprecise-image]"
+      },
+      "rule": "imprecise-image",
+      "severity": "warning",
+      "suppressed": "",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 31,
+      "file": "main.adb",
+      "how_proved": "trivial",
+      "line": 14,
+      "message": {
+        "text": "references to the \"Image\" attribute are handled in an imprecise way, so nothing will be known about the evaluation of the attribute reference apart from a bound on its length [imprecise-image]"
+      },
+      "rule": "imprecise-image",
+      "severity": "warning",
+      "suppressed": "",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 31,
+      "file": "main.adb",
+      "how_proved": "trivial",
+      "line": 17,
+      "message": {
+        "text": "references to the \"Image\" attribute are handled in an imprecise way, so nothing will be known about the evaluation of the attribute reference apart from a bound on its length [imprecise-image]"
+      },
+      "rule": "imprecise-image",
+      "severity": "warning",
+      "suppressed": "",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 31,
+      "file": "main.adb",
+      "how_proved": "trivial",
+      "line": 18,
+      "message": {
+        "text": "references to the \"Image\" attribute are handled in an imprecise way, so nothing will be known about the evaluation of the attribute reference apart from a bound on its length [imprecise-image]"
+      },
+      "rule": "imprecise-image",
+      "severity": "warning",
+      "suppressed": "",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 31,
+      "file": "main.adb",
+      "how_proved": "trivial",
+      "line": 22,
+      "message": {
+        "text": "references to the \"Image\" attribute are handled in an imprecise way, so nothing will be known about the evaluation of the attribute reference apart from a bound on its length [imprecise-image]"
+      },
+      "rule": "imprecise-image",
+      "severity": "warning",
+      "suppressed": "",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 31,
+      "file": "main.adb",
+      "how_proved": "trivial",
+      "line": 23,
+      "message": {
+        "text": "references to the \"Image\" attribute are handled in an imprecise way, so nothing will be known about the evaluation of the attribute reference apart from a bound on its length [imprecise-image]"
+      },
+      "rule": "imprecise-image",
+      "severity": "warning",
+      "suppressed": "",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ]
+}

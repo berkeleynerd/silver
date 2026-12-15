@@ -22,6 +22,7 @@ inductive Function : Ty → Type
   | object : Function (.arrow .source (.arrow .state (.arrow .metadata .objectResult)))
   | validState : Function (.arrow .source (.arrow .state .truth))
   | initialState : Function .state
+  | noName : Function .nameSpan
   | maxExports : Function .number
 
 def functionNames : FunctionNames Function
@@ -30,6 +31,7 @@ def functionNames : FunctionNames Function
   | _, .fresh => ["package_name_fresh"] | _, .sameName => ["packages",".","same_name"] | _, .hide => ["hide_name"]
   | _, .subtype => ["subtype_declaration_at"] | _, .object => ["package_object_at"]
   | _, .validState => ["valid_state"] | _, .initialState => ["initial_state"]
+  | _, .noName => ["packages",".","no_name"]
   | _, .maxExports => ["packages",".","max_exports"]
 
 def functions (calls : SpecificationCalls) : Calls Function
@@ -38,6 +40,7 @@ def functions (calls : SpecificationCalls) : Calls Function
   | _, .fresh => calls.fresh | _, .sameName => calls.sameName | _, .hide => calls.hide
   | _, .subtype => calls.subtype | _, .object => fun text state info => calls.object text state info false
   | _, .validState => calls.stateValid | _, .initialState => Compose.initialState
+  | _, .noName => {}
   | _, .maxExports => PackageBindings.maxExports
 
 abbrev E := Expr Function

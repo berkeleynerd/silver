@@ -13,10 +13,21 @@ set_option backward.dsimp.instances true
 set_option maxRecDepth 10000
 set_option maxHeartbeats 2000000
 
+/-- The full input record is retained apart from the assigned callee field,
+for any prefix expression and arbitrary native locals. -/
+theorem seedInputCallees_meaning (calls : CompletionCalls) (fuel : Nat) (locals : Locals)
+    (callees : Expr Fn .routineSet) :
+    (seedInputCallees callees).eval (modelFunctions calls) (modelProcedures calls) fuel locals =
+      some ⟨locals.set .appScan "input" {locals .appScan "input" with
+        directCallees := PackageBindings.unionCallees (locals .state "frame").directCallees
+          (callees.eval (modelFunctions calls) locals)}, false⟩ := rfl
+
 def dispatchInput (locals : Locals) : ApplicationScan :=
   {locals .appScan "input" with
     allowProcedureCalls := decide ((locals .routine "item").kind = .procedure)
-    reads := locals .stateSet "reads"}
+    reads := locals .stateSet "reads"
+    directCallees := PackageBindings.unionCallees (locals .state "frame").directCallees
+      PackageBindings.emptyRoutineSet}
 
 def dispatched (calls : CompletionCalls) (locals : Locals) : ApplicationScan :=
   calls.applicationTail (locals .source "text") (locals .parseContext "context") (dispatchInput locals)
@@ -80,7 +91,8 @@ def footerStep (calls : CompletionCalls) (locals : Locals) : Outcome :=
 local macro "reduce_completion_body" : tactic => `(tactic|
   (dsimp only [dispatchCommands, returnCommands, footerCommands, dispatchStep, dispatchInput, dispatched,
     returnStep, returnedScan, returnedAfter, footerStep, footerFirst, footerLast, footerFollowing,
-    fail, failed, finishedItem, finishedInfo, completionEffects, ApplicationPackageProcedure.Command.list, List.foldr,
+    fail, failed, finishedItem, finishedInfo, completionEffects, seedInputCallees,
+    ApplicationPackageProcedure.Command.list, List.foldr,
     ApplicationPackageProcedure.Command.eval, Primitive.eval, Outcome.bind,
     Place.set, Place.expression, Expr.eval, Field.get, Field.set, Index.get, Index.set,
     modelFunctions, Locals.set, text, globals, info, item, frame, position, result, input, context,

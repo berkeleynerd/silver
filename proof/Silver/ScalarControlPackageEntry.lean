@@ -39,7 +39,7 @@ structure Frame (file : OriginalFile) (h : PackageHeader) (s : InitializationFra
   first : file.first ≤ s.frame.position
   fields : ScalarStateFields h.signature.info.states s.frame.scalarNames
   earlier : ∀ state ∈ h.signature.info.states, state.name.first < s.frame.position
-  declarations : StateDeclarations file.prefixBytes h.signature.info.states
+  declarations : OrdinaryState.StateNames file.prefixBytes h.signature.info.states
   typed : h.signature.info.Typed
   bounds : ∀ state ∈ h.signature.info.states, state.declaredBounds.isEmpty = false
 
@@ -65,7 +65,8 @@ private theorem length_sources (text : Source) (ctx : ParseContext) :
 
 theorem Frame.family {file h s} (frame : Frame file h s) (tables : Visibility.Catalog → Bodies) :
     Application.Family (machine file (bodyContext h s) h.catalog tables) (scope file h s) := by
-  refine ⟨(by intro impossible; cases impossible), fun _ => frame.bounds, fun _ => rfl, ?_, ?_⟩
+  refine ⟨(by intro impossible; cases held : h.inAction <;> simp [scope, PackageHeader.catalog, held] at impossible),
+    fun _ => frame.bounds, fun _ => rfl, ?_, ?_⟩
   · intro names
     apply MainPhysical.ordinaryLengths
     change ∀ name ∈ s.frame.names, name.staticLength ≤ maxSourceLength
@@ -87,14 +88,21 @@ theorem Frame.entry {file h s} (frame : Frame file h s) (valid : file.Valid) (ta
       ⟨file.text, ((machine file c h.catalog tables).native (scope file h s)).model, h.catalog, {}, input h s⟩
       (layout file.prefixBytes.length h.signature.info c)
     rw [model]
-    apply ProcedureCallNative.CallerFrame.packageBody file.prefixBytes.length rfl frame.declarations frame.fields.bodyEnvironment
-    intro slot _ _ _
-    change ((bodyContext h s).flow (input h s).scan.facts).scalars slot = c.analysis.declared slot
-    have declared := congrFun (congrArg Flow.scalars
-      (ExpressionFunctions.initialFlow_declared (context s) frame.closed_context.noArguments rfl)) slot
-    cases kind : h.item.kind with
-    | function => rw [bodyFlow_function s kind]; exact declared
-    | procedure => rw [bodyFlow_procedure s kind]; exact declared
+    have hidden : Application.Hidden file.prefixBytes c (layout file.prefixBytes.length h.signature.info c)
+        (c.flow (input h s).scan.facts) := by
+      intro slot _ _ _
+      have declared := congrFun (congrArg Flow.scalars
+        (ExpressionFunctions.initialFlow_declared (context s) frame.closed_context.noArguments rfl)) slot
+      cases kind : h.item.kind with
+      | function => rw [bodyFlow_function s kind]; exact declared
+      | procedure => rw [bodyFlow_procedure s kind]; exact declared
+    cases held : h.inAction with
+    | false =>
+      exact .packageBody file.prefixBytes.length (by simp [PackageHeader.catalog, held])
+        frame.declarations frame.fields.bodyEnvironment hidden
+    | true =>
+      exact .protectedAction file.prefixBytes.length (by simp [PackageHeader.catalog, held])
+        frame.declarations frame.fields.bodyEnvironment hidden
 
 theorem Frame.prior {file h s} (frame : Frame file h s) : Application.PriorStates (scope file h s) (input h s) :=
   fun _ => frame.earlier

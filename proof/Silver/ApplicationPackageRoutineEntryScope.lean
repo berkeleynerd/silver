@@ -29,7 +29,7 @@ theorem state_bounds_of_metadata {text : PackageBindings.Text} {info : PackageBi
     simpa only [PackageBindings.Metadata.stateAt, Nat.add_one_sub_one,
       List.getD_eq_getElem?_getD, List.getElem?_eq_getElem inside, Option.getD_some] using same
   simp only [PackageBindings.stateValid, selected, Bool.and_eq_true] at checked
-  simpa only [Bool.not_eq_true'] using checked.1.1.2
+  simpa only [Bool.not_eq_true'] using checked.1.1.1.2
 
 /-- State declaration identities and bounds are unchanged by routine
 completion. The final native metadata check therefore supplies precisely the
@@ -38,7 +38,8 @@ theorem state_bounds_from_final {text : PackageBindings.Text} {before final : Pa
     (same : before.states = final.states) (complete : PackageBindings.completeMetadata text final = true) :
     ∀ state ∈ before.states, state.declaredBounds.isEmpty = false := by
   rw [same]
-  exact state_bounds_of_metadata (Bool.and_eq_true_iff.mp complete).1
+  simp only [PackageBindings.completeMetadata, Bool.and_eq_true] at complete
+  exact state_bounds_of_metadata complete.1.1.1
 
 def CompletionFrames.bodySource {reader : BooleanElaboration.Native.Reader} {calls : CompletionCalls}
     {text : Source} {globals : ParserState} {info : PackageBindings.Metadata} {result : CompletionResult}

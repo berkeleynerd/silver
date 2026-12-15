@@ -161,6 +161,118 @@ of the tool model assumes that reader interpretation for its context. A
 construction of a `PhysicalLibrary` for all raw worker arguments remains a
 separate claim. [Physical reader review and response](reviews/review-scalar-physical-library-20261202/README.md)
 
+### Library-level protected scalar object
+
+The #417 package form has one protected singleton with initialized private
+scalar fields. The environment task is the sole caller. The specification
+reader's two loops have a source-cursor termination proof. A successful private
+declaration sequence appends the original names, types, initializer spans and
+computed values to the state table in declaration order. Boolean initialization
+checks visibility at each declaration before adding the new component.
+[Initializer origins](../proof/Silver/ProtectedComponentOrigins.lean) ·
+[Visibility checks](evidence/protected-objects-508-20261211/component-literal/) ·
+[Feature record](protected-objects.md)
+
+For every valid bundle layout, the [private component comparison](../proof/Silver/ProtectedPhysicalComponents.lean)
+uses the selected constraint, Integer and Boolean readers on the frame left
+by `Hide_Outer`. The [two declaration loops](../proof/Silver/ProtectedDeclarationPhysical.lean)
+carry the frame through each member and field. The comparison covers a
+rejected attempt before the literal check and preserves metadata written by
+earlier declarations. It uses the same source prefix, library and storage as
+the enclosing package reader. It requires no successful admission.
+The [binding review](protected-objects.md#response-to-the-december-14-review)
+distinguishes interpreted steps from pinned statements whose meaning
+is paired by hand. See the [declaration](../proof/Silver/ProtectedDeclarationNative.lean)
+and [operation](../proof/Silver/ProtectedOperationNative.lean) readers.
+
+At the [packed endpoint](../proof/Silver/ProtectedCurrentSourceSafety.lean),
+`packed_declaration` takes the physical readers through `SourceLibraries`
+and compares declarations without requiring admission. `packed_safety`
+uses one accepted physical reading for the declaration, action table,
+initialized program, tool job and execution. It takes `PhysicalWorkers`,
+`PhysicalSource.Execution` and `PhysicalSource.NativeContracts` as
+parameters, along with the outer readers, unit source interpretation,
+backing storage and tool contract. The tool model for a supplied context
+does not construct a physical library or exhibit a closed protected
+example satisfying all these premises. [#542](https://github.com/berkeleynerd/silver/issues/542)
+tracks an example with the worker equations and contracts instantiated
+and the separate question of trace uniqueness.
+The [current reader comparison](../proof/Silver/ProtectedCurrentPhysicalReads.lean)
+compares whole scans for each installation, ordinary or protected. The older
+per-callee `RoutineBodyWalk` formulation has no proved equivalence to this
+one. The current assurance claim concerns the current language.
+
+For every argument vector the
+[environment trace](../proof/Silver/ProtectedEnvironmentSafety.lean)
+follows the selected branches, loop iterations, wrapper calls and output
+prefixes. A visit gives the operation ordinal, incoming state, arguments
+and result. Ordinary assignments can occur between visits. Each acquisition
+identifies the actual caller, has an edge from that caller and satisfies the
+target priority inequality. An action cannot acquire a second lock. The
+theorem supplies a trace for each input without asserting uniqueness.
+
+The [obligation inventory](../proof/Silver/ProtectedToolDomain.lean)
+covers elaboration, Main, every routine and action, direct calls and
+potential acquisitions. This includes unused operations and syntactically
+present calls in dead branches. The [tool pipeline](../proof/Silver/ProtectedToolPipeline.lean)
+assumes faithful external generation. Its `generationFaithful` premise
+requires every generated scalar check to refine a source position and every
+source position to have a refinement or a permitted elimination. The external
+`eliminated` predicate carries no certificate. The same premise requires
+exact coverage of Silver's structural duties in the generated model. It
+does not map each duty to a particular GNATprove record. Lean discharges
+every source occurrence and proves the semantic duties independently of
+pruning. Successful physical proof of the bounded workload is a separate
+tool assumption.
+[Tool assumptions](trusted-boundary.md#library-level-protected-object-boundary)
+
+For the protected route the [assessment](../proof/Silver/ProtectedAssessment.lean)
+uses both indexed ALIs and their phase-one copies. It requires matching
+package specification checksums. Every retained direct protected target must
+have a locking row. A lock can also survive removal of a direct call, as
+happens in the retained static-false examples. Source-site proofs establish
+the caller's direct-use and callee masks, including Main-local runtime
+calls. The independent Why work order counts only annotated, correctly
+located Main ceiling checks. A missing work order requires a successful
+absence check. The [projected driver route](../proof/Silver/ProtectedObserved.lean)
+links these files to the same proof invocation as the generated obligations.
+The `Observed` conclusion quantifies over `Driver.Producer` and
+`Driver.Stable`. The former requires authentic output for that invocation,
+including the declared ALI and Why formats on the protected route. The
+latter requires stable workspace observations. The theorem derives the
+reader results under those premises and supplies neither premise itself.
+The [ALI transitions](../proof/Silver/ProtectedAliNative.lean) and
+[Why reader](../proof/Silver/ProtectedWhyNative.lean) refine the two
+file models on the declared producer domains. The [assessment program](../proof/Silver/ProtectedAssessmentProgram.lean)
+evaluates the ordered checks and assesses the final receipt even on a
+failed read. A missing success flag prevents resolution regardless of the
+ceiling bit. On ALI parse failure the proof covers this rejection. Ada
+may retain partial array writes that the [reader model](../proof/Silver/ProtectedAliNativeState.lean)
+discards. Receipt equality applies to the supported producer files.
+The [Main gate](../proof/Silver/ProtectedGateExecution.lean)
+uses the rendered driver and receipt sources. For the same packet the
+assessed bit determines the projected ceiling rows and the context
+inspected on a successful Main read. Ordinary packages skip assessment.
+The gate quantifies over read, size and completeness responses and returns
+early on failure.
+The [SPARK report contracts](../src/silver_library_reports.ads) connect
+the executable scanner to `Application_Report_Policy`. For an audited
+projection within the declared bounds, that policy agrees with
+`Unbounded_Application_Report_Policy` on the raw input.
+The Lean gate takes the report response as an input. It does not
+derive acceptance of arbitrary raw reports. Flow witnesses, tool completion
+and publication effects have separate verification and environmental
+requirements.
+[Delivery assurance and validation](protected-objects.md#delivery-assurance-and-validation)
+
+The integrated Linux compiler proved, built, bound and ran the saturating
+counter, two-field mailbox and Rosetta Singleton. These controls exercise the
+same three author units and generated Ravenscar configuration used by the
+driver. For the mailbox the retained Main unit acquired the lock and carried
+the instance and ceiling evidence, while the declaring package carried the
+operation rows. [Integrated control results](https://github.com/berkeleynerd/silver/issues/511#issuecomment-7611196901) ·
+[Producer evidence](evidence/protected-call-reports-511-20261211/README.md)
+
 ## Small nonrecursive scalar functions
 
 The [function increment](scalar-functions.md) extends ordered Main declarations
@@ -1311,10 +1423,11 @@ output site, ruling out invalid-input output; this semantic schema does not add
 another accepted native safety-record class. Path-check refinement preserves the
 exact normalized schema and context; declaration checks retain their shared
 refinement rules.
-Every emitted safety obligation must correspond to the appropriate range,
-length, index, overflow or nonzero-divisor channel and its scalar, Image, loop or
-String/path schema;
-report acceptance is not that correspondence proof.
+Each emitted value or bounds obligation must correspond to the appropriate
+range, length, index, overflow or nonzero-divisor channel and its scalar,
+Image, loop or String/path schema. The [protected-object proof](#library-level-protected-scalar-object)
+also covers the ceiling obligation for reachable acquisitions. Correspondence
+requires the source proof in addition to report acceptance.
 
 The length argument bounds each admitted String value by 4096 bytes.
 `Guarded.RangeObligation` decides its conservative uniform length bound using
@@ -1518,14 +1631,18 @@ requirements still apply. This records unused copy-back; it supplies no
 initialization or safety evidence. The producer and separate capacity charge
 are documented in the [procedure account](scalar-procedures-report-capacity.md).
 
-Every emitted application safety record must be a proved/info `VC_RANGE_CHECK`,
+Each value or bounds check in Main must be a proved/info `VC_RANGE_CHECK`,
 `VC_LENGTH_CHECK`, `VC_OVERFLOW_CHECK`, `VC_DIVISION_CHECK` or `VC_INDEX_CHECK`,
 with filename `main.adb`, the exact Main or declared local-subprogram entity,
 valid positive location, prover completion and no suppression or justification. Empty safety
 lists are permitted when checks were eliminated. Required coverage, progress
 and dependency fields remain checked; dependencies must identify approved
-entities and effect, postcondition or absence-of-runtime-error claims. No other
-safety class is accepted.
+entities and effect, postcondition or absence-of-runtime-error claims.
+The only additional safety class is `VC_CEILING_PRIORITY_PROTOCOL`.
+The [protected route](protected-objects-report-capacity.md) requires exactly
+one proved witness at the Main declaration for a retained reachable lock
+on the singleton and rejects a witness otherwise. The ALIs and Why work
+order establish the expected count independently of the proof records.
 
 All four policies permit finite lists of the exact `INEFFECTIVE` message
 `initialization of "NAME" has no effect`. The name must have the checked Ada
@@ -1590,7 +1707,10 @@ template and provenance restrictions in both auditors.
 
 For a bounded package application, the same audit additionally selects a
 package scope from the original specification/body. That scope owns the package
-root and every source-declared routine, including unused ones. Package procedures
+root, every source-declared routine and, when present, the protected object
+and all its operations. Unused routines still require coverage. The object
+owns component initialization checks in the specification. Each protected
+operation owns its checks in its original body span. Ordinary package procedures
 may reference the runtime operations resolved in that original unit; package
 acquisition and authored package postcondition claims remain excluded. Its
 warning list permits the exact source-owned Image and operator-reassociation
@@ -1609,8 +1729,13 @@ Both require the exact unqualified specification spelling of the procedure.
 Explicit writable-formal copy-back is the separate bare-target case described
 above. The native auditor derives inventories from the actual source analysis;
 the Python auditor receives independent source inventories. The package mutation
-tests exercise both paths. Indexed `~1.spark` filenames identify report artifacts
-and never replace the original `.ads`/`.adb` diagnostic origins.
+tests exercise both paths. A package name longer than 64 ASCII bytes maps to
+the workspace stem `pkg_unit` for its two byte-identical source snapshots,
+indexed report and coverage summary. The GPR names the full Ada unit at index
+one. Both auditors check entity names against that logical unit and locations
+against the selected snapshots. Source line and column coordinates carry across
+the byte copies. Shorter names, including `Pkg_Unit`, use their lowercase stem.
+[Indexed package filename regression](evidence/package-artifact-names-20261211/README.md)
 
 For the procedure runtime-effects extension, the application runtime inventory
 is derived separately for each physical unit from Main's own direct operations
@@ -1742,11 +1867,13 @@ producer, provenance and immutable-workspace premises remain essential.
 
 ## Source identity and automatic program verification
 
-Admission reads the author's actual Ada/SPARK bytes. The compiler writes those
-same bytes into a fresh private workspace as `main.adb`, rereads them after
-writing, proof and compilation, and uses one generated project for both tools.
-The project selects Ada 2022 and assertion/overflow checking without adding
-application contracts, declarations or pragmas.
+Admission reads the author's actual Ada/SPARK bytes. The compiler writes
+`main.adb` and any selected package specification and body byte for byte
+into a fresh private workspace. It rereads the snapshots after writing,
+proof and compilation. One generated project selects Ada 2022 and
+assertion/overflow checking for both tools. For a protected object it also
+selects a [separate compiler-owned configuration file](trusted-boundary.md#library-level-protected-object-boundary)
+for Ravenscar and sequential elaboration. The author units remain unchanged.
 
 SPARK Static ghost transcripts record actual read/write byte observations,
 EOF/closure, exact command text and returned status. `Same_Source` and the
@@ -1837,8 +1964,9 @@ policies. Both depend on faithful producer reports.
 Run the complete compiler audit with `python3 scripts/dev.py prove --full`.
 It forces analysis and refreshes reports, with explicit logical options:
 `--mode=all --report=all --warnings=error --checks-as-errors=on --level=2
---prover=cvc5,z3,altergo --timeout=60`, all selected units, configurable workers
-(default all available cores), and the host-local native solver cache.
+--prover=cvc5,z3,altergo --timeout=60 --memlimit=4000`, all selected units,
+configurable workers (default the available managed allocation), and the
+host-local native solver cache selected by the proof options and Alire lock.
 Full analysis may reuse native proof results and is not a cold-performance claim.
 Optional `--cold` allocates separate fresh output/session/cache directories while
 preserving the normal warm state and other hosts' evidence.
@@ -1850,9 +1978,10 @@ reports by content. Inputs and tools must remain stable. Failed checks, missing
 coverage, suppressed/justified obligations, `pragma Assume` and unclassified
 warnings fail the audit. The documented `contracts-recursive` and
 `numeric-variant` limitation notes withhold prover information; they do not waive
-obligations. The exact compiler-only `array-initialization` information note in
-`silver_output_profile` likewise withholds a flow fact and is counted separately
-from required checks. The fixed-array extension separately classifies the
+obligations. The exact `array-initialization` information note in the compiler
+bodies of `silver_output_profile` and `silver_protected_report_evidence`
+likewise withholds a flow fact and is counted separately from required checks.
+The fixed-array extension separately classifies the
 same exact information note in Main; all required flow/proof checks remain.
 Exact rules and the pinned producer assessment are in [the trusted boundary](trusted-boundary.md).
 

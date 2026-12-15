@@ -42,7 +42,7 @@ structure Checked (tokens : List String) : Prop where
   freshBody : expressionDeclaration "package_name_fresh" tokens =
     some (nameFreshBody.render functionNames, expectedTokens "with Global => null")
   freshSpec : functionHeader "package_name_fresh" "is" tokens = some (expectedTokens
-    "(Text : String; Info : Packages.Metadata; Name : Packages.Name_Span) return Boolean")
+    "(Text : String; Info : Packages.Metadata; Name : Packages.Name_Span; Protected_Member : Boolean := False) return Boolean")
   packageType : Silver.Lexical.SourceBridge.recordDeclaration "package_type_result" tokens = some typeDeclaration
   invalidType : Source.declaration "invalid_package_type" tokens =
     some (expectedTokens "constant Package_Type_Result := (others => <>)")

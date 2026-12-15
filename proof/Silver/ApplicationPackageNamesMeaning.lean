@@ -93,14 +93,14 @@ theorem allowed_meaning (calls : Calls) (primitives : PrimitiveMeaning calls)
   · simp only [Bool.eq_false_iff.mpr valid, Bool.false_and]
 
 theorem fresh_meaning (calls : Calls) (primitives : PrimitiveMeaning calls)
-    (text : Source) (info : PackageBindings.Metadata) (name : PackageBindings.NameSpan) :
-    freshEquation calls text info name = packageNameFresh text info name := by
-  unfold freshEquation packageNameFresh
+    (text : Source) (info : PackageBindings.Metadata) (name : PackageBindings.NameSpan) (member : Bool := false) :
+    freshEquation calls text info name member = scopedNameFresh text info name member := by
+  unfold freshEquation scopedNameFresh
   rw [primitives.validName]
   by_cases valid : PackageBindings.validName (metadataText text) name = true
   · have domain := validName_domain valid
     simp only [primitives.forbidden text domain.1 name.first name.after domain.2,
-      primitives.sameName, primitives.lookupExport, primitives.lookupState]
+      primitives.sameName, primitives.lookupExport]
   · simp only [Bool.eq_false_iff.mpr valid, Bool.false_and]
 
 theorem word_meaning (calls : Calls) (primitives : PrimitiveMeaning calls)

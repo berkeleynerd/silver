@@ -67,8 +67,8 @@ theorem basic_coverage {file ctx catalog static lengths before item after frame 
   cases source with
   | null => exact MaskCoverage.empty _ _
   | reject source =>
-    change MaskCoverage _ _ _ ⟨after.reads, after.writes⟩
-    rw [source.stateMasks.1, source.stateMasks.2]
+    change MaskCoverage _ _ _ ⟨after.reads, after.writes, after.directCallees⟩
+    rw [source.stateMasks.1, source.stateMasks.2, source.callees]
     exact MaskCoverage.empty _ _
   | arrayAssignment _ _ original _ _ _ =>
     have named := original.present
@@ -78,7 +78,7 @@ theorem basic_coverage {file ctx catalog static lengths before item after frame 
     obtain ⟨_, _, _, _, impure, _⟩ := TextAssignment.Payload.checked checked
     exact False.elim (Bool.false_ne_true (impure.symm.trans env.closed.pure))
   | output original _ _ _ =>
-    change MaskCoverage _ _ _ ⟨after.reads, after.writes⟩
+    change MaskCoverage _ _ _ ⟨after.reads, after.writes, after.directCallees⟩
     rw [original.checked.2.2.1, original.checked.2.2.2.1]
     exact Masks.addReads env.capacity _ _ _ (env.projection.output_projection _ _)
   | @assignment rhs _ _ original _ _ _ _ accepted progress =>

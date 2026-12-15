@@ -90,6 +90,17 @@ theorem Source.exit_fields {file scanner s calls r after} (found : Source (file 
   rw [found.ended]
   exact ⟨rfl, rfl, rfl, rfl, entered.1⟩
 
+theorem Source.exit_callees {file scanner s calls r after} (found : Source (file := file) scanner s calls r after) :
+    after.directCallees = (calls.run s r).directCallees := found.ended ▸ rfl
+
+theorem Source.observations {file : OriginalFile} {scanner s calls r after header}
+    (found : Source (file := file) scanner s calls r after) (checked : Checks s header r) :
+    LoopOutput s.ctx s.catalog header s.before (s.enter r) (calls.run s r) after := by
+  have entered := congrArg (fun a : ApplicationScan => a.scan.outputOnInvalid) checked.input
+  refine ⟨entered, found.ended ▸ rfl, ?_, found.ended ▸ rfl⟩
+  change directFields r.input = _
+  rw [checked.input]
+  cases header <;> rfl
 
 theorem Source.composed {file : OriginalFile} {scanner s calls r after layout header}
     (found : Source (file := file) scanner s calls r after) (checked : Checks s header r)
@@ -109,7 +120,6 @@ theorem Source.composed {file : OriginalFile} {scanner s calls r after layout he
     (checked.entry_flow bodyMode ready count space) child ?_ ?_ .empty
   · rw [found.exit_fields.1]
     exact checked.exit_flow _ bodyMode ready count
-  · have entered := congrArg (fun a : ApplicationScan => a.scan.outputOnInvalid) checked.input
-    exact ⟨entered, found.ended ▸ rfl⟩
+  · exact found.observations checked
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Loop

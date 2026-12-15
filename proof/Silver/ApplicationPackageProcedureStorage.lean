@@ -25,12 +25,12 @@ structure WrapperStorage where
 instance : Inhabited WrapperStorage where
   default :=
     let locals : ApplicationNative.Locals := fun ty _ => ty.default
-    let cells : Control.Backing := ⟨fun _ _ => {}, fun _ _ => {}, fun _ _ => {}⟩
+    let cells : Control.Backing := ⟨fun _ _ => {}, fun _ _ => {}, fun _ _ => {}, fun _ _ => {}⟩
     { charge := fun _ _ ty _ => ty.default
       specification := locals, specificationBacking := cells
       signature := locals, signatureBacking := cells
       assertions := ⟨modelSignatureCalls, fun _ _ => false, fun _ _ => false⟩
-      procedures := ⟨readSignature, appendFormal, fun _ globals info => ⟨globals, info⟩⟩
+      procedures := {signature := readSignature, appendFormal, completion := fun _ globals info => ⟨globals, info⟩}
       unit := locals, main := locals, state := locals }
 
 namespace InterpretedSource

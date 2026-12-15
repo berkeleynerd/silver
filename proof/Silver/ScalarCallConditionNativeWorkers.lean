@@ -94,7 +94,7 @@ def Inputs.validReads (args : Inputs) (reads : ReadEffect) : Prop :=
     (args.policy.watch = none → reads.watchedObject = false) ∧
     (match args.catalog.role with
      | .noUserCalls | .closedLocal => reads.stateReads = PackageBindings.emptyStateSet
-     | .main | .packageRoutine =>
+     | .main | .packageRoutine | .protectedAction =>
        let state := privateStateOf args.catalog.library args.policy.watch
        state ≠ 0 → reads.watchedObject = reads.stateReads.get state)
 

@@ -72,7 +72,7 @@ def OriginalBody.innerScope {file} (p : OriginalBody file) (scope : Scope) (befo
     (r : Loop.Result) : Scope := {scope with ctx := (p.loopSite scope before).inner r}
 
 theorem OriginalBody.Entry.loopCaller {file p scope before} (entry : OriginalBody.Entry (file := file) p scope before)
-    (localRole : scope.catalog.role ≠ .packageRoutine)
+    (localRole : scope.catalog.role ≠ .packageRoutine ∧ scope.catalog.role ≠ .protectedAction)
     (priorStates : scope.catalog.role = .main → ∀ state ∈ scope.catalog.library.states, state.name.first < file.first)
     {r : Loop.Result} (after : before.scan.position < (p.loopSite scope before).binder.first) :
     let inner := p.innerScope scope before r
@@ -96,7 +96,8 @@ theorem OriginalBody.Entry.loopCaller {file p scope before} (entry : OriginalBod
       exact Nat.le_trans (Nat.min_le_left ..) (own row member bare)
     · exact Nat.le_trans (Nat.min_le_right ..) (Nat.le_trans entry.started (Nat.le_of_lt after))
   | closed role => exact .closed role
-  | packageBody _ role _ _ _ => exact False.elim (localRole role)
+  | packageBody _ role _ _ _ => exact False.elim (localRole.1 role)
+  | protectedAction _ role _ _ _ => exact False.elim (localRole.2 role)
 
 def OriginalBody.withLayout {file} (p : OriginalBody file) (frame : FrameLayout) : OriginalBody file :=
   {p with layout := frame}
@@ -146,7 +147,7 @@ theorem OriginalBody.Entry.loopEntryFrame {file p scope before} (entry : Origina
 are reconstructed from the selected header. The scalar and length reader
 parameters are evaluated in that copied frame. -/
 theorem OriginalBody.Entry.loopEntry {file p scope before} (entry : OriginalBody.Entry (file := file) p scope before)
-    (localRole : scope.catalog.role ≠ .packageRoutine)
+    (localRole : scope.catalog.role ≠ .packageRoutine ∧ scope.catalog.role ≠ .protectedAction)
     (priorStates : scope.catalog.role = .main → ∀ state ∈ scope.catalog.library.states, state.name.first < file.first)
     {scanner : Loop.Scanner} {r : Loop.Result}
     (opened : Loop.read scanner (p.loopSite scope before) = some r)

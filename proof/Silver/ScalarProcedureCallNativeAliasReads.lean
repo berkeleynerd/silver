@@ -159,7 +159,8 @@ theorem sibling_global {file} {s : Sources file} {c : Invocation} {rows : Nat �
     simp only [absent, Option.isSome_none, Bool.false_eq_true, ↓reduceIte, found] at apart
     rw [ite_eq_left (Nat.ne_of_gt positive)] at apart
     let ctx : ReadEffects.Context := ⟨c.site.ctx, c.site.catalog, none⟩
-    have covered := ReadEffects.complete_covered ctx enabled capacity bound prior.reads
+    have covered := ReadEffects.complete_covered ctx
+      (enabled.elim Or.inl (fun routine => Or.inr (Or.inl routine))) capacity bound prior.reads
       (stored.covered (ctx := ctx)) a.value.term a.value.nested
     intro read
     have bit := (c.site.catalog.library.effectCells_index positive active).mp (covered _ read)

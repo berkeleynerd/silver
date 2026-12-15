@@ -127,7 +127,7 @@ theorem expression_successor_read {file : OriginalFile} {globals : ParserState} 
     RoutineFrameFacts specText specEnd.exports.scalarNames file.prefixBytes out.globals out.info ∧
       ∃ body start close, readPackage file (fun _ _ => readers) globals info p = some body ∧
         BodyAt readers (callerAt h.context) h.frame.position body start close ∧
-        out = h.finish globals body.after (h.bodyReads body).stateReads ∧
+        out = h.finish globals body.after (h.bodyReads body) ∧
         (∀ check ∈ body.result.checks (callerAt h.context) (p.bodies (initialState h.signature.info.stateSchema))
           (initialFlow h.context) h.item.resultDomain, check.InFragment) ∧
         let f := h.function file p body (routineInputs h.signature.info h.item) ((specificationSeeds specRows).map ConstantSeed.initializer)
@@ -157,11 +157,11 @@ theorem expression_successor_read {file : OriginalFile} {globals : ParserState} 
     intro id entry found
     exact RoutineLibrary.nextProcedure_valid before.validProcedures (next := none) (fun _ bad => nomatch bad) found
   · have eligible := selected_eligible chosen present
-    have fields := finish_package_fields eligible body.after (h.bodyReads body).stateReads
-    have installed : out = h.finish globals body.after (h.bodyReads body).stateReads := output
+    have fields := finish_package_fields eligible body.after (h.bodyReads body)
+    have installed : out = h.finish globals body.after (h.bodyReads body) := output
     have tables : CompletedTables info out.info := by rw [installed]; exact fields.2.2.2.2
     have next : out.info.completed = info.completed + 1 := by rw [installed]; exact fields.2.1
-    have lastRow : out.info.routineAt (info.completed + 1) = h.finishedItem body.after (h.bodyReads body).stateReads := by
+    have lastRow : out.info.routineAt (info.completed + 1) = h.finishedItem body.after (h.bodyReads body) := by
       rw [installed]
       exact fields.2.2.2.1
     apply before.procedureSlots.successor tables states next
@@ -193,7 +193,7 @@ theorem expression_successor {file : OriginalFile} {globals : ParserState} {info
     let readers := h.sourceReaders file p valid (packageHeader_frame valid history.framed history.typed)
     RoutineFrameFacts specText specEnd.exports.scalarNames file.prefixBytes out.globals out.info ∧
       ∃ body start close, BodyAt readers (callerAt h.context) h.frame.position body start close ∧
-        out = h.finish globals body.after (h.bodyReads body).stateReads ∧
+        out = h.finish globals body.after (h.bodyReads body) ∧
         (∀ check ∈ body.result.checks (callerAt h.context) (p.bodies (initialState h.signature.info.stateSchema))
           (initialFlow h.context) h.item.resultDomain, check.InFragment) ∧
         let f := h.function file p body (routineInputs h.signature.info h.item) ((specificationSeeds specRows).map ConstantSeed.initializer)

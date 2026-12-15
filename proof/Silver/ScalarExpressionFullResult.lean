@@ -1,7 +1,7 @@
 module
 
 public import Silver.ScalarPrecedenceResults
-public import Silver.ScalarReadEffects
+public import Silver.ScalarReadEffectAlgebra
 
 @[expose] public section
 
@@ -42,6 +42,6 @@ def fullCloseResult (text : Source) (value : FullResult) : FullResult :=
     (fullCloseResult text value).toResult = closeResult text value.toResult := rfl
 
 def FullResult.Typed (value : FullResult) : Prop :=
-  ResultType value.toResult ∧ value.reads.stateReads.length = PackageBindings.maxStates
+  ResultType value.toResult ∧ value.reads.Canonical
 
 end Silver.ScalarExpression.Native

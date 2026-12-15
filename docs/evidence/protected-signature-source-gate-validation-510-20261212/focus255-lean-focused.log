@@ -1,0 +1,14 @@
+Lean phase build started at 2026-12-12T02:22:12.375047+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=16384 build +Silver.ApplicationPackageDeclarationsSourceChecks +Silver.ApplicationPackageNativeWrapperCalls +Silver.AxiomAudit
+✖ [1719/1720] Building Silver.ApplicationPackageNativeWrapperSignature (20s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.silver/linux-x86_64/proof/Silver/ApplicationPackageNativeWrapperSignature.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ApplicationPackageNativeWrapperSignature.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ApplicationPackageNativeWrapperSignature.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ApplicationPackageNativeWrapperSignature.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ApplicationPackageNativeWrapperSignature.setup.json --json
+error: Silver/ApplicationPackageNativeWrapperSignature.lean:170:4: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Some required targets logged failures:
+- Silver.ApplicationPackageNativeWrapperSignature
+error: build failed
+
+Lean phase build finished at 2026-12-12T02:22:40.698040+00:00; elapsed 28.323s; exit 1

@@ -1,5 +1,6 @@
 module
 
+public import Silver.PackageBindingsCompletionFacts
 public import Silver.ScalarControlApplicationPhysicalBody
 public import Silver.ScalarInitializerPackedMainHeaders
 public import Silver.ScalarWorkerPackedBodyFamily
@@ -59,9 +60,9 @@ theorem Program.Reading.mainStatementWorkers {imports reader sources represented
   let tables := ControlNative.Ordinary.atCatalog raw.sources.bodies scope.catalog static
   let machine := statementMachine file root tables
   let out := mainScan file .application start info
-  have full : info.completed = info.routines.length := (of_decide_eq_true (Bool.and_eq_true_iff.mp p.complete).2).2
+  have full : info.completed = info.routines.length := PackageBindings.completeMetadata_count p.complete
   have typed := p.packedCataloguesTyped.1
-  have earlier := ApplicationPackageMain.metadata_states_before_main (Bool.and_eq_true_iff.mp p.complete).1
+  have earlier := ApplicationPackageMain.metadata_states_before_main (PackageBindings.completeMetadata_valid p.complete)
   rw [p.history.final_units] at earlier
   have began := reading.main.declarations.replay [] (reading.main.initialFit [])
   have framed : StatementFrame file start info := began.statementFrame typed earlier read.control.assignedInFunctions false

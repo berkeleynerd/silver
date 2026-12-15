@@ -14,8 +14,8 @@ set_option maxHeartbeats 10000000
 
 /- This literal token proposal avoids repeatedly evaluating the copied fragment's
 lexer. It carries no authoritative-source claim. The full certified lexer tokens
-must separately satisfy Checked at integration. Original fragment SHA256:
-5be4a25e2187710cb00272c13a1f5833cd8d11aa18eb798028d3d77e49307379 -/
+must separately satisfy Checked at integration. Package_Word through Package_Type_At and Outer_Declaration, with a newline after each excerpt. SHA256:
+ad95585f5cc23db813ed25e25b217cc91014f54cfb0b68a1a72d3ecac610e25e -/
 def candidateTokens : List String := [
   "function", "package_word", "(", "text", ":", "string", ";", "position", ":", "literal_position", ";", "word",
   ":", "string", ")", "return", "literal_position", "with", "global", "=>", "null", ",", "pre", "=>",
@@ -102,18 +102,24 @@ def candidateTokens : List String := [
   "\"tasking_error\"", ")", "and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first",
   ",", "name", ".", "after", ",", "\"numeric_error\"", ")", "and", "then", "not", "name_is", "(",
   "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"ascii\"", ")",
-  ")", "with", "global", "=>", "null", ";", "function", "package_name_fresh", "(", "text", ":", "string",
-  ";", "info", ":", "packages", ".", "metadata", ";", "name", ":", "packages", ".", "name_span",
+  ")", "with", "global", "=>", "null", ";", "function", "package_name_fresh", "(", "text", ":", "string", ";", "info", ":", "packages", ".", "metadata",
+  ";", "name", ":", "packages", ".", "name_span", ";", "protected_member", ":", "boolean", ":=", "false",
   ")", "return", "boolean", "is", "(", "packages", ".", "valid_name", "(", "text", ",", "name",
   ")", "and", "then", "not", "forbidden_name", "(", "text", ",", "name", ".", "first", ",",
   "name", ".", "after", ")", "and", "then", "not", "packages", ".", "same_name", "(", "text",
   ",", "name", ",", "(", "info", ".", "name_first", ",", "info", ".", "name_after", ")",
-  ")", "and", "then", "packages", ".", "lookup_export", "(", "text", ",", "info", ",", "name",
-  ")", "=", "0", "and", "then", "packages", ".", "lookup_state", "(", "text", ",", "info",
-  ",", "name", ")", "=", "0", "and", "then", "(", "for", "all", "i", "in",
-  "1", "..", "info", ".", "routine_count", "=>", "not", "packages", ".", "same_name", "(", "text",
-  ",", "name", ",", "info", ".", "routines", "(", "i", ")", ".", "spec_name", ")",
-  ")", ")", "with", "global", "=>", "null", ";", "type", "package_type_result", "is", "record", "name",
+  ")", "and", "then", "not", "packages", ".", "same_name", "(", "text", ",", "name", ",",
+  "info", ".", "protected_object", ")", "and", "then", "(", "protected_member", "or", "else", "packages", ".",
+  "lookup_export", "(", "text", ",", "info", ",", "name", ")", "=", "0", ")", "and",
+  "then", "(", "for", "all", "i", "in", "1", "..", "info", ".", "state_count", "=>",
+  "(", "if", "(", "i", "<=", "info", ".", "protected_state_count", ")", "=", "protected_member", "then",
+  "not", "packages", ".", "same_name", "(", "text", ",", "name", ",", "info", ".", "states",
+  "(", "i", ")", ".", "name", ")", ")", ")", "and", "then", "(", "for",
+  "all", "i", "in", "1", "..", "info", ".", "routine_count", "=>", "(", "if", "(",
+  "i", "<=", "info", ".", "protected_routine_count", ")", "=", "protected_member", "then", "not", "packages", ".",
+  "same_name", "(", "text", ",", "name", ",", "info", ".", "routines", "(", "i", ")",
+  ".", "spec_name", ")", ")", ")", ")", "with", "global", "=>", "null", ";",
+  "type", "package_type_result", "is", "record", "name",
   ":", "packages", ".", "name_span", ":=", "packages", ".", "no_name", ";", "after", ":", "literal_position",
   ":=", "0", ";", "kind", ":", "functions", ".", "scalar_kind", ":=", "functions", ".", "integer_kind",
   ";", "bounds", ":", "scalars", ".", "interval", ":=", "scalars", ".", "empty", ";", "identity",

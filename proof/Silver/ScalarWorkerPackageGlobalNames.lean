@@ -137,11 +137,25 @@ private theorem qualified_scalar_absent {text : Source} {names : ScalarExpressio
     (qualifierAfter := ref.qualifierAfter) (index := slot) rfl positive
   simp [QualifiedNames.qualifierMatches, qualified, (bare _ member).1] at matched
 
-/-- The condition's context mask cannot hide an available scalar in a global
-object. A qualified reference misses every bare scalar, and a bare reference
-with the masked spelling also misses by the actual declaration freshness test. -/
+/-- A declaration masks a bounded name absent from both value tables. Ordinary
+objects check this directly. Protected components first remove shadowed outer
+bindings and use the resulting frame. -/
+structure DeclarationMask (text : Source) (state : ParserState) (first after : Nat) : Prop where
+  span : ValidName text first after
+  scalar : ScalarExpression.lookup text state.scalarNames first after = 0
+  boolean : BooleanBindings.lookup text state.booleanNames first after = 0
+
+theorem DeclarationMask.of_allowed {text : Source} {state : ParserState} {first after : Nat}
+    (fresh : newNameAllowed text state first after false = true) (bound : after ≤ text.length + 1) :
+    DeclarationMask text state first after := by
+  have span := newNameAllowed_span _ _ _ _ _ fresh
+  simp only [newNameAllowed, Bool.and_eq_true, decide_eq_true_eq] at fresh
+  exact ⟨⟨span.1, span.2, bound⟩, fresh.1.1.2.2.1, fresh.1.1.2.2.2.2.2.1⟩
+
+/-- A qualified reference misses every bare scalar. A bare reference with
+the masked spelling misses by the lookup in the initializer's own frame. -/
 theorem hidden_scalar_absent {text : Source} {state : ParserState} {first after p : Nat}
-    (bare : ScalarNames text state.scalarNames) (fresh : newNameAllowed text state first after false = true)
+    (bare : ScalarNames text state.scalarNames) (mask : DeclarationMask text state first after)
     (bounded : p ≤ text.length + 1)
     (masked : sameName ⟨1, text⟩ (head (QualifiedNames.read text p)) ⟨first, after⟩ = true) :
     let ref := QualifiedNames.read text p
@@ -155,12 +169,9 @@ theorem hidden_scalar_absent {text : Source} {state : ParserState} {first after 
     simp only [head, plain, ↓reduceIte, sameName, Bool.and_eq_true] at masked
     have a := (ApplicationPackageNames.Native.validName_domain masked.1.1).2
     have b := (ApplicationPackageNames.Native.validName_domain masked.1.2).2
-    have noSlot : ScalarExpression.lookup text state.scalarNames first after = 0 := by
-      simp only [newNameAllowed, Bool.and_eq_true, decide_eq_true_eq] at fresh
-      exact fresh.1.1.2.2.1
     rw [plain, tail]
     exact (ApplicationPackageEffects.scalarLookup_retarget (Nat.ne_of_gt a.1) a.2.1 (Nat.ne_of_gt b.1)
-      b.2.1 masked.2).trans noSlot
+      b.2.1 masked.2).trans mask.scalar
   · exact qualified_scalar_absent bare ref plain
 
 end Silver.ScalarFunctions.Initializers.PackageNoCalls

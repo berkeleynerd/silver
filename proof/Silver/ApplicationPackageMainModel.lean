@@ -35,11 +35,16 @@ def textOf (sources : Bundle) : Source := sources.pool.take sources.used
 def contextClauses (calls : Calls) (sources : Bundle) (info : PackageBindings.Metadata) : Names.Context :=
   calls.readContext (textOf sources) (sources.units .mainBody).first info.nameFirst info.nameAfter
 
+/-- The native declaration span is read before the Main pragma. Both callbacks
+remain arbitrary; skipping trivia is an actual call, not a model assumption. -/
+def mainDeclaration (calls : Calls) (sources : Bundle) (info : PackageBindings.Metadata) : PackageBindings.NameSpan :=
+  let text := textOf sources
+  let first := calls.skipAt text (calls.takeToken text (contextClauses calls sources info).after (.word "procedure"))
+  ⟨first, calls.takeToken text first (.word "main")⟩
+
 def mainStart (calls : Calls) (sources : Bundle) (info : PackageBindings.Metadata) : Nat :=
   let text := textOf sources
-  calls.sparkPragmaAfter text (calls.takeToken text (calls.takeToken text
-    (calls.takeToken text (contextClauses calls sources info).after (.word "procedure"))
-      (.word "main")) (.word "is"))
+  calls.sparkPragmaAfter text (calls.takeToken text (mainDeclaration calls sources info).after (.word "is"))
 
 def argumentFrame (calls : Calls) (sources : Bundle) (exports : ParserState)
     (info : PackageBindings.Metadata) : ParserState :=

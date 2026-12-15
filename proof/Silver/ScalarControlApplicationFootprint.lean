@@ -28,7 +28,7 @@ theorem MaskTrace.coverage {file ctx catalog bodies lengths initial code final f
     exact (loop_coverage env source selected).sequence ((inside (env.inner _ (fresh env.role))).sequence (tail env))
 
 theorem footprint_frame {file p scope before prior} (entry : OriginalBody.Entry (file := file) p scope before)
-    (role : scope.catalog.role = .packageRoutine) (closed : ClosedFunctionContext scope.ctx)
+    (role : (scope.catalog.role = .packageRoutine ∨ scope.catalog.role = .protectedAction)) (closed : ClosedFunctionContext scope.ctx)
     (stored : prior.StoredReads scope.catalog.library) : FootprintFrame scope.ctx scope.catalog p.layout prior := by
   obtain ⟨bound, equal, _⟩ := package_frame (caller_at entry) role
   refine ⟨role, closed, entry.library.2.2.2.2.1, stored, bound, ?_⟩
@@ -40,7 +40,7 @@ with source correspondence, the reached procedure table and permission, and
 a footprint covered by the native read and write masks. -/
 theorem body_footprint {file} (p : OriginalBody file) {scope before stop required env}
     (family : Family p scope) (entry : p.Entry scope before) (states : PriorStates scope before)
-    (role : scope.catalog.role = .packageRoutine) (closed : ClosedFunctionContext scope.ctx)
+    (role : (scope.catalog.role = .packageRoutine ∨ scope.catalog.role = .protectedAction)) (closed : ClosedFunctionContext scope.ctx)
     (tables : scope.tables.Matches env) (stored : env.functions.StoredReads scope.catalog.library)
     (accepted : (body p scope before stop required).scan.position ≠ 0) :
     let out := body p scope before stop required

@@ -75,7 +75,7 @@ theorem readPackage_obligations {file : OriginalFile} {grammars globals info pri
   · contradiction
 
 /-- The exact package completion which supplies the native closing cursor and
-stored read mask also supplies these original result schemas. Refinement
+complete read effect also supplies these original result schemas. Refinement
 visibility in the external producer does not change this declared-domain
 body check or excuse any required physical proof task. -/
 theorem readPackageCompletion_schemas {file : OriginalFile} {grammars globals info prior out}
@@ -87,7 +87,7 @@ theorem readPackageCompletion_schemas {file : OriginalFile} {grammars globals in
     ∃ body start close,
       readPackage file grammars globals info prior = some body ∧
       BodyAt (grammars h.context h.catalog) (callerAt h.context) h.frame.position body start close ∧
-      out = h.finish globals body.after (h.bodyReads body).stateReads ∧
+      out = h.finish globals body.after (h.bodyReads body) ∧
       ∀ check ∈ body.result.checks (callerAt h.context)
         (prior.bodies (initialState h.signature.info.stateSchema)) (initialFlow h.context) h.item.resultDomain,
         check.InFragment := by

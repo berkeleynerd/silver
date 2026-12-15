@@ -1,6 +1,7 @@
 """End-to-end regression evidence for the actual SPARK executable."""
 from __future__ import annotations
 
+from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
@@ -19,6 +20,24 @@ ROOT = Path(__file__).resolve().parents[1]
 HOST = native_layout(ROOT)
 SILVER = HOST.compiler / "bin" / "silver"
 CANONICAL = b"procedure Main is pragma SPARK_Mode (On); begin null; end Main;"
+
+
+@contextmanager
+def linux_stack(mib: int):
+    """Run a stack-sensitive fixture at its recorded Linux soft limit."""
+    if not sys.platform.startswith("linux"):
+        yield
+        return
+    import resource
+    original = resource.getrlimit(resource.RLIMIT_STACK)
+    requested = mib * 1024 * 1024
+    if original[1] != resource.RLIM_INFINITY and original[1] < requested:
+        raise RuntimeError(f"native stack regressions require a {mib} MiB stack limit")
+    resource.setrlimit(resource.RLIMIT_STACK, (requested, original[1]))
+    try:
+        yield
+    finally:
+        resource.setrlimit(resource.RLIMIT_STACK, original)
 
 
 def invoke(*args: str | Path, cwd: Path = ROOT) -> subprocess.CompletedProcess[str]:
@@ -629,6 +648,7 @@ class SilverIntegrationTests(unittest.TestCase):
             import json
             import os
             from pathlib import Path
+            import shutil
             import sys
             # The shell must enter the host context before starting Alire:
             # its Early_Load runs before command-line -s/-C processing.
@@ -660,7 +680,19 @@ class SilverIntegrationTests(unittest.TestCase):
                 raise SystemExit("driver project path is invalid after Alire -C")
             (sandbox / "routing_checked").write_text(str(project.resolve()))
             snapshot = project.parent / "main.adb"
-            if any(Path(argument).name == "gnatprove" for argument in sys.argv):
+            proving = any(Path(argument).name == "gnatprove" for argument in sys.argv)
+            configuration = project.parent / "ravenscar.adc"
+            if mode.startswith("ravenscar_"):
+                if 'for Global_Configuration_Pragmas use "ravenscar.adc";' not in project.read_text():
+                    raise SystemExit("protected project did not select ravenscar.adc")
+                if configuration.read_bytes() != (sandbox / "expected-ravenscar.adc").read_bytes():
+                    raise SystemExit("protected tool received the wrong configuration")
+                if proving:
+                    shutil.copytree(sandbox / "protected-reports", project.parent / "obj/gnatprove")
+                    if mode == "ravenscar_missing_after_proof":
+                        configuration.unlink()
+                    raise SystemExit(0)
+            if proving:
                 if mode == "tool_failure":
                     raise SystemExit(1)
                 if mode == "missing_report":
@@ -722,6 +754,9 @@ class SilverIntegrationTests(unittest.TestCase):
                 executable.parent.mkdir(parents=True, exist_ok=True)
                 executable.write_text("#!/bin/sh\\nexit " + ("9" if mode == "run_failure" else "0") + "\\n")
                 executable.chmod(0o755)
+                if mode == "ravenscar_changed_after_build":
+                    with configuration.open("ab") as config:
+                        config.write(b"-- changed after compilation\\n")
             '''))
         alr.chmod(0o755)
         self.source.write_bytes(CANONICAL)
@@ -766,6 +801,38 @@ class SilverIntegrationTests(unittest.TestCase):
                     self.assertEqual(path.read_bytes(),
                                      b"settings outside the selected host must remain unchanged")
                 self.assertEqual(self.source.read_bytes(), CANONICAL)
+        # Replay the accepted reports from the actual three-unit getter run.
+        from tests.test_protected_reports import CASES as protected_cases, blob
+
+        protected = protected_cases["integrated_getter"]
+        author_units = Path(self.directory.name) / "protected"
+        author_units.mkdir()
+        for filename, digest in protected["sources"].items():
+            (author_units / filename).write_bytes(blob(digest))
+        (sandbox / "expected-ravenscar.adc").write_bytes(blob(protected["configuration"]))
+        reports = sandbox / "protected-reports"
+        for filename, digest in protected["reports"].items():
+            destination = reports / filename
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(blob(digest))
+        for mode, diagnostic, built in (
+            ("ravenscar_intact", None, True),
+            ("ravenscar_missing_after_proof",
+             "Infrastructure error: package source changed during verification.", False),
+            ("ravenscar_changed_after_build",
+             "Infrastructure error: package source changed during compilation.", True),
+        ):
+            with self.subTest(mode=mode):
+                (sandbox / "scenario").write_text(mode)
+                (sandbox / "build_invoked").unlink(missing_ok=True)
+                result = subprocess.run([str(fixture_silver), "compile", str(author_units / "main.adb")],
+                                        cwd=self.directory.name, text=True, stdout=subprocess.PIPE,
+                                        stderr=subprocess.STDOUT, timeout=30)
+                self.assertEqual(result.returncode, 0 if diagnostic is None else 3, result.stdout)
+                if diagnostic is not None:
+                    self.assertIn(diagnostic, result.stdout)
+                self.assertEqual((sandbox / "build_invoked").exists(), built, result.stdout)
+                self.assertEqual("Executable:" in result.stdout, diagnostic is None, result.stdout)
         # Checking alone never invokes the fixture tools or creates a workspace.
         before = set(fixture_host.artifacts.glob("program-*"))
         (sandbox / "routing_checked").unlink(missing_ok=True)

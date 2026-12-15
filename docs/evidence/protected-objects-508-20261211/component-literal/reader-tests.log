@@ -1,0 +1,16 @@
+test_original_call_owners_and_resolved_direct_edges (test_protected_object_readers.ProtectedCallGraphTests.test_original_call_owners_and_resolved_direct_edges) ... ok
+test_call_free_full_domain_actions (test_protected_object_readers.ProtectedObjectReaderTests.test_call_free_full_domain_actions) ... ok
+test_component_boolean_literal_visibility_at_each_declaration (test_protected_object_readers.ProtectedObjectReaderTests.test_component_boolean_literal_visibility_at_each_declaration) ... ok
+test_getter_result_stays_fresh_after_a_guard_on_an_earlier_read (test_protected_object_readers.ProtectedObjectReaderTests.test_getter_result_stays_fresh_after_a_guard_on_an_earlier_read) ... ok
+test_in_out_copy_back_and_qualified_named_aliases (test_protected_object_readers.ProtectedObjectReaderTests.test_in_out_copy_back_and_qualified_named_aliases) ... ok
+test_indirect_output_wrapper_and_ordinary_call_order (test_protected_object_readers.ProtectedObjectReaderTests.test_indirect_output_wrapper_and_ordinary_call_order) ... ok
+test_object_identity_scalar_initialization_and_visibility (test_protected_object_readers.ProtectedObjectReaderTests.test_object_identity_scalar_initialization_and_visibility) ... ok
+test_ordinary_functions_cannot_acquire_even_with_a_scalar_assignment (test_protected_object_readers.ProtectedObjectReaderTests.test_ordinary_functions_cannot_acquire_even_with_a_scalar_assignment) ... ok
+test_quiet_actions_do_not_establish_invalid_input_rejection (test_protected_object_readers.ProtectedObjectReaderTests.test_quiet_actions_do_not_establish_invalid_input_rejection) ... ok
+test_selected_scopes_named_actuals_and_ordinary_wrappers (test_protected_object_readers.ProtectedObjectReaderTests.test_selected_scopes_named_actuals_and_ordinary_wrappers) ... ok
+test_volatile_results_and_closed_call_sites (test_protected_object_readers.ProtectedObjectReaderTests.test_volatile_results_and_closed_call_sites) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 13.456s
+
+OK

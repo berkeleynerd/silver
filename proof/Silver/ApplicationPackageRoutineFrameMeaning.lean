@@ -99,7 +99,9 @@ theorem commands_meaning (calls : ApplicationPackageRoutineFrame.Calls)
 
 def initialFrame (calls : ApplicationPackageRoutineFrame.Calls) (globals : ParserState)
     (position : Nat) : ParserState :=
-  {globals with position, pure := true, scalarNames := calls.bodyEnvironment globals.scalarNames}
+  {globals with
+    position, pure := true, directCallees := PackageBindings.emptyRoutineSet
+    scalarNames := calls.bodyEnvironment globals.scalarNames}
 
 def initialized (calls : ApplicationPackageRoutineFrame.Calls) (locals : Locals) : Locals :=
   declarations.foldl (Declaration.eval (modelFunctions calls)) locals

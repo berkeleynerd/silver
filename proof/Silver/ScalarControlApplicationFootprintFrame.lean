@@ -14,7 +14,7 @@ open Ordinary (OriginalBody Scope)
 /-- The block is evaluated in its original package frame. A copied loop
 frame may change local addresses while preserving every global identity. -/
 structure FootprintFrame (ctx : ParseContext) (catalog : Visibility.Catalog) (frame : FrameLayout) (prior : Prefix) : Prop where
-  role : catalog.role = .packageRoutine
+  role : (catalog.role = .packageRoutine ∨ catalog.role = .protectedAction)
   closed : ClosedFunctionContext ctx
   capacity : catalog.library.states.length ≤ maxStates
   stored : prior.StoredReads catalog.library
@@ -69,15 +69,15 @@ theorem MaskCoverage.sequence {info initial first middle second final}
 attribute [local irreducible] stateUnion Metadata.effectCells
 
 theorem Masks.addEffects {info : Metadata} (capacity : info.states.length ≤ maxStates) (initial : Masks)
-    (reads writes : StateSet) {effects : Effects} (used : Included effects (maskEffects info reads writes)) :
-    MaskCoverage info initial effects ⟨stateUnion initial.reads reads, stateUnion initial.writes writes⟩ :=
+    (reads writes : StateSet) {effects : Effects} {callees : RoutineSet} (used : Included effects (maskEffects info reads writes)) :
+    MaskCoverage info initial effects ⟨stateUnion initial.reads reads, stateUnion initial.writes writes, callees⟩ :=
   ⟨⟨union_left (info := info) capacity initial.reads reads, union_left (info := info) capacity initial.writes writes⟩,
     ⟨fun cell member => union_right (info := info) capacity initial.reads reads cell (used.reads cell member),
       fun cell member => union_right (info := info) capacity initial.writes writes cell (used.writes cell member)⟩⟩
 
 theorem Masks.addReads {info : Metadata} (capacity : info.states.length ≤ maxStates) (initial : Masks)
-    (reads : StateSet) (cells : List Cell) (used : ∀ cell ∈ cells, cell ∈ info.effectCells reads) :
-    MaskCoverage info initial ⟨cells, []⟩ ⟨stateUnion initial.reads reads, initial.writes⟩ :=
+    (reads : StateSet) (cells : List Cell) {callees : RoutineSet} (used : ∀ cell ∈ cells, cell ∈ info.effectCells reads) :
+    MaskCoverage info initial ⟨cells, []⟩ ⟨stateUnion initial.reads reads, initial.writes, callees⟩ :=
   ⟨⟨union_left (info := info) capacity initial.reads reads, fun _ h => h⟩,
     ⟨fun cell member => union_right (info := info) capacity initial.reads reads cell (used cell member),
       fun _ member => False.elim (List.not_mem_nil member)⟩⟩

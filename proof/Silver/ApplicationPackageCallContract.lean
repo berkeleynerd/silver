@@ -42,7 +42,7 @@ private theorem getD_property {α : Type} (property : α → Prop) (items : List
 
 theorem formal_bounds_typed {info : Metadata} (typed : info.Typed) (index : Nat) :
     (info.parameterAt index).bounds.Bounded := by
-  rcases typed with ⟨_, _, _, _, _, _, _, _, _, _, _, parameters⟩
+  rcases typed with ⟨_, _, _, _, _, _, _, _, _, _, _, parameters, _⟩
   exact getD_property (fun item : Formal => item.bounds.Bounded) info.parameters {}
     Integer.Interval.empty_bounded (fun item member => (parameters item member).2.2.2.2.1) (index - 1)
 

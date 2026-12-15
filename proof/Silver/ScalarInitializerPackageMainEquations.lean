@@ -45,18 +45,25 @@ def scanned (calls : Calls) (text : Source) (info : PackageBindings.Metadata) (f
 def ending (calls : Calls) (text : Source) (result : ApplicationScan) : Nat :=
   calls.helpers.takeToken text (calls.helpers.takeToken text (calls.helpers.takeToken text result.scan.position (.word "end")) (.word "main")) (.symbol ";")
 
-def acceptedResult (info : PackageBindings.Metadata) (frame : ParserState) (loaded : Bool) (out : ApplicationScan) : AnalysisResult :=
+/-- The footer returns all fields of the incoming package metadata, replacing
+only the source-selected Main name, acquisition flag and complete direct-callee
+union. The declaration span is retained even when no protected object selects it. -/
+def acceptedResult (info : PackageBindings.Metadata) (declaration : PackageBindings.NameSpan) (frame : ParserState) (loaded : Bool) (out : ApplicationScan) : AnalysisResult :=
   let owner := frame.directUses.union out.completedEffects.directUses
-  {accepted := true, packageInfo := info, mainFunctions := frame.functions, mainProcedures := frame.procedures,
+  {accepted := true, packageInfo := {info with
+     mainName := if info.protectedObject = {} then info.mainName else declaration
+     mainAcquiresProtected := out.acquiresProtected
+     mainDirectCallees := PackageBindings.unionCallees frame.directCallees out.directCallees},
+   mainFunctions := frame.functions, mainProcedures := frame.procedures,
    usesArguments := decide (frame.dynamicFirst ≠ 0), mainDirectUses := ProcedureBindings.unitUses owner frame.procedures,
    mainOwnDirectUses := owner, mainIOLoaded := loaded, usesAssignment := out.scan.assigned, usesOutput := out.scan.output}
 
-def finish (calls : Calls) (text : Source) (info : PackageBindings.Metadata) (frame : ParserState) (loaded : Bool)
+def finish (calls : Calls) (text : Source) (info : PackageBindings.Metadata) (declaration : PackageBindings.NameSpan) (frame : ParserState) (loaded : Bool)
     (result : ApplicationScan) : AnalysisResult :=
   let after := ending calls text result
   if ((((decide (after = 0) || decide (calls.helpers.skipAt text after ≠ text.length + 1)) || result.scan.outputOnInvalid) ||
       !calls.helpers.completed result.scan.facts.path) || (decide (frame.dynamicFirst = 0) && result.scan.calledUses.requiresArguments))
-    then invalidAnalysis else acceptedResult info frame loaded result
+    then invalidAnalysis else acceptedResult info declaration frame loaded result
 
 def result (calls : Calls) (sources : ApplicationUnits.Bundle) (exports : ParserState) (info : PackageBindings.Metadata) : AnalysisResult :=
   let text := textOf sources
@@ -65,35 +72,35 @@ def result (calls : Calls) (sources : ApplicationUnits.Bundle) (exports : Parser
   else if decide (mainStart calls.helpers sources info = 0) then invalidAnalysis
   else if decide ((argumentFrame calls sources exports info).position = 0) then invalidAnalysis
   else if decide ((entered calls sources exports info).position = 0) then invalidAnalysis
-  else finish calls text info (entered calls sources exports info) (ctx.ioWith || ctx.argumentsWith)
+  else finish calls text info (mainDeclaration calls.helpers sources info) (entered calls sources exports info) (ctx.ioWith || ctx.argumentsWith)
     (scanned calls text info (entered calls sources exports info))
 
 private theorem body_eval (calls : Calls) (locals : Locals) :
     runBody calls locals =
-      finish calls (locals .source "text") (locals .metadata "info") (locals .state "frame")
+      finish calls (locals .source "text") (locals .metadata "info") (locals .nameSpan "declaration") (locals .state "frame")
         ((locals .contextClauses "context_clauses").ioWith || (locals .contextClauses "context_clauses").argumentsWith)
         (scanned calls (locals .source "text") (locals .metadata "info") (locals .state "frame")) := by rfl
 
-def afterRead (calls : Calls) (text : Source) (info : PackageBindings.Metadata) (before : ParserState) (context : Names.Context) : AnalysisResult :=
+def afterRead (calls : Calls) (text : Source) (info : PackageBindings.Metadata) (declaration : PackageBindings.NameSpan) (before : ParserState) (context : Names.Context) : AnalysisResult :=
   let parsed := calls.readDeclarations text before (decide (before.dynamicFirst ≠ 0)) info
   let frame := {parsed with position := calls.helpers.takeToken text parsed.position (.word "begin")}
-  if decide (frame.position = 0) then invalidAnalysis else finish calls text info frame (context.ioWith || context.argumentsWith) (scanned calls text info frame)
+  if decide (frame.position = 0) then invalidAnalysis else finish calls text info declaration frame (context.ioWith || context.argumentsWith) (scanned calls text info frame)
 
 attribute [local irreducible] footer bodyInputs finish scanned
 
 private theorem begin_eval (calls : Calls) (locals : Locals) :
     runRead calls locals =
-      afterRead calls (locals .source "text") (locals .metadata "info") (locals .state "frame") (locals .contextClauses "context_clauses") := by
+      afterRead calls (locals .source "text") (locals .metadata "info") (locals .nameSpan "declaration") (locals .state "frame") (locals .contextClauses "context_clauses") := by
   simp only [runRead, beginToken, Native.Command.list, List.foldr, Native.Command.eval, body_eval]
   rfl
 
-private def afterArgument (calls : Calls) (text : Source) (info : PackageBindings.Metadata) (before : ParserState) (context : Names.Context) : AnalysisResult :=
+private def afterArgument (calls : Calls) (text : Source) (info : PackageBindings.Metadata) (declaration : PackageBindings.NameSpan) (before : ParserState) (context : Names.Context) : AnalysisResult :=
   let arg := optionalFrame calls.helpers text before context.argumentsWith
-  if decide (arg.position = 0) then invalidAnalysis else afterRead calls text info arg context
+  if decide (arg.position = 0) then invalidAnalysis else afterRead calls text info declaration arg context
 
 private theorem argument_eval (calls : Calls) (locals : Locals) :
     optionalArgument.eval (modelFunctions calls.helpers) locals (runRead calls) =
-      afterArgument calls (locals .source "text") (locals .metadata "info") (locals .state "frame")
+      afterArgument calls (locals .source "text") (locals .metadata "info") (locals .nameSpan "declaration") (locals .state "frame")
         (locals .contextClauses "context_clauses") := by
   simp only [optionalArgument, Native.Command.list, List.foldr, Native.Command.eval, begin_eval,
     List.foldl_cons, List.foldl_nil, Native.Declaration.eval, Native.Declaration.restore]

@@ -56,7 +56,7 @@ theorem StatementFrame.entry {file start info} (frame : StatementFrame file star
 
 theorem StatementFrame.local {file start info} (frame : StatementFrame file start info) (tables : Visibility.Catalog → Bodies) :
     (statementMachine file (Adapter.contextOf start) tables).Local (statementScope file start info) := by
-  refine ⟨by change Visibility.Role.main ≠ .packageRoutine; decide, fun _ => frame.earlier, fun _ => rfl, ?_⟩
+  refine ⟨by change Visibility.Role.main ≠ .packageRoutine ∧ Visibility.Role.main ≠ .protectedAction; decide, fun _ => frame.earlier, fun _ => rfl, ?_⟩
   intro names
   exact ordinaryLengths (file := file) frame.sizes
 

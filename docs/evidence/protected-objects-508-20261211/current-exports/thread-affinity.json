@@ -1,0 +1,26 @@
+{
+  "observed_at": "2026-12-11T18:33:35.567055+00:00",
+  "host_cpu_count": 8,
+  "allowed_guest_mask": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "validator_processes": [
+    {
+      "pid": 656394,
+      "executable": "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.tools/linux-x86_64/lean/bin/lake",
+      "observed_thread_masks": [
+        [
+          2,
+          3
+        ]
+      ]
+    }
+  ]
+}

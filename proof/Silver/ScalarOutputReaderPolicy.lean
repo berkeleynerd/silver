@@ -45,7 +45,7 @@ def Clause.holds (calls : Calls) (text : Source) (c : Predicate.Native.Context) 
   | .role =>
     match f.catalog.role with
     | .noUserCalls | .closedLocal => v.reads.stateReads = PackageBindings.emptyStateSet
-    | .main | .packageRoutine =>
+    | .main | .packageRoutine | .protectedAction =>
       let state := privateStateOf f.catalog.library f.watch
       state ≠ 0 → v.reads.watchedObject = v.reads.stateReads.get state
   | .effect => calls.effect f.catalog f.watch v.reads

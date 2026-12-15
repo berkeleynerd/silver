@@ -85,6 +85,9 @@ noncomputable def functions (outer : OuterReaders) (base : Imports) (units : App
   | _, .unitSource => fun sources kind => (units.unitSource sources kind).bytes
   | _, .prefix => fun sources kind => (units.unitPrefix sources kind).bytes
   | _, .stateValid => validState storage
+  | _, .noName => {}
+  | _, .hasMainDeclaration => fun text => PackageBindings.Native.modelCalls.hasMainDeclaration
+      (ApplicationPackageNames.metadataText text)
   | _, .completeMetadata => fun text => PackageBindings.Native.modelCalls.completeMetadata
       (ApplicationPackageNames.metadataText text)
   | _, .functionsValid => FunctionBindings.Native.modelCalls.validMetadata

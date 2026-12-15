@@ -1,0 +1,188 @@
+{
+  "run": "20261213T223647-e51b206cfa2b",
+  "build": "20261213T222258-23c2cf07fa3e",
+  "revision": "006bd7af114ff5feadc709bc6dd4d4e1a5884c5d",
+  "compared": [
+    "24e7c552b077ed730b5cbb3656788257c1bd3424",
+    "006bd7af114ff5feadc709bc6dd4d4e1a5884c5d"
+  ],
+  "start": "2026-12-13T22:36:57.376960+00:00",
+  "end": "2026-12-14T06:16:59.670952+00:00",
+  "seconds": 27601.789375497,
+  "mode": "full",
+  "initial_state": {
+    "sessions_present": false,
+    "cache_entries_present": false
+  },
+  "command": [
+    "gnatprove",
+    "-P",
+    "../../../silver.gpr",
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60",
+    "--memlimit=4000",
+    "-j",
+    "8",
+    "--memcached-server=file:$WORKTREE/.silver/linux-x86_64/proof-cache/gnatprove/policy-68de436393e706d31c083c3f2376e7757854f5584e2ecdc964af0547cbd3d6de/ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329",
+    "-f",
+    "-XSILVER_HOST=linux-x86_64"
+  ],
+  "host": "linux-x86_64",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "workers": 8,
+  "inputs": 2724,
+  "tracked": 156,
+  "generated": {
+    "silver_build.ads": "80001272a828c78049c1cf2669c21e743f73b32f5db024b3160242f0919786db",
+    "silver_image_config.ads": "34b95245ee46d6b0d04ba6098807805946bc470ef42e40ca9d6ab447b5616d10",
+    "silver_library_sources.ads": "be5a0d9ee5d93e6fe08d4b5c653ae1a1a497fbb52191f7bb393c9d1b6bc182bf"
+  },
+  "tools": {
+    "alt-ergo": "b21825912f28802662caee0005e4ea761a5087ce8c21f4dae510ae21bcc34189",
+    "cvc5": "eb2f46a6bc5fb8a3c81b3387fecb0e68ef5ed1a0c0c5908557254ceb8091b232",
+    "gcc": "238f4adafcb1425c84da6519068fdfcf33e57e406fc793e2958a9238789900de",
+    "gnat2why": "343682de485bb151e1817615acebab5b185504efdf2b082f1647cd41a14241f1",
+    "gnatls": "cdd3e2c74ca7d1f1e395d25523c3e233b206a880e4064e822f8015044d1715e2",
+    "gnatprove": "544e6da2eedc24ce87d9200d44f61e8e789726466e81e68bf8935489d7f5323e",
+    "gnatwhy3": "7c8c302f65a98e66159f6514045f4c2634aab5c556eea0a7d6fd1f39dc35a368",
+    "gprbuild": "aff9fde5ca766d5497da9dec185cb8b96878206a0d02512aa5685e1e56d0a4d3",
+    "python": "81d98c05d0d5ac32bc02a56e9354e7826556f94fbb2df9d399083ef38dbd1068",
+    "why3server": "143e182d167d3e290c974770d0b84b5f59cf70bf331de5208a36bd650b386a80",
+    "z3": "44c00197fc576e02775a493dad255a20bb41fa5b4c47378a5f9d090cbc1a25c5",
+    "alr": "2e2b8de009b793ad2aed10096e162649bbcc5b0711e3c21785ebe8a1261c5d64"
+  },
+  "reports": 84,
+  "checks": {
+    "units": 82,
+    "entities": 1510,
+    "flow_checks": 2324,
+    "proof_checks": 20980,
+    "limitation_notes": 420,
+    "imported_entities": 18,
+    "trusted_math_notes": 6276,
+    "vendor_spec_entities": 62,
+    "array_initialization_advisories": 7,
+    "operator_reassociation_advisories": 43
+  },
+  "diagnostics": [
+    [
+      "info",
+      "error",
+      "cannot unroll loop (too many loop iterations) [info-unrolling-inlining]",
+      22
+    ],
+    [
+      "info",
+      "error",
+      "local subprogram {0} only analyzed in the context of calls [info-unrolling-inlining]",
+      5
+    ],
+    [
+      "info",
+      "error",
+      "unrolling loop [info-unrolling-inlining]",
+      45
+    ],
+    [
+      "warning",
+      "array-initialization",
+      "initialization of an array in FOR loop is handled imprecisely [array-initialization]",
+      7
+    ],
+    [
+      "warning",
+      "contracts-recursive",
+      "function contract might not be available on recursive calls [contracts-recursive]",
+      170
+    ],
+    [
+      "warning",
+      "contracts-recursive",
+      "implicit function contract might not be available on recursive calls [contracts-recursive]",
+      33
+    ],
+    [
+      "warning",
+      "error",
+      "function Is_Valid is assumed to return True",
+      6276
+    ],
+    [
+      "warning",
+      "numeric-variant",
+      "expression function body of subprograms with a numeric variant might not be available on recursive calls [numeric-variant]",
+      217
+    ],
+    [
+      "warning",
+      "operator-reassociation",
+      "possible reassociation due to missing parentheses [operator-reassociation]",
+      43
+    ]
+  ],
+  "digests": {
+    "events.jsonl": "4b507cf1086876ec3a7096a22d43e57cea562d040b1907208b8fbbbda9250bf5",
+    "native.log": "d7ef81f7ab14f1ff5f3701f0799f6fcd2218eb75ea0b4dc23f80d12de9f8ad41",
+    "proof-inputs.json": "9444add89adbc29e959683af30cfe618b50044ea01af7edad14162a417eee84a",
+    "proof-provenance.json": "68a9afa50f23ce9252da4d48d8e55980196b60639935d5c97d64cbba8478f38f",
+    "gnatprove.out": "f52c6dd19cb30b58fbba00f5b1399076973e5850aa777accb7bc4b8496b1dc50",
+    "gnatprove.sarif": "aa4d22b00db14f7d60bea3f6bf860512e4b507f9b6db9fc92851abc07fb9527a"
+  },
+  "policy_namespace": "68de436393e706d31c083c3f2376e7757854f5584e2ecdc964af0547cbd3d6de",
+  "reader": "20261213T222329-b92a7a1e28a1",
+  "lock": "ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329",
+  "lean_focus": "20261213T222640-08d2b38552c9",
+  "observed_solver_address_limit_bytes": 4194304000,
+  "sampled_process_counts": {
+    "alt-ergo": 1,
+    "z3": 1,
+    "cvc5": 1
+  },
+  "why3_session_files": 1148,
+  "why3_all_proved": true,
+  "reader_claims": {
+    "original": "e3b30968e9422f79097911eb598501ea6542f110515c227307156e8e4817802c",
+    "focus": "3b5f1a1f4290ec50b0d79f8938044b8061220e93ed1175d40a1e9b1cee2e5211",
+    "retained_claims": 38,
+    "unchanged_premises": 203,
+    "new_no_premises": [
+      [
+        "Silver_Protected_Report_Evidence.Append",
+        "[{\"column\": 14, \"file\": \"silver_protected_report_evidence.adb\", \"line\": 46}]",
+        "CLAIM_AORTE"
+      ],
+      [
+        "Silver_Protected_Report_Evidence.End_Line",
+        "[{\"column\": 14, \"file\": \"silver_protected_report_evidence.adb\", \"line\": 347}]",
+        "CLAIM_AORTE"
+      ],
+      [
+        "Silver_Protected_Report_Evidence.Reset",
+        "[{\"column\": 14, \"file\": \"silver_protected_report_evidence.adb\", \"line\": 40}]",
+        "CLAIM_AORTE"
+      ],
+      [
+        "Silver_Protected_Report_Evidence.Scope_Event.Advance",
+        "[{\"column\": 17, \"file\": \"silver_protected_report_evidence.adb\", \"line\": 520}]",
+        "CLAIM_AORTE"
+      ]
+    ],
+    "full": "a91d4a5759620fcf668a15c410e880cf0736b038aad6b2e8808828f1ed3f0a55"
+  },
+  "path_note": "The validator checkout prefix is shown as $WORKTREE."
+}

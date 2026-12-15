@@ -1,0 +1,2425 @@
+Lean phase build started at 2026-12-12T03:01:17.977923+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=8192 build +Silver.ApplicationAdmissionPackageComposition +Silver.AxiomAudit
+✔ [120/128] Built Silver.ApplicationAdmissionModel (1.0s)
+✔ [123/155] Built Silver.ApplicationPackageDeclarationsTypes (770ms)
+✔ [154/165] Built Silver.ApplicationNativeCore (11s)
+✔ [157/165] Built Silver.ApplicationNativeInitialization (1.5s)
+✔ [158/168] Built Silver.ApplicationNativeGuards (6.9s)
+✔ [160/168] Built Silver.ApplicationPackageNamesExpressions (4.8s)
+✔ [161/170] Built Silver.ApplicationNativeCommands (2.9s)
+✔ [164/171] Built Silver.ApplicationPackageNamesBodies (2.6s)
+✔ [168/175] Built Silver.ApplicationPackageNamesEquations (7.2s)
+✔ [170/175] Built Silver.ApplicationPackageNamesMeaning (2.9s)
+✔ [209/211] Built Silver.ApplicationPackagePrimitiveImports (1.1s)
+✔ [210/221] Built Silver.ApplicationPackageNamesImports (988ms)
+✔ [308/324] Built Silver.ApplicationPackageNamesTypeImports (1.0s)
+✔ [319/329] Built Silver.ApplicationNativeLoopFacts (1.2s)
+✔ [321/329] Built Silver.ApplicationStateValidityNative (3.1s)
+✔ [322/329] Built Silver.ApplicationPackageFramesNative (3.0s)
+✔ [323/330] Built Silver.ApplicationPackageNameReaders (1.2s)
+✔ [326/330] Built Silver.ApplicationStateValidityTables (3.2s)
+✔ [327/334] Built Silver.ApplicationPackageFrameInterpretation (2.0s)
+✔ [328/334] Built Silver.ApplicationStateValidityPrimitives (2.7s)
+✔ [329/351] Built Silver.ApplicationPackageImportedFrame (15s)
+✔ [341/351] Built Silver.ApplicationPackageHideOuter (2.8s)
+✔ [342/351] Built Silver.ApplicationPackageDeclarationsModel (970ms)
+✔ [344/357] Built Silver.ApplicationPackageHideInterpretation (8.5s)
+✔ [345/357] Built Silver.ApplicationPackageHideModel (1.3s)
+✔ [346/368] Built Silver.ApplicationPackageDeclarationsSignatureModel (1.0s)
+✔ [347/368] Built Silver.ApplicationStateValidityImports (1.0s)
+✔ [348/368] Built Silver.ApplicationPackageDeclarationsSpecificationModel (951ms)
+✔ [349/368] Built Silver.ApplicationPackageFrameImports (1.1s)
+✔ [350/368] Built Silver.ApplicationPackageDeclarationsExecution (3.4s)
+✔ [351/368] Built Silver.ApplicationPackageHideImports (1.7s)
+✔ [352/368] Built Silver.ApplicationPackageSignatureCursorBounds (10s)
+✔ [353/368] Built Silver.ApplicationPackageDeclarationDomains (1.3s)
+✔ [354/368] Built Silver.ApplicationPackageDeclarationsNameImports (1.4s)
+✔ [355/369] Built Silver.ApplicationPackageDeclarationsSignatureImports (2.1s)
+✔ [356/369] Built Silver.ApplicationPackageDeclarationsSignatureDomains (4.2s)
+✔ [358/369] Built Silver.ApplicationPackageDeclarationsSignatureFinishImports (1.4s)
+✔ [359/371] Built Silver.ApplicationPackageDeclarationsFormalDomains (1.2s)
+✔ [360/371] Built Silver.ApplicationPackageDeclarationsSignatureStoreImports (2.2s)
+✔ [362/372] Built Silver.ApplicationPackageDeclarationsSignatureTypeImports (4.0s)
+✔ [364/377] Built Silver.ApplicationPackageDeclarationsSignatureStepImports (3.4s)
+✔ [366/380] Built Silver.ApplicationPackageDeclarationsSignatureLoopDomains (4.3s)
+✔ [369/381] Built Silver.ApplicationPackageDeclarationsSignatureLoopImports (1.1s)
+✔ [373/384] Built Silver.ApplicationPackageDeclarationsSpecificationDomains (1.5s)
+✔ [376/385] Built Silver.ApplicationPackageDeclarationsSpecificationObjectDomains (3.1s)
+✔ [378/390] Built Silver.ApplicationPackageDeclarationsObjectFrameValidity (1.2s)
+✔ [382/390] Built Silver.ApplicationPackageDeclarationsObjectFrameDomains (3.1s)
+✔ [412/424] Built Silver.ApplicationPackageDeclarationsMetadataTypes (1.3s)
+✔ [415/424] Built Silver.ApplicationPackageBodiesCompletion (1.2s)
+✔ [417/424] Built Silver.ApplicationPackageBodiesUnit (1.1s)
+✔ [418/424] Built Silver.ApplicationPackageObjectRows (2.7s)
+✔ [419/424] Built Silver.ApplicationPackageObjectCursors (987ms)
+✔ [420/429] Built Silver.ApplicationPackageObjectInventories (12s)
+✔ [421/429] Built Silver.ApplicationPackageDeclarationsObjectInitializerBounds (2.9s)
+✔ [422/429] Built Silver.ApplicationPackageObjectExtent (3.2s)
+✔ [423/429] Built Silver.ApplicationPackageDeclarationsStorage (978ms)
+✔ [424/429] Built Silver.ApplicationPackageUnitObjectTypes (3.3s)
+✔ [425/430] Built Silver.ApplicationPackageDeclarationsObjectControl (1.7s)
+✔ [426/434] Built Silver.ApplicationPackageDeclarationsObjectNative (4.9s)
+✔ [428/437] Built Silver.ApplicationPackageDeclarationsObjectStages (5.3s)
+✔ [430/439] Built Silver.ApplicationPackageDeclarationsObjectEquations (83s)
+✔ [438/459] Built Silver.ApplicationPackageCallsValidityNative (3.2s)
+✔ [615/627] Built Silver.ApplicationPackageProcedureControl (2.5s)
+✔ [617/634] Built Silver.ApplicationPackageStateDeclaration (2.9s)
+✔ [619/636] Built Silver.ProtectedBodyFrame (932ms)
+✔ [620/636] Built Silver.ApplicationPackageProcedureLoops (1.2s)
+✔ [621/636] Built Silver.ProtectedBodyCompletions (1.1s)
+✔ [623/636] Built Silver.ApplicationPackageBodiesExecution (842ms)
+✔ [626/636] Built Silver.ApplicationPackageUnitNative (6.1s)
+✔ [628/636] Built Silver.ApplicationPackageUnitEquations (3.1s)
+✔ [630/636] Built Silver.ApplicationPackageUnitLoops (1.3s)
+✔ [632/636] Built Silver.ApplicationPackageUnitInterpretation (3.2s)
+✔ [633/636] Built Silver.ApplicationPackageUnitSimulation (1.0s)
+✔ [634/640] Built Silver.ApplicationPackageDeclarationsValueImports (7.3s)
+✔ [635/640] Built Silver.ApplicationPackageDeclarationsObjectMeaning (5.2s)
+✔ [636/640] Built Silver.ApplicationPackageRoutineFrame (871ms)
+✔ [637/640] Built Silver.ApplicationPackageObjectFrameOrder (891ms)
+✔ [638/644] Built Silver.ApplicationPackageFormalStorage (989ms)
+✔ [639/644] Built Silver.ApplicationPackageRoutineRows (1.0s)
+✔ [640/644] Built Silver.ApplicationPackageUnitObjectHistory (903ms)
+✔ [641/644] Built Silver.ApplicationPackageCompletionLocalHistory (873ms)
+✔ [642/644] Built Silver.ApplicationPackageObjectStateFields (864ms)
+✔ [643/648] Built Silver.ApplicationPackageFormalReferences (940ms)
+✔ [644/648] Built Silver.ApplicationPackageEffectsNative (3.0s)
+✔ [645/650] Built Silver.ApplicationPackageEffectsInterpretation (2.3s)
+✔ [646/653] Built Silver.ApplicationPackageEffectsMeaning (847ms)
+✔ [648/663] Built Silver.ApplicationPackageEffectBits (1.1s)
+✔ [659/668] Built Silver.ApplicationPackageExpressionEffects (954ms)
+✔ [661/676] Built Silver.ApplicationPackageScalarReadIdentity (1.1s)
+✔ [677/693] Built Silver.ApplicationPackageDeclarationsSignatureStates (1.2s)
+✔ [680/704] Built Silver.ApplicationPackageConditionEffects (942ms)
+✔ [681/704] Built Silver.ApplicationPackageDeclarationsFormalSpans (1.0s)
+✔ [682/704] Built Silver.ApplicationPackageConditionReadIdentity (3.5s)
+✔ [683/704] Built Silver.ApplicationPackageDeclarationsFormalIteration (1.3s)
+✔ [684/704] Built Silver.ApplicationPackageLayoutEffects (1.1s)
+✔ [685/704] Built Silver.ApplicationPackageDeclarationsCompletionSpans (1.9s)
+✔ [686/704] Built Silver.ApplicationPackageLayoutContext (873ms)
+✔ [687/704] Built Silver.ApplicationPackageObjectLayout (808ms)
+✔ [688/704] Built Silver.ApplicationPackageFormalEntry (891ms)
+✔ [689/706] Built Silver.ApplicationPackageFormalLocalScope (814ms)
+✔ [690/706] Built Silver.ApplicationPackageFormalLayout (912ms)
+✔ [692/712] Built Silver.ApplicationPackageCompletionLayout (1.0s)
+✔ [694/712] Built Silver.ApplicationPackageCompletionFrameHistory (929ms)
+✔ [695/712] Built Silver.ApplicationPackageFrameCapacity (920ms)
+✔ [697/714] Built Silver.ApplicationPackageCompletionSourceLayout (930ms)
+✔ [698/714] Built Silver.ApplicationPackageExportRows (1.5s)
+✔ [701/714] Built Silver.ApplicationPackageCompletionTotal (1.1s)
+✔ [702/717] Built Silver.ApplicationPackageBodyEntry (1.2s)
+✔ [705/718] Built Silver.ApplicationPackageRoutineHistory (937ms)
+✔ [708/718] Built Silver.ApplicationPackageBodyHistory (886ms)
+✔ [713/718] Built Silver.ApplicationPackageBodyTotal (1.1s)
+✔ [715/718] Built Silver.ApplicationPackageUnitTotal (1.4s)
+✔ [716/718] Built Silver.ApplicationPackageUnitImports (1.7s)
+✔ [717/746] Built Silver.ApplicationPackageUnitEntryDomains (1.2s)
+✔ [767/799] Built Silver.ApplicationPackageAdmissionHistory (815ms)
+✔ [768/801] Built Silver.ApplicationPackageSignatureTables (852ms)
+✔ [771/801] Built Silver.ApplicationPackageDeclarationsFormalModes (5.4s)
+✔ [775/803] Built Silver.ApplicationPackageCompletingSignature (1.1s)
+✔ [778/803] Built Silver.ApplicationPackageCompletionResult (928ms)
+✔ [780/803] Built Silver.ApplicationPackageReturnReading (851ms)
+✔ [781/803] Built Silver.ApplicationPackageRoutineCoverage (1.1s)
+✔ [785/805] Built Silver.ApplicationPackageFunctionCallFrame (1.1s)
+✔ [787/806] Built Silver.ApplicationPackageSourceEnvironment (1.0s)
+✔ [789/809] Built Silver.ApplicationPackageSourceFormalModes (857ms)
+✔ [792/809] Built Silver.ApplicationPackageCallsValidityMeaning (975ms)
+✔ [794/809] Built Silver.ApplicationPackageCompletedSource (992ms)
+✔ [797/816] Built Silver.ApplicationPackageCallsActualMeaning (834ms)
+✔ [800/819] Built Silver.ApplicationPackageCallsArguments (899ms)
+✔ [805/823] Built Silver.ApplicationPackageBodiesBasicNative (3.7s)
+✔ [809/823] Built Silver.ApplicationPackageBodiesBasicMeaning (6.2s)
+✔ [812/828] Built Silver.ApplicationPackageBodiesBasicReading (872ms)
+✔ [814/828] Built Silver.ApplicationPackageCallsFormalArguments (1.0s)
+✔ [817/830] Built Silver.ApplicationPackageCallsFunctionChecking (909ms)
+✔ [819/830] Built Silver.ApplicationPackageSourceFunctionCalls (977ms)
+✔ [824/833] Built Silver.ApplicationPackageFunctionAssignment (1.0s)
+✔ [829/834] Built Silver.ScalarCallAssignmentExecution (970ms)
+✔ [830/836] Built Silver.ScalarProcedureBasicSource (1.1s)
+✔ [831/836] Built Silver.ScalarOutputAssignmentReadings (922ms)
+✔ [832/852] Built Silver.ScalarCallNativeInputMeaning (911ms)
+✔ [843/852] Built Silver.ScalarOutputBasicDispatch (1.1s)
+✔ [845/852] Built Silver.ScalarArrayAssignmentNative (1.0s)
+✔ [847/853] Built Silver.PredicateArrayBodySource (1.6s)
+✔ [849/853] Built Silver.ApplicationPackageMainModel (930ms)
+✔ [850/861] Built Silver.PredicateFunctionCallLibraries (2.2s)
+✔ [851/861] Built Silver.ApplicationPackageActualLibraries (1.5s)
+✔ [853/863] Built Silver.ApplicationPackageBodiesStatementValues (873ms)
+✔ [854/863] Built Silver.ApplicationPackageActualProjection (1.2s)
+✔ [855/863] Built Silver.ApplicationPackageBodiesPrimitives (903ms)
+✔ [857/863] Built Silver.ApplicationPackageBodiesControl (2.3s)
+✔ [859/863] Built Silver.ApplicationPackageMainNative (1.9s)
+✔ [860/863] Built Silver.ApplicationPackageMainExpressions (4.3s)
+✔ [861/863] Built Silver.ApplicationPackageMainEquations (8.3s)
+✔ [862/878] Built Silver.ApplicationPackageMainImports (1.5s)
+✔ [863/882] Built Silver.ApplicationPackageImportControl (1.8s)
+✔ [864/882] Built Silver.ApplicationPackageImportNative (4.1s)
+✔ [866/882] Built Silver.ApplicationPackageImportModel (961ms)
+✔ [868/882] Built Silver.ApplicationPackageImportStorage (916ms)
+✔ [869/882] Built Silver.ApplicationPackageEffectsImports (1.1s)
+✔ [870/882] Built Silver.ApplicationPackageImportInner (2.5s)
+✔ [871/882] Built Silver.ApplicationPackageImportLoop (926ms)
+✔ [872/882] Built Silver.ApplicationPackageImportOuter (1.4s)
+✔ [873/882] Built Silver.ApplicationPackageImportExecution (1.0s)
+✔ [874/891] Built Silver.ApplicationPackageImportInterpretation (1.1s)
+✔ [875/891] Built Silver.ApplicationPackageImportMeaning (1.3s)
+✔ [876/895] Built Silver.ApplicationPackageDeclarationsControl (2.1s)
+✔ [877/895] Built Silver.ApplicationPackageImportLoops (981ms)
+✔ [878/895] Built Silver.ApplicationPackageDeclarationsTransfers (1.1s)
+✔ [879/895] Built Silver.ApplicationPackageDeclarationsSignatureNative (6.5s)
+✔ [880/900] Built Silver.ApplicationPackageImportImports (1.1s)
+✔ [881/900] Built Silver.ApplicationPackageDeclarationsLoopSimulation (944ms)
+✔ [882/900] Built Silver.ApplicationPackageDeclarationsSignatureEquations (5.6s)
+✔ [883/900] Built Silver.ProtectedComponentLiteral (838ms)
+✔ [884/900] Built Silver.ApplicationPackageMainIdentityImports (1.6s)
+✔ [885/900] Built Silver.ApplicationPackageDeclarationsSignatureFinish (5.1s)
+✔ [886/900] Built Silver.ProtectedSpecification (1.3s)
+✔ [887/900] Built Silver.ApplicationPackageMainDeclarationImports (1.2s)
+✔ [888/900] Built Silver.ApplicationPackageDeclarationsSignatureSlots (12s)
+✔ [889/907] Built Silver.ApplicationPackageDeclarationsSignatureStorage (1.8s)
+✔ [890/907] Built Silver.ApplicationPackageMainFlowImports (2.4s)
+✔ [891/907] Built Silver.ApplicationPackageDeclarationsSignatureMode (2.3s)
+✔ [892/907] Built Silver.ApplicationPackageDeclarationsSpecificationNative (4.2s)
+✔ [893/907] Built Silver.ApplicationPackageCompletionLeafLibraries (1.2s)
+✔ [894/907] Built Silver.ApplicationPackageDeclarationsSignatureName (1.2s)
+✔ [895/910] Built Silver.ApplicationPackageDeclarationsSpecificationEquations (2.0s)
+✔ [896/910] Built Silver.ApplicationPackageDeclarationsSignatureIteration (12s)
+✔ [897/910] Built Silver.ApplicationPackageDeclarationsSpecificationBranches (1.9s)
+✔ [898/910] Built Silver.ApplicationPackageDeclarationsAppendContract (809ms)
+✔ [899/910] Built Silver.ApplicationPackageDeclarationsSignatureLoopSimulation (1.1s)
+✔ [900/910] Built Silver.ApplicationPackageDeclarationsSpecificationIteration (1.5s)
+✔ [901/915] Built Silver.ApplicationPackageRoutineFrameDomains (1.4s)
+✔ [902/915] Built Silver.ApplicationPackageDeclarationsSignatureSimulation (1.2s)
+✔ [903/915] Built Silver.ApplicationPackageDeclarationsSpecificationSimulation (1.0s)
+✔ [904/915] Built Silver.ApplicationPackageRoutineFrameLibraries (3.1s)
+✔ [905/915] Built Silver.ApplicationPackageRoutineFrameControl (1.9s)
+✔ [906/915] Built Silver.ProtectedSignatureCallbacks (17s)
+✔ [907/916] Built Silver.ApplicationPackageRoutineFrameNative (2.7s)
+✔ [908/916] Built Silver.ProtectedSignatureNative (1.0s)
+✔ [909/916] Built Silver.ApplicationPackageRoutineFrameInterpretation (3.2s)
+✔ [910/919] Built Silver.ApplicationPackageDeclarationsSignatureCursor (985ms)
+✔ [911/919] Built Silver.ProtectedSignatureReaders (1.1s)
+✔ [912/919] Built Silver.ApplicationPackageRoutineFrameMeaning (4.9s)
+✔ [913/919] Built Silver.ApplicationPackageDeclarationsSignatureMetadataStages (2.6s)
+✔ [914/919] Built Silver.ApplicationPackageRoutineFrameContract (1.2s)
+✔ [915/919] Built Silver.ApplicationPackageDeclarationsReaderExecution (1.3s)
+✔ [916/919] Built Silver.ApplicationPackageRoutineFrameImports (1.1s)
+✔ [917/922] Built Silver.ApplicationPackageDeclarationsSignatureMetadataTypes (1.3s)
+✔ [918/927] Built Silver.ApplicationPackageDeclarationsReaderImports (4.1s)
+✔ [923/931] Built Silver.ApplicationPackageBodiesStatementNative (9.4s)
+✔ [924/933] Built Silver.ApplicationPackageBodiesStatementArms (5.7s)
+✔ [925/933] Built Silver.ApplicationPackageBodiesStatementConditional (3.3s)
+✔ [926/940] Built Silver.ApplicationPackageBodiesStatementCopy (1.8s)
+✔ [928/940] Built Silver.ApplicationPackageBodiesStatementEntry (5.3s)
+✔ [929/940] Built Silver.ApplicationPackageBodiesStatementHeader (10s)
+✔ [930/940] Built Silver.ApplicationPackageBodiesTailNative (2.2s)
+✔ [931/940] Built Silver.ApplicationPackageBodiesStatementInner (4.9s)
+✔ [932/940] Built Silver.ApplicationPackageBodiesTailMeaning (2.1s)
+✔ [933/942] Built Silver.ApplicationPackageBodiesStatementFor (4.8s)
+✔ [934/952] Built Silver.ApplicationPackageBodiesStatementMeaning (4.5s)
+✔ [936/952] Built Silver.ApplicationPackageBodiesAccepted (900ms)
+✔ [940/952] Built Silver.ApplicationPackageBodiesTailReading (936ms)
+✔ [942/952] Built Silver.ApplicationPackageStatementReading (961ms)
+✔ [944/952] Built Silver.ApplicationPackageRecursiveReading (1.1s)
+✔ [945/952] Built Silver.ApplicationPackageLoopHeaderReading (1.2s)
+✔ [946/952] Built Silver.ApplicationPackageRecursiveTree (812ms)
+✔ [947/952] Built Silver.ApplicationPackageArrayLoopReading (914ms)
+✔ [948/957] Built Silver.ApplicationPackageLoopFlow (1.1s)
+✔ [949/961] Built Silver.ApplicationPackageRecursiveDomain (976ms)
+✔ [951/961] Built Silver.ApplicationPackageCompletionDomains (1.5s)
+✔ [952/969] Built Silver.ApplicationPackageCallsArgumentAliases (884ms)
+✔ [953/969] Built Silver.ApplicationPackageCompletionOutputDomains (1.1s)
+✔ [954/969] Built Silver.ApplicationPackageCallsProcedureChecking (838ms)
+✔ [955/969] Built Silver.ApplicationPackageConditionalChecking (971ms)
+✔ [956/969] Built Silver.ApplicationPackageRecursiveFailure (790ms)
+✔ [957/972] Built Silver.ApplicationPackageProcedureOutputs (1.3s)
+✔ [958/972] Built Silver.ApplicationPackageProcedureReset (934ms)
+✔ [959/973] Built Silver.ApplicationPackageCallContract (1.2s)
+✔ [960/973] Built Silver.ScalarInitializerPackageObjectNative (1.7s)
+✔ [961/973] Built Silver.ApplicationPackageProcedureFlow (917ms)
+✔ [962/973] Built Silver.ScalarInitializerPackageGlobalProjection (5.7s)
+✔ [963/973] Built Silver.ScalarInitializerPackageObjectSource (808ms)
+✔ [964/973] Built Silver.ApplicationPackageProcedureReading (1.0s)
+✔ [965/973] Built Silver.ApplicationPackageDeclarationsObjectSourceRequirements (766ms)
+✔ [966/973] Built Silver.ApplicationPackageBasicContract (989ms)
+✔ [967/973] Built Silver.ApplicationPackageRecursiveBranchDomain (1.0s)
+✔ [968/974] Built Silver.ApplicationPackageRecursiveTail (850ms)
+✔ [969/974] Built Silver.ApplicationPackageRecursiveArms (920ms)
+✔ [971/974] Built Silver.ApplicationPackageRecursiveStatement (1.0s)
+✔ [972/974] Built Silver.ApplicationPackageRecursiveOutcomes (859ms)
+✔ [973/990] Built Silver.ApplicationPackageCompletionBodyDomains (1.2s)
+✔ [1034/1045] Built Silver.ScalarCallRejectReading (1.5s)
+✔ [1039/1045] Built Silver.ScalarCallArrayWritePayload (1.1s)
+✔ [1040/1045] Built Silver.ScalarOutputTextStatements (3.0s)
+✔ [1041/1045] Built Silver.ScalarCallArrayWriteStorage (862ms)
+✔ [1042/1045] Built Silver.ScalarOutputStatementPayload (1.0s)
+✔ [1043/1045] Built Silver.ScalarCallArrayWriteReading (1.1s)
+✔ [1044/1051] Built Silver.ScalarOutputStatementReading (1.6s)
+✔ [1048/1051] Built Silver.ScalarOutputImageAtom (2.0s)
+✔ [1049/1051] Built Silver.ScalarOutputIndexedAtom (1.1s)
+✔ [1050/1057] Built Silver.ScalarOutputCharacterAtom (1.1s)
+✔ [1052/1060] Built Silver.ScalarOutputOperandTrace (1.1s)
+✔ [1053/1067] Built Silver.ScalarOutputValueAtom (1.3s)
+✔ [1054/1067] Built Silver.ScalarOutputTextLeaf (1.1s)
+✔ [1055/1067] Built Silver.ScalarTextAssignment (1.3s)
+✔ [1056/1067] Built Silver.ScalarCallAssignmentObligations (896ms)
+✔ [1057/1068] Built Silver.ScalarOutputEmbeddedText (1.3s)
+✔ [1058/1068] Built Silver.ScalarOutputIndexedText (2.4s)
+✔ [1059/1068] Built Silver.ScalarOutputScanTree (1.2s)
+✔ [1060/1069] Built Silver.ScalarCallRoutineReturn (1.1s)
+✔ [1061/1069] Built Silver.ScalarOutputNativeReading (1.0s)
+✔ [1062/1071] Built Silver.ScalarCallControlCondition (1.0s)
+✔ [1063/1073] Built Silver.ScalarOutputCharacterReading (1.3s)
+✔ [1065/1073] Built Silver.ScalarTextAssignmentNative (1.3s)
+✔ [1067/1073] Built Silver.ScalarTextAssignmentReading (1.2s)
+✔ [1069/1073] Built Silver.ScalarCallMixedStatements (1.8s)
+✔ [1070/1073] Built Silver.ScalarCallStatementProgress (1.1s)
+✔ [1071/1073] Built Silver.ScalarInitializerMainBody (1.2s)
+✔ [1072/1080] Built Silver.ScalarInitializerMainTypes (1.1s)
+✔ [1074/1080] Built Silver.ScalarProcedureCallNativePayload (1.4s)
+✔ [1076/1086] Built Silver.ScalarProcedureCallNativeRows (1.2s)
+✔ [1077/1086] Built Silver.ScalarProcedureCallNativeGuards (1.2s)
+✔ [1078/1088] Built Silver.ScalarArrayTargetComponentNative (1.2s)
+✔ [1079/1088] Built Silver.ScalarCallProcedurePayload (1.1s)
+✔ [1080/1088] Built Silver.ScalarProcedureCallNativeCall (1.4s)
+✔ [1081/1088] Built Silver.ScalarBooleanArrayAssignmentNative (1.0s)
+✔ [1082/1088] Built Silver.ScalarCallProcedureExecution (1.2s)
+✔ [1083/1088] Built Silver.ScalarProcedureCallNativeDispatch (1.0s)
+✔ [1084/1094] Built Silver.ScalarArrayAssignmentOperands (1.1s)
+✔ [1085/1094] Built Silver.ScalarProcedureCallNativeInputs (1.1s)
+✔ [1087/1094] Built Silver.ApplicationPackageVisibleStateLayout (1.6s)
+✔ [1088/1094] Built Silver.ScalarProcedureCallNativeArguments (1.4s)
+✔ [1090/1094] Built Silver.ScalarProcedureCallNativeFlow (1.6s)
+✔ [1091/1099] Built Silver.ApplicationPackageProcedureTargetCells (1.0s)
+✔ [1092/1099] Built Silver.ScalarProcedureCallNativeWrites (1.3s)
+✔ [1093/1100] Built Silver.ApplicationPackageHiddenReset (824ms)
+✔ [1094/1100] Built Silver.ApplicationPackageGlobalShadowHistory (1.8s)
+✔ [1095/1100] Built Silver.ScalarProcedureCallNativeEffects (1.1s)
+✔ [1096/1103] Built Silver.ApplicationPackageHiddenFlow (921ms)
+✔ [1097/1103] Built Silver.ApplicationPackageHiddenSource (821ms)
+✔ [1098/1109] Built Silver.ApplicationPackageProcedureStatement (983ms)
+✔ [1099/1109] Built Silver.ApplicationPackageHiddenTargets (842ms)
+✔ [1100/1109] Built Silver.ApplicationPackageVisibleReset (1.0s)
+✔ [1101/1109] Built Silver.ApplicationPackageProcedureSourceFlow (1.1s)
+✔ [1102/1110] Built Silver.ProtectedOrdinaryStateOrigins (1.4s)
+✔ [1103/1110] Built Silver.ApplicationPackageMainVisibleState (908ms)
+✔ [1104/1110] Built Silver.ApplicationPackageHiddenProcedure (992ms)
+✔ [1105/1110] Built Silver.ProtectedOrdinaryVisibleState (1.4s)
+✔ [1106/1115] Built Silver.ScalarCallProcedureLocality (1.0s)
+✔ [1107/1115] Built Silver.ScalarProcedureCallNativeSuccessor (1.0s)
+✔ [1108/1122] Built Silver.ScalarExpressionFunctionPackage (1.6s)
+✔ [1109/1122] Built Silver.ScalarProcedureCallNativeMasks (1.4s)
+✔ [1110/1122] Built Silver.ScalarProcedureCallNativeApart (1.1s)
+✔ [1111/1122] Built Silver.ScalarExpressionFunctionPackageEffects (1.1s)
+✔ [1112/1122] Built Silver.ScalarProcedureCallNativeTransfer (1.5s)
+✔ [1113/1122] Built Silver.ScalarProcedureCallNativeFootprints (1.1s)
+✔ [1114/1122] Built Silver.ScalarProcedureCallNativeAliasReads (1.5s)
+✔ [1115/1122] Built Silver.ScalarProcedureCallNativeSeparation (1.0s)
+✔ [1116/1122] Built Silver.ScalarProcedureCallNativeOriginal (1.2s)
+✔ [1117/1122] Built Silver.ScalarCallProcedureStatement (1.1s)
+✔ [1118/1122] Built Silver.ScalarCallProcedureStatementSource (976ms)
+✔ [1119/1123] Built Silver.ScalarCallConditionalComposition (1.5s)
+✔ [1120/1124] Built Silver.ScalarCallControlEffects (1.0s)
+✔ [1121/1124] Built Silver.ScalarBasicAssignmentStep (2.8s)
+✔ [1122/1124] Built Silver.ScalarCallRoutineExecution (1.0s)
+✔ [1123/1129] Built Silver.ScalarTextAssignmentOriginal (1.3s)
+✔ [1124/1131] Built Silver.ScalarArrayAssignmentReading (1.2s)
+✔ [1125/1131] Built Silver.ScalarOutputNativeStatement (1.2s)
+✔ [1126/1131] Built Silver.ScalarArrayAssignmentStep (947ms)
+✔ [1127/1131] Built Silver.ScalarControlScope (969ms)
+✔ [1128/1134] Built Silver.ScalarBasicStatementOriginal (1.1s)
+✔ [1129/1137] Built Silver.ScalarBasicStatementSuccessor (1.3s)
+✔ [1130/1140] Built Silver.ScalarControlOrdinaryNative (2.0s)
+✔ [1131/1140] Built Silver.ScalarBasicStatementComposition (906ms)
+✔ [1132/1140] Built Silver.ScalarControlBlockAppend (904ms)
+✔ [1133/1140] Built Silver.ScalarControlGuard (1.2s)
+✔ [1134/1140] Built Silver.ScalarControlProcedureTables (1.0s)
+✔ [1135/1140] Built Silver.ScalarControlOrdinaryConditional (1.6s)
+✔ [1136/1147] Built Silver.ScalarControlOrdinaryArms (1.1s)
+✔ [1137/1147] Built Silver.ScalarControlOrdinaryChoices (910ms)
+✔ [1138/1149] Built Silver.ScalarControlCounted (988ms)
+✔ [1139/1149] Built Silver.ScalarControlOriginalLeaves (1.1s)
+✔ [1140/1158] Built Silver.ScalarControlCountedHeader (952ms)
+✔ [1141/1161] Built Silver.ScalarProcedureCallNativeTrace (943ms)
+✔ [1142/1161] Built Silver.ScalarControlBasicDomain (1.2s)
+✔ [1143/1161] Built Silver.ScalarControlOriginalFlow (1.6s)
+✔ [1144/1161] Built Silver.ScalarControlLoopHeader (1.1s)
+✔ [1145/1161] Built Silver.ScalarControlProcedureWritableFlow (965ms)
+✔ [1146/1162] Built Silver.ScalarCallReachedDeclarations (1.0s)
+✔ [1147/1162] Built Silver.ScalarControlLoopChecks (2.6s)
+✔ [1148/1163] Built Silver.ScalarControlProcedureDomain (1.4s)
+✔ [1149/1163] Built Silver.ScalarControlSourceTrace (1.1s)
+✔ [1150/1163] Built Silver.ScalarControlLoopFrame (1.1s)
+✔ [1151/1167] Built Silver.ScalarControlLoopReading (1.0s)
+✔ [1152/1167] Built Silver.ScalarControlLoopStatement (1.2s)
+✔ [1153/1167] Built Silver.ScalarControlLeafAgreement (4.7s)
+✔ [1154/1171] Built Silver.ScalarControlOriginalLoop (1.1s)
+✔ [1155/1171] Built Silver.ScalarControlProcedureReading (944ms)
+✔ [1156/1171] Built Silver.ScalarControlOrdinaryDomain (1.0s)
+✔ [1158/1173] Built Silver.ScalarControlSourceLeaf (1.0s)
+✔ [1159/1173] Built Silver.ScalarControlOrdinaryMachine (1.0s)
+✔ [1160/1177] Built Silver.ScalarExpressionFunctionPackageTables (1.0s)
+✔ [1162/1177] Built Silver.ScalarControlOrdinarySequence (1.0s)
+✔ [1163/1177] Built Silver.ScalarCallCatalogDeclarations (1.0s)
+✔ [1166/1177] Built Silver.ScalarCallFunctionBodyNative (1.6s)
+✔ [1167/1177] Built Silver.ScalarControlOrdinaryGuards (2.1s)
+✔ [1168/1177] Built Silver.ScalarInitializerParameterFrames (1.1s)
+✔ [1169/1180] Built Silver.ScalarControlOrdinaryExecution (3.3s)
+✔ [1170/1189] Built Silver.ScalarControlOrdinaryRank (1.3s)
+✔ [1172/1192] Built Silver.ScalarControlOrdinaryEquations (1.0s)
+✔ [1176/1192] Built Silver.ScalarControlOrdinarySourceTrace (955ms)
+✔ [1177/1197] Built Silver.ScalarControlBodyReaders (1.1s)
+✔ [1180/1198] Built Silver.ScalarControlBodyRebinding (1.8s)
+✔ [1182/1202] Built Silver.ScalarControlClosedSourceTrace (900ms)
+✔ [1184/1202] Built Silver.ApplicationPackageDeclarationsSpecificationStepDomains (1.2s)
+✔ [1185/1202] Built Silver.ScalarCallLocalFunction (1.6s)
+✔ [1186/1205] Built Silver.ApplicationPackageRoutineClosedFrames (8.7s)
+✔ [1187/1205] Built Silver.ScalarInitializerMainDispatch (1.3s)
+✔ [1188/1205] Built Silver.ApplicationPackageRoutineInitialization (5.1s)
+✔ [1189/1208] Built Silver.ScalarInitializerPackageObjectRows (1.4s)
+✔ [1190/1208] Built Silver.ScalarInitializerMainChoices (1.3s)
+✔ [1191/1208] Built Silver.ScalarInitializerNativeTextObjects (1.2s)
+✔ [1192/1208] Built Silver.ScalarInitializerNativeBoolean (6.9s)
+✔ [1193/1208] Built Silver.ScalarInitializerNativeInteger (1.5s)
+✔ [1194/1212] Built Silver.ScalarInitializerNativeArrayObjects (1.2s)
+✔ [1195/1212] Built Silver.ScalarInitializerNativeTextGuards (2.2s)
+✔ [1196/1212] Built Silver.ScalarInitializerPackageObjectValues (1.4s)
+✔ [1197/1216] Built Silver.ScalarInitializerNativeArrayModels (1.3s)
+✔ [1199/1216] Built Silver.ScalarInitializerNativeArrayReads (1.1s)
+✔ [1201/1219] Built Silver.ScalarInitializerNativeObjectCalls (14s)
+✔ [1203/1219] Built Silver.ScalarInitializerOperandReading (1.5s)
+✔ [1204/1225] Built Silver.ScalarInitializerPackageObjectGeometry (1.7s)
+✔ [1205/1226] Built Silver.ScalarInitializerStoredOperandReading (1.6s)
+✔ [1207/1226] Built Silver.ScalarInitializerCatalogOperands (1.5s)
+✔ [1208/1226] Built Silver.ScalarInitializerPackageStored (1.3s)
+✔ [1209/1226] Built Silver.ScalarInitializerPackageObjectFrames (1.8s)
+✔ [1210/1226] Built Silver.ScalarInitializerPackageReaders (1.3s)
+✔ [1211/1226] Built Silver.ScalarInitializerPackageStoredSteps (1.4s)
+✔ [1212/1226] Built Silver.ScalarInitializerPackageObjectPrefix (1.4s)
+✔ [1213/1226] Built Silver.ScalarInitializerPackagePhysicalReaders (1.3s)
+✔ [1214/1228] Built Silver.ScalarInitializerPackageInstallation (1.4s)
+✔ [1215/1228] Built Silver.ScalarInitializerPackageObjectLayout (1.5s)
+✔ [1216/1228] Built Silver.ScalarInitializerPackagePhysicalEffects (1.4s)
+✔ [1217/1229] Built Silver.ScalarInitializerPackageDeclarationRows (1.5s)
+✔ [1219/1229] Built Silver.ScalarInitializerPackageDomains (1.3s)
+✔ [1220/1229] Built Silver.ScalarInitializerPackageOriginalEffects (1.8s)
+✔ [1221/1234] Built Silver.ScalarExpressionFunctionNativeResult (1.2s)
+✔ [1223/1239] Built Silver.ScalarInitializerPackageReadCoverage (1.4s)
+✔ [1226/1239] Built Silver.ScalarInitializerPackagePhysicalRows (1.5s)
+✔ [1227/1239] Built Silver.ScalarCallSourceObligations (1.1s)
+✔ [1228/1239] Built Silver.ApplicationPackageCompletionNative (7.1s)
+✔ [1229/1239] Built Silver.ScalarInitializerPackageSuccessor (1.6s)
+✔ [1230/1239] Built Silver.ScalarExpressionFunctionPackageSourceReaders (1.7s)
+✔ [1231/1240] Built Silver.ApplicationPackageBodiesSourceShape (748ms)
+✔ [1232/1240] Built Silver.ScalarInitializerPackageLocalDomains (1.4s)
+✔ [1233/1240] Built Silver.ScalarExpressionFunctionNativeBody (1.6s)
+✔ [1234/1242] Built Silver.ApplicationPackageRecursiveGuards (855ms)
+✔ [1235/1242] Built Silver.ScalarInitializerPackageLocalArrays (1.6s)
+✔ [1236/1242] Built Silver.ScalarInitializerPackageLocalStep (1.6s)
+✔ [1237/1244] Built Silver.ScalarExpressionFunctionPackageNative (1.3s)
+✔ [1238/1244] Built Silver.ApplicationPackageFunctionReading (1.2s)
+✔ [1239/1244] Built Silver.ScalarExpressionFunctionPackageOrdinaryNative (1.5s)
+✔ [1240/1249] Built Silver.ApplicationPackageBodiesBasicSemantics (856ms)
+✔ [1241/1249] Built Silver.ApplicationPackageFunctionStatement (979ms)
+✔ [1242/1249] Built Silver.ScalarInitializerPackageLocalSource (1.2s)
+✔ [1243/1249] Built Silver.ApplicationPackageCountedChecking (977ms)
+✔ [1244/1250] Built Silver.ApplicationPackageBasicSyntax (1.0s)
+✔ [1245/1250] Built Silver.ApplicationPackageArrayChecking (1.1s)
+✔ [1246/1250] Built Silver.ScalarInitializerPackageSeedFlags (906ms)
+✔ [1247/1250] Built Silver.ApplicationPackageRecursiveSyntax (1.1s)
+✔ [1248/1253] Built Silver.ApplicationPackageSourceEffects (2.5s)
+✔ [1249/1269] Built Silver.ScalarInitializerPackageLocalSequence (1.5s)
+✔ [1251/1269] Built Silver.ApplicationPackageConstantSeeds (1.1s)
+✔ [1252/1269] Built Silver.ApplicationPackageRecursiveMasks (1.6s)
+✔ [1253/1269] Built Silver.ApplicationPackageRoutineSeedRanges (1.4s)
+✔ [1254/1269] Built Silver.ApplicationPackageSpecificationSeedSelection (1.1s)
+✔ [1255/1269] Built Silver.ApplicationPackageSpecificationSeedRows (1.5s)
+✔ [1256/1276] Built Silver.ApplicationPackageGlobalSeedRows (1.2s)
+✔ [1257/1277] Built Silver.ApplicationPackageEntrySeedRows (1.3s)
+✔ [1258/1282] Built Silver.ApplicationPackageCompletionEquations (12s)
+✔ [1259/1282] Built Silver.ScalarInitializerPackageSeedEntry (1.3s)
+✔ [1260/1282] Built Silver.ApplicationPackageCompletionRead (14s)
+✔ [1261/1284] Built Silver.ScalarInitializerPackageSeedSource (1.3s)
+✔ [1262/1284] Built Silver.ApplicationPackageCompletionPrefix (8.4s)
+✔ [1263/1284] Built Silver.ScalarInitializerPackageLocalExecution (1.3s)
+✔ [1264/1284] Built Silver.ApplicationPackageSignatureSpecificationTypes (2.9s)
+✔ [1265/1285] Built Silver.ApplicationPackageCompletionBody (10s)
+✔ [1266/1285] Built Silver.ScalarInitializerPackageGlobalBridge (1.3s)
+✔ [1267/1288] Built Silver.ApplicationPackageSpecificationMetadataTypes (1.9s)
+✔ [1268/1288] Built Silver.ApplicationPackageCompletionInterpretation (2.1s)
+✔ [1269/1290] Built Silver.ApplicationPackageDeclarationsSpecificationImports (1.3s)
+✔ [1270/1290] Built Silver.ApplicationPackageCompletionLibraries (2.8s)
+✔ [1271/1290] Built Silver.ApplicationPackageDeclarationsSpecificationSignatureDomains (9.7s)
+✔ [1272/1290] Built Silver.ApplicationPackageCompletionProjection (1.9s)
+✔ [1273/1290] Built Silver.ApplicationAdmissionNative (1.8s)
+✔ [1274/1290] Built Silver.ApplicationPackageCompletionLocalImports (1.6s)
+✔ [1275/1290] Built Silver.ApplicationPackageDeclarationsSpecificationBranchImports (1.7s)
+✔ [1276/1290] Built Silver.ApplicationPackageCompletionFooterSimulation (2.3s)
+✔ [1277/1290] Built Silver.ApplicationPackageCompletionRanges (949ms)
+✔ [1278/1294] Built Silver.ApplicationPackageCompletionLocalSimulation (981ms)
+✔ [1279/1294] Built Silver.ApplicationPackageCompletionOutputImports (2.2s)
+✔ [1280/1294] Built Silver.ApplicationPackageDeclarationsSpecificationLoopImports (7.0s)
+✔ [1281/1294] Built Silver.ApplicationPackageCompletionSimulation (1.2s)
+✔ [1282/1296] Built Silver.ApplicationPackageMainDomains (1.2s)
+✔ [1283/1296] Built Silver.ApplicationPackageCompletionBodyImports (4.0s)
+✔ [1284/1296] Built Silver.ApplicationPackageSpecificationMetadataImports (2.3s)
+✔ [1285/1296] Built Silver.ApplicationPackageMainDeclarationComposition (6.2s)
+✔ [1286/1296] Built Silver.ApplicationAdmissionExpressions (3.2s)
+✔ [1287/1296] Built Silver.ApplicationPackageCompletionImports (1.8s)
+✔ [1288/1296] Built Silver.ApplicationPackageMainBodyDomains (1.2s)
+✔ [1289/1296] Built Silver.ApplicationAdmissionEquations (5.0s)
+✔ [1290/1296] Built Silver.ApplicationPackageCompletionNativeImports (1.4s)
+✔ [1291/1296] Built Silver.ApplicationPackageCompletionMetadata (1.8s)
+✔ [1292/1296] Built Silver.ApplicationPackageMainBodyComposition (2.7s)
+✔ [1293/1297] Built Silver.ApplicationPackageUnitDomains (1.4s)
+✔ [1294/1297] Built Silver.ApplicationPackageUnitComposition (2.4s)
+✔ [1296/1304] Built Silver.ApplicationPackageUnitMetadata (1.4s)
+✔ [1298/1304] Built Silver.ScalarOutputInputStep (1.0s)
+✔ [1299/1304] Built Silver.ProtectedBasicAcquisition (1.2s)
+✔ [1300/1304] Built Silver.ScalarOutputManyInputs (1.2s)
+✔ [1301/1304] Built Silver.ScalarOutputUserCall (1.5s)
+✔ [1302/1304] Built Silver.ProtectedGetterReading (969ms)
+✔ [1303/1311] Built Silver.ProtectedApplicationBasicOriginal (1.2s)
+✔ [1305/1311] Built Silver.ApplicationPackageMainInheritedStatement (905ms)
+✔ [1306/1311] Built Silver.ApplicationPackageMainBasicReading (893ms)
+✔ [1307/1311] Built Silver.ApplicationPackageInheritedChecking (931ms)
+✔ [1308/1316] Built Silver.ApplicationPackageInheritedHidden (2.3s)
+✔ [1309/1316] Built Silver.ApplicationPackageBasicHidden (904ms)
+✔ [1310/1323] Built Silver.ApplicationPackageConditionalSource (897ms)
+✔ [1311/1323] Built Silver.ApplicationPackageLoopLayout (972ms)
+✔ [1312/1323] Built Silver.ApplicationPackageRecursiveSyntaxProperties (1.0s)
+✔ [1313/1330] Built Silver.ApplicationPackageMainRecursiveDomain (953ms)
+✔ [1314/1330] Built Silver.ApplicationPackageMainRecursiveChecking (978ms)
+✔ [1315/1330] Built Silver.ScalarApplicationTailNative (8.2s)
+✔ [1316/1330] Built Silver.ApplicationPackageMainConditionalComposition (945ms)
+✔ [1317/1330] Built Silver.ApplicationPackageMainRecursiveTail (940ms)
+✔ [1318/1330] Built Silver.ScalarApplicationTailReading (1.1s)
+✔ [1319/1330] Built Silver.ApplicationPackageMainConditionalReading (1.1s)
+✔ [1320/1331] Built Silver.ScalarApplicationTailComposition (977ms)
+✔ [1321/1331] Built Silver.ApplicationPackageMainLoopReading (903ms)
+✔ [1323/1331] Built Silver.ApplicationPackageMainRecursiveMeaning (915ms)
+✔ [1324/1331] Built Silver.ApplicationPackageRecursiveScope (931ms)
+✔ [1325/1331] Built Silver.ApplicationPackageRecursiveChecking (1.2s)
+✔ [1326/1331] Built Silver.ScalarControlPackageLoop (1.0s)
+✔ [1327/1331] Built Silver.ScalarControlPackageHidden (1.1s)
+✔ [1328/1331] Built Silver.ScalarControlApplicationStatement (1.3s)
+✔ [1329/1331] Built Silver.ScalarControlApplicationArms (1.8s)
+✔ [1330/1341] Built Silver.ScalarControlApplicationBasicFlow (1.0s)
+✔ [1332/1341] Built Silver.ScalarCallConditionNativeTail (1.1s)
+✔ [1334/1341] Built Silver.ScalarCallConditionNativeChain (1.6s)
+✔ [1335/1348] Built Silver.ScalarCallConditionNativeWorkers (1.0s)
+✔ [1336/1350] Built Silver.ScalarCallConditionNativeSlots (987ms)
+✔ [1338/1350] Built Silver.ScalarCallConditionNativeBooleanModels (1.2s)
+✔ [1340/1352] Built Silver.ScalarCallConditionNativeActuals (1.0s)
+✔ [1341/1352] Built Silver.ScalarCallConditionNativePrimary (1.2s)
+✔ [1344/1356] Built Silver.ScalarCallConditionNativeBooleanLeaf (1.6s)
+✔ [1347/1358] Built Silver.ScalarCallConditionNativeBooleanFunction (1.0s)
+✔ [1353/1358] Built Silver.ScalarCallIntegerFullFunction (997ms)
+✔ [1354/1358] Built Silver.ScalarCallConditionNativeRelationModel (1.1s)
+✔ [1356/1361] Built Silver.ScalarCallIntegerFullActuals (968ms)
+✔ [1357/1361] Built Silver.ScalarCallConditionNativeClassifier (3.2s)
+✔ [1358/1361] Built Silver.ScalarCallConditionNativeScalarFields (1.3s)
+✔ [1359/1361] Built Silver.ScalarCallConditionNativeScalarTargets (1.1s)
+✔ [1360/1368] Built Silver.ScalarCallConditionNativeScalarReading (1.3s)
+✔ [1361/1368] Built Silver.ScalarCallConditionNativeCharacter (913ms)
+✔ [1362/1368] Built Silver.ScalarCallConditionNativeTextPairs (986ms)
+✔ [1363/1368] Built Silver.ScalarCallConditionNativeTextBudget (1.1s)
+✔ [1364/1368] Built Silver.ScalarCallConditionNativeTextReading (944ms)
+✔ [1365/1370] Built Silver.ScalarCallConditionNativeCharacterOperands (1.4s)
+✔ [1366/1374] Built Silver.ScalarCallConditionNativeCharacterReading (1.0s)
+✔ [1368/1374] Built Silver.ScalarCallConditionNativeCharacterComparison (1.1s)
+✔ [1370/1380] Built Silver.ScalarCallConditionNativeStringOperands (935ms)
+✔ [1371/1380] Built Silver.ScalarCallConditionNativeStringWalk (1.1s)
+✔ [1372/1381] Built Silver.ScalarCallConditionNativeStringTables (939ms)
+✔ [1374/1387] Built Silver.ScalarCallConditionNativeStringLeaf (1.8s)
+✔ [1375/1387] Built Silver.ScalarInitializerStringOrdered (989ms)
+✔ [1376/1387] Built Silver.ScalarCallConditionNativeBooleanArray (1.5s)
+✔ [1377/1387] Built Silver.ScalarCallConditionNativeBooleanObjects (875ms)
+✔ [1378/1387] Built Silver.ScalarCallConditionNativeStringVisits (939ms)
+✔ [1379/1387] Built Silver.ScalarCallConditionNativeBooleanReading (1.1s)
+✔ [1380/1394] Built Silver.ScalarCallConditionNativeStringReplay (1.2s)
+✔ [1381/1397] Built Silver.ScalarCallConditionNativeStringCursor (916ms)
+✔ [1383/1397] Built Silver.ScalarCallConditionNativeStringComparison (1.3s)
+✔ [1385/1397] Built Silver.ScalarCallConditionNativeRouted (1.6s)
+✔ [1387/1397] Built Silver.ScalarCallConditionNativePhysicalRelations (1.2s)
+✔ [1388/1397] Built Silver.ScalarCallConditionNativeComplete (1.0s)
+✔ [1390/1397] Built Silver.ScalarCallConditionNativeStep (1.7s)
+✔ [1392/1408] Built Silver.ScalarCallIntegerFullCallAt (860ms)
+✔ [1393/1408] Built Silver.ScalarCallPhysicalInputs (1.2s)
+✔ [1394/1408] Built Silver.ScalarOutputTextContracts (875ms)
+✔ [1395/1408] Built Silver.ScalarCallPhysicalCondition (1.1s)
+✔ [1396/1408] Built Silver.ScalarCallPhysicalInteger (1.4s)
+✔ [1397/1408] Built Silver.ScalarOutputTextWorkerSource (3.8s)
+✔ [1398/1408] Built Silver.ScalarCallPhysicalReaders (1.3s)
+✔ [1399/1408] Built Silver.ScalarOutputTextWorkerContracts (1.1s)
+✔ [1400/1408] Built Silver.ScalarOutputTextReaderMeaning (1.0s)
+✔ [1401/1408] Built Silver.ScalarOutputTextSuffix (2.2s)
+✔ [1402/1408] Built Silver.ScalarOutputCharacterSuffix (848ms)
+✔ [1403/1408] Built Silver.ScalarCallConditionNativeTextSuffix (1.3s)
+✔ [1404/1408] Built Silver.ScalarCallConditionNativePhysicalText (1.3s)
+✔ [1405/1408] Built Silver.ScalarCallPhysicalReading (1.4s)
+✔ [1406/1408] Built Silver.ScalarCallPhysicalLibrary (1.5s)
+✔ [1407/1414] Built Silver.ScalarInitializerHeaderPhysicalSite (1.6s)
+✔ [1408/1420] Built Silver.ScalarCallOutputPrefix (1.1s)
+✔ [1409/1423] Built Silver.ScalarCallOutputPrefixSequence (1.2s)
+✔ [1412/1423] Built Silver.ScalarCallOutputPrefixExecution (996ms)
+✔ [1413/1427] Built Silver.ScalarCallLocalFunctionNative (1.1s)
+✔ [1414/1427] Built Silver.ScalarInitializerOutputBindings (1.4s)
+✔ [1415/1427] Built Silver.ScalarOutputPrefixAssignments (1.0s)
+✔ [1417/1433] Built Silver.ScalarOutputPrefixReadScope (1.1s)
+✔ [1419/1435] Built Silver.ScalarOutputPrefixReadSource (1.4s)
+✔ [1420/1435] Built Silver.ScalarInitializerPhysicalArrayObject (2.3s)
+✔ [1421/1435] Built Silver.ScalarOutputPrefixClosedAssignments (1.2s)
+✔ [1423/1435] Built Silver.ScalarCallLocalProcedure (1.4s)
+✔ [1424/1435] Built Silver.ScalarInitializerMainRoutineSteps (2.9s)
+✔ [1425/1438] Built Silver.ScalarInitializerMainWalk (6.5s)
+✔ [1426/1438] Built Silver.ScalarInitializerMainSequence (952ms)
+✔ [1427/1440] Built Silver.ScalarInitializerMainNativeSelection (2.5s)
+✔ [1429/1440] Built Silver.ScalarInitializerMainLoop (1.0s)
+✔ [1430/1445] Built Silver.ScalarInitializerMainPhysical (19s)
+✔ [1433/1446] Built Silver.ScalarInitializerMainInvocation (1.0s)
+✔ [1437/1448] Built Silver.ScalarInitializerMainPhysicalScan (4.8s)
+✔ [1440/1449] Built Silver.ScalarInitializerMainCatalog (9.8s)
+✔ [1441/1453] Built Silver.ScalarInitializerClosedPhysical (1.4s)
+✔ [1445/1460] Built Silver.ScalarInitializerClosedRoutineCalls (1.3s)
+✔ [1455/1460] Built Silver.ScalarInitializerClosedRoutineFrames (5.4s)
+✔ [1456/1460] Built Silver.ScalarInitializerCharacterFields (1.2s)
+✔ [1457/1460] Built Silver.ScalarInitializerPhysicalTextReaders (2.1s)
+✔ [1458/1460] Built Silver.ScalarInitializerCharacterOriginal (1.3s)
+✔ [1459/1473] Built Silver.ScalarInitializerCharacterInstallation (1.2s)
+✔ [1462/1473] Built Silver.ScalarInitializerStringAtoms (993ms)
+✔ [1463/1473] Built Silver.ScalarInitializerStringIntegerAtoms (1.2s)
+✔ [1464/1473] Built Silver.ScalarInitializerStringSourceOperands (1.4s)
+✔ [1465/1473] Built Silver.ScalarInitializerStringValue (1.2s)
+✔ [1466/1473] Built Silver.ScalarInitializerStringTree (1.1s)
+✔ [1467/1473] Built Silver.ScalarInitializerStringOriginal (982ms)
+✔ [1468/1473] Built Silver.ScalarInitializerMainOperands (1.2s)
+✔ [1469/1473] Built Silver.ScalarInitializerMainExecution (1.2s)
+✔ [1470/1477] Built Silver.ScalarInitializerMainExpression (1.6s)
+✔ [1471/1477] Built Silver.ScalarInitializerClosedStatementEntry (1.3s)
+✔ [1472/1495] Built Silver.ScalarControlGuardNames (1.1s)
+✔ [1473/1495] Built Silver.ScalarInitializerClosedParameterEntry (2.2s)
+✔ [1474/1495] Built Silver.ScalarControlGuardBranches (958ms)
+✔ [1475/1497] Built Silver.ScalarControlApplicationMaskTrace (1.1s)
+✔ [1476/1497] Built Silver.ScalarControlGuardSource (1.4s)
+✔ [1477/1497] Built Silver.ScalarControlApplicationBasicMasks (1.1s)
+✔ [1478/1497] Built Silver.ScalarInitializerMainExpressionDeclaration (1.6s)
+✔ [1479/1501] Built Silver.ScalarControlApplicationGuardFlow (1.1s)
+✔ [1480/1501] Built Silver.ScalarControlApplicationGuardEntry (1.2s)
+✔ [1481/1502] Built Silver.ScalarCallOutputPrefixNative (1.0s)
+✔ [1482/1502] Built Silver.ScalarControlApplicationLoopFrame (972ms)
+✔ [1483/1507] Built Silver.ScalarControlApplicationJoins (1.1s)
+✔ [1484/1507] Built Silver.ScalarInitializerClosedOutputs (1.2s)
+✔ [1485/1507] Built Silver.ScalarInitializerMainNativeValidity (8.4s)
+✔ [1486/1507] Built Silver.ScalarControlApplicationConditional (1.6s)
+✔ [1487/1514] Built Silver.ScalarInitializerMainProcedureCatalog (6.9s)
+✔ [1488/1514] Built Silver.ScalarInitializerClosedOutputFrames (1.2s)
+✔ [1489/1514] Built Silver.ScalarControlApplicationLoop (1.1s)
+✔ [1490/1514] Built Silver.ScalarInitializerMainReached (1.1s)
+✔ [1491/1515] Built Silver.ApplicationPackageMainDeclarationOrigins (919ms)
+✔ [1492/1515] Built Silver.ScalarControlApplicationExecution (2.3s)
+✔ [1493/1515] Built Silver.ApplicationPackageMainEntryCursors (1.4s)
+✔ [1494/1515] Built Silver.ScalarInitializerSinglePhysicalOperands (1.2s)
+✔ [1495/1517] Built Silver.ScalarControlApplicationRank (1.6s)
+✔ [1496/1517] Built Silver.ScalarControlApplicationTailEquation (996ms)
+✔ [1497/1518] Built Silver.ScalarControlApplicationArmEquation (2.0s)
+✔ [1498/1518] Built Silver.ScalarControlApplicationStatementEquation (1.4s)
+✔ [1499/1518] Built Silver.ScalarControlApplicationRebinding (6.4s)
+✔ [1500/1518] Built Silver.ScalarControlApplicationSourceTrace (951ms)
+✔ [1501/1518] Built Silver.ScalarControlApplicationSourceReading (1.0s)
+✔ [1502/1519] Built Silver.ScalarControlOrdinarySourceGuard (1.0s)
+✔ [1503/1519] Built Silver.ScalarControlOrdinarySourceSequence (1.0s)
+✔ [1504/1519] Built Silver.ApplicationPackageRoutineValidity (1.2s)
+✔ [1505/1519] Built Silver.ScalarControlOrdinarySourceBody (5.1s)
+✔ [1506/1524] Built Silver.ScalarInitializerClosedStatements (1.3s)
+✔ [1507/1524] Built Silver.ScalarInitializerClosedProcedureContext (1.2s)
+✔ [1508/1524] Built Silver.ScalarInitializerMainOrdinaryFunction (1.8s)
+✔ [1509/1525] Built Silver.ApplicationPackageRoutineRecursiveTail (880ms)
+✔ [1510/1525] Built Silver.ScalarInitializerMainOrdinaryProcedure (2.4s)
+✔ [1511/1525] Built Silver.ApplicationPackageRecursiveLoop (1.1s)
+✔ [1512/1525] Built Silver.ApplicationPackageSemanticConditionalComposition (863ms)
+✔ [1513/1525] Built Silver.ApplicationPackageCompletionVisibleState (935ms)
+✔ [1514/1525] Built Silver.ScalarInitializerMainSourceReaders (1.2s)
+✔ [1515/1525] Built Silver.ApplicationPackageSemanticConditionalReading (921ms)
+✔ [1516/1525] Built Silver.ScalarInitializerMainSourceFrame (4.2s)
+✔ [1517/1529] Built Silver.ApplicationPackageSemanticMeaning (881ms)
+✔ [1518/1531] Built Silver.ScalarInitializerMainSourceExecution (1.4s)
+✔ [1520/1531] Built Silver.ScalarInitializerMainFromHeader (1.4s)
+✔ [1521/1534] Built Silver.ScalarInitializerMainBodyEntry (1.5s)
+✔ [1524/1534] Built Silver.ScalarInitializerMainDeclarationPath (1.6s)
+✔ [1525/1534] Built Silver.ScalarInitializerMainStatementEntry (1.5s)
+✔ [1529/1546] Built Silver.ScalarInitializerPhysicalBodySite (1.5s)
+✔ [1534/1546] Built Silver.ScalarInitializerBodyWorkerReturns (1.4s)
+✔ [1537/1551] Built Silver.ScalarExpressionFunctionPackageLocality (1.0s)
+✔ [1539/1558] Built Silver.ScalarCallRoutineCatalogNative (1.0s)
+✔ [1540/1558] Built Silver.ScalarExpressionFunctionPackageNativeSource (2.1s)
+✔ [1541/1558] Built Silver.ScalarControlApplicationSourceRange (1.3s)
+✔ [1542/1558] Built Silver.ApplicationPackageRoutineEntryScope (1.1s)
+✔ [1543/1558] Built Silver.ScalarExpressionFunctionPackagePrefixNative (1.3s)
+✔ [1544/1558] Built Silver.ScalarControlApplicationSourceArms (1.4s)
+✔ [1545/1559] Built Silver.ApplicationPackageRoutinePhaseSource (1.3s)
+✔ [1546/1560] Built Silver.ScalarControlApplicationSourceBody (7.2s)
+✔ [1547/1560] Built Silver.ApplicationPackageRoutineFrameFacts (1.0s)
+✔ [1548/1560] Built Silver.ScalarInitializerMainSingle (3.1s)
+✔ [1549/1560] Built Silver.ScalarInitializerMainHeaderCalls (1.3s)
+✔ [1550/1566] Built Silver.ScalarExpressionFunctionPackageEntry (1.5s)
+✔ [1551/1567] Built Silver.ScalarExpressionFunctionPackageChecked (1.2s)
+✔ [1553/1570] Built Silver.ScalarExpressionFunctionPackageSuccessor (1.5s)
+✔ [1556/1570] Built Silver.ScalarExpressionFunctionPackageMixedPrefix (1.3s)
+✔ [1559/1578] Built Silver.ScalarExpressionFunctionPackageNativeSuccessor (1.6s)
+✔ [1561/1581] Built Silver.ScalarInitializerMainStatementTables (1.2s)
+✔ [1564/1581] Built Silver.ScalarInitializerMainStatements (1.4s)
+✔ [1565/1581] Built Silver.ScalarInitializerSingleArgumentObjects (1.7s)
+✔ [1566/1581] Built Silver.ScalarProcedureCallWatchRepresentation (948ms)
+✔ [1567/1583] Built Silver.ScalarControlCheckedTrace (876ms)
+✔ [1568/1587] Built Silver.ScalarInitializerMainRun (1.3s)
+✔ [1569/1588] Built Silver.ScalarControlLoopNativeFlow (5.2s)
+✔ [1570/1588] Built Silver.ScalarInitializerSingleAdapter (5.4s)
+✔ [1571/1588] Built Silver.ScalarInitializerMainObligations (1.3s)
+✔ [1572/1588] Built Silver.ScalarControlBasicNativeFlow (1.1s)
+✔ [1573/1588] Built Silver.ScalarControlApplicationFullStatement (806ms)
+✔ [1574/1588] Built Silver.ScalarInitializerSingleShell (12s)
+✔ [1575/1593] Built Silver.ScalarInitializerMainSelectedBody (1.4s)
+✔ [1576/1593] Built Silver.ScalarInitializerSingleRoute (1.4s)
+✔ [1577/1595] Built Silver.ScalarInitializerSingleFormImports (5.2s)
+✔ [1578/1595] Built Silver.ScalarInitializerSingleDeclarationDisjoint (4.1s)
+✔ [1579/1595] Built Silver.ProtectedCompletion (1.6s)
+✔ [1580/1595] Built Silver.ScalarInitializerSingleExecution (1.7s)
+✔ [1581/1596] Built Silver.ProtectedActionOutputs (1.3s)
+✔ [1582/1599] Built Silver.ScalarInitializerSingleCompile (1.4s)
+✔ [1584/1599] Built Silver.ScalarInitializerSingleSelectedExecution (1.3s)
+✔ [1586/1599] Built Silver.ScalarInitializerSingleBodyReaders (1.4s)
+✔ [1588/1599] Built Silver.ScalarInitializerBodyPhysicalFrame (1.3s)
+✔ [1589/1600] Built Silver.ProtectedActionInputs (834ms)
+✔ [1590/1600] Built Silver.ScalarControlPhysicalLoopBounds (1.3s)
+✔ [1591/1600] Built Silver.ScalarControlPackageContext (889ms)
+✔ [1592/1600] Built Silver.ScalarControlOrdinaryPhysicalEntry (1.4s)
+✔ [1593/1600] Built Silver.ScalarControlApplicationWorkerRange (1.3s)
+✔ [1594/1601] Built Silver.ProtectedApplicationBasicFlow (1.4s)
+✔ [1595/1601] Built Silver.ScalarControlApplicationWorkerArms (1.5s)
+✔ [1596/1603] Built Silver.ScalarControlApplicationFullBasicFlow (1.6s)
+✔ [1597/1604] Built Silver.ScalarTextAssignmentEffects (901ms)
+✔ [1598/1604] Built Silver.ScalarControlApplicationPhysicalBody (8.7s)
+✔ [1599/1609] Built Silver.ScalarCallArrayWriteEffects (943ms)
+✔ [1601/1609] Built Silver.ScalarControlApplicationFullFlow (2.1s)
+✔ [1602/1609] Built Silver.ScalarCallMixedStatementLocality (1.1s)
+✔ [1603/1612] Built Silver.ScalarCallProcedureStatementLocality (993ms)
+✔ [1604/1612] Built Silver.ScalarControlApplicationFullScan (2.5s)
+✔ [1605/1612] Built Silver.ScalarCallConditionalLocality (1.3s)
+✔ [1606/1619] Built Silver.ScalarControlApplicationFootprintFrame (1.0s)
+✔ [1607/1619] Built Silver.ScalarControlApplicationArgumentFootprint (1.0s)
+✔ [1608/1619] Built Silver.ScalarControlApplicationLoopFootprint (977ms)
+✔ [1609/1626] Built Silver.ScalarControlApplicationBasicFootprint (1.1s)
+✔ [1611/1626] Built Silver.ScalarControlApplicationProcedureFootprint (992ms)
+✔ [1613/1626] Built Silver.ScalarControlApplicationFootprint (1.2s)
+✔ [1614/1627] Built Silver.ScalarExpressionFunctionPackageNativeTables (1.6s)
+✔ [1615/1627] Built Silver.ScalarControlPackageBlockShape (1.1s)
+✔ [1616/1627] Built Silver.ScalarControlPackageEntry (1.5s)
+✔ [1617/1630] Built Silver.ScalarExpressionFunctionPackageNativeContracts (2.2s)
+✔ [1618/1632] Built Silver.ProtectedBodyNative (2.5s)
+✔ [1619/1632] Built Silver.ScalarControlPackageOutputFrame (1.6s)
+✔ [1620/1632] Built Silver.ScalarControlPackageBlock (1.5s)
+✔ [1621/1634] Built Silver.ProtectedBodyRejection (1.2s)
+✔ [1622/1634] Built Silver.ProtectedCompletionTables (2.2s)
+✔ [1623/1634] Built Silver.ScalarControlPackageReturn (1.4s)
+✔ [1624/1634] Built Silver.ProtectedPackageUnit (20s)
+✔ [1625/1634] Built Silver.ScalarInitializerApplicationInputs (1.2s)
+✔ [1626/1634] Built Silver.ScalarControlPackageEnding (1.3s)
+✔ [1627/1636] Built Silver.ProtectedPackageUnitTotal (5.7s)
+✔ [1628/1636] Built Silver.ScalarControlPackageOutputSource (1.0s)
+✔ [1629/1636] Built Silver.ProtectedPackageUnitHistory (1.5s)
+✔ [1630/1637] Built Silver.ProtectedMemberTypes (5.7s)
+✔ [1631/1637] Built Silver.ProtectedComponentTypes (1.3s)
+✔ [1632/1637] Built Silver.ScalarControlPackageOutputSequence (1.8s)
+✔ [1633/1641] Built Silver.ProtectedMetadataFields (1.2s)
+✔ [1634/1643] Built Silver.ProtectedActionOutputSource (1.3s)
+✔ [1635/1643] Built Silver.ProtectedSpecificationExecution (1.1s)
+✔ [1636/1644] Built Silver.ProtectedCompletionGetters (1.3s)
+✔ [1637/1644] Built Silver.ProtectedPackageSpecification (955ms)
+✔ [1638/1644] Built Silver.ProtectedSpecificationPost (1.4s)
+✔ [1639/1644] Built Silver.ProtectedPackageReaders (1.3s)
+✔ [1640/1644] Built Silver.ProtectedComponentInitializers (1.4s)
+✔ [1641/1647] Built Silver.ProtectedSpecificationDomain (808ms)
+✔ [1642/1651] Built Silver.ProtectedSpecificationTypes (1.6s)
+✔ [1643/1652] Built Silver.ProtectedComponentOrigins (945ms)
+✔ [1644/1652] Built Silver.ProtectedPackageTypes (1.2s)
+✔ [1645/1652] Built Silver.ProtectedPackageOrdinary (3.9s)
+✔ [1646/1655] Built Silver.ProtectedSpecificationHistory (974ms)
+✔ [1647/1655] Built Silver.ProtectedPackageCellFields (3.8s)
+✔ [1648/1657] Built Silver.ProtectedPackageStatePrefix (9.6s)
+✔ [1649/1657] Built Silver.ProtectedPackageUnits (3.3s)
+✔ [1650/1657] Built Silver.ProtectedPackageOrigins (1.2s)
+✔ [1651/1657] Built Silver.ProtectedPackageUnitOrigins (10s)
+✔ [1652/1657] Built Silver.ProtectedBodyFrameTypes (1.7s)
+✔ [1653/1660] Built Silver.ProtectedSpecificationInitializers (1.1s)
+✔ [1654/1660] Built Silver.ProtectedPackageUnitTypes (5.0s)
+✔ [1655/1660] Built Silver.ProtectedPackageInitializers (1.0s)
+✔ [1656/1665] Built Silver.ProtectedCompletionMetadata (2.2s)
+✔ [1657/1665] Built Silver.ProtectedApplicationAdmissionHistory (1.7s)
+✔ [1658/1665] Built Silver.ProtectedApplicationBasicWidths (2.2s)
+✔ [1660/1666] Built Silver.ScalarExpressionFunctionPackageInvocation (1.3s)
+✔ [1661/1666] Built Silver.ScalarControlPackageInstalled (1.3s)
+✔ [1662/1666] Built Silver.ScalarControlApplicationFullWidths (2.4s)
+✔ [1664/1666] Built Silver.ScalarExpressionFunctionPackageExpressionDomain (1.9s)
+✔ [1665/1666] Built Silver.ProtectedPackageReaderTypes (2.7s)
+✔ [1666/1666] Built Silver.ApplicationAdmissionPackageComposition (4.3s)
+Build completed successfully (1666 jobs).
+
+Lean phase build finished at 2026-12-12T03:28:24.993616+00:00; elapsed 1627.016s; exit 0
+Lean phase audit started at 2026-12-12T03:28:26.886081+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.tools/linux-x86_64/lean/bin/lake -K silverThreads=1 -K silverMemoryMb=8192 env /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.tools/linux-x86_64/lean/bin/lean -DwarningAsError=true -j1 -M8192 .lake/silver-focused-audit.lean
+SILVER_MODULE Silver.Lexical
+SILVER_MODULE Silver.Admission
+SILVER_MODULE Silver.ApplicationUnits
+SILVER_MODULE Silver.Cursor
+SILVER_MODULE Silver.Expressions
+SILVER_MODULE Silver.ApplicationUnitsExpressions
+SILVER_MODULE Silver.IntegerIntervals
+SILVER_MODULE Silver.OutputLiteral
+SILVER_MODULE Silver.OutputAdmission
+SILVER_MODULE Silver.NamedIdentifier
+SILVER_MODULE Silver.IntegerDivision
+SILVER_MODULE Silver.ArrayLayout
+SILVER_MODULE Silver.IntegerExpressions
+SILVER_MODULE Silver.IntegerDeclarations
+SILVER_MODULE Silver.IntegerMutable
+SILVER_MODULE Silver.StringIndexing
+SILVER_MODULE Silver.IntegerChecks
+SILVER_MODULE Silver.IntegerArraySnapshots
+SILVER_MODULE Silver.IntegerArrays
+SILVER_MODULE Silver.BooleanModel
+SILVER_MODULE Silver.BooleanArrays
+SILVER_MODULE Silver.QualifiedNames
+SILVER_MODULE Silver.BooleanBindings
+SILVER_MODULE Silver.ArrayBindings
+SILVER_MODULE Silver.FunctionBindings
+SILVER_MODULE Silver.Names
+SILVER_MODULE Silver.ProcedureBindings
+SILVER_MODULE Silver.NamedArrayParameters
+SILVER_MODULE Silver.ScalarFunctionTypes
+SILVER_MODULE Silver.ScalarProcedureTypes
+SILVER_MODULE Silver.NamedAdmission
+SILVER_MODULE Silver.ArgumentsAdmission
+SILVER_MODULE Silver.GuardedDecimal
+SILVER_MODULE Silver.OutputRuntime
+SILVER_MODULE Silver.ArgumentsRuntime
+SILVER_MODULE Silver.IntegerImage
+SILVER_MODULE Silver.CharacterExpressions
+SILVER_MODULE Silver.Bindings
+SILVER_MODULE Silver.ComposeExpression
+SILVER_MODULE Silver.IntegerComparisons
+SILVER_MODULE Silver.StringLengths
+SILVER_MODULE Silver.StringExecution
+SILVER_MODULE Silver.PredicateSyntax
+SILVER_MODULE Silver.ScalarCallSyntax
+SILVER_MODULE Silver.ScalarProcedureSyntax
+SILVER_MODULE Silver.ScalarFunctionFrame
+SILVER_MODULE Silver.PackageState
+SILVER_MODULE Silver.PackageEffects
+SILVER_MODULE Silver.PackageBindings
+SILVER_MODULE Silver.ScalarLiteral
+SILVER_MODULE Silver.ScalarExpressionAtoms
+SILVER_MODULE Silver.ScalarPrecedence
+SILVER_MODULE Silver.ScalarExpression
+SILVER_MODULE Silver.ScalarExpressionTerminals
+SILVER_MODULE Silver.ScalarPrecedenceSyntax
+SILVER_MODULE Silver.ScalarPrecedenceProductions
+SILVER_MODULE Silver.ScalarPrecedenceRecognition
+SILVER_MODULE Silver.ScalarPrecedenceGroups
+SILVER_MODULE Silver.ScalarExpressionBounds
+SILVER_MODULE Silver.ScalarExpressionGrammar
+SILVER_MODULE Silver.ScalarExpressionRecognition
+SILVER_MODULE Silver.ScalarArrayExpressionGrammar
+SILVER_MODULE Silver.ScalarPrecedenceProperties
+SILVER_MODULE Silver.ScalarArrayExpressionRecognition
+SILVER_MODULE Silver.ScalarExpressionEnvironment
+SILVER_MODULE Silver.ScalarExpressionAdmission
+SILVER_MODULE Silver.ArrayBindingsMetadata
+SILVER_MODULE Silver.ScalarArrayAttributes
+SILVER_MODULE Silver.PathFacts
+SILVER_MODULE Silver.ScalarFlow
+SILVER_MODULE Silver.PredicateFlowStorage
+SILVER_MODULE Silver.PredicateFlowOverlay
+SILVER_MODULE Silver.PredicateFlowOperations
+SILVER_MODULE Silver.PredicateFlowInvariant
+SILVER_MODULE Silver.PredicateFlowWidening
+SILVER_MODULE Silver.PredicateArrayFlow
+SILVER_MODULE Silver.PredicateArrayViews
+SILVER_MODULE Silver.ScalarArrayGrammar
+SILVER_MODULE Silver.ScalarArrayGrammarRecognition
+SILVER_MODULE Silver.IntegerSubtypeBindings
+SILVER_MODULE Silver.ComposeAtomAdmission
+SILVER_MODULE Silver.ComposeAtomReading
+SILVER_MODULE Silver.ComposeIndexedReading
+SILVER_MODULE Silver.ComposeCharacterReading
+SILVER_MODULE Silver.ComposeAtoms
+SILVER_MODULE Silver.StringObjectBounds
+SILVER_MODULE Silver.ComposeBindingBounds
+SILVER_MODULE Silver.ScalarReadEffects
+SILVER_MODULE Silver.ComposeBindingValue
+SILVER_MODULE Silver.PredicateParseContext
+SILVER_MODULE Silver.SourceLexer
+SILVER_MODULE Silver.SourceDeclarations
+SILVER_MODULE Silver.ProcedureContextOperations
+SILVER_MODULE Silver.PredicateSemantics
+SILVER_MODULE Silver.StringLengthRefinement
+SILVER_MODULE Silver.PredicateChecking
+SILVER_MODULE Silver.IntegerLiteral
+SILVER_MODULE Silver.PredicateXorAdmission
+SILVER_MODULE Silver.PredicateConditionAdmission
+SILVER_MODULE Silver.ComposeDeclarationAdmission
+SILVER_MODULE Silver.IntegerIteration
+SILVER_MODULE Silver.PredicateBodyFacts
+SILVER_MODULE Silver.PredicateFunctionCallArrayActual
+SILVER_MODULE Silver.ScalarAssociations
+SILVER_MODULE Silver.PredicateAssociationAdmission
+SILVER_MODULE Silver.PredicateCallAdmission
+SILVER_MODULE Silver.ScalarArrayAttributeSyntax
+SILVER_MODULE Silver.ScalarArrayGrammarSyntax
+SILVER_MODULE Silver.ScalarArrayGrammarModes
+SILVER_MODULE Silver.PredicateCountedBoundModel
+SILVER_MODULE Silver.PredicateFunctionCallTypes
+SILVER_MODULE Silver.PredicateBodyPrimitives
+SILVER_MODULE Silver.ProcedureNameScanner
+SILVER_MODULE Silver.PredicateProcedureCallAdmission
+SILVER_MODULE Silver.PredicateBodyScanner
+SILVER_MODULE Silver.FunctionDeclarationAdmission
+SILVER_MODULE Silver.ApplicationPackageNames
+SILVER_MODULE Silver.ApplicationUnitsEquations
+SILVER_MODULE Silver.ApplicationAdmissionModel
+SILVER_MODULE Silver.ApplicationPackageDeclarationsTypes
+SILVER_MODULE Silver.ApplicationPackageTypes
+SILVER_MODULE Silver.FunctionDeclarationPreservation
+SILVER_MODULE Silver.ProcedureHeaderAdmission
+SILVER_MODULE Silver.ProcedureDeclarationAdmission
+SILVER_MODULE Silver.ProcedureDeclarationModel
+SILVER_MODULE Silver.ProcedureDeclarationPreservation
+SILVER_MODULE Silver.ComposeAdmission
+SILVER_MODULE Silver.Uniqueness
+SILVER_MODULE Silver.OutputEquations
+SILVER_MODULE Silver.NamedEquations
+SILVER_MODULE Silver.NamesExpressions
+SILVER_MODULE Silver.NamesEquations
+SILVER_MODULE Silver.ComposeExpressions
+SILVER_MODULE Silver.ComposeBooleanDeclarationNative
+SILVER_MODULE Silver.ComposeBooleanDeclarationSource
+SILVER_MODULE Silver.ComposeStringNative
+SILVER_MODULE Silver.ComposeArrayExpressions
+SILVER_MODULE Silver.ComposeArrayTypeNative
+SILVER_MODULE Silver.ComposeBounds
+SILVER_MODULE Silver.ArrayBindingsEnvironment
+SILVER_MODULE Silver.ComposeContracts
+SILVER_MODULE Silver.BooleanElaboration
+SILVER_MODULE Silver.ComposeSemantics
+SILVER_MODULE Silver.PredicateReadings
+SILVER_MODULE Silver.StringFreezing
+SILVER_MODULE Silver.ComposeCharacterProperties
+SILVER_MODULE Silver.PathBounds
+SILVER_MODULE Silver.PredicateCharacterReadings
+SILVER_MODULE Silver.PredicateConditionReadings
+SILVER_MODULE Silver.StaticBooleanModel
+SILVER_MODULE Silver.ApplicationNativeCore
+SILVER_MODULE Silver.ApplicationNativeGuards
+SILVER_MODULE Silver.ApplicationNativeInitialization
+SILVER_MODULE Silver.ApplicationNativeCommands
+SILVER_MODULE Silver.ApplicationPackageNamesExpressions
+SILVER_MODULE Silver.ApplicationPackageNamesBodies
+SILVER_MODULE Silver.ApplicationPackageNamesEquations
+SILVER_MODULE Silver.ApplicationPackageNamesMeaning
+SILVER_MODULE Silver.PackageBindingsExpressions
+SILVER_MODULE Silver.PackageBindingsEquations
+SILVER_MODULE Silver.PackageBindingsSourceShape
+SILVER_MODULE Silver.ApplicationUnitsSourceShape
+SILVER_MODULE Silver.CertificateWitness
+SILVER_MODULE Silver.ApplicationUnitsSpecSource
+SILVER_MODULE Silver.ApplicationUnitsSpecCertificate
+SILVER_MODULE Silver.ApplicationUnitsBodySource
+SILVER_MODULE Silver.ApplicationUnitsBodyCertificate
+SILVER_MODULE Silver.ProfileSpecSource
+SILVER_MODULE Silver.ProfileSpecCertificate
+SILVER_MODULE Silver.ApplicationUnitsSourceChecks
+SILVER_MODULE Silver.PackageBindingsSpecSource
+SILVER_MODULE Silver.PackageBindingsSpecCertificate
+SILVER_MODULE Silver.PackageBindingsBodySource
+SILVER_MODULE Silver.PackageBindingsBodyCertificate
+SILVER_MODULE Silver.FunctionBindingsSpecSource
+SILVER_MODULE Silver.FunctionBindingsSpecCertificate
+SILVER_MODULE Silver.ProcedureBindingsSpecSource
+SILVER_MODULE Silver.ProcedureBindingsSpecCertificate
+SILVER_MODULE Silver.PackageBindingsSourceChecks
+SILVER_MODULE Silver.PackageBindingsSourceBridge
+SILVER_MODULE Silver.GuardedAdmission
+SILVER_MODULE Silver.ConcatAdmission
+SILVER_MODULE Silver.ConcatEquations
+SILVER_MODULE Silver.ArgumentsEquations
+SILVER_MODULE Silver.GuardedEquations
+SILVER_MODULE Silver.RecursiveBridge
+SILVER_MODULE Silver.OutputExpressions
+SILVER_MODULE Silver.NamedExpressions
+SILVER_MODULE Silver.ConcatExpressions
+SILVER_MODULE Silver.ArgumentsExpressions
+SILVER_MODULE Silver.NamedSemantics
+SILVER_MODULE Silver.AssignmentAdmission
+SILVER_MODULE Silver.AssignmentEquations
+SILVER_MODULE Silver.AssignmentExpressions
+SILVER_MODULE Silver.BranchingAdmission
+SILVER_MODULE Silver.BranchingEquations
+SILVER_MODULE Silver.BranchingExpressions
+SILVER_MODULE Silver.GuardedExpressions
+SILVER_MODULE Silver.ComposeLexical
+SILVER_MODULE Silver.ComposeStringPrimitiveEquations
+SILVER_MODULE Silver.ComposeCoreHelperEquations
+SILVER_MODULE Silver.ApplicationPackagePrimitiveImports
+SILVER_MODULE Silver.ApplicationPackageNamesImports
+SILVER_MODULE Silver.PredicateConditionFlow
+SILVER_MODULE Silver.PredicateFlowBounds
+SILVER_MODULE Silver.PredicateConditionFlowValidity
+SILVER_MODULE Silver.PredicateNativeState
+SILVER_MODULE Silver.PredicateScanContext
+SILVER_MODULE Silver.FunctionDeclarationNative
+SILVER_MODULE Silver.FunctionBindingsNativeExpressions
+SILVER_MODULE Silver.FunctionBindingsNativeEquations
+SILVER_MODULE Silver.ProcedureBindingsNativeExpressions
+SILVER_MODULE Silver.ProcedureBindingsNativeEquations
+SILVER_MODULE Silver.ArrayBindingsRead
+SILVER_MODULE Silver.ScalarInitializerCellIntervals
+SILVER_MODULE Silver.ArrayBindingsNativeExpressions
+SILVER_MODULE Silver.ArrayBindingsNativeEquations
+SILVER_MODULE Silver.FunctionDeclarationRecordTypes
+SILVER_MODULE Silver.FunctionDeclarationDenotations
+SILVER_MODULE Silver.FunctionDeclarationImports
+SILVER_MODULE Silver.PredicateScalarHeaderReady
+SILVER_MODULE Silver.FunctionDeclarationDomains
+SILVER_MODULE Silver.FunctionMetadataValidity
+SILVER_MODULE Silver.ScalarExpressionConstants
+SILVER_MODULE Silver.ScalarFunctionArrayShape
+SILVER_MODULE Silver.ScalarArrayGrammarFrames
+SILVER_MODULE Silver.ComposeSubtypeDeclarations
+SILVER_MODULE Silver.FunctionHeaderValidity
+SILVER_MODULE Silver.FunctionDeclarationRecursion
+SILVER_MODULE Silver.FunctionDeclarationFrameEquations
+SILVER_MODULE Silver.FunctionDeclarationStepImports
+SILVER_MODULE Silver.FunctionDeclarationTypeSpan
+SILVER_MODULE Silver.FunctionDeclarationHeaderEquations
+SILVER_MODULE Silver.FunctionVisibilityNative
+SILVER_MODULE Silver.FunctionVisibilitySource
+SILVER_MODULE Silver.FunctionVisibilityEquations
+SILVER_MODULE Silver.FunctionBindingsBodySource
+SILVER_MODULE Silver.FunctionBindingsBodyCertificate
+SILVER_MODULE Silver.FunctionBindingsSourceChecks
+SILVER_MODULE Silver.FunctionBindingsSourceBridge
+SILVER_MODULE Silver.FunctionDeclarationValidity
+SILVER_MODULE Silver.ProcedureMetadataValidity
+SILVER_MODULE Silver.ProcedureHeaderValidity
+SILVER_MODULE Silver.ProcedureDeclarationValidity
+SILVER_MODULE Silver.ComposeFrozenSemantics
+SILVER_MODULE Silver.ComposeStoredArrays
+SILVER_MODULE Silver.ComposeScalarDeclarations
+SILVER_MODULE Silver.ComposeArrayTypeDeclarations
+SILVER_MODULE Silver.ComposeArrayDeclarations
+SILVER_MODULE Silver.ComposeArrayElaboration
+SILVER_MODULE Silver.ComposeBooleanArrayDeclarations
+SILVER_MODULE Silver.ComposeBooleanArrayElaboration
+SILVER_MODULE Silver.ComposeBooleanDeclarations
+SILVER_MODULE Silver.ComposeStringDeclarations
+SILVER_MODULE Silver.ComposeCharacterDeclarations
+SILVER_MODULE Silver.ComposeObjectDeclarations
+SILVER_MODULE Silver.ComposeCharacterBounds
+SILVER_MODULE Silver.ComposeStateBounds
+SILVER_MODULE Silver.ComposeStringEquations
+SILVER_MODULE Silver.ComposeGuardedSliceEquations
+SILVER_MODULE Silver.ComposeNativeValueBounds
+SILVER_MODULE Silver.ComposeNativeRecordBounds
+SILVER_MODULE Silver.PredicateConditionSound
+SILVER_MODULE Silver.PredicateConditionBounds
+SILVER_MODULE Silver.PredicateNativeRanges
+SILVER_MODULE Silver.ComposeArrayNativeBounds
+SILVER_MODULE Silver.ComposeStringHelperEquations
+SILVER_MODULE Silver.ComposeStringDeclarationEquation
+SILVER_MODULE Silver.ComposeScalarDenotations
+SILVER_MODULE Silver.ComposeModelCalls
+SILVER_MODULE Silver.ComposeArrayDenotations
+SILVER_MODULE Silver.ComposeArrayModel
+SILVER_MODULE Silver.NamedDisjoint
+SILVER_MODULE Silver.ComposeNameBridge
+SILVER_MODULE Silver.ScalarPrecedenceResults
+SILVER_MODULE Silver.ScalarPrecedenceOperator
+SILVER_MODULE Silver.ScalarPrecedenceCheckedTail
+SILVER_MODULE Silver.ScalarPrecedenceCheckedExpression
+SILVER_MODULE Silver.ScalarPrecedenceGroupRuns
+SILVER_MODULE Silver.ScalarReadEffectAlgebra
+SILVER_MODULE Silver.ScalarExpressionFullResult
+SILVER_MODULE Silver.ScalarExpressionNativeModel
+SILVER_MODULE Silver.ScalarExpressionNativeAlgebra
+SILVER_MODULE Silver.ScalarOutputIntegerPhases
+SILVER_MODULE Silver.ScalarPrecedenceReaderGroups
+SILVER_MODULE Silver.ScalarOutputIntegerGroups
+SILVER_MODULE Silver.ScalarExpressionNativeRecursion
+SILVER_MODULE Silver.ScalarExpressionNativeTypes
+SILVER_MODULE Silver.ComposeHelperEquations
+SILVER_MODULE Silver.ComposeArrayTypeDenotations
+SILVER_MODULE Silver.ComposeArrayTypeEquations
+SILVER_MODULE Silver.FunctionDeclarationHeaderLibraries
+SILVER_MODULE Silver.ApplicationPackageNamesTypeImports
+SILVER_MODULE Silver.ApplicationPackageFrames
+SILVER_MODULE Silver.PredicateInitialFlowValidity
+SILVER_MODULE Silver.FunctionDeclarationHiding
+SILVER_MODULE Silver.ProcedureDeclarationHiding
+SILVER_MODULE Silver.CallableDeclarationPreservation
+SILVER_MODULE Silver.ComposeDeclarations
+SILVER_MODULE Silver.ComposeDeclarationContext
+SILVER_MODULE Silver.ComposeBoundTracking
+SILVER_MODULE Silver.ComposeStringAtomBounds
+SILVER_MODULE Silver.ComposeStringBounds
+SILVER_MODULE Silver.ComposeStringBoundSafety
+SILVER_MODULE Silver.ComposeDeclarationBounds
+SILVER_MODULE Silver.ComposeNativeStateBounds
+SILVER_MODULE Silver.PredicateOuterReadiness
+SILVER_MODULE Silver.ApplicationPackageFrameValidity
+SILVER_MODULE Silver.FunctionDeclarationStateRecords
+SILVER_MODULE Silver.ApplicationPackageNameReaders
+SILVER_MODULE Silver.ApplicationPackageFramesNative
+SILVER_MODULE Silver.ApplicationPackageFrameLoops
+SILVER_MODULE Silver.ApplicationNativeLoopFacts
+SILVER_MODULE Silver.ApplicationPackageFrameInterpretation
+SILVER_MODULE Silver.ApplicationPackageImportedFrame
+SILVER_MODULE Silver.ApplicationStateValidityNative
+SILVER_MODULE Silver.ApplicationStateValidityTables
+SILVER_MODULE Silver.ScalarsNativeExpressions
+SILVER_MODULE Silver.ScalarsNativeEquations
+SILVER_MODULE Silver.ApplicationStateValidityPrimitives
+SILVER_MODULE Silver.ProcedureBindingsBodySource
+SILVER_MODULE Silver.ProcedureBindingsBodyCertificate
+SILVER_MODULE Silver.ProcedureBindingsSourceChecks
+SILVER_MODULE Silver.ProcedureBindingsSourceBridge
+SILVER_MODULE Silver.ArrayBindingsSpecSource
+SILVER_MODULE Silver.ArrayBindingsSpecCertificate
+SILVER_MODULE Silver.ArrayBindingsBodySource
+SILVER_MODULE Silver.ArrayBindingsBodyCertificate
+SILVER_MODULE Silver.ArrayBindingsSourceChecks
+SILVER_MODULE Silver.ArrayBindingsSourceBridge
+SILVER_MODULE Silver.ApplicationStateValidityImports
+SILVER_MODULE Silver.ApplicationPackageFrameImports
+SILVER_MODULE Silver.ApplicationPackageHideOuter
+SILVER_MODULE Silver.ApplicationPackageHideInterpretation
+SILVER_MODULE Silver.ApplicationPackageHideModel
+SILVER_MODULE Silver.ApplicationPackageHideImports
+SILVER_MODULE Silver.ApplicationPackageDeclarationsModel
+SILVER_MODULE Silver.ApplicationPackageDeclarationDomains
+SILVER_MODULE Silver.ApplicationPackageDeclarationsNameImports
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureModel
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSpecificationModel
+SILVER_MODULE Silver.ApplicationPackageDeclarationsExecution
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureImports
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureDomains
+SILVER_MODULE Silver.ApplicationPackageDeclarationsFormalDomains
+SILVER_MODULE Silver.ApplicationPackageSignatureCursorBounds
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureFinishImports
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureStoreImports
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureTypeImports
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureStepImports
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureLoopDomains
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureLoopImports
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSpecificationDomains
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSpecificationObjectDomains
+SILVER_MODULE Silver.ApplicationPackageDeclarationsObjectFrameValidity
+SILVER_MODULE Silver.ApplicationPackageDeclarationsObjectFrameDomains
+SILVER_MODULE Silver.PackageClosure
+SILVER_MODULE Silver.NamedArrayActualIntervals
+SILVER_MODULE Silver.ScalarCallChecking
+SILVER_MODULE Silver.ScalarProcedureChecking
+SILVER_MODULE Silver.GuardedSemantics
+SILVER_MODULE Silver.Semantics
+SILVER_MODULE Silver.GuardedObligations
+SILVER_MODULE Silver.ComposeMain
+SILVER_MODULE Silver.SequenceSyntax
+SILVER_MODULE Silver.BooleanArrayAssignments
+SILVER_MODULE Silver.PredicateStatements
+SILVER_MODULE Silver.ScalarCallExecution
+SILVER_MODULE Silver.ScalarProcedureExecution
+SILVER_MODULE Silver.SequenceSemantics
+SILVER_MODULE Silver.SequenceExecution
+SILVER_MODULE Silver.PredicateExecution
+SILVER_MODULE Silver.BooleanDeclarations
+SILVER_MODULE Silver.ComposeObligations
+SILVER_MODULE Silver.StringObligations
+SILVER_MODULE Silver.PredicateObligations
+SILVER_MODULE Silver.BooleanDeclarationObligations
+SILVER_MODULE Silver.ScalarFunctionDefinition
+SILVER_MODULE Silver.ProcedureEffectSummary
+SILVER_MODULE Silver.ScalarProcedureInvocation
+SILVER_MODULE Silver.PackageReindex
+SILVER_MODULE Silver.PackageSyntax
+SILVER_MODULE Silver.ScalarProcedureFrame
+SILVER_MODULE Silver.ScalarProcedureDefinition
+SILVER_MODULE Silver.PackageExecution
+SILVER_MODULE Silver.PackageLowering
+SILVER_MODULE Silver.PackageDefinitions
+SILVER_MODULE Silver.ScalarFunctionSemantics
+SILVER_MODULE Silver.PackageInitialization
+SILVER_MODULE Silver.PackageSharedFrames
+SILVER_MODULE Silver.PackageMetadataSemantics
+SILVER_MODULE Silver.ApplicationPackageFrameLayout
+SILVER_MODULE Silver.ApplicationPackageFrameHistory
+SILVER_MODULE Silver.ApplicationPackageObjectRows
+SILVER_MODULE Silver.PredicateConditionMeaning
+SILVER_MODULE Silver.PredicateScalarGuardMeaning
+SILVER_MODULE Silver.PredicateConditionValidity
+SILVER_MODULE Silver.PredicateConditionUnique
+SILVER_MODULE Silver.BooleanFreezing
+SILVER_MODULE Silver.BooleanFreezingChecks
+SILVER_MODULE Silver.BooleanShapeExtension
+SILVER_MODULE Silver.ComposeBooleanTrace
+SILVER_MODULE Silver.ComposeBooleanArrayTrace
+SILVER_MODULE Silver.ApplicationPackageObjectInventories
+SILVER_MODULE Silver.ApplicationPackageDeclarationsMetadataTypes
+SILVER_MODULE Silver.ApplicationPackageBodiesModel
+SILVER_MODULE Silver.ApplicationPackageBodiesCompletion
+SILVER_MODULE Silver.ApplicationPackageBodiesUnit
+SILVER_MODULE Silver.ApplicationPackageObjectCursors
+SILVER_MODULE Silver.ApplicationPackageObjectExtent
+SILVER_MODULE Silver.ApplicationPackageDeclarationsObjectInitializerBounds
+SILVER_MODULE Silver.ApplicationPackageUnitObjectTypes
+SILVER_MODULE Silver.ApplicationPackageDeclarationsStorage
+SILVER_MODULE Silver.ApplicationPackageDeclarationsObjectControl
+SILVER_MODULE Silver.ApplicationPackageDeclarationsObjectNative
+SILVER_MODULE Silver.ApplicationPackageDeclarationsObjectStages
+SILVER_MODULE Silver.ApplicationPackageDeclarationsObjectEquations
+SILVER_MODULE Silver.ApplicationPackageCallsModel
+SILVER_MODULE Silver.PackageInterfaces
+SILVER_MODULE Silver.PackageCalls
+SILVER_MODULE Silver.PackageChecking
+SILVER_MODULE Silver.ApplicationPackageCallsSemantics
+SILVER_MODULE Silver.ApplicationPackageEffectsModel
+SILVER_MODULE Silver.ApplicationPackageCallsImports
+SILVER_MODULE Silver.ApplicationPackageCallsValidityNative
+SILVER_MODULE Silver.ComposeBooleanDeclarationMeaning
+SILVER_MODULE Silver.ComposeBooleanDeclarationDomain
+SILVER_MODULE Silver.PredicateNativeExpressions
+SILVER_MODULE Silver.PredicateNativeBodies
+SILVER_MODULE Silver.PredicateNativePrecedence
+SILVER_MODULE Silver.PredicateNativeEquations
+SILVER_MODULE Silver.PredicateNativeProgress
+SILVER_MODULE Silver.PredicateNativeModel
+SILVER_MODULE Silver.PredicateNativeCorrespondence
+SILVER_MODULE Silver.PredicateNativeContracts
+SILVER_MODULE Silver.PredicateNativeSizing
+SILVER_MODULE Silver.PredicateNativeModelSizing
+SILVER_MODULE Silver.PredicateNativeWorkers
+SILVER_MODULE Silver.ScalarExpressionNativeArrayAlgebra
+SILVER_MODULE Silver.ScalarExpressionNativeArrayAtoms
+SILVER_MODULE Silver.ScalarExpressionNativeTableLayout
+SILVER_MODULE Silver.ScalarExpressionNativeTableAlgebra
+SILVER_MODULE Silver.ScalarExpressionNativeTableAtoms
+SILVER_MODULE Silver.ScalarExpressionNativeTableDispatch
+SILVER_MODULE Silver.ScalarExpressionNativeTableRecursion
+SILVER_MODULE Silver.PredicateNativeHelpers
+SILVER_MODULE Silver.ComposeBooleanDeclarationCondition
+SILVER_MODULE Silver.PredicateAssociationBounds
+SILVER_MODULE Silver.PredicateFunctionCallReadings
+SILVER_MODULE Silver.PredicateProcedureCallProperties
+SILVER_MODULE Silver.ProcedureMetadataSemantics
+SILVER_MODULE Silver.PredicateProcedureCallReadings
+SILVER_MODULE Silver.PredicateLoopProperties
+SILVER_MODULE Silver.PredicateBodyFlow
+SILVER_MODULE Silver.PredicateStringAssignmentFields
+SILVER_MODULE Silver.PredicateBodyProperties
+SILVER_MODULE Silver.ComposeGrammar
+SILVER_MODULE Silver.PredicateAdmission
+SILVER_MODULE Silver.ScalarFunctionComposition
+SILVER_MODULE Silver.ScalarProcedureSemantics
+SILVER_MODULE Silver.ScalarProcedureAliasing
+SILVER_MODULE Silver.ScalarProcedureComposition
+SILVER_MODULE Silver.SequenceEffects
+SILVER_MODULE Silver.PredicateComposition
+SILVER_MODULE Silver.PredicateSourceSyntax
+SILVER_MODULE Silver.PredicateBodyAdmission
+SILVER_MODULE Silver.PathNativeModel
+SILVER_MODULE Silver.PredicateRawBody
+SILVER_MODULE Silver.PredicateBodyWrappers
+SILVER_MODULE Silver.PredicateFlowCopy
+SILVER_MODULE Silver.PredicateLoopNative
+SILVER_MODULE Silver.PredicateBodyExpressions
+SILVER_MODULE Silver.PredicateBodyEquations
+SILVER_MODULE Silver.PredicateProcedureCallFields
+SILVER_MODULE Silver.PredicateBodyControls
+SILVER_MODULE Silver.PredicateBodyBounds
+SILVER_MODULE Silver.PredicateBodyFlowValidity
+SILVER_MODULE Silver.PredicateLoopFlowValidity
+SILVER_MODULE Silver.PredicateBodyFlowPreservation
+SILVER_MODULE Silver.PredicateBodyCorrespondence
+SILVER_MODULE Silver.ScalarCallOccurrence
+SILVER_MODULE Silver.ScalarCallableVisibility
+SILVER_MODULE Silver.ScalarMainCatalog
+SILVER_MODULE Silver.PredicateAdapter
+SILVER_MODULE Silver.ScalarExpressionSpecSource
+SILVER_MODULE Silver.ScalarExpressionSpecCertificate
+SILVER_MODULE Silver.ScalarEnvironmentSourceBridge
+SILVER_MODULE Silver.PredicateFlowSourceBridge
+SILVER_MODULE Silver.PredicateAdapterEnvironment
+SILVER_MODULE Silver.ComposeBooleanDeclarationLibraries
+SILVER_MODULE Silver.ComposeBooleanInitializerNative
+SILVER_MODULE Silver.ComposeBooleanInitializerLibraries
+SILVER_MODULE Silver.PredicateFlowReaders
+SILVER_MODULE Silver.ScalarExpressionNativeExpressions
+SILVER_MODULE Silver.ScalarExpressionNativeDenotations
+SILVER_MODULE Silver.ScalarReferenceNative
+SILVER_MODULE Silver.ScalarArrayAttributeNative
+SILVER_MODULE Silver.ScalarExpressionNativeDefinitions
+SILVER_MODULE Silver.ScalarArrayAttributeEquations
+SILVER_MODULE Silver.ScalarExpressionFullPrimitives
+SILVER_MODULE Silver.ScalarReadEffectsNative
+SILVER_MODULE Silver.ScalarExpressionBodySource
+SILVER_MODULE Silver.ScalarExpressionBodyCertificate
+SILVER_MODULE Silver.ScalarReadEffectsSource
+SILVER_MODULE Silver.ScalarExpressionFullPrimitiveSource
+SILVER_MODULE Silver.ScalarArrayAttributeFullNative
+SILVER_MODULE Silver.ScalarArrayAttributeSource
+SILVER_MODULE Silver.NativeTypeSpanContracts
+SILVER_MODULE Silver.ScalarReferenceSourceChecks
+SILVER_MODULE Silver.ScalarPrecedenceOpeningSource
+SILVER_MODULE Silver.ScalarExpressionPackageSource
+SILVER_MODULE Silver.ScalarExpressionHelperSourceBridge
+SILVER_MODULE Silver.ScalarExpressionNativeArrayRecursion
+SILVER_MODULE Silver.ScalarExpressionNativeTableStep
+SILVER_MODULE Silver.ScalarExpressionNativeArrayAtomEquation
+SILVER_MODULE Silver.ScalarOutputReaderSyntax
+SILVER_MODULE Silver.ScalarOutputReaderBodies
+SILVER_MODULE Silver.ScalarOutputReaderSource
+SILVER_MODULE Silver.ScalarOutputArrayAtom
+SILVER_MODULE Silver.ScalarCallMixedGroupMarks
+SILVER_MODULE Silver.ProcedureNameIdentity
+SILVER_MODULE Silver.ScalarCallSourceFormals
+SILVER_MODULE Silver.ScalarCallSourceHeader
+SILVER_MODULE Silver.ScalarCallWrittenAssociation
+SILVER_MODULE Silver.ScalarCallSourceInputs
+SILVER_MODULE Silver.ScalarCallOriginalSpans
+SILVER_MODULE Silver.ScalarCallOriginalReading
+SILVER_MODULE Silver.ScalarCheckedCallOccurrence
+SILVER_MODULE Silver.ScalarCallOccurrenceFuel
+SILVER_MODULE Silver.ScalarCallOccurrenceOperands
+SILVER_MODULE Silver.ScalarCallIntegerOperands
+SILVER_MODULE Silver.ScalarCallOperandErasure
+SILVER_MODULE Silver.ScalarInitializerCapture
+SILVER_MODULE Silver.ScalarInitializerText
+SILVER_MODULE Silver.ScalarCallTextComparisons
+SILVER_MODULE Silver.ScalarCallBooleanOperands
+SILVER_MODULE Silver.ScalarCallOccurrenceBodies
+SILVER_MODULE Silver.PackageInitializationRanges
+SILVER_MODULE Silver.PackageInitializerPhases
+SILVER_MODULE Silver.PackageCheckedExecution
+SILVER_MODULE Silver.PackageSharedCallSafety
+SILVER_MODULE Silver.PackageStatementSafety
+SILVER_MODULE Silver.PackageIterationSafety
+SILVER_MODULE Silver.PackageBodySafety
+SILVER_MODULE Silver.PackageRoutineSafety
+SILVER_MODULE Silver.PackagePhasedRoutineSafety
+SILVER_MODULE Silver.PackageLibrarySafety
+SILVER_MODULE Silver.PackagePhasedLibrarySafety
+SILVER_MODULE Silver.ScalarCallOccurrencePackage
+SILVER_MODULE Silver.ScalarCallExpressionActuals
+SILVER_MODULE Silver.ScalarCallSourceTable
+SILVER_MODULE Silver.ScalarReadEffectsFrames
+SILVER_MODULE Silver.ScalarCallReadEffects
+SILVER_MODULE Silver.ScalarOutputCallEffects
+SILVER_MODULE Silver.ScalarFlowReader
+SILVER_MODULE Silver.ScalarOutputAtomSource
+SILVER_MODULE Silver.ApplicationPackageIdentifierValidity
+SILVER_MODULE Silver.ScalarInitializerPackageNoCallsAtom
+SILVER_MODULE Silver.ScalarInitializerFlatMasks
+SILVER_MODULE Silver.ApplicationPackageFlowJoins
+SILVER_MODULE Silver.ScalarInitializerSourceFlow
+SILVER_MODULE Silver.ScalarInitializerFlatArray
+SILVER_MODULE Silver.ScalarInitializerFlatAtom
+SILVER_MODULE Silver.ScalarInitializerFlatProjection
+SILVER_MODULE Silver.ScalarInitializerPackageNoCallsInteger
+SILVER_MODULE Silver.ScalarInitializerPackageNoCallsPhases
+SILVER_MODULE Silver.ScalarInitializerPackageNoCallsExpression
+SILVER_MODULE Silver.ScalarOutputGroupSource
+SILVER_MODULE Silver.ScalarInitializerPackageNoCallsGroup
+SILVER_MODULE Silver.ScalarOutputSignedSource
+SILVER_MODULE Silver.ScalarInitializerPackageNoCallsReader
+SILVER_MODULE Silver.ScalarInitializerFlatGrammar
+SILVER_MODULE Silver.ScalarInitializerFlatCursor
+SILVER_MODULE Silver.ScalarInitializerFlatReader
+SILVER_MODULE Silver.ScalarInitializerFlatSelection
+SILVER_MODULE Silver.ScalarInitializerFlatRecursion
+SILVER_MODULE Silver.ScalarCallNativeRepresentation
+SILVER_MODULE Silver.ScalarCallPhysicalContextTypes
+SILVER_MODULE Silver.ScalarCallConditionNativeIntegerContracts
+SILVER_MODULE Silver.ScalarInitializerFlatPhysical
+SILVER_MODULE Silver.ScalarInitializerFlatExecution
+SILVER_MODULE Silver.ScalarInitializerFlatDefaults
+SILVER_MODULE Silver.ScalarInitializerFlatDomains
+SILVER_MODULE Silver.ScalarInitializerFlatWorkers
+SILVER_MODULE Silver.ScalarInitializerFlatWitness
+SILVER_MODULE Silver.ScalarExpressionNativeEquations
+SILVER_MODULE Silver.BooleanBindingsNative
+SILVER_MODULE Silver.BooleanBindingsSourceBridge
+SILVER_MODULE Silver.PredicateFlowReaderLibraries
+SILVER_MODULE Silver.ScalarsSpecSource
+SILVER_MODULE Silver.ScalarsSpecCertificate
+SILVER_MODULE Silver.ScalarsNativeSourceChecks
+SILVER_MODULE Silver.ScalarsNativeSourceBridge
+SILVER_MODULE Silver.PredicateNativeScalarHelpers
+SILVER_MODULE Silver.PredicateXorNative
+SILVER_MODULE Silver.PredicateXorSourceBridge
+SILVER_MODULE Silver.ScalarExpressionImportMeaning
+SILVER_MODULE Silver.ComposeArrayEquations
+SILVER_MODULE Silver.ComposeEquations
+SILVER_MODULE Silver.IntegerLiteralExpressions
+SILVER_MODULE Silver.IntegerLiteralEquations
+SILVER_MODULE Silver.PathNativeExpressions
+SILVER_MODULE Silver.PathNativeEquations
+SILVER_MODULE Silver.LengthIntervalModel
+SILVER_MODULE Silver.LengthIntervalExpressions
+SILVER_MODULE Silver.PredicateNativeLibraries
+SILVER_MODULE Silver.ComposeBooleanImportMeaning
+SILVER_MODULE Silver.ApplicationPackageBooleanInitializer
+SILVER_MODULE Silver.ApplicationPackageDeclarationsValueImports
+SILVER_MODULE Silver.ApplicationPackageDeclarationsObjectMeaning
+SILVER_MODULE Silver.ApplicationPackageProcedureControl
+SILVER_MODULE Silver.ApplicationPackageStateDeclaration
+SILVER_MODULE Silver.ProtectedBodyFrame
+SILVER_MODULE Silver.ProtectedBodyCompletions
+SILVER_MODULE Silver.ApplicationPackageUnitNative
+SILVER_MODULE Silver.ApplicationPackageProcedureLoops
+SILVER_MODULE Silver.ApplicationPackageUnitEquations
+SILVER_MODULE Silver.ApplicationPackageUnitLoops
+SILVER_MODULE Silver.ApplicationPackageUnitInterpretation
+SILVER_MODULE Silver.ApplicationPackageBodiesExecution
+SILVER_MODULE Silver.ApplicationPackageUnitSimulation
+SILVER_MODULE Silver.ApplicationPackageRoutineFrame
+SILVER_MODULE Silver.ApplicationPackageFormalStorage
+SILVER_MODULE Silver.ApplicationPackageObjectFrameOrder
+SILVER_MODULE Silver.ApplicationPackageRoutineRows
+SILVER_MODULE Silver.ApplicationPackageUnitObjectHistory
+SILVER_MODULE Silver.ApplicationPackageCompletionLocalHistory
+SILVER_MODULE Silver.ApplicationPackageObjectStateFields
+SILVER_MODULE Silver.ApplicationPackageFormalReferences
+SILVER_MODULE Silver.ApplicationPackageEffectsNative
+SILVER_MODULE Silver.ApplicationPackageEffectsInterpretation
+SILVER_MODULE Silver.ApplicationPackageEffectsMeaning
+SILVER_MODULE Silver.ApplicationPackageEffectBits
+SILVER_MODULE Silver.ProcedureNameTraceTraversal
+SILVER_MODULE Silver.ProcedureNameTerminals
+SILVER_MODULE Silver.ProcedureNameReadings
+SILVER_MODULE Silver.ProcedureNameLiteralTraversal
+SILVER_MODULE Silver.ProcedureNameAttributes
+SILVER_MODULE Silver.ProcedureNameIdentifierWords
+SILVER_MODULE Silver.ProcedureNameSelectors
+SILVER_MODULE Silver.ProcedureNameQualified
+SILVER_MODULE Silver.ProcedureNameScalarReadings
+SILVER_MODULE Silver.ProcedureNameArrayReadings
+SILVER_MODULE Silver.ApplicationPackageExpressionEffects
+SILVER_MODULE Silver.PackageReadMentions
+SILVER_MODULE Silver.ApplicationPackageScalarReadIdentity
+SILVER_MODULE Silver.ProcedureNamePunctuation
+SILVER_MODULE Silver.ProcedureNameCompoundTokens
+SILVER_MODULE Silver.ProcedureNameLengthLiterals
+SILVER_MODULE Silver.ProcedureNameLengthReadings
+SILVER_MODULE Silver.ProcedureNameConditionBounds
+SILVER_MODULE Silver.ProcedureNameStringCursors
+SILVER_MODULE Silver.ProcedureNameConditionCursors
+SILVER_MODULE Silver.ProcedureNameConditionTokens
+SILVER_MODULE Silver.ProcedureNameCharacterReadings
+SILVER_MODULE Silver.ProcedureNameIndexedReadings
+SILVER_MODULE Silver.ProcedureNameImageReadings
+SILVER_MODULE Silver.ProcedureNameStringReadings
+SILVER_MODULE Silver.ProcedureNameTargets
+SILVER_MODULE Silver.ProcedureNameBooleanReadings
+SILVER_MODULE Silver.ProcedureNameRelationReadings
+SILVER_MODULE Silver.ProcedureNameValidityReading
+SILVER_MODULE Silver.ProcedureNameConditionReadings
+SILVER_MODULE Silver.ApplicationPackageConditionEffects
+SILVER_MODULE Silver.ApplicationPackageConditionReadIdentity
+SILVER_MODULE Silver.ApplicationPackageLayoutEffects
+SILVER_MODULE Silver.ApplicationPackageLayoutContext
+SILVER_MODULE Silver.ApplicationPackageObjectLayout
+SILVER_MODULE Silver.ApplicationPackageFormalEntry
+SILVER_MODULE Silver.ApplicationPackageFormalLocalScope
+SILVER_MODULE Silver.ApplicationPackageFormalLayout
+SILVER_MODULE Silver.ApplicationPackageCompletionLayout
+SILVER_MODULE Silver.ApplicationPackageFrameCapacity
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureStates
+SILVER_MODULE Silver.ApplicationPackageExportRows
+SILVER_MODULE Silver.ApplicationPackageUnitContext
+SILVER_MODULE Silver.ApplicationPackageBodyEntry
+SILVER_MODULE Silver.ApplicationPackageCompletionFrameHistory
+SILVER_MODULE Silver.ApplicationPackageDeclarationsFormalSpans
+SILVER_MODULE Silver.ApplicationPackageDeclarationsFormalIteration
+SILVER_MODULE Silver.ApplicationPackageDeclarationsCompletionSpans
+SILVER_MODULE Silver.ApplicationPackageCompletionSourceLayout
+SILVER_MODULE Silver.ApplicationPackageCompletionTotal
+SILVER_MODULE Silver.ApplicationPackageRoutineHistory
+SILVER_MODULE Silver.ApplicationPackageBodyHistory
+SILVER_MODULE Silver.ApplicationPackageBodyTotal
+SILVER_MODULE Silver.ApplicationPackageUnitTotal
+SILVER_MODULE Silver.ApplicationPackageUnitImports
+SILVER_MODULE Silver.ApplicationPackageUnitEntryDomains
+SILVER_MODULE Silver.PredicateFunctionCallNative
+SILVER_MODULE Silver.PredicateFunctionCallEquations
+SILVER_MODULE Silver.PredicateAssociationSyntax
+SILVER_MODULE Silver.PredicateAssociationNative
+SILVER_MODULE Silver.PredicateAssociationEquations
+SILVER_MODULE Silver.PredicateAssociationHelpers
+SILVER_MODULE Silver.PredicateFunctionCallHelpers
+SILVER_MODULE Silver.PredicateAssociationLibraries
+SILVER_MODULE Silver.PredicateScalarBodyNative
+SILVER_MODULE Silver.PredicateScalarBodyHelpers
+SILVER_MODULE Silver.PredicateBooleanBodyNative
+SILVER_MODULE Silver.PredicateBooleanBodyHelpers
+SILVER_MODULE Silver.PredicateBooleanBodyLibraries
+SILVER_MODULE Silver.PredicateArrayBodyNative
+SILVER_MODULE Silver.ScalarInitializerAggregates
+SILVER_MODULE Silver.ScalarCallBodyDeclarations
+SILVER_MODULE Silver.PackageGlobalChecking
+SILVER_MODULE Silver.PackageEffectSummaries
+SILVER_MODULE Silver.PackageSummaryLibrarySafety
+SILVER_MODULE Silver.ScalarCallSelectedBodies
+SILVER_MODULE Silver.ScalarInitializerDeclarations
+SILVER_MODULE Silver.ScalarInitializerOrder
+SILVER_MODULE Silver.ScalarInitializerEntries
+SILVER_MODULE Silver.ApplicationPackageWorlds
+SILVER_MODULE Silver.ApplicationInterfaces
+SILVER_MODULE Silver.ApplicationCallTranslation
+SILVER_MODULE Silver.ApplicationExecution
+SILVER_MODULE Silver.ApplicationAtomSafety
+SILVER_MODULE Silver.ScalarCallReachedExecution
+SILVER_MODULE Silver.PredicateFunctionCallMeaning
+SILVER_MODULE Silver.ScalarCallInheritedInputs
+SILVER_MODULE Silver.ScalarCallSummaryExecution
+SILVER_MODULE Silver.ScalarCallNestedInputs
+SILVER_MODULE Silver.ScalarCallMixedOperands
+SILVER_MODULE Silver.ScalarCallMixedOperators
+SILVER_MODULE Silver.ScalarCallMixedInteger
+SILVER_MODULE Silver.ScalarCallMixedSigned
+SILVER_MODULE Silver.ScalarCallMixedPrimaries
+SILVER_MODULE Silver.ScalarCallMixedDomains
+SILVER_MODULE Silver.ScalarCallMixedComponents
+SILVER_MODULE Silver.ScalarCallMixedInputs
+SILVER_MODULE Silver.ScalarCallMixedExecution
+SILVER_MODULE Silver.ScalarCallMixedTerminals
+SILVER_MODULE Silver.ScalarCallMixedRelations
+SILVER_MODULE Silver.ScalarCallMixedConditions
+SILVER_MODULE Silver.ScalarCallMixedBooleanExecution
+SILVER_MODULE Silver.ScalarInitializerOriginalRows
+SILVER_MODULE Silver.ScalarInitializerOriginalComponents
+SILVER_MODULE Silver.ScalarCallReadCounts
+SILVER_MODULE Silver.ScalarInitializerTextSource
+SILVER_MODULE Silver.ScalarInitializerTextReader
+SILVER_MODULE Silver.ScalarInitializerTextGrammar
+SILVER_MODULE Silver.ScalarCallMixedClassification
+SILVER_MODULE Silver.ScalarCallMixedInheritedConditions
+SILVER_MODULE Silver.ScalarCallMixedReachedConditions
+SILVER_MODULE Silver.ScalarCallMixedTextRelations
+SILVER_MODULE Silver.ScalarCallTextRelationFlows
+SILVER_MODULE Silver.ScalarCallOriginalTextRelations
+SILVER_MODULE Silver.ScalarCallTextOperandCounts
+SILVER_MODULE Silver.ScalarCallStringPrefixes
+SILVER_MODULE Silver.ScalarCallReachedTextReader
+SILVER_MODULE Silver.ScalarInitializerOccurrenceTables
+SILVER_MODULE Silver.ScalarCallReachedChain
+SILVER_MODULE Silver.ScalarCallReachedRelations
+SILVER_MODULE Silver.ScalarCallReachedScalar
+SILVER_MODULE Silver.ScalarCallReachedBooleanLeaves
+SILVER_MODULE Silver.ScalarCallReachedGroups
+SILVER_MODULE Silver.ScalarCallReachedComparisons
+SILVER_MODULE Silver.ScalarCallReachedValidity
+SILVER_MODULE Silver.ScalarCallReachedInputs
+SILVER_MODULE Silver.ScalarCallReachedReaders
+SILVER_MODULE Silver.ScalarCallIntegerObligations
+SILVER_MODULE Silver.ScalarCallTextObligations
+SILVER_MODULE Silver.ScalarCallBooleanObligations
+SILVER_MODULE Silver.ScalarCallOccurrenceObligations
+SILVER_MODULE Silver.ScalarCallExpressionObligations
+SILVER_MODULE Silver.ScalarCallReadEffectFrames
+SILVER_MODULE Silver.ScalarCallReadEffectCoherence
+SILVER_MODULE Silver.ScalarCallReadEffectWatch
+SILVER_MODULE Silver.ScalarCallNativeInput
+SILVER_MODULE Silver.ApplicationScanReads
+SILVER_MODULE Silver.ScalarCallReachedDepth
+SILVER_MODULE Silver.ArrayBindingsOrdered
+SILVER_MODULE Silver.PredicateStringAssignmentReadings
+SILVER_MODULE Silver.PredicateStringAssignmentMeaning
+SILVER_MODULE Silver.PredicateBasicReadings
+SILVER_MODULE Silver.ScalarCallMixedAssignments
+SILVER_MODULE Silver.ApplicationPackageAdmissionHistory
+SILVER_MODULE Silver.ApplicationPackageSignatureTables
+SILVER_MODULE Silver.ApplicationPackageCompletingSignature
+SILVER_MODULE Silver.ApplicationPackageCompletionResult
+SILVER_MODULE Silver.ApplicationPackageRoutineCoverage
+SILVER_MODULE Silver.ApplicationPackageSourceEnvironment
+SILVER_MODULE Silver.ApplicationPackageDeclarationsFormalModes
+SILVER_MODULE Silver.ApplicationPackageSourceFormalModes
+SILVER_MODULE Silver.ApplicationPackageReturnReading
+SILVER_MODULE Silver.ApplicationPackageCompletedSource
+SILVER_MODULE Silver.ApplicationPackageCallsActualSelection
+SILVER_MODULE Silver.ApplicationPackageFunctionCallFrame
+SILVER_MODULE Silver.ApplicationPackageCallsActualTrace
+SILVER_MODULE Silver.ApplicationPackageCallsActualOrder
+SILVER_MODULE Silver.ApplicationPackageCallsValidityMeaning
+SILVER_MODULE Silver.PredicateProcedureTargetMeaning
+SILVER_MODULE Silver.ApplicationPackageCallsActualMeaning
+SILVER_MODULE Silver.ApplicationPackageCallsArguments
+SILVER_MODULE Silver.ProcedureNameActualReadings
+SILVER_MODULE Silver.ProcedureNameAliasOrigins
+SILVER_MODULE Silver.ProcedureNameActualsApart
+SILVER_MODULE Silver.PredicateProcedureUpdatesMeaning
+SILVER_MODULE Silver.ApplicationPackageCallsFormalArguments
+SILVER_MODULE Silver.ApplicationPackageCallsFunctionChecking
+SILVER_MODULE Silver.ApplicationPackageSourceFunctionCalls
+SILVER_MODULE Silver.ApplicationPackageBodiesBasicNative
+SILVER_MODULE Silver.ApplicationPackageBodiesBasicMeaning
+SILVER_MODULE Silver.ApplicationPackageBodiesStatementModel
+SILVER_MODULE Silver.PredicateBasicStepReadings
+SILVER_MODULE Silver.ApplicationPackageBodiesBasicReading
+SILVER_MODULE Silver.ApplicationPackageFunctionAssignment
+SILVER_MODULE Silver.ScalarCallAssignmentExecution
+SILVER_MODULE Silver.ComposeStringOrigins
+SILVER_MODULE Silver.ComposeStringRuntimeBounds
+SILVER_MODULE Silver.PredicateStringBoundChecks
+SILVER_MODULE Silver.PredicateChecks
+SILVER_MODULE Silver.ScalarCallNativeInputMeaning
+SILVER_MODULE Silver.ScalarOutputAssignmentBodies
+SILVER_MODULE Silver.ScalarOutputAssignmentReadings
+SILVER_MODULE Silver.PredicateBooleanArrayBodyNative
+SILVER_MODULE Silver.PredicateBasicExpressions
+SILVER_MODULE Silver.ScalarProcedureBasicSource
+SILVER_MODULE Silver.ProtectedOperationResolution
+SILVER_MODULE Silver.ScalarCallFunctionHeadNative
+SILVER_MODULE Silver.ProtectedOperationNative
+SILVER_MODULE Silver.ScalarCallFunctionFormalsNative
+SILVER_MODULE Silver.ProtectedGetterHead
+SILVER_MODULE Silver.ScalarProcedureCallNativeHead
+SILVER_MODULE Silver.ProtectedApplicationBasic
+SILVER_MODULE Silver.ScalarOutputBasicDispatch
+SILVER_MODULE Silver.ScalarArrayAssignmentNative
+SILVER_MODULE Silver.PredicateArrayBodySource
+SILVER_MODULE Silver.PredicateFunctionCallLibraries
+SILVER_MODULE Silver.FunctionDeclarationBodyEquations
+SILVER_MODULE Silver.FunctionDeclarationBodyModel
+SILVER_MODULE Silver.FunctionDeclarationBodyImports
+SILVER_MODULE Silver.FunctionDeclarationOuterEquations
+SILVER_MODULE Silver.FunctionDeclarationComposition
+SILVER_MODULE Silver.FunctionDeclarationOrdinaryEquations
+SILVER_MODULE Silver.ApplicationPackageActualLibraries
+SILVER_MODULE Silver.ApplicationPackageActualProjection
+SILVER_MODULE Silver.ApplicationPackageMainModel
+SILVER_MODULE Silver.ApplicationScanEffectFields
+SILVER_MODULE Silver.ApplicationPackageBodiesStatementValues
+SILVER_MODULE Silver.ApplicationPackageBodiesPrimitives
+SILVER_MODULE Silver.ApplicationPackageBodiesControl
+SILVER_MODULE Silver.ApplicationPackageMainNative
+SILVER_MODULE Silver.ApplicationPackageMainExpressions
+SILVER_MODULE Silver.ApplicationPackageMainEquations
+SILVER_MODULE Silver.ApplicationPackageMainImports
+SILVER_MODULE Silver.ApplicationPackageSpelling
+SILVER_MODULE Silver.ApplicationPackageSpellingCandidate
+SILVER_MODULE Silver.ApplicationPackageImportControl
+SILVER_MODULE Silver.ApplicationPackageImportNative
+SILVER_MODULE Silver.ApplicationPackageImportModel
+SILVER_MODULE Silver.ApplicationPackageImportStorage
+SILVER_MODULE Silver.ApplicationPackageImportInner
+SILVER_MODULE Silver.ApplicationPackageImportLoop
+SILVER_MODULE Silver.ApplicationPackageImportOuter
+SILVER_MODULE Silver.ApplicationPackageImportExecution
+SILVER_MODULE Silver.ApplicationPackageImportInterpretation
+SILVER_MODULE Silver.ApplicationPackageImportMeaning
+SILVER_MODULE Silver.ApplicationPackageImportLoops
+SILVER_MODULE Silver.ApplicationPackageImportImports
+SILVER_MODULE Silver.ApplicationPackageMainIdentityImports
+SILVER_MODULE Silver.ApplicationPackageMainDeclarationImports
+SILVER_MODULE Silver.ApplicationPackageMainFlowImports
+SILVER_MODULE Silver.ProcedureNameNative
+SILVER_MODULE Silver.ProcedureNameFreeNative
+SILVER_MODULE Silver.ApplicationPackageEffectsImports
+SILVER_MODULE Silver.ApplicationPackageCompletionLeafLibraries
+SILVER_MODULE Silver.ApplicationPackageDeclarationsControl
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureNative
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureEquations
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureFinish
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureStorage
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureMode
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureName
+SILVER_MODULE Silver.ApplicationPackageDeclarationsTransfers
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureIteration
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureSlots
+SILVER_MODULE Silver.ApplicationPackageDeclarationsLoopSimulation
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureLoopSimulation
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureSimulation
+SILVER_MODULE Silver.ProtectedComponentLiteral
+SILVER_MODULE Silver.ProtectedSpecification
+SILVER_MODULE Silver.ProtectedSignatureCallbacks
+SILVER_MODULE Silver.ProtectedSignatureNative
+SILVER_MODULE Silver.ProtectedSignatureReaders
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSpecificationNative
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSpecificationEquations
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSpecificationBranches
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSpecificationIteration
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSpecificationSimulation
+SILVER_MODULE Silver.ApplicationPackageDeclarationsReaderExecution
+SILVER_MODULE Silver.ApplicationPackageDeclarationsReaderImports
+SILVER_MODULE Silver.ApplicationPackageDeclarationsAppendContract
+SILVER_MODULE Silver.ApplicationPackageRoutineFrameDomains
+SILVER_MODULE Silver.ApplicationPackageRoutineFrameLibraries
+SILVER_MODULE Silver.ApplicationPackageRoutineFrameControl
+SILVER_MODULE Silver.ApplicationPackageRoutineFrameNative
+SILVER_MODULE Silver.ApplicationPackageRoutineFrameInterpretation
+SILVER_MODULE Silver.ApplicationPackageRoutineFrameMeaning
+SILVER_MODULE Silver.ApplicationPackageRoutineFrameImports
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureCursor
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureMetadataStages
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSignatureMetadataTypes
+SILVER_MODULE Silver.ApplicationPackageRoutineFrameContract
+SILVER_MODULE Silver.FunctionFrameValidity
+SILVER_MODULE Silver.FunctionBodyFrameReadiness
+SILVER_MODULE Silver.FunctionDeclarationBodyDomains
+SILVER_MODULE Silver.ApplicationPackageBodiesArmReading
+SILVER_MODULE Silver.ApplicationPackageBodiesStatementNative
+SILVER_MODULE Silver.ApplicationPackageBodiesStatementArms
+SILVER_MODULE Silver.ApplicationPackageBodiesStatementCopy
+SILVER_MODULE Silver.ApplicationPackageBodiesStatementHeader
+SILVER_MODULE Silver.ApplicationPackageBodiesStatementEntry
+SILVER_MODULE Silver.ApplicationPackageBodiesStatementInner
+SILVER_MODULE Silver.ApplicationPackageBodiesStatementConditional
+SILVER_MODULE Silver.ApplicationPackageBodiesStatementFor
+SILVER_MODULE Silver.ApplicationPackageBodiesStatementProgress
+SILVER_MODULE Silver.ApplicationPackageBodiesStatementMeaning
+SILVER_MODULE Silver.ApplicationPackageBodiesTailNative
+SILVER_MODULE Silver.ApplicationPackageBodiesTailMeaning
+SILVER_MODULE Silver.ApplicationPackageBodiesAccepted
+SILVER_MODULE Silver.ApplicationPackageBodiesTailReading
+SILVER_MODULE Silver.ApplicationPackageStatementReading
+SILVER_MODULE Silver.ApplicationPackageRecursiveReading
+SILVER_MODULE Silver.ApplicationPackageRecursiveTree
+SILVER_MODULE Silver.PredicateBodyReadings
+SILVER_MODULE Silver.PredicateBodyBinderSeparation
+SILVER_MODULE Silver.PredicateProcedureCallMeaning
+SILVER_MODULE Silver.PredicateBasicStepMeaning
+SILVER_MODULE Silver.PredicateBodyMeaning
+SILVER_MODULE Silver.ApplicationPackageLoopHeaderReading
+SILVER_MODULE Silver.ApplicationPackageArrayLoopReading
+SILVER_MODULE Silver.ApplicationPackageBodiesIterationFlow
+SILVER_MODULE Silver.ApplicationPackageLoopFlow
+SILVER_MODULE Silver.ApplicationPackageRecursiveDomain
+SILVER_MODULE Silver.ApplicationPackageCompletionDomains
+SILVER_MODULE Silver.ApplicationPackageCompletionOutputDomains
+SILVER_MODULE Silver.ApplicationPackageCallsEffects
+SILVER_MODULE Silver.ApplicationPackageCallsArgumentAliases
+SILVER_MODULE Silver.ApplicationPackageCallsProcedureChecking
+SILVER_MODULE Silver.ApplicationPackageProcedureOutputs
+SILVER_MODULE Silver.ApplicationPackageCallContract
+SILVER_MODULE Silver.ApplicationPackageProcedureReset
+SILVER_MODULE Silver.ApplicationPackageProcedureFlow
+SILVER_MODULE Silver.ApplicationPackageProcedureReading
+SILVER_MODULE Silver.ApplicationPackageBasicContract
+SILVER_MODULE Silver.ApplicationPackageConditionalChecking
+SILVER_MODULE Silver.ApplicationPackageRecursiveFailure
+SILVER_MODULE Silver.ApplicationPackageRecursiveBranchDomain
+SILVER_MODULE Silver.ApplicationPackageRecursiveTail
+SILVER_MODULE Silver.ApplicationPackageRecursiveArms
+SILVER_MODULE Silver.ApplicationPackageRecursiveStatement
+SILVER_MODULE Silver.ApplicationPackageRecursiveOutcomes
+SILVER_MODULE Silver.ApplicationPackageCompletionBodyDomains
+SILVER_MODULE Silver.ScalarInitializerPackageObjectNative
+SILVER_MODULE Silver.ScalarInitializerPackageObjectSource
+SILVER_MODULE Silver.ApplicationPackageDeclarationsObjectSourceRequirements
+SILVER_MODULE Silver.ScalarInitializerPackageGlobalProjection
+SILVER_MODULE Silver.ScalarInitializerPackageFlags
+SILVER_MODULE Silver.ScalarInitializerSourceComponents
+SILVER_MODULE Silver.ScalarInitializerSourceAggregateChecks
+SILVER_MODULE Silver.ScalarInitializerSourceDeclarations
+SILVER_MODULE Silver.ScalarCallValidityObservations
+SILVER_MODULE Silver.ScalarCallDirectCallees
+SILVER_MODULE Silver.ScalarInitializerDeclarationObservations
+SILVER_MODULE Silver.ScalarInitializerReaderFlags
+SILVER_MODULE Silver.ScalarInitializerSourceScalar
+SILVER_MODULE Silver.ScalarInitializerSourceBoolean
+SILVER_MODULE Silver.ScalarInitializerSourceEntries
+SILVER_MODULE Silver.ScalarInitializerSourceExecution
+SILVER_MODULE Silver.ScalarInitializerSourceArrayRows
+SILVER_MODULE Silver.ScalarInitializerSourceArrayHeaders
+SILVER_MODULE Silver.ScalarInitializerSourceArrays
+SILVER_MODULE Silver.ScalarInitializerNativeArrayValues
+SILVER_MODULE Silver.ScalarInitializerLengthRelations
+SILVER_MODULE Silver.ScalarInitializerSourceArrayStores
+SILVER_MODULE Silver.ScalarInitializerSourceArrayPrefix
+SILVER_MODULE Silver.ScalarInitializerSourceTextBounds
+SILVER_MODULE Silver.ScalarInitializerSourceTextDeclarations
+SILVER_MODULE Silver.ScalarInitializerSourceTextStores
+SILVER_MODULE Silver.ScalarInitializerSourceObjectDispatch
+SILVER_MODULE Silver.ScalarInitializerSourceObjectSequence
+SILVER_MODULE Silver.ScalarInitializerSourceFrameEntry
+SILVER_MODULE Silver.ScalarInitializerTextObligations
+SILVER_MODULE Silver.ScalarInitializerObjectObligations
+SILVER_MODULE Silver.ScalarInitializerSourceHeaderChecks
+SILVER_MODULE Silver.ScalarInitializerSourceCheckScan
+SILVER_MODULE Silver.ProcedureFrameValidity
+SILVER_MODULE Silver.ProcedureFrameReadings
+SILVER_MODULE Silver.FunctionParameterReadings
+SILVER_MODULE Silver.FunctionParameterMeaning
+SILVER_MODULE Silver.ProcedureFrameMeaning
+SILVER_MODULE Silver.ProcedurePrefixReadings
+SILVER_MODULE Silver.ComposeBooleanRegionTrace
+SILVER_MODULE Silver.ComposeSubtypeChecks
+SILVER_MODULE Silver.ComposeArrayTypeChecks
+SILVER_MODULE Silver.ComposeArrayChecks
+SILVER_MODULE Silver.ComposeBooleanArrayHeaderChecks
+SILVER_MODULE Silver.ComposeInitializerTrace
+SILVER_MODULE Silver.FunctionDeclarationReadings
+SILVER_MODULE Silver.FunctionDeclarationMeaning
+SILVER_MODULE Silver.ProcedureDeclarationReadings
+SILVER_MODULE Silver.CallableTypeHistory
+SILVER_MODULE Silver.ScalarFunctionFrozenBoolean
+SILVER_MODULE Silver.FunctionInitializerShape
+SILVER_MODULE Silver.ProcedureDeclarationHeaderMeaning
+SILVER_MODULE Silver.ScalarExpressionFunctionBody
+SILVER_MODULE Silver.FunctionLocalAnalysis
+SILVER_MODULE Silver.FunctionParameterArrays
+SILVER_MODULE Silver.PredicateBodySound
+SILVER_MODULE Silver.FunctionBodyMeaning
+SILVER_MODULE Silver.FunctionBodySource
+SILVER_MODULE Silver.FunctionHeaderSource
+SILVER_MODULE Silver.ScalarExpressionFunctionSource
+SILVER_MODULE Silver.ScalarInitializerSourceClosedEntry
+SILVER_MODULE Silver.ScalarInitializerSourceEntryChecks
+SILVER_MODULE Silver.ScalarInitializerReachedReaders
+SILVER_MODULE Silver.ScalarLocalProcedureTable
+SILVER_MODULE Silver.ScalarCallStatementRuntime
+SILVER_MODULE Silver.ScalarCallRejectReading
+SILVER_MODULE Silver.ScalarCallReadEffectFootprints
+SILVER_MODULE Silver.ScalarCallReadEffectLocality
+SILVER_MODULE Silver.ScalarCallReadEffectCalls
+SILVER_MODULE Silver.ScalarCallArrayWritePayload
+SILVER_MODULE Silver.ScalarCallArrayWriteStorage
+SILVER_MODULE Silver.ScalarCallArrayWriteReading
+SILVER_MODULE Silver.ScalarOutputTextLoop
+SILVER_MODULE Silver.ScalarOutputTextStatements
+SILVER_MODULE Silver.ScalarOutputStatementPayload
+SILVER_MODULE Silver.ScalarOutputStatementReading
+SILVER_MODULE Silver.IntegerImageLength
+SILVER_MODULE Silver.IntegerImageNative
+SILVER_MODULE Silver.ScalarOutputImageAtom
+SILVER_MODULE Silver.ScalarOutputGroupMark
+SILVER_MODULE Silver.ScalarOutputIndexedAtom
+SILVER_MODULE Silver.ScalarOutputCharacterAtom
+SILVER_MODULE Silver.ScalarOutputTextTrace
+SILVER_MODULE Silver.ScalarOutputOperandTrace
+SILVER_MODULE Silver.ScalarOutputValueAtom
+SILVER_MODULE Silver.ScalarOutputTextLeaf
+SILVER_MODULE Silver.ScalarOutputEmbeddedText
+SILVER_MODULE Silver.ScalarOutputScanTree
+SILVER_MODULE Silver.ScalarOutputIndexedText
+SILVER_MODULE Silver.ScalarOutputNativeReading
+SILVER_MODULE Silver.ScalarOutputCharacterReading
+SILVER_MODULE Silver.ScalarTextAssignment
+SILVER_MODULE Silver.ScalarTextAssignmentNative
+SILVER_MODULE Silver.ScalarTextAssignmentReading
+SILVER_MODULE Silver.ScalarCallAssignmentObligations
+SILVER_MODULE Silver.ScalarCallMixedStatements
+SILVER_MODULE Silver.ScalarInitializerMainBody
+SILVER_MODULE Silver.ScalarInitializerMainTypes
+SILVER_MODULE Silver.ScalarCallRoutineReturn
+SILVER_MODULE Silver.ScalarCallControlCondition
+SILVER_MODULE Silver.ScalarCallLoopExecution
+SILVER_MODULE Silver.ScalarCallStatementProgress
+SILVER_MODULE Silver.ScalarCallLoopFlow
+SILVER_MODULE Silver.ScalarCallLoopHeader
+SILVER_MODULE Silver.ScalarProcedureCallNativeFormals
+SILVER_MODULE Silver.ScalarProcedureCallNativePayload
+SILVER_MODULE Silver.ScalarProcedureCallNativeRows
+SILVER_MODULE Silver.ScalarProcedureCallNativeGuards
+SILVER_MODULE Silver.ProcedureCallEffectTransfer
+SILVER_MODULE Silver.ScalarProcedureCallNativeCall
+SILVER_MODULE Silver.ScalarProcedureCallNativeDispatch
+SILVER_MODULE Silver.ScalarArrayTargetComponentNative
+SILVER_MODULE Silver.ScalarBooleanArrayAssignmentNative
+SILVER_MODULE Silver.ScalarArrayAssignmentOperands
+SILVER_MODULE Silver.ScalarCallProcedurePayload
+SILVER_MODULE Silver.ScalarProcedureCallNativeInputs
+SILVER_MODULE Silver.ScalarProcedureCallNativeArguments
+SILVER_MODULE Silver.ScalarCallProcedureExecution
+SILVER_MODULE Silver.ScalarProcedureCallNativeFlow
+SILVER_MODULE Silver.ApplicationPackageProcedureWriteBits
+SILVER_MODULE Silver.ApplicationPackageProcedureActualTargets
+SILVER_MODULE Silver.ApplicationPackageVisibleStateLayout
+SILVER_MODULE Silver.ApplicationPackageProcedureTargetCells
+SILVER_MODULE Silver.ScalarProcedureCallNativeWrites
+SILVER_MODULE Silver.ScalarProcedureCallNativeEffects
+SILVER_MODULE Silver.ApplicationPackageHiddenReset
+SILVER_MODULE Silver.ApplicationPackageHiddenFlow
+SILVER_MODULE Silver.ApplicationPackageHiddenSource
+SILVER_MODULE Silver.ApplicationPackageGlobalShadowHistory
+SILVER_MODULE Silver.ApplicationPackageVisibleReset
+SILVER_MODULE Silver.ApplicationPackageHiddenTargets
+SILVER_MODULE Silver.ApplicationPackageProcedureStatement
+SILVER_MODULE Silver.ApplicationPackageProcedureSourceFlow
+SILVER_MODULE Silver.ApplicationPackageHiddenProcedure
+SILVER_MODULE Silver.ProtectedOrdinaryStateOrigins
+SILVER_MODULE Silver.ProtectedOrdinaryVisibleState
+SILVER_MODULE Silver.ApplicationPackageMainVisibleState
+SILVER_MODULE Silver.ScalarProcedureCallNativeSuccessor
+SILVER_MODULE Silver.ScalarProcedureCallNativeApart
+SILVER_MODULE Silver.ScalarProcedureCallNativeFootprints
+SILVER_MODULE Silver.ScalarCallProcedureLocality
+SILVER_MODULE Silver.ScalarExpressionFunctionPackage
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageEffects
+SILVER_MODULE Silver.ScalarProcedureCallNativeAliasReads
+SILVER_MODULE Silver.ScalarProcedureCallNativeSeparation
+SILVER_MODULE Silver.ScalarProcedureCallNativeMasks
+SILVER_MODULE Silver.ScalarProcedureCallNativeTransfer
+SILVER_MODULE Silver.ScalarProcedureCallNativeOriginal
+SILVER_MODULE Silver.ScalarCallProcedureStatement
+SILVER_MODULE Silver.ScalarCallProcedureStatementSource
+SILVER_MODULE Silver.ScalarCallConditionalComposition
+SILVER_MODULE Silver.ScalarCallControlEffects
+SILVER_MODULE Silver.ScalarCallRoutineExecution
+SILVER_MODULE Silver.ScalarBasicAssignmentStep
+SILVER_MODULE Silver.ScalarTextAssignmentOriginal
+SILVER_MODULE Silver.ScalarArrayAssignmentReading
+SILVER_MODULE Silver.ScalarArrayAssignmentStep
+SILVER_MODULE Silver.ScalarOutputNativeStatement
+SILVER_MODULE Silver.ScalarBasicStatementOriginal
+SILVER_MODULE Silver.ScalarBasicStatementSuccessor
+SILVER_MODULE Silver.ScalarControlScope
+SILVER_MODULE Silver.ScalarBasicStatementComposition
+SILVER_MODULE Silver.ScalarControlOrdinaryNative
+SILVER_MODULE Silver.ScalarControlGuard
+SILVER_MODULE Silver.ScalarControlOrdinaryConditional
+SILVER_MODULE Silver.ScalarControlBlockAppend
+SILVER_MODULE Silver.ScalarControlOrdinaryArms
+SILVER_MODULE Silver.ScalarControlOrdinaryChoices
+SILVER_MODULE Silver.ScalarControlProcedureTables
+SILVER_MODULE Silver.ScalarControlOriginalLeaves
+SILVER_MODULE Silver.ScalarControlOriginalFlow
+SILVER_MODULE Silver.ScalarControlCounted
+SILVER_MODULE Silver.ScalarControlCountedHeader
+SILVER_MODULE Silver.ScalarControlLoopHeader
+SILVER_MODULE Silver.ScalarControlLoopChecks
+SILVER_MODULE Silver.ScalarControlLoopFrame
+SILVER_MODULE Silver.ScalarControlLoopStatement
+SILVER_MODULE Silver.ScalarControlOriginalLoop
+SILVER_MODULE Silver.ScalarControlBasicDomain
+SILVER_MODULE Silver.ScalarProcedureCallNativeTrace
+SILVER_MODULE Silver.ScalarControlProcedureWritableFlow
+SILVER_MODULE Silver.ScalarControlProcedureDomain
+SILVER_MODULE Silver.ScalarControlOrdinaryDomain
+SILVER_MODULE Silver.ScalarControlOrdinaryMachine
+SILVER_MODULE Silver.ScalarControlOrdinarySequence
+SILVER_MODULE Silver.ScalarControlOrdinaryGuards
+SILVER_MODULE Silver.ScalarControlOrdinaryExecution
+SILVER_MODULE Silver.ScalarControlOrdinaryRank
+SILVER_MODULE Silver.ScalarControlOrdinaryEquations
+SILVER_MODULE Silver.ScalarCallReachedDeclarations
+SILVER_MODULE Silver.ScalarControlBodyReaders
+SILVER_MODULE Silver.ScalarControlBodyRebinding
+SILVER_MODULE Silver.ScalarControlSourceTrace
+SILVER_MODULE Silver.ScalarControlLoopReading
+SILVER_MODULE Silver.ScalarControlLeafAgreement
+SILVER_MODULE Silver.ScalarControlProcedureReading
+SILVER_MODULE Silver.ScalarControlSourceLeaf
+SILVER_MODULE Silver.ScalarControlOrdinarySourceTrace
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageLibrary
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageTables
+SILVER_MODULE Silver.ScalarCallCatalogDeclarations
+SILVER_MODULE Silver.ScalarControlClosedSourceTrace
+SILVER_MODULE Silver.ScalarInitializerClosedBodyRanges
+SILVER_MODULE Silver.ScalarInitializerClosedFrameValidity
+SILVER_MODULE Silver.ProcedureFrameArrays
+SILVER_MODULE Silver.ScalarInitializerParameterFrames
+SILVER_MODULE Silver.ScalarCallLocalFunction
+SILVER_MODULE Silver.ScalarCallFunctionBodyNative
+SILVER_MODULE Silver.ProcedureDeclarationSyntax
+SILVER_MODULE Silver.ProcedureDeclarationBodyNative
+SILVER_MODULE Silver.ProcedureDeclarationBodyImports
+SILVER_MODULE Silver.ProcedureDeclarationOuterNative
+SILVER_MODULE Silver.ProcedureDeclarationOuterImports
+SILVER_MODULE Silver.ProcedureDeclarationHighEquations
+SILVER_MODULE Silver.ProcedureCompletedEffects
+SILVER_MODULE Silver.ScalarCallProcedureBodyNative
+SILVER_MODULE Silver.ScalarInitializerMainDispatch
+SILVER_MODULE Silver.ScalarInitializerMainChoices
+SILVER_MODULE Silver.ScalarInitializerNativeArrayObjects
+SILVER_MODULE Silver.ScalarInitializerNativeArrayModels
+SILVER_MODULE Silver.ScalarInitializerNativeInteger
+SILVER_MODULE Silver.ScalarInitializerNativeBoolean
+SILVER_MODULE Silver.ScalarInitializerNativeArrayReads
+SILVER_MODULE Silver.ScalarInitializerNativeTextObjects
+SILVER_MODULE Silver.ScalarInitializerNativeTextGuards
+SILVER_MODULE Silver.ScalarInitializerNativeObjectCalls
+SILVER_MODULE Silver.ScalarInitializerOperandReading
+SILVER_MODULE Silver.ScalarInitializerStoredOperandReading
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSpecificationStepDomains
+SILVER_MODULE Silver.ApplicationPackageRoutineClosedFrames
+SILVER_MODULE Silver.ApplicationPackageRoutineInitialization
+SILVER_MODULE Silver.ScalarInitializerPackageStored
+SILVER_MODULE Silver.ScalarInitializerPackageStoredSteps
+SILVER_MODULE Silver.ScalarInitializerPackageObjectRows
+SILVER_MODULE Silver.ScalarInitializerPackageObjectValues
+SILVER_MODULE Silver.ScalarInitializerPackageInstallation
+SILVER_MODULE Silver.ScalarInitializerCatalogOperands
+SILVER_MODULE Silver.ScalarInitializerPackageReaders
+SILVER_MODULE Silver.ScalarInitializerPackageDeclarationRows
+SILVER_MODULE Silver.ScalarInitializerPackagePhysicalReaders
+SILVER_MODULE Silver.ScalarInitializerPackagePhysicalEffects
+SILVER_MODULE Silver.ScalarInitializerPackageOriginalEffects
+SILVER_MODULE Silver.ScalarInitializerPackageLocality
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageShape
+SILVER_MODULE Silver.ScalarInitializerPackageReaderShapes
+SILVER_MODULE Silver.ScalarInitializerPackageReadCoverage
+SILVER_MODULE Silver.ScalarInitializerPackagePhysicalRows
+SILVER_MODULE Silver.ScalarInitializerPackageObjectGeometry
+SILVER_MODULE Silver.ScalarInitializerPackageObjectFrames
+SILVER_MODULE Silver.ScalarInitializerPackageObjectPrefix
+SILVER_MODULE Silver.ScalarInitializerPackageFrontier
+SILVER_MODULE Silver.ScalarInitializerPackageObjectLayout
+SILVER_MODULE Silver.ScalarInitializerPackageDomains
+SILVER_MODULE Silver.ScalarInitializerPackageSuccessor
+SILVER_MODULE Silver.ScalarInitializerPackageLocalDomains
+SILVER_MODULE Silver.ScalarInitializerPackageLocalStep
+SILVER_MODULE Silver.ScalarInitializerPackageLocalArrays
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageConditions
+SILVER_MODULE Silver.ScalarExpressionFunctionNativeResult
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageReaders
+SILVER_MODULE Silver.ScalarCallResultObligations
+SILVER_MODULE Silver.ScalarCallSourceObligations
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageSourceReaders
+SILVER_MODULE Silver.PredicateBasicEquations
+SILVER_MODULE Silver.ScalarExpressionFunctionNativeBody
+SILVER_MODULE Silver.ApplicationPackageCompletionNative
+SILVER_MODULE Silver.ApplicationPackageBodiesSourceShape
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageNative
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageOrdinaryNative
+SILVER_MODULE Silver.ScalarInitializerPackageLocalSource
+SILVER_MODULE Silver.ApplicationPackageRecursiveGuards
+SILVER_MODULE Silver.ApplicationPackageFunctionReading
+SILVER_MODULE Silver.ApplicationPackageFunctionStatement
+SILVER_MODULE Silver.ApplicationPackageBodiesBasicSemantics
+SILVER_MODULE Silver.ApplicationPackageBasicSyntax
+SILVER_MODULE Silver.ApplicationPackageCountedChecking
+SILVER_MODULE Silver.ApplicationPackageArrayChecking
+SILVER_MODULE Silver.ApplicationPackageRecursiveSyntax
+SILVER_MODULE Silver.ApplicationPackageSourceEffects
+SILVER_MODULE Silver.ScalarInitializerPackageLocalSequence
+SILVER_MODULE Silver.ScalarInitializerPackageSeedFlags
+SILVER_MODULE Silver.ApplicationPackageConstantSeedValues
+SILVER_MODULE Silver.ApplicationPackageConstantSeeds
+SILVER_MODULE Silver.ApplicationPackageSpecificationSeedSelection
+SILVER_MODULE Silver.ApplicationPackageRoutineSeedRanges
+SILVER_MODULE Silver.ApplicationPackageSpecificationSeedRows
+SILVER_MODULE Silver.ApplicationPackageGlobalSeedRows
+SILVER_MODULE Silver.ApplicationPackageEntrySeedRows
+SILVER_MODULE Silver.ScalarInitializerPackageSeedEntry
+SILVER_MODULE Silver.ScalarInitializerPackageSeedSource
+SILVER_MODULE Silver.ScalarInitializerPackageLocalExecution
+SILVER_MODULE Silver.ScalarInitializerPackageGlobalBridge
+SILVER_MODULE Silver.ApplicationPackageCompletionLibraries
+SILVER_MODULE Silver.ApplicationPackageCompletionLocalImports
+SILVER_MODULE Silver.ApplicationPackageCompletionOutputImports
+SILVER_MODULE Silver.ApplicationPackageRecursiveMasks
+SILVER_MODULE Silver.ApplicationPackageCompletionBodyImports
+SILVER_MODULE Silver.ApplicationPackageCompletionImports
+SILVER_MODULE Silver.ApplicationPackageCompletionMetadata
+SILVER_MODULE Silver.ApplicationPackageUnitDomains
+SILVER_MODULE Silver.ApplicationPackageCompletionEquations
+SILVER_MODULE Silver.ApplicationPackageCompletionRead
+SILVER_MODULE Silver.ApplicationPackageCompletionPrefix
+SILVER_MODULE Silver.ApplicationPackageCompletionBody
+SILVER_MODULE Silver.ApplicationPackageCompletionInterpretation
+SILVER_MODULE Silver.ApplicationPackageCompletionProjection
+SILVER_MODULE Silver.ApplicationPackageCompletionLocalSimulation
+SILVER_MODULE Silver.ApplicationPackageCompletionRanges
+SILVER_MODULE Silver.ApplicationPackageCompletionFooterSimulation
+SILVER_MODULE Silver.ApplicationPackageCompletionSimulation
+SILVER_MODULE Silver.ApplicationPackageCompletionNativeImports
+SILVER_MODULE Silver.ApplicationPackageUnitComposition
+SILVER_MODULE Silver.ApplicationPackageUnitMetadata
+SILVER_MODULE Silver.ApplicationPackageSignatureSpecificationTypes
+SILVER_MODULE Silver.ApplicationPackageSpecificationMetadataTypes
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSpecificationImports
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSpecificationSignatureDomains
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSpecificationBranchImports
+SILVER_MODULE Silver.ApplicationPackageDeclarationsSpecificationLoopImports
+SILVER_MODULE Silver.ApplicationAdmissionNative
+SILVER_MODULE Silver.ApplicationPackageSpecificationMetadataImports
+SILVER_MODULE Silver.ApplicationPackageMainDomains
+SILVER_MODULE Silver.ApplicationPackageMainDeclarationComposition
+SILVER_MODULE Silver.ApplicationPackageMainBodyDomains
+SILVER_MODULE Silver.ApplicationPackageMainBodyComposition
+SILVER_MODULE Silver.ApplicationAdmissionExpressions
+SILVER_MODULE Silver.ApplicationAdmissionEquations
+SILVER_MODULE Silver.ProtectedApplicationBasicMeaning
+SILVER_MODULE Silver.ScalarOutputCallArguments
+SILVER_MODULE Silver.ScalarOutputInputStep
+SILVER_MODULE Silver.ScalarOutputManyInputs
+SILVER_MODULE Silver.ScalarOutputUserCall
+SILVER_MODULE Silver.ProtectedGetterReading
+SILVER_MODULE Silver.ProtectedBasicAcquisition
+SILVER_MODULE Silver.ProtectedApplicationBasicOriginal
+SILVER_MODULE Silver.ApplicationPackageMainIdentities
+SILVER_MODULE Silver.ApplicationPackageMainInheritedStatement
+SILVER_MODULE Silver.ApplicationPackageMainBasicReading
+SILVER_MODULE Silver.ApplicationPackageInheritedChecking
+SILVER_MODULE Silver.ApplicationPackageInheritedHidden
+SILVER_MODULE Silver.ApplicationPackageBasicHidden
+SILVER_MODULE Silver.ApplicationPackageLoopLayout
+SILVER_MODULE Silver.ApplicationPackageConditionalSource
+SILVER_MODULE Silver.ApplicationPackageRecursiveSyntaxProperties
+SILVER_MODULE Silver.ApplicationPackageMainRecursiveDomain
+SILVER_MODULE Silver.ApplicationPackageMainRecursiveChecking
+SILVER_MODULE Silver.ApplicationPackageMainRecursiveTail
+SILVER_MODULE Silver.ApplicationPackageMainConditionalComposition
+SILVER_MODULE Silver.ApplicationPackageMainConditionalReading
+SILVER_MODULE Silver.ApplicationPackageMainLoopReading
+SILVER_MODULE Silver.ApplicationPackageMainRecursiveMeaning
+SILVER_MODULE Silver.ApplicationPackageRecursiveScope
+SILVER_MODULE Silver.ApplicationPackageRecursiveChecking
+SILVER_MODULE Silver.ScalarControlPackageLoop
+SILVER_MODULE Silver.ScalarApplicationTailNative
+SILVER_MODULE Silver.ScalarApplicationTailReading
+SILVER_MODULE Silver.ScalarApplicationTailComposition
+SILVER_MODULE Silver.ScalarControlApplicationStatement
+SILVER_MODULE Silver.ScalarControlApplicationArms
+SILVER_MODULE Silver.ScalarControlPackageHidden
+SILVER_MODULE Silver.ScalarControlApplicationBasicFlow
+SILVER_MODULE Silver.ScalarInitializerSinglePhysicalArrays
+SILVER_MODULE Silver.ScalarCallConditionNativeResult
+SILVER_MODULE Silver.ScalarCallConditionNativeTail
+SILVER_MODULE Silver.ScalarCallConditionNativeChain
+SILVER_MODULE Silver.ScalarCallConditionNativeWorkers
+SILVER_MODULE Silver.ScalarCallConditionNativeSlots
+SILVER_MODULE Silver.ScalarCallConditionNativeBooleanModels
+SILVER_MODULE Silver.ScalarCallConditionNativePrimary
+SILVER_MODULE Silver.ScalarCallConditionNativeBooleanLeaf
+SILVER_MODULE Silver.ScalarCallWrittenInputChecks
+SILVER_MODULE Silver.ScalarCallConditionNativeBooleanFunction
+SILVER_MODULE Silver.ScalarCallConditionNativeScalarGuard
+SILVER_MODULE Silver.ScalarCallConditionNativeScalarRelation
+SILVER_MODULE Silver.ScalarCallIntegerFullResult
+SILVER_MODULE Silver.ScalarCallIntegerFullTail
+SILVER_MODULE Silver.ScalarCallIntegerFullPhases
+SILVER_MODULE Silver.ScalarCallIntegerFullExpression
+SILVER_MODULE Silver.ScalarCallIntegerFullFunction
+SILVER_MODULE Silver.ScalarCallConditionNativeActuals
+SILVER_MODULE Silver.ScalarCallIntegerFullActuals
+SILVER_MODULE Silver.ScalarCallIntegerFullAtomsSource
+SILVER_MODULE Silver.ScalarCallIntegerFullAtomsHead
+SILVER_MODULE Silver.ScalarOutputBindingQualifier
+SILVER_MODULE Silver.ScalarCallIntegerFullAtomsValues
+SILVER_MODULE Silver.ScalarCallIntegerFullAtomsIndex
+SILVER_MODULE Silver.ScalarCallIntegerFullAtoms
+SILVER_MODULE Silver.ScalarCallConditionNativeRelationModel
+SILVER_MODULE Silver.ScalarCallConditionNativeClassifier
+SILVER_MODULE Silver.ScalarCallConditionNativeScalarFields
+SILVER_MODULE Silver.ScalarCallConditionNativeScalarTargets
+SILVER_MODULE Silver.ScalarCallConditionNativeScalarReading
+SILVER_MODULE Silver.ScalarCallConditionNativeCharacter
+SILVER_MODULE Silver.ScalarCallConditionNativeTextPairs
+SILVER_MODULE Silver.ScalarCallConditionNativeTextBudget
+SILVER_MODULE Silver.ScalarCallConditionNativeCharacterOperands
+SILVER_MODULE Silver.ScalarCallConditionNativeCharacterReading
+SILVER_MODULE Silver.ScalarCallConditionNativeTextReading
+SILVER_MODULE Silver.ScalarCallConditionNativeCharacterComparison
+SILVER_MODULE Silver.ScalarInitializerStringScan
+SILVER_MODULE Silver.ScalarCallConditionNativeStringGeometry
+SILVER_MODULE Silver.ScalarCallConditionNativeStringOperands
+SILVER_MODULE Silver.ScalarCallConditionNativeStringTables
+SILVER_MODULE Silver.ScalarCallConditionNativeStringLeaf
+SILVER_MODULE Silver.ScalarCallConditionNativeStringWalk
+SILVER_MODULE Silver.ScalarInitializerStringLengths
+SILVER_MODULE Silver.ScalarInitializerStringOrdered
+SILVER_MODULE Silver.ScalarCallConditionNativeStringVisits
+SILVER_MODULE Silver.ScalarCallConditionNativeStringReplay
+SILVER_MODULE Silver.ScalarCallConditionNativeStringCursor
+SILVER_MODULE Silver.ScalarCallConditionNativeStringComparison
+SILVER_MODULE Silver.ScalarCallConditionNativeBooleanArray
+SILVER_MODULE Silver.ScalarCallConditionNativeBooleanObjects
+SILVER_MODULE Silver.ScalarCallConditionNativeBooleanReading
+SILVER_MODULE Silver.ScalarCallConditionNativeRouted
+SILVER_MODULE Silver.ScalarCallConditionNativeComplete
+SILVER_MODULE Silver.ScalarCallConditionNativeStep
+SILVER_MODULE Silver.ScalarCallPhysicalInputs
+SILVER_MODULE Silver.ScalarCallIntegerFullGroups
+SILVER_MODULE Silver.ScalarCallIntegerFullGroupRuns
+SILVER_MODULE Silver.ScalarCallIntegerFullGroupedSource
+SILVER_MODULE Silver.ScalarCallIntegerFullReached
+SILVER_MODULE Silver.ScalarCallIntegerFullFlat
+SILVER_MODULE Silver.ScalarCallIntegerFullCallAt
+SILVER_MODULE Silver.ScalarCallPhysicalInteger
+SILVER_MODULE Silver.ScalarCallPhysicalCondition
+SILVER_MODULE Silver.ScalarCallPhysicalReaders
+SILVER_MODULE Silver.ScalarCallConditionNativePhysicalRelations
+SILVER_MODULE Silver.ScalarOutputTextContracts
+SILVER_MODULE Silver.ScalarOutputTextWorkerSource
+SILVER_MODULE Silver.ScalarOutputTextWorkerContracts
+SILVER_MODULE Silver.ScalarOutputTextReaderMeaning
+SILVER_MODULE Silver.ScalarOutputTextSuffix
+SILVER_MODULE Silver.ScalarOutputCharacterSuffix
+SILVER_MODULE Silver.ScalarCallConditionNativeTextSuffix
+SILVER_MODULE Silver.ScalarCallConditionNativePhysicalText
+SILVER_MODULE Silver.ScalarCallPhysicalReading
+SILVER_MODULE Silver.ScalarCallPhysicalLibrary
+SILVER_MODULE Silver.ScalarInitializerHeaderPhysicalSite
+SILVER_MODULE Silver.ScalarCallOutputPrefix
+SILVER_MODULE Silver.ScalarCallOutputPrefixSequence
+SILVER_MODULE Silver.ScalarCallOutputPrefixExecution
+SILVER_MODULE Silver.ScalarOutputPrefixAssignments
+SILVER_MODULE Silver.ScalarOutputPrefixReadScope
+SILVER_MODULE Silver.ScalarOutputPrefixReadSource
+SILVER_MODULE Silver.ScalarProcedureLayout
+SILVER_MODULE Silver.ScalarInitializerOutputBindings
+SILVER_MODULE Silver.ScalarOutputPrefixClosedAssignments
+SILVER_MODULE Silver.ScalarCallLocalProcedure
+SILVER_MODULE Silver.ScalarCallProcedureObservations
+SILVER_MODULE Silver.ScalarInitializerMainRoutineSteps
+SILVER_MODULE Silver.ScalarCallLocalFunctionNative
+SILVER_MODULE Silver.ScalarInitializerMainWalk
+SILVER_MODULE Silver.ScalarInitializerMainNativeSelection
+SILVER_MODULE Silver.ScalarInitializerStaticBoundCells
+SILVER_MODULE Silver.ScalarInitializerPhysicalArrayHeaders
+SILVER_MODULE Silver.ScalarInitializerPhysicalArrayObject
+SILVER_MODULE Silver.ScalarInitializerMainPhysical
+SILVER_MODULE Silver.ScalarInitializerMainSequence
+SILVER_MODULE Silver.ScalarInitializerMainLoop
+SILVER_MODULE Silver.ScalarInitializerMainInvocation
+SILVER_MODULE Silver.ScalarInitializerMainPhysicalScan
+SILVER_MODULE Silver.ScalarInitializerClosedPhysical
+SILVER_MODULE Silver.ScalarInitializerClosedRoutineCalls
+SILVER_MODULE Silver.NoncallableDeclarationHistory
+SILVER_MODULE Silver.ScalarInitializerMainCatalog
+SILVER_MODULE Silver.ProcedureDeclarationNative
+SILVER_MODULE Silver.ProcedureDeclarationDenotations
+SILVER_MODULE Silver.ProcedureDeclarationStepImports
+SILVER_MODULE Silver.ProcedureFrameRecordTypes
+SILVER_MODULE Silver.ProcedureDeclarationDomains
+SILVER_MODULE Silver.ProcedureDeclarationRecursion
+SILVER_MODULE Silver.ProcedureDeclarationFrameEquations
+SILVER_MODULE Silver.ProcedureDeclarationHelperEquations
+SILVER_MODULE Silver.ProcedureDeclarationPrefixImports
+SILVER_MODULE Silver.ProcedureDeclarationPrefixEquations
+SILVER_MODULE Silver.ProcedurePrefixExpressionMeaning
+SILVER_MODULE Silver.ScalarProcedureNoninterference
+SILVER_MODULE Silver.ProcedurePrefixMeaning
+SILVER_MODULE Silver.PredicateBodyUnique
+SILVER_MODULE Silver.PredicateProcedureBodyShape
+SILVER_MODULE Silver.ProcedureDeclarationMeaning
+SILVER_MODULE Silver.FunctionDeclarationInitialDomain
+SILVER_MODULE Silver.ProcedureDeclarationHelperModel
+SILVER_MODULE Silver.ProcedureDeclarationTraversalContracts
+SILVER_MODULE Silver.ProcedureDeclarationTraversalModel
+SILVER_MODULE Silver.ScalarInitializerClosedRoutineFrames
+SILVER_MODULE Silver.ScalarInitializerCharacterFields
+SILVER_MODULE Silver.ScalarInitializerPhysicalTextReaders
+SILVER_MODULE Silver.ScalarInitializerCharacterOriginal
+SILVER_MODULE Silver.ScalarInitializerCharacterInstallation
+SILVER_MODULE Silver.ScalarInitializerStringGeometry
+SILVER_MODULE Silver.ScalarInitializerStringFields
+SILVER_MODULE Silver.ScalarInitializerStringAtoms
+SILVER_MODULE Silver.ScalarInitializerStringIntegerAtoms
+SILVER_MODULE Silver.ScalarInitializerStringSourceOperands
+SILVER_MODULE Silver.ScalarInitializerStringValue
+SILVER_MODULE Silver.ScalarInitializerStringTree
+SILVER_MODULE Silver.ScalarInitializerStringOriginal
+SILVER_MODULE Silver.ScalarInitializerMainOperands
+SILVER_MODULE Silver.ScalarInitializerMainExecution
+SILVER_MODULE Silver.ScalarInitializerMainExpression
+SILVER_MODULE Silver.ScalarInitializerClosedStatementEntry
+SILVER_MODULE Silver.ScalarInitializerClosedParameterEntry
+SILVER_MODULE Silver.ScalarControlGuardNames
+SILVER_MODULE Silver.ScalarControlGuardBranches
+SILVER_MODULE Silver.ScalarControlGuardSource
+SILVER_MODULE Silver.ScalarControlApplicationGuardFlow
+SILVER_MODULE Silver.ScalarControlApplicationMaskTrace
+SILVER_MODULE Silver.ScalarControlApplicationBasicMasks
+SILVER_MODULE Silver.ScalarControlApplicationGuardEntry
+SILVER_MODULE Silver.ScalarControlApplicationJoins
+SILVER_MODULE Silver.ScalarControlApplicationConditional
+SILVER_MODULE Silver.ScalarControlApplicationLoopFrame
+SILVER_MODULE Silver.ScalarControlApplicationLoop
+SILVER_MODULE Silver.ScalarControlApplicationExecution
+SILVER_MODULE Silver.ScalarControlApplicationRank
+SILVER_MODULE Silver.ScalarControlApplicationTailEquation
+SILVER_MODULE Silver.ScalarControlApplicationArmEquation
+SILVER_MODULE Silver.ScalarControlApplicationStatementEquation
+SILVER_MODULE Silver.ScalarControlApplicationSourceTrace
+SILVER_MODULE Silver.ScalarControlApplicationSourceReading
+SILVER_MODULE Silver.ScalarControlOrdinarySourceGuard
+SILVER_MODULE Silver.ScalarControlOrdinarySourceSequence
+SILVER_MODULE Silver.ScalarControlOrdinarySourceBody
+SILVER_MODULE Silver.ScalarInitializerClosedStatements
+SILVER_MODULE Silver.ScalarInitializerMainExpressionDeclaration
+SILVER_MODULE Silver.ScalarInitializerMainOrdinaryFunction
+SILVER_MODULE Silver.ScalarCallOutputPrefixNative
+SILVER_MODULE Silver.ScalarInitializerClosedOutputs
+SILVER_MODULE Silver.ScalarInitializerClosedOutputFrames
+SILVER_MODULE Silver.ScalarInitializerClosedProcedureContext
+SILVER_MODULE Silver.ScalarInitializerMainNativeValidity
+SILVER_MODULE Silver.ScalarInitializerMainProcedureCatalog
+SILVER_MODULE Silver.ScalarInitializerMainReached
+SILVER_MODULE Silver.ScalarInitializerMainOrdinaryProcedure
+SILVER_MODULE Silver.ScalarInitializerMainSourceReaders
+SILVER_MODULE Silver.ScalarInitializerMainSourceFrame
+SILVER_MODULE Silver.ApplicationPackageMainDeclarationOrigins
+SILVER_MODULE Silver.ApplicationPackageMainEntryCursors
+SILVER_MODULE Silver.ScalarInitializerMainSourceExecution
+SILVER_MODULE Silver.ScalarInitializerMainBodyEntry
+SILVER_MODULE Silver.ScalarInitializerMainStatementEntry
+SILVER_MODULE Silver.ScalarInitializerPhysicalBodySite
+SILVER_MODULE Silver.ScalarInitializerBodyWorkerReturns
+SILVER_MODULE Silver.ScalarInitializerSinglePhysicalOperands
+SILVER_MODULE Silver.ScalarInitializerMainFromHeader
+SILVER_MODULE Silver.ScalarInitializerMainDeclarationPath
+SILVER_MODULE Silver.ScalarControlApplicationRebinding
+SILVER_MODULE Silver.ApplicationPackageRoutineValidity
+SILVER_MODULE Silver.ApplicationPackageRoutineRecursiveTail
+SILVER_MODULE Silver.ApplicationPackageSemanticConditionalComposition
+SILVER_MODULE Silver.ApplicationPackageSemanticConditionalReading
+SILVER_MODULE Silver.ApplicationPackageRecursiveLoop
+SILVER_MODULE Silver.ApplicationPackageSemanticMeaning
+SILVER_MODULE Silver.ApplicationPackageCompletionVisibleState
+SILVER_MODULE Silver.SequenceAdmission
+SILVER_MODULE Silver.SequenceTokens
+SILVER_MODULE Silver.SequenceContext
+SILVER_MODULE Silver.PredicateShell
+SILVER_MODULE Silver.ComposeDecode
+SILVER_MODULE Silver.PredicateHeaderDecode
+SILVER_MODULE Silver.SequenceSubtypeReady
+SILVER_MODULE Silver.ComposeScalarTrace
+SILVER_MODULE Silver.SequenceScalarTrace
+SILVER_MODULE Silver.SequenceArrayReady
+SILVER_MODULE Silver.SequenceInitializerTrace
+SILVER_MODULE Silver.PredicateHeader
+SILVER_MODULE Silver.PredicateHeaderFlow
+SILVER_MODULE Silver.ApplicationPackageRoutineEntryScope
+SILVER_MODULE Silver.ApplicationPackageRoutinePhaseSource
+SILVER_MODULE Silver.ApplicationPackageRoutineFrameFacts
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageEntry
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageLocality
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageChecked
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageSuccessor
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageMixedPrefix
+SILVER_MODULE Silver.ScalarCallRoutineCatalogNative
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageNativeSource
+SILVER_MODULE Silver.ScalarExpressionFunctionPackagePrefixNative
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageNativeSuccessor
+SILVER_MODULE Silver.ScalarInitializerMainStatementTables
+SILVER_MODULE Silver.ScalarControlApplicationSourceRange
+SILVER_MODULE Silver.ScalarControlApplicationSourceArms
+SILVER_MODULE Silver.ScalarControlApplicationSourceBody
+SILVER_MODULE Silver.ScalarInitializerMainStatements
+SILVER_MODULE Silver.ScalarInitializerMainRun
+SILVER_MODULE Silver.ScalarInitializerMainObligations
+SILVER_MODULE Silver.ScalarInitializerMainSelectedBody
+SILVER_MODULE Silver.ScalarInitializerMainSingle
+SILVER_MODULE Silver.ScalarInitializerMainHeaderCalls
+SILVER_MODULE Silver.PredicateOuterExpressions
+SILVER_MODULE Silver.PredicateOuterCandidates
+SILVER_MODULE Silver.ScalarInitializerSingleSyntax
+SILVER_MODULE Silver.ScalarInitializerSingleAdapter
+SILVER_MODULE Silver.ScalarInitializerSingleShell
+SILVER_MODULE Silver.ScalarInitializerSingleFormImports
+SILVER_MODULE Silver.ProcedureMetadataNative
+SILVER_MODULE Silver.ProcedureDirectUsesNative
+SILVER_MODULE Silver.ProcedureDirectUsesSource
+SILVER_MODULE Silver.ScalarInitializerSingleCompileSelectors
+SILVER_MODULE Silver.ScalarInitializerSingleArgumentTokens
+SILVER_MODULE Silver.ScalarInitializerSingleArgumentObjects
+SILVER_MODULE Silver.ScalarInitializerSingleRoute
+SILVER_MODULE Silver.ScalarInitializerSingleDeclarationDisjoint
+SILVER_MODULE Silver.ScalarInitializerSingleExecution
+SILVER_MODULE Silver.ScalarInitializerSingleCompile
+SILVER_MODULE Silver.ScalarInitializerSingleSelectedExecution
+SILVER_MODULE Silver.ScalarInitializerSingleBodyReaders
+SILVER_MODULE Silver.ScalarProcedureCallWatchRepresentation
+SILVER_MODULE Silver.ScalarInitializerBodyPhysicalFrame
+SILVER_MODULE Silver.ScalarControlCheckedTrace
+SILVER_MODULE Silver.ScalarControlLoopNativeFlow
+SILVER_MODULE Silver.ScalarControlPhysicalLoopBounds
+SILVER_MODULE Silver.ScalarControlBasicNativeFlow
+SILVER_MODULE Silver.ScalarControlOrdinaryPhysicalEntry
+SILVER_MODULE Silver.ProtectedApplicationBasicFlow
+SILVER_MODULE Silver.ScalarControlApplicationFullBasicFlow
+SILVER_MODULE Silver.ScalarControlApplicationFullStatement
+SILVER_MODULE Silver.ScalarControlApplicationWorkerRange
+SILVER_MODULE Silver.ScalarControlApplicationWorkerArms
+SILVER_MODULE Silver.ScalarControlApplicationPhysicalBody
+SILVER_MODULE Silver.ScalarControlApplicationFullFlow
+SILVER_MODULE Silver.ScalarControlApplicationFullScan
+SILVER_MODULE Silver.ProtectedCompletion
+SILVER_MODULE Silver.ProtectedActionOutputs
+SILVER_MODULE Silver.ProtectedActionOperands
+SILVER_MODULE Silver.ProtectedActionCallHeads
+SILVER_MODULE Silver.ProtectedActionExpressions
+SILVER_MODULE Silver.ProtectedActionInputs
+SILVER_MODULE Silver.ScalarControlPackageContext
+SILVER_MODULE Silver.ScalarTextAssignmentEffects
+SILVER_MODULE Silver.ScalarCallArrayWriteEffects
+SILVER_MODULE Silver.ScalarCallMixedStatementLocality
+SILVER_MODULE Silver.ScalarCallLoopLocality
+SILVER_MODULE Silver.ScalarCallProcedureStatementLocality
+SILVER_MODULE Silver.ScalarCallConditionalLocality
+SILVER_MODULE Silver.ScalarControlApplicationFootprintFrame
+SILVER_MODULE Silver.ScalarControlApplicationBasicFootprint
+SILVER_MODULE Silver.ScalarControlApplicationLoopFootprint
+SILVER_MODULE Silver.ScalarControlApplicationArgumentFootprint
+SILVER_MODULE Silver.ScalarControlApplicationProcedureFootprint
+SILVER_MODULE Silver.ScalarControlApplicationFootprint
+SILVER_MODULE Silver.ScalarCallPackageBody
+SILVER_MODULE Silver.ScalarCallPackageLibrary
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageNativeTables
+SILVER_MODULE Silver.ScalarControlPackageEntry
+SILVER_MODULE Silver.ScalarControlPackageBlockShape
+SILVER_MODULE Silver.ScalarControlPackageBlock
+SILVER_MODULE Silver.ScalarControlPackageReturn
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageNativeContracts
+SILVER_MODULE Silver.ScalarControlPackageEnding
+SILVER_MODULE Silver.ScalarControlPackageOutputFrame
+SILVER_MODULE Silver.ScalarControlPackageOutputSource
+SILVER_MODULE Silver.ScalarControlPackageOutputSequence
+SILVER_MODULE Silver.ProtectedActionOutputSource
+SILVER_MODULE Silver.ProtectedCompletionGetters
+SILVER_MODULE Silver.ProtectedBodyNative
+SILVER_MODULE Silver.ProtectedBodyRejection
+SILVER_MODULE Silver.ProtectedPackageUnit
+SILVER_MODULE Silver.ProtectedPackageUnitTotal
+SILVER_MODULE Silver.ProtectedCompletionTables
+SILVER_MODULE Silver.ProtectedPackageUnitHistory
+SILVER_MODULE Silver.ScalarInitializerApplicationInputs
+SILVER_MODULE Silver.ProtectedPackageReaders
+SILVER_MODULE Silver.ProtectedMemberTypes
+SILVER_MODULE Silver.ProtectedComponentTypes
+SILVER_MODULE Silver.ProtectedMetadataFields
+SILVER_MODULE Silver.ProtectedSpecificationExecution
+SILVER_MODULE Silver.ProtectedSpecificationPost
+SILVER_MODULE Silver.ProtectedSpecificationDomain
+SILVER_MODULE Silver.ProtectedSpecificationTypes
+SILVER_MODULE Silver.ProtectedPackageSpecification
+SILVER_MODULE Silver.ProtectedPackageTypes
+SILVER_MODULE Silver.ProtectedComponentInitializers
+SILVER_MODULE Silver.ProtectedComponentOrigins
+SILVER_MODULE Silver.ProtectedSpecificationHistory
+SILVER_MODULE Silver.ProtectedPackageCellFields
+SILVER_MODULE Silver.ProtectedPackageOrdinary
+SILVER_MODULE Silver.ProtectedPackageOrigins
+SILVER_MODULE Silver.ProtectedSpecificationInitializers
+SILVER_MODULE Silver.ProtectedPackageInitializers
+SILVER_MODULE Silver.ProtectedPackageUnits
+SILVER_MODULE Silver.ProtectedPackageStatePrefix
+SILVER_MODULE Silver.ProtectedPackageUnitOrigins
+SILVER_MODULE Silver.ProtectedApplicationAdmissionHistory
+SILVER_MODULE Silver.ProtectedBodyFrameTypes
+SILVER_MODULE Silver.ProtectedPackageUnitTypes
+SILVER_MODULE Silver.ProtectedCompletionMetadata
+SILVER_MODULE Silver.ProtectedApplicationBasicWidths
+SILVER_MODULE Silver.ScalarControlApplicationFullWidths
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageInvocation
+SILVER_MODULE Silver.ScalarControlPackageInstalled
+SILVER_MODULE Silver.ScalarExpressionFunctionPackageExpressionDomain
+SILVER_MODULE Silver.ProtectedPackageReaderTypes
+SILVER_MODULE Silver.ApplicationAdmissionPackageComposition
+SILVER_MODULE Silver.AxiomAudit
+Silver axiom audit passed: 122913 declarations; foundations: [propext, Classical.choice, Quot.sound]
+
+Lean phase audit finished at 2026-12-12T03:28:32.440051+00:00; elapsed 5.554s; exit 0

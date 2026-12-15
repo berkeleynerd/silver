@@ -19,8 +19,8 @@ are supported on the reviewed implementation in
 input-only helpers can perform existing output, query input validity and return
 after Reject through local/package procedure call chains. Complete Linux x86-64
 native and Lean/actual-source assurance, applicable regression and application
-validation, and independent delivery review passed. Feature merge remains the
-owner's separate decision.
+validation, and independent delivery review passed. The feature merged in
+[`ffffe92a54`](https://github.com/berkeleynerd/silver/commit/ffffe92a54).
 
 Before 1.0, Silver is one evolving language. We prioritize foundational
 correctness, useful capabilities and a fast proof loop. Intentional language
@@ -41,6 +41,11 @@ The root documents provide the main review entry points:
 
 Start learning with the [step-by-step tutorial](docs/tutorial.md), including
 native setup and convenient zsh commands for an Apple Silicon Mac.
+On Linux x86-64, Silver supports one library-level protected object with
+initialized private scalar state. The environment task calls its procedures and
+captures getter results in scalar assignments.
+[Linux counter lesson](docs/tutorial.md#try-a-protected-counter-on-linux) ·
+[Delivery record](docs/protected-objects.md#delivery-assurance-and-validation)
 
 Migration restored local evidence, caches and toolchains into the ignored
 `.silver/` and `.tools/` directories used by development. After verified recovery,
@@ -347,12 +352,17 @@ The compiler is implemented in SPARK. Its authors may use full SPARK contracts
 and proof annotations; Silver program authors do not supply them. Python scripts
 provide setup, evidence auditing and tests. GNATprove verifies the compiler.
 Lean connects the restricted recognizer source to the language model and the
-runtime wrappers to their effect models. Every output shell selects a complete
-application report policy: static, argument, assigned or selected result. Emitted
-Main and declared local-subprogram safety checks must all be proved range,
-length, index, scalar overflow or nonzero-divisor checks under their selected policy. All output forms
-precisely classify initializer advisories; assignment-bearing forms additionally
-classify the exact unused-assignment advisory. All sequence policies classify
+runtime wrappers to their effect models. Each output shell selects the static,
+argument, assigned or selected result policy. Main and local routines must
+discharge all emitted range, length, index, scalar overflow and nonzero-divisor
+checks. For a protected application, Main must also supply the proved
+`VC_CEILING_PRIORITY_PROTOCOL` witness when the caller analysis requires it.
+The package report covers the object and its operations as well as ordinary
+routines, including applicable termination and output initialization checks.
+[Protected report requirements](docs/protected-objects.md#acceptance-diagnostics-and-capacity)
+
+All output forms precisely classify initializer advisories. Assignment-bearing
+forms additionally classify the exact unused-assignment advisory. All sequence policies classify
 two exact statically known predicate advisories and four exact overwritten ghost-output
 messages for each of Put and Put_Line. Local subprograms also permit the exact
 unused-formal advisory, and unused-copy-back advisories name a declared procedure.
@@ -382,27 +392,29 @@ requires Python 3.11+ and native development libraries: libc development files
 on Linux, or Xcode Command Line Tools on macOS. On Debian/Ubuntu, the required
 native package is `libc6-dev`.
 
-For Linux validation and compiler invocations, use a **16 MiB process stack**
-on x86_64 and ARM64
-(`ulimit -S -s 16384` in the invoking shell,
-where its hard limit permits this). The [ARM64 boundary measurements](docs/evidence/scalar-procedures-20261115/regression-recovery/arm64-stack/README.md)
-show all three deeply parenthesized 4,096-byte regression inputs passing at that
-setting and failing at 8 MiB; two also fail at 12 MiB. The
-[named-array x86_64 observations](docs/evidence/named-array-parameters-410-20261121/stack/README.md)
-likewise find that source-limit counted, foreach and Range loops need the higher
-setting after metadata growth, with callable-body nests using more stack than
-the Main-body fixtures. The ARM64 observations describe the November 15 build;
-the named-array metadata and callable cases have been measured only on x86_64.
-These are measured configurations for specific
-inputs and builds; they do not establish a universal stack bound.
-The compiler does not raise the process limit automatically. Earlier Linux
-8 MiB observations below retain their exact build/platform scope.
+For Linux validation and compiler invocations on x86_64 and ARM64, use a
+**64 MiB process stack**. Run `ulimit -S -s 65536` in the invoking shell where
+its hard limit permits it. The compiler relies on the inherited limit.
+The setting comes from Linux x86_64 measurements of deeply nested statements
+and static Boolean expressions on specific inputs and builds. A universal stack
+bound remains unproved. [December stack evidence](docs/evidence/protected-objects-508-20261211/stack/README.md)
+
+The November 15 Linux ARM64 build passed three deeply parenthesized 4,096-byte
+regression inputs at 16 MiB. All three failed at 8 MiB and two also failed at
+12 MiB. [ARM64 boundary measurements](docs/evidence/scalar-procedures-20261115/regression-recovery/arm64-stack/README.md)
+
+After metadata growth in the November Linux x86_64 named-array build, the
+tested source-limit counted, foreach and Range loops exhausted 8 MiB and
+passed at 16 MiB. Callable bodies used more stack than the Main-body fixtures.
+[Named-array stack observations](docs/evidence/named-array-parameters-410-20261121/stack/README.md)
 
 Retained application audit data uses a 256 MiB library-level buffer, and the auditor reads that buffer
 without a report-sized stack copy. A streaming reader validates and omits only
-unaudited proof-tree metadata; original reports remain on disk. The
-[package capacity account](docs/bounded-library-packages-report-capacity.md)
-derives the per-report allocation; package and Main audits reuse that buffer.
+unaudited proof-tree metadata. Original reports remain on disk. The package and
+Main audits reuse the buffer.
+[Ordinary package capacity](docs/bounded-library-packages-report-capacity.md) ·
+[Protected package capacity](docs/protected-objects-report-capacity.md)
+
 The earlier
 2 MiB stack allocation produced
 `Storage_Error` with a 2 MiB stack even for the null and Hello World samples;
@@ -498,16 +510,21 @@ silver_executable=$(python3 scripts/dev.py paths --field executable)
 "$silver_executable" run samples/release_report.adb -- production
 ```
 
-`check` decides membership without invoking a prover. `compile` first admits the
-source, then creates a fresh private `.silver/<host>/program-XXXXXX/` workspace, proves
-its byte-identical `main.adb` snapshot and selected library sources, checks their
-proof reports, and builds those same snapshots. It prints the snapshot,
-proof-report, and executable paths.
-`run` additionally executes the resulting program. No annotations are inserted.
+`check` decides membership without invoking a prover. After admission, `compile`
+creates a fresh private `.silver/<host>/program-XXXXXX/` workspace with
+byte-identical snapshots of Main, the selected library sources and, for a
+package application, its specification and body. It proves those sources,
+checks the reports and builds the same snapshots without adding annotations.
+It prints the Main snapshot, proof report and executable paths. Package
+applications also print both package snapshot paths and the package report
+path. `run` then executes the program.
 
-Membership rejection currently prints `Rejected: source is outside the Silver
-catalogue.` without a source location or the particular rule that failed.
-This is a diagnostic limitation; the admission rules remain those in language.md.
+A rejected single source or oversized Main produces
+`Rejected: source is outside the Silver catalogue.` Rejection of the selected
+three-unit application produces
+`Rejected: application sources are outside the Silver catalogue.`
+Both return status 2 without identifying the source location or failed rule.
+See the [admission rules](language.md).
 
 The Image proof adapter creates separate `imagews-XXXXXX` scratch directories
 under the same host artifact root. Calls remove their own scratch after the

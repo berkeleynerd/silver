@@ -9,6 +9,12 @@ namespace Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Application
 open Compose Predicate Packages ApplicationPackages
 open Ordinary (OriginalBody Scope)
 
+private theorem procedure_not_action {file sources site id payload after}
+    (source : ProcedureCall.Original (file := file) sources site id payload after) :
+    site.catalog.role ≠ .protectedAction := by
+  cases source with
+  | statement trace => exact trace.header.not_protectedAction trace.originBound
+
 private theorem returned_frame {file} {s : BasicStatement.Site file} {after layout}
     (source : BasicStatement.Original s after) (context : ProcedureCallNative.Context s.sources s.procedure)
     (caller : ProcedureCallNative.CallerFrame s.procedure layout)
@@ -22,6 +28,11 @@ private theorem returned_frame {file} {s : BasicStatement.Site file} {after layo
     cases source with
     | basic step => exact step_hidden step readers declarations hidden
     | procedure call => exact procedure_hidden (site := s.procedure) (after := after) call context role declarations fields hidden
+  | protectedAction bound role declarations fields hidden =>
+    refine .protectedAction bound role declarations fields ?_
+    cases source with
+    | basic step => exact step_hidden step readers declarations hidden
+    | procedure call => exact False.elim (procedure_not_action call role)
 
 /-- A successful Application_Basic returns the actual Basic_Body scan. The
 new cursor retains the package's hidden ranges for the next physical statement. -/
@@ -63,6 +74,7 @@ private theorem move_position {site layout} (caller : ProcedureCallNative.Caller
   | main first role names earlier => exact .main first role names earlier
   | closed role => exact .closed role
   | packageBody bound role declarations fields hidden => exact .packageBody bound role declarations fields hidden
+  | protectedAction bound role declarations fields hidden => exact .protectedAction bound role declarations fields hidden
 
 /-- Changing only the physical cursor preserves the caller's source tables and
 the exact incoming ranges, including every hidden package slot. -/

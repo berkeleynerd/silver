@@ -394,3 +394,48 @@ lean_lib ImageFilesBodySource where
   roots := #[]
   globs := #[.one `Silver.ImageFilesBodySource]
   needs := #[imageFilesBodySource]
+
+input_file driverSource where
+  path := "../src/silver.adb"
+  text := false
+
+lean_lib DriverSource where
+  roots := #[]
+  globs := #[.one `Silver.DriverSource]
+  needs := #[driverSource]
+
+input_file assessmentSource where
+  path := "../src/silver_protected_report_evidence.ads"
+  text := false
+
+lean_lib AssessmentSource where
+  roots := #[]
+  globs := #[.one `Silver.AssessmentSource]
+  needs := #[assessmentSource]
+
+input_file applicationReportMetadataSource where
+  path := "../src/silver_application_report_metadata.ads"
+  text := false
+
+lean_lib ApplicationReportMetadataSource where
+  roots := #[]
+  globs := #[.one `Silver.ApplicationReportMetadataSource]
+  needs := #[applicationReportMetadataSource]
+
+input_file assessmentBodySource where
+  path := "../src/silver_protected_report_evidence.adb"
+  text := false
+
+lean_lib AssessmentBodySource where
+  roots := #[]
+  globs := #[.one `Silver.AssessmentBodySource]
+  needs := #[assessmentBodySource]
+
+input_file applicationReportMetadataBodySource where
+  path := "../src/silver_application_report_metadata.adb"
+  text := false
+
+lean_lib ApplicationReportMetadataBodySource where
+  roots := #[]
+  globs := #[.one `Silver.ApplicationReportMetadataBodySource]
+  needs := #[applicationReportMetadataBodySource]

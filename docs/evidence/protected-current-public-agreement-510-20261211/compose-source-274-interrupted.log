@@ -1,0 +1,8 @@
+Lean phase build started at 2026-12-12T05:44:48.423150+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=16384 build +Silver.ComposeContractSourceCandidate +Silver.AxiomAudit
+✔ [851/856] Built Silver.ComposeArrayDeclarationSource (790ms)
+✔ [855/866] Built Silver.NativeTypeSpanSourceParts (149s)
+✔ [862/866] Built Silver.ProcedureContextOperationsCandidate (234s)
+✔ [865/883] Built Silver.ComposeExpressionHeaderSourcePart (63s)
+
+Lean phase build interrupted after 754.884s: KeyboardInterrupt

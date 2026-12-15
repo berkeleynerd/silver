@@ -21,27 +21,36 @@ items whose owner authorization is recorded, or work the owner requests directly
 
 ## Models, effort and delegation
 
-This project policy travels with the repository; it does not depend on another
-agent having the lead's global instructions. Favor more intelligence when the
-task's uncertainty or consequences are unclear. Use the following starting
-points when available (mapping clarified by the owner on 2026-11-08).
-Use the more specific work category when roles overlap:
+Use the latest available version of each assigned model family. At the first
+assignment in a session and whenever availability changes, check the live
+catalog for the newest Astra and Sol separately. As of 2026-12-12 these are
+**GPT-6.3 Astra** (`gpt-6.3-astra`) and **GPT-6.2 Sol** (`gpt-6.2-sol`).
+If a newer version is available, use it for new assignments and refresh these
+IDs, the [launch guidance](docs/agent-workflow.md) and affected host profiles.
+Keep historical model reports intact. Explicit owner choices take precedence.
+
+Select both the model and effort for each assignment. Use the most specific
+row that applies and favor more intelligence when the consequences are unclear.
 
 | Work | Model | Effort |
 | --- | --- | --- |
-| Lead or unclassified work; uncertain research, architecture, capacity, soundness or consequential judgment | GPT-6 Astra | Extra High |
-| New proof or contract design, source correspondence, uncertain proof diagnosis, proof-memory strategy or cross-system proof integration | GPT-6 Astra | Max |
-| Independent review of a critical proof, contract or source-correspondence argument | GPT-6 Astra | Max |
-| Independent review of another high-consequence change | GPT-6 Astra | Extra High |
-| Substantial implementation, debugging or proof with an established approach | GPT-6.1 Sol | Extra High |
-| Directly checkable extraction, inventory or transformation | GPT-6.1 Sol | Extra High |
-| Routine implementation, documentation, monitoring, evidence collection/scripts or coordination | GPT-6.1 Sol | High |
+| Lead, unclassified work, uncertain research, architecture, capacity, soundness or consequential judgment | Astra | Extra High |
+| New proof or contract design, source correspondence, uncertain proof diagnosis, proof-memory strategy or cross-system proof integration | Astra | Max |
+| Independent review of a critical proof, contract or source-correspondence argument | Astra | Max |
+| Independent review of another high-consequence change | Astra | Extra High |
+| Substantial implementation, debugging or proof with an established approach | Sol | Extra High |
+| Directly checkable extraction, inventory or transformation | Sol | Extra High |
+| Routine implementation, documentation, monitoring, evidence collection/scripts or coordination | Sol | High |
 
-Use Sol in place of Luna. When proof implementation leaves an established
-approach, use Astra Max for the unresolved design or diagnosis. Repeated
-unsuccessful repairs, unclear solver/model behavior, or unresolved integration
-or memory strategy call for reassessment before another expensive complete run;
-do not wait for the runner's recurring-failure threshold. Record the question
+Inherit a parent's settings only when they match the assignment. Where a
+full-history fork cannot override them, start a fresh subthread with the
+selected model, effort and bounded brief. Use Sol in place of Luna.
+
+When proof implementation requires a new approach, use Astra Max for the
+unresolved design or diagnosis. Repeated unsuccessful repairs, unclear solver
+or model behavior, or unresolved integration or memory strategy call for
+reassessment before another expensive complete run. Do not wait for the
+runner's recurring-failure threshold. Record the question
 and next focused check in the existing task record. Return to established
 implementation or routine settings when the remaining work fits those categories.
 

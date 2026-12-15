@@ -74,6 +74,36 @@ private theorem loop_agrees (text : Text) (catalog : Visibility.Catalog) (callee
           · change (loopStep text catalog callee first last reference n s).after ≤ _
             rw [cursor]; exact span.2.2.2
 
+/-- The argument traversal depends only on the payload suffix of its actual
+opening. This applies to ordinary and protected heads alike, including every
+failed selector, argument and delimiter. -/
+theorem arguments_suffix (text : Text) (catalog : Visibility.Catalog) (callee : Callee)
+    (g : InputGrammar text.bytes ReadExpression) (effects : ReadEffects.Context)
+    {read reference : FunctionBindings.Formal → Nat → NativeInput.Result} {p nameAfter opening}
+    (source : ∀ f q, q ≤ text.bytes.length + 1 → reference f q = NativeInput.projected effects (g.read f q))
+    (same : ∀ f q, p < q → q ≤ text.bytes.length + 1 → read f q = reference f q)
+    (selected : OpeningAt text.bytes catalog callee p nameAfter opening)
+    (name : p < nameAfter) (bounded : nameAfter ≤ text.bytes.length + 1) :
+    arguments text catalog callee read nameAfter opening = arguments text catalog callee reference nameAfter opening := by
+  cases opening with
+  | bare => rfl
+  | inputs start first count =>
+    have limits := selected.bounds bounded
+    have begun : p < start := Nat.lt_trans name limits.1
+    let last := first + count - 1
+    by_cases single : count = 1
+    · simp only [arguments, ite_eq_left single, oneInput]
+      rw [step_agrees text catalog callee same last last start last false noFormals true begun limits.2.1
+        ⟨Nat.le_refl _, Nat.le_refl _⟩]
+    · simp only [arguments, ite_eq_right single]
+      apply loop_agrees text catalog callee g effects same source first last
+      · intro n mem
+        obtain ⟨i, limit, eq⟩ := List.mem_range'.mp mem
+        simp only [Nat.one_mul] at eq
+        dsimp [last]; omega
+      · exact begun
+      · exact limits.2.1
+
 /-- The implementation reads each actual strictly after the call's position.
 A failing selector, delimiter or argument contributes no future dependency. -/
 theorem input_suffix {file : OriginalFile} (ctx : Predicate.ParseContext) (catalog : Visibility.Catalog)
@@ -91,23 +121,6 @@ theorem input_suffix {file : OriginalFile} (ctx : Predicate.ParseContext) (catal
     have selected := (readHeader_iff bounded).mp chosen
     have name := head_bounds bounded selected.head
     apply congrArg (returned catalog watch head.callee kind)
-    cases opened : head.opening with
-    | bare => rfl
-    | inputs start first count =>
-      have actual : OpeningAt file.text.bytes catalog head.callee p head.nameAfter (.inputs start first count) := opened ▸ selected.opening
-      have limits := actual.bounds name.2
-      have begun : p < start := Nat.lt_trans name.1 limits.1
-      let last := first + count - 1
-      by_cases single : count = 1
-      · simp only [arguments, ite_eq_left single, oneInput]
-        rw [step_agrees file.text catalog head.callee same last last start last false noFormals true begun limits.2.1 ⟨Nat.le_refl _, Nat.le_refl _⟩]
-      · simp only [arguments, ite_eq_right single]
-        apply loop_agrees file.text catalog head.callee g ⟨ctx, catalog, watch⟩ same source first last
-        · intro n mem
-          obtain ⟨i, limit, eq⟩ := List.mem_range'.mp mem
-          simp only [Nat.one_mul] at eq
-          dsimp [last]; omega
-        · exact begun
-        · exact limits.2.1
+    exact arguments_suffix file.text catalog head.callee g ⟨ctx, catalog, watch⟩ source same selected.opening name.1 name.2
 
 end Silver.ScalarFunctions.Occurrence.Mixed.UserCall

@@ -5,6 +5,12 @@ public import Silver.ApplicationUnitsBodySource
 public import Silver.PackageBindingsSpecSource
 public import Silver.PackageBindingsBodySource
 
+public import Silver.DriverSource
+public import Silver.AssessmentSource
+public import Silver.ApplicationReportMetadataSource
+public import Silver.AssessmentBodySource
+public import Silver.ApplicationReportMetadataBodySource
+
 public import Silver.ImageFilesSpecSource
 public import Silver.ImageFilesBodySource
 public import Silver.LengthIntervalsSpecSource

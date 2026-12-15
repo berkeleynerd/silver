@@ -93,6 +93,14 @@ theorem bodyLocals_input_count (calls : CompletionCalls) (locals : Locals) :
   reduce_body_locals
   rfl
 
+/-- Equality of the complete dispatched input, including every frame callee,
+without a restriction on the frame or on `bodyFor`'s result. -/
+theorem bodyLocals_input (calls : CompletionCalls) (locals : Locals) :
+    dispatchInput (bodyLocals calls locals) =
+      completionInput calls (locals .routine "item") (initialization locals) := by
+  unfold dispatchInput
+  reduce_body_locals
+
 theorem bodyLocals_dispatched (calls : CompletionCalls) (locals : Locals) :
     dispatched calls (bodyLocals calls locals) =
       completionDispatch calls (locals .source "text") (locals .metadata "info") (locals .routine "item")

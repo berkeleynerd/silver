@@ -1,5 +1,6 @@
 module
 
+public import Silver.PackageBindingsCompletionFacts
 public import Silver.ScalarInitializerPhysicalHeaderWalk
 public import Silver.ScalarInitializerPhysicalBodySite
 public import Silver.ScalarInitializerPackedReaderDeclarations
@@ -20,7 +21,7 @@ theorem Program.Reading.physicalHeaders {imports reader sources represented ambi
     {p : Program imports reader sources represented ambient answer} (reading : p.Reading) (r : PackedReaders) :
     SelectedHeaderCalls r.physical.toPhysicalWorkers reading.main.declarations.path := by
   let info := p.packageResult.info
-  have full : info.completed = info.routines.length := (of_decide_eq_true (Bool.and_eq_true_iff.mp p.complete).2).2
+  have full : info.completed = info.routines.length := PackageBindings.completeMetadata_count p.complete
   have valid := ApplicationPackageDeclarations.specification_prefix_valid sources p.valid .mainBody
   have libraryTyped := p.packedCataloguesTyped.1
   have writes := (public_function_writes p).1
@@ -51,9 +52,9 @@ theorem Program.Reading.bodyEntryReaders {imports reader sources represented amb
   let ctx := Adapter.contextOf start
   let catalog := mainCatalog start.state info
   let entries := CatalogDeclarations.packageRows (ApplicationPackageCalls.completedEnvironment info)
-  have full : info.completed = info.routines.length := (of_decide_eq_true (Bool.and_eq_true_iff.mp p.complete).2).2
+  have full : info.completed = info.routines.length := PackageBindings.completeMetadata_count p.complete
   have libraryTyped := p.packedCataloguesTyped.1
-  have earlier := ApplicationPackageMain.metadata_states_before_main (Bool.and_eq_true_iff.mp p.complete).1
+  have earlier := ApplicationPackageMain.metadata_states_before_main (PackageBindings.completeMetadata_valid p.complete)
   rw [p.history.final_units] at earlier
   have began := reading.main.declarations.replay [] (reading.main.initialFit [])
   have framed : StatementFrame file start info := began.statementFrame libraryTyped earlier read.control.assignedInFunctions false

@@ -1,0 +1,82 @@
+{
+  "run_id": "20261212T012041-510584563d73",
+  "task": "#510",
+  "kind": "lean",
+  "scope": [
+    "Silver.ProtectedPhysicalCompletion"
+  ],
+  "state": "failure",
+  "active": false,
+  "workers": 1,
+  "directory": "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261212T012041-510584563d73",
+  "fingerprint": "b7f315dd8231aa4fa36a169b83df551bf1a4dbb769afad07701e5f4faee9c00e",
+  "command": [
+    "/usr/bin/python3",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-unit-model-check-510/scripts/check_lean.py",
+    "--task",
+    "#510",
+    "--target",
+    "Silver.ProtectedPhysicalCompletion",
+    "--workers",
+    "1",
+    "--threads",
+    "1",
+    "--memory-mb",
+    "8192",
+    "--resource-reason",
+    "host's eight-CPU allocation; assigned complete physical completion lane"
+  ],
+  "reason": "",
+  "worktree": "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-unit-model-check-510",
+  "resources": [
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-unit-model-check-510/.silver/linux-x86_64/proof",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-unit-model-check-510/.silver/linux-x86_64/lean-focused.log",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-unit-model-check-510/.silver/linux-x86_64/lean-focused-evidence.json"
+  ],
+  "started_at": "2026-12-12T01:20:51.063682+00:00",
+  "finished_at": "2026-12-12T01:23:45.706544+00:00",
+  "duration_seconds": 174.591647458,
+  "returncode": 1,
+  "error": null,
+  "failure_keys": [
+    "lean:build:Silver/ProtectedPhysicalCompletion.lean:589:13:failed to infer `have` declaration type",
+    "lean:build:Silver/ProtectedPhysicalCompletion.lean:589:21:don't know how to synthesize implicit argument `cells`",
+    "lean:build:Silver/ProtectedPhysicalCompletion.lean:589:21:don't know how to synthesize implicit argument `length`",
+    "lean:build:Silver/ProtectedPhysicalCompletion.lean:589:21:don't know how to synthesize implicit argument `reader`"
+  ],
+  "evidence": [
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-unit-model-check-510/.silver/linux-x86_64/lean-focused.log",
+    "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-unit-model-check-510/.silver/linux-x86_64/lean-focused-evidence.json",
+    "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261212T012041-510584563d73/previous-evidence/lean-focused.log",
+    "/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261212T012041-510584563d73/previous-evidence/lean-focused-evidence.json"
+  ],
+  "retained_report_count": 1,
+  "allocation": {
+    "memory_mb": {
+      "actual": 8192,
+      "automatic": null,
+      "requested": 8192
+    },
+    "threads": {
+      "actual": 1,
+      "automatic": 1,
+      "requested": 1
+    },
+    "workers": {
+      "actual": 1,
+      "automatic": 1,
+      "requested": 1
+    }
+  },
+  "resource_reductions": [],
+  "resource_reason": "host's eight-CPU allocation; assigned complete physical completion lane",
+  "effective_reserved_workers": 1,
+  "cpu_affinity": [
+    7
+  ],
+  "effective_cpu_affinity": [
+    7
+  ],
+  "cpu_limit_reason": "host's eight-CPU allocation",
+  "effective_resource_reason": "host's eight-CPU allocation; assigned complete physical completion lane"
+}

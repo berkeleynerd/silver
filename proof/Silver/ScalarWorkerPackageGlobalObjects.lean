@@ -1,7 +1,7 @@
 module
 
 public import Silver.ScalarWorkerPackageGlobalOperands
-public import Silver.ScalarWorkerPackageCompletion
+public import Silver.ScalarWorkerPackageGlobalReader
 
 @[expose] public section
 noncomputable section
@@ -12,63 +12,13 @@ open ApplicationPackageDeclarations ApplicationPackageNames PackageObjectNative
 open ApplicationPackageObjectRows
 open ArrayBindings.InitializerCells
 
-abbrev BooleanReader := Source → ParserState → Nat → Nat → Nat → Nat
-
-/-- Local slots belong to the selected workers as well. The nonlocal call
-uses its explicit mask and the independent no-functions condition wrapper. -/
-def calls (w : PhysicalWorkers) (reader : BooleanElaboration.Native.Reader)
-    (backing : PackageCompletion.ObjectStorage) (flag : BooleanReader) : PackageObjectNative.Calls :=
-  {PackageCompletion.objectCalls w reader backing with
-    base := {(PackageCompletion.objectCalls w reader backing).base with
-      scalar := fun text p names first after => (integer w text p names first after).toResult
-      booleanInitializer := flag}}
-
-def flag (w : PhysicalWorkers) (backing : PackageCompletion.ObjectStorage) : BooleanReader :=
-  fun text state pos first after => (condition w text state (backing state).val pos first after).value.after
-
-/-- The nonlocal Package_Object_At arm calls Boolean_Initializer with the
-explicit No_Functions catalogue and consumes exactly its After field. The
-physical initializer's remaining result fields, including all observations,
-are deliberately discarded by this native caller. No empty-read assumption
-is needed; the prior object read set is preserved for every returned value. -/
-theorem booleanValue_full_initializer (w : PhysicalWorkers)
-    (reader : BooleanElaboration.Native.Reader) (backing : PackageCompletion.ObjectStorage)
-    (s : PackageObjectNative.Frame) (nonlocal : s.localObject = false) :
-    PackageObjectNative.booleanValue (calls w reader backing (flag w backing)) s =
-      ((condition w s.text s.result.object.frame (backing s.result.object.frame).val
-        s.result.object.initFirst s.first s.last).value.after, s.result.reads) := by
-  simp only [PackageObjectNative.booleanValue, nonlocal, Bool.false_eq_true, ↓reduceIte]
-  rfl
-
-def originalFlag (file : OriginalFile) (cells : Storage) : BooleanReader :=
-  fun text state pos first after =>
-    (CatalogOperands.condition file text (initializationContext state first after) pos
-      (booleanDeclarationFacts state) cells PackageNoCalls.noFunctions).1.after
-
-def read (w : PhysicalWorkers) (reader : BooleanElaboration.Native.Reader) (backing : PackageCompletion.ObjectStorage)
-    (flag : BooleanReader) (text : Source) (frame : ParserState) (info : PackageBindings.Metadata) :
-    PackageObjectNative.Result :=
-  run (calls w reader backing flag) text frame info false PackageNoCalls.noFunctions
-
-def modelBase (reader : BooleanElaboration.Native.Reader) (flag : BooleanReader) : ObjectCalls :=
-  {modelObjectCalls reader with booleanInitializer := flag}
-
-/-- The terminating semicolon bounds every global Object result even if a
-raw input frame or an intermediate reader fails its caller's precondition. -/
-theorem read_bound (w : PhysicalWorkers) (reader : BooleanElaboration.Native.Reader)
-    (storage : PackageCompletion.ObjectStorage) (admit : BooleanReader)
-    (text : Source) (state : ParserState) (info : PackageBindings.Metadata) :
-    (read w reader storage admit text state info).object.frame.position ≤ text.length + 1 :=
-  PackageCompletion.object_cursor (calls := calls w reader storage admit) rfl
-    text state info false PackageNoCalls.noFunctions
-
 private def values (c : ObjectCalls) (text : Source) (original : ParserState)
     (first last constant : Nat) (seed : ObjectResult) (range : ScalarConstraintResult) : ObjectResult :=
   if decide (seed.mark.kind = .integer) then objectScalar c text original first last constant false seed range
   else objectBoolean c text original first last constant false seed
 
 attribute [local irreducible] skipAt nameAfter fixedAfter packageTypeAt scalarConstraintAt
-  packageNameFresh newNameAllowed PackageBindings.validName hideName ScalarExpression.read
+  scopedNameFresh newNameAllowed PackageBindings.validName hideName ScalarExpression.read
 
 /-- The global Boolean branch uses the condition cursor only if the
 independent static reader agrees and the terminating semicolon advances. -/
@@ -151,7 +101,25 @@ private theorem initialized (lib : PhysicalLibrary) (reader : BooleanElaboration
     exact value_eq lib reader storage actual model size original first last constant value range frame span window.2
       (same start window.1 window.2)
 
-private theorem typed (lib : PhysicalLibrary) (reader : BooleanElaboration.Native.Reader)
+/-- Both nonlocal name branches read the type after a colon and optional
+constant marker. The later component check may still reject a constant. -/
+theorem nonlocal_type_window {text : Source} {last : Nat} (present : fixedAfter text last ":" false ≠ 0) :
+    let colon := fixedAfter text last ":" false
+    let constant := fixedAfter text colon "constant" true
+    let pos := if decide (constant = 0) then colon else constant
+    last ≤ pos ∧ pos ≤ text.length + 1 := by
+  have colonWindow := fixed_window (by decide) present
+  dsimp only
+  split
+  · exact ⟨Nat.le_of_lt colonWindow.1, colonWindow.2⟩
+  · rename_i hasConstant
+    have wordWindow := fixed_window (text := text) (spelling := "constant") (word := true) (by decide)
+      (show fixedAfter text (fixedAfter text last ":" false) "constant" true ≠ 0 by simpa using hasConstant)
+    exact ⟨Nat.le_of_lt (Nat.lt_trans colonWindow.1 wordWindow.1), wordWindow.2⟩
+
+/-- The common nonlocal suffix reads the actual constraint, then the
+selected Integer or Boolean initializer, on the frame chosen at name entry. -/
+theorem typed_object (lib : PhysicalLibrary) (reader : BooleanElaboration.Native.Reader)
     (storage : PackageCompletion.ObjectStorage) (actual model : BooleanReader)
     {text : Source} (size : ValidText text) (original : ParserState) (info : PackageBindings.Metadata)
     (first last colon constant : Nat) (seed : ObjectResult)
@@ -231,18 +199,9 @@ theorem read_equal (lib : PhysicalLibrary) (reader : BooleanElaboration.Native.R
         Bool.of_not_eq_false (fun missing => good (by simp [missing]))
       have span := (ApplicationPackageNames.Native.validName_domain ok).2
       have skipped := skipAt_advances text state.position frame.cursor (Nat.ne_of_gt span.1)
-      have colonWindow := fixed_window (text := text) (spelling := ":") (word := false) (by decide)
+      have order := nonlocal_type_window (text := text) (last := last)
         (show colon ≠ 0 from fun missing => good (by simp [missing]))
-      have order : let pos := if decide (constant = 0) then colon else constant
-          last ≤ pos ∧ pos ≤ text.length + 1 := by
-        dsimp only
-        split
-        · exact ⟨Nat.le_of_lt colonWindow.1, colonWindow.2⟩
-        · rename_i hasConstant
-          have wordWindow := fixed_window (text := text) (spelling := "constant") (word := true) (by decide)
-            (show constant ≠ 0 by simpa using hasConstant)
-          exact ⟨Nat.le_of_lt (Nat.lt_trans colonWindow.1 wordWindow.1), wordWindow.2⟩
-      exact typed lib reader storage actual model size state info first last colon constant seed (frame.hidden_name flags) span
+      exact typed_object lib reader storage actual model size state info first last colon constant seed (frame.hidden_name flags) span
         order (same _ _ span skipped (Bool.and_eq_true_iff.mp allowed).1 (Bool.and_eq_true_iff.mp allowed).2)
     · rfl
 

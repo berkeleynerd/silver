@@ -10,10 +10,10 @@ open ApplicationNative
 set_option maxRecDepth 10000
 set_option maxHeartbeats 2000000
 
-private theorem finalGuard (a b c d e : Bool) (yes no : AnalysisResult) :
-    (if ((!a || !b || !c || !d || !e) = true) then no else yes) =
-      (if ((a && b && c && d && e) = true) then yes else no) := by
-  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> rfl
+private theorem finalGuard (a b missingMain c d e : Bool) (yes no : AnalysisResult) :
+    (if ((!a || !b || missingMain || !c || !d || !e) = true) then no else yes) =
+      (if ((a && b && !missingMain && c && d && e) = true) then yes else no) := by
+  cases a <;> cases b <;> cases missingMain <;> cases c <;> cases d <;> cases e <;> rfl
 
 private theorem guardSwap (test : Bool) (yes no : AnalysisResult) :
     (if ((!test) = true) then no else yes) = (if test = true then yes else no) := by

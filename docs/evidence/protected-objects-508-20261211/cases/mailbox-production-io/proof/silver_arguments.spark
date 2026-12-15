@@ -1,0 +1,1316 @@
+{
+  "assumptions": [
+    {
+      "assumptions": [
+        {
+          "arg": 1,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 4,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 6,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 7,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 1,
+          "predicate": "CLAIM_AORTE"
+        },
+        {
+          "arg": 4,
+          "predicate": "CLAIM_AORTE"
+        },
+        {
+          "arg": 6,
+          "predicate": "CLAIM_AORTE"
+        },
+        {
+          "arg": 7,
+          "predicate": "CLAIM_AORTE"
+        }
+      ],
+      "claim": {
+        "arg": 2,
+        "predicate": "CLAIM_POST"
+      }
+    },
+    {
+      "assumptions": [
+        {
+          "arg": 1,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 4,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 6,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 7,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 1,
+          "predicate": "CLAIM_AORTE"
+        },
+        {
+          "arg": 4,
+          "predicate": "CLAIM_AORTE"
+        },
+        {
+          "arg": 6,
+          "predicate": "CLAIM_AORTE"
+        },
+        {
+          "arg": 7,
+          "predicate": "CLAIM_AORTE"
+        }
+      ],
+      "claim": {
+        "arg": 2,
+        "predicate": "CLAIM_AORTE"
+      }
+    },
+    {
+      "assumptions": [
+        {
+          "arg": 8,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 8,
+          "predicate": "CLAIM_AORTE"
+        }
+      ],
+      "claim": {
+        "arg": 3,
+        "predicate": "CLAIM_AORTE"
+      }
+    },
+    {
+      "assumptions": [
+        {
+          "arg": 4,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 6,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 7,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 4,
+          "predicate": "CLAIM_AORTE"
+        },
+        {
+          "arg": 6,
+          "predicate": "CLAIM_AORTE"
+        },
+        {
+          "arg": 7,
+          "predicate": "CLAIM_AORTE"
+        }
+      ],
+      "claim": {
+        "arg": 1,
+        "predicate": "CLAIM_AORTE"
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 4,
+        "predicate": "CLAIM_AORTE"
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 5,
+        "predicate": "CLAIM_AORTE"
+      }
+    }
+  ],
+  "entities": {
+    " 1": {
+      "name": "Silver_Arguments.Input_Is_Valid",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_arguments.ads",
+          "line": 9
+        }
+      ]
+    },
+    " 2": {
+      "name": "Silver_Arguments.First_Or_Default",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_arguments.ads",
+          "line": 13
+        }
+      ]
+    },
+    " 3": {
+      "name": "Silver_Arguments.Reject",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_arguments.ads",
+          "line": 21
+        }
+      ]
+    },
+    " 4": {
+      "name": "Silver_Arguments.Is_Message",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_arguments.adb",
+          "line": 5
+        }
+      ]
+    },
+    " 5": {
+      "name": "Silver_Arguments",
+      "sloc": [
+        {
+          "column": 9,
+          "file": "silver_arguments.ads",
+          "line": 4
+        }
+      ]
+    },
+    " 6": {
+      "name": "Silver_Runtime.Argument",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_runtime.ads",
+          "line": 15
+        }
+      ]
+    },
+    " 7": {
+      "name": "Silver_Runtime.Argument_Count",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_runtime.ads",
+          "line": 10
+        }
+      ]
+    },
+    " 8": {
+      "name": "Silver_Output_Libc.Set_Exit_Status",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_output_libc.ads",
+          "line": 22
+        }
+      ]
+    }
+  },
+  "flow": [
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "silver_arguments.ads",
+      "how_proved": "flow",
+      "line": 9,
+      "message": {
+        "text": "implicit aspect Always_Terminates on \"Input_Is_Valid\" has been proved, subprogram will terminate"
+      },
+      "msg_id": 0,
+      "rule": "SUBPROGRAM_TERMINATION",
+      "severity": "info",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 48,
+      "entity": 1,
+      "file": "silver_arguments.ads",
+      "how_proved": "flow",
+      "line": 9,
+      "message": {
+        "text": "data dependencies proved"
+      },
+      "msg_id": 1,
+      "rule": "GLOBAL_WRONG",
+      "severity": "info",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 2,
+      "file": "silver_arguments.ads",
+      "how_proved": "flow",
+      "line": 13,
+      "message": {
+        "text": "implicit aspect Always_Terminates on \"First_Or_Default\" has been proved, subprogram will terminate"
+      },
+      "msg_id": 2,
+      "rule": "SUBPROGRAM_TERMINATION",
+      "severity": "info",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 11,
+      "entity": 2,
+      "file": "silver_arguments.ads",
+      "how_proved": "flow",
+      "line": 14,
+      "message": {
+        "text": "data dependencies proved"
+      },
+      "msg_id": 3,
+      "rule": "GLOBAL_WRONG",
+      "severity": "info",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 14,
+      "entity": 3,
+      "file": "silver_arguments.ads",
+      "how_proved": "flow",
+      "line": 21,
+      "message": {
+        "text": "aspect Always_Terminates on \"Reject\" has been proved, subprogram will terminate"
+      },
+      "msg_id": 4,
+      "rule": "SUBPROGRAM_TERMINATION",
+      "severity": "info",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 11,
+      "entity": 3,
+      "file": "silver_arguments.ads",
+      "how_proved": "flow",
+      "line": 22,
+      "message": {
+        "text": "data dependencies proved"
+      },
+      "msg_id": 5,
+      "rule": "GLOBAL_WRONG",
+      "severity": "info",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 4,
+      "file": "silver_arguments.adb",
+      "how_proved": "flow",
+      "line": 5,
+      "message": {
+        "text": "implicit aspect Always_Terminates on \"Is_Message\" has been proved, subprogram will terminate"
+      },
+      "msg_id": 6,
+      "rule": "SUBPROGRAM_TERMINATION",
+      "severity": "info",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ],
+  "pragma_assume": [
+  ],
+  "progress": "PROGRESS_PROOF",
+  "proof": [
+    {
+      "check_col": 43,
+      "check_file": "silver_arguments.adb",
+      "check_line": 14,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.18710000000000E-02
+            },
+            "Z3": {
+              "result": "High failure (signaled)",
+              "steps": 1,
+              "time": 1.00000000000000E-06
+            },
+            "altergo": {
+              "result": "High failure (signaled)",
+              "steps": 1,
+              "time": 3.77000000000000E-03
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 43,
+      "entity": 1,
+      "file": "silver_arguments.adb",
+      "how_proved": "prover",
+      "line": 14,
+      "message": {
+        "text": "precondition proved"
+      },
+      "msg_id": 7,
+      "rule": "VC_PRECONDITION",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 1,
+          "max_steps": 1,
+          "max_time": 1.18709998205304E-02
+        }
+      },
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_col": 20,
+      "check_file": "silver_arguments.adb",
+      "check_line": 26,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.67170000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.00000000000000E-06
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 9,
+              "time": 1.40650000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 2.27730000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 4.10700000000000E-03
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 4,
+              "time": 1.72410000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 20,
+      "entity": 2,
+      "file": "silver_arguments.adb",
+      "how_proved": "prover",
+      "line": 26,
+      "message": {
+        "text": "range check proved"
+      },
+      "msg_id": 8,
+      "rule": "VC_RANGE_CHECK",
+      "severity": "info",
+      "stats": {
+        "Z3": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 4.10699984058738E-03
+        }
+      },
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_col": 49,
+      "check_file": "silver_arguments.adb",
+      "check_line": 26,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 8.73800000000000E-03
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 8.84600000000000E-03
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 8,
+              "time": 1.58690000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.71180000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 7.52800000000000E-03
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 34,
+              "time": 1.46500000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 49,
+      "entity": 2,
+      "file": "silver_arguments.adb",
+      "how_proved": "prover",
+      "line": 26,
+      "message": {
+        "text": "range check proved"
+      },
+      "msg_id": 9,
+      "rule": "VC_RANGE_CHECK",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 1,
+          "max_steps": 1,
+          "max_time": 8.73799994587898E-03
+        },
+        "Z3": {
+          "count": 1,
+          "max_steps": 1,
+          "max_time": 7.52800004556775E-03
+        }
+      },
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_col": 61,
+      "check_file": "silver_arguments.adb",
+      "check_line": 26,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.45790000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 7.78300000000000E-03
+            },
+            "altergo": {
+              "result": "High failure (signaled)",
+              "steps": 1,
+              "time": 7.71500000000000E-03
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.89100000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.00000000000000E-06
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 24,
+              "time": 1.65340000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.56360000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 3.42200000000000E-03
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 26,
+              "time": 1.75280000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 61,
+      "entity": 2,
+      "file": "silver_arguments.adb",
+      "how_proved": "prover",
+      "line": 26,
+      "message": {
+        "text": "length check proved"
+      },
+      "msg_id": 10,
+      "rule": "VC_LENGTH_CHECK",
+      "severity": "info",
+      "stats": {
+        "Z3": {
+          "count": 3,
+          "max_steps": 1,
+          "max_time": 7.78299989178777E-03
+        }
+      },
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_col": 23,
+      "check_file": "silver_arguments.adb",
+      "check_line": 33,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.47990000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 4.61500000000000E-03
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 20,
+              "time": 1.21670000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.26850000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.00000000000000E-06
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 9,
+              "time": 1.95840000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 23,
+      "entity": 2,
+      "file": "silver_arguments.adb",
+      "how_proved": "prover",
+      "line": 33,
+      "message": {
+        "text": "range check proved"
+      },
+      "msg_id": 11,
+      "rule": "VC_RANGE_CHECK",
+      "severity": "info",
+      "stats": {
+        "Z3": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 4.61499998345971E-03
+        }
+      },
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_col": 49,
+      "check_file": "silver_arguments.adb",
+      "check_line": 33,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.18760000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 4.91800000000000E-03
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 18,
+              "time": 9.29800000000000E-03
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.49520000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 3.65100000000000E-03
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 67,
+              "time": 2.06690000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 49,
+      "entity": 2,
+      "file": "silver_arguments.adb",
+      "how_proved": "prover",
+      "line": 33,
+      "message": {
+        "text": "range check proved"
+      },
+      "msg_id": 12,
+      "rule": "VC_RANGE_CHECK",
+      "severity": "info",
+      "stats": {
+        "Z3": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 4.91800019517541E-03
+        }
+      },
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_col": 61,
+      "check_file": "silver_arguments.adb",
+      "check_line": 33,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.56180000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 7.91100000000000E-03
+            },
+            "altergo": {
+              "result": "High failure (signaled)",
+              "steps": 1,
+              "time": 7.62100000000000E-03
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.41550000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.00000000000000E-06
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 50,
+              "time": 1.76440000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.60590000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 5.36700000000000E-03
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 51,
+              "time": 2.02610000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 61,
+      "entity": 2,
+      "file": "silver_arguments.adb",
+      "how_proved": "prover",
+      "line": 33,
+      "message": {
+        "text": "length check proved"
+      },
+      "msg_id": 13,
+      "rule": "VC_LENGTH_CHECK",
+      "severity": "info",
+      "stats": {
+        "Z3": {
+          "count": 3,
+          "max_steps": 1,
+          "max_time": 7.91100040078163E-03
+        }
+      },
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_col": 53,
+      "check_file": "silver_arguments.adb",
+      "check_line": 30,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.72920000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.00000000000000E-06
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 13,
+              "time": 1.20070000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 53,
+      "entity": 2,
+      "file": "silver_arguments.adb",
+      "how_proved": "prover",
+      "line": 30,
+      "message": {
+        "text": "precondition proved"
+      },
+      "msg_id": 14,
+      "rule": "VC_PRECONDITION",
+      "severity": "info",
+      "stats": {
+        "Z3": {
+          "count": 1,
+          "max_steps": 1,
+          "max_time": 9.99999997475243E-07
+        }
+      },
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_col": 45,
+      "check_file": "silver_arguments.ads",
+      "check_line": 16,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 3.70840000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.26420000000000E-02
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 397,
+              "time": 2.91960000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 2.00330000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 5.15700000000000E-03
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 34,
+              "time": 2.53080000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 45,
+      "entity": 2,
+      "file": "silver_arguments.ads",
+      "how_proved": "prover",
+      "line": 16,
+      "message": {
+        "text": "range check proved"
+      },
+      "msg_id": 15,
+      "rule": "VC_RANGE_CHECK",
+      "severity": "info",
+      "stats": {
+        "Z3": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 1.26419998705387E-02
+        }
+      },
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_col": 19,
+      "check_file": "silver_arguments.ads",
+      "check_line": 15,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "High failure (signaled)",
+              "steps": 1,
+              "time": 2.42920000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 8.49300000000000E-03
+            },
+            "altergo": {
+              "result": "High failure (signaled)",
+              "steps": 1,
+              "time": 1.00000000000000E-06
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "High failure (signaled)",
+              "steps": 1,
+              "time": 2.31470000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.58590000000000E-02
+            },
+            "altergo": {
+              "result": "High failure (signaled)",
+              "steps": 1,
+              "time": 7.02600000000000E-03
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 2.67920000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 3.33700000000000E-03
+            },
+            "altergo": {
+              "result": "High failure (signaled)",
+              "steps": 1,
+              "time": 1.34060000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 3.71840000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.47870000000000E-02
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 384,
+              "time": 3.22040000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 3.09540000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.25520000000000E-02
+            },
+            "altergo": {
+              "result": "Valid",
+              "steps": 379,
+              "time": 3.89960000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 19,
+      "entity": 2,
+      "file": "silver_arguments.ads",
+      "how_proved": "prover",
+      "line": 15,
+      "message": {
+        "text": "postcondition proved"
+      },
+      "msg_id": 16,
+      "rule": "VC_POSTCONDITION",
+      "severity": "info",
+      "stats": {
+        "Z3": {
+          "count": 5,
+          "max_steps": 1,
+          "max_time": 1.58590003848076E-02
+        }
+      },
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_col": 11,
+      "check_file": "silver_arguments.adb",
+      "check_line": 6,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.34320000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 4.06800000000000E-03
+            },
+            "altergo": {
+              "result": "High failure (signaled)",
+              "steps": 1,
+              "time": 1.19570000000000E-02
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.54150000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.00000000000000E-06
+            },
+            "altergo": {
+              "result": "High failure (signaled)",
+              "steps": 1,
+              "time": 1.00000000000000E-06
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 11,
+      "entity": 4,
+      "file": "silver_arguments.adb",
+      "how_proved": "prover",
+      "line": 6,
+      "message": {
+        "text": "range check proved"
+      },
+      "msg_id": 17,
+      "rule": "VC_RANGE_CHECK",
+      "severity": "info",
+      "stats": {
+        "Z3": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 4.06799977645278E-03
+        }
+      },
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ],
+  "skip_flow_proof": [
+  ],
+  "skip_proof": [
+  ],
+  "spark": {
+    " 1": "all",
+    " 2": "all",
+    " 3": "all",
+    " 4": "all",
+    " 5": "all"
+  },
+  "stop_reason": "STOP_REASON_NONE",
+  "timings": {
+    " 1": {
+      "gnat2why.vc_generation": 2.34199990518391E-03,
+      "gnatwhy3.init": 3.10245990753174E-01,
+      "gnatwhy3.register_vcs": 2.62799905613065E-03,
+      "gnatwhy3.run_vcs": 4.99899988426478E-06,
+      "gnatwhy3.save_session": 9.04000014998019E-04,
+      "gnatwhy3.schedule_vcs": 1.87860000878572E-02,
+      "gnatwhy3.transformations.counterexamples_dependent_intros": 1.37700000777841E-03,
+      "gnatwhy3.transformations.detect_polymorphism": 7.59989998186938E-05,
+      "gnatwhy3.transformations.discriminate_if_poly": 9.99000008050643E-07,
+      "gnatwhy3.transformations.eliminate_algebraic": 8.21998983155936E-04,
+      "gnatwhy3.transformations.eliminate_algebraic_if_poly": 8.07998992968351E-04,
+      "gnatwhy3.transformations.eliminate_builtin": 2.53800000064075E-03,
+      "gnatwhy3.transformations.eliminate_definition_conditionally": 8.19990018499084E-05,
+      "gnatwhy3.transformations.eliminate_epsilon": 2.07998993573710E-04,
+      "gnatwhy3.transformations.eliminate_gnatprove_guard_epsilon": 5.78998995479196E-04,
+      "gnatwhy3.transformations.eliminate_inductive": 3.12999007292092E-04,
+      "gnatwhy3.transformations.eliminate_literal": 8.21000023279339E-04,
+      "gnatwhy3.transformations.eliminate_projections_sums": 1.27998995594680E-04,
+      "gnatwhy3.transformations.eliminate_recursion": 1.20000004244503E-05,
+      "gnatwhy3.transformations.encoding_smt_if_poly": 1.99900000552589E-06,
+      "gnatwhy3.transformations.inline_trivial": 5.45000005513430E-03,
+      "gnatwhy3.transformations.introduce_premises": 9.50000030570664E-05,
+      "gnatwhy3.transformations.monomorphise_goal": 9.00000031833770E-06,
+      "gnatwhy3.transformations.remove_unused": 2.12899898178875E-03,
+      "gnatwhy3.transformations.simplify_formula": 4.83998999698088E-04,
+      "gnatwhy3.transformations.split_goal_wp_conj": 1.83600001037121E-03,
+      "gnatwhy3.transformations.split_premise_right": 1.00999001006130E-04
+    },
+    " 2": {
+      "gnat2why.vc_generation": 4.11499990150332E-03,
+      "gnatwhy3.init": 3.54267001152039E-01,
+      "gnatwhy3.register_vcs": 2.76430007070303E-02,
+      "gnatwhy3.run_vcs": 8.19990018499084E-05,
+      "gnatwhy3.save_session": 6.57400023192167E-03,
+      "gnatwhy3.schedule_vcs": 2.37873002886772E-01,
+      "gnatwhy3.transformations.counterexamples_dependent_intros": 1.16950003430247E-02,
+      "gnatwhy3.transformations.detect_polymorphism": 3.42700001783669E-03,
+      "gnatwhy3.transformations.discriminate_if_poly": 6.90000015310943E-05,
+      "gnatwhy3.transformations.eliminate_algebraic": 2.32950001955032E-02,
+      "gnatwhy3.transformations.eliminate_algebraic_if_poly": 1.15830004215240E-02,
+      "gnatwhy3.transformations.eliminate_builtin": 9.80000011622906E-03,
+      "gnatwhy3.transformations.eliminate_definition_conditionally": 2.53099901601672E-03,
+      "gnatwhy3.transformations.eliminate_epsilon": 8.38899891823530E-03,
+      "gnatwhy3.transformations.eliminate_gnatprove_guard_epsilon": 5.97100006416440E-03,
+      "gnatwhy3.transformations.eliminate_inductive": 5.26499887928367E-03,
+      "gnatwhy3.transformations.eliminate_literal": 1.04879988357425E-02,
+      "gnatwhy3.transformations.eliminate_projections_sums": 3.80600010976195E-03,
+      "gnatwhy3.transformations.eliminate_recursion": 1.74400000832975E-03,
+      "gnatwhy3.transformations.encoding_smt_if_poly": 3.89989982068073E-05,
+      "gnatwhy3.transformations.inline_trivial": 1.99441999197006E-01,
+      "gnatwhy3.transformations.introduce_premises": 7.93199893087149E-03,
+      "gnatwhy3.transformations.monomorphise_goal": 9.22998995520175E-04,
+      "gnatwhy3.transformations.remove_unused": 8.21729972958565E-02,
+      "gnatwhy3.transformations.simplify_formula": 2.32779998332262E-02,
+      "gnatwhy3.transformations.split_goal_wp_conj": 1.11560001969337E-02,
+      "gnatwhy3.transformations.split_premise_right": 1.25360004603863E-02
+    },
+    " 3": {
+      "gnat2why.vc_generation": 9.65899974107742E-03
+    },
+    " 4": {
+      "gnat2why.vc_generation": 1.80999995791353E-04,
+      "gnatwhy3.init": 3.15941005945206E-01,
+      "gnatwhy3.register_vcs": 1.93499901797622E-03,
+      "gnatwhy3.run_vcs": 6.00000021222513E-06,
+      "gnatwhy3.save_session": 1.56400003470480E-03,
+      "gnatwhy3.schedule_vcs": 1.79929994046688E-02,
+      "gnatwhy3.transformations.counterexamples_dependent_intros": 1.36300001759082E-03,
+      "gnatwhy3.transformations.detect_polymorphism": 6.50000001769513E-05,
+      "gnatwhy3.transformations.discriminate_if_poly": 3.99900000047637E-06,
+      "gnatwhy3.transformations.eliminate_algebraic": 7.00998993124813E-04,
+      "gnatwhy3.transformations.eliminate_algebraic_if_poly": 9.39999008551240E-04,
+      "gnatwhy3.transformations.eliminate_builtin": 2.60300002992153E-03,
+      "gnatwhy3.transformations.eliminate_definition_conditionally": 1.15000002551824E-04,
+      "gnatwhy3.transformations.eliminate_epsilon": 3.34999000187963E-04,
+      "gnatwhy3.transformations.eliminate_gnatprove_guard_epsilon": 2.43999005760998E-04,
+      "gnatwhy3.transformations.eliminate_inductive": 5.77998987864703E-04,
+      "gnatwhy3.transformations.eliminate_literal": 3.34000011207536E-04,
+      "gnatwhy3.transformations.eliminate_projections_sums": 2.34000006457791E-04,
+      "gnatwhy3.transformations.eliminate_recursion": 1.40000001920271E-05,
+      "gnatwhy3.transformations.encoding_smt_if_poly": 9.99000008050643E-07,
+      "gnatwhy3.transformations.inline_trivial": 1.15849990397692E-02,
+      "gnatwhy3.transformations.introduce_premises": 8.39990025269799E-05,
+      "gnatwhy3.transformations.monomorphise_goal": 7.00000009601354E-06,
+      "gnatwhy3.transformations.remove_unused": 3.64100001752377E-03,
+      "gnatwhy3.transformations.simplify_formula": 7.66000011935830E-04,
+      "gnatwhy3.transformations.split_goal_wp_conj": 1.53600005432963E-03,
+      "gnatwhy3.transformations.split_premise_right": 6.52000016998500E-04
+    },
+    "global": {
+      "flow analysis": 1.73599994741380E-03,
+      "globals (advanced)": 1.37130003422499E-02,
+      "globals (basic)": 2.03569997102022E-02,
+      "init_why_sections": 5.57999999728054E-04,
+      "marking": 8.90999974217266E-04,
+      "properties (advanced)": 4.80000016978011E-05,
+      "translation of standard": 1.30799994803965E-03
+    }
+  },
+  "warn_error": [
+  ]
+}

@@ -49,6 +49,10 @@ theorem statement_equation {file} (p : OriginalBody file) {scope before}
   rw [ite_eq_right cond]
   by_cases loop : Keyword.loop.after scope before ≠ 0
   · rw [ite_eq_left loop]
+    by_cases locked : scope.catalog.role = .protectedAction
+    · rw [ite_eq_left locked]
+      rfl
+    rw [ite_eq_right locked]
     exact loop_equation family entry states
   · rw [ite_eq_right loop]
     rfl

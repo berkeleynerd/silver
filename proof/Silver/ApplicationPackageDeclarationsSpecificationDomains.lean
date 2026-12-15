@@ -31,6 +31,14 @@ theorem SpecificationFrameBase.header {state} (frame : SpecificationFrameBase st
   ⟨state_type_specification_header frame.typed position flags,
     ⟨frame.imports.functions, frame.imports.procedures, frame.imports.arrays⟩⟩
 
+theorem SpecificationFrameBase.with_callees {state} (frame : SpecificationFrameBase state)
+    (callees : PackageBindings.RoutineSet) :
+    SpecificationFrameBase {state with directCallees := callees} :=
+  ⟨⟨frame.typed.context, frame.typed.capacity, frame.typed.namesCount, frame.typed.names,
+    frame.typed.scalarCount, frame.typed.scalars, frame.typed.subtypeCount, frame.typed.subtypes,
+    frame.typed.booleanCount, frame.typed.firstParameter, frame.typed.firstProcedureParameter⟩,
+    ⟨frame.imports.functions, frame.imports.procedures, frame.imports.arrays⟩⟩
+
 theorem initial_reader_frame (text : Source) : ReaderFrame text initialState := by
   constructor
   · constructor <;> simp [initialState]

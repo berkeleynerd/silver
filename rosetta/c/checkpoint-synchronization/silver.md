@@ -1,27 +1,25 @@
 # Checkpoint synchronization
 
-**Excluded from Silver: annotations.** The task is inherently about synchronizing concurrent tasks, which SPARK allows only under a Ravenscar or Jorvik pragma that Silver forbids, and a sequential simulation would not be a faithful solution.
+**Unlikely to prove automatically: tasking, overflow.** Real workers must synchronize repeatedly without losing a notification or counting a fast worker twice. The protected-object grammar excludes worker tasks and waiting entries.
 
 ## Approach
 
-A library package would declare a protected Checkpoint with a ready count, worker count and generation number, an Arrive procedure and a Wait entry whose barrier opens when the generation advances, plus an array of library-level worker tasks labeled by Character. Each worker would loop for a fixed number of cycles printing working and ready lines, call the checkpoint, and then idle, with counters guarded by declared ranges. About 90 lines.
+Use a fixed team of persistent workers and a protected checkpoint with separate arrival and departure entries under Jorvik. Each worker alternates the two calls. The last arrival opens departures and closes arrivals until the last departure resets the checkpoint. About 90 lines.
 
 ## Proof obligations to watch
 
-- **tasking**: Library-level worker tasks and a protected checkpoint object with a generation counter need the Jorvik profile, and concurrent calls to a shared output library would be rejected as unprotected shared state unless Silver_IO were itself a task-safe admitted operation.
-- **overflow**: The arrival count and cycle counter inside the protected object are loop-carried across entries, so they need declared ranges with explicit wraparound or reset guards before each increment.
-- **termination**: Ravenscar and Jorvik forbid task termination, so workers must loop forever or idle after a fixed number of cycles, leaving a program that never exits.
+- **tasking**: Ravenscar permits one protected entry per object and one distinct caller per entry, while this checkpoint uses two entries shared by all workers.
+- **overflow**: Guard the count against the fixed team size on arrival and against zero on departure.
+- **tasking**: Each worker must arrive exactly once per round, and no worker may start another round until the whole team has arrived.
 
 ## Language surface recorded by this assessment
 
 Tasking, packages, integers, ranged subtypes, Boolean objects, characters, arrays, for loops, while loops and procedures.
 
-## Oracle conflicts
-
-- **annotations**: The task requires real concurrent tasks synchronizing at a checkpoint, and SPARK admits tasks and protected objects only under a pragma Profile (Ravenscar or Jorvik), which Silver source is forbidden to contain.
-
 ## External effects
 
-- **console output** (allowed): Workers report working, ready and sync-point events as text lines.
+- **console output** (allowed): Main reports the observed phase of the checkpoint.
 
-Assessed on 2026-10-15 against page revision 412050 of the [task](https://rosettacode.org/wiki/Checkpoint_synchronization) by claude-opus-5-5 at high effort; confidence medium. The inclusion policy is in `rosetta/coverage.json`.
+Initially assessed on 2026-10-15 against page revision 412050 of the [task](https://rosettacode.org/wiki/Checkpoint_synchronization) by claude-opus-5-5 at high effort; current confidence medium. The inclusion policy is in `rosetta/coverage.json`.
+
+Revised on 2026-12-13 by Codex through targeted source review; see the [review record](../../assessment-protected-objects-20261211.md#tasking-review).

@@ -10,6 +10,7 @@ public import Silver.BooleanBindings
 public import Silver.ScalarExpressionEnvironment
 public import Silver.FunctionBindings
 public import Silver.ProcedureBindings
+public import Silver.PackageBindings
 
 @[expose] public section
 
@@ -92,6 +93,7 @@ structure ParserState where
   pure : Bool := false
   assignedInFunctions : Bool := false
   directUses : Names.OperationSet := {}
+  directCallees : PackageBindings.RoutineSet := PackageBindings.emptyRoutineSet
   «hiding» : HiddenMarks := {}
   firstParameter : Nat := 0
   procedures : ProcedureBindings.Metadata := {}

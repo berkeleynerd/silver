@@ -3,6 +3,7 @@ module
 public import Silver.ScalarInitializerPackageGlobalSourceChecks
 public import Silver.ApplicationPackageDeclarationsSignatureSourceCandidate
 public import Silver.ApplicationPackageDeclarationsSpecificationSourceCandidate
+public import Silver.ProtectedPackageSpecificationActual
 public import Silver.ScalarInitializerNativeArrayReads
 public import Silver.OutputBodyCertificate
 public import Silver.PackageBindingsSpecCertificate
@@ -59,20 +60,9 @@ theorem append_actual_checked : AppendChecked Source.outputBodyTokens Source.sca
     refine Eq.trans ?_ append_candidate_checked.scalarBody
     decide +kernel
 
-theorem specification_actual_checked : SpecificationChecked Source.outputBodyTokens Source.packageBindingsSpecTokens where
-  tree := specification_candidate_checked.tree
-  bodySource := by
-    refine Eq.trans ?_ specification_candidate_checked.bodySource
-    decide +kernel
-  headerSource := by
-    refine Eq.trans ?_ specification_candidate_checked.headerSource
-    decide +kernel
-  exportType := by
-    refine Eq.trans ?_ specification_candidate_checked.exportType
-    decide +kernel
-  objectDefault := by
-    refine Eq.trans ?_ specification_candidate_checked.objectDefault
-    decide +kernel
+theorem specification_actual_checked :
+    Packages.ProtectedObjects.Specification.Native.PackageChecked Source.outputBodyTokens Source.packageBindingsSpecTokens :=
+  Packages.ProtectedObjects.Specification.Native.package_actual
 
 structure CheckedSource : Prop where
   implementation : Source.lex Source.outputProfileBody = some Source.outputBodyTokens
@@ -81,7 +71,7 @@ structure CheckedSource : Prop where
   object : ObjectSourceChecks.Checked Source.outputBodyTokens Source.scalarExpressionSpecTokens
   signature : SignatureChecked Source.outputBodyTokens Source.packageBindingsSpecTokens
   append : AppendChecked Source.outputBodyTokens Source.scalarExpressionSpecTokens
-  specification : SpecificationChecked Source.outputBodyTokens Source.packageBindingsSpecTokens
+  specification : Packages.ProtectedObjects.Specification.Native.PackageChecked Source.outputBodyTokens Source.packageBindingsSpecTokens
 
 theorem checked_source : CheckedSource :=
   ⟨Source.outputBodyTokens_correct, Source.packageBindingsSpecTokens_correct,

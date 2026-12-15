@@ -1,0 +1,22 @@
+Lean phase build started at 2026-12-12T12:43:15.848290+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=16384 build +Silver.PredicateValidFlowSource +Silver.AxiomAudit
+✔ [12/12] Built Silver.PredicateValidFlowSource (59s)
+Build completed successfully (12 jobs).
+
+Lean phase build finished at 2026-12-12T12:44:18.860052+00:00; elapsed 63.012s; exit 0
+Lean phase audit started at 2026-12-12T12:44:21.002642+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.tools/linux-x86_64/lean/bin/lake -K silverThreads=1 -K silverMemoryMb=16384 env /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.tools/linux-x86_64/lean/bin/lean -DwarningAsError=true -j1 -M16384 .lake/silver-focused-audit.lean
+SILVER_MODULE Silver.ReviewedOutputShape
+SILVER_MODULE Silver.PredicateSourceShape
+SILVER_MODULE Silver.Lexical
+SILVER_MODULE Silver.Admission
+SILVER_MODULE Silver.Cursor
+SILVER_MODULE Silver.SourceLexer
+SILVER_MODULE Silver.SourceDeclarations
+SILVER_MODULE Silver.SourceTokenNormalization
+SILVER_MODULE Silver.PredicateValidFlowTokens
+SILVER_MODULE Silver.PredicateValidFlowSource
+SILVER_MODULE Silver.AxiomAudit
+Silver axiom audit passed: 546 declarations; foundations: [propext, Classical.choice, Quot.sound]
+
+Lean phase audit finished at 2026-12-12T12:44:23.940428+00:00; elapsed 2.938s; exit 0

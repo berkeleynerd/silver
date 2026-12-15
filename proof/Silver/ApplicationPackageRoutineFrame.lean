@@ -24,7 +24,8 @@ def forgetMutable (binding : BooleanBindings.Binding) : BooleanBindings.Binding 
 
 def entryFrame (calls : Calls) (globals : ParserState) (position : Nat) : ParserState :=
   {globals with
-    position, pure := true, scalarNames := calls.bodyEnvironment globals.scalarNames
+    position, pure := true, directCallees := PackageBindings.emptyRoutineSet
+    scalarNames := calls.bodyEnvironment globals.scalarNames
     booleanNames := globals.booleanNames.map forgetMutable}
 
 def hideParameter (calls : Calls) (text : Source) (info : PackageBindings.Metadata)

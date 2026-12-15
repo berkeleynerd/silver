@@ -1,0 +1,91 @@
+Lean phase build started at 2026-12-11T18:31:21.658672+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=2 -K silverMemoryMb=16384 build +Silver.ProtectedSpecificationExports +Silver.ProtectedApplicationExports +Silver.AxiomAudit
+✔ [971/1027] Built Silver.ProtectedSpecificationPost (1.6s)
+✔ [1524/1529] Built Silver.ProtectedSpecificationDomain (739ms)
+✖ [1526/1538] Building Silver.ProtectedSpecificationExports (1.7s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.tools/linux-x86_64/lean/bin/lean -j2 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.silver/linux-x86_64/proof/Silver/ProtectedSpecificationExports.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ProtectedSpecificationExports.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ProtectedSpecificationExports.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ProtectedSpecificationExports.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ProtectedSpecificationExports.setup.json --json
+error: Silver/ProtectedSpecificationExports.lean:22:42: Application type mismatch: The argument
+  initialState
+has type
+  StateSchema → ScalarFunctions.Frame
+but is expected to have type
+  ParserState
+in the application
+  Exports initialState
+error: Silver/ProtectedSpecificationExports.lean:164:12: a non-private declaration `Silver.Packages.ProtectedObjects.Specification.Step` has already been declared
+error: Silver/ProtectedSpecificationExports.lean:168:16: declaration uses `sorry`
+error: Silver/ProtectedSpecificationExports.lean:179:9: Application type mismatch: The argument
+  continueSpecification calls text before state
+has type
+  SpecificationStep
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  Step (continueSpecification calls text before state)
+error: Silver/ProtectedSpecificationExports.lean:187:9: Application type mismatch: The argument
+  specificationRoutine calls text state
+has type
+  SpecificationStep
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  Step (specificationRoutine calls text state)
+error: Silver/ProtectedSpecificationExports.lean:195:9: Application type mismatch: The argument
+  specificationSubtype (modelSpecificationCalls reader) text state
+has type
+  SpecificationStep
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  Step (specificationSubtype (modelSpecificationCalls reader) text state)
+error: Silver/ProtectedSpecificationExports.lean:213:9: Application type mismatch: The argument
+  specificationObject (modelSpecificationCalls reader) text state
+has type
+  SpecificationStep
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  Step (specificationObject (modelSpecificationCalls reader) text state)
+error: Silver/ProtectedSpecificationExports.lean:230:9: Application type mismatch: The argument
+  specificationStep (modelSpecificationCalls reader) text state
+has type
+  SpecificationStep
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  Step (specificationStep (modelSpecificationCalls reader) text state)
+error: Silver/ProtectedSpecificationExports.lean:244:9: Application type mismatch: The argument
+  protectedItem reader text state
+has type
+  SpecificationStep
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  Step (protectedItem reader text state)
+error: Silver/ProtectedSpecificationExports.lean:253:9: Application type mismatch: The argument
+  packageStep reader text state
+has type
+  SpecificationStep
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  Step (packageStep reader text state)
+error: Silver/ProtectedSpecificationExports.lean:279:21: Unknown identifier `step_exports`
+error: Silver/ProtectedSpecificationExports.lean:284:21: Unknown identifier `step_exports`
+error: Silver/ProtectedSpecificationExports.lean:289:21: Unknown identifier `step_exports`
+error: Silver/ProtectedSpecificationExports.lean:292:0: unused termination hints, function is not recursive
+✔ [1529/1538] Built Silver.ProtectedSpecificationTypes (1.4s)
+✔ [1530/1542] Built Silver.ProtectedSpecificationHistory (971ms)
+✔ [1531/1542] Built Silver.ProtectedPackageTypes (1.1s)
+✔ [1533/1543] Built Silver.ProtectedPackageOrdinary (3.7s)
+✔ [1537/1543] Built Silver.ProtectedPackageCellFields (3.6s)
+✔ [1538/1543] Built Silver.ProtectedPackageOrigins (1.1s)
+✔ [1539/1543] Built Silver.ProtectedSpecificationInitializers (1.0s)
+✔ [1540/1543] Built Silver.ProtectedPackageInitializers (1.1s)
+✔ [1541/1543] Built Silver.ProtectedPackageUnits (3.2s)
+✔ [1542/1543] Built Silver.ProtectedApplicationAdmissionHistory (1.6s)
+Some required targets logged failures:
+- Silver.ProtectedSpecificationExports
+error: build failed
+
+Lean phase build finished at 2026-12-11T18:31:40.158923+00:00; elapsed 18.500s; exit 1

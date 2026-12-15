@@ -130,7 +130,7 @@ theorem acceptedPackageFrame (other : ApplicationPackageMain.Calls) {sources : A
     let out := body f.prefixBytes (contextOf start) (applicationOf (bodyOf start)) .endOnly true (mainCatalog start.state info) start.state.procedures
     PackageMain.entered calls sources exports info = start.state ∧
       PackageMain.scanned calls (textOf sources) info (PackageMain.entered calls sources exports info) = out ∧
-      PackageMain.Completed calls f.prefixBytes info start.state (packageIOLoaded (bodyHelpers other) sources info) out
+      PackageMain.Completed calls f.prefixBytes info (mainDeclaration calls.helpers sources info) start.state (packageIOLoaded (bodyHelpers other) sources info) out
         (PackageMain.invoke calls ambient sources exports info) ∧
       read.control.position ≠ 0 := by
   rw [PackageMain.invoke_result] at accepted
@@ -173,7 +173,7 @@ theorem acceptedPackage (other : ApplicationPackageMain.Calls) {sources : Applic
     let out := body f.prefixBytes (contextOf start) (applicationOf (bodyOf start)) .endOnly true (mainCatalog start.state info) start.state.procedures
     PackageMain.entered calls sources specification.exports info = start.state ∧
       PackageMain.scanned calls (textOf sources) info (PackageMain.entered calls sources specification.exports info) = out ∧
-      PackageMain.Completed calls f.prefixBytes info start.state (packageIOLoaded (bodyHelpers other) sources info) out
+      PackageMain.Completed calls f.prefixBytes info (mainDeclaration calls.helpers sources info) start.state (packageIOLoaded (bodyHelpers other) sources info) out
         (PackageMain.invoke calls ambient sources specification.exports info) ∧
       ∃ option final rows checks, ChosenArgument f.prefixBytes h (packageArguments (bodyHelpers other) sources specification.exports info) option ∧
         AtBegin (originalMain f info.stateSchema .empty {} option info) (sourceMainInputs info.stateSchema option raw)

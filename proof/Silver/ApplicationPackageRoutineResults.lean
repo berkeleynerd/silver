@@ -445,7 +445,7 @@ theorem metadata_exports_before_body {text : PackageBindings.Text} {info : Metad
     (valid : PackageBindings.validMetadata text info = true) :
     ∀ item ∈ info.exports, item.name.first < (info.units .packageBody).first := by
   simp only [PackageBindings.validMetadata, Bool.and_eq_true] at valid
-  have layout := (of_decide_eq_true valid.1.1.1.1.1.1.1.1).2.2.2
+  have layout := (of_decide_eq_true valid.1.1.1.1.1.1.1.1.1).2.2.2
   intro item member
   obtain ⟨offset, inside, same⟩ := List.mem_iff_getElem.mp member
   have checked := (List.all_eq_true.mp valid.1.1.1.2) offset (List.mem_range.mpr inside)

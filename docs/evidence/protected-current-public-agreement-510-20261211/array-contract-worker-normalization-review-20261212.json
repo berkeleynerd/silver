@@ -1,0 +1,21 @@
+{
+  "scope": "Contract/worker normalization delta against failed296 and original complete-source repair review",
+  "reviewer": "/root/recover_operations/main_composition_design",
+  "selected_policy": "GPT-6 Astra Max",
+  "runtime_telemetry": "unavailable",
+  "started_at": "2026-12-12T09:47:12Z",
+  "finished_at": "2026-12-12T09:48:26Z",
+  "findings": [],
+  "reviewed_sha256": {
+    "ScalarInitializerArrayContractNormalization.lean": "4d42e6b11a377234f1deb3298a7954ba0982ace494f2cd37cdb788bbc55e479b",
+    "ScalarInitializerArraySourceNormalization.lean": "14c9d1640952beceadfdade0aadc97a7ce9dd6809a6db82f04f6b260d54cb5c3",
+    "ComposeBooleanArrayContractsSourcePart.lean": "a799af70316e8f179aa7d50de003bf483a2169640ddb1146593515a4f7c3874f"
+  },
+  "conclusions": [
+    "All six complete theorem statements and token witnesses are byte-identical to failed296",
+    "Contract and worker proofs use checked post/cell bridges before simplifying static leaves",
+    "ComposeBooleanArrayContractsSourcePart changes only its import",
+    "Original models, Ada, domains, kernel checking and budgets remain unchanged"
+  ],
+  "limits": "Read-only review; no additional memory or complete source-validation result. No edits or proof jobs."
+}

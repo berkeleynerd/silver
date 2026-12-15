@@ -76,6 +76,9 @@ class DevRunTests(unittest.TestCase):
         if "gnatprove" not in command:
             return
         proof_command = command[command.index("gnatprove"):]
+        # Shared by incremental, full, cold, whole-unit and whole-helper runs.
+        self.assertEqual([arg for arg in proof_command if arg.startswith("--memlimit")],
+                         ["--memlimit=4000"])
         reports = dev.project_reports(host, [argument for argument in proof_command
                                             if argument.startswith("--subdirs=")])
         reports.mkdir(parents=True, exist_ok=True)
@@ -140,7 +143,8 @@ class DevRunTests(unittest.TestCase):
         for run in summaries:
             retained = Path(run["directory"]) / "focused-evidence/0/main.spark"
             self.assertTrue(retained.is_file())
-        with mock.patch.object(dev, "PROOF_OPTIONS", [*dev.PROOF_OPTIONS, "--timeout=999"]):
+        old_policy = [arg for arg in dev.PROOF_OPTIONS if arg != "--memlimit=4000"]
+        with mock.patch.object(dev, "PROOF_OPTIONS", old_policy):
             older = json.loads(self.main(["runs", "status"]))["runs"]
         self.assertTrue(all(run["focused_policy"] == "different-policy" for run in older))
 

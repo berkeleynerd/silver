@@ -39,7 +39,7 @@ theorem output_entry {file : OriginalFile} {specText constants info globals leng
   have states : h.signature.info.states = info.states := readSignature_states file.prefixBytes globals info true
   exact ⟨current.native.base, current.native.ready, ⟨⟨fields.closed.dynamicFirst, fields.closed.names, fields.closed.arrayNames⟩, fields.closed.pure⟩, Nat.le_trans first (Nat.le_of_lt cursor.1),
     fields.fields, fun item member => Nat.lt_trans (before item member) cursor.1,
-    states ▸ history.declarations, metadata, states ▸ history.bounds⟩
+    OrdinaryState.StateNames.of_declarations (states ▸ history.declarations), metadata, states ▸ history.bounds⟩
 
 /-- The physical out RHSs are checked once, even in an uncalled routine.
 At each invocation they all evaluate in the preappend store, using the
@@ -65,6 +65,8 @@ theorem invocation_outputs {file : OriginalFile} {length reader cells base globa
       (∀ cell ∈ h.signature.info.effectCells locals.reads, cell ∈ h.signature.info.effectCells ready.reads) ∧
       (∀ cell ∈ rows.flatMap (outputReads file.prefixBytes.length h.signature.info env.functions),
         cell ∈ h.signature.info.effectCells ready.reads) ∧
+      ready.prefixCallees = outputPrefixCallees emptyRoutineSet rows ∧
+      ready.frame.directCallees = locals.frame.directCallees ∧
       discharged (OutputPrefix.schemas s.frame 0 static rows) = true ∧
       ∀ state : Statements.Runtime, state.Fits ctx (layout file.prefixBytes.length h.signature.info ctx)
         info.stateSchema (initialFlow ctx) → ∃ values,
@@ -77,7 +79,12 @@ theorem invocation_outputs {file : OriginalFile} {length reader cells base globa
   let static := env.functions.bodies (initialState info.stateSchema)
   have entry := output_entry size history started signed present decls
   obtain ⟨same, stored, _⟩ := header_tables (file := file) (globals := globals) prior noLocals room s
-  obtain ⟨rows, evaluated, source, installed, reads, _⟩ := installed_sequence same outputs
+  obtain ⟨rows, evaluated, source, installed, reads, _, callees, _⟩ := installed_sequence same outputs
+  have prefixEmpty : s.prefixCallees = emptyRoutineSet := (enteredLocals_source decls).prefixes.1
+  have outputCallees := callees.trans source.callees
+  rw [prefixEmpty] at outputCallees
+  have frameCallees : ready.frame.directCallees = locals.frame.directCallees := by
+    simpa only [s, begun] using installOutputs_frame_callees (before := s) rfl outputs
   have reached := entry.statementFrame.context valid static false
   have readers : Statements.ReaderFacts file ctx h.catalog static (initializerLengths file.prefixBytes ctx) := by
     refine ⟨?_, reached.scalars.toBaseReady, entry.valid.booleans.1, rfl⟩
@@ -85,9 +92,10 @@ theorem invocation_outputs {file : OriginalFile} {length reader cells base globa
     exact reachedDepth_valid reached _
   have arrays : ctx.ArraysReady file.prefixBytes := entry.valid.arrays.1
   have checked := source.checked entry.first entry.valid.1 readers arrays entry.closed.arrayNames
-  have cover := source.coverage rfl rfl stored entry.typed.2.2.2.2.1
+  have cover := source.coverage rfl
+    (by cases held : h.inAction <;> simp [PackageHeader.catalog]) stored entry.typed.2.2.2.2.1
   rw [← reads] at cover
-  refine ⟨rows, evaluated, source, installed, checked, cover.1, cover.2, ?_, ?_⟩
+  refine ⟨rows, evaluated, source, installed, checked, cover.1, cover.2, outputCallees, frameCallees, ?_, ?_⟩
   · apply List.all_eq_true.mpr
     intro obligation member
     obtain ⟨row, selected, included⟩ := List.mem_flatMap.mp member

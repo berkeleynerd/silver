@@ -1,0 +1,50 @@
+Lean phase build started at 2026-12-12T08:18:55.673350+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=16384 build +Silver.ComposeBooleanArraySourceCandidate +Silver.AxiomAudit
+✔ [398/417] Built Silver.ScalarInitializerNativeArrayValues (1.3s)
+✔ [855/867] Built Silver.ScalarInitializerPhysicalArrayHeaders (1.2s)
+✔ [858/867] Built Silver.ScalarInitializerNativeBoolean (8.1s)
+✔ [859/867] Built Silver.ScalarInitializerNativeArrayObjects (1.3s)
+✔ [860/867] Built Silver.ScalarInitializerNativeArrayModels (1.3s)
+✔ [861/867] Built Silver.ScalarInitializerNativeArrayReads (1.1s)
+✔ [862/867] Built Silver.ScalarInitializerPhysicalArrayObject (2.0s)
+✔ [863/867] Built Silver.ScalarInitializerArrayValueContracts (1.2s)
+✔ [864/867] Built Silver.ScalarInitializerArrayObjectSource (992ms)
+✔ [865/867] Built Silver.ScalarInitializerArrayWorkers (1.1s)
+✔ [866/867] Built Silver.ComposeBooleanArraySource (946ms)
+✖ [867/867] Building Silver.ComposeBooleanArraySourceCandidate (3485s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/Silver/ComposeBooleanArraySourceCandidate.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ComposeBooleanArraySourceCandidate.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ComposeBooleanArraySourceCandidate.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ComposeBooleanArraySourceCandidate.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ComposeBooleanArraySourceCandidate.setup.json --json
+error: Silver/ComposeBooleanArraySourceCandidate.lean:21:2: Tactic `decide` proved that the proposition
+  functionHeader "put_array_value" "is" Output.SourceShape.outputImplementation =
+    some
+      (expectedTokens
+        "(State : Parser_State; Value : Scalars.Interval; Queries_Validity : Boolean) return Parser_State")
+is false
+error: Silver/ComposeBooleanArraySourceCandidate.lean:43:0: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (10000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: Silver/ComposeBooleanArraySourceCandidate.lean:58:2: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+error: Silver/ComposeBooleanArraySourceCandidate.lean:62:2: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+error: Silver/ComposeBooleanArraySourceCandidate.lean:66:2: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+error: Silver/ComposeBooleanArraySourceCandidate.lean:70:2: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+error: Silver/ComposeBooleanArraySourceCandidate.lean:89:2: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+error: Silver/ComposeBooleanArraySourceCandidate.lean:97:2: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+error: Silver/ComposeBooleanArraySourceCandidate.lean:193:8: (kernel) unknown constant 'Silver.Compose.BooleanArraySource.candidate_models'
+Some required targets logged failures:
+- Silver.ComposeBooleanArraySourceCandidate
+error: build failed
+
+Lean phase build finished at 2026-12-12T09:17:27.537841+00:00; elapsed 3511.814s; exit 1

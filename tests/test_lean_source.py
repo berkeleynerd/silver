@@ -52,6 +52,11 @@ CERTIFICATE_MODULES = (
 # These constants have dedicated checked rendering or capture proofs. Their
 # byte dependencies remain explicit and equally pinned.
 EXTRA_SOURCE_BINDINGS = {
+    "DriverSource": ("driver", "silver.adb"),
+    "AssessmentSource": ("assessment", "silver_protected_report_evidence.ads"),
+    "ApplicationReportMetadataSource": ("applicationReportMetadata", "silver_application_report_metadata.ads"),
+    "AssessmentBodySource": ("assessmentBody", "silver_protected_report_evidence.adb"),
+    "ApplicationReportMetadataBodySource": ("applicationReportMetadataBody", "silver_application_report_metadata.adb"),
     "ImageFilesSpecSource": ("imageFilesSpec", "silver_image_files.ads"),
     "ImageFilesBodySource": ("imageFilesBody", "silver_image_files.adb"),
     "LengthIntervalsSpecSource": ("lengthIntervalsSpec", "silver_length_intervals.ads"),

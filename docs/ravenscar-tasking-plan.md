@@ -41,7 +41,7 @@ Ada tasking, every profile-permitted construct or a new task scheduler/runtime.
 | Order | Issue | Included outcome and assurance boundary |
 | --- | --- | --- |
 | 1 | [#416 — Library packages and application units](https://github.com/berkeleynerd/silver/issues/416) | A bounded static package specification/body and Main, ordered visibility, initialized library state and nonrecursive package subprograms. Establish the complete dependency/elaboration model, exact author-unit closure and unit/entity audit coverage. |
-| 2 | [#417 — Protected state and operations](https://github.com/berkeleynerd/silver/issues/417) | Library-level protected objects with initialized private Integer/Boolean state and nonblocking procedures/functions. Derive ownership, shared access, preserved state and allowed call effects, with priority-ceiling rules. |
+| 2 | [#417 — Protected state and operations](https://github.com/berkeleynerd/silver/issues/417) | One library-level protected object with initialized private Integer/Boolean state and nonblocking procedures and functions. The environment task is the sole caller. Derive ownership, shared access, preserved state and allowed call effects, with priority-ceiling rules. |
 | 3 | [#418 — Static tasks and persistent loops](https://github.com/berkeleynerd/silver/issues/418) | A finite static set of library-level task objects/bodies, activated after elaboration, with restricted loops whose end is unreachable. Establish concurrent step/finite-prefix safety while retaining existing finite-program guarantees. |
 | 4 | [#419 — Protected entries and barriers](https://github.com/berkeleynerd/silver/issues/419) | A simple Boolean-barrier entry per selected object, with at most one distinct caller task, including indirect calls and Main. Cover waiting/runnable states, queue bounds and protected-action blocking/locking rules. |
 | 5 | [#420 — Clock and absolute delay](https://github.com/berkeleynerd/silver/issues/420) | Selected real-time clock, Time/Time_Span arithmetic and `delay until` for periodic workers. Cover full-domain time arithmetic and horizon exhaustion with executable behavior and explicit environmental assumptions. |
@@ -59,12 +59,15 @@ with a shared final checkpoint for the selected combined capability.
 
 ## Protected object delivery
 
-[#417](https://github.com/berkeleynerd/silver/issues/417) owns library-level
-protected objects with initialized private Integer and Boolean state, nonblocking
-protected procedures and read-only protected functions. A bounded counter
-exercises the range boundary. A nonblocking mailbox with a value and a Boolean
-occupancy flag exercises coherent updates to two fields. Both are acceptance
-examples within the feature.
+The reviewed Linux x86-64 implementation supports one library-level protected
+object of an anonymous type with initialized private Integer and Boolean state,
+nonblocking procedures and read-only functions.
+The environment task calls operations directly from Main or through ordinary
+package procedures. The counter exercises the range boundary, the mailbox
+exercises a coherent update of a value and a Boolean occupancy flag, and
+Singleton exercises the same instance through direct and wrapped calls.
+[#417](https://github.com/berkeleynerd/silver/issues/417) · [Language rules](../language.md#library-level-protected-scalar-object) ·
+[Delivery assurance and validation](protected-objects.md#delivery-assurance-and-validation)
 
 - [#508](https://github.com/berkeleynerd/silver/issues/508) owns visibility,
   permitted callers and nested calls, static ceilings, lock acquisition and
@@ -78,8 +81,8 @@ examples within the feature.
   source and compiler-owned profile configuration through proof, build and binding.
 - [#510](https://github.com/berkeleynerd/silver/issues/510) owns whole-call-chain
   access and blocking checks, prevention of cyclic locking, and state preservation
-  under every permitted interleaving. A protected read followed by a separate
-  call can observe intervening updates. Prove operation semantics and automatic
+  through every execution of the sole environment task. Separate reads can observe
+  intervening updates in that task. Prove operation semantics and automatic
   discharge on the full admitted domains, including callers through wrappers.
 - [#511](https://github.com/berkeleynerd/silver/issues/511) owns the shared
   Linux checkpoint and parent reconciliation. Verify the counter and mailbox
@@ -89,6 +92,12 @@ examples within the feature.
   GNATprove, Lean actual-source and axiom checks, regressions and independent
   proof review on the delivery inputs. Update the specification, catalogue,
   assurance and support records, and assess Rosetta as described below.
+
+PR #513 includes the workspace filename repair for long package unit names and
+the Singleton sample and Rosetta progression.
+[#514](https://github.com/berkeleynerd/silver/issues/514) ·
+[#515](https://github.com/berkeleynerd/silver/issues/515) ·
+[PR #513](https://github.com/berkeleynerd/silver/pull/513)
 
 Keep #417 open through all four sub-issues and verified delivery on `main`.
 Record any missing parent requirement against its owning sub-issue. Tasks and
@@ -122,8 +131,10 @@ record rather than promising that the broad package identifier is supported.
 
 The first fragment needs no general records, enumerations, generics, heap,
 dynamic task creation, task arrays, arbitrary `while` loops, task rendezvous,
-interrupt handling or multicore scheduling. Static priority defaults or a narrow
-declaration-aspect form are part of #417/#421. One target CPU is a reasonable
+interrupt handling or multicore scheduling. The environment task in #417 uses the
+default priority, and the protected object uses the default ceiling. Author
+priority aspects are excluded. Any explicit priority policy for concurrent
+tasks belongs to the integrated assessment in #421. One target CPU is a reasonable
 initial restriction; it is separate from the development host's eight-CPU proof
 worker budget. All omissions need their scope purpose stated in the eventual
 language rules, rather than being attributed to Ada when they are Silver choices.
@@ -170,6 +181,24 @@ For time, specify the admitted predefined operations and their actual contracts
 and effects. Repeated `Next := Next + Period` requires an explicit full-domain
 argument at the finite Time limit. Do not silently presume an unbounded clock,
 weaken input domains or add author proof annotations to discharge this case.
+
+### Getter observations across task switches
+
+Before [#418](https://github.com/berkeleynerd/silver/issues/418) admits
+concurrent calls, extend the [ordinary procedure output prefix](protected-objects.md#response-to-review-543)
+argument to all permitted schedules. Each getter must read the protected
+state at its own acquisition. A task resuming the wrapper or copying back
+its outputs must preserve intervening changes to shared state. Where the
+rules exclude an intervening writer, prove that exclusion before applying
+the sequential result. Keep ordinary output visibility and alias checks.
+
+Use a deterministic schedule in the regression. Start a cell at zero.
+One wrapper initializes two `out` formals with separate calls to the same
+getter. Between calls a second task sets the cell to one. For that schedule
+the outputs must be `(0, 1)` and the final cell must be one. Without the
+writer the outputs must be `(0, 0)` and the cell must remain zero. If the
+first tasking fragment excludes this interference, check that exclusion
+instead. These examples complement the safety proof over all schedules.
 
 ## Feasibility and validation plan
 

@@ -17,10 +17,14 @@ def closedCatalog (frame : ParserState) : Visibility.Catalog :=
   let first := frame.firstProcedureParameter
   let last := frame.procedures.parameters.length
   let count := if 0 < first ∧ first ≤ last then last - first + 1 else 0
-  ⟨.closedLocal, frame.functions, {}, frame.subtypeNames,
-    (List.range' first count).map fun i =>
+  {role := .closedLocal
+   locals := frame.functions
+   library := {}
+   subtypes := frame.subtypeNames
+   formals := (List.range' first count).map fun i =>
       let formal := ProcedureBindings.parameter frame.procedures i
-      ⟨formal.first, formal.after⟩⟩
+      ⟨formal.first, formal.after⟩
+   allowsProtectedCalls := false}
 
 /-- Exactly the source calls whose argument list or reader changed. The
 stop and original procedure metadata also reach both statement readers. -/
@@ -127,17 +131,38 @@ def Tree.render : Tree → List String
   | .invalid => expectedTokens "return Invalid_State;"
   | .guard test failure success => expectedTokens "if" ++ test.render ++ expectedTokens "then" ++
       failure.render ++ expectedTokens "end if;" ++ success.render
-  | .bindInputs next => expectedTokens "declare Bound : constant Parser_State := (if Count = 0 then Locals else Procedure_Input_Frame (Text, Locals)); begin" ++
+  | .bindInputs next => (expectedTokens "declare Bound : constant Parser_State := (if Count = 0 then Locals else Procedure_Input_Frame" ++
+    expectedTokens "(Text, Locals)); begin") ++
       next.render ++ expectedTokens "end;"
-  | .prepare next => expectedTokens "declare Start : constant Parser_State := (Bound with delta Position => Take_Token (Text, Bound.Position, Begin_Keyword)); Ready : constant Parser_State := (if Count = 0 then Start else Procedure_Prefix (Text, Start, Locals.Scalar_Names.Count, Catalog)); begin" ++
+  | .prepare next => (expectedTokens "declare Start : constant Parser_State := (Bound with delta Position => Take_Token (Text," ++
+    expectedTokens "Bound.Position, Begin_Keyword)); Ready : constant Parser_State := (if Count = 0 then Start else" ++
+    expectedTokens "Procedure_Prefix (Text, Start, Locals.Scalar_Names.Count, Catalog)); begin") ++
       next.render ++ expectedTokens "end;"
   | .body =>
-      expectedTokens "declare Context : constant Body_Context := (Context_Of ((Ready, False, False), Procedure_Effects => True) with delta Declaration_Count => Locals.Scalar_Names.Count); Initialized : constant Boolean := Ready.Position > Start.Position; Scan : constant Body_Scan := Body_Of ((Ready, Initialized, False), Procedure_Effects => True);" ++
-      expectedTokens "Body_Result : constant Body_Scan := (if Initialized then Body_Tail (Text, Context, Scan, End_Only, Catalog, Frame.Procedures) else Read_Body (Text, Context, Scan, End_Only, Catalog, Frame.Procedures)); End_First : constant Literal_Position := Skip_At (Text, Take_Token (Text, Body_Result.Position, End_Keyword)); End_After : constant Literal_Position := Name_After (Text, End_First); Following : constant Literal_Position := Take_Token (Text, End_After, Semicolon); begin" ++
-      expectedTokens "if Body_Result.Position = 0 or else End_First = 0 or else End_After <= End_First or else not Equal_Name (Text, First, After, End_First, End_After) or else Following <= Outer.Position then return Invalid_State; end if;" ++
-      expectedTokens "Lemma_Procedure_Metadata_Append (Text, Frame.Procedures, (First, After, Frame.First_Procedure_Parameter, Count, Completed_Effects (Body_Result)));" ++
-      expectedTokens "return (Outer with delta Position => Following, Procedures => Procedures.Append (Frame.Procedures, (First, After, Frame.First_Procedure_Parameter, Count, Completed_Effects (Body_Result))), Hiding => Hide_Name (Text, Outer.Hiding, First, After), Assigned_In_Functions => Outer.Assigned_In_Functions or Body_Result.Assigned," ++
-      expectedTokens "Subtype_Names => (Outer.Subtype_Names with delta Hidden_Calls => (for Operation in Names.Operation_Kind => Outer.Subtype_Names.Hidden_Calls (Operation) or else Name_Is (Text, First, After, (case Operation is when Names.Output_Call => \"put_line\", when Names.Partial_Output_Call => \"put\", when Names.Argument_Call => \"first_or_default\", when Names.Validity_Call => \"input_is_valid\", when Names.Reject_Call => \"reject\"))))); end;"
+      (expectedTokens "declare Context : constant Body_Context := (Context_Of ((Ready, False, False), Procedure_Effects" ++
+    expectedTokens "=> True) with delta Declaration_Count => Locals.Scalar_Names.Count); Initialized : constant" ++
+    expectedTokens "Boolean := Ready.Position > Start.Position; Scan : constant Body_Scan := Body_Of ((Ready," ++
+    expectedTokens "Initialized, False), Procedure_Effects => True);") ++
+      (expectedTokens "Body_Result : constant Body_Scan := (if Initialized then Body_Tail (Text, Context, Scan," ++
+    expectedTokens "End_Only, Catalog, Frame.Procedures) else Read_Body (Text, Context, Scan, End_Only, Catalog," ++
+    expectedTokens "Frame.Procedures)); End_First : constant Literal_Position := Skip_At (Text, Take_Token (Text," ++
+    expectedTokens "Body_Result.Position, End_Keyword)); End_After : constant Literal_Position := Name_After (Text," ++
+    expectedTokens "End_First); Following : constant Literal_Position := Take_Token (Text, End_After, Semicolon);" ++
+    expectedTokens "begin") ++
+      (expectedTokens "if Body_Result.Position = 0 or else End_First = 0 or else End_After <= End_First or else not" ++
+    expectedTokens "Equal_Name (Text, First, After, End_First, End_After) or else Following <= Outer.Position then" ++
+    expectedTokens "return Invalid_State; end if;") ++
+      (expectedTokens "Lemma_Procedure_Metadata_Append (Text, Frame.Procedures, (First, After," ++
+    expectedTokens "Frame.First_Procedure_Parameter, Count, Completed_Effects (Body_Result)));") ++
+      (expectedTokens "return (Outer with delta Position => Following, Procedures => Procedures.Append" ++
+    expectedTokens "(Frame.Procedures, (First, After, Frame.First_Procedure_Parameter, Count, Completed_Effects" ++
+    expectedTokens "(Body_Result))), Hiding => Hide_Name (Text, Outer.Hiding, First, After), Assigned_In_Functions" ++
+    expectedTokens "=> Outer.Assigned_In_Functions or Body_Result.Assigned,") ++
+      (expectedTokens "Subtype_Names => (Outer.Subtype_Names with delta Hidden_Calls => (for Operation in" ++
+    expectedTokens "Names.Operation_Kind => Outer.Subtype_Names.Hidden_Calls (Operation) or else Name_Is (Text," ++
+    expectedTokens "First, After, (case Operation is when Names.Output_Call => \"put_line\", when" ++
+    expectedTokens "Names.Partial_Output_Call => \"put\", when Names.Argument_Call => \"first_or_default\", when" ++
+    expectedTokens "Names.Validity_Call => \"input_is_valid\", when Names.Reject_Call => \"reject\"))))); end;")
 
 def Tree.eval (calls : Calls) (s : Frame) : Tree → ParserState
   | .invalid => invalidState
@@ -151,16 +176,24 @@ def Tree.eval (calls : Calls) (s : Frame) : Tree → ParserState
 def implementation : Tree := .guard .locals .invalid
   (.bindInputs (.guard .bound .invalid (.prepare (.guard .ready .invalid .body))))
 
-def bodyTokens : List String := expectedTokens
-  "Catalog : constant Function_Catalog := Local_Catalog (Frame, Procedure_Body => True); Locals : constant Parser_State := Function_Locals (Text, Frame, Arguments, Catalog); Count : constant Procedures.Formal_Count := (if Frame.First_Procedure_Parameter = 0 then 0 else Frame.Procedures.Parameter_Count - Frame.First_Procedure_Parameter + 1); begin" ++
+def bodyTokens : List String := (expectedTokens "Catalog : constant Function_Catalog := Local_Catalog (Frame, Procedure_Body => True); Locals :" ++
+    expectedTokens "constant Parser_State := Function_Locals (Text, Frame, Arguments, Catalog); Count : constant" ++
+    expectedTokens "Procedures.Formal_Count := (if Frame.First_Procedure_Parameter = 0 then 0 else" ++
+    expectedTokens "Frame.Procedures.Parameter_Count - Frame.First_Procedure_Parameter + 1); begin") ++
     implementation.render ++ expectedTokens "end Procedure_Body_At;"
 
-def signature : List String := expectedTokens
-  "(Text : String; Outer, Frame : Parser_State; First, After : Literal_Position; Arguments : Boolean) return Parser_State"
+def signature : List String := (expectedTokens "(Text : String; Outer, Frame : Parser_State; First, After : Literal_Position; Arguments :" ++
+    expectedTokens "Boolean) return Parser_State")
 
 def aspects : List String :=
-  expectedTokens "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_State (Text, Outer) and then Valid_State (Text, Frame) and then Outer.Procedures.Parameter_Count <= Frame.Procedures.Parameter_Count and then Frame.First_Procedure_Parameter <= Frame.Procedures.Parameter_Count and then Frame.Procedures.Count < Procedures.Max_Procedures and then Valid_Name_State (Text, First, After) and then First > 0," ++
-  expectedTokens "Post => Valid_State (Text, Procedure_Body_At'Result) and then (Procedure_Body_At'Result.Position = 0 or else Procedure_Body_At'Result.Position > Outer.Position)"
+  (expectedTokens "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and" ++
+    expectedTokens "then Valid_State (Text, Outer) and then Valid_State (Text, Frame) and then" ++
+    expectedTokens "Outer.Procedures.Parameter_Count <= Frame.Procedures.Parameter_Count and then" ++
+    expectedTokens "Frame.First_Procedure_Parameter <= Frame.Procedures.Parameter_Count and then" ++
+    expectedTokens "Frame.Procedures.Count < Procedures.Max_Procedures and then Valid_Name_State (Text, First," ++
+    expectedTokens "After) and then First > 0,") ++
+  (expectedTokens "Post => Valid_State (Text, Procedure_Body_At'Result) and then (Procedure_Body_At'Result.Position" ++
+    expectedTokens "= 0 or else Procedure_Body_At'Result.Position > Outer.Position)")
 
 structure Checked (tokens : List String) : Prop where
   declaration : functionHeader "procedure_body_at" ";" tokens = some (signature ++ aspects)
@@ -170,8 +203,10 @@ structure Checked (tokens : List String) : Prop where
 def declarationSignature : List String := expectedTokens
   "(Text : String; State : Parser_State; Arguments : Boolean) return Parser_State"
 
-def declarationAspects : List String := expectedTokens
-  "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_State (Text, State), Post => Valid_State (Text, Procedure_Declaration_At'Result) and then (Procedure_Declaration_At'Result.Position = 0 or else Procedure_Declaration_At'Result.Position > State.Position)"
+def declarationAspects : List String := (expectedTokens "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and" ++
+    expectedTokens "then Valid_State (Text, State), Post => Valid_State (Text, Procedure_Declaration_At'Result) and" ++
+    expectedTokens "then (Procedure_Declaration_At'Result.Position = 0 or else" ++
+    expectedTokens "Procedure_Declaration_At'Result.Position > State.Position)")
 
 structure DeclarationChecked (tokens : List String) : Prop where
   declaration : functionHeader "procedure_declaration_at" ";" tokens = some (declarationSignature ++ declarationAspects)

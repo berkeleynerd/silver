@@ -6,8 +6,13 @@ reviewed implementation in [PR #482](https://github.com/berkeleynerd/silver/pull
 The [delivery account](docs/procedure-runtime-effects.md#delivery-assurance-and-validation)
 records complete Linux x86-64 native and Lean/actual-source assurance, applicable
 regression and application validation, and independent acceptance. The rules
-below cover sequential local/package procedure effects; feature merge remains
-the owner's separate decision.
+below cover sequential effects in local and package procedures.
+
+The reviewed Linux x86-64 implementation of #417 supports one library-level
+protected scalar object in the bounded package form. The environment task is its
+sole caller, directly from Main or through ordinary package procedures.
+[Language rules](#library-level-protected-scalar-object) ·
+[Delivery record](docs/protected-objects.md#delivery-assurance-and-validation)
 
 The scalar expression-call, initializer and expression-function rules for
 [#444](https://github.com/berkeleynerd/silver/issues/444) are implemented within the
@@ -950,16 +955,20 @@ replacing the obsolescent library renamings (Ada RM J.1(10)). The distinct
 spellings `Direct_IO`, `IO_Exceptions`, `Machine_Code`, `Sequential_IO`,
 `Unchecked_Conversion` and `Unchecked_Deallocation` remain admitted.
 
-The driver reads
-`name.ads` and `name.adb`, with the package name in lowercase, from the Main
-source's directory. Each file contains exactly its selected compilation unit.
-Missing or unreadable selected files are input errors; unrelated neighboring
-files are not selected. Proof and native compilation use byte-identical
-snapshots of all three original units.
+The driver reads `name.ads` and `name.adb` from the Main source's directory,
+using the full lowercase package name. Each file contains exactly its selected
+compilation unit. Missing or unreadable selected files are input errors. The
+driver selects only these siblings. Proof and native compilation use
+byte-identical snapshots of all three original units. The private package
+snapshot stem is the lowercase name through 64 ASCII bytes, inclusive, and
+`pkg_unit` for longer names. The generated project maps those snapshots to
+the full package unit name at index one. The stem rule applies to workspace
+filenames and imposes no additional language-level identifier limit.
+[Package artifact names](docs/evidence/package-artifact-names-20261211/README.md)
 
 ```text
 package_specification ::= "package" name "is" spark_pragma
-                          package_export* "end" same_name ";"
+                          (package_export* | protected_package_spec_items) "end" same_name ";"
 package_export ::= package_integer_subtype | package_constant | package_signature
 package_integer_subtype ::= "subtype" name "is" "Integer" "range"
                             static_scalar_expression ".." static_scalar_expression ";"
@@ -969,7 +978,7 @@ package_signature ::= "function" name [ "(" package_formals ")" ]
                       "return" package_scalar_mark ";"
                     | "procedure" name [ "(" package_formals ")" ] ";"
 package_body ::= { context_clause } "package" "body" same_name "is" spark_pragma
-                 package_state* package_completion* "end" same_name ";"
+                 (package_state* package_completion* | protected_package_body_items) "end" same_name ";"
 package_state ::= name ":" package_scalar_mark [ package_integer_constraint ]
                   ":=" package_initializer ";"
 package_integer_constraint ::= "range" static_scalar_expression ".." static_scalar_expression
@@ -979,16 +988,19 @@ package_scalar_mark ::= "Integer" | "Boolean" | earlier_exported_integer_subtype
 `package_initializer` is a scalar Integer expression or Boolean condition,
 according to its mark, using only earlier visible package declarations and the
 existing static arithmetic and range rules. Every private state declaration
-requires an exact initial value within its declared domain. Elaboration follows
-source order: specification constants and subtypes, then private body state.
+requires an exact initial value within its declared domain. Specification
+constants and subtypes elaborate in source order before ordinary private body
+state. The protected form below adds its own declaration order.
 An optional object-local range applies only to Integer state/constants and must
 be a static nonempty subset of the selected subtype. There is no executable
 package-body elaboration statement sequence or callable initializer in this fragment.
 
-A specification exports initialized Integer/Boolean constants, nonempty named
-Integer subtypes, and scalar routine signatures. At least one routine signature is required: in this fragment it supplies
-Ada's requirement for a package body; the alternative `Elaborate_Body` pragma is
-not admitted. Each signature introduces one unique nonoverloaded name. Package
+An ordinary package specification can export initialized Integer/Boolean
+constants, nonempty named Integer subtypes and scalar routine signatures.
+It must export at least one routine requiring a body. The
+[protected form](#library-level-protected-scalar-object) meets this requirement
+with the protected operations alone. Silver excludes `Elaborate_Body`.
+Each signature introduces one unique nonoverloaded name in its scope. Package
 functions have read-only scalar parameters
 and scalar results; procedures have scalar `in`, `out` and `in out` parameters.
 `package_formals` is a nonempty semicolon-separated list of
@@ -1001,12 +1013,12 @@ Every signature has exactly one body completion, in the same order as the
 signatures. Name, routine kind, formal names, modes, subtype identities and result
 subtype must match, ignoring ASCII case where Ada does. Equal bounds do not
 permit substituting a different subtype name in a completion. Extra private
-helper routines, forward calls and recursion are excluded. An internal call uses an unqualified name and can
-name only an earlier completed routine, including in unreachable statements and
-empty loops. This source order gives a finite call chain without requiring a
-separate recursive-call proof.
+helper routines, forward calls and recursion are excluded. An internal call to
+an ordinary package routine uses an unqualified name for an earlier completed
+routine, including in unreachable statements and empty loops. This source order
+gives a finite call chain without requiring a separate recursive-call proof.
 
-A function completion may use either its block body or the actual Ada
+An ordinary package function completion may use a block body or the Ada
 expression-function alternative `function F (...) return R is (E);`. Existing
 zero-formal functions omit the formal list in either form. Expression bodies
 have no local declarations and retain matching specification signatures,
@@ -1014,12 +1026,13 @@ completion order, result checks, visibility, state reads and full-domain
 assurance. Expression-function definitions in package specifications remain
 excluded; specifications retain their explicit signature/body-completion shape.
 
-Routine bodies use scalar local declarations, assignments, conditions, finite
-counted loops and the existing scalar return rules. They may refer to visible
-package constants, subtypes and private state. Capture and formal values are
-bound before local initialization. Each body is checked for every value in its
-state and formal declarations' complete domains, including bodies Main never
-calls. Initial state values or preceding calls do not narrow those body domains.
+Ordinary package routine bodies use scalar local declarations, assignments,
+conditions, finite counted loops and the existing scalar return rules. They may
+refer to visible package constants, subtypes and ordinary private state.
+Capture and formal values are bound before local initialization. Each body
+is checked over the full domains of its state and formal parameters, even
+if Main never calls it. Initial state values and earlier calls cannot
+narrow those domains.
 Typed function calls occur throughout the existing scalar expressions and pure
 conditions, including terminal returns, expression-function bodies, local
 initializers, guards, arithmetic, loop bounds, output-prefix RHSs and nested
@@ -1069,9 +1082,10 @@ objects and package values/calls remain excluded there. Main itself and
 package routines may use those constants. Other existing Main constructs retain
 their rules.
 
-Package arrays, Character/String package interfaces or state, private parts and
-types, nested/child/generic/renamed packages, additional application dependencies,
-effectful package functions, author contracts and other pragmas are excluded. These are the
+Package arrays, Character/String package interfaces or state, package private
+parts and private types, nested/child/generic/renamed packages, additional
+application dependencies, effectful package functions, author contracts and
+other pragmas are excluded. These are the
 current scalar-package scope limits, not restrictions inherited from Ada/SPARK.
 The purpose is to establish exact multiunit identity, ordered elaboration and
 shared scalar-state composition before adding larger library and tasking forms.
@@ -1081,6 +1095,79 @@ proved and audited. A successful Main-only report is insufficient. The compiler
 uses its existing modular procedure/function policy with inlining disabled for
 package applications, and compiles the original unit sources without flattening
 or adding author annotations.
+
+#### Library-level protected scalar object
+
+The protected package form permits one shared object of an anonymous type. The
+package specification and body use these alternatives to their ordinary
+declaration lists. The existing byte, expression and operator budgets apply
+across the same three author units.
+
+```text
+protected_package_spec_items ::= (package_integer_subtype | package_constant)*
+                                 "protected" object_name "is" package_signature+
+                                 "private" protected_component+
+                                 "end" same_object_name ";" package_signature*
+protected_component ::= name ":" package_scalar_mark [ package_integer_constraint ]
+                        ":=" component_literal ";"
+component_literal ::= [ "+" | "-" ] integer_literal | "True" | "False"
+protected_package_body_items ::= "protected" "body" same_object_name "is"
+                                 protected_operation_body+ "end" same_object_name ";"
+                                 package_state* package_completion*
+```
+
+The component literal must match the declared scalar kind and lie in the
+declared domain. A Boolean literal must still name the predefined value at
+the declaration site. An earlier declaration that hides `True` or `False`
+prevents that spelling from serving as a component literal. The optional
+range is a static, nonempty Integer range.
+The private cells take their initializer values at specification elaboration.
+Each `protected_operation_body` is a block completion of the corresponding
+signature, in declaration order. It repeats the matching header, followed
+by `is`, any local declarations, `begin`, the statements and `end Op;`
+with the operation's name. Protected functions require this block form.
+The object name must differ from the enclosing package name and all earlier
+exports. Operations and cells share a scope. Their names must differ from each
+other, the enclosing package name and the protected object name. Within
+the object a member may hide an earlier exported constant or subtype.
+An operation may read an earlier exported scalar constant that is still
+visible. An operation's formals and locals may hide a cell but cannot
+repeat the package name. Only the object's operations can access its cells.
+
+Ordinary package declarations follow their own scope's visibility and
+uniqueness rules. An ordinary routine may share a name with an operation,
+and ordinary body state may share a name with a cell.
+
+Each operation starts from the full declared domains of its cells and readable
+formals. It may declare initialized scalar locals. Its executable statements
+are null statements, bare-scalar assignments and scalar conditionals. A
+procedure initializes each `out` formal in declaration order using the
+ordinary output-prefix rules. It may write its own cells and writable formals.
+A function preserves every cell and ends with a single outer scalar return.
+All parts of the operation are call-free, including local initializers,
+conditions and return expressions. Loops are excluded even when empty.
+These restrictions bound lock depth to one and keep a protected action
+finite and free of potentially blocking operations.
+
+Main invokes a public operation as `P.N.Op`. An ordinary procedure in package
+`P` uses `N.Op`. A procedure call is a standalone statement after any output
+prefix. A getter call occupies the whole right-hand side of an assignment to a
+writable bare ordinary scalar, including an `out` initialization in an
+ordinary package procedure. Parenthesizing the getter or using it in an
+initializer, guard, arithmetic expression, return or nested actual is
+excluded. Ordinary functions and Main-local routines cannot call protected
+operations. Each call takes its own snapshot. Actuals and copy-back follow
+the scalar parameter, range and alias rules. For example,
+`X := P.N.Read;` captures a value on which a later guard may rely. A second
+call starts with the full result domain.
+
+The environment task is the sole caller. The compiler selects Ravenscar and
+sequential partition elaboration for proof and compilation. The object uses
+Ada's default ceiling. Static tasks, protected entries, time and integrated
+tasking assurance belong to #418–#421. The counter, two-field mailbox and
+Singleton exercise this scope.
+[Admission, runtime assumptions and controls](docs/protected-objects.md) ·
+[Later increments](docs/ravenscar-tasking-plan.md#ordered-increments-and-completion-boundaries)
 
 ### Named scalar argument associations
 
@@ -1951,6 +2038,7 @@ The catalogue uses these construct identifiers:
 | `integer_array_iteration` | Forward/reverse iteration over constant Integer arrays, with immutable nonstatic elements, declared component entry bounds and existing guard/statement compositions. |
 | `scalar_function`, `scalar_function_call` | Closed scalar-result functions with Integer/Boolean and read-only named Integer-array inputs, block or actual expression bodies, earlier-only typed calls throughout permitted expressions and snapshot initializers, full declared results and unchanged caller frames. |
 | `bounded_library_packages` | One original package specification/body plus Main, initialized private scalar state, ordered scalar routines, qualified exports and complete unit/entity assurance. |
+| `library_level_protected_objects` | One library-level protected object with initialized private Integer or Boolean components, nonblocking procedures and read-only functions called by Main directly or through ordinary package procedures. |
 | `scalar_procedure`, `scalar_procedure_call` | Zero-/input-only or writable-mode procedures with closed local object frames, read-only named Integer-array inputs, leading scalar output initialization, earlier-only positional/named/mixed calls and nonaliasing range-checked copy-back. |
 | `procedure_runtime_effects` | Existing output expressions, validity queries and returning rejection in ordinary local/package procedure statements, composed through calls with fresh invalid-output and guaranteed-rejection summaries. |
 | `named_boolean_constant`, `named_boolean_variable`, `boolean_assignment`, `boolean_expression`, `boolean_comparison` | Initialized scalar Boolean objects, snapshot copies, assignment, logical expressions and Boolean equality/inequality under the visibility, evaluation and xor restrictions above; stored flags retain no scalar or String/input facts. |
@@ -2041,19 +2129,26 @@ Literal/static expressions and plain name output may have no Main safety checks.
 Runtime concatenation and constrained scalar initialization/assignment can emit
 range checks; copied dynamic-length assignments can emit length checks; scalar
 arithmetic can emit overflow checks, division/remainder can emit nonzero-divisor
-checks, and indexed array/String reads and writes can emit index checks. Every emitted application
-safety record must be a proved/info `VC_RANGE_CHECK`, `VC_LENGTH_CHECK`,
-`VC_OVERFLOW_CHECK`, `VC_DIVISION_CHECK` or `VC_INDEX_CHECK`, with complete coverage, approved dependencies and no
-suppression. Length checks require the fixed-bound argument; their absence through
+checks, and indexed array/String reads and writes can emit index checks. These
+checks use `VC_RANGE_CHECK`, `VC_LENGTH_CHECK`, `VC_OVERFLOW_CHECK`,
+`VC_DIVISION_CHECK` or `VC_INDEX_CHECK`. A protected application also
+requires exactly one Main-owned `VC_CEILING_PRIORITY_PROTOCOL` at the Main
+declaration if a retained acquisition is reachable from Main, and none
+otherwise. The witness names the selected package and object. All emitted
+safety records require proved/info status, complete coverage, approved
+dependencies and no suppression. The [report policy](docs/protected-objects-report-capacity.md)
+relies on faithful generation of variable arithmetic checks by GNATprove.
+Length checks require the fixed-bound argument; their absence through
 static elimination is no longer a prerequisite for supporting copies.
 
 Subprogram-bearing programs use GNATprove's `--no-inlining` analysis on the same
 author source. Each declared subprogram, including an unused one, is checked
 over its complete formal domain. Each application report must cover its source-declared entities exactly: Main and
 its local functions/procedures, and, in a package application, the selected package
-and all its declared routines. The original package specification and body are
-audited as well as Main; the same safety classes and
-discharge requirements apply to their records. Successful
+and all its declared routines. The package also owns the protected object
+and each of its operations, including unused ones. The original package
+specification and body are audited alongside Main. Only Main can own the
+ceiling check. Successful
 `SUBPROGRAM_TERMINATION` flow records establish the reported termination checks.
 Local dependencies may name only the identified subprograms' effect and
 absence-of-runtime-error claims; no authored function contract is introduced.
@@ -2061,7 +2156,7 @@ Each unit's runtime references are limited to its own resolved direct operations
 including checked unused procedures. Transitive procedure effects do not grant
 a caller extra runtime imports. Runtime implementation evidence is audited
 separately, including the required Put, Put_Line and First_Or_Default
-postcondition witnesses. No new safety-check class or author contract is added.
+postcondition witnesses. Authors supply no contracts.
 
 Expression-function assurance must additionally cover the pinned producer's
 actual logical definitions, defining equalities, original-source context and
@@ -2080,7 +2175,7 @@ advisory. All output-capable policies also classify the exact `INEFFECTIVE` mess
 produced by statically known predicates. Runtime-effect procedures additionally
 permit the exact `INEFFECTIVE` message `subprogram "NAME" has no effect`, bound
 to that declared procedure's exact name and declaration origin (`main.adb` or
-the package specification). Repeated output permits the four exact overwritten
+the selected package specification snapshot). Repeated output permits the four exact overwritten
 ghost targets `Written_Count`, `Flushed`, `Succeeded` and `Written_Bytes` with
 an eligible direct `Put`/`Put_Line` operation or source-declared output-producing
 procedure. The owning unit's imports select either those bare spellings or their
@@ -2088,9 +2183,9 @@ lowercase `silver_io.*` spellings. The procedure callee must have the exact
 declaration spelling and fit the admitted call scope/order; functions and the
 package root cannot own runtime output. These body flow advisories retain a location in
 `main.adb`, the exact Main or declared local-subprogram entity, flow
-provenance and no suppression. Package reports use the corresponding original
-package file and source-owned package/routine identities; they cannot borrow Main
-locations or entities. Initializers still establish object bounds even when
+provenance and no suppression. Package reports use the corresponding physical
+snapshot filename, original source coordinates and source-owned package or
+routine identities. Initializers still establish object bounds even when
 their bytes are unused. Main and package-body warning lists additionally permit the exact producer
 `imprecise-image` advisory, including its full message with exactly the producer's
 `Image`, `image` or `IMAGE` spelling and its producer state; it never
@@ -2101,16 +2196,16 @@ imprecisely [array-initialization]` with the same producer warning state. This
 withholds a flow initialization fact and replaces no initialization or safety
 obligation. Main and the selected package body also permit only the exact
 `operator-reassociation` message `possible reassociation due to missing
-parentheses [operator-reassociation]`. Its origin must be `main.adb` or that
-package's lowercase `.adb` filename, respectively, never a package `.ads`.
+parentheses [operator-reassociation]`. Its origin must be `main.adb` or the
+selected package body snapshot's `.adb` filename, respectively.
 It requires warning severity, trivial provenance, positive integer line and
 column, unknown status, no entity or justification fields, an empty suppression
 string and empty proof tree under the existing native field/projection policy
 and the evidence auditor's exact producer-field and matching SARIF diagnostic
 policy, detailed in the [trusted boundary](docs/trusted-boundary.md#audit-of-the-boundary).
 It contributes no discharged check and permits no authored suppression. Package
-reports exclude the array-initialization note; the Image note must originate in
-the selected package's original body, never its specification. Other warnings in the
+reports exclude the array-initialization note. The Image note must originate in
+the selected package body snapshot. Other warnings in the
 audited reports fail; naming conventions that make GNATprove omit an advisory
 do not change membership.
 
@@ -2150,10 +2245,10 @@ See [assurance.md](docs/assurance.md) and the
 validation scope and subsequent review repairs.
 
 Authors supply neither contracts nor proof annotations. Admission, proof and
-compilation use the same source bytes. Main is snapshotted as `main.adb`; package
-applications additionally snapshot their original specification and body under
-the selected lowercase package filenames. All three snapshots are rechecked
-after proof and build. Every output
+compilation use the same source bytes. Main is snapshotted as `main.adb`.
+Package applications copy their original specification and body under the
+physical workspace stem defined in the bounded library package section.
+All three snapshots are rechecked after proof and build. Every output
 shell selects the same six library files: the `Silver_IO` spec/body,
 `Silver_Output_Libc` spec, `Silver_Arguments` spec/body and `Silver_Runtime` spec.
 The compiler copies them unchanged, checks their identity after proof and build,

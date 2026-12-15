@@ -40,6 +40,11 @@ theorem At.stateMasks {file ctx before after} (source : At file ctx before after
   rw [source.result, Basic.finish, ite_eq_right (Nat.not_le.mpr source.progress)]
   exact ⟨rfl, rfl⟩
 
+theorem At.callees {file ctx before after} (source : At file ctx before after) :
+    after.directCallees = before.directCallees := by
+  rw [source.result, Basic.finish, ite_eq_right (Nat.not_le.mpr source.progress)]
+  rfl
+
 theorem At.flow {file ctx before after} (source : At file ctx before after) :
     ctx.flow after.scan.facts = {ctx.flow before.scan.facts with path := (ctx.flow before.scan.facts).path.reject} := by
   rw [source.result]

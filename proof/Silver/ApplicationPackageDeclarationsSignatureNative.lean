@@ -15,6 +15,7 @@ inductive Function : Ty → Type
   | validName : Function (.arrow .source (.arrow .nameSpan .truth))
   | sameName : Function (.arrow .source (.arrow .nameSpan (.arrow .nameSpan .truth)))
   | fresh : Function (.arrow .source (.arrow .metadata (.arrow .nameSpan .truth)))
+  | scopedFresh : Function (.arrow .source (.arrow .metadata (.arrow .nameSpan (.arrow .truth .truth))))
   | hide : Function (.arrow .source (.arrow .hiding (.arrow .number (.arrow .number .hiding))))
   | hideOuter : Function (.arrow .source (.arrow .state (.arrow .metadata (.arrow .nameSpan .state))))
   | typeAt : Function (.arrow .source (.arrow .state (.arrow .metadata (.arrow .number .packageType))))
@@ -28,6 +29,7 @@ def functionNames : FunctionNames Function
   | _, .skip => ["skip_at"] | _, .nameAfter => ["silver_output_profile",".","name_after"]
   | _, .take => ["take_token"] | _, .validName => ["packages",".","valid_name"]
   | _, .sameName => ["packages",".","same_name"] | _, .fresh => ["package_name_fresh"]
+  | _, .scopedFresh => ["package_name_fresh"]
   | _, .hide => ["hide_name"] | _, .hideOuter => ["hide_outer"] | _, .typeAt => ["package_type_at"]
   | _, .validState => ["valid_state"] | _, .arrayEnvironment => ["array_bindings",".","valid_environment"]
   | _, .functionMetadata => ["functions",".","valid_metadata"] | _, .maxRoutines => ["packages",".","max_routines"]
@@ -41,6 +43,7 @@ structure Calls where
 def Calls.get (calls : Calls) : ApplicationNative.Calls Function
   | _, .skip => calls.base.skip | _, .nameAfter => calls.base.nameAfter | _, .take => calls.base.take
   | _, .validName => calls.base.validName | _, .sameName => calls.base.sameName | _, .fresh => calls.base.fresh
+  | _, .scopedFresh => fun text info name _ => calls.base.fresh text info name
   | _, .hide => calls.base.hide | _, .hideOuter => calls.base.hideOuter | _, .typeAt => calls.base.typeAt
   | _, .validState => calls.base.stateValid | _, .arrayEnvironment => calls.arrayEnvironment
   | _, .functionMetadata => calls.functionMetadata | _, .maxRoutines => PackageBindings.maxRoutines

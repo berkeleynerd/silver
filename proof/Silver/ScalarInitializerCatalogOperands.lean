@@ -75,7 +75,7 @@ private theorem rawBoolean {file : OriginalFile} {ctx state before} {s : Scope} 
     let checked := checkBoolean ((storedReaders file ctx s state before).booleans c ⟨0, 0⟩)
       (s.caller ctx before) (s.earlier (Packages.initialState ctx.schema)) p (initializerFlow state first after before.cells)
     NativeBoolean.observed (condition file file.prefixBytes c p (booleanDeclarationFacts state) before.cells s.catalog) =
-      (NativeBoolean.cursor checked, NativeBoolean.queries checked) := by
+      (NativeBoolean.cursor checked, NativeBoolean.effects checked) := by
   simp only [condition, fileAt, ↓reduceIte, calls_matched same]
   exact OperandReading.storedBoolean original stored layout first after ⟨0, 0⟩ p start bound
 
@@ -107,7 +107,7 @@ theorem booleanObserved {file : OriginalFile} {ctx state before} {s : Scope} (or
     let checked := checkBoolean (booleanDeclarationGrammar state g.booleans) (s.caller ctx before)
       (s.earlier (Packages.initialState ctx.schema)) b.valueFirst (initializerFlow state b.first b.after before.cells)
     NativeBoolean.observed (condition file file.prefixBytes (booleanDeclarationContext state b) b.valueFirst
-      (booleanDeclarationFacts state) before.cells s.catalog) = (NativeBoolean.cursor checked, NativeBoolean.queries checked) := by
+      (booleanDeclarationFacts state) before.cells s.catalog) = (NativeBoolean.cursor checked, NativeBoolean.effects checked) := by
   let b := booleanDeclarationParts file.prefixBytes state
   have ok : newNameAllowed file.prefixBytes state b.first b.after arguments = true := by
     simp only [booleanDeclarationReady, Bool.and_eq_true, decide_eq_true_eq, and_assoc] at header

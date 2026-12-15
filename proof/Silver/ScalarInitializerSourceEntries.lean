@@ -42,7 +42,15 @@ theorem readArgument_iff {text before after fallback} :
 
 /-- The argument row cannot contain user-function occurrences. Its value is
 selected anew from the raw arguments for this execution. -/
-def argumentScope : Scope := ⟨localLayout, ⟨.noUserCalls, {}, {}, {}, []⟩, fun _ _ => none, []⟩
+def argumentScope : Scope :=
+  let catalog : Visibility.Catalog :=
+    {role := .noUserCalls
+     locals := {}
+     library := {}
+     subtypes := {}
+     formals := []
+     allowsProtectedCalls := false}
+  ⟨localLayout, catalog, fun _ _ => none, []⟩
 
 def argumentRow (file : OriginalFile) (before after : Compose.ParserState) : Declaration :=
   ⟨file.site ⟨before.position, after.position⟩, argumentScope,

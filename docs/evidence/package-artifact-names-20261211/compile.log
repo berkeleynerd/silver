@@ -1,0 +1,12 @@
+Accepted: silver.
+Phase 1 of 3: generation of data representation information ...
+generation of data representation information failed
+continuing analysis with partial data representation
+for details, see log file gnatprove/data_representation_generation.log
+Phase 2 of 3: generation of Global contracts ...
+gprbuild: spawn failed with ERRNO = 36 (File name too long)
+gprbuild: failed command was: /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/image-tools/libexec/spark/bin/gnat2why -c -x ada -gnatA -gnat2022 -gnata -gnato -gnatc -gnates=/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-buFWdu/obj/gnatprove/b51d1beb.tmp -gnatis -gnatec=/tmp/GPR.286481/GNAT-TEMP-000002.TMP -gnatem=/tmp/GPR.286481/GNAT-TEMP-000003.TMP /home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-buFWdu/paaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.adb -o paaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa~1.ali -gnateI1
+gnatprove: error during generation of Global contracts
+ERROR: Command ["/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/image-tools/bin/gnatprove", "-P", "/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/program-buFWdu/program.gpr", "-U", "--mode=all", "--report=all", "--warnings=continue", "--checks-as-errors=on", "--level=2", "--prover=cvc5,z3,altergo", "--steps=100000", "--timeout=0", "--memlimit=1000", "-j1", "--no-loop-unrolling", "--no-inlining"] exited with code 1
+Verification failure for admitted Silver: toolchain or implementation defect.
+ERROR: Command ["/home/canto/src/github.com/berkeleynerd/silver/tmp/named-array-parameters-410/.silver/linux-x86_64/compiler/bin/silver", "compile", "/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-name-bound-508/inputs/main.adb"] exited with code 3

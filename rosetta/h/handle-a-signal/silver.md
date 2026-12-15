@@ -1,6 +1,6 @@
 # Handle a signal
 
-**Excluded from Silver: delay, clock, processes.** The program has to react to an asynchronous OS signal. In SPARK that means a library-level protected object attached to SIGINT with the Attach_Handler aspect (allowed under the Jorvik/Ravenscar tasking subset), plus a main loop that prints, delays and checks the handler's flag. That needs tasking and admitted signal, clock and delay operations, but no fixed Oracle rule breaks, provided the tasking profile can be selected outside the program source rather than with a pragma.
+**Excluded from Silver: delay, clock, processes.** The program must stop periodic output on SIGINT or SIGQUIT, report elapsed time and quit. A protected handler would need a permitted interrupt attachment and an available signal on the target, along with clock and delay operations outside the current policy.
 
 ## Language surface recorded by this assessment
 
@@ -13,4 +13,6 @@ Integers, loops, tasking, packages and records.
 - **clock** (not allowed): Measures elapsed run time so it can report the seconds run when the signal arrives.
 - **processes** (not allowed): Must catch the asynchronous SIGINT (or SIGQUIT) signal from the OS and respond to it in a defined way.
 
-Assessed on 2026-10-15 against page revision 413188 of the [task](https://rosettacode.org/wiki/Handle_a_signal) by claude-opus-5-5 at high effort; confidence medium. The inclusion policy is in `rosetta/coverage.json`.
+Initially assessed on 2026-10-15 against page revision 413188 of the [task](https://rosettacode.org/wiki/Handle_a_signal) by claude-opus-5-5 at high effort; current confidence medium. The inclusion policy is in `rosetta/coverage.json`.
+
+Revised on 2026-12-13 by Codex through targeted source review; see the [review record](../../assessment-protected-objects-20261211.md#tasking-review).

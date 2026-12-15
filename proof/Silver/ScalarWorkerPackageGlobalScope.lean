@@ -26,10 +26,10 @@ theorem GlobalScope.hidden {text : Source} {s : ParserState} (scope : GlobalScop
   ⟨scope.rows, scope.strings, scope.dynamic, scope.arrays, scope.elaborated⟩
 
 theorem GlobalScope.classifier {text : Source} {s : ParserState} (scope : GlobalScope text s) {first last : Nat}
-    (fresh : newNameAllowed text s first last false = true) :
+    (mask : DeclarationMask text s first last) :
     Classifier.BooleanFrame text s (initializationContext s first last) := by
   refine ⟨rfl, rfl, scope.strings, ?_, ?_, Classifier.scalarNames_of_rows scope.rows.scalar,
-    fun source found => scope.rows.boolean_hit fresh source found⟩
+    fun source found => scope.rows.boolean_hit mask source found⟩
   · exact congrArg ArrayBindings.Env.names scope.arrays
   · exact congrArg ArrayBindings.Env.types scope.arrays
 

@@ -67,11 +67,71 @@ theorem MaskTrace.width {file ctx catalog bodies lengths initial code final}
   | conditional _ _ _ _ yes no tail =>
     exact tail closed (no closed (yes closed ⟨length_union .., before.2⟩))
   | @iteration site r header _ _ _ _ _ checks _ _ _ _ _ inside tail =>
-    have next : masks (site.enter r) = ⟨Loop.reads site header, site.before.writes⟩ := congrArg masks checks.input
+    have next : masks (site.enter r) =
+        ⟨Loop.reads site header, site.before.writes, (Loop.readEffect site header).directCallees⟩ := congrArg masks checks.input
     have ready : (masks (site.enter r)).Width := by
       rw [next]
       cases header with
       | counted => exact ⟨length_union .., before.2⟩
+      | range | array => exact before
+    exact tail closed (inside ⟨closed.pure, closed.noArguments, closed.noNames, closed.arrayViews⟩ ready)
+
+private theorem callee_union_length (a b : RoutineSet) : (unionCallees a b).length = maxRoutines := by
+  simp only [unionCallees, List.length_map, List.length_range]
+
+attribute [local irreducible] unionCallees
+
+private theorem basic_callee_width {file ctx catalog bodies lengths before item after}
+    (closed : ClosedFunctionContext ctx) (source : Statements.StepAt file ctx catalog bodies lengths before item after)
+    (prior : before.directCallees.length = maxRoutines) : after.directCallees.length = maxRoutines := by
+  cases source with
+  | null => exact prior
+  | reject source => rw [source.callees]; exact prior
+  | arrayAssignment _ _ original _ _ _ =>
+    have named := original.present
+    simp [arrayTarget, closed.noArrays, ArrayBindings.lookup, ArrayBindings.lookupFrom] at named
+  | textAssignment original _ =>
+    obtain ⟨_, checked, _⟩ := original.checked
+    obtain ⟨_, _, _, _, impure, _⟩ := TextAssignment.Payload.checked checked
+    exact False.elim (Bool.false_ne_true (impure.symm.trans closed.pure))
+  | output original _ _ _ => rw [original.callees]; exact callee_union_length ..
+  | @assignment rhs _ _ _ _ _ _ _ accepted progress =>
+    let text := file.prefixBytes
+    let raw := rhs.finish text ctx catalog before
+    have scan : raw.scan = rhs.scan text ctx before.scan := by
+      unfold raw Assignments.Rhs.finish
+      rw [ite_eq_right accepted]
+    have forward : before.scan.position < (bodyToken text raw.scan (.symbol ";")).position := by rwa [scan]
+    rw [show Basic.finish text before raw = {raw with scan := bodyToken text raw.scan (.symbol ";")} from ite_eq_right (Nat.not_le_of_gt forward)]
+    change raw.directCallees.length = maxRoutines
+    unfold raw Assignments.Rhs.finish
+    rw [ite_eq_right accepted]
+    exact callee_union_length ..
+
+private theorem procedure_callee_width {file} {s : ProcedureCallNative.Sources file} {site id payload out}
+    (source : ProcedureCall.Original s site id payload out) (prior : site.before.directCallees.length = maxRoutines) :
+    out.directCallees.length = maxRoutines := by
+  cases source with
+  | statement trace => exact trace.callee_width prior
+
+/-- The physical traversal retains callee rows through both conditional arms
+and every syntactically present loop body, including empty iterations. -/
+theorem MaskTrace.callee_width {file ctx catalog bodies lengths initial code final}
+    (source : MaskTrace file ctx catalog bodies lengths initial code final) (closed : ClosedFunctionContext ctx)
+    (before : initial.directCallees.length = maxRoutines) : final.directCallees.length = maxRoutines := by
+  induction source with
+  | empty => exact before
+  | basic step _ _ ih => exact ih closed (basic_callee_width closed step before)
+  | procedure original _ _ ih => exact ih closed (procedure_callee_width original before)
+  | conditional _ _ _ _ yes no tail =>
+    exact tail closed (no closed (yes closed (callee_union_length ..)))
+  | @iteration site r header _ _ _ _ _ checks _ _ _ _ _ inside tail =>
+    have next : (site.enter r).directCallees = (Loop.readEffect site header).directCallees :=
+      congrArg ApplicationScan.directCallees checks.input
+    have ready : (site.enter r).directCallees.length = maxRoutines := by
+      rw [next]
+      cases header with
+      | counted => exact callee_union_length ..
       | range | array => exact before
     exact tail closed (inside ⟨closed.pure, closed.noArguments, closed.noNames, closed.arrayViews⟩ ready)
 
@@ -99,6 +159,25 @@ theorem scanned_width {file : OriginalFile} {h : PackageHeader} {s : Initializat
   obtain ⟨_, _, _, trace⟩ := result.trace.decoded
   rw [atSite]
   exact trace.width frame.closed_body_context ⟨width, List.length_replicate⟩
+
+theorem scanned_callee_width {file : OriginalFile} {h : PackageHeader} {s : InitializationFrame}
+    (valid : file.Valid) (frame : Frame file h s)
+    (accepted : (scanned file h s).scan.position ≠ 0) : (scanned file h s).directCallees.length = maxRoutines := by
+  let c := bodyContext h s
+  let sc := scope file h s
+  let static := fun cat => CatalogDeclarations.lookup cat c.arrayTypes
+  let p := machine file c h.catalog static
+  let stop : BodyStop := if h.item.kind = .function then .returnOnly else .endOnly
+  let required := decide (h.item.kind = .procedure) && !s.initialized
+  have atSite : scanned file h s = Application.body p sc (input h s) stop required := by
+    unfold scanned tail
+    rw [show CatalogOperands.fileAt file file.prefixBytes = file from ite_eq_left rfl]
+    rfl
+  obtain ⟨result, _, _⟩ := Application.body_reading p (frame.family static) (frame.entry valid static) frame.prior (atSite ▸ accepted)
+  obtain ⟨_, _, _, trace⟩ := result.trace.decoded
+  rw [atSite]
+  apply trace.callee_width frame.closed_body_context
+  simp only [Application.masks, input, unionCallees, List.length_map, List.length_range]
 
 private theorem union_length (a b : StateSet) : (stateUnion a b).length = maxStates := by
   simp only [stateUnion, List.length_map, List.length_range]
@@ -151,6 +230,17 @@ theorem return_width {c text h catalog ctx scan out} (parsed : checkedReturn c t
     · split at parsed
       · contradiction
       · cases parsed; exact ⟨union_length .., prior.2⟩
+    · cases parsed; exact prior
+
+theorem return_callee_width {c text h catalog ctx scan out} (parsed : checkedReturn c text catalog h ctx scan = some out)
+    (prior : scan.directCallees.length = maxRoutines) : out.directCallees.length = maxRoutines := by
+  dsimp only [checkedReturn] at parsed
+  split at parsed
+  · contradiction
+  · split at parsed
+    · split at parsed
+      · contradiction
+      · cases parsed; simp only [unionCallees, List.length_map, List.length_range]
     · cases parsed; exact prior
 
 end Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.PackageBody

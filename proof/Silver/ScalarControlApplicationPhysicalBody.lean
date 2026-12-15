@@ -113,11 +113,7 @@ private theorem scan_workers_step {file} (lib : PhysicalLibrary) (p : OriginalBo
       exact worker_basic s choice positive
     | conditional =>
       rw [statement, choice] at positive ⊢
-      have opened : Keyword.conditional.after scope before ≠ 0 := by
-        intro absent
-        simp only [select, absent, ne_eq, not_true_eq_false, ite_false] at choice
-        split at choice <;> try contradiction
-        split at choice <;> contradiction
+      have opened : Keyword.conditional.after scope before ≠ 0 := selected_conditional_open choice
       apply worker_if s lengths _ choice opened positive
       intro inner stop advanced entry
       dsimp only

@@ -34,6 +34,7 @@ theorem ordinary_installed_domain {file : OriginalFile} {length reader cells bas
   have outputWidth := installed_width outputRead (show (begun c file.prefixBytes locals).reads.length = maxStates from localWidth)
   have present := (ending_includes frame.typed.2.2.2.2.1 returnedRead endRead).1
   have mask := return_width returnedRead (scanned_width valid frame outputWidth present)
+  have returnedCallees := return_callee_width returnedRead (scanned_callee_width valid frame present)
   obtain ⟨forward, named, stored⟩ := checkedEnding_source endRead
   let last := c.primitives.nameAfter file.prefixBytes (c.primitives.skipAt file.prefixBytes
     (c.primitives.takeToken file.prefixBytes returned.scan.position (.word "end")))
@@ -48,8 +49,10 @@ theorem ordinary_installed_domain {file : OriginalFile} {length reader cells bas
     exact Nat.le_trans (Nat.succ_le_of_lt room) total
   have reads : arm.reads.length = returned.reads.length := congrArg (fun a : ArmResult => a.reads.length) stored
   have writes : arm.writes.length = returned.writes.length := congrArg (fun a : ArmResult => a.writes.length) stored
+  have callees : arm.directCallees.length = returned.directCallees.length :=
+    congrArg (fun a : ArmResult => a.directCallees.length) stored
   have domain := arm.installed_domain h globals size framed frame.typed (MetadataTypes.routine_at frame.typed h.index)
-    index bounded (reads.trans mask.1) (writes.trans mask.2)
+    index bounded (reads.trans mask.1) (writes.trans mask.2) (callees.trans returnedCallees)
   exact ⟨domain.2, position ▸ forward, bounded⟩
 
 /-- An ordinary completion preserves the previously established declaration

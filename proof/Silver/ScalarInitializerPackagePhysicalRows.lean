@@ -31,7 +31,7 @@ theorem scalar_row {file : OriginalFile} {bound info ctx before}
     {s out : PackageObjectNative.Frame} (scope : Scope) (prior : Prefix) (span : ApplicationUnits.Span)
     (text : s.text = file.prefixBytes) (localObject : s.localObject = true)
     (catalog : scope.catalog = {s.catalog with subtypes := s.result.object.frame.subtypeNames})
-    (library : scope.catalog.library = info) (role : scope.catalog.role = .packageRoutine)
+    (library : scope.catalog.library = info) (role : scope.catalog.role = .packageRoutine ∨ scope.catalog.role = .protectedAction)
     (bodies : scope.earlier = prior.bodies)
     (stored : Stored bound info ctx (initializationContext s.result.object.frame s.first s.last) before)
     (layout : scope.layout = ApplicationPackageFrameLayout.layout bound info (initializationContext s.result.object.frame s.first s.last))
@@ -55,7 +55,8 @@ theorem scalar_row {file : OriginalFile} {bound info ctx before}
       let d := originalInteger file span scope s.first (decide (s.constantEnd = 0)) s.constraint.bounds value
       d.Form ctx before ∧ d.admit ctx before = some value.bounds ∧ d.PackageShape prior ∧
         Stored bound info ctx (initializationContext out.result.object.frame s.first s.last) (d.next ctx before value.bounds) ∧
-        ∀ cell ∈ d.packageReads prior, cell ∈ info.effectCells out.result.reads := by
+        (∀ cell ∈ d.packageReads prior, cell ∈ info.effectCells out.result.reads) ∧
+        out.result.object.frame.directCallees = PackageBindings.unionCallees s.original.directCallees d.packageCallees := by
   let c := initializationContext s.result.object.frame s.first s.last
   let g := (readers file c ctx scope before ⟨s.first, s.last⟩).integer .allElements (PackageStored.initial ctx c)
   have raw : scalarValue (calls file reader cells) s =
@@ -82,9 +83,12 @@ theorem scalar_row {file : OriginalFile} {bound info ctx before}
   have exactReads : out.result.reads = (ReadEffects.complete ⟨c, scope.catalog, none⟩
       (.integer value.original.value.term) value.original.value.entries).stateReads := by
     rw [scalar_reads read, full, effects]
-  refine ⟨value, checked, form, admitted, shaped, next, ?_⟩
-  rw [← library]
-  exact integer_covered (library.symm ▸ layout) role (library.symm ▸ capacity) (library.symm ▸ summaries) exactReads
+  refine ⟨value, checked, form, admitted, shaped, next, ?_, ?_⟩
+  · rw [← library]
+    exact integer_covered (library.symm ▸ layout) role (library.symm ▸ capacity) (library.symm ▸ summaries) exactReads
+  · change out.result.object.frame.directCallees = PackageBindings.unionCallees s.original.directCallees
+      (ReadEffects.directCallees (.integer value.original.value.term) value.original.value.entries)
+    rw [scalar_callees read, full, effects, ReadEffects.complete_callees]
 
 /-- The physical Boolean branch retains its original condition, all nested
 actual reads and its actual runtime snapshot; Boolean_Value is never used as
@@ -94,7 +98,7 @@ theorem boolean_row {file : OriginalFile} {bound info ctx before}
     {s out : PackageObjectNative.Frame} (scope : Scope) (prior : Prefix) (span : ApplicationUnits.Span)
     (text : s.text = file.prefixBytes) (localObject : s.localObject = true)
     (catalog : scope.catalog = {s.catalog with subtypes := s.result.object.frame.subtypeNames})
-    (library : scope.catalog.library = info) (role : scope.catalog.role = .packageRoutine)
+    (library : scope.catalog.library = info) (role : scope.catalog.role = .packageRoutine ∨ scope.catalog.role = .protectedAction)
     (bodies : scope.earlier = prior.bodies)
     (stored : Stored bound info ctx (initializationContext s.result.object.frame s.first s.last) before)
     (layout : scope.layout = ApplicationPackageFrameLayout.layout bound info (initializationContext s.result.object.frame s.first s.last))
@@ -117,14 +121,15 @@ theorem boolean_row {file : OriginalFile} {bound info ctx before}
       let d := originalBoolean file span scope s.first (decide (s.constantEnd = 0)) value
       d.Form ctx before ∧ d.admit ctx before = some () ∧ d.PackageShape prior ∧
         Stored bound info ctx (initializationContext out.result.object.frame s.first s.last) (d.next ctx before ()) ∧
-        ∀ cell ∈ d.packageReads prior, cell ∈ info.effectCells out.result.reads := by
+        (∀ cell ∈ d.packageReads prior, cell ∈ info.effectCells out.result.reads) ∧
+        out.result.object.frame.directCallees = PackageBindings.unionCallees s.original.directCallees d.packageCallees := by
   let c := initializationContext s.result.object.frame s.first s.last
   let conditions := (readers file c ctx scope before ⟨0, 0⟩).condition .allElements
   let g := conditionOperand conditions (PackageStored.initial ctx c)
   have raw : booleanValue (calls file reader cells) s =
       (((calls file reader cells).boolean file.prefixBytes s.result.object.frame s.result.object.initFirst s.first s.last scope.catalog).1.after,
        ((calls file reader cells).boolean file.prefixBytes s.result.object.frame s.result.object.initFirst s.first s.last scope.catalog).2.stateReads) := by
-    simp only [booleanValue, localObject, ↓reduceIte, text, ← catalog]
+    simp only [booleanValue, booleanFields, localObject, ↓reduceIte, text, ← catalog]
   have observed : (booleanValue (calls file reader cells) s).1 = NativeBoolean.cursor
       (checkBoolean g (scope.caller ctx before) (scope.earlier (initialState ctx.schema)) s.result.object.initFirst (scope.flow ctx before)) := by
     rw [raw]
@@ -144,8 +149,14 @@ theorem boolean_row {file : OriginalFile} {bound info ctx before}
       (.boolean value.original.value.term) value.original.value.entries).stateReads := by
     rw [boolean_reads read, raw, full]
     exact congrArg ScalarReadEffects.ReadEffect.stateReads effects
-  refine ⟨value, checked, form, admitted, shaped, next, ?_⟩
-  rw [← library]
-  exact boolean_covered (library.symm ▸ layout) role (library.symm ▸ capacity) (library.symm ▸ summaries) exactReads
+  refine ⟨value, checked, form, admitted, shaped, next, ?_, ?_⟩
+  · rw [← library]
+    exact boolean_covered (library.symm ▸ layout) role (library.symm ▸ capacity) (library.symm ▸ summaries) exactReads
+  · rw [boolean_callees localObject read, text, ← catalog, full]
+    change PackageBindings.unionCallees _ _ = PackageBindings.unionCallees _
+      (ReadEffects.directCallees (.boolean value.original.value.term) value.original.value.entries)
+    exact congrArg (PackageBindings.unionCallees s.original.directCallees)
+      ((congrArg ScalarReadEffects.ReadEffect.directCallees effects).trans
+        (ReadEffects.complete_callees ..))
 
 end Silver.ScalarFunctions.Initializers.PackagePhysical

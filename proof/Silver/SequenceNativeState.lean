@@ -26,6 +26,7 @@ structure Context where
   pure : Bool
   assignedInFunctions : Bool
   directUses : Names.OperationSet
+  directCallees : PackageBindings.RoutineSet
   «hiding» : HiddenMarks
   firstParameter : Nat
   procedures : ProcedureBindings.Metadata
@@ -48,7 +49,8 @@ def invalid : Scan := ⟨0, 0, 0, false, false⟩
 def contextOf (scan : ScanResult) : Context :=
   ⟨scan.state.names, scan.state.dynamicFirst, scan.state.dynamicAfter,
     scan.state.scalarNames, scan.state.arrayNames, scan.state.subtypeNames, scan.state.booleanNames,
-    scan.state.functions, scan.state.pure, scan.state.assignedInFunctions, scan.state.directUses, scan.state.hiding,
+    scan.state.functions, scan.state.pure, scan.state.assignedInFunctions,
+    scan.state.directUses, scan.state.directCallees, scan.state.hiding,
     scan.state.firstParameter, scan.state.procedures, scan.state.firstProcedureParameter,
     scan.state.contextFirst, scan.state.packageFirst, scan.state.packageAfter⟩
 
@@ -58,7 +60,8 @@ def bodyOf (scan : ScanResult) : Scan :=
 def expand (context : Context) (scan : Scan) : ScanResult :=
   ⟨⟨scan.position, context.names, context.dynamicFirst, context.dynamicAfter,
       scan.target, scan.capacity, context.scalarNames, context.arrayNames, context.subtypeNames, context.booleanNames,
-      context.functions, context.pure, context.assignedInFunctions, context.directUses, context.hiding,
+      context.functions, context.pure, context.assignedInFunctions,
+      context.directUses, context.directCallees, context.hiding,
       context.firstParameter, context.procedures,
       context.firstProcedureParameter, context.contextFirst, context.packageFirst, context.packageAfter⟩, scan.assigned, scan.output⟩
 

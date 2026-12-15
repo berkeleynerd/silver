@@ -153,7 +153,7 @@ theorem readPackage_record {file : OriginalFile} {globals : ParserState} {info :
   · contradiction
 
 /-- The original matched header supplies the exact native expression-body
-record whose exit cursor and state-read mask are written back to metadata. -/
+record whose exit cursor and complete read effect are written back to metadata. -/
 theorem matched_package_record {file : OriginalFile} {globals : ParserState} {info : PackageBindings.Metadata}
     {prior : Prefix} {out : ApplicationPackageBodies.CompletionResult} (original : file.Valid) (valid : ValidText file.prefixBytes)
     (framed : ReaderFrame file.prefixBytes globals) (typed : info.Typed) (started : file.first ≤ globals.position)
@@ -163,7 +163,7 @@ theorem matched_package_record {file : OriginalFile} {globals : ParserState} {in
     let readers := h.sourceReaders file prior valid entered
     ∃ body start closePos, BodyAt readers (callerAt h.context) h.frame.position body start closePos ∧
       runPackageBody h file prior valid entered = ⟨body.after, h.bodyReads body⟩ ∧
-      out = h.finish globals body.after (h.bodyReads body).stateReads := by
+      out = h.finish globals body.after (h.bodyReads body) := by
   obtain ⟨body, start, closePos, parsed, spelling, finished, _⟩ :=
     readMatchedPackageCompletion_source original valid framed typed started completed
   exact ⟨body, start, closePos, spelling, readPackage_record original valid framed typed started parsed, finished⟩

@@ -1,0 +1,125 @@
+V "GNAT Lib v16"
+A -gnatA
+A -gnat2022
+A -gnata
+A -gnato
+A -gnatdM
+A -mtune=generic
+A -march=x86-64
+P DB LC TF ES ZX
+
+RN
+RR SIMPLE_BARRIERS
+RR NO_ABORT_STATEMENTS
+RR NO_ASYNCHRONOUS_CONTROL
+RR NO_CALENDAR
+RR NO_DYNAMIC_ATTACHMENT
+RR NO_DYNAMIC_CPU_ASSIGNMENT
+RR NO_DYNAMIC_PRIORITIES
+RR NO_ENTRY_QUEUE
+RV NO_IO
+RV NO_IMPLICIT_CONDITIONALS
+RR NO_IMPLICIT_HEAP_ALLOCATIONS
+RR NO_LOCAL_TIMING_EVENTS
+RR NO_LOCAL_PROTECTED_OBJECTS
+RR NO_PROTECTED_TYPE_ALLOCATORS
+RR NO_RELATIVE_DELAY
+RR NO_REQUEUE_STATEMENTS
+RR NO_SELECT_STATEMENTS
+RR NO_SPECIFIC_TERMINATION_HANDLERS
+RR NO_TASK_ALLOCATORS
+RR NO_TASK_ATTRIBUTES_PACKAGE
+RR NO_TASK_HIERARCHY
+RR NO_TASK_TERMINATION
+RR NO_TERMINATE_ALTERNATIVES
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_ASPECT_SPECIFICATIONS
+RV NO_IMPLEMENTATION_PRAGMAS
+RR MAX_PROTECTED_ENTRIES=1
+RR MAX_SELECT_ALTERNATIVES=0
+RR MAX_TASK_ENTRIES=0
+RR MAX_ASYNCHRONOUS_SELECT_NESTING=0
+
+U silver_io%b		silver_io.adb		669dc7af NE OO PK
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W interfaces%s		interfac.ads		interfac.ali
+W interfaces.c%s	i-c.adb			i-c.ali
+W silver_output_libc%s	silver_output_libc.ads	silver_output_libc.ali
+W system%s		system.ads		system.ali
+
+U silver_io%s		silver_io.ads		ee044e78 EE NE OO PK
+W ada%s			ada.ads			ada.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+
+D ada.ads		20260430083320 76789da1 ada%s
+D a-ioexce.ads		20260430083320 40018c65 ada.io_exceptions%s
+D a-stream.ads		20260430083320 cb01a8f8 ada.streams%s
+D a-string.ads		20260430083320 90ac6797 ada.strings%s
+D a-sttebu.ads		20260430083320 f1ad67a2 ada.strings.text_buffers%s
+D a-stuten.ads		20260430083320 c6ced0ae ada.strings.utf_encoding%s
+D a-tags.ads		20260430083320 2dbf449c ada.tags%s
+D a-textio.ads		20260430083320 34ef47de ada.text_io%s
+D a-unccon.ads		20260430083320 0e9b276f ada.unchecked_conversion%s
+D interfac.ads		20260430083320 9111f9c1 interfaces%s
+D i-c.ads		20260430083320 dbdd3be7 interfaces.c%s
+D i-cstrea.ads		20260430083320 ffd01b9d interfaces.c_streams%s
+D silver_io.ads		20261211041708 daeb09a6 silver_io%s
+D silver_io.adb		20261211041708 8325db53 silver_io%b
+D silver_output_libc.ads  20261211041708 0639e720 silver_output_libc%s
+D system.ads		20260430083320 e2b7c99d system%s
+D s-crtl.ads		20260430083320 823b6536 system.crtl%s
+D s-exctab.ads		20260430083320 91bef6ef system.exception_table%s
+D s-ficobl.ads		20260430083320 dc5161d4 system.file_control_block%s
+D s-parame.ads		20260430083320 a1aeab5c system.parameters%s
+D s-putima.ads		20260430083320 1b989439 system.put_images%s
+D s-stalib.ads		20260430083320 1c9580f6 system.standard_library%s
+D s-stoele.ads		20260430083320 ccded4e8 system.storage_elements%s
+D s-unstyp.ads		20260430083320 fa2a7f59 system.unsigned_types%s
+D s-wchcon.ads		20260430083320 d9032363 system.wch_con%s
+D /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/low-ceiling-control/ravenscar.adc  20261211041826 00000000
+G a e
+G c Z s b [put_line silver_io 18 14 none]
+G c Z s b [put silver_io 29 14 none]
+G r c none [put_line silver_io 18 14 none] [set_exit_status silver_output_libc 22 14 none]
+G r c none [put_line silver_io 18 14 none] [put_byte silver_output_libc 10 13 none]
+G r c none [put_line silver_io 18 14 none] [flush silver_output_libc 15 13 none]
+G r c none [put silver_io 29 14 none] [set_exit_status silver_output_libc 22 14 none]
+G r c none [put silver_io 29 14 none] [put_byte silver_output_libc 10 13 none]
+G r c none [put silver_io 29 14 none] [flush silver_output_libc 15 13 none]
+X 1 ada.ads
+18K9*Ada 22e8 13|1r6 19r32 30r32
+X 8 a-textio.ads
+58K13*Text_IO 785e16 13|1w10 19r36 30r36
+60@24*File_System 13|19r44 30r44
+X 10 interfac.ads
+47K9*Interfaces 247e15 14|1r6 5r13 7r16 24r13 25r23 50r16 67r13 68r23
+X 11 i-c.ads
+33K20*C 605e17 14|1w17 5r24 7r27 24r24 25r34 50r27 67r24 68r34
+62I9*int<integer> 14|5r26 7r29 24r26 25r36 50r29 67r26 68r36
+X 13 silver_io.ads
+2K9*Silver_IO 37l5 37e14 14|4b14 85l5 85t14
+5i4*Max_Length{positive} 8r33 10r39 23r56 34r56 14|13r24 56r24
+18U14*Put_Line 18>24 14|6b14 48l8 48t16
+18a24 Item{string} 23r41 24r40 25r44 25r59 14|6b24 13r10 18r20 19r67 22r40
+. 22r46 24r46 25r56 30r43
+29U14*Put 29>19 14|49b14 84l8 84t11
+29a19 Item{string} 34r41 35r40 36r44 36r59 14|49b19 56r10 61r20 62r67 65r40
+. 65r46 67r46 68r56 73r43
+X 14 silver_io.adb
+7i7 Status{11|62I9} 23m10 25r13 32m7 33r10 41m7 42r10
+18i11 Index{integer} 19r59 24r52 25r62 30r49
+21i32 Offset{integer} 22r30 22r60
+50i7 Status{11|62I9} 66m10 68r13 77m7 78r10
+61i11 Index{integer} 62r59 67r52 68r62 73r49
+64i32 Offset{integer} 65r30 65r60
+X 15 silver_output_libc.ads
+4K9*Silver_Output_Libc 14|3w6 14r10 23r20 26r13 32r17 34r10 41r17 43r10 57r10
+. 66r20 69r13 77r17 79r10 15|26e23
+10V13*Put_Byte{11|62I9} 14|23s39 32s36 66s39
+15V13*Flush{11|62I9} 14|41s36 77s36
+22U14*Set_Exit_Status 14|14s29 26s32 34s29 43s29 57s29 69s32 79s29
+X 16 system.ads
+37K9*System 14|2w6 41r43 77r43 16|155e11
+67M9*Address
+69m4*Null_Address{67M9} 14|41r50 77r50
+

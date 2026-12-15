@@ -1,0 +1,6 @@
+{
+  "full_sha256": "027767687db6e05d42283042cd6921ab46d3ede3ab1ebae6aadd39061d01d002",
+  "checked_prefix_sha256": "4339fb451ebc3303a52927cdb25de5f08229edbcccb4c9cd5128282c17a64714",
+  "excluded_start": "private theorem suffix_equal",
+  "scope": "Complete helper contracts preceding marker; not the full shell/completion"
+}

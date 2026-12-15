@@ -1,0 +1,25 @@
+{
+  "host": "linux-x86_64",
+  "baseline": "ffffe92a546903253e0f47b5e9c0377f0c136982",
+  "binary_sha256": "84006c13d4af34be7a2358765f6c05bfc8ba328a1d35407d9f0e027fef70c79d",
+  "runs": {
+    "check": "20261211T042145-3e0141624feb",
+    "compile": "20261211T042908-212314ff01e8"
+  },
+  "inputs": {
+    "main.adb": {
+      "bytes": 1479,
+      "sha256": "3b9a8ba59aedfafc18bcc6cdc3c0705489e0a011cc42d7349b497dc6f48705bf"
+    },
+    "paaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.adb": {
+      "bytes": 829,
+      "sha256": "0ed360ccc77a403dfc31187c9db4a52da636c5b9c93979b37568236afb1f4944"
+    },
+    "paaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.ads": {
+      "bytes": 658,
+      "sha256": "0812eada1b44f3a8852d9ad7de6745365a00ca9cfe7e9e718ac3e447a194adec"
+    }
+  },
+  "package_identifier_bytes": 248,
+  "filesystem_name_max": 255
+}

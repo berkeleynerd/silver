@@ -14,8 +14,9 @@ theorem append_parameter {info : Metadata} (typed : info.Typed)
     (room : info.parameters.length < maxFormals) (item : Formal) (itemTyped : item.Typed) :
     ({info with parameters := info.parameters ++ [item]} : Metadata).Typed := by
   rcases typed with ⟨name, bodyName, units, exports, states, routines, completed, parameters,
-    exportTypes, stateTypes, routineTypes, parameterTypes⟩
-  refine ⟨name, bodyName, units, exports, states, routines, completed, ?_, exportTypes, stateTypes, routineTypes, ?_⟩
+    exportTypes, stateTypes, routineTypes, parameterTypes, protectedFields⟩
+  refine ⟨name, bodyName, units, exports, states, routines, completed, ?_, exportTypes, stateTypes,
+    routineTypes, ?_, protectedFields⟩
   · simp only [List.length_append, List.length_singleton]
     omega
   · intro value member

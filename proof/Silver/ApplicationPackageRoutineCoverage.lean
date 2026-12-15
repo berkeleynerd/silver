@@ -130,7 +130,7 @@ theorem package_routine_ordinals {reader completion calls sources result}
   simp only [List.length_map] at lengths
   have count := covered.count
   rw [zero, Nat.zero_add] at count
-  refine ⟨count.symm.trans (finished.2.2.trans lengths), covered.routineDeclarations, covered.formalDeclarations, ?_⟩
+  refine ⟨count.symm.trans (finished.2.trans lengths), covered.routineDeclarations, covered.formalDeclarations, ?_⟩
   intro offset row found
   simpa only [zero, Nat.zero_add] using covered.ordinal offset row found
 

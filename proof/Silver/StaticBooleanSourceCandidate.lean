@@ -5,7 +5,7 @@ import all Init.Data.Repr
 
 @[expose] public section
 
-/-! Focused token proposal for the four native Boolean helpers. Final source
+/-! Focused token proposal for the native Boolean readers and atom helper. Final source
 certification must separately instantiate Checked on the authoritative complete
 source tokens. This proposal only checks the typed trees against their intended
 source spelling before the expensive complete source checkpoint. -/
@@ -13,11 +13,19 @@ namespace Silver.BooleanElaboration.Native.SourceChecks
 set_option maxRecDepth 100000
 set_option maxHeartbeats 10000000
 
-/- Ada source fragment SHA256: 1263ecdb902adffc87ec770bf67bf195ac0ca4861f99191d976614f8463d3578 -/
+/- Ada source fragment SHA256: 59fd6b55f25b34d72258ca74ae2cfc19947199687d93d62409cf6a70a49f8753 -/
 def candidateTokens : List String := [
   "type", "static_boolean_result", "is", "record", "after", ":", "literal_position", ":=", "0", ";", "value", ":",
   "boolean", ":=", "false", ";", "end", "record", ";", "invalid_static_boolean", ":", "constant", "static_boolean_result", ":=",
-  "(", "others", "=>", "<", ">", ")", ";", "function", "static_boolean_at", "(", "text", ":",
+  "(", "others", "=>", "<", ">", ")", ";",
+  "function", "static_boolean_atom_after", "(", "text", ":", "string", ";", "frame", ":", "parser_state", ";", "position",
+  ":", "literal_position", ")", "return", "literal_position", "with", "no_inline", ",", "global", "=>", "null", ",",
+  "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length",
+  "in", "1", "..", "max_source_length", "and", "then", "valid_state", "(", "text", ",", "frame", ")",
+  "and", "then", "position", "<=", "text", "'", "last", "+", "1", "is", "begin", "return",
+  "boolean_atom_after", "(", "text", ",", "context_of", "(", "(", "frame", ",", "false", ",", "false",
+  ")", ")", ",", "position", ")", ";", "end", "static_boolean_atom_after", ";",
+  "function", "static_boolean_at", "(", "text", ":",
   "string", ";", "frame", ":", "parser_state", ";", "position", ":", "literal_position", ")", "return", "static_boolean_result",
   "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1",
   "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_state",
@@ -49,8 +57,8 @@ def candidateTokens : List String := [
   "boolean_names", ".", "items", "(", "found", ")", ".", "value", ")", ";", "elsif", "found",
   "=", "0", "and", "then", "reference", ".", "qualifier_first", "=", "0", "and", "then", "reference",
   ".", "first", "/=", "0", "and", "then", "reference", ".", "after", ">", "reference", ".",
-  "first", "and", "then", "boolean_atom_after", "(", "text", ",", "context_of", "(", "(", "frame", ",",
-  "false", ",", "false", ")", ")", ",", "position", ")", "/=", "0", "then", "if",
+  "first", "and", "then",
+  "static_boolean_atom_after", "(", "text", ",", "frame", ",", "position", ")", "/=", "0", "then", "if",
   "name_is", "(", "text", ",", "reference", ".", "first", ",", "reference", ".", "after", ",",
   "\"true\"", ")", "then", "return", "(", "reference", ".", "after", ",", "true", ")", ";",
   "elsif", "name_is", "(", "text", ",", "reference", ".", "first", ",", "reference", ".", "after",
@@ -136,11 +144,13 @@ def candidateTokens : List String := [
 theorem candidate_checked : Checked candidateTokens where
   resultRecord := by decide +kernel
   invalid := by decide +kernel
+  atomHeader := by decide +kernel
   primaryHeader := by decide +kernel
   factorHeader := by decide +kernel
   relationHeader := by decide +kernel
   conditionSpec := by decide +kernel
   conditionImpl := by decide +kernel
+  atomBody := by decide +kernel
   primaryBody := by
     simp only [Native.primaryBody, Native.Body.render, Native.primaryCommands,
       Native.Command.list, List.foldr, Native.Command.render, Native.Command.renderElse]

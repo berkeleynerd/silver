@@ -1,0 +1,11 @@
+20261211042154
+-c
+-x
+ada
+-gnatA
+-gnat2022
+-gnata
+-gnato
+-gnatc
+-gnates=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-producer-508/docs/evidence/protected-objects-508-20261211/cases/mailbox-production-io/out/obj/explore/application/gnatprove/38823cf7.tmp
+-gnatis

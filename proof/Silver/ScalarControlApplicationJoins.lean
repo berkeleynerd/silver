@@ -11,7 +11,7 @@ open Ordinary (OriginalBody Scope)
 
 structure FlowDomain {file} (p : OriginalBody file) (scope : Scope) (facts : ActiveFlow) : Prop where
   reader : ReaderDomain scope.ctx facts
-  hidden : scope.catalog.role = .packageRoutine → Hidden file.prefixBytes scope.ctx p.layout (scope.ctx.flow facts)
+  hidden : (scope.catalog.role = .packageRoutine ∨ scope.catalog.role = .protectedAction) → Hidden file.prefixBytes scope.ctx p.layout (scope.ctx.flow facts)
 
 theorem flow_domain {file p scope scan} (entry : OriginalBody.Entry (file := file) p scope scan) :
     FlowDomain p scope scan.scan.facts :=
@@ -51,7 +51,7 @@ theorem at_keyword {file p scope before} (entry : OriginalBody.Entry (file := fi
   exact ⟨at_position_entry entry _ first bound, forward⟩
 
 /-- ELSE, ELSIF and END IF retain both package masks and the accumulated output flag. -/
-def armEffects (scan : ApplicationScan) : Masks × Bool := (masks scan, scan.scan.outputOnInvalid)
+def armEffects (scan : ApplicationScan) : Masks × Bool × DirectFields := (masks scan, branchEffects scan)
 
 /-- ELSE starts at its token's successor. The omitted alternative starts
 and ends at the restored false scan, carrying all prior arm effects. -/
@@ -92,8 +92,8 @@ theorem choice_reading {file p scope state item guard rest} (frame : GuardFrames
     rw [frame.source.input]
     rfl
   refine ⟨_, .conditional frame.source begins yesSource noSource (negative.trans frame.negative) ?_
-      ⟨hazard.trans (congrArg Prod.snd initial).symm,
-        congrArg Prod.snd otherMasks, congrArg Prod.snd final⟩ .empty,
+      (.ofBranches hazard (congrArg Prod.snd initial).symm (congrArg Prod.snd otherMasks)
+        (congrArg Prod.snd final)) .empty,
     p.choice_traits guard yesTraits noTraits, ?_⟩
   · rw [ends, ← last, ParseContext.flow_join]
   · have guarded : masks (positiveScan p scope state) = (masks before).guard scope.ctx scope.catalog guard := by

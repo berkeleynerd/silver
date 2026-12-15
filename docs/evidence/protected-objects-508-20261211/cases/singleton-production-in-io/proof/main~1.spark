@@ -1,0 +1,446 @@
+{
+  "assumptions": [
+    {
+      "assumptions": [
+        {
+          "arg": 2,
+          "predicate": "CLAIM_POST"
+        },
+        {
+          "arg": 3,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 4,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 5,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 6,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 2,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 3,
+          "predicate": "CLAIM_AORTE"
+        },
+        {
+          "arg": 4,
+          "predicate": "CLAIM_AORTE"
+        },
+        {
+          "arg": 5,
+          "predicate": "CLAIM_AORTE"
+        },
+        {
+          "arg": 6,
+          "predicate": "CLAIM_AORTE"
+        },
+        {
+          "arg": 2,
+          "predicate": "CLAIM_AORTE"
+        }
+      ],
+      "claim": {
+        "arg": 1,
+        "predicate": "CLAIM_AORTE"
+      }
+    }
+  ],
+  "entities": {
+    " 1": {
+      "name": "Main",
+      "sloc": [
+        {
+          "column": 11,
+          "file": "main.adb",
+          "line": 2
+        }
+      ]
+    },
+    " 2": {
+      "name": "Silver_IO.Put_Line",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_io.ads",
+          "line": 18
+        }
+      ]
+    },
+    " 3": {
+      "name": "Protected_Example.Singleton.Get",
+      "sloc": [
+        {
+          "column": 16,
+          "file": "protected_example.ads",
+          "line": 5
+        }
+      ]
+    },
+    " 4": {
+      "name": "Protected_Example.Singleton.Set",
+      "sloc": [
+        {
+          "column": 17,
+          "file": "protected_example.ads",
+          "line": 4
+        }
+      ]
+    },
+    " 5": {
+      "name": "Protected_Example.Snapshot",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "protected_example.ads",
+          "line": 10
+        }
+      ]
+    },
+    " 6": {
+      "name": "Protected_Example.Store",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "protected_example.ads",
+          "line": 9
+        }
+      ]
+    }
+  },
+  "flow": [
+    {
+      "check_tree": {
+      },
+      "col": 4,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 4,
+      "message": {
+        "text": "initialization of \"Result\" has no effect"
+      },
+      "msg_id": 0,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main~1__flow__0.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 7,
+      "message": {
+        "text": "\"Flushed\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 1,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main~1__flow__1.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 7,
+      "message": {
+        "text": "\"Succeeded\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 2,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main~1__flow__2.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 7,
+      "message": {
+        "text": "\"Written_Bytes\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 3,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main~1__flow__3.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 7,
+      "message": {
+        "text": "\"Written_Count\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 4,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main~1__flow__4.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 10,
+      "message": {
+        "text": "\"Flushed\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 5,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main~1__flow__5.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 10,
+      "message": {
+        "text": "\"Succeeded\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 6,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main~1__flow__6.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 10,
+      "message": {
+        "text": "\"Written_Bytes\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 7,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main~1__flow__7.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "flow",
+      "line": 10,
+      "message": {
+        "text": "\"Written_Count\" is set by \"Put_Line\" but not used after the call"
+      },
+      "msg_id": 8,
+      "rule": "INEFFECTIVE",
+      "severity": "warning",
+      "tracefile": "main~1__flow__8.trace",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ],
+  "pragma_assume": [
+  ],
+  "progress": "PROGRESS_PROOF",
+  "proof": [
+    {
+      "check_col": 11,
+      "check_file": "main.adb",
+      "check_line": 2,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.24730000000000E-02
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.00000000000000E-06
+            },
+            "altergo": {
+              "result": "High failure (signaled)",
+              "steps": 1,
+              "time": 3.86900000000000E-03
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 11,
+      "entity": 1,
+      "file": "main.adb",
+      "how_proved": "prover",
+      "line": 2,
+      "message": {
+        "text": "ceiling priority protocol is respected for \"Protected_Example.Singleton\""
+      },
+      "msg_id": 9,
+      "rule": "VC_CEILING_PRIORITY_PROTOCOL",
+      "severity": "info",
+      "stats": {
+        "Z3": {
+          "count": 1,
+          "max_steps": 1,
+          "max_time": 9.99999997475243E-07
+        }
+      },
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ],
+  "skip_flow_proof": [
+  ],
+  "skip_proof": [
+  ],
+  "spark": {
+    " 1": "all"
+  },
+  "stop_reason": "STOP_REASON_NONE",
+  "timings": {
+    " 1": {
+      "gnat2why.vc_generation": 2.12500011548400E-03,
+      "gnatwhy3.init": 3.32430005073547E-01,
+      "gnatwhy3.register_vcs": 7.23099894821644E-03,
+      "gnatwhy3.run_vcs": 9.00000031833770E-06,
+      "gnatwhy3.save_session": 2.97800009138882E-03,
+      "gnatwhy3.schedule_vcs": 2.25189998745918E-02,
+      "gnatwhy3.transformations.counterexamples_dependent_intros": 1.59100000746548E-03,
+      "gnatwhy3.transformations.detect_polymorphism": 4.60000010207295E-05,
+      "gnatwhy3.transformations.discriminate_if_poly": 1.99900000552589E-06,
+      "gnatwhy3.transformations.eliminate_algebraic": 5.92998985666782E-04,
+      "gnatwhy3.transformations.eliminate_algebraic_if_poly": 5.15000021550804E-04,
+      "gnatwhy3.transformations.eliminate_builtin": 3.44399898312986E-03,
+      "gnatwhy3.transformations.eliminate_definition_conditionally": 2.76000006124377E-04,
+      "gnatwhy3.transformations.eliminate_epsilon": 8.29998985864222E-04,
+      "gnatwhy3.transformations.eliminate_gnatprove_guard_epsilon": 2.69999000011012E-04,
+      "gnatwhy3.transformations.eliminate_inductive": 1.28999003209174E-04,
+      "gnatwhy3.transformations.eliminate_literal": 6.53998984489590E-04,
+      "gnatwhy3.transformations.eliminate_projections_sums": 3.22998996125534E-04,
+      "gnatwhy3.transformations.eliminate_recursion": 7.00000009601354E-06,
+      "gnatwhy3.transformations.encoding_smt_if_poly": 0.00000000000000E+00,
+      "gnatwhy3.transformations.inline_trivial": 6.93600019440055E-03,
+      "gnatwhy3.transformations.introduce_premises": 4.70000013592653E-05,
+      "gnatwhy3.transformations.monomorphise_goal": 4.99899988426478E-06,
+      "gnatwhy3.transformations.remove_unused": 2.57500004954636E-03,
+      "gnatwhy3.transformations.simplify_formula": 4.02000005124137E-04,
+      "gnatwhy3.transformations.split_goal_wp_conj": 4.49099903926253E-03,
+      "gnatwhy3.transformations.split_premise_right": 1.55100005213171E-03
+    },
+    "global": {
+      "flow analysis": 2.95000011101365E-03,
+      "globals (advanced)": 1.16760004311800E-02,
+      "globals (basic)": 1.50129999965429E-02,
+      "init_why_sections": 5.38999971468002E-04,
+      "marking": 1.30000000353903E-03,
+      "properties (advanced)": 9.40000027185306E-05,
+      "translation of standard": 1.06699997559190E-03
+    }
+  },
+  "warn_error": [
+    {
+      "check_tree": {
+      },
+      "col": 31,
+      "file": "main.adb",
+      "how_proved": "trivial",
+      "line": 7,
+      "message": {
+        "text": "references to the \"Image\" attribute are handled in an imprecise way, so nothing will be known about the evaluation of the attribute reference apart from a bound on its length [imprecise-image]"
+      },
+      "rule": "imprecise-image",
+      "severity": "warning",
+      "suppressed": "",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 31,
+      "file": "main.adb",
+      "how_proved": "trivial",
+      "line": 10,
+      "message": {
+        "text": "references to the \"Image\" attribute are handled in an imprecise way, so nothing will be known about the evaluation of the attribute reference apart from a bound on its length [imprecise-image]"
+      },
+      "rule": "imprecise-image",
+      "severity": "warning",
+      "suppressed": "",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 31,
+      "file": "main.adb",
+      "how_proved": "trivial",
+      "line": 13,
+      "message": {
+        "text": "references to the \"Image\" attribute are handled in an imprecise way, so nothing will be known about the evaluation of the attribute reference apart from a bound on its length [imprecise-image]"
+      },
+      "rule": "imprecise-image",
+      "severity": "warning",
+      "suppressed": "",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ]
+}

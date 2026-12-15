@@ -1,0 +1,79 @@
+{
+  "run": "20261213T054545-6beb9dc55f9c",
+  "revision": "5cd94615316ad2ce3676d47a52d16e7d4d94d0ca",
+  "baseline": "b7707964a9e6c40bb411bb5391dd780a7979cbff",
+  "changes": [
+    "proof/Silver/ProtectedComponentObjectExecution.lean",
+    "proof/Silver/ProtectedComponentPhysicalReader.lean",
+    "proof/Silver/ProtectedComponentScope.lean",
+    "proof/Silver/ProtectedCurrentSourceSafety.lean",
+    "proof/Silver/ProtectedDeclarationPhysical.lean",
+    "proof/Silver/ProtectedPhysicalComponents.lean",
+    "proof/Silver/ScalarWorkerPackageGlobalCondition.lean",
+    "proof/Silver/ScalarWorkerPackageGlobalNames.lean",
+    "proof/Silver/ScalarWorkerPackageGlobalObjects.lean",
+    "proof/Silver/ScalarWorkerPackageGlobalRelations.lean",
+    "proof/Silver/ScalarWorkerPackageGlobalScalarFlow.lean",
+    "proof/Silver/ScalarWorkerPackageGlobalScope.lean",
+    "proof/Silver/ScalarWorkerPackageGlobalTables.lean"
+  ],
+  "additions": [
+    "proof/Silver/ProtectedComponentPhysicalReader.lean",
+    "proof/Silver/ProtectedComponentScope.lean",
+    "proof/Silver/ProtectedDeclarationPhysical.lean",
+    "proof/Silver/ProtectedPhysicalComponents.lean"
+  ],
+  "comparison": "5cd94615316ad2ce3676d47a52d16e7d4d94d0ca",
+  "start": "2026-12-13T05:45:54.036788+00:00",
+  "finish": "2026-12-13T05:47:54.113354+00:00",
+  "seconds": 120.077037116,
+  "host": "linux-x86_64",
+  "lean": "4.34.1",
+  "mode": "incremental",
+  "targets": [
+    "Silver.Audit"
+  ],
+  "cpu_affinity": [
+    0,
+    1,
+    4
+  ],
+  "workers": 3,
+  "threads": 1,
+  "memory_mb": 16384,
+  "phases": [
+    {
+      "phase": "build",
+      "started_at": "2026-12-13T05:46:02.276571+00:00",
+      "finished_at": "2026-12-13T05:47:24.789674+00:00",
+      "elapsed_seconds": 82.513,
+      "exit_code": 0
+    },
+    {
+      "phase": "audit",
+      "started_at": "2026-12-13T05:47:30.941220+00:00",
+      "finished_at": "2026-12-13T05:47:42.795618+00:00",
+      "elapsed_seconds": 11.854,
+      "exit_code": 0
+    }
+  ],
+  "modules": 2932,
+  "project_modules": 2932,
+  "declarations": 280676,
+  "axiom_audit": "passed",
+  "kernel_recheck": null,
+  "clean_build": false,
+  "inputs": 3044,
+  "workspace_files": 2934,
+  "artifacts": 17584,
+  "inputs_digest": "b1d60268c4be16633902fe9c9e91d79b23dff214d27bf0e5512c90225f031f28",
+  "tools": {
+    ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d"
+  },
+  "receipts": {
+    "events.jsonl": "c4b686aa0ac82374fea7bf684bcb4d1051b951461d59995856808111a4f1cb72",
+    "lean-evidence.json": "2912ffaf55abd4b7fbc00c0c2c998627224cb541858972f725ec96e9ae5be934",
+    "lean-proof.log": "5314d9127a2685d0b0be8e7617371bfea93b04cdf736c402af16972aaa290052"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "run_id": "20261212T023741-67fe9cf5d90d",
+  "observed_at": "2026-12-12T07:16:59.863414+00:00",
+  "outcome": "active aggregate with observed failures; not a terminal result",
+  "memory_mb": 16384,
+  "module_elapsed_seconds": 426,
+  "diagnostics": [
+    "initial_state:52:816: (kernel) excessive memory consumption detected",
+    "invalid_state:55:800: (kernel) excessive memory consumption detected"
+  ],
+  "log_sha256": "85652efe2556a96a2ba91e2a2ff6e2f3534b03c6203133656270d3c62259eea0",
+  "snapshots": {
+    "proof/Silver/ComposeParserStateSourcePart.lean": {
+      "sha256": "3323929141829e6803e0e9c5f90d563980cece15227582cbe14c247ae53779e8",
+      "snapshot": "parser-state-memory-observation-258-ComposeParserStateSourcePart.lean.gz",
+      "matches_editor_before_repair": true
+    },
+    "proof/Silver/ComposeDeclarationExpectedTokens.lean": {
+      "sha256": "0afa459fffa12bf8acadfb4003233852ea37e5130ee3ff275c709f812c601ae8",
+      "snapshot": "parser-state-memory-observation-258-ComposeDeclarationExpectedTokens.lean.gz",
+      "matches_editor_before_repair": true
+    }
+  }
+}

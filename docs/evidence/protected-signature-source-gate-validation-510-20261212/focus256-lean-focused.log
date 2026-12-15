@@ -1,0 +1,59 @@
+Lean phase build started at 2026-12-12T02:28:15.410157+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=16384 build +Silver.ApplicationPackageDeclarationsSourceChecks +Silver.ApplicationPackageNativeWrapperCalls +Silver.AxiomAudit
+✖ [1719/1720] Building Silver.ApplicationPackageNativeWrapperSignature (15s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.silver/linux-x86_64/proof/Silver/ApplicationPackageNativeWrapperSignature.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ApplicationPackageNativeWrapperSignature.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ApplicationPackageNativeWrapperSignature.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ApplicationPackageNativeWrapperSignature.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ApplicationPackageNativeWrapperSignature.setup.json --json
+error: Silver/ApplicationPackageNativeWrapperSignature.lean:178:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  SignatureNative.rawCalls
+    (SignatureNative.Current.selected
+      { base := source.signatureBase, arrayEnvironment := assertions.arrayEnvironment,
+        functionMetadata := assertions.functionMetadata }
+      (SignatureNative.Current.freshName source.completion.objects.names.header.names) false)
+    { signature := procedures.signature, appendFormal := source.completion.routine.appendFormal,
+      completion := procedures.completion, protectedSpec := procedures.protectedSpec,
+      protectedBody := procedures.protectedBody, memberSignature := procedures.memberSignature }
+in the target expression
+  SignatureExec
+      (SignatureNative.rawCalls
+        (SignatureNative.Current.selected
+          { base := source.completion.objects.names.signatureValidity modelSignatureCalls,
+            arrayEnvironment := assertions.arrayEnvironment, functionMetadata := assertions.functionMetadata }
+          (SignatureNative.Current.freshName source.completion.objects.names.header.names) false)
+        { signature := procedures.signature, appendFormal := source.completion.routine.appendFormal,
+          completion := procedures.completion, protectedSpec := procedures.protectedSpec,
+          protectedBody := procedures.protectedBody, memberSignature := procedures.memberSignature })
+      text outer info completing result ↔
+    result = source.completion.signature.call text outer info completing
+
+specification implementation scalarSpec packageSpec : List String
+source : InterpretedSource specification implementation scalarSpec packageSpec
+assertions : SignatureNative.Calls
+procedures : ApplicationPackageProcedure.ProcedureCalls
+backing : Control.Backing
+prior : ApplicationNative.Locals
+text : Source
+valid : ValidText text
+outer : ParserState
+framed : ReaderFrame text outer
+info : PackageBindings.Metadata
+completing : Bool
+result : SignatureResult
+base : SignatureCalls := source.signatureBase
+value : SignatureResult := source.completion.signature.call text outer info completing
+original : SignatureExec base text outer info completing value
+full : SignatureExec source.signatureWithAppend text outer info completing value
+⊢ SignatureExec
+      (SignatureNative.rawCalls
+        (SignatureNative.Current.selected
+          { base := source.completion.objects.names.signatureValidity modelSignatureCalls,
+            arrayEnvironment := assertions.arrayEnvironment, functionMetadata := assertions.functionMetadata }
+          (SignatureNative.Current.freshName source.completion.objects.names.header.names) false)
+        { signature := procedures.signature, appendFormal := source.completion.routine.appendFormal,
+          completion := procedures.completion, protectedSpec := procedures.protectedSpec,
+          protectedBody := procedures.protectedBody, memberSignature := procedures.memberSignature })
+      text outer info completing result ↔
+    result = source.completion.signature.call text outer info completing
+Some required targets logged failures:
+- Silver.ApplicationPackageNativeWrapperSignature
+error: build failed
+
+Lean phase build finished at 2026-12-12T02:28:39.200463+00:00; elapsed 23.790s; exit 1

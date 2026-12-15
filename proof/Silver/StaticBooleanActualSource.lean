@@ -17,6 +17,9 @@ theorem actual_checked : Checked Silver.Source.outputBodyTokens where
   invalid := by
     refine Eq.trans ?_ candidate_checked.invalid
     decide +kernel
+  atomHeader := by
+    refine Eq.trans ?_ candidate_checked.atomHeader
+    decide +kernel
   primaryHeader := by
     refine Eq.trans ?_ candidate_checked.primaryHeader
     decide +kernel
@@ -31,6 +34,9 @@ theorem actual_checked : Checked Silver.Source.outputBodyTokens where
     decide +kernel
   conditionImpl := by
     refine Eq.trans ?_ candidate_checked.conditionImpl
+    decide +kernel
+  atomBody := by
+    refine Eq.trans ?_ candidate_checked.atomBody
     decide +kernel
   primaryBody := by
     refine Eq.trans ?_ candidate_checked.primaryBody

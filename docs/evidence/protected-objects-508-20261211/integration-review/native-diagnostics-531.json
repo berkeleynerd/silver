@@ -1,0 +1,1414 @@
+{
+  "utc": "2026-12-14T06:17:21.103136+00:00",
+  "run": "20261213T223647-e51b206cfa2b",
+  "revision": "006bd7af114ff5feadc709bc6dd4d4e1a5884c5d",
+  "partial": false,
+  "baseline": {
+    "run": "20261210T234044-0433087b24bf",
+    "partial": false,
+    "sarif_sha256": "82cffbb1bd21c9863457eb7f47b0339e23bf0edd078147bc8f5d747f2e7ef52f",
+    "reports_sha256": {
+      "gnatprove.out": "1ced4278a367955bad327b8d07d67fd8b3f7d0a459cb95be04565ac787958de4",
+      "gnatprove.sarif": "82cffbb1bd21c9863457eb7f47b0339e23bf0edd078147bc8f5d747f2e7ef52f",
+      "silver.spark": "191d473ab8f29f3144bc4ca8eb4b93025d87227e8f0ee0caa526d3ebafc3e9bd",
+      "silver_application_report_metadata.spark": "4135ee19f0ff2d4855fbffb46cdc405cb1648c83a0b6c110d326a394b7e5c049",
+      "silver_application_units.spark": "cb36534544f1bee07bba29ca3da21ffa70d7eb8e4d3abfeeadd98823b3e356f6",
+      "silver_arguments.spark": "b4c1e6585f03c3babf1cddbed3d7b020b6883fd812ec64af3ff449f88976a460",
+      "silver_array_bindings.spark": "5f90a3a544832b9ec57ecbd307ff17de6003fee4083c24a58f5c209f6bd47ecf",
+      "silver_build.spark": "444beab34d6084b4088386a1109f889de5a29a87ec6cb7a6f6014ef820005534",
+      "silver_catalogue.spark": "62d0276a4475d759ef7c69cfffdd056315af001f1fc111c2c80fd563c4034d59",
+      "silver_function_bindings.spark": "be9352c4e213958909b8ff9b157d8c147dc6fccaf9c8a6da98bedab7c0cbae06",
+      "silver_image_adapter.spark": "8ac8591c25978e93a3a8280b5c883ba7245c9804c757fd132a1f346f42a7cf91",
+      "silver_image_config.spark": "a17c593e2babd2c6236eaf0922d8a0c221ea0e08c2e787203316de192f307313",
+      "silver_image_files.spark": "90bd2f51bf011dc977e71a0b0f005fd630ceb5059c55e3b6e694325558aede7f",
+      "silver_image_install.spark": "ef2c914a2031af69fba292e308c74904f79fc186a667f2e3bddc681e45b38667",
+      "silver_image_libc.spark": "6d0f0fa287a1fa3c0df9c9166deaa775c5467b842f96488a0d2572a474d6d702",
+      "silver_image_model.spark": "af83bebd4b50fa291838e0e10f9ad5fe377de15fbc0926ae71a088c1e4cab9e6",
+      "silver_image_model_templates.spark": "7667cff0f469832770cdca61546ae0668508c8bfaab7bf8a57217b6596cef4d0",
+      "silver_image_runtime.spark": "7722d4746cf6ca23201b0c326e6be09fc67d3b20d806a884c9f61dfd445ca726",
+      "silver_image_theory.spark": "0f4a5187e57d152fdc204341ac7c52a65c67eae58576f171709efdbc4854ea72",
+      "silver_integer_image.spark": "212798d528ae12eceaefe1a6f3681a52bbdfa7beb73b8a283edba0b60f43ffdb",
+      "silver_integer_literals.spark": "25b9305b9f11b98097a2bd24b3536af63ea8716b38cc39442eefb18fba9c6472",
+      "silver_io.spark": "53128b6b119fcc9f36d55150df57ac8b2f2168c3dc9f4e650aa1d347db724559",
+      "silver_length_intervals.spark": "f19f7bb44e3fd3b6a57f06e3f112857022767c66b531e51504863d89c2727ed1",
+      "silver_libc.spark": "7a260f696c2b7989edda2522bed4bccd299825c0eeb440171ccdcbb810d0f1fe",
+      "silver_libraries.spark": "cd2331cccca761db1df84e0e97bfedd837c57eae2b0ca497b69b276b484163df",
+      "silver_library_reports.spark": "981576ba672a1c04585e6844bb2989c8aa9f7e4ec7a2253753c880d155e88e8a",
+      "silver_library_sources.spark": "ec7abdbd6bd14b592a26bf97c31ae0ce9ae02a2aa64795548344d6e78acbefc5",
+      "silver_names.spark": "e5324a27c89ad38429c0061510c598394ef843cfba1e66493ed80c92ae3d8a56",
+      "silver_numbers.spark": "4ff29e115310ee47171a7050dabf4c711e1be0abbd757a846cdbfe5739dbcc4d",
+      "silver_output_lexical.spark": "343a9ccacf2fb90304bcc345d7a2c1ad04f1dfd62a98cd58dc902b242a67e273",
+      "silver_output_libc.spark": "d507e67f3df51ffed3cc2b9db404e77d6613af4d7e08e7db1c97c21a307d04c7",
+      "silver_output_profile.spark": "76c45ecba5b14359104ba06f444a9360a946181b79e9bee6dc6b6274c490c1a2",
+      "silver_package_bindings.spark": "f4d5ac2656489894bce7c1b50213ab311843ad6619e660a628ff47febaec4707",
+      "silver_path_facts.spark": "a6a9400a2c1654c092497b7142fc991b36efadc9fd61aae267f61e15ded18f24",
+      "silver_platform.spark": "9eadc757edcde1dadcd383b8a97c2c5bfd64e849fcbe9d5d81d0ea0633fb1b03",
+      "silver_procedure_bindings.spark": "cd2e522d2f6522b27d12106a1301c860f262f98ae61e01e5e764b2ee84b0796d",
+      "silver_process_runtime.spark": "762115bd3f41963b877e83239e9c98313d2b1180cf58f1b33574a5ffbeab65fa",
+      "silver_profile.spark": "d9783c41f62c8aea312c1ebda6afc500dc5455eac87f93c8a46e0745b538f35f",
+      "silver_report_observation_assembly.spark": "4c8941e649e31bfd011f753b500671ee216128a2bf5bdbd4211cff704560245e",
+      "silver_report_observation_composition.spark": "3849cee4ff845a06954ff544a10c35c11088e73cb867ea91ccc208b3826e8717",
+      "silver_report_observation_items.spark": "f500f536072c1cb5f827e21b4212653f3062570e7323c7fdeba4f91cbf45b21d",
+      "silver_report_observation_traversal.spark": "665dc9513213eb5fae366f2cd91da7c6b650bbd82dc187a7976b60ff0dfc3d74",
+      "silver_report_observation_windows.spark": "8bb10b7d232657b0d69d133d606bf852a16cd27b7a10478c31957e63a9de408d",
+      "silver_report_observations.spark": "5993ef57b558255b97ea47f05b0a56fb18aa2bb1a5ef66a40ce5d957715eac32",
+      "silver_report_projection.spark": "b3c61d34e2e4c634bd34280b347c164c00d22409a1ab8c73bec2df14d5a04070",
+      "silver_report_projection_audit.spark": "38a9565a9818f911d2d3b1c0bba9152789232b8725eff4da66569f690d930c2e",
+      "silver_report_projection_bridge.spark": "5dc77a56f6cc70e80b21c81f96ae7e60f8240e3015641848e7fd739e746f8aca",
+      "silver_report_projection_composition.spark": "7916f93f46522a65fa30d033d1e48ac12ee684d8f80e95ee1a1ab663fad2dcb4",
+      "silver_report_projection_container_mapping.spark": "1aaef2af4205e6bbdfc8886ab4b0f44478633929ba1749e036d1dd8609244692",
+      "silver_report_projection_continuations.spark": "f1b4f909a6bf99412d987daf819923fd5889948d966f1714ba60468d427001c7",
+      "silver_report_projection_emissions.spark": "d5628ec622938210a217268c704be3f99e681c187b01cad359d6c392aa0a03d1",
+      "silver_report_projection_entry.spark": "f1528f19876a645e6ce1c900e0b568f3e7935f753e1e754fbb2672bf63846fed",
+      "silver_report_projection_item_mapping.spark": "09495c0b677ef73699e46a1dba6d401d2577d6d94e07dc377c2ee59f8a3ac87b",
+      "silver_report_projection_keys.spark": "43ccc3d54245218e3ae60e06149de63b70319284cedd878e105ba09d652a95ab",
+      "silver_report_projection_lists.spark": "08b1936a472b5691bd9e0cd6a33227340f1d846ad9f2b8766c9be85aae5b6103",
+      "silver_report_projection_mapping.spark": "f3a3cd1756392fe780b340efa79d002c16f2dc586d9cc393fdfab46a7aaa3485",
+      "silver_report_projection_member_bounds.spark": "9fcd185b11c98c1b2d5a4af2fdc2e40441f05a36a4dfc304a87f144248f13ced",
+      "silver_report_projection_member_mapping.spark": "e5864796da461810c46ee0c0f38bf398222bc556e2911c60c8e5022c1b75f614",
+      "silver_report_projection_member_steps.spark": "95561aa60ef344bbbf990b2d2e27253c56d86160f2a2bd81012cdf61ec43b854",
+      "silver_report_projection_members.spark": "de02eca3c7e29dc951cdad1e79ce0cedc945c15c39d2ee89af42078f27526e04",
+      "silver_report_projection_model.spark": "19b6069fe643e5cf13bfc2dfdbdbaf6e4ba5d8b8c02f8e02c0d5d67c43d3bd31",
+      "silver_report_projection_nonobjects.spark": "f807988cf87592cea3cc45f5a7f5f6b228d6a4ff606a026cf45f36c315e274b7",
+      "silver_report_projection_observations.spark": "aefa9da3869b30ef5bc25a91ef978e0a903682dfbcd5fd959a6a506b73058135",
+      "silver_report_projection_parents.spark": "1059bd2c125377f86ca2160f5a0a72f272725b9a6c8e44a972c02593f6cd11f5",
+      "silver_report_projection_records.spark": "82d7ea51cdb1719948469162e6865581735d8fc68e89ad9c58fb08123396b726",
+      "silver_report_projection_representation.spark": "f9f1d9abb5f04004da6dcd3436226f9532e9d465faa00ad045656586e10191a9",
+      "silver_report_projection_roots.spark": "47ba1ee39a6c53491c41c3319b2e370f0abc47caa9776c44b6bdba6d48625fb8",
+      "silver_report_projection_separators.spark": "3a0eeca317f62f4cc5d9e81e51dc8e2bba2a69b3fcaac1a2c3e55e4478899a22",
+      "silver_report_projection_spans.spark": "feaea0975b813a782f526ff9b5697ba6daa9e552acade68404065e7a9ce9bd9a",
+      "silver_report_projection_structure.spark": "a8aeecfd7f371eecb069a6e08c94a1dfb0ea99c22e64f5170f8fd028cb896c77",
+      "silver_report_projection_syntax.spark": "18e9a78b4dd2be3d88a9c42c8eab793c6d8867fdace1e36f3774f46be1ab4838",
+      "silver_report_projection_tokens.spark": "00e3f67f229820d1b29b805bed285eddf37dbde21a8f418d636aa0d8539dfbd2",
+      "silver_report_projection_types.spark": "5977bca7b0d0626a326ab04361b21c478351d4f69c25c355fd2dd2063f734f63",
+      "silver_report_projection_value_mapping.spark": "eb3fa3177370e5c93c48870570f5835836322b4b7dba3729e396eeefd5ab2db9",
+      "silver_report_projection_values.spark": "e225100c8f393a86fa4ec4a860034e8a90add291cd4b93cb7d5861e4f515a092",
+      "silver_report_projection_windows.spark": "4dfb18c881c8adde3503dea9893b923ed6e7b7b23e223838e52fc384f9ef3626",
+      "silver_report_reader.spark": "1a366acb270e0ec7574d0d42e2c519c6207e92026d4ab35ad24f5b3066da7522",
+      "silver_report_storage.spark": "f2c5759003dfa5ff388a4145bc2d47fdfd70baaeb03921480c26c0b39b7df174",
+      "silver_reports.spark": "74328b694d9f9d336af671ffacdf5c304820f7375d85b69c5ccd734ff5cc8117",
+      "silver_runtime.spark": "ec8b8d9e9480a6fe148995270d075ae0765ed518ba620c313f384a4ccff10d32",
+      "silver_scalar_expressions.spark": "da6405f0754510c86a19cb4d3448c57a480b4d0d3e0866739ac422c97c5068e8",
+      "silver_scalar_literals.spark": "27d8952dc11e69628764f7132d0406a18a7cfdf2241fb4123e548f3716daae47",
+      "silver_scalars.spark": "2e6be284fb2651828c34f5d5553e60b4764fc5c072421dcc14eb4045b46a186a"
+    },
+    "owned": {
+      "silver": {
+        "entities": 15,
+        "flow": 44,
+        "proof": 220,
+        "notes": 9
+      },
+      "silver_application_report_metadata": {
+        "entities": 22,
+        "flow": 42,
+        "proof": 67,
+        "notes": 4
+      },
+      "silver_application_units": {
+        "entities": 7,
+        "flow": 12,
+        "proof": 69,
+        "notes": 0
+      },
+      "silver_arguments": {
+        "entities": 5,
+        "flow": 7,
+        "proof": 11,
+        "notes": 0
+      },
+      "silver_array_bindings": {
+        "entities": 15,
+        "flow": 25,
+        "proof": 122,
+        "notes": 6
+      },
+      "silver_build": {
+        "entities": 1,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_catalogue": {
+        "entities": 8,
+        "flow": 6,
+        "proof": 27,
+        "notes": 6
+      },
+      "silver_function_bindings": {
+        "entities": 6,
+        "flow": 8,
+        "proof": 57,
+        "notes": 2
+      },
+      "silver_image_adapter": {
+        "entities": 7,
+        "flow": 10,
+        "proof": 102,
+        "notes": 3
+      },
+      "silver_image_config": {
+        "entities": 1,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_image_files": {
+        "entities": 59,
+        "flow": 65,
+        "proof": 129,
+        "notes": 49
+      },
+      "silver_image_install": {
+        "entities": 2,
+        "flow": 16,
+        "proof": 36,
+        "notes": 0
+      },
+      "silver_image_libc": {
+        "entities": 2,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_image_model": {
+        "entities": 15,
+        "flow": 12,
+        "proof": 180,
+        "notes": 44
+      },
+      "silver_image_model_templates": {
+        "entities": 3,
+        "flow": 4,
+        "proof": 15,
+        "notes": 0
+      },
+      "silver_image_runtime": {
+        "entities": 2,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_image_theory": {
+        "entities": 1,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_integer_image": {
+        "entities": 4,
+        "flow": 3,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_integer_literals": {
+        "entities": 14,
+        "flow": 25,
+        "proof": 115,
+        "notes": 3
+      },
+      "silver_io": {
+        "entities": 3,
+        "flow": 12,
+        "proof": 36,
+        "notes": 0
+      },
+      "silver_length_intervals": {
+        "entities": 8,
+        "flow": 11,
+        "proof": 9,
+        "notes": 0
+      },
+      "silver_libc": {
+        "entities": 9,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_libraries": {
+        "entities": 11,
+        "flow": 44,
+        "proof": 45,
+        "notes": 6
+      },
+      "silver_library_reports": {
+        "entities": 288,
+        "flow": 393,
+        "proof": 3726,
+        "notes": 743
+      },
+      "silver_library_sources": {
+        "entities": 1,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_names": {
+        "entities": 16,
+        "flow": 35,
+        "proof": 114,
+        "notes": 8
+      },
+      "silver_numbers": {
+        "entities": 3,
+        "flow": 4,
+        "proof": 14,
+        "notes": 2
+      },
+      "silver_output_lexical": {
+        "entities": 23,
+        "flow": 43,
+        "proof": 279,
+        "notes": 12
+      },
+      "silver_output_libc": {
+        "entities": 4,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_output_profile": {
+        "entities": 337,
+        "flow": 773,
+        "proof": 5641,
+        "notes": 176
+      },
+      "silver_package_bindings": {
+        "entities": 15,
+        "flow": 28,
+        "proof": 123,
+        "notes": 6
+      },
+      "silver_path_facts": {
+        "entities": 23,
+        "flow": 22,
+        "proof": 10,
+        "notes": 0
+      },
+      "silver_platform": {
+        "entities": 9,
+        "flow": 36,
+        "proof": 132,
+        "notes": 0
+      },
+      "silver_procedure_bindings": {
+        "entities": 7,
+        "flow": 10,
+        "proof": 58,
+        "notes": 2
+      },
+      "silver_process_runtime": {
+        "entities": 3,
+        "flow": 0,
+        "proof": 1,
+        "notes": 0
+      },
+      "silver_profile": {
+        "entities": 19,
+        "flow": 34,
+        "proof": 151,
+        "notes": 5
+      },
+      "silver_report_observation_assembly": {
+        "entities": 4,
+        "flow": 3,
+        "proof": 263,
+        "notes": 239
+      },
+      "silver_report_observation_composition": {
+        "entities": 8,
+        "flow": 7,
+        "proof": 302,
+        "notes": 198
+      },
+      "silver_report_observation_items": {
+        "entities": 5,
+        "flow": 4,
+        "proof": 231,
+        "notes": 215
+      },
+      "silver_report_observation_traversal": {
+        "entities": 4,
+        "flow": 3,
+        "proof": 126,
+        "notes": 112
+      },
+      "silver_report_observation_windows": {
+        "entities": 15,
+        "flow": 14,
+        "proof": 792,
+        "notes": 598
+      },
+      "silver_report_observations": {
+        "entities": 13,
+        "flow": 19,
+        "proof": 292,
+        "notes": 210
+      },
+      "silver_report_projection": {
+        "entities": 13,
+        "flow": 7,
+        "proof": 66,
+        "notes": 0
+      },
+      "silver_report_projection_audit": {
+        "entities": 3,
+        "flow": 2,
+        "proof": 16,
+        "notes": 21
+      },
+      "silver_report_projection_bridge": {
+        "entities": 12,
+        "flow": 7,
+        "proof": 228,
+        "notes": 135
+      },
+      "silver_report_projection_composition": {
+        "entities": 7,
+        "flow": 6,
+        "proof": 297,
+        "notes": 190
+      },
+      "silver_report_projection_container_mapping": {
+        "entities": 3,
+        "flow": 2,
+        "proof": 130,
+        "notes": 86
+      },
+      "silver_report_projection_continuations": {
+        "entities": 6,
+        "flow": 3,
+        "proof": 307,
+        "notes": 221
+      },
+      "silver_report_projection_emissions": {
+        "entities": 6,
+        "flow": 5,
+        "proof": 21,
+        "notes": 0
+      },
+      "silver_report_projection_entry": {
+        "entities": 3,
+        "flow": 2,
+        "proof": 30,
+        "notes": 17
+      },
+      "silver_report_projection_item_mapping": {
+        "entities": 6,
+        "flow": 5,
+        "proof": 382,
+        "notes": 296
+      },
+      "silver_report_projection_keys": {
+        "entities": 12,
+        "flow": 11,
+        "proof": 428,
+        "notes": 249
+      },
+      "silver_report_projection_lists": {
+        "entities": 5,
+        "flow": 4,
+        "proof": 197,
+        "notes": 136
+      },
+      "silver_report_projection_mapping": {
+        "entities": 12,
+        "flow": 11,
+        "proof": 207,
+        "notes": 137
+      },
+      "silver_report_projection_member_bounds": {
+        "entities": 7,
+        "flow": 6,
+        "proof": 209,
+        "notes": 149
+      },
+      "silver_report_projection_member_mapping": {
+        "entities": 5,
+        "flow": 4,
+        "proof": 226,
+        "notes": 161
+      },
+      "silver_report_projection_member_steps": {
+        "entities": 12,
+        "flow": 11,
+        "proof": 60,
+        "notes": 34
+      },
+      "silver_report_projection_members": {
+        "entities": 16,
+        "flow": 19,
+        "proof": 995,
+        "notes": 672
+      },
+      "silver_report_projection_model": {
+        "entities": 92,
+        "flow": 68,
+        "proof": 240,
+        "notes": 97
+      },
+      "silver_report_projection_nonobjects": {
+        "entities": 5,
+        "flow": 4,
+        "proof": 55,
+        "notes": 39
+      },
+      "silver_report_projection_observations": {
+        "entities": 11,
+        "flow": 13,
+        "proof": 148,
+        "notes": 118
+      },
+      "silver_report_projection_parents": {
+        "entities": 12,
+        "flow": 11,
+        "proof": 86,
+        "notes": 61
+      },
+      "silver_report_projection_records": {
+        "entities": 8,
+        "flow": 7,
+        "proof": 306,
+        "notes": 205
+      },
+      "silver_report_projection_representation": {
+        "entities": 2,
+        "flow": 1,
+        "proof": 11,
+        "notes": 4
+      },
+      "silver_report_projection_roots": {
+        "entities": 6,
+        "flow": 5,
+        "proof": 85,
+        "notes": 68
+      },
+      "silver_report_projection_separators": {
+        "entities": 6,
+        "flow": 5,
+        "proof": 154,
+        "notes": 106
+      },
+      "silver_report_projection_spans": {
+        "entities": 7,
+        "flow": 6,
+        "proof": 158,
+        "notes": 119
+      },
+      "silver_report_projection_structure": {
+        "entities": 12,
+        "flow": 10,
+        "proof": 42,
+        "notes": 0
+      },
+      "silver_report_projection_syntax": {
+        "entities": 3,
+        "flow": 2,
+        "proof": 152,
+        "notes": 100
+      },
+      "silver_report_projection_tokens": {
+        "entities": 12,
+        "flow": 7,
+        "proof": 361,
+        "notes": 252
+      },
+      "silver_report_projection_types": {
+        "entities": 1,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_report_projection_value_mapping": {
+        "entities": 4,
+        "flow": 3,
+        "proof": 120,
+        "notes": 84
+      },
+      "silver_report_projection_values": {
+        "entities": 15,
+        "flow": 9,
+        "proof": 415,
+        "notes": 273
+      },
+      "silver_report_projection_windows": {
+        "entities": 4,
+        "flow": 3,
+        "proof": 56,
+        "notes": 52
+      },
+      "silver_report_reader": {
+        "entities": 2,
+        "flow": 15,
+        "proof": 51,
+        "notes": 6
+      },
+      "silver_report_storage": {
+        "entities": 1,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_reports": {
+        "entities": 18,
+        "flow": 27,
+        "proof": 229,
+        "notes": 6
+      },
+      "silver_runtime": {
+        "entities": 4,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_scalar_expressions": {
+        "entities": 23,
+        "flow": 43,
+        "proof": 188,
+        "notes": 12
+      },
+      "silver_scalar_literals": {
+        "entities": 14,
+        "flow": 25,
+        "proof": 118,
+        "notes": 3
+      },
+      "silver_scalars": {
+        "entities": 29,
+        "flow": 28,
+        "proof": 17,
+        "notes": 0
+      }
+    },
+    "checks": {
+      "flow": 2171,
+      "proof": 20286
+    },
+    "open_checks": [],
+    "diagnostics": 6767,
+    "classes": [
+      [
+        "array-initialization",
+        "warning",
+        "initialization of an array in FOR loop is handled imprecisely [array-initialization]",
+        6
+      ],
+      [
+        "contracts-recursive",
+        "warning",
+        "function contract might not be available on recursive calls [contracts-recursive]",
+        171
+      ],
+      [
+        "contracts-recursive",
+        "warning",
+        "implicit function contract might not be available on recursive calls [contracts-recursive]",
+        33
+      ],
+      [
+        "error",
+        "info",
+        "cannot unroll loop (too many loop iterations) [info-unrolling-inlining]",
+        15
+      ],
+      [
+        "error",
+        "info",
+        "local subprogram {0} only analyzed in the context of calls [info-unrolling-inlining]",
+        5
+      ],
+      [
+        "error",
+        "info",
+        "unrolling loop [info-unrolling-inlining]",
+        43
+      ],
+      [
+        "error",
+        "warning",
+        "function Is_Valid is assumed to return True",
+        6243
+      ],
+      [
+        "numeric-variant",
+        "warning",
+        "expression function body of subprograms with a numeric variant might not be available on recursive calls [numeric-variant]",
+        213
+      ],
+      [
+        "operator-reassociation",
+        "warning",
+        "possible reassociation due to missing parentheses [operator-reassociation]",
+        38
+      ]
+    ]
+  },
+  "current": {
+    "run": "20261213T223647-e51b206cfa2b",
+    "partial": false,
+    "sarif_sha256": "aa4d22b00db14f7d60bea3f6bf860512e4b507f9b6db9fc92851abc07fb9527a",
+    "reports_sha256": {
+      "gnatprove.out": "f52c6dd19cb30b58fbba00f5b1399076973e5850aa777accb7bc4b8496b1dc50",
+      "gnatprove.sarif": "aa4d22b00db14f7d60bea3f6bf860512e4b507f9b6db9fc92851abc07fb9527a",
+      "silver.spark": "b8942e5b57437e092e3e9d85fd2b3c5645973b325ad5ef6762cb603ba6be9857",
+      "silver_application_report_metadata.spark": "fe28bda9f5ae74b8b4d06a73921dfac135b5bfdabdf6fedecb1d34debdb551b9",
+      "silver_application_units.spark": "d32918de3b4630d28e0f43eb47a8d6f2e7fedc79bc60c651ee850805d643cb57",
+      "silver_arguments.spark": "20cc1136d7d6a2df8af462eaad4153437c774c1a18f453e446b23e2bec590440",
+      "silver_array_bindings.spark": "5a897acb4730298b067404f72c0064c65bef4ce8cba3e399238298c864462dd4",
+      "silver_build.spark": "042a98dc4cfa240d556f60ab9caec14812be909dd6f14983911ab8164aa969c5",
+      "silver_catalogue.spark": "c67e3cdd436885694486756bf5c2c356819605dc2cdbf1b69de5c6a1c27abe70",
+      "silver_function_bindings.spark": "354cd92360845df3dcd842d14745462b72bf0b91026c7c33fb7b99a28f655b4c",
+      "silver_image_adapter.spark": "481114f78d978919f7c74d352c3ca61f2951c1334347ff3b10535325e10dab4e",
+      "silver_image_config.spark": "63506eefff9ffbaf5bcb550d2f0bcbf93c54b5e86277e84ee518c988da646a98",
+      "silver_image_files.spark": "4fdf51aaff0f3f5dc52b47c7f08bdcdaad46e3b1f3473ac00e0fe239920b67dc",
+      "silver_image_install.spark": "efe32dac2f0181ac21e796ae38455f679161aab1bf0973bfcc164c2348168745",
+      "silver_image_libc.spark": "8af5b7f60afede412a4f65605d0f1d5006f8beb17b916a2e9c3848801fb60392",
+      "silver_image_model.spark": "53d58e84bdcc56f09ee463eb2fbcd1cd9efdfae5802c410cbfa6cd286ef3dfb1",
+      "silver_image_model_templates.spark": "90ffc973da487e53d4e47c1c9a1a958c623d1e236b987facd5cb735eaee244f1",
+      "silver_image_runtime.spark": "ed0e922e54d9580c091628785d5249ed378bd66d78ce82384eb065650a9dee82",
+      "silver_image_theory.spark": "52cfe27df21059f415bcb66a3d50ee5f0ad7181e24dccb9ae5e14bc68b1c7ba0",
+      "silver_integer_image.spark": "bb92fa2b06cb59a1aac8d2921b3a3c0454e3f420a0abc24b734412c3685a820f",
+      "silver_integer_literals.spark": "d06d951e836133759d48757cc590d4ca13f516909121af8132e8e76d1641cca8",
+      "silver_io.spark": "551daf28f10220641c5b9c60a7f176190fdc2a3b831a594aa1c50bf4673324ff",
+      "silver_length_intervals.spark": "9c7e0c75be2ca1e2c1a4df73dd48daef23f4347f3b71764e739dc4186e68188f",
+      "silver_libc.spark": "6cda994a67dabf4f22027b6063c1ae7df0a1e816b94b7dab456f289d1bc96ef9",
+      "silver_libraries.spark": "9d53f133786ded70de1684d1f93939f297c2dd08b0b2cf5473053c1f4dcdcc85",
+      "silver_library_reports.spark": "f471a19ed0f153c262490195c0100d7b820ef17d039cf16328a292ef936379a5",
+      "silver_library_sources.spark": "d5e9c844f931b3ae2a177af6363775523ea89a6b7813a1cd85a9634a201a9956",
+      "silver_names.spark": "dd7e37fd785bb515c71afe8ae338792a6735654490e22a8d939aa43ec0231586",
+      "silver_numbers.spark": "03923ce78b3c8b9d2abb310f74e48d40763ddac0f66e622b50057ba467f5e381",
+      "silver_output_lexical.spark": "8de94b50de2b92469627c63bb634dd2531990f3054b03f8903d10d50ea756378",
+      "silver_output_libc.spark": "98f799f443541339fadb7e05b2533b2f94ed8150cc5cb23acf93e7dfd7e4668e",
+      "silver_output_profile.spark": "5ea319066559f569df13529a64b32909148dfb2591252dea014168189c92f6ef",
+      "silver_package_bindings.spark": "701827cd931e52a7be5410b9d96eefa57d054a4face3ddb2b71ea8dd802a47f9",
+      "silver_path_facts.spark": "9d2699cdd0d281a5c2d47fd91c710df3f0e0b752d4d16065c00358e0dc9a50a7",
+      "silver_platform.spark": "878b9ec5e791bcaa573e6ed6d848099fb401747c1eb8bbff7197a7a7c06ae9c0",
+      "silver_procedure_bindings.spark": "1fc05fd485f61d66645cfd8a266ae1217a9cb8f8d8bb9cf82b89a45eb62de343",
+      "silver_process_runtime.spark": "865a95af5dafa04e80a8753100742ec47f58339c1f55267cbd8354d769987fee",
+      "silver_profile.spark": "ca1b390d90b363746c5565f55321dfa87a35a33475c44b4670c76be8b7b48e85",
+      "silver_protected_report_evidence.spark": "a91d4a5759620fcf668a15c410e880cf0736b038aad6b2e8808828f1ed3f0a55",
+      "silver_report_observation_assembly.spark": "173c8630c29e6d8db5bd204b9b04f2c4d19d4e1c3cfc20a74dfb2e2096596851",
+      "silver_report_observation_composition.spark": "2e185f0a6b311d581b755742be7572badac14aa398e96b8d12b727c245a054fe",
+      "silver_report_observation_items.spark": "80a83c7a4e4fc4b391c62e5610d22271fe4a91cf1e862a37e5cb05ea1aa5e47b",
+      "silver_report_observation_traversal.spark": "ee7a102e92b399bea626530bf222445bdbf91854aaeec064e8e2676c812a75ed",
+      "silver_report_observation_windows.spark": "72336aeb0d39ce37b8354a507562311904a8427e29bccdeabe7c74c1cc267c3b",
+      "silver_report_observations.spark": "5b631299adc15f345a2e4344d3746aa37ac202398c9241c46c72e1a6f56106ce",
+      "silver_report_projection.spark": "feee05e1905e524772c777b94c6fb31e8aae20103c563e79374cc9725796374e",
+      "silver_report_projection_audit.spark": "d72868daf08b314d475105f20fd0e67180e73cb77b8dbb89da34efd5af511ea9",
+      "silver_report_projection_bridge.spark": "adca368865847d46f928ee16e3fa6eb4637e795340335e76cae7034d674f61ce",
+      "silver_report_projection_composition.spark": "38dcbc8e30584842145ad20088d72f1ccedf0cc36f3d99b8266f0b0857735631",
+      "silver_report_projection_container_mapping.spark": "131acbdedcad30dcb649007913ff0633d3e311cee97621ce9e07a681ec3a6980",
+      "silver_report_projection_continuations.spark": "cf54e0f117bb2de60dcc9264739b896dfd6a85c7c0a8f08376960d0f09f6b304",
+      "silver_report_projection_emissions.spark": "bcbce5b8038e0c03501a5d168cc0ed44502b1b308253427e698f1a524d89ea4c",
+      "silver_report_projection_entry.spark": "34af697b5d7d014e02e2affef953f33413d50d8560ad54606c510bf35a4774f3",
+      "silver_report_projection_item_mapping.spark": "2bcea9428dc070042ccd67c74de118475f7145095020723433b786ea42ad7f90",
+      "silver_report_projection_keys.spark": "361e3ddf7d855fe684a45224280dc028e9c707835f0d1065c761dcc54cdf8483",
+      "silver_report_projection_lists.spark": "76f8c4299e99dec0ec1a6082a87d39ae01ab4252d21edbe81a4588f6a81cba28",
+      "silver_report_projection_mapping.spark": "99395f216aa4e5a248111969cb4ce0b1a91277d24d476508c8945cc94a56b0c0",
+      "silver_report_projection_member_bounds.spark": "ffe56004fd1d940b86f5e3ad93cd5077235a08a3427bc3b6c7758878406d6c3c",
+      "silver_report_projection_member_mapping.spark": "c9659d20ada133d7e53ae71e1b8d5313a4b8b17bec8a0ab4faaa7b5963a30690",
+      "silver_report_projection_member_steps.spark": "ded231bdb54c3b9434c48ccbe4552080dabba13b6258c8c6a8541ea4cb4533c1",
+      "silver_report_projection_members.spark": "1a42f80ba55a0ece003ea663f6b910565293d901f81f170a0ecf664eaf297cf1",
+      "silver_report_projection_model.spark": "4a08f53955f9020c664b9c842da6daa1af1a8dfec66764e5c448f0f243e9b0d7",
+      "silver_report_projection_nonobjects.spark": "fc7c457958849e70f7e201248fd2e7dd0484ac70e839a1f3088980cfab470e58",
+      "silver_report_projection_observations.spark": "b73cb3f8c990a93e5a9a454a6e04a1a79f59472a82fb4f8672c9d26d33eca2cc",
+      "silver_report_projection_parents.spark": "80ff454a4c2824580a41e8f18396f790a3c40ceb6044ea91fb7483cc15629075",
+      "silver_report_projection_records.spark": "9795e3c562000b7285b58d553b54dc0b2e9956e8e823ad1e199b81490dbb3b6b",
+      "silver_report_projection_representation.spark": "6e960196f3f828680d646c370966d9c41c65263f7bc4377a34c16fb8b04fa600",
+      "silver_report_projection_roots.spark": "5ee2a487e828245fa8f2fc616b5f126fab353b7bbb4e229843a5807f587e76bd",
+      "silver_report_projection_separators.spark": "652fa6765754cfd6a55e4f954bed97eda6ec0d819bbfc6d41a156e7b90d26b18",
+      "silver_report_projection_spans.spark": "152baefafe336f2943628bde50fd3f2a75c6ea9b620a62147b5f231f46e1c9a0",
+      "silver_report_projection_structure.spark": "08d7b6ff26ee9849473fa7000b55c286f863c0840df4c927d438e922c5df6ce3",
+      "silver_report_projection_syntax.spark": "a6a7c9dc02ba7acc53c532eecd8e7280780daa9c60cf90db2c40e84493b931cd",
+      "silver_report_projection_tokens.spark": "ebc35dc4d41f62bf7a8c78b749ccc86f42ef031e29b06ac55c8401526a3c4d86",
+      "silver_report_projection_types.spark": "1b211e4b06302528e2786406e5602c0ef6f4778ba548387a40c0485345b11967",
+      "silver_report_projection_value_mapping.spark": "80ea2470a4699041f429f0936a4545535f65684721f67fb0ded859cfc3da5017",
+      "silver_report_projection_values.spark": "3d2a025659e0972059fceab7b33234ed55d3a5c9e4fd9b5f555233f1464913ff",
+      "silver_report_projection_windows.spark": "9921ca5bf8bc51c6043a13243404726db61023aa59b159396524ffc06b45b704",
+      "silver_report_reader.spark": "45c6da231de3a60f520375142f68a0e9a240ff322385d19fa920f9c5d5e3fc58",
+      "silver_report_storage.spark": "fd797766e8b8b3374c20e4d01610845627fe5a849733964b30add8b31ad3477f",
+      "silver_reports.spark": "3df5464fb9ad94a1b4abada6f800e491f318e260fab30cd151d5a8a7b46407c4",
+      "silver_runtime.spark": "9168cec3559055dc34c180b6b1821c27bd48bdca30e947e8aede598b7da339c3",
+      "silver_scalar_expressions.spark": "ca0f0e7d46878d01247d15fc811d8fb4cc27a4c8f0d16b70e2af624dd2064e0d",
+      "silver_scalar_literals.spark": "2aa8774b9b9d3d365bb0db201a1112932b5fc0ab118adf6f21f9aae02247922f",
+      "silver_scalars.spark": "68c0ced1f13fac391a860e7b2014946063c3e0dfce38be6b44827f084b36a2d4"
+    },
+    "owned": {
+      "silver": {
+        "entities": 15,
+        "flow": 44,
+        "proof": 230,
+        "notes": 10
+      },
+      "silver_application_report_metadata": {
+        "entities": 27,
+        "flow": 52,
+        "proof": 107,
+        "notes": 4
+      },
+      "silver_application_units": {
+        "entities": 7,
+        "flow": 12,
+        "proof": 69,
+        "notes": 0
+      },
+      "silver_arguments": {
+        "entities": 5,
+        "flow": 7,
+        "proof": 11,
+        "notes": 0
+      },
+      "silver_array_bindings": {
+        "entities": 15,
+        "flow": 25,
+        "proof": 122,
+        "notes": 6
+      },
+      "silver_build": {
+        "entities": 1,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_catalogue": {
+        "entities": 8,
+        "flow": 6,
+        "proof": 27,
+        "notes": 6
+      },
+      "silver_function_bindings": {
+        "entities": 6,
+        "flow": 8,
+        "proof": 57,
+        "notes": 2
+      },
+      "silver_image_adapter": {
+        "entities": 7,
+        "flow": 10,
+        "proof": 102,
+        "notes": 3
+      },
+      "silver_image_config": {
+        "entities": 1,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_image_files": {
+        "entities": 59,
+        "flow": 65,
+        "proof": 129,
+        "notes": 49
+      },
+      "silver_image_install": {
+        "entities": 2,
+        "flow": 16,
+        "proof": 36,
+        "notes": 0
+      },
+      "silver_image_libc": {
+        "entities": 2,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_image_model": {
+        "entities": 15,
+        "flow": 12,
+        "proof": 180,
+        "notes": 44
+      },
+      "silver_image_model_templates": {
+        "entities": 3,
+        "flow": 4,
+        "proof": 15,
+        "notes": 0
+      },
+      "silver_image_runtime": {
+        "entities": 2,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_image_theory": {
+        "entities": 1,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_integer_image": {
+        "entities": 4,
+        "flow": 3,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_integer_literals": {
+        "entities": 14,
+        "flow": 25,
+        "proof": 115,
+        "notes": 3
+      },
+      "silver_io": {
+        "entities": 3,
+        "flow": 12,
+        "proof": 36,
+        "notes": 0
+      },
+      "silver_length_intervals": {
+        "entities": 8,
+        "flow": 11,
+        "proof": 9,
+        "notes": 0
+      },
+      "silver_libc": {
+        "entities": 9,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_libraries": {
+        "entities": 11,
+        "flow": 44,
+        "proof": 45,
+        "notes": 6
+      },
+      "silver_library_reports": {
+        "entities": 317,
+        "flow": 429,
+        "proof": 3999,
+        "notes": 782
+      },
+      "silver_library_sources": {
+        "entities": 1,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_names": {
+        "entities": 16,
+        "flow": 35,
+        "proof": 114,
+        "notes": 8
+      },
+      "silver_numbers": {
+        "entities": 3,
+        "flow": 4,
+        "proof": 14,
+        "notes": 2
+      },
+      "silver_output_lexical": {
+        "entities": 23,
+        "flow": 43,
+        "proof": 279,
+        "notes": 12
+      },
+      "silver_output_libc": {
+        "entities": 4,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_output_profile": {
+        "entities": 345,
+        "flow": 812,
+        "proof": 5811,
+        "notes": 176
+      },
+      "silver_package_bindings": {
+        "entities": 19,
+        "flow": 36,
+        "proof": 144,
+        "notes": 6
+      },
+      "silver_path_facts": {
+        "entities": 23,
+        "flow": 22,
+        "proof": 10,
+        "notes": 0
+      },
+      "silver_platform": {
+        "entities": 9,
+        "flow": 36,
+        "proof": 132,
+        "notes": 0
+      },
+      "silver_procedure_bindings": {
+        "entities": 7,
+        "flow": 10,
+        "proof": 58,
+        "notes": 2
+      },
+      "silver_process_runtime": {
+        "entities": 3,
+        "flow": 0,
+        "proof": 1,
+        "notes": 0
+      },
+      "silver_profile": {
+        "entities": 19,
+        "flow": 34,
+        "proof": 151,
+        "notes": 5
+      },
+      "silver_protected_report_evidence": {
+        "entities": 28,
+        "flow": 60,
+        "proof": 179,
+        "notes": 11
+      },
+      "silver_report_observation_assembly": {
+        "entities": 4,
+        "flow": 3,
+        "proof": 263,
+        "notes": 239
+      },
+      "silver_report_observation_composition": {
+        "entities": 8,
+        "flow": 7,
+        "proof": 302,
+        "notes": 198
+      },
+      "silver_report_observation_items": {
+        "entities": 5,
+        "flow": 4,
+        "proof": 231,
+        "notes": 215
+      },
+      "silver_report_observation_traversal": {
+        "entities": 4,
+        "flow": 3,
+        "proof": 126,
+        "notes": 112
+      },
+      "silver_report_observation_windows": {
+        "entities": 15,
+        "flow": 14,
+        "proof": 792,
+        "notes": 598
+      },
+      "silver_report_observations": {
+        "entities": 13,
+        "flow": 19,
+        "proof": 292,
+        "notes": 210
+      },
+      "silver_report_projection": {
+        "entities": 13,
+        "flow": 7,
+        "proof": 66,
+        "notes": 0
+      },
+      "silver_report_projection_audit": {
+        "entities": 3,
+        "flow": 2,
+        "proof": 16,
+        "notes": 21
+      },
+      "silver_report_projection_bridge": {
+        "entities": 12,
+        "flow": 7,
+        "proof": 228,
+        "notes": 135
+      },
+      "silver_report_projection_composition": {
+        "entities": 7,
+        "flow": 6,
+        "proof": 297,
+        "notes": 190
+      },
+      "silver_report_projection_container_mapping": {
+        "entities": 3,
+        "flow": 2,
+        "proof": 130,
+        "notes": 86
+      },
+      "silver_report_projection_continuations": {
+        "entities": 6,
+        "flow": 3,
+        "proof": 307,
+        "notes": 221
+      },
+      "silver_report_projection_emissions": {
+        "entities": 6,
+        "flow": 5,
+        "proof": 21,
+        "notes": 0
+      },
+      "silver_report_projection_entry": {
+        "entities": 3,
+        "flow": 2,
+        "proof": 30,
+        "notes": 17
+      },
+      "silver_report_projection_item_mapping": {
+        "entities": 6,
+        "flow": 5,
+        "proof": 382,
+        "notes": 296
+      },
+      "silver_report_projection_keys": {
+        "entities": 12,
+        "flow": 11,
+        "proof": 428,
+        "notes": 249
+      },
+      "silver_report_projection_lists": {
+        "entities": 5,
+        "flow": 4,
+        "proof": 197,
+        "notes": 136
+      },
+      "silver_report_projection_mapping": {
+        "entities": 12,
+        "flow": 11,
+        "proof": 207,
+        "notes": 137
+      },
+      "silver_report_projection_member_bounds": {
+        "entities": 7,
+        "flow": 6,
+        "proof": 209,
+        "notes": 149
+      },
+      "silver_report_projection_member_mapping": {
+        "entities": 5,
+        "flow": 4,
+        "proof": 226,
+        "notes": 161
+      },
+      "silver_report_projection_member_steps": {
+        "entities": 12,
+        "flow": 11,
+        "proof": 60,
+        "notes": 34
+      },
+      "silver_report_projection_members": {
+        "entities": 16,
+        "flow": 19,
+        "proof": 995,
+        "notes": 672
+      },
+      "silver_report_projection_model": {
+        "entities": 92,
+        "flow": 68,
+        "proof": 240,
+        "notes": 97
+      },
+      "silver_report_projection_nonobjects": {
+        "entities": 5,
+        "flow": 4,
+        "proof": 55,
+        "notes": 39
+      },
+      "silver_report_projection_observations": {
+        "entities": 11,
+        "flow": 13,
+        "proof": 148,
+        "notes": 118
+      },
+      "silver_report_projection_parents": {
+        "entities": 12,
+        "flow": 11,
+        "proof": 86,
+        "notes": 61
+      },
+      "silver_report_projection_records": {
+        "entities": 8,
+        "flow": 7,
+        "proof": 306,
+        "notes": 205
+      },
+      "silver_report_projection_representation": {
+        "entities": 2,
+        "flow": 1,
+        "proof": 11,
+        "notes": 4
+      },
+      "silver_report_projection_roots": {
+        "entities": 6,
+        "flow": 5,
+        "proof": 85,
+        "notes": 68
+      },
+      "silver_report_projection_separators": {
+        "entities": 6,
+        "flow": 5,
+        "proof": 154,
+        "notes": 106
+      },
+      "silver_report_projection_spans": {
+        "entities": 7,
+        "flow": 6,
+        "proof": 158,
+        "notes": 119
+      },
+      "silver_report_projection_structure": {
+        "entities": 12,
+        "flow": 10,
+        "proof": 42,
+        "notes": 0
+      },
+      "silver_report_projection_syntax": {
+        "entities": 3,
+        "flow": 2,
+        "proof": 152,
+        "notes": 100
+      },
+      "silver_report_projection_tokens": {
+        "entities": 12,
+        "flow": 7,
+        "proof": 361,
+        "notes": 252
+      },
+      "silver_report_projection_types": {
+        "entities": 1,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_report_projection_value_mapping": {
+        "entities": 4,
+        "flow": 3,
+        "proof": 120,
+        "notes": 84
+      },
+      "silver_report_projection_values": {
+        "entities": 15,
+        "flow": 9,
+        "proof": 415,
+        "notes": 273
+      },
+      "silver_report_projection_windows": {
+        "entities": 4,
+        "flow": 3,
+        "proof": 56,
+        "notes": 52
+      },
+      "silver_report_reader": {
+        "entities": 2,
+        "flow": 15,
+        "proof": 51,
+        "notes": 6
+      },
+      "silver_report_storage": {
+        "entities": 1,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_reports": {
+        "entities": 18,
+        "flow": 27,
+        "proof": 229,
+        "notes": 6
+      },
+      "silver_runtime": {
+        "entities": 4,
+        "flow": 0,
+        "proof": 0,
+        "notes": 0
+      },
+      "silver_scalar_expressions": {
+        "entities": 23,
+        "flow": 43,
+        "proof": 189,
+        "notes": 12
+      },
+      "silver_scalar_literals": {
+        "entities": 14,
+        "flow": 25,
+        "proof": 118,
+        "notes": 3
+      },
+      "silver_scalars": {
+        "entities": 29,
+        "flow": 28,
+        "proof": 17,
+        "notes": 0
+      }
+    },
+    "checks": {
+      "flow": 2324,
+      "proof": 20980
+    },
+    "open_checks": [],
+    "diagnostics": 6818,
+    "classes": [
+      [
+        "array-initialization",
+        "warning",
+        "initialization of an array in FOR loop is handled imprecisely [array-initialization]",
+        7
+      ],
+      [
+        "contracts-recursive",
+        "warning",
+        "function contract might not be available on recursive calls [contracts-recursive]",
+        170
+      ],
+      [
+        "contracts-recursive",
+        "warning",
+        "implicit function contract might not be available on recursive calls [contracts-recursive]",
+        33
+      ],
+      [
+        "error",
+        "info",
+        "cannot unroll loop (too many loop iterations) [info-unrolling-inlining]",
+        22
+      ],
+      [
+        "error",
+        "info",
+        "local subprogram {0} only analyzed in the context of calls [info-unrolling-inlining]",
+        5
+      ],
+      [
+        "error",
+        "info",
+        "unrolling loop [info-unrolling-inlining]",
+        45
+      ],
+      [
+        "error",
+        "warning",
+        "function Is_Valid is assumed to return True",
+        6276
+      ],
+      [
+        "numeric-variant",
+        "warning",
+        "expression function body of subprograms with a numeric variant might not be available on recursive calls [numeric-variant]",
+        217
+      ],
+      [
+        "operator-reassociation",
+        "warning",
+        "possible reassociation due to missing parentheses [operator-reassociation]",
+        43
+      ]
+    ]
+  },
+  "changes": [
+    [
+      "array-initialization",
+      "warning",
+      "initialization of an array in FOR loop is handled imprecisely [array-initialization]",
+      6,
+      7
+    ],
+    [
+      "contracts-recursive",
+      "warning",
+      "function contract might not be available on recursive calls [contracts-recursive]",
+      171,
+      170
+    ],
+    [
+      "error",
+      "info",
+      "cannot unroll loop (too many loop iterations) [info-unrolling-inlining]",
+      15,
+      22
+    ],
+    [
+      "error",
+      "info",
+      "unrolling loop [info-unrolling-inlining]",
+      43,
+      45
+    ],
+    [
+      "error",
+      "warning",
+      "function Is_Valid is assumed to return True",
+      6243,
+      6276
+    ],
+    [
+      "numeric-variant",
+      "warning",
+      "expression function body of subprograms with a numeric variant might not be available on recursive calls [numeric-variant]",
+      213,
+      217
+    ],
+    [
+      "operator-reassociation",
+      "warning",
+      "possible reassociation due to missing parentheses [operator-reassociation]",
+      38,
+      43
+    ]
+  ],
+  "changed_units": [
+    "silver",
+    "silver_application_report_metadata",
+    "silver_library_reports",
+    "silver_output_profile",
+    "silver_package_bindings",
+    "silver_protected_report_evidence",
+    "silver_scalar_expressions"
+  ],
+  "new_units": [
+    "silver_protected_report_evidence"
+  ],
+  "absent_baseline_units": [],
+  "replacement_reader": {
+    "run": "20261213T222329-b92a7a1e28a1",
+    "partial": false,
+    "sarif_sha256": "a03191090e65eb494b92360e017e534ac1fb84e3bc3faa6988b7e32ef7a451d0",
+    "reports_sha256": {
+      "gnatprove.out": "fcc10d56742dc403a72a8bcac6289c216453359e516dd23a9fa7a1f6a17b3ed2",
+      "gnatprove.sarif": "a03191090e65eb494b92360e017e534ac1fb84e3bc3faa6988b7e32ef7a451d0",
+      "silver_protected_report_evidence.spark": "3b5f1a1f4290ec50b0d79f8938044b8061220e93ed1175d40a1e9b1cee2e5211"
+    },
+    "owned": {
+      "silver_protected_report_evidence": {
+        "entities": 28,
+        "flow": 60,
+        "proof": 179,
+        "notes": 11
+      }
+    },
+    "checks": {
+      "flow": 60,
+      "proof": 179
+    },
+    "open_checks": [],
+    "diagnostics": 11,
+    "classes": [
+      [
+        "array-initialization",
+        "warning",
+        "initialization of an array in FOR loop is handled imprecisely [array-initialization]",
+        1
+      ],
+      [
+        "error",
+        "info",
+        "cannot unroll loop (too many loop iterations) [info-unrolling-inlining]",
+        4
+      ],
+      [
+        "error",
+        "info",
+        "unrolling loop [info-unrolling-inlining]",
+        2
+      ],
+      [
+        "numeric-variant",
+        "warning",
+        "expression function body of subprograms with a numeric variant might not be available on recursive calls [numeric-variant]",
+        1
+      ],
+      [
+        "operator-reassociation",
+        "warning",
+        "possible reassociation due to missing parentheses [operator-reassociation]",
+        3
+      ]
+    ]
+  },
+  "reader_focus_to_full_diagnostic_changes": []
+}

@@ -72,15 +72,16 @@ structure ReadEffect where
   stateReads : StateSet
   watchedObject : Bool
   queriesValidity : Bool
+  directCallees : RoutineSet
   deriving DecidableEq, Repr
 
-def noReads : ReadEffect := ⟨emptyStateSet, false, false⟩
+def noReads : ReadEffect := ⟨emptyStateSet, false, false, emptyRoutineSet⟩
 
 def validityRead : ReadEffect := {noReads with queriesValidity := true}
 
 def unionReads (left right : ReadEffect) : ReadEffect :=
   ⟨stateUnion left.stateReads right.stateReads, left.watchedObject || right.watchedObject,
-    left.queriesValidity || right.queriesValidity⟩
+    left.queriesValidity || right.queriesValidity, unionCallees left.directCallees right.directCallees⟩
 
 def ReadEffect.withoutWatch (reads : ReadEffect) : ReadEffect :=
   {reads with watchedObject := false}
@@ -89,9 +90,15 @@ set_option maxRecDepth 4096 in
 theorem withoutWatch_union (left right : ReadEffect) :
     (unionReads left right).withoutWatch = unionReads left.withoutWatch right.withoutWatch := rfl
 
-def calleeReads (info : Metadata) (watch : WatchedObject) (mayRead : StateSet) : ReadEffect :=
+/-- The one-based native routine index selects exactly one declaration. -/
+def singleCallee : Nat → RoutineSet
+  | 0 => emptyRoutineSet
+  | index + 1 => emptyRoutineSet.set index true
+
+def calleeReads (info : Metadata) (watch : WatchedObject) (callee : Nat) : ReadEffect :=
   let slot := privateStateOf info watch
-  ⟨mayRead, decide (slot ≠ 0) && mayRead.get slot, false⟩
+  let mayRead := (info.routineAt callee).mayRead
+  ⟨mayRead, decide (slot ≠ 0) && mayRead.get slot, false, singleCallee callee⟩
 
 def objectRead (info : Metadata) (watch : WatchedObject) (definition : NameSpan)
     (kind : ScalarKind) (qualified : Bool) : ReadEffect :=
@@ -99,7 +106,7 @@ def objectRead (info : Metadata) (watch : WatchedObject) (definition : NameSpan)
     let object : WatchedObject := some (definition, kind)
     let slot := privateStateOf info object
     ⟨if slot = 0 then emptyStateSet else emptyStateSet.set (slot - 1) true,
-      decide (watch = object), false⟩
+      decide (watch = object), false, emptyRoutineSet⟩
 
 @[simp] theorem objectRead_queriesValidity (info : Metadata) (watch : WatchedObject)
     (definition : NameSpan) (kind : ScalarKind) (qualified : Bool) :
@@ -145,9 +152,9 @@ theorem objectRead_coherent {info : Metadata} (capacity : info.states.length ≤
   simp only [privateStateOf_same present]
   cases qualified <;> rfl
 
-theorem calleeReads_coherent {info : Metadata} (watch : WatchedObject) (mayRead : StateSet)
+theorem calleeReads_coherent {info : Metadata} (watch : WatchedObject) (callee : Nat)
     (present : privateStateOf info watch ≠ 0) :
-    (calleeReads info watch mayRead).watchedObject = mayRead.get (privateStateOf info watch) := by
+    (calleeReads info watch callee).watchedObject = (info.routineAt callee).mayRead.get (privateStateOf info watch) := by
   simp [calleeReads, present]
 
 /-- The native first-match postcondition determines the result uniquely, even
@@ -191,6 +198,41 @@ theorem unionReads_bit (left right : ReadEffect) (slot : Nat)
       (left.stateReads.get slot || right.stateReads.get slot) := by
   have inside : slot - 1 < maxStates := by omega
   simp [unionReads, stateUnion, StateSet.get, List.getD_eq_getElem?_getD, inside]
+
+@[simp] theorem emptyRoutineSet_length : emptyRoutineSet.length = maxRoutines := by
+  simp [emptyRoutineSet]
+
+theorem emptyRoutineSet_bit (slot : Nat) (positive : 0 < slot) (bounded : slot ≤ maxRoutines) :
+    RoutineSet.get emptyRoutineSet slot = false := by
+  have inside : slot - 1 < maxRoutines := by omega
+  simp [emptyRoutineSet, RoutineSet.get, List.getD_eq_getElem?_getD, inside]
+
+theorem unionReads_callee_bit (left right : ReadEffect) (slot : Nat)
+    (positive : 0 < slot) (bounded : slot ≤ maxRoutines) :
+    RoutineSet.get (unionReads left right).directCallees slot =
+      (RoutineSet.get left.directCallees slot || RoutineSet.get right.directCallees slot) := by
+  have inside : slot - 1 < maxRoutines := by omega
+  simp [unionReads, unionCallees, RoutineSet.get, List.getD_eq_getElem?_getD, inside]
+
+theorem calleeReads_callee_bit (info : Metadata) (watch : WatchedObject) (callee slot : Nat)
+    (selected : 0 < callee) (fits : callee ≤ maxRoutines) (positive : 0 < slot) (bounded : slot ≤ maxRoutines) :
+    RoutineSet.get (calleeReads info watch callee).directCallees slot = decide (slot = callee) := by
+  cases callee with
+  | zero => omega
+  | succ index =>
+    have inside : slot - 1 < maxRoutines := by omega
+    have present : index < maxRoutines := by omega
+    by_cases same : slot = index + 1
+    · subst slot
+      simp [calleeReads, singleCallee, emptyRoutineSet, RoutineSet.get, List.getD_eq_getElem?_getD, present]
+    · have different : index ≠ slot - 1 := by omega
+      simp [calleeReads, singleCallee, emptyRoutineSet, RoutineSet.get, List.getD_eq_getElem?_getD,
+        List.getElem_set_ne different, inside, same]
+
+@[simp] theorem objectRead_directCallees (info : Metadata) (watch : WatchedObject)
+    (definition : NameSpan) (kind : ScalarKind) (qualified : Bool) :
+    (objectRead info watch definition kind qualified).directCallees = emptyRoutineSet := by
+  cases qualified <;> rfl
 
 theorem unionReads_coherent {info : Metadata} {watch : WatchedObject}
     (capacity : info.states.length ≤ maxStates) (present : privateStateOf info watch ≠ 0)

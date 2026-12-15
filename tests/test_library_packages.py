@@ -1,6 +1,7 @@
 """Original three-unit package programs, state effects and nearby rejected forms."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import re
 import shutil
@@ -8,7 +9,7 @@ import subprocess
 import tempfile
 import unittest
 
-from scripts.check_evidence import audit_reports
+from scripts.check_evidence import EvidenceError, audit_reports
 from tests.test_silver import HOST, ROOT, invoke
 
 SPEC = (b'package P is pragma SPARK_Mode(On);'
@@ -23,6 +24,14 @@ BODY = (b'package body P is pragma SPARK_Mode(On);Stored:Small:=0;'
 def main(declarations: bytes = b'', statements: bytes = b'null;') -> bytes:
     return (b'with P,Silver_IO;procedure Main is pragma SPARK_Mode(On);'
             + declarations + b'begin ' + statements + b'end Main;')
+
+
+def audit_package(directory: Path, stem: str, kind: str, package: dict) -> dict[str, int]:
+    return audit_reports(
+        directory,
+        {'main', stem, 'silver_io', 'silver_output_libc', 'silver_arguments', 'silver_runtime'},
+        {'silver_output_libc', 'silver_runtime'}, application_kind=kind,
+        indexed_main=True, application_package=package, indexed_packages=True)
 
 
 class LibraryPackageTests(unittest.TestCase):
@@ -52,7 +61,7 @@ class LibraryPackageTests(unittest.TestCase):
 
     def compile(self, source: bytes, *, specification: bytes = SPEC,
                 body: bytes = BODY, expected: bytes = b'', kind: str = 'assigned',
-                package: dict | None = None) -> Path:
+                package: dict | None = None, snapshot_stem: str = 'p') -> Path:
         self.write(source, specification, body)
         result = invoke('compile', self.source)
         self.assertEqual(result.returncode, 0, result.stdout)
@@ -63,11 +72,12 @@ class LibraryPackageTests(unittest.TestCase):
             executable = ROOT / executable
         workspace = executable.parent.parent
         self.addCleanup(shutil.rmtree, workspace)
-        for name, data in (('main.adb', source), ('p.ads', specification), ('p.adb', body)):
+        for name, data in (('main.adb', source), (snapshot_stem + '.ads', specification),
+                           (snapshot_stem + '.adb', body)):
             self.assertEqual((workspace / name).read_bytes(), data)
         project = (workspace / 'program.gpr').read_text()
-        self.assertIn('"p.ads"', project)
-        self.assertIn('"p.adb"', project)
+        self.assertIn(f'for Spec ("{self.specification.stem}") use "{snapshot_stem}.ads" at 1;', project)
+        self.assertIn(f'for Body ("{self.specification.stem}") use "{snapshot_stem}.adb" at 1;', project)
         reports = list(workspace.rglob('gnatprove.sarif'))
         self.assertEqual(len(reports), 1)
         if package is None:
@@ -77,11 +87,7 @@ class LibraryPackageTests(unittest.TestCase):
                        'states': ('Stored',),
                        'writes': {'Reset': ('Stored',), 'Increment': ('Stored',)},
                        'assigned': True}
-        statistics = audit_reports(
-            reports[0].parent,
-            {'main', 'p', 'silver_io', 'silver_output_libc', 'silver_arguments', 'silver_runtime'},
-            {'silver_output_libc', 'silver_runtime'}, application_kind=kind,
-            indexed_main=True, application_package=package, indexed_packages=True)
+        statistics = audit_package(reports[0].parent, self.specification.stem, kind, package)
         self.assertEqual(statistics['units'], 6)
         execution = subprocess.run([str(executable)], capture_output=True, timeout=10)
         self.assertEqual(execution.returncode, 0, execution.stderr)
@@ -96,6 +102,53 @@ class LibraryPackageTests(unittest.TestCase):
         self.compile(main(b'X:P.Small:=0;',
                           b'P.Reset;for I in 1..12 loop P.Increment;end loop;'
                           b"X:=P.Read;Silver_IO.Put_Line(Integer'Image(X));"), expected=b' 9\n')
+
+    def test_protected_in_trivia_and_identifiers_keeps_the_ordinary_route(self) -> None:
+        spec = SPEC.replace(b'subtype Small', b'-- protected Box is\nsubtype Small')
+        workspace = self.compile(main(b'Protected_Value:P.Small:=0;',
+                                      b'P.Reset;Protected_Value:=P.Read;'
+                                      b"Silver_IO.Put_Line(Integer'Image(Protected_Value));"),
+                                 specification=spec, expected=b' 0\n')
+        self.assertFalse((workspace / 'ravenscar.adc').exists())
+        self.assertNotIn('Global_Configuration_Pragmas', (workspace / 'program.gpr').read_text())
+
+    def test_long_logical_name_and_package_named_like_the_workspace_alias(self) -> None:
+        sample = ROOT / 'samples' / 'package_counter'
+        for name in ('P' + 'a' * 247, 'Pkg_Unit'):
+            with self.subTest(name=name):
+                self.specification = self.directory / (name.lower() + '.ads')
+                self.body = self.directory / (name.lower() + '.adb')
+                def renamed(filename: str) -> bytes:
+                    return (sample / filename).read_bytes().replace(b'Counter', name.encode('ascii'))
+
+                package = {'name': name, 'functions': ('Read',),
+                           'procedures': {'Reset': (), 'Increment': ()},
+                           'formals': {'Reset': (), 'Increment': (), 'Read': ()},
+                           'states': ('Value',),
+                           'writes': {'Reset': ('Value',), 'Increment': ('Value',)},
+                           'assigned': True}
+                workspace = self.compile(renamed('main.adb'), specification=renamed('counter.ads'),
+                                         body=renamed('counter.adb'), expected=b' 9\n',
+                                         snapshot_stem='pkg_unit', package=package)
+                sarif, = workspace.rglob('gnatprove.sarif')
+                original = sarif.read_bytes()
+                wrong_owner = 'Pkg_Unit.Increment' if name != 'Pkg_Unit' else 'Pkg_Unit.Reset'
+                for field in ('owner', 'uri'):
+                    with self.subTest(field=field):
+                        document = json.loads(original)
+                        site, = (result['locations'][0] for result in document['runs'][0]['results']
+                                 if result['ruleId'] == 'VC_RANGE_CHECK'
+                                 and result['locations'][0].get('logicalLocations') == [{'name': name + '.Increment'}])
+                        physical = site['physicalLocation']['artifactLocation']
+                        self.assertEqual(physical['uri'], 'pkg_unit.adb')
+                        if field == 'owner':
+                            site['logicalLocations'] = [{'name': wrong_owner}]
+                        else:
+                            physical['uri'] = 'other/pkg_unit.adb'
+                        sarif.write_text(json.dumps(document))
+                        with self.assertRaisesRegex(EvidenceError, 'SARIF'):
+                            audit_package(sarif.parent, self.specification.stem, 'assigned', package)
+                sarif.write_bytes(original)
 
     def test_unused_routines_and_package_state_remain_in_complete_audit(self) -> None:
         self.compile(main(), kind='static')

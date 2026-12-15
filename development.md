@@ -173,9 +173,10 @@ and affected callers that rely on their exported facts. Include failure/empty
 states permitted by the precondition, even when current successful callers avoid
 them. Do not narrow a domain, weaken a contract or suppress an obligation to pass.
 
-The focused native entry point shares the complete audit's canonical solver and
-budget options, including the 60-second per-prover timeout, and separates its
-proof sessions/cache from exploratory runs. The managed policy classification
+All managed compiler proofs (focused, incremental, full and cold) use
+`--timeout=60 --memlimit=4000` per prover. The explicit memory limit overrides
+GNATprove level 2's default of 1,000 MiB. Focused proof sessions and caches
+stay separate from exploratory runs. The managed policy classification
 helps review compatibility; it does not infer helper/callee/caller coverage or
 replace report/provenance audits. Direct `dev.py tool -- gnatprove` trials remain
 experimental even when displayed solver settings look canonical. Cached attempts
@@ -324,21 +325,20 @@ and host headroom permit. Run the full regression/sample suite on the stable
 delivery inputs, using only the reviewed reuse provision below for retained
 results from a failed run.
 
+Before native regression checks or compiler invocations on Linux x86_64 and
+ARM64, set the invoking shell's soft stack limit to 64 MiB with
+`ulimit -S -s 65536` where permitted. Capture the actual limit with the run
+evidence. Tests that set a temporary Linux stack limit restore the prior
+limit, including the named-array checks that exercise specific routes at
+16 MiB. For the measured inputs and platforms, see the
+[setup guidance](README.md#set-up-verify-and-build).
+
 ```sh
 python3 scripts/dev.py prove --full
 python3 scripts/dev.py build
 python3 scripts/dev.py test
 python3 scripts/check_lean.py
 ```
-
-For Linux validation (x86_64 and ARM64), set the invoking shell's stack to
-16 MiB (`ulimit -S -s 16384`, where permitted) before native regression/compiler
-checks. The [setup guidance](README.md#set-up-verify-and-build) links the exact
-boundary measurements. ARM64 evidence is from the November 15 build; named-array
-metadata and callable-body observations are x86_64 only. This environment setting
-is not a universal stack bound or a change to source membership. Capture the
-actual limit with run evidence; the named-array source-limit test sets and restores
-the Linux limit itself.
 
 Keep host-backed test temporary directories outside every Git checkout. Runner
 fixtures create synthetic projects, and Git discovery from a temporary directory
@@ -422,7 +422,7 @@ For exploratory GNATprove options, use a separate output directory:
 
 ```sh
 python3 scripts/dev.py tool -- gnatprove -P ../../../silver.gpr \
-  --subdirs=explore/trial --timeout=60 \
+  --subdirs=explore/trial --timeout=60 --memlimit=4000 \
   -XSILVER_HOST="$(python3 scripts/dev.py paths --field host)"
 ```
 

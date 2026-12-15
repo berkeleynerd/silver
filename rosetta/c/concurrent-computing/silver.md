@@ -1,16 +1,16 @@
 # Concurrent computing
 
-**Excluded from Silver: clock, delay.** The arithmetic is trivial and would prove, but the task requires tasks or threads, which SPARK allows only under a Ravenscar/Jorvik profile pragma that Silver source cannot contain, and output from several tasks also needs synchronized I/O; for these reasons tasking makes the outlook unlikely.
+**Excluded from Silver: clock, delay.** The three lines must appear in random order using real concurrency. This design needs workers and synchronized reporting, and the current policy excludes its clock and delay effects.
 
 ## Approach
 
-A library-level package declares three tasks, one per word, as Ravenscar/Jorvik requires; each task reads Ada.Real_Time.Clock and derives a small bounded delay from the clock value and its own index, using mod into a ranged subtype. It then does delay until on the start time plus that many milliseconds, and prints its word through a synchronized output operation, while the Main procedure body is null. About 45 lines.
+Use three library-level workers, one per word, with bounded pseudo-random delays and checked absolute wake times. Each reports its word to a protected buffer and then waits. Main prints the words in arrival order. About 45 lines.
 
 ## Proof obligations to watch
 
-- **tasking**: The task requires real concurrency, and SPARK admits tasks and protected objects only under a Ravenscar or Jorvik profile pragma, which Silver source cannot contain, so admission would need a toolchain-supplied configuration rather than a proof.
-- **other**: Three tasks calling Put_Line on the same output are concurrent access to shared state, so Silver_IO would need to be an admitted synchronized operation, or output would need to go through a protected object, before flow analysis accepts it.
-- **overflow**: Turning the clock's seconds count into a delay in milliseconds is safe if the value is reduced with mod to a small ranged subtype before any multiplication.
+- **tasking**: Each worker must publish its word once to a synchronized buffer, then wait without reaching the end of its task body.
+- **other**: A single output owner must consume all three reports without losing, duplicating or reordering them.
+- **overflow**: A bounded interval still needs a checked addition to the start time and a defined outcome near the clock's upper limit.
 
 ## Language surface recorded by this assessment
 
@@ -18,8 +18,10 @@ Integers, integer division, ranged subtypes, packages and tasking.
 
 ## External effects
 
-- **console output** (allowed): Each of the three tasks prints its word on its own line.
-- **clock** (not allowed): The clock supplies a per-run seed and the start time for each task's absolute delay, so the order differs between runs.
-- **delay** (not allowed): Each task waits a pseudo-random interval (delay until, the form Ravenscar/Jorvik allows) before printing, which produces the random order.
+- **console output** (allowed): Main prints each of the three words on its own line in the order workers report them.
+- **clock** (not allowed): This design uses the clock to seed the generator and set an absolute wake time for each worker.
+- **delay** (not allowed): Workers wait for pseudo-random intervals before reporting their words.
 
-Assessed on 2026-10-15 against page revision 415542 of the [task](https://rosettacode.org/wiki/Concurrent_computing) by claude-opus-5-5 at high effort; confidence medium. The inclusion policy is in `rosetta/coverage.json`.
+Initially assessed on 2026-10-15 against page revision 415542 of the [task](https://rosettacode.org/wiki/Concurrent_computing) by claude-opus-5-5 at high effort; current confidence medium. The inclusion policy is in `rosetta/coverage.json`.
+
+Revised on 2026-12-13 by Codex through targeted source review; see the [review record](../../assessment-protected-objects-20261211.md#tasking-review).

@@ -1,0 +1,3014 @@
+{
+  "run_id": "20261212T125054-b4a212752a7b",
+  "scope": "Periodic operating-system observations of the complete body check; these samples do not determine its exact peak or full process CPU time and do not replace the proof audit. VmRSS and VmHWM are distinct from Lean -M16384.",
+  "observations": [
+    {
+      "utc": "2026-12-12T12:58:20.045284+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 322.9,
+          "rss": "4999724 kB",
+          "peak_rss": "9348876 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T12:59:32.913370+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 394.7,
+          "rss": "7001908 kB",
+          "peak_rss": "9348876 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:00:30.004175+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 450.9,
+          "rss": "6067872 kB",
+          "peak_rss": "9348876 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:01:52.536962+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 532.2,
+          "rss": "8501236 kB",
+          "peak_rss": "10418924 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:02:52.356713+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 590.4,
+          "rss": "7627768 kB",
+          "peak_rss": "10418924 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:03:46.768320+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 643.4,
+          "rss": "5878688 kB",
+          "peak_rss": "10418924 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:04:39.436053+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 695.8,
+          "rss": "4251920 kB",
+          "peak_rss": "10418924 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:05:48.913379+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 764.6,
+          "rss": "5593240 kB",
+          "peak_rss": "10418924 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:07:10.978250+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 845.3,
+          "rss": "6898992 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:08:04.519423+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 898.2,
+          "rss": "5412156 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:09:01.059616+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 953.9,
+          "rss": "2710488 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:09:53.821803+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 1005.9,
+          "rss": "8532704 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:10:50.502558+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 1061.2,
+          "rss": "9178332 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:11:10.461614+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 1079.9,
+          "rss": "3055160 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:14:18.684810+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 1262.3,
+          "rss": "3119036 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:15:58.905459+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 1361.0,
+          "rss": "9180244 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:17:39.608323+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 1459.3,
+          "rss": "6870512 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:18:42.949809+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 1521.5,
+          "rss": "7857180 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:19:36.447175+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 1573.9,
+          "rss": "6841680 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:19:53.178277+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 1590.6,
+          "rss": "9169132 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:20:59.181886+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 1655.5,
+          "rss": "9136308 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:22:01.303121+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 1716.3,
+          "rss": "2270572 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:22:22.243578+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 1736.2,
+          "rss": "3583812 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:23:14.502294+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 1787.4,
+          "rss": "10455924 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:24:18.189893+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 1848.6,
+          "rss": "9875832 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:25:10.657276+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 1898.2,
+          "rss": "8371760 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:26:03.617568+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 1948.5,
+          "rss": "5307244 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:27:16.868662+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 2019.0,
+          "rss": "6727436 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:28:22.561278+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 2081.9,
+          "rss": "5901968 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:29:30.532196+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 2147.0,
+          "rss": "6364104 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:30:48.648584+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 2221.8,
+          "rss": "7796380 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:31:45.295917+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 2275.7,
+          "rss": "6254740 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:32:53.540233+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 2341.0,
+          "rss": "5904568 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:33:43.476178+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 2388.1,
+          "rss": "3270044 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:35:43.520346+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 2503.8,
+          "rss": "1447260 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:36:44.069198+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 2562.2,
+          "rss": "2979632 kB",
+          "peak_rss": "10545192 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:37:42.236427+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 2618.5,
+          "rss": "10574020 kB",
+          "peak_rss": "10574020 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:38:41.256494+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 2675.1,
+          "rss": "9049868 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:39:35.368139+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 2726.9,
+          "rss": "7468504 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:40:38.011475+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 2787.1,
+          "rss": "7667272 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:41:33.256268+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 2839.8,
+          "rss": "6116112 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:42:23.580007+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 2887.7,
+          "rss": "3927080 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:43:18.078969+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 2940.4,
+          "rss": "2503876 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:44:09.411004+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 2990.9,
+          "rss": "7896408 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:45:09.310544+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 3048.5,
+          "rss": "9242404 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:46:01.160609+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 3098.1,
+          "rss": "9264140 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:46:55.121084+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 3149.6,
+          "rss": "7873908 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:47:56.447620+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 3208.4,
+          "rss": "7642700 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:48:50.671598+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 3260.2,
+          "rss": "6024300 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:49:43.324914+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 3310.3,
+          "rss": "4405092 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:50:41.166018+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 3365.5,
+          "rss": "3360068 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:51:32.192260+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 3415.8,
+          "rss": "1586284 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:52:25.555651+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 3467.5,
+          "rss": "9252888 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:53:21.166097+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 3520.7,
+          "rss": "9253384 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:54:13.107108+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 3570.2,
+          "rss": "7827336 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:55:05.558781+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 3620.2,
+          "rss": "5920104 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:56:00.628874+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 3672.8,
+          "rss": "4675536 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:56:56.904150+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 3726.3,
+          "rss": "3448868 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:57:58.093880+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 3785.2,
+          "rss": "3405268 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:58:52.216228+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 3838.0,
+          "rss": "2094644 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T13:59:47.262935+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 3891.6,
+          "rss": "9021508 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:00:47.945589+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 3949.4,
+          "rss": "9270944 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:01:50.944065+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 4010.2,
+          "rss": "9259404 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:02:52.526962+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 4069.6,
+          "rss": "9257296 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:03:49.947298+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 4124.7,
+          "rss": "9257868 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:04:48.524629+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 4181.1,
+          "rss": "9257952 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:05:43.505014+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 4233.9,
+          "rss": "8348744 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:06:44.940041+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 4293.2,
+          "rss": "8215280 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:07:38.044172+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 4344.1,
+          "rss": "6308716 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:08:29.995139+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 4393.7,
+          "rss": "4050980 kB",
+          "peak_rss": "10573916 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:09:22.040543+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 4445.6,
+          "rss": "13097488 kB",
+          "peak_rss": "13097488 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:10:23.326100+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 4504.8,
+          "rss": "5256484 kB",
+          "peak_rss": "14939284 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:11:24.665990+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 4565.8,
+          "rss": "12650604 kB",
+          "peak_rss": "14939284 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:12:24.301376+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 4623.3,
+          "rss": "9297068 kB",
+          "peak_rss": "14939284 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:13:24.490960+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 4681.4,
+          "rss": "9836388 kB",
+          "peak_rss": "14939284 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:14:19.046531+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 4733.7,
+          "rss": "8355324 kB",
+          "peak_rss": "14939284 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:15:13.662467+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 4786.1,
+          "rss": "5960804 kB",
+          "peak_rss": "14939284 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:16:19.029895+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 4849.0,
+          "rss": "6326212 kB",
+          "peak_rss": "14939284 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:17:18.073526+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 4905.5,
+          "rss": "5961360 kB",
+          "peak_rss": "14939284 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:18:20.287652+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 4965.3,
+          "rss": "5813432 kB",
+          "peak_rss": "14939284 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:19:18.432075+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 5020.9,
+          "rss": "4846844 kB",
+          "peak_rss": "14939284 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:20:22.531878+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 5082.6,
+          "rss": "5289192 kB",
+          "peak_rss": "14939284 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:21:18.574490+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 5136.4,
+          "rss": "3962916 kB",
+          "peak_rss": "14939284 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:22:11.598632+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 5188.5,
+          "rss": "1973636 kB",
+          "peak_rss": "14939284 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:23:05.391891+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 5241.1,
+          "rss": "9317328 kB",
+          "peak_rss": "14939284 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:23:58.795710+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 5291.8,
+          "rss": "9513372 kB",
+          "peak_rss": "14939284 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:24:49.567202+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 5340.4,
+          "rss": "7437880 kB",
+          "peak_rss": "14939284 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:25:48.009383+00:00",
+      "processes": [
+        {
+          "pid": "814957",
+          "modules": [
+            "PredicateBodySourceCandidate.lean"
+          ],
+          "cpu_seconds": 5396.7,
+          "rss": "6828840 kB",
+          "peak_rss": "14939284 kB",
+          "rss_source": "/proc/PID/status VmRSS",
+          "peak_rss_source": "/proc/PID/status VmHWM",
+          "lean_memory_limit_argument": "-M16384",
+          "masks": [
+            [
+              4
+            ]
+          ]
+        }
+      ],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 15,
+          "errors": [],
+          "tail": [
+            "\u2714 [1490/1504] Built Silver.PredicateSourceRequirements (2.2s)",
+            "\u2714 [1510/1517] Built Silver.PredicateBodyExpectedTokens (3.0s)",
+            "\u2714 [1512/1522] Built Silver.PredicateLoopSourcePart (1.5s)"
+          ]
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-12T14:26:38.641956+00:00",
+      "processes": [],
+      "logs": [
+        {
+          "name": "protected-valid-flow-body-311.log",
+          "lines": 1526,
+          "errors": [],
+          "tail": [
+            "Silver axiom audit passed: 213284 declarations; foundations: [propext, Classical.choice, Quot.sound]",
+            "",
+            "Lean phase audit finished at 2026-12-12T14:26:37.393942+00:00; elapsed 14.635s; exit 0"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ open SourceBridge
 executes. Both value branches share the final semicolon/progress check. -/
 def Tree.render : Tree → List String
   | .name next => (expectedTokens "if not Packages.Valid_Name (Text, (First, Last)) or else Colon_End = 0 then return Invalid_Package_Object; end if; Result.Name := (First," ++
-    expectedTokens "Last); if Local then Result.Frame := Hide_Outer (Text, Frame, Info, Result.Name); elsif Package_Name_Fresh (Text, Info, Result.Name) and" ++
+    expectedTokens "Last); if Local or else Protected_Component then if Protected_Component and then not Package_Name_Fresh (Text, Info, Result.Name, True) then return Invalid_Package_Object; end if; Result.Frame := Hide_Outer (Text, Frame, Info, Result.Name); elsif Package_Name_Fresh (Text, Info, Result.Name) and" ++
     expectedTokens "then New_Name_Allowed (Text, Frame, First, Last, False) then Result.Frame := (Frame with delta Hiding => Hide_Name (Text, Frame.Hiding," ++
     expectedTokens "First, Last)); else return Invalid_Package_Object; end if; if Result.Frame.Position = 0 then return Invalid_Package_Object; end if;") ++ next.render
   | .typed next => (expectedTokens "Result.Constant_Object := Constant_End /= 0; Result.Mark := Package_Type_At (Text, Result.Frame, Info, (if Constant_End = 0 then Colon_End" ++
@@ -25,12 +25,12 @@ def Tree.render : Tree → List String
     expectedTokens "Result.Frame.Scalar_Names, First, Last, Elaborating => True)); if Value.After = 0 or else Scalars.Is_Empty (Value.Bounds) or else not" ++
     expectedTokens "Included (Value.Bounds, Constraint.Bounds) or else (not Local and then Value.Bounds.Lower /= Value.Bounds.Upper) or else" ++
     expectedTokens "Result.Frame.Scalar_Names.Count = Scalar_Expressions.Max_Bindings then return Invalid_Package_Object; end if; Result.Init_After :=" ++
-    expectedTokens "Value.After; Result.Reads := Value.Reads.State_Reads; Result.Initial_Bounds := Value.Bounds; Result.Frame.Scalar_Names :=" ++
+    expectedTokens "Value.After; Result.Reads := Value.Reads.State_Reads; Result.Frame.Direct_Callees := Packages.Union_Callees (Frame.Direct_Callees, Value.Reads.Direct_Callees); Result.Initial_Bounds := Value.Bounds; Result.Frame.Scalar_Names :=" ++
     expectedTokens "Scalar_Expressions.Append (Result.Frame.Scalar_Names, (First, Last, Value.Bounds, Constant_End /= 0 and then Value.Static," ++
     expectedTokens "Constraint.Bounds, Constant_End = 0, 0, 0)); else if Local then declare Context : constant Body_Context := Initialization_Context" ++
     expectedTokens "(Result.Frame, First, Last); Value : Condition_Result (Context.Scalar_Names.Count); begin Read_Condition_Into (Text, Context," ++
     expectedTokens "Result.Init_First, Initial_Flow (Context), Value, Result.Frame.Array_Names.Values, (Catalog with delta Type_Names =>" ++
-    expectedTokens "Result.Frame.Subtype_Names)); After := Value.After; Result.Reads := Value.Reads.State_Reads; end; else After := Boolean_Initializer" ++
+    expectedTokens "Result.Frame.Subtype_Names)); After := Value.After; Result.Reads := Value.Reads.State_Reads; Result.Frame.Direct_Callees := Packages.Union_Callees (Frame.Direct_Callees, Value.Reads.Direct_Callees); end; else After := Boolean_Initializer" ++
     expectedTokens "(Text, Result.Frame, Result.Init_First, First, Last, No_Functions).After; end if; if After = 0 or else Result.Frame.Boolean_Names.Count =" ++
     expectedTokens "Max_Boolean_Bindings then return Invalid_Package_Object; end if; if not Local then Flag := Static_Boolean_At (Text, Result.Frame," ++
     expectedTokens "Result.Init_First); if Flag.After /= After then return Invalid_Package_Object; end if; Result.Boolean_Value := Flag.Value; end if;" ++
@@ -40,7 +40,7 @@ def Tree.render : Tree → List String
   | .finished => (expectedTokens "Result.Frame.Position := Take_Token (Text, Result.Init_After, Semicolon); if Result.Frame.Position <= Frame.Position then return" ++
     expectedTokens "Invalid_Package_Object; end if; return Result; end Package_Object_At;")
 
-def headerTokens := (expectedTokens "(Text : String; Frame : Parser_State; Info : Packages.Metadata; Local : Boolean := False; Catalog : Function_Catalog := No_Functions) return" ++
+def headerTokens := (expectedTokens "(Text : String; Frame : Parser_State; Info : Packages.Metadata; Local : Boolean := False; Catalog : Function_Catalog := No_Functions; Protected_Component : Boolean := False) return" ++
     expectedTokens "Package_Object_Result with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Valid_State (Text," ++
     expectedTokens "Frame) and then Valid_Function_Catalog (Text, Catalog), Post => Valid_State (Text, Package_Object_At'Result.Frame) and then Packages.Within" ++
     expectedTokens "(Package_Object_At'Result.Reads, Catalog.Library_Info.State_Count) and then (if not Local or else Package_Object_At'Result.Frame.Position =" ++

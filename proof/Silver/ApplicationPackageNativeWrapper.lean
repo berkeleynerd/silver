@@ -21,6 +21,9 @@ def wrapperFunctions (mainOther : ApplicationPackageMain.Calls) (storage : Wrapp
   | _, .unitSource => fun sources kind => (source.units.unitSource sources kind).bytes
   | _, .prefix => fun sources kind => (source.units.unitPrefix sources kind).bytes
   | _, .stateValid => source.nativeState storage
+  | _, .noName => {}
+  | _, .hasMainDeclaration => fun text => source.completion.objects.names.shared.packages.hasMainDeclaration
+      (ApplicationPackageNames.metadataText text)
   | _, .completeMetadata => fun text => source.completion.objects.names.shared.packages.completeMetadata
       (ApplicationPackageNames.metadataText text)
   | _, .functionsValid => source.completion.objects.names.validity.functions.validMetadata
@@ -64,6 +67,12 @@ private theorem result_guards (reader : BooleanElaboration.Native.Reader) (mainO
       exact record.procedures
     have completeEq : actual.function _ .completeMetadata text result.packageInfo =
         modeled.function _ .completeMetadata text result.packageInfo := source.complete_guard text result.packageInfo
+    have noNameEq : actual.function _ .noName = modeled.function _ .noName := rfl
+    have mainDeclarationEq : actual.function _ .hasMainDeclaration text result.packageInfo =
+        modeled.function _ .hasMainDeclaration text result.packageInfo :=
+      PackageBindings.Native.interpreted_hasMainDeclaration source.completion.objects.names.shared.packages
+        source.completion.objects.names.shared.packagePrimitives source.completion.objects.names.shared.packageEquations
+        (ApplicationPackageNames.metadataText text) result.packageInfo
     have functionsEq : actual.function _ .functionsValid text result.mainFunctions =
         modeled.function _ .functionsValid text result.mainFunctions :=
       source.functions_guard text (ApplicationPackageMain.textOf_valid valid) result.mainFunctions functions
@@ -71,7 +80,7 @@ private theorem result_guards (reader : BooleanElaboration.Native.Reader) (mainO
         modeled.function _ .proceduresValid text result.mainProcedures :=
       source.procedures_guard text (ApplicationPackageMain.textOf_valid valid) result.mainProcedures procedures
     dsimp only [Native.checkedResult]
-    rw [completeEq, functionsEq, proceduresEq]
+    rw [noNameEq, mainDeclarationEq, completeEq, functionsEq, proceduresEq]
   · have failed := Bool.eq_false_iff.mpr accepted
     simp only [Native.checkedResult, failed, Bool.not_false, Bool.true_or, ↓reduceIte]
 

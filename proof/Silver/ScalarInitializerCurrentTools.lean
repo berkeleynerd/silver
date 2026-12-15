@@ -1,9 +1,12 @@
 module
 
 public import Silver.ScalarInitializerApplicationReading
+public import Silver.ProtectedCurrentProgram
+public import Silver.ProtectedPackageInitialValues
 public import Silver.ApplicationToolInterfaces
 
 @[expose] public section
+noncomputable section
 
 /-! Relational external-tool contracts for the current package/Main reader.
 Every reading carries the original, argument-independent declaration and body
@@ -16,37 +19,80 @@ open Silver.ApplicationPackageOriginal.OriginalTools (Tools Pipeline BoundedFrag
 
 structure Context where
   imports : Imports
+  physical : Occurrence.Mixed.ConditionNative.Reached.PhysicalLibrary
   booleans : BooleanElaboration.Native.SourceImports.Current.Library
   tokens : List String
   checked : BooleanElaboration.Native.SourceChecks.Checked tokens
   ambient : ApplicationNative.Locals
+  unitAmbient : ApplicationNative.Locals
+  mainAmbient : ApplicationNative.Locals
 
 def Context.locals (context : Context) (sources : ApplicationUnits.Bundle) : ApplicationNative.Locals :=
   context.ambient.set .bundle "sources" sources
 
+/-- All callbacks use the Current package and full Main readers. The native
+unit and Main scratch stores are retained independently of the outer locals. -/
+noncomputable def Context.callbacks (context : Context) (sources : ApplicationUnits.Bundle)
+    (represented : sources.Representable) : ApplicationAdmission.Calls where
+  allowedSource := context.imports.allowedSource
+  chargeUnit := context.imports.chargeUnit
+  stateValid := ApplicationPackageFrames.stateValid
+  packageSpecification := Packages.ProtectedObjects.Specification.readPackage context.booleans.condition
+  packageBody := Packages.ProtectedObjects.PackageReaders.readUnit (.packed sources .packageBody)
+    (bodyLength represented) context.booleans.condition context.imports.cells context.imports.ordinary context.unitAmbient
+  packageMain := Current.physicalMain context.physical context.imports.main context.mainAmbient
+
 noncomputable def Context.answer (context : Context) (sources : ApplicationUnits.Bundle)
     (represented : sources.Representable) : AnalysisResult :=
   ApplicationAdmission.Native.analyzeBody.eval
-    (ApplicationAdmission.Native.modelCallees
-      (context.imports.wrapper context.booleans.condition sources represented (context.locals sources)))
+    (ApplicationAdmission.Native.modelCallees (context.callbacks sources represented))
     (context.locals sources)
 
 def Context.Admitted (context : Context) (sources : ApplicationUnits.Bundle) : Prop :=
   ∃ represented : sources.Representable, (context.answer sources represented).accepted = true
 
+attribute [local irreducible] Native.analyzeBody
+  Packages.ProtectedObjects.PackageReaders.readUnit Current.physicalMain
+
+private theorem Context.callbacks_full (context : Context) (sources : ApplicationUnits.Bundle)
+    (represented : sources.Representable) :
+    Current.fullCalls context.physical context.booleans.condition sources represented context.imports.cells
+      context.imports.ordinary context.unitAmbient context.mainAmbient (context.callbacks sources represented)
+      context.imports.main = context.callbacks sources represented := by
+  unfold Current.fullCalls Current.packageReaders Context.callbacks
+  rfl
+
 structure Reading (context : Context) (sources : ApplicationUnits.Bundle) where
   represented : sources.Representable
   accepted : (context.answer sources represented).accepted = true
-  program : Program context.imports context.booleans.condition sources represented (context.locals sources)
-    (context.answer sources represented)
-  original : program.Reading
+  valid : sources.Valid
+  program : Current.ParsedPackage context.booleans.condition (.packed sources .packageBody)
+    (bodyLength represented) context.imports.cells context.imports.ordinary context.unitAmbient
+    (context.callbacks sources represented) sources (context.answer sources represented)
+  original : Current.MainReading context.physical program context.imports.main context.mainAmbient
+  initialization : ∀ strings input valid, original.inventory.InitialValues strings input valid
 
 theorem Context.reading (context : Context) {sources : ApplicationUnits.Bundle} (admitted : context.Admitted sources) :
     Nonempty (Reading context sources) := by
   obtain ⟨represented, accepted⟩ := admitted
-  obtain ⟨program, ⟨reading⟩⟩ := accepted_reading context.booleans context.checked context.imports
-    (context.locals sources) represented accepted
-  exact ⟨⟨represented, accepted, program, reading⟩⟩
+  have ran := Current.native_reading context.physical context.booleans.condition context.imports.cells
+    context.imports.ordinary context.unitAmbient context.mainAmbient (context.callbacks sources represented)
+    context.imports.main (context.locals sources) represented
+  dsimp only at ran
+  simp only [Context.locals, ApplicationNative.Locals.set_get_same] at ran
+  change (context.answer sources represented).accepted = true →
+    ∃ program : Current.ParsedPackage context.booleans.condition (.packed sources .packageBody)
+      (bodyLength represented) context.imports.cells context.imports.ordinary context.unitAmbient
+      (context.callbacks sources represented) sources (context.answer sources represented),
+      Nonempty (Current.MainReading context.physical program context.imports.main context.mainAmbient) at ran
+  obtain ⟨program, ⟨original⟩⟩ := ran accepted
+  have acceptedModel := accepted
+  rw [Context.answer, Native.analyzeBody_meaning] at acceptedModel
+  have valid : sources.Valid := ⟨represented, (analyzeApplication_trace acceptedModel).layout⟩
+  have values (strings : Bindings.Values) (input : Source) (flag : Bool) :=
+    original.initial_values context.booleans.checkedReaders context.checked valid strings input flag
+  exact ⟨⟨represented, accepted, valid, program, original, fun strings input flag =>
+    Classical.choice (values strings input flag)⟩⟩
 
 namespace Reading
 variable {context : Context} {sources : ApplicationUnits.Bundle}
@@ -54,11 +100,19 @@ variable {context : Context} {sources : ApplicationUnits.Bundle}
 theorem admitted (reading : Reading context sources) : context.Admitted sources :=
   ⟨reading.represented, reading.accepted⟩
 
-noncomputable def checks (reading : Reading context sources) : List Predicate.Check := reading.original.checks
+noncomputable def checks (reading : Reading context sources) : List Predicate.Check :=
+  (reading.initialization Bindings.emptyValues [] true).specificationValues.componentChecks ++ reading.original.checks
 noncomputable def observe (reading : Reading context sources) : Sequence.Environment → Output.Runtime.ProcessResult :=
   reading.original.observe
 
-theorem fragment (reading : Reading context sources) : BoundedFragment reading.checks := reading.original.fragment
+theorem fragment (reading : Reading context sources) : BoundedFragment reading.checks :=
+  reading.original.initializer_checks (reading.initialization Bindings.emptyValues [] true)
+
+theorem discharge (reading : Reading context sources) :
+    Semantics.discharge (reading.checks.map Predicate.Check.toObligation) = true ∧
+      ∃ steps, steps ≤ reading.checks.length + 1 ∧
+        Semantics.DischargeSteps (reading.checks.map Predicate.Check.toObligation) true steps :=
+  reading.original.initializer_discharge (reading.initialization Bindings.emptyValues [] true)
 
 theorem specified (reading : Reading context sources) (environment : Sequence.Environment) :
     Sequence.TraceOutcome environment.output 0 (reading.original.runtime environment.arguments).effects

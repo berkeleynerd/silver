@@ -128,4 +128,15 @@ theorem objectStep_initializer_bounds (reader : BooleanElaboration.Native.Reader
     ValidCursor text result.initFirst ∧ ValidCursor text result.initAfter :=
   ObjectInitializerBounds.complete reader text frame info localObject present
 
+
+/-- The typed suffix itself bounds both original initializer cursors, so callers
+with another name-entry policy retain the same exact cursor guarantee. -/
+theorem objectTyped_initializer_bounds (reader : BooleanElaboration.Native.Reader) (text : Source)
+    (original : ParserState) (info : PackageBindings.Metadata) (first last colon constant : Nat)
+    (localObject : Bool) (seed : ObjectResult)
+    (present : (objectTyped (modelObjectCalls reader) text original info first last colon constant localObject seed).frame.position ≠ 0) :
+    let result := objectTyped (modelObjectCalls reader) text original info first last colon constant localObject seed
+    ValidCursor text result.initFirst ∧ ValidCursor text result.initAfter :=
+  ObjectInitializerBounds.typed reader text original info first last colon constant localObject seed present
+
 end Silver.ApplicationPackageDeclarations

@@ -1,0 +1,327 @@
+{
+  "assumptions": [
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 1,
+        "predicate": "CLAIM_AORTE"
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 4,
+        "predicate": "CLAIM_AORTE"
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 5,
+        "predicate": "CLAIM_AORTE"
+      }
+    },
+    {
+      "assumptions": [
+        {
+          "arg": 3,
+          "predicate": "CLAIM_EFFECTS"
+        }
+      ],
+      "claim": {
+        "arg": 6,
+        "predicate": "CLAIM_EFFECTS"
+      }
+    },
+    {
+      "assumptions": [
+        {
+          "arg": 3,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 3,
+          "predicate": "CLAIM_AORTE"
+        }
+      ],
+      "claim": {
+        "arg": 6,
+        "predicate": "CLAIM_AORTE"
+      }
+    },
+    {
+      "assumptions": [
+        {
+          "arg": 1,
+          "predicate": "CLAIM_EFFECTS"
+        },
+        {
+          "arg": 1,
+          "predicate": "CLAIM_AORTE"
+        }
+      ],
+      "claim": {
+        "arg": 2,
+        "predicate": "CLAIM_AORTE"
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 3,
+        "predicate": "CLAIM_EFFECTS"
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 3,
+        "predicate": "CLAIM_AORTE"
+      }
+    }
+  ],
+  "entities": {
+    " 1": {
+      "name": "Protected_Example.Counter.Read",
+      "sloc": [
+        {
+          "column": 16,
+          "file": "protected_example.ads",
+          "line": 5
+        }
+      ]
+    },
+    " 2": {
+      "name": "Protected_Example.Snapshot",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "protected_example.ads",
+          "line": 10
+        }
+      ]
+    },
+    " 3": {
+      "name": "Protected_Example.Counter.Increment",
+      "sloc": [
+        {
+          "column": 17,
+          "file": "protected_example.ads",
+          "line": 4
+        }
+      ]
+    },
+    " 4": {
+      "name": "Protected_Example",
+      "sloc": [
+        {
+          "column": 9,
+          "file": "protected_example.ads",
+          "line": 1
+        }
+      ]
+    },
+    " 5": {
+      "name": "Protected_Example.Counter",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "protected_example.ads",
+          "line": 3
+        }
+      ]
+    },
+    " 6": {
+      "name": "Protected_Example.Step",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "protected_example.ads",
+          "line": 9
+        }
+      ]
+    }
+  },
+  "flow": [
+    {
+      "check_tree": {
+      },
+      "col": 16,
+      "entity": 1,
+      "file": "protected_example.ads",
+      "how_proved": "flow",
+      "line": 5,
+      "message": {
+        "text": "implicit aspect Always_Terminates on \"Read\" has been proved, subprogram will terminate"
+      },
+      "msg_id": 0,
+      "rule": "SUBPROGRAM_TERMINATION",
+      "severity": "info",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    },
+    {
+      "check_tree": {
+      },
+      "col": 24,
+      "entity": 2,
+      "file": "protected_example.ads",
+      "how_proved": "flow",
+      "line": 10,
+      "message": {
+        "text": "initialization of \"Result\" proved"
+      },
+      "msg_id": 1,
+      "rule": "UNINITIALIZED",
+      "severity": "info",
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ],
+  "pragma_assume": [
+  ],
+  "progress": "PROGRESS_PROOF",
+  "proof": [
+    {
+      "check_col": 29,
+      "check_file": "protected_example.adb",
+      "check_line": 7,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 9.37000000000000E-03
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 4.06400000000000E-03
+            },
+            "altergo": {
+              "result": "High failure (signaled)",
+              "steps": 1,
+              "time": 7.55800000000000E-03
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 4.06100000000000E-03
+            },
+            "Z3": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 3.97400000000000E-03
+            },
+            "altergo": {
+              "result": "High failure (signaled)",
+              "steps": 1,
+              "time": 7.24100000000000E-03
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 29,
+      "entity": 3,
+      "file": "protected_example.adb",
+      "how_proved": "prover",
+      "line": 7,
+      "message": {
+        "text": "range check proved"
+      },
+      "msg_id": 2,
+      "rule": "VC_RANGE_CHECK",
+      "severity": "info",
+      "stats": {
+        "Z3": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 4.06400021165609E-03
+        }
+      },
+      "unproved_status": {
+        "status": "unknown"
+      }
+    }
+  ],
+  "skip_flow_proof": [
+  ],
+  "skip_proof": [
+  ],
+  "spark": {
+    " 1": "all",
+    " 2": "all",
+    " 3": "all",
+    " 4": "all",
+    " 5": "all",
+    " 6": "all"
+  },
+  "stop_reason": "STOP_REASON_NONE",
+  "timings": {
+    " 1": {
+      "gnat2why.vc_generation": 1.44300004467368E-03
+    },
+    " 2": {
+      "gnat2why.vc_generation": 1.18000003567431E-04
+    },
+    " 3": {
+      "gnat2why.vc_generation": 6.88000000081956E-04,
+      "gnatwhy3.init": 2.66427993774414E-01,
+      "gnatwhy3.register_vcs": 1.25099904835224E-03,
+      "gnatwhy3.run_vcs": 6.00000021222513E-06,
+      "gnatwhy3.save_session": 1.03799905627966E-03,
+      "gnatwhy3.schedule_vcs": 8.17099865525961E-03,
+      "gnatwhy3.transformations.counterexamples_dependent_intros": 7.08998995833099E-04,
+      "gnatwhy3.transformations.detect_polymorphism": 8.09990015113726E-05,
+      "gnatwhy3.transformations.discriminate_if_poly": 3.00000010611257E-06,
+      "gnatwhy3.transformations.eliminate_algebraic": 2.77000013738871E-04,
+      "gnatwhy3.transformations.eliminate_algebraic_if_poly": 9.23999003134668E-04,
+      "gnatwhy3.transformations.eliminate_builtin": 1.02900003548712E-03,
+      "gnatwhy3.transformations.eliminate_definition_conditionally": 3.38999001542106E-04,
+      "gnatwhy3.transformations.eliminate_epsilon": 5.63998997677118E-04,
+      "gnatwhy3.transformations.eliminate_gnatprove_guard_epsilon": 3.96999006625265E-04,
+      "gnatwhy3.transformations.eliminate_inductive": 1.30000000353903E-04,
+      "gnatwhy3.transformations.eliminate_literal": 3.91998997656628E-04,
+      "gnatwhy3.transformations.eliminate_projections_sums": 8.90000010258518E-05,
+      "gnatwhy3.transformations.eliminate_recursion": 1.49990000863909E-05,
+      "gnatwhy3.transformations.encoding_smt_if_poly": 1.99900000552589E-06,
+      "gnatwhy3.transformations.inline_trivial": 3.29499901272357E-03,
+      "gnatwhy3.transformations.introduce_premises": 2.32000005780719E-04,
+      "gnatwhy3.transformations.monomorphise_goal": 4.07000014092773E-04,
+      "gnatwhy3.transformations.remove_unused": 1.28500000573695E-03,
+      "gnatwhy3.transformations.simplify_formula": 3.67000000551343E-04,
+      "gnatwhy3.transformations.split_goal_wp_conj": 8.80000006873161E-04,
+      "gnatwhy3.transformations.split_premise_right": 1.17000003228895E-04
+    },
+    " 6": {
+      "gnat2why.vc_generation": 1.51000000187196E-04
+    },
+    "global": {
+      "flow analysis": 4.44500008597970E-03,
+      "globals (advanced)": 3.26999987009913E-04,
+      "globals (basic)": 3.44000000040978E-04,
+      "init_why_sections": 5.41999994311482E-04,
+      "marking": 2.65000009676442E-04,
+      "properties (advanced)": 2.80000003840541E-05,
+      "translation of standard": 1.32599996868521E-03
+    }
+  },
+  "warn_error": [
+  ]
+}

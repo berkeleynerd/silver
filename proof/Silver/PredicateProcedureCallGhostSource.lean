@@ -48,31 +48,51 @@ theorem stateComparison_meaning (left right : StateCells) :
   · rintro rfl i _
     simp
 
+def sameRoutineCells (left right : RoutineCells) : Bool :=
+  (List.finRange PackageBindings.maxRoutines).all fun i =>
+    decide (left.get i = right.get i)
+
+theorem sameRoutineCells_meaning (left right : RoutineCells) :
+    sameRoutineCells left right = decide (left = right) := by
+  apply Bool.eq_iff_iff.mpr
+  simp only [sameRoutineCells, List.all_eq_true, decide_eq_true_eq]
+  constructor
+  · intro bits
+    apply Vector.ext
+    intro i bound
+    exact bits ⟨i, bound⟩ (List.mem_finRange _)
+  · rintro rfl i _
+    simp
+
 structure RawReadEffect where
   stateReads : StateCells
   watchedObject : Bool
   queriesValidity : Bool
+  directCallees : RoutineCells
   deriving DecidableEq
 
 def RawBody.readEffect (body : RawBody) : RawReadEffect :=
-  ⟨body.reads, body.watchedObject, body.queriesValidity⟩
+  ⟨body.reads, body.watchedObject, body.queriesValidity, body.directCallees⟩
 
 def stateSetCall (path : List String) : List String :=
   ["same_state_set", "(", "left", "."] ++ path ++ [",", "right", "."] ++ path ++ [")"]
 
-inductive ReadClause | watchedObject | queriesValidity | stateReads
+inductive ReadClause | watchedObject | queriesValidity | directCallees | stateReads
 
 def ReadClause.render : ReadClause → List String
   | .watchedObject => expectedTokens "Left.Watched_Object = Right.Watched_Object"
   | .queriesValidity => expectedTokens "Left.Queries_Validity = Right.Queries_Validity"
+  | .directCallees => expectedTokens
+      "(for all I in Packages.Routine_Index => Left.Direct_Callees (I) = Right.Direct_Callees (I))"
   | .stateReads => stateSetCall ["state_reads"]
 
 def ReadClause.eval (left right : RawReadEffect) : ReadClause → Bool
   | .watchedObject => decide (left.watchedObject = right.watchedObject)
   | .queriesValidity => decide (left.queriesValidity = right.queriesValidity)
+  | .directCallees => sameRoutineCells left.directCallees right.directCallees
   | .stateReads => stateComparison.eval left.stateReads right.stateReads
 
-def readClauses : List ReadClause := [.watchedObject, .queriesValidity, .stateReads]
+def readClauses : List ReadClause := [.watchedObject, .queriesValidity, .directCallees, .stateReads]
 def readRendered : List String := (readClauses.map ReadClause.render |>.intersperse ["and", "then"]).flatten
 def sameReadEffect (left right : RawReadEffect) : Bool := readClauses.all (ReadClause.eval left right)
 
@@ -80,9 +100,9 @@ theorem sameReadEffect_meaning (left right : RawReadEffect) :
     sameReadEffect left right = decide (left = right) := by
   apply Bool.eq_iff_iff.mpr
   simp only [sameReadEffect, readClauses, List.all_cons, List.all_nil, Bool.and_true,
-    Bool.and_eq_true, ReadClause.eval, stateComparison_meaning, decide_eq_true_eq]
+    Bool.and_eq_true, ReadClause.eval, sameRoutineCells_meaning, stateComparison_meaning, decide_eq_true_eq]
   constructor
-  · rintro ⟨watched, validity, states⟩
+  · rintro ⟨watched, validity, callees, states⟩
     cases left
     cases right
     simp_all
@@ -198,11 +218,11 @@ theorem application_preserved (left right : RawBody) (allowProcedureCalls : Bool
 /-- Regression for the exact noninjective path projection: both native Count=0
 records project identically, but their dormant native bounds remain unequal. -/
 theorem dormant_bounds_distinguished (reads writes : StateCells) (watchedObject queriesValidity : Bool)
-    (directUses calledUses : Names.OperationSet) (outputOnInvalid : Bool) :
+    (directCallees : RoutineCells) (directUses calledUses : Names.OperationSet) (outputOnInvalid : Bool) :
     let left : RawBody :=
       { position := 0, target := 0, capacity := 0, facts := ⟨⟨0, 0, false, false, true⟩, []⟩,
         assigned := false, output := false, reads, writes, watchedObject, queriesValidity,
-        directUses, calledUses, outputOnInvalid }
+        directCallees, directUses, calledUses, outputOnInvalid }
     let right := {left with facts := ⟨⟨1, 1, false, false, true⟩, []⟩}
     left.project = right.project ∧ eval modelSameFlow left right = false := ⟨rfl, rfl⟩
 
@@ -244,7 +264,8 @@ def fromStorage (facts : RawStorage) (position target capacity : Nat)
     (directUses calledUses : Names.OperationSet) (outputOnInvalid : Bool) : RawBody :=
   { position, target, capacity, facts := facts.active, assigned, output,
     reads := reads.stateReads, writes, watchedObject := reads.watchedObject,
-    queriesValidity := reads.queriesValidity, directUses, calledUses, outputOnInvalid }
+    queriesValidity := reads.queriesValidity, directCallees := reads.directCallees,
+    directUses, calledUses, outputOnInvalid }
 
 theorem fromStorage_count (facts : RawStorage) (position target capacity : Nat)
     (assigned output : Bool) (reads : RawReadEffect) (writes : StateCells)
@@ -377,9 +398,10 @@ namespace Application
 structure Raw where
   scan : RawBody
   allowProcedureCalls : Bool := true
+  acquiresProtected : Bool := false
 
 def Raw.project (value : Raw) : ApplicationPackages.ApplicationScan :=
-  value.scan.application value.allowProcedureCalls
+  {value.scan.application value.allowProcedureCalls with acquiresProtected := value.acquiresProtected}
 
 inductive BodyOperand | input | component | invalid (arg : BodyOperand)
 
@@ -402,35 +424,35 @@ def Construction.render : Construction → List String
   | .update arg => ["value", "with", "delta", "scan", "=>"] ++ arg.render
 
 def Construction.eval (invalidBodyCall : RawBody → RawBody) (scan : RawBody) (value : Raw) : Construction → Raw
-  | .aggregate arg => ⟨arg.eval invalidBodyCall scan value, true⟩
+  | .aggregate arg => ⟨arg.eval invalidBodyCall scan value, true, false⟩
   | .update arg => {value with scan := arg.eval invalidBodyCall scan value}
 
 def lift : Construction := .aggregate .input
 def fail : Construction := .update (.invalid .component)
 
 /-- The aggregate retains the original raw body, including dormant path bounds.
-The delta aggregate preserves the incoming application permission. -/
+The delta aggregate preserves the incoming permission and acquisition flag. -/
 theorem raw_constructions (scan : RawBody) (value : Raw) :
-    lift.eval RawBody.invalid scan value = ⟨scan, true⟩ ∧
+    lift.eval RawBody.invalid scan value = ⟨scan, true, false⟩ ∧
     fail.eval RawBody.invalid scan value = {value with scan := value.scan.invalid} :=
   ⟨rfl, rfl⟩
 
-/-- The projected BodyScan and its two state masks leave the read flags at
-their defaults in applicationOfWithEffects. RawBody.application also copies
-both flags from its input. The complete target record below retains all
-those fields and sets the enclosing permission to its Ada default. -/
+/-- Projection retains the complete raw read effect and both state masks.
+The aggregate uses Ada's enclosing permission and acquisition defaults;
+invalidation preserves both incoming enclosing flags. -/
 theorem projected (scan : RawBody) (value : Raw) :
     (lift.eval RawBody.invalid scan value).project =
       { scan := scan.project, allowProcedureCalls := true,
         reads := scan.reads.toList, writes := scan.writes.toList,
-        watchedObject := scan.watchedObject, queriesValidity := scan.queriesValidity } ∧
+        watchedObject := scan.watchedObject, queriesValidity := scan.queriesValidity,
+        directCallees := scan.directCallees.toList, acquiresProtected := false } ∧
     (lift.eval RawBody.invalid scan value).project.count = scan.count ∧
     (fail.eval RawBody.invalid scan value).project = ApplicationPackages.invalidApplication value.project :=
-  ⟨rfl, rfl, application_invalid value.scan value.allowProcedureCalls⟩
+  ⟨rfl, rfl, rfl⟩
 
 structure Checked (tokens : List String) : Prop where
   declaration : Lexical.SourceBridge.discriminatedRecordDeclaration "application_scan" tokens = some (expectedTokens
-    "(Count : Scalar_Expressions.Binding_Count) is record Scan : Body_Scan (Count); Allow_Procedure_Calls : Boolean := True; end record")
+    "(Count : Scalar_Expressions.Binding_Count) is record Scan : Body_Scan (Count); Allow_Procedure_Calls : Boolean := True; Acquires_Protected : Boolean := False; end record")
   liftHeader : functionHeader "application_of" "is" tokens = some (expectedTokens
     "(Scan : Body_Scan) return Application_Scan")
   liftBody : expressionDeclaration "application_of" tokens = some (lift.render, [])

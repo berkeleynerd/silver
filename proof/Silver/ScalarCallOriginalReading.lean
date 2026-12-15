@@ -127,21 +127,20 @@ private theorem OpeningAt.signature {text catalog callee position after opening}
   | bare zero _ => exact zero
   | inputs => exact ⟨rfl, rfl⟩
 
-private theorem arguments_properties {text : Text} {ctx catalog mask} {g : InputGrammar text.bytes α}
-    {position kind header args} (bounded : position ≤ text.bytes.length + 1)
-    (declared : HeaderAt text ctx catalog mask position kind header)
+theorem arguments_from_head {text : Text} {catalog} {g : InputGrammar text.bytes α}
+    {position cursor} {header : Header} {args} (start : cursor < header.nameAfter)
+    (stop : header.nameAfter ≤ text.bytes.length + 1)
+    (opened : OpeningAt text.bytes catalog header.callee position header.nameAfter header.opening)
     (parsed : ArgumentsAt text catalog header.callee g header.nameAfter header.opening args) :
     (args.written.map fun arg => arg.selection.formal).Perm
         (List.range' (sourceSignature catalog header.callee).formalFirst (sourceSignature catalog header.callee).count) ∧
-      Compose.skipAt text.bytes position < args.after ∧ args.after ≤ text.bytes.length + 1 ∧
-      ∀ arg ∈ args.written, Compose.skipAt text.bytes position < arg.selection.payloadFirst ∧
+      cursor < args.after ∧ args.after ≤ text.bytes.length + 1 ∧
+      ∀ arg ∈ args.written, cursor < arg.selection.payloadFirst ∧
         arg.selection.payloadFirst < arg.input.after ∧ arg.input.after < args.after := by
   rcases header with ⟨callee, after, opening⟩
   dsimp only at parsed ⊢
-  have start := (head_first bounded declared.head).2
-  have stop := (head_bounds bounded declared.head).2
-  have shape := declared.opening.signature
-  have extent := declared.opening.bounds stop
+  have shape := opened.signature
+  have extent := opened.bounds stop
   cases parsed with
   | bare =>
     change (sourceSignature catalog callee).count = 0 at shape
@@ -155,6 +154,17 @@ private theorem arguments_properties {text : Text} {ctx catalog mask} {g : Input
     intro arg member
     have item := (fromArgs.2.2 arg member).2.2
     exact ⟨by omega, item.2⟩
+
+private theorem arguments_properties {text : Text} {ctx catalog mask} {g : InputGrammar text.bytes α}
+    {position kind header args} (bounded : position ≤ text.bytes.length + 1)
+    (declared : HeaderAt text ctx catalog mask position kind header)
+    (parsed : ArgumentsAt text catalog header.callee g header.nameAfter header.opening args) :
+    (args.written.map fun arg => arg.selection.formal).Perm
+        (List.range' (sourceSignature catalog header.callee).formalFirst (sourceSignature catalog header.callee).count) ∧
+      Compose.skipAt text.bytes position < args.after ∧ args.after ≤ text.bytes.length + 1 ∧
+      ∀ arg ∈ args.written, Compose.skipAt text.bytes position < arg.selection.payloadFirst ∧
+        arg.selection.payloadFirst < arg.input.after ∧ arg.input.after < args.after :=
+  arguments_from_head (head_first bounded declared.head).2 (head_bounds bounded declared.head).2 declared.opening parsed
 
 def OriginalFile.text (file : OriginalFile) : Text := ⟨1, file.prefixBytes⟩
 

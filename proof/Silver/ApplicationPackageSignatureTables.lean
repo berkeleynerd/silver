@@ -20,6 +20,8 @@ def routineDeclaration (item : Routine) : Routine :=
     bodyAfter := 0
     mayRead := []
     mayWrite := []
+    directCallees := []
+    acquiresProtected := false
     assigned := false
     effectSummary := {}}
 

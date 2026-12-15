@@ -35,6 +35,8 @@ def state (prior : Compose.ParserState) : Compose.ParserState :=
     contextFirst := 1
     packageFirst := 0
     packageAfter := 0
+    directUses := {}
+    directCallees := PackageBindings.emptyRoutineSet
     functions := {prior.functions with parameters := prior.functions.parameters.map functionFormal}
     procedures := {prior.procedures with parameters := prior.procedures.parameters.map procedureFormal}
     scalarNames := prior.scalarNames.map scalarBinding
@@ -74,6 +76,9 @@ def value : (ty : Ty) → ty.meaning → ty.meaning
 
 @[simp] theorem stateSet_arbitrary (prior : Ty.meaning .stateSet) :
     value .stateSet prior = prior := rfl
+
+@[simp] theorem routineSet_arbitrary (prior : Ty.meaning .routineSet) :
+    value .routineSet prior = prior := rfl
 
 @[simp] theorem number_arbitrary (prior : Nat) : value .number prior = prior := rfl
 @[simp] theorem truth_arbitrary (prior : Bool) : value .truth prior = prior := rfl

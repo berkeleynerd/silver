@@ -1,0 +1,19 @@
+Lean phase build started at 2026-12-12T07:17:37.068473+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=16384 build +Silver.ComposeDeclarationExpectedTokens +Silver.AxiomAudit
+✔ [9/9] Built Silver.ComposeDeclarationExpectedTokens (4.0s)
+Build completed successfully (9 jobs).
+
+Lean phase build finished at 2026-12-12T07:17:44.109599+00:00; elapsed 7.041s; exit 0
+Lean phase audit started at 2026-12-12T07:17:45.887668+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.tools/linux-x86_64/lean/bin/lake -K silverThreads=1 -K silverMemoryMb=16384 env /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.tools/linux-x86_64/lean/bin/lean -DwarningAsError=true -j1 -M16384 .lake/silver-focused-audit.lean
+SILVER_MODULE Silver.Lexical
+SILVER_MODULE Silver.Admission
+SILVER_MODULE Silver.Cursor
+SILVER_MODULE Silver.SourceLexer
+SILVER_MODULE Silver.SourceDeclarations
+SILVER_MODULE Silver.CertificateWitness
+SILVER_MODULE Silver.ComposeDeclarationExpectedTokens
+SILVER_MODULE Silver.AxiomAudit
+Silver axiom audit passed: 521 declarations; foundations: [propext, Classical.choice, Quot.sound]
+
+Lean phase audit finished at 2026-12-12T07:17:48.415891+00:00; elapsed 2.528s; exit 0

@@ -1,0 +1,3 @@
+Managed run: 20261211T190709-97131e0be5fb (/home/canto/src/github.com/berkeleynerd/silver/.git/silver-runs/linux-x86_64/78cde64c3e47f2cb/runs/20261211T190709-97131e0be5fb)
+Resource allocation: workers requested=1 actual=1 automatic=1
+development command: proof tool is outside the selected native tool directory: alr

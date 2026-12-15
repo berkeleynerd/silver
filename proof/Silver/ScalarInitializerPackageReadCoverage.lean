@@ -40,11 +40,12 @@ theorem boolean_shape {file : OriginalFile} {scope : Scope} {span i mutable}
 
 /-- The exact native read mask covers the original declaration's whole
 footprint. Earlier calls contribute their stored summaries, and every nested
-argument contributes its own reads. -/
+argument contributes its own reads. The original ordinary-routine or protected-action
+catalogue role is retained throughout. -/
 theorem integer_covered {file : OriginalFile} {scope : Scope} {span i mutable domain value}
     {native : ParseContext} {bound : Nat} {prior : Prefix} {mask : PackageBindings.StateSet}
     (layout : scope.layout = ApplicationPackageFrameLayout.layout bound scope.catalog.library native)
-    (role : scope.catalog.role = .packageRoutine)
+    (role : scope.catalog.role = .packageRoutine ∨ scope.catalog.role = .protectedAction)
     (capacity : scope.catalog.library.states.length ≤ PackageBindings.maxStates)
     (stored : prior.StoredReads scope.catalog.library)
     (reads : mask = (ReadEffects.complete ⟨native, scope.catalog, none⟩
@@ -60,7 +61,7 @@ theorem integer_covered {file : OriginalFile} {scope : Scope} {span i mutable do
 theorem boolean_covered {file : OriginalFile} {scope : Scope} {span i mutable value}
     {native : ParseContext} {bound : Nat} {prior : Prefix} {mask : PackageBindings.StateSet}
     (layout : scope.layout = ApplicationPackageFrameLayout.layout bound scope.catalog.library native)
-    (role : scope.catalog.role = .packageRoutine)
+    (role : scope.catalog.role = .packageRoutine ∨ scope.catalog.role = .protectedAction)
     (capacity : scope.catalog.library.states.length ≤ PackageBindings.maxStates)
     (stored : prior.StoredReads scope.catalog.library)
     (reads : mask = (ReadEffects.complete ⟨native, scope.catalog, none⟩

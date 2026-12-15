@@ -50,6 +50,8 @@ structure InitializationFrame where
   frame : ParserState
   reads : PackageBindings.StateSet := PackageBindings.emptyStateSet
   initialized : Bool := false
+  prefixCallees : PackageBindings.RoutineSet := PackageBindings.emptyRoutineSet
+  prefixAcquires : Bool := false
 
 def formalIndices (item : PackageBindings.Routine) : List Nat :=
   (List.range item.count).map (item.formalFirst + ·)
@@ -131,7 +133,9 @@ def completionInput (calls : CompletionCalls) (item : PackageBindings.Routine)
     (state : InitializationFrame) : ApplicationScan :=
   {scan := calls.bodyFor ⟨state.frame, state.initialized, false⟩ (decide (item.kind = .procedure))
    allowProcedureCalls := decide (item.kind = .procedure)
-   reads := state.reads}
+   reads := state.reads
+   directCallees := PackageBindings.unionCallees state.frame.directCallees state.prefixCallees
+   acquiresProtected := state.prefixAcquires}
 
 def completionDispatch (calls : CompletionCalls) (text : Source) (info : PackageBindings.Metadata)
     (item : PackageBindings.Routine) (state : InitializationFrame) : ApplicationScan :=

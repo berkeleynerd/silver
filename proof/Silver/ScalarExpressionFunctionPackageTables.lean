@@ -65,12 +65,12 @@ private theorem summary_eq {info : PackageBindings.Metadata} {item : PackageBind
 private theorem finished_slot (h : PackageHeader) (file : OriginalFile) (prior : Prefix)
     (globals : Compose.ParserState) (body : CheckedBody) (inputs : List InputBinding) (seeds : List LocalInitializer)
     (kind : h.item.kind = .function) :
-    let reads := (h.bodyReads body).stateReads
+    let reads := (h.bodyReads body)
     let info := (h.finish globals body.after reads).info
     let item := h.finishedItem body.after reads
     let f := h.function file prior body inputs seeds
     PackageSlot info item (some f) ∧ signatureEffects info item = ⟨.function f.signature, f.effects⟩ := by
-  let reads := (h.bodyReads body).stateReads
+  let reads := (h.bodyReads body)
   let info := (h.finish globals body.after reads).info
   let item := h.finishedItem body.after reads
   have signature : item.signature info = .function h.valueSignature := by
@@ -99,7 +99,7 @@ theorem readPackageCompletion_tables {file : OriginalFile} {grammars globals inf
   obtain ⟨body, parsed, rfl⟩ := Option.map_eq_some_iff.mp completed
   let h := packageHeader file.prefixBytes globals info
   have eligible : h.Eligible file.prefixBytes info := (readPackage_source started grammatical parsed).1
-  let reads := (h.bodyReads body).stateReads
+  let reads := (h.bodyReads body)
   let result := h.finish globals body.after reads
   have fields := finish_package_fields eligible body.after reads
   have states : result.info.states = info.states := readSignature_states file.prefixBytes globals info true

@@ -1,6 +1,7 @@
 module
 
 public import Silver.ApplicationPackageDeclarationsSignatureSourceParts
+public import Silver.SourceTokenNormalization
 import all Init.Data.Repr
 import all Init.Data.Int.Repr
 
@@ -17,10 +18,10 @@ set_option maxHeartbeats 10000000
 of the corresponding native source range. The final equality reuses these
 kernel-checked results at the procedure and loop boundaries. -/
 macro "signature_render" : tactic => `(tactic| (
-  (try simp only [SignatureNative.body, Control.Body.render, Statement.list, List.foldr, Statement.render, Statement.renderElse,
-      Annotation.render, ApplicationPackageProcedure.Primitive.render, TableKind.count, SignatureNative.entry,
+  (try simp only [SignatureNative.Current.body, SignatureNative.body, Control.Body.render, Statement.list, List.foldr, Statement.render, Statement.renderElse,
+      Annotation.render, ApplicationPackageProcedure.Primitive.render, TableKind.count, SignatureNative.Current.entry,
       SignatureNative.iteration, SignatureNative.finish, SignatureNative.invariants, SignatureNative.completeItem,
-      SignatureNative.newItem, SignatureNative.selectSlot, SignatureNative.endParameter,
+      SignatureNative.Current.newItem, SignatureNative.selectSlot, SignatureNative.endParameter,
       SignatureNative.environmentAssertions, SignatureNative.storeParameter, SignatureNative.readMode,
       SignatureNative.completeParameter, SignatureNative.newParameter, SignatureNative.resultType,
       SignatureNative.rejected, SignatureNative.rejectIf, SignatureNative.returnIf])
@@ -50,11 +51,11 @@ private theorem render_list (names : FunctionNames Fn) (items : List (Statement 
       exact congrArg (fun tokens => first.render names ++ tokens) ih
 
 private theorem declarations_render :
-    SignatureNative.body.declarations.flatMap (Declaration.render SignatureNative.functionNames) =
+    SignatureNative.Current.body.declarations.flatMap (Declaration.render SignatureNative.functionNames) =
       SignatureTokens.declarations := by signature_render
 
 private theorem entry_render :
-    SignatureNative.entry.render SignatureNative.functionNames = SignatureTokens.entry := by signature_render
+    SignatureNative.Current.entry.render SignatureNative.functionNames = SignatureTokens.entry := by signature_render
 
 private theorem invariants_render :
     SignatureNative.invariants.render SignatureNative.functionNames = SignatureTokens.invariants := by signature_render
@@ -83,9 +84,9 @@ private theorem iteration_render :
   signature_render
 
 private theorem body_render :
-    SignatureNative.body.render SignatureNative.functionNames = SignatureTokens.body := by
-  change SignatureNative.body.declarations.flatMap (Declaration.render SignatureNative.functionNames) ++
-    ["begin"] ++ SignatureNative.entry.render SignatureNative.functionNames ++
+    SignatureNative.Current.body.render SignatureNative.functionNames = SignatureTokens.body := by
+  change SignatureNative.Current.body.declarations.flatMap (Declaration.render SignatureNative.functionNames) ++
+    ["begin"] ++ SignatureNative.Current.entry.render SignatureNative.functionNames ++
     (["if"] ++ (SignatureNative.present SignatureNative.opened.expression).render SignatureNative.functionNames ++
       ["then"] ++ (Statement.assign SignatureNative.position SignatureNative.opened.expression).render
         SignatureNative.functionNames ++
@@ -100,11 +101,18 @@ private theorem body_render :
   simp [SignatureTokens.body, SignatureTokens.beginBody, SignatureTokens.openLoop,
     SignatureTokens.closeLoop, SignatureTokens.endBody, List.append_assoc]
 
+private theorem routine_record_normalized : routineRecord =
+  ["record", "kind", ":", "routine_kind", ":=", "procedure_routine", ";", "spec_name", ",", "body_name", ":", "name_span", ":=", "no_name", ";", "spec_first", ",", "spec_after", ":", "literal_position", ":=", "0", ";", "body_first", ",", "body_after", ":", "literal_position", ":=", "0", ";", "formal_first", ":", "formal_count_type", ":=", "0", ";", "count", ":", "formal_count_type", ":=", "0", ";", "result_kind", ":", "silver_function_bindings", ".", "scalar_kind", ":=", "silver_function_bindings", ".", "integer_kind", ";", "result_bounds", ":", "silver_scalars", ".", "interval", ":=", "silver_scalars", ".", "empty", ";", "result_type_identity", ":", "type_id", ":=", "integer_type", ";", "spec_result_name", ",", "body_result_name", ":", "name_span", ":=", "no_name", ";", "may_read", ",", "may_write", ":", "state_set", ":=", "empty_state_set", ";", "effects", ":", "silver_procedure_bindings", ".", "effect_summary", ":=", "silver_procedure_bindings", ".", "no_effects", ";", "assigned", ":", "boolean", ":=", "false", ";", "acquires_protected", ":", "boolean", ":=", "false", ";", "direct_callees", ":", "routine_set", ":=", "empty_routine_set", ";", "end", "record"] := by
+  unfold routineRecord
+  normalize_expected_tokens <;> decide +kernel
+
 theorem signature_candidate_checked : SignatureChecked signatureProfile signaturePackages where
-  tree := SignatureNative.checkedTree
+  tree := SignatureNative.Current.checked_tree
   bodySource := signature_body_source.trans (congrArg some body_render.symm)
   headerSource := signature_header_source
-  routineType := by decide +kernel
+  routineType := by
+    rw [routine_record_normalized]
+    decide +kernel
   formalType := by decide +kernel
   appendSource := signature_append_header_source
 

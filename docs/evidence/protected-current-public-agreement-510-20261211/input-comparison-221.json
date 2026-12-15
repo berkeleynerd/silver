@@ -1,0 +1,12 @@
+{
+  "run_id": "20261211T233959-2a6b8072f554",
+  "captured_inputs": 2915,
+  "matching_edit_inputs": 2914,
+  "audited_modules": 2004,
+  "audited_or_common_mismatches": [],
+  "outside_closure_mismatches": [
+    "proof/Silver/ScalarInitializerPackedContext.lean"
+  ],
+  "validator_all_inputs_match": true,
+  "input_digest": "acb2de28addadaf20a28d7a434dd3290ae32d7998f7098d75be32921b70b9861"
+}

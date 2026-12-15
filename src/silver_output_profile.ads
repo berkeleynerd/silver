@@ -139,6 +139,9 @@ is
          (if Analyze'Result.Accepted then
            Silver_Application_Units.Valid (Sources)
            and then Analyze'Result.Package_Info.Units = Sources.Units
+           and then (if Analyze'Result.Package_Info.Protected_Object.First /= 0 then
+             Silver_Package_Bindings.Has_Main_Declaration
+               (Sources.Pool (1 .. Sources.Used), Analyze'Result.Package_Info))
            and then Silver_Package_Bindings.Complete_Metadata
              (Sources.Pool (1 .. Sources.Used), Analyze'Result.Package_Info)
            and then Silver_Function_Bindings.Valid_Metadata

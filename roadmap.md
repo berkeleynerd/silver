@@ -39,7 +39,7 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Selected, 2026-12-11 — library-level protected objects
+**Independently accepted on PR #513 — one library-level protected object
 [#417](https://github.com/berkeleynerd/silver/issues/417).** The owner authorized
 delivery of the full protected-object increment. Its four sub-issues are in
 [milestone 28](https://github.com/berkeleynerd/silver/milestone/28), in dependency order.
@@ -51,9 +51,34 @@ delivery of the full protected-object increment. Its four sub-issues are in
 | 3 | Implement and prove protected calls, read-only functions, exclusive updates and nonblocking call chains | [#510](https://github.com/berkeleynerd/silver/issues/510) |
 | 4 | Verify the composed feature, review the evidence, deliver applicable samples and reconcile every parent criterion | [#511](https://github.com/berkeleynerd/silver/issues/511) |
 
-The [capability plan](docs/ravenscar-tasking-plan.md#protected-object-delivery)
-defines the closure boundary. Start with #508 and carry the complete feature
-through a reviewed delivery PR. The later Ravenscar increments retain their order below.
+The [December 14 review](https://github.com/berkeleynerd/silver/issues/532)
+reopened the final checkpoint. The repair covers installation paths
+([#538](https://github.com/berkeleynerd/silver/issues/538)) and derives the
+ALI and Why reader results ([#534](https://github.com/berkeleynerd/silver/issues/534),
+[#535](https://github.com/berkeleynerd/silver/issues/535)). Both results now feed
+the protected driver and Main report
+([#536](https://github.com/berkeleynerd/silver/issues/536)). The negative
+controls ([#537](https://github.com/berkeleynerd/silver/issues/537)),
+naming rules ([#539](https://github.com/berkeleynerd/silver/issues/539))
+and assurance record ([#540](https://github.com/berkeleynerd/silver/issues/540))
+are part of the [renewed Linux validation and review](docs/evidence/protected-objects-508-20261211/integration-review/delivery-review-532.md).
+The [second review response](docs/protected-objects.md#response-to-review-543)
+records the remaining assumptions and the deferred driver contract work
+in [#545](https://github.com/berkeleynerd/silver/issues/545). Before
+admitting concurrent callers, #418 must establish [what each getter can
+observe across task switches](docs/ravenscar-tasking-plan.md#getter-observations-across-task-switches).
+The owner decides the feature merge. Keep #417 open until the verified
+feature reaches main.
+
+The environment task is the sole caller of the singleton's nonblocking
+procedures and read-only functions. PR #513 includes the long package name
+repair and the Singleton sample. The later Ravenscar increments #418–#421
+retain their order below.
+[PR #513](https://github.com/berkeleynerd/silver/pull/513) ·
+[Filename repair #514](https://github.com/berkeleynerd/silver/issues/514) ·
+[Rosetta stage #515](https://github.com/berkeleynerd/silver/issues/515) ·
+[Singleton assessment](rosetta/assessment-protected-objects-20261211.md) ·
+[Delivery record](docs/protected-objects.md#delivery-assurance-and-validation)
 
 **Merged after Linux validation, 2026-12-11 — procedure output
 and argument effects [#445](https://github.com/berkeleynerd/silver/issues/445).**
@@ -209,11 +234,10 @@ The selected language delivery sequence is
 [milestone 28, Ravenscar foundations](https://github.com/berkeleynerd/silver/milestone/28);
 its [bounded plan](docs/ravenscar-tasking-plan.md) records scope, dependencies,
 assurance questions and completion criteria. The package increment is complete
-as recorded below; #421 began with feasibility and remains incomplete until its
-later integration. The other four implementation issues remain Backlog. The
-completed #444 batch and the subsequently selected #445 procedure-effects batch
-precede #417 without authorizing later tasking implementation. Feature merge is
-a separate decision.
+as recorded below. The completed #444 and #445 batches preceded #417. The
+reviewed #417 increment is recorded in the near-term queue. #418–#420 remain
+planned. #421 began with feasibility and remains open for integrated assurance.
+Feature merge is a separate owner decision.
 
 **Complete on Linux, 2026-11-30 (PR #424):** the
 [repaired checkpoint](docs/bounded-library-packages.md#external-review-validation--2026-11-30)
@@ -233,10 +257,10 @@ counter as a composition sample. Broad packages stays unsupported. The remaining
 Ravenscar increments and milestone remain open; no successor implementation is
 authorized by this delivery.
 
-| Order | Planned increment | Issue |
+| Order | Increment | Issue |
 | --- | --- | --- |
 | 1 | Bounded library packages, initialized library-level state and multiple application units | [#416](https://github.com/berkeleynerd/silver/issues/416) |
-| 2 | Library-level protected objects with initialized scalar state and nonblocking protected procedures/functions | [#417](https://github.com/berkeleynerd/silver/issues/417) |
+| 2 | One library-level protected object with initialized scalar state and nonblocking procedures and functions, called by the environment task | [#417](https://github.com/berkeleynerd/silver/issues/417) |
 | 3 | A static set of library-level tasks with restricted persistent outer loops | [#418](https://github.com/berkeleynerd/silver/issues/418) |
 | 4 | Protected entries with simple Boolean barriers and statically bounded callers/queues | [#419](https://github.com/berkeleynerd/silver/issues/419) |
 | 5 | Selected real-time clock operations, safe `Time`/`Time_Span` arithmetic and `delay until` | [#420](https://github.com/berkeleynerd/silver/issues/420) |

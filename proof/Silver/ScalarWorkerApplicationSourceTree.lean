@@ -33,17 +33,21 @@ def renderHeader : Loop.Program.Header → List String
     expectedTokens "Definite := not Scalars.Is_Empty (Low.Bounds) and then not Scalars.Is_Empty (High.Bounds) and then Low.Bounds.Upper <= High.Bounds.Lower;"
 
 def renderLoop (tree : Loop.Program.Body) : List String :=
+  expectedTokens "if Catalog.Role = Protected_Action then return Invalid_Application (Input); end if;" ++
   renderHeader tree.opening ++
   expectedTokens "if Result.Scan.Position <= Input.Scan.Position then return Invalid_Application (Input); end if; Widen_Into (Context, Result.Scan.Facts); pragma Assert (Static => Valid_Flow (Context, Result.Scan.Facts)); declare" ++
   Statement.Native.innerDeclarations.flatMap (Declaration.render Statement.Native.names) ++ ["begin"] ++
   Source.retained Statement.Native.extendInner ++ Source.retained Statement.Native.copyCursor ++ Source.retained Statement.Native.copyFlags ++
-  expectedTokens "Inside.Allow_Procedure_Calls := Result.Allow_Procedure_Calls;" ++ renderCopies tree.enterMasks resultScan insideScan ++
+  expectedTokens "Inside.Allow_Procedure_Calls := Result.Allow_Procedure_Calls;" ++
+  expectedTokens "Inside.Acquires_Protected := Result.Acquires_Protected;" ++ renderCopies tree.enterMasks resultScan insideScan ++
   Source.retained Statement.Native.prepareValues ++ Source.retained Statement.Native.copyValues ++ Source.retained Statement.Native.setIterator ++
   expectedTokens "Inside := Application_Tail (Text, Inner, Inside," ++ [BodyNative.stopName tree.childStop] ++
   expectedTokens ", True, Catalog, Procedure_Catalog); if Inside.Scan.Position = 0 then return Invalid_Application (Input); end if;" ++
   Source.retained (Statement.Native.moveCursor Statement.Native.scan Statement.Native.insideScan) ++
   Source.retained (Statement.Native.moveFlags Statement.Native.scan Statement.Native.insideScan) ++
-  renderCopies tree.exitMasks insideScan resultScan ++ Source.retained Statement.Native.returnPath ++ ["end", ";"] ++
+  (renderCopies (tree.exitMasks.take 3) insideScan resultScan ++
+    expectedTokens "Result.Acquires_Protected := Inside.Acquires_Protected;" ++
+    renderCopies (tree.exitMasks.drop 3) insideScan resultScan) ++ Source.retained Statement.Native.returnPath ++ ["end", ";"] ++
   tree.footer.flatMap (fun t => Source.retained (Statement.Native.closeToken t))
 
 inductive GuardReads | saved | condition | union (a b : GuardReads)

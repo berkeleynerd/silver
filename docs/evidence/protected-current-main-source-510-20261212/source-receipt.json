@@ -1,0 +1,51 @@
+{
+  "audit": [
+    "Silver axiom audit passed: 119322 declarations; foundations: [propext, Classical.choice, Quot.sound]"
+  ],
+  "changed_relevant_inputs": [],
+  "cpu_affinity": [
+    4
+  ],
+  "host": "linux-x86_64",
+  "inputs_digest_sha256": "163ac41d8d7ebeb8286b59c75ec9fd2e307ce224a824efada7129020ad5c33db",
+  "matched_relevant_captured_inputs": 452,
+  "modules": 308,
+  "native_output_body_sha256": "72927fee283d829a7305e075618e139ac45e6e39848954aaed70a8aa375f2969",
+  "phases": [
+    {
+      "elapsed_seconds": 115.438,
+      "exit_code": 0,
+      "finished_at": "2026-12-12T01:06:15.838655+00:00",
+      "phase": "build",
+      "started_at": "2026-12-12T01:04:20.400553+00:00"
+    },
+    {
+      "elapsed_seconds": 8.821,
+      "exit_code": 0,
+      "finished_at": "2026-12-12T01:06:26.862497+00:00",
+      "phase": "audit",
+      "started_at": "2026-12-12T01:06:18.041863+00:00"
+    }
+  ],
+  "resources": {
+    "memory_mb": {
+      "actual": 8192,
+      "automatic": null,
+      "requested": 8192
+    },
+    "threads": {
+      "actual": 1,
+      "automatic": 1,
+      "requested": 1
+    },
+    "workers": {
+      "actual": 1,
+      "automatic": 1,
+      "requested": 1
+    }
+  },
+  "run_id": "20261212T010355-1d9ee1f1f7e1",
+  "targets": [
+    "Silver.ApplicationPackageMainSourceChecks"
+  ]
+}

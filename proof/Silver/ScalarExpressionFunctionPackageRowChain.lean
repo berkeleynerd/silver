@@ -32,7 +32,7 @@ structure RoutineRow (s : RoutineSources) (row : RoutineRead) (p : Prefix) (libr
         let readers := h.sourceReaders s.file p valid frame
         readPackage s.file (fun _ _ => readers) globals info p = some body ∧
         BodyAt readers (callerAt h.context) h.frame.position body start close ∧
-        row.result = h.finish globals body.after (h.bodyReads body).stateReads ∧
+        row.result = h.finish globals body.after (h.bodyReads body) ∧
         let f := h.function s.file p body (routineInputs h.signature.info h.item) (s.seeds.map ConstantSeed.initializer)
         next = p.appendRoutine (some f) ∧ nextLibrary = f.extend info.stateSchema library ∧
         checks = body.result.checks (callerAt h.context) (p.bodies (initialState h.signature.info.stateSchema))

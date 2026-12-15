@@ -1,0 +1,20 @@
+Lean concurrency: 1 Lake workers, 1 threads per Lean process (1 available CPUs).
+Resource allocation: memory_mb requested=16384 actual=16384; threads requested=1 actual=1 automatic=1; workers requested=1 actual=1 automatic=1; reason: host's eight-CPU allocation; native build uses repair CPU 3
+Lean phase build started at 2026-12-11T19:07:33.910191+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-action-summary-510/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=16384 build +Silver.ProtectedCompletionEffects +Silver.AxiomAudit
+✔ [774/775] Built Silver.ProtectedCompletion (2.2s)
+✖ [775/775] Building Silver.ProtectedCompletionEffects (1.2s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-action-summary-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-exports-509/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-action-summary-510/.silver/linux-x86_64/proof/Silver/ProtectedCompletionEffects.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-action-summary-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ProtectedCompletionEffects.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-action-summary-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ProtectedCompletionEffects.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-action-summary-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ProtectedCompletionEffects.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-action-summary-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ProtectedCompletionEffects.setup.json --json
+error: Silver/ProtectedCompletionEffects.lean:22:38: This simp argument is unused:
+  inside
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Some required targets logged failures:
+- Silver.ProtectedCompletionEffects
+error: build failed
+
+Lean phase build finished at 2026-12-11T19:07:45.368569+00:00; elapsed 11.458s; exit 1
+check_lean: Lean check failed; see /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-action-summary-510/.silver/linux-x86_64/lean-focused.log

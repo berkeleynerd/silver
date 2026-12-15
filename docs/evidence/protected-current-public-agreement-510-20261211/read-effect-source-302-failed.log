@@ -1,0 +1,12 @@
+Lean phase build started at 2026-12-12T11:46:47.391486+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=16384 build +Silver.PredicateReadEffectSource +Silver.AxiomAudit
+✔ [647/686] Built Silver.PredicateNativeSourceChecks (1.4s)
+✖ [732/732] Building Silver.PredicateReadEffectSource (11s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/Silver/PredicateReadEffectSource.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/PredicateReadEffectSource.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/PredicateReadEffectSource.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/PredicateReadEffectSource.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/PredicateReadEffectSource.setup.json --json
+error: Silver/PredicateReadEffectSource.lean:32:65: Unknown identifier `SourceShape.bodyTokens`
+error: Silver/PredicateReadEffectSource.lean:37:65: Unknown identifier `SourceShape.bodyTokens`
+Some required targets logged failures:
+- Silver.PredicateReadEffectSource
+error: build failed
+
+Lean phase build finished at 2026-12-12T11:47:05.290870+00:00; elapsed 17.899s; exit 1

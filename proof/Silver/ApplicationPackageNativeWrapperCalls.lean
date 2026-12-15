@@ -28,10 +28,12 @@ theorem nativeCharge_eq (reader : BooleanElaboration.Native.Reader) (mainOther :
 
 noncomputable def nativeSignature (storage : WrapperStorage) (text : Source) (outer : ParserState)
     (info : PackageBindings.Metadata) (completing : Bool) : SignatureResult :=
-  returnedValue (fun result => SignatureNative.body.Exec
-    ({storage.assertions with base := source.completion.objects.names.signatureValidity modelSignatureCalls} : SignatureNative.Calls).get
+  returnedValue (fun result => SignatureNative.Current.body.Exec
+    (SignatureNative.Current.functions
+        ({storage.assertions with base := source.completion.objects.names.signatureValidity modelSignatureCalls} : SignatureNative.Calls)
+        (SignatureNative.Current.freshName source.completion.objects.names.header.names))
     {storage.procedures with appendFormal := source.completion.routine.appendFormal} storage.signatureBacking
-    (SignatureNative.inputLocals storage.signature text outer info completing)
+    (SignatureNative.Current.inputLocals storage.signature text outer info completing false)
     (fun after => result = SignatureNative.projectResult after)) ⟨info, invalidState⟩
 
 private theorem signature_result (storage : WrapperStorage) {text : Source} (valid : ValidText text)

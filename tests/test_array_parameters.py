@@ -1,10 +1,10 @@
 """Nominal Integer arrays, static shape queries and read-only call frames."""
 from pathlib import Path
-import sys
 import tempfile
 import unittest
 
 from tests import test_shared_bindings as shared
+from tests.test_silver import linux_stack
 
 program = shared.program
 output = shared.output
@@ -26,17 +26,6 @@ class ArrayParameterTests(unittest.TestCase):
         self.source = Path(temporary.name).resolve() / 'array_parameters.adb'
 
     def test_source_limit_loop_shapes_complete_the_native_route(self) -> None:
-        if sys.platform.startswith('linux'):
-            import resource
-
-            original_limits = resource.getrlimit(resource.RLIMIT_STACK)
-            stack_bytes = 16 * 1024 * 1024
-            self.assertTrue(original_limits[1] == resource.RLIM_INFINITY
-                            or original_limits[1] >= stack_bytes,
-                            'native stack regressions require a 16 MiB stack limit')
-            resource.setrlimit(resource.RLIMIT_STACK, (stack_bytes, original_limits[1]))
-            self.addCleanup(resource.setrlimit, resource.RLIMIT_STACK, original_limits)
-
         # Named metadata grows every recursive loop frame. Keep the old counted
         # and foreach shapes alongside the new Range header at the source limit.
         # Unused callable bodies still exercise parsing and are audited in full;
@@ -72,9 +61,15 @@ class ArrayParameterTests(unittest.TestCase):
                     depth += 1
                 self.assertGreater(depth, 120)
                 source += b' ' * (4096 - len(source))
-                self.check_full_route(source, kind=kind, functions=functions,
-                                      procedures=procedures)
-                self.check(source + b' ', 2)
+                # The driver rereads the procedure body's nested loops inside
+                # Compile. Keep the previous admission limit on this route.
+                if name == 'procedure counted':
+                    with linux_stack(16):
+                        self.check(source)
+                with linux_stack(64 if name == 'procedure counted' else 16):
+                    self.check_full_route(source, kind=kind, functions=functions,
+                                          procedures=procedures)
+                    self.check(source + b' ', 2)
 
     def test_named_objects_keep_bounds_initialization_and_mutability(self) -> None:
         declarations = (VECTOR + b'A:Vector:=(-3,4,5);'

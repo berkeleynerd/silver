@@ -11,11 +11,14 @@ open Ordinary (OriginalBody Scope)
 structure Masks where
   reads : PackageBindings.StateSet
   writes : PackageBindings.StateSet
+  directCallees : PackageBindings.RoutineSet
 
-def masks (scan : ApplicationScan) : Masks := ⟨scan.reads, scan.writes⟩
+def masks (scan : ApplicationScan) : Masks := ⟨scan.reads, scan.writes, scan.directCallees⟩
 
 def Masks.guard (initial : Masks) (ctx : ParseContext) (catalog : Visibility.Catalog) (arm : Control.Arm) : Masks :=
-  {initial with reads := PackageBindings.stateUnion initial.reads (Control.effects ctx catalog arm.condition).stateReads}
+  {initial with
+    reads := PackageBindings.stateUnion initial.reads (Control.effects ctx catalog arm.condition).stateReads
+    directCallees := PackageBindings.unionCallees initial.directCallees (Control.effects ctx catalog arm.condition).directCallees}
 
 /-- The source checker visits both arms in order and accumulates effects
 from each. This trace retains exact native masks at every boundary, including
@@ -46,7 +49,8 @@ inductive MaskTrace (file : OriginalFile) : ParseContext → Visibility.Catalog 
       (source : Loop.Checks s header r)
       (selected : Loop.Selected s header r)
       (atSite : s.lengths = lengths s.ctx)
-      (earlier : s.catalog.role = .packageRoutine → ∀ state ∈ s.catalog.library.states, s.binder.first ≠ state.name.first)
+      (earlier : (s.catalog.role = .packageRoutine ∨ s.catalog.role = .protectedAction) →
+        ∀ state ∈ s.catalog.library.states, s.binder.first ≠ state.name.first)
       (inside : MaskTrace file (s.inner r) s.catalog s.bodies lengths (masks (s.enter r)) body middle)
       (tail : MaskTrace file s.ctx s.catalog s.bodies lengths middle rest final) :
       MaskTrace file s.ctx s.catalog s.bodies lengths (masks s.before)

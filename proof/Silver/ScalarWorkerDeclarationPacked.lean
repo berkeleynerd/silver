@@ -1,5 +1,6 @@
 module
 
+public import Silver.PackageBindingsCompletionFacts
 public import Silver.ScalarWorkerDeclarationReaders
 public import Silver.ScalarInitializerPackageMainAccepted
 
@@ -48,11 +49,11 @@ theorem packed_read (lib : PhysicalLibrary) (other : ApplicationPackageMain.Call
   have copied := headerCopy (other := other) (sources := sources) (exports := specification.exports) (info := info) positive
   have seed := headerStored (file := file) copied domain (ApplicationPackageRoutineClosedFrames.specification_tables (reader := reader) rfl rfl spec)
     (RuntimeArraySeed.specification_seed spec).arrays
-  have full : info.completed = info.routines.length := (of_decide_eq_true (Bool.and_eq_true_iff.mp complete).2).2
+  have full : info.completed = info.routines.length := PackageBindings.completeMetadata_count complete
   have legal : Expressions.ValidText file.prefixBytes := bytes ▸ textOf_valid valid
   have workers := originalReaders lib (file := file) (info := info) valid legal (Nat.le_of_eq full) typed (completed_function_writes complete)
   have phy := afterHeader (lib := lib) (body := closedBody lib.toPhysicalWorkers) (file := file) (s := s) (info := info)
-    (stores := freshStores (publicValues specification.exports)) valid legal (info.stateSchema_valid typed (Bool.and_eq_true_iff.mp complete).1)
+    (stores := freshStores (publicValues specification.exports)) valid legal (info.stateSchema_valid typed (PackageBindings.completeMetadata_valid complete))
     workers flag seed.1 prefixReady.valid ScalarProcedures.LocalTable.empty_valid
     (fun _ => importedFrame domain locals prefixReady.slots prefixReady.length (Nat.le_of_eq full)
       (headerStart other sources specification.exports info positive) (headerOrigins other sources specification.exports info complete))

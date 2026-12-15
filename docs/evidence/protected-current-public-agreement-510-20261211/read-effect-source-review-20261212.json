@@ -1,0 +1,40 @@
+{
+  "recorded_utc": "2026-12-12T11:43:35.409215+00:00",
+  "review_target": "da3739e15e plus the three-file read-effect source repair",
+  "reviewer": "/root/recover_operations/main_composition_design",
+  "selected_policy": "Astra Max",
+  "runtime_model_effort": "unavailable",
+  "token_cost_telemetry": "unavailable",
+  "read_only": true,
+  "proof_jobs_started": false,
+  "findings": [],
+  "reviewed_sha256": {
+    "proof/Silver/PredicateNativeSourceChecks.lean": "6f6661a39ebff697642771a1cbb00a9714f8374061e2e6c62155565203981ffb",
+    "proof/Silver/PredicateNativeShapeCandidate.lean": "6666ada87a03da017ca42aa0ceb2bd1d4b02dfc3b80def186e6b95eca49fd5e6",
+    "proof/Silver/PredicateReadEffectSource.lean": "162e77a4fddcf236f96b58192f29e3c9071936f398c79b00ab249adf3c3872b2"
+  },
+  "review_started_utc": "2026-12-12T11:39:12Z",
+  "review_finished_utc": "2026-12-12T11:42:49Z",
+  "scope": "Corrected 53-token Same_Read_Effect expression against original Ada; complete header/ghost aspects; authoritative BodyEquality gate and actual_complete_shape transport; arbitrary full read effects including unused routine slots; unchanged shared imports, complete gate fields and proof limits.",
+  "conclusion": "No findings and no additional semantic gap found for this helper.",
+  "limits": "Read-only review; focused compilation, complete caller checks and delivery assurance remain required.",
+  "initial_reviewed_sha256": {
+    "proof/Silver/PredicateNativeSourceChecks.lean": "6f6661a39ebff697642771a1cbb00a9714f8374061e2e6c62155565203981ffb",
+    "proof/Silver/PredicateNativeShapeCandidate.lean": "6666ada87a03da017ca42aa0ceb2bd1d4b02dfc3b80def186e6b95eca49fd5e6",
+    "proof/Silver/PredicateReadEffectSource.lean": "8dfe21a2dba1b31cab7a59bcd39e70dba7f4a7be3467e198e08137329074e80b"
+  },
+  "followup_reviews": [
+    {
+      "reviewed_utc": "2026-12-12T11:47:49Z",
+      "change": "Add explicit PredicateSourceShape import; unchanged statements, no import cycle.",
+      "sha256": "50f6394844729492c9c38af114dbcd3138886791517f922b9214da2540608965",
+      "findings": []
+    },
+    {
+      "reviewed_utc": "2026-12-12T11:50:51Z",
+      "change": "Replace two source-alias rewrite proofs with explicitly typed equality transport; statements, witnesses, domains and limits unchanged.",
+      "sha256": "162e77a4fddcf236f96b58192f29e3c9071936f398c79b00ab249adf3c3872b2",
+      "findings": []
+    }
+  ]
+}

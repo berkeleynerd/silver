@@ -74,15 +74,15 @@ theorem packed (outer : Application.OuterReaders) (units : ApplicationUnits.Nati
     {sources : ApplicationUnits.Bundle} (represented : sources.Representable)
     {Artifact : Type} {tools : Silver.ApplicationPackageOriginal.OriginalTools.Tools Artifact}
     (toolContract : Application.CurrentTools.ToolContract
-      ((libraries workers execution contracts outer units unitSource cells).context ambient) tools) :
+      ((libraries workers execution contracts outer units unitSource cells).context ambient storage) tools) :
     let lib := libraries workers execution contracts outer units unitSource cells
-    let ctx := lib.context ambient
+    let ctx := lib.context ambient storage
     let actual := WorkerScanner.PackedApplication.callees lib sources represented storage backing
     (ApplicationAdmission.Native.analyzeBody.eval actual (ctx.locals sources)).accepted = true →
       ApplicationPackageSourceBridge.Actual.CheckedSource ∧
       Correspondence (readers workers execution contracts).physical ∧
       ∃ reading : Application.CurrentTools.Reading ctx sources, ∃ artifact steps,
-        Application.CurrentTools.CheckedExecution tools reading artifact steps (readers workers execution contracts) := by
+        Application.CurrentTools.CheckedExecution tools reading artifact steps := by
   dsimp only
   intro accepted
   exact ⟨ApplicationPackageSourceBridge.Actual.checked_source, actual_correspondence _,

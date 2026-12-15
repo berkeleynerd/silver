@@ -106,12 +106,13 @@ or implementation of the next selected package, #373.
   final inventory of 38 fresh passes, 651 retained passes and two platform skips.
   Independent closing review accepts applicability of that last delta.
 
-The current Linux ARM64 compiler uses the documented 16 MiB process stack for
-validation and invocation. [Controlled stack observations](evidence/scalar-procedures-20261115/regression-recovery/arm64-stack/README.md)
-explain the three boundary failures at 8 MiB and retain exact 4,096-byte successes
-and 4,097-byte rejections at 16 MiB. This is measured sufficiency for those cases,
-not a universal bound. The compiler, domains, assertions and test expectations
-are unchanged. Earlier Lean memory failures were repaired through checked proof
+The November 15 Linux ARM64 validation used a 16 MiB process stack. The
+controlled stack observations explain the three boundary failures at 8 MiB
+and retain exact 4,096-byte successes and 4,097-byte rejections at 16 MiB on
+that build. The recovery used the same compiler, domains, assertions and test
+expectations. [ARM64 stack evidence](evidence/scalar-procedures-20261115/regression-recovery/arm64-stack/README.md)
+
+Earlier Lean memory failures were repaired through checked proof
 representation/string normalization with the same statements and source; the
 evidence does not establish combinatorial growth or a whole-pipeline complexity bound.
 

@@ -8,16 +8,17 @@ public import Silver.ScalarReadEffects
 namespace Silver.ApplicationPackages
 open ScalarReadEffects
 
-/-- The three components of Body_Scan.Reads. The state mask retains every
-native bit, including slots beyond the active package prefix. -/
+/-- Body_Scan.Reads retains every state and direct-callee bit, including
+slots beyond the active package prefixes. -/
 def ApplicationScan.readEffect (scan : ApplicationScan) : ReadEffect :=
-  ⟨scan.reads, scan.watchedObject, scan.queriesValidity⟩
+  ⟨scan.reads, scan.watchedObject, scan.queriesValidity, scan.directCallees⟩
 
 def ApplicationScan.withReadEffect (scan : ApplicationScan) (reads : ReadEffect) : ApplicationScan :=
   {scan with
     reads := reads.stateReads
     watchedObject := reads.watchedObject
-    queriesValidity := reads.queriesValidity}
+    queriesValidity := reads.queriesValidity
+    directCallees := reads.directCallees}
 
 @[simp] theorem ApplicationScan.readEffect_withReadEffect (scan : ApplicationScan) (reads : ReadEffect) :
     (scan.withReadEffect reads).readEffect = reads := rfl

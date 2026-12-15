@@ -1,0 +1,15 @@
+Lean concurrency: 1 Lake workers, 1 threads per Lean process (1 available CPUs).
+Resource allocation: memory_mb requested=8192 actual=8192; threads requested=1 actual=1 automatic=1; workers requested=1 actual=1 automatic=1; reason: host's eight-CPU allocation; checked relation normal forms and isolated expression header witness
+Lean phase build started at 2026-12-12T02:00:12.687443+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=8192 build +Silver.ScalarCallConditionLowerNormalization +Silver.ComposeExpressionHeaderSourcePart +Silver.AxiomAudit
+✔ [616/629] Built Silver.ScalarCallConditionLowerLexing (7.7s)
+✖ [629/630] Building Silver.ComposeExpressionHeaderSourcePart (58s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M8192 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/Silver/ComposeExpressionHeaderSourcePart.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ComposeExpressionHeaderSourcePart.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ComposeExpressionHeaderSourcePart.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ComposeExpressionHeaderSourcePart.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ComposeExpressionHeaderSourcePart.setup.json --json
+error: Silver/ComposeExpressionHeaderSourcePart.lean:22:2: (kernel) excessive memory consumption detected
+✔ [630/630] Built Silver.ScalarCallConditionLowerNormalization (3.0s)
+Some required targets logged failures:
+- Silver.ComposeExpressionHeaderSourcePart
+error: build failed
+
+Lean phase build finished at 2026-12-12T02:01:27.702960+00:00; elapsed 75.016s; exit 1
+check_lean: Lean check failed; see /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/lean-focused.log

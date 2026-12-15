@@ -13,7 +13,7 @@ set_option maxHeartbeats 10000000
 
 /-- The step declaration and complete ghost model all occur in this segment.
 Their full-file selections are verified separately. -/
-theorem part_checked : Checked Output.SourceShape.outputImplementationPart10 := by
+theorem part_checked : Checked Output.SourceShape.outputImplementationPart9 := by
   constructor <;> decide +kernel
 
 end Silver.ScalarFunctions.Occurrence.Mixed.OutputPrefix.Model

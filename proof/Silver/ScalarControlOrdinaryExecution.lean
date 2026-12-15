@@ -8,10 +8,11 @@ namespace Silver.ScalarFunctions.Occurrence.Mixed.ControlNative.Ordinary
 open Predicate BodyNative Compose ApplicationPackages ControlBlocks Packages
 
 theorem local_layout {site layout} (caller : ProcedureCallNative.CallerFrame site layout)
-    (role : site.catalog.role ≠ .packageRoutine) : layout = Initializers.localLayout := by
+    (role : site.catalog.role ≠ .packageRoutine ∧ site.catalog.role ≠ .protectedAction) : layout = Initializers.localLayout := by
   cases caller with
   | main | closed => rfl
-  | packageBody _ packageRole _ _ _ => exact False.elim (role packageRole)
+  | packageBody _ packageRole _ _ _ => exact False.elim (role.1 packageRole)
+  | protectedAction _ actionRole _ _ _ => exact False.elim (role.2 actionRole)
 
 theorem loop_domain {ctx before inside bounds definite}
     (incoming : ReaderDomain ctx before) (path : inside.path.Bounded) :

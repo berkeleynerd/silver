@@ -166,6 +166,7 @@ def Declaration.validType : Ty → List String → Bool
   | .stateDeclaration, spelling => spelling == ["packages", ".", "state_declaration"]
   | .nameSpan, spelling => decide (spelling ∈ [["packages", ".", "name_span"], ["silver_package_bindings", ".", "name_span"]])
   | .stateSet, spelling => spelling == ["packages", ".", "state_set"]
+  | .routineSet, spelling => spelling == ["packages", ".", "routine_set"]
   | .reference, spelling => spelling == ["scalar_expressions", ".", "name_reference"]
   | .functionFormal, spelling => spelling == ["functions", ".", "formal"]
   | .procedureFormal, spelling => spelling == ["procedures", ".", "formal"]
@@ -188,7 +189,7 @@ def Declaration.implicitSupported : Ty → Bool
   | .number | .truth | .mode | .state | .functionType | .packageType | .objectResult
   | .routine | .formal | .exportItem | .stateDeclaration | .nameSpan | .reference
   | .functionFormal | .procedureFormal | .subtypeBinding | .scalarBinding | .booleanBinding
-  | .conditionResult | .activeFlow | .interval | .appScan | .appCall | .scalarConstraint | .scalarResult | .staticBooleanResult | .stateSet => true
+  | .conditionResult | .activeFlow | .interval | .appScan | .appCall | .scalarConstraint | .scalarResult | .staticBooleanResult | .stateSet | .routineSet => true
   | _ => false
 
 def Declaration.needsConstraint : Ty → Bool

@@ -39,7 +39,7 @@ theorem UnitHistory.initial_frame {reader expression routines sources specificat
       rw [initial.empty, entry.1]
       exact GlobalScalarOrigins.initial _)
   have declarations := stateHistory_declarations (reader := reader) history.declarations (fun _ _ => rfl)
-    initial.frame (initial.empty ▸ StateDeclarations.empty (sources.prefix .packageBody))
+    initial.frame (initial.empty ▸ StateDeclarations.empty (sources.prefix .packageBody)) initial.ordinaryStates
   have clear := stateHistory_clear (reader := reader) history.declarations (fun _ _ => rfl) initial.frame
     (show GlobalRowsClear (sources.prefix .packageBody) history.entry.info.states (integerRows history.entry.globals) by
       rw [initial.empty]
@@ -54,11 +54,14 @@ theorem UnitHistory.initial_frame {reader expression routines sources specificat
     readSpecification_formal_modes reader (sources.prefix .packageSpecification) _ initialModes
   have declared := modes.of_declarations (congrArg (List.map formalDeclaration) routineTables.2)
     (congrArg (List.map routineDeclaration) routineTables.1)
-  have interfaces := InterfaceDomains.from_completed_declarations typed (Bool.and_eq_true_iff.mp complete).1
+  have accepted : PackageBindings.validMetadata ⟨1, sources.pool.take sources.used⟩ result.info = true := by
+    simp only [PackageBindings.completeMetadata, Bool.and_eq_true] at complete
+    exact complete.1.1.1
+  have interfaces := InterfaceDomains.from_completed_declarations typed accepted
     source.formals source.routines
   have routineOuter := source_outer_metadata (base := mixedUnitCalls reader expression routines) history.completions
   have units : result.info.units = sources.units := routineOuter.1.trans history.initial_units
-  have exports := metadata_exports_before_body (Bool.and_eq_true_iff.mp complete).1
+  have exports := metadata_exports_before_body accepted
   rw [routineOuter.2, units] at exports
   have progress := history.declarations.cursor_order.1
   exact ⟨framed, typed, tables, frame, origins, Nat.lt_of_lt_of_le entry.2.1 progress,

@@ -39,7 +39,10 @@ def flagsFrame (f : LoopFrame) : LoopFrame :=
   {f with inside := {f.inside with scan := {f.inside.scan with assigned := value.assigned, output := value.output}}}
 
 def effectsFrame (f : LoopFrame) : LoopFrame :=
-  {f with inside := ScanEffectField.copyAll f.current.value {f.inside with allowProcedureCalls := f.current.value.allowProcedureCalls}}
+  let inside := {f.inside with
+    allowProcedureCalls := f.current.value.allowProcedureCalls
+    acquiresProtected := f.current.value.acquiresProtected}
+  {f with inside := ScanEffectField.copyAll f.current.value inside}
 
 def valuesFrame (f : LoopFrame) : LoopFrame :=
   let it := f.current

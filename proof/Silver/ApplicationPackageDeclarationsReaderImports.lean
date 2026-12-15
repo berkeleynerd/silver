@@ -15,13 +15,15 @@ theorem signature_imported_reader_exec (library : NameLibraries)
     (prior : ApplicationNative.Locals) (source : Source) (valid : ValidText source)
     (outer : ParserState) (framed : ReaderFrame source outer)
     (info : PackageBindings.Metadata) (completing : Bool) (result : SignatureResult) :
-    SignatureNative.body.Exec
-      ({assertions with base := library.signatureValidity modelSignatureCalls} : SignatureNative.Calls).get
+    SignatureNative.Current.body.Exec
+      (SignatureNative.Current.functions
+        ({assertions with base := library.signatureValidity modelSignatureCalls} : SignatureNative.Calls)
+        (SignatureNative.Current.freshName library.header.names))
       {procedures with appendFormal := appendFormal} backing
-      (SignatureNative.inputLocals prior source outer info completing)
+      (SignatureNative.Current.inputLocals prior source outer info completing false)
       (fun store => result = SignatureNative.projectResult store) ↔
       result = readSignature source outer info completing := by
-  rw [SignatureNative.exec_iff]
+  rw [SignatureNative.Current.exec_iff]
   exact library.signature_exec_iff valid outer framed info completing result
 
 end Silver.ApplicationPackageDeclarations

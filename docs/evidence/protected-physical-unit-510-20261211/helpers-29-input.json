@@ -1,0 +1,6 @@
+{
+  "full_sha256": "f5965362f50020acdcb4412910017995714625ec5c51f31161a8e4591011099e",
+  "checked_prefix_sha256": "685fb5ae41326cc41400d629a31d584f57b79e5b7cb1599aea8d886bbc58361b",
+  "excluded_start": "private theorem suffix_equal",
+  "scope": "Complete generic and concrete callback helpers before suffix_equal"
+}

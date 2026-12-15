@@ -77,6 +77,8 @@ theorem unitsEqual_iff (left right : UnitKind → ApplicationUnits.Span) :
 
 def resultValid (sources : Bundle) (result : AnalysisResult) : Bool :=
   result.accepted && unitsEqual result.packageInfo.units sources.units &&
+    !(decide (result.packageInfo.protectedObject ≠ {}) &&
+      !PackageBindings.hasMainDeclaration ⟨1, sources.pool.take sources.used⟩ result.packageInfo) &&
     PackageBindings.completeMetadata ⟨1, sources.pool.take sources.used⟩ result.packageInfo &&
     decide (FunctionBindings.ValidMetadata (sources.pool.take sources.used) result.mainFunctions) &&
     decide (ProcedureBindings.ValidMetadata (sources.pool.take sources.used) result.mainProcedures)
@@ -159,6 +161,9 @@ theorem analyzeApplication_trace {calls : Calls} {sources : Bundle}
 theorem analyzeApplication_post {calls : Calls} {sources : Bundle}
     (represented : sources.Representable) (accepted : (analyzeApplication calls sources).accepted = true) :
     sources.Valid ∧ (analyzeApplication calls sources).packageInfo.units = sources.units ∧
+      ((analyzeApplication calls sources).packageInfo.protectedObject ≠ {} →
+        PackageBindings.hasMainDeclaration ⟨1, sources.pool.take sources.used⟩
+          (analyzeApplication calls sources).packageInfo = true) ∧
       PackageBindings.completeMetadata ⟨1, sources.pool.take sources.used⟩
         (analyzeApplication calls sources).packageInfo = true ∧
       FunctionBindings.ValidMetadata (sources.pool.take sources.used) (analyzeApplication calls sources).mainFunctions ∧
@@ -166,6 +171,9 @@ theorem analyzeApplication_post {calls : Calls} {sources : Bundle}
   have trace := analyzeApplication_trace accepted
   obtain ⟨specification, body, _, _, _, _, _, _, _, _, valid⟩ := trace.readers
   simp only [resultValid, Bool.and_eq_true, decide_eq_true_eq, unitsEqual_iff] at valid
-  exact ⟨⟨represented, trace.layout⟩, valid.1.1.1.2, valid.1.1.2, valid.1.2, valid.2⟩
+  refine ⟨⟨represented, trace.layout⟩, valid.1.1.1.1.2, ?_, valid.1.1.2, valid.1.2, valid.2⟩
+  intro present
+  simpa only [show decide ((analyzeApplication calls sources).packageInfo.protectedObject ≠ {}) = true from
+    decide_eq_true present, Bool.true_and, Bool.not_not] using valid.1.1.1.2
 
 end Silver.ApplicationAdmission

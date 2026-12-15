@@ -66,8 +66,9 @@ theorem main_context_domain {sources : ApplicationUnits.Bundle} {info : PackageB
     (valid : sources.Valid)
     (complete : PackageBindings.completeMetadata (metadataText (textOf sources)) info = true) :
     Names.ValidContext (textOf sources) (sources.units .mainBody).first info.nameFirst info.nameAfter := by
-  have metadata : PackageBindings.validMetadata (metadataText (textOf sources)) info = true :=
-    (Bool.and_eq_true_iff.mp complete).1
+  have metadata : PackageBindings.validMetadata (metadataText (textOf sources)) info = true := by
+    simp only [PackageBindings.completeMetadata, Bool.and_eq_true] at complete
+    exact complete.1.1.1
   have name := (PackageBindings.SourceBridge.validMetadata_name_and_main
     PackageBindings.Native.modelCalls PackageBindings.Native.model_primitives
     PackageBindings.Native.model_equations (metadataText (textOf sources)) info metadata).1
@@ -85,6 +86,9 @@ theorem context (library : Libraries) (other : Calls) {sources : ApplicationUnit
   Names.interpreted_read library.contexts library.contextSource _ (textOf_valid valid)
     _ _ _ (main_context_domain valid complete)
 
+section
+attribute [local irreducible] Names.readContext Compose.skipAt Compose.fixedAfter ApplicationPackageNames.sparkPragmaAfter
+
 theorem start (library : Libraries) (other : Calls) {sources : ApplicationUnits.Bundle}
     {info : PackageBindings.Metadata} (valid : sources.Valid)
     (complete : PackageBindings.completeMetadata (metadataText (textOf sources)) info = true) :
@@ -92,29 +96,36 @@ theorem start (library : Libraries) (other : Calls) {sources : ApplicationUnits.
   let text := textOf sources
   let first := (contextClauses (boundaryModel other) sources info).after
   let procedureEnd := tokenAfter text first (.word "procedure")
-  let mainEnd := tokenAfter text procedureEnd (.word "main")
+  let mainFirst := skipAt text procedureEnd
+  let mainEnd := tokenAfter text mainFirst (.word "main")
   let isEnd := tokenAfter text mainEnd (.word "is")
   have validText := textOf_valid valid
   have firstBound : ValidCursor text first := Names.readContext_bound text _ _ _
   have procedureBound : ValidCursor text procedureEnd := fixedAfter_result_bound text first "procedure" true (by decide)
-  have mainBound : ValidCursor text mainEnd := fixedAfter_result_bound text procedureEnd "main" true (by decide)
+  have mainFirstBound : ValidCursor text mainFirst := model_skip_valid text procedureEnd procedureBound
+  have mainBound : ValidCursor text mainEnd := fixedAfter_result_bound text mainFirst "main" true (by decide)
   have isBound : ValidCursor text isEnd := fixedAfter_result_bound text mainEnd "is" true (by decide)
   have procedureEq : library.names.shared.composed.function .takeToken text first (.word "procedure") = procedureEnd :=
     interpreted_take _ library.names.shared.inherited text validText first _ firstBound (by unfold ValidToken; decide)
-  have mainEq : library.names.shared.composed.function .takeToken text procedureEnd (.word "main") = mainEnd :=
-    interpreted_take _ library.names.shared.inherited text validText procedureEnd _ procedureBound (by unfold ValidToken; decide)
+  have skipEq : library.names.shared.composed.function .skip text procedureEnd = mainFirst :=
+    interpreted_skip _ library.names.shared.inherited text validText procedureEnd procedureBound
+  have mainEq : library.names.shared.composed.function .takeToken text mainFirst (.word "main") = mainEnd :=
+    interpreted_take _ library.names.shared.inherited text validText mainFirst _ mainFirstBound (by unfold ValidToken; decide)
   have isEq : library.names.shared.composed.function .takeToken text mainEnd (.word "is") = isEnd :=
     interpreted_take _ library.names.shared.inherited text validText mainEnd _ mainBound (by unfold ValidToken; decide)
   have pragmaEq := (ApplicationPackageNames.Native.imported_readers library.names.shared library.names.header).pragmaAfter
     text validText isEnd isBound
-  unfold mainStart
+  unfold mainStart mainDeclaration
   rw [library.context other valid complete]
   change ApplicationPackageNames.Native.readPragma library.names.header.names text
     (library.names.shared.composed.function .takeToken text
       (library.names.shared.composed.function .takeToken text
-        (library.names.shared.composed.function .takeToken text first (.word "procedure")) (.word "main")) (.word "is")) = _
-  rw [procedureEq, mainEq, isEq, pragmaEq]
+        (library.names.shared.composed.function .skip text
+          (library.names.shared.composed.function .takeToken text first (.word "procedure"))) (.word "main")) (.word "is")) = _
+  rw [procedureEq, skipEq, mainEq, isEq, pragmaEq]
   rfl
+
+end
 
 theorem frame (library : Libraries) {text : Source} (valid : ValidText text)
     (exports : ParserState) (framed : ReaderFrame text exports)

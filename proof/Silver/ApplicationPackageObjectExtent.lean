@@ -125,6 +125,21 @@ private theorem chosen_type_position {text : Source} {last : Nat}
     have wordWindow := fixed_window (by decide) ok
     exact ⟨Nat.le_of_lt (Nat.lt_trans colonWindow.1 wordWindow.1), wordWindow.2⟩
 
+/-- The complete typed suffix consumes beyond the defining name for any
+entry seed, including a protected component's scoped Hide_Outer frame. -/
+theorem objectTyped_colon_extent (reader : BooleanElaboration.Native.Reader) (text : Source)
+    (original : ParserState) (info : PackageBindings.Metadata) (first last : Nat)
+    (localObject : Bool) (seed : ObjectResult)
+    (colon : fixedAfter text last ":" false ≠ 0)
+    (accepted : (objectTyped (modelObjectCalls reader) text original info first last
+      (fixedAfter text last ":" false)
+      (fixedAfter text (fixedAfter text last ":" false) "constant" true) localObject seed).frame.position ≠ 0) :
+    let out := objectTyped (modelObjectCalls reader) text original info first last
+      (fixedAfter text last ":" false)
+      (fixedAfter text (fixedAfter text last ":" false) "constant" true) localObject seed
+    last < out.frame.position ∧ out.frame.position ≤ text.length + 1 :=
+  typed_end reader text original info first last _ _ localObject seed (chosen_type_position colon) accepted
+
 private theorem objectStep_extent (reader : BooleanElaboration.Native.Reader) (text : Source) (frame : ParserState)
     (info : PackageBindings.Metadata) (localObject : Bool) :
     EndsAfter text (objectName text frame).after (objectStep (modelObjectCalls reader) text frame info localObject) := by

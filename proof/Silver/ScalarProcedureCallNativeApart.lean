@@ -120,7 +120,8 @@ theorem sibling_expression {file} {s : Sources file} {c : Invocation} {rows : Na
       have active := state ▸ privateSlot
       rcases typed with ⟨_, _, _, _, capacity, _⟩
       have watched := ReadEffects.complete_watched_eq_unwatched ⟨c.site.ctx, c.site.catalog, none⟩
-        (rows i).object capacity active enabled a.value.term a.value.nested
+        (rows i).object capacity active
+        (enabled.elim Or.inl (fun routine => Or.inr (Or.inl routine))) a.value.term a.value.nested
       rw [← state, ← mask] at watched
       exact watched.trans excluded
     · exact False.elim (privateSlot state)

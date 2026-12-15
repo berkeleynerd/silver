@@ -72,4 +72,56 @@ theorem package_domains (library : ApplicationPackageCompletion.Library)
       history, complete, mainRead⟩
   exact ⟨parsed, valid, bodyFramed, mainFramed, bodyTyped, units, mainAccepted⟩
 
+namespace Current
+open Packages.ProtectedObjects
+open ScalarFunctions ScalarFunctions.Occurrence ScalarFunctions.Initializers ScalarFunctions.ExpressionFunctions.PackageNative
+
+attribute [local irreducible] Specification.readPackage PackageReaders.readUnit
+
+/-- Acceptance of the current original readers supplies their native domains,
+initialized prefix and exact unit identity before the caller's Main is invoked. -/
+theorem package_domains (reader : BooleanElaboration.Native.Reader)
+    (file : OriginalFile) (length : file.prefixBytes.length ≤ maxSourceLength)
+    (cells : ArrayBindings.InitializerCells.Storage) (base : OrdinaryCalls)
+    (ambient : ApplicationNative.Locals) (other : Calls) (sources : Bundle)
+    (represented : sources.Representable)
+    (accepted : (analyzeApplication (packageCalls reader file length cells base ambient other) sources).accepted = true) :
+    ∃ parsed : ParsedPackage reader file length cells base ambient
+        (packageCalls reader file length cells base ambient other) sources
+        (analyzeApplication (packageCalls reader file length cells base ambient other) sources),
+      sources.Valid ∧
+      ReaderFrame (sources.prefix .packageBody) parsed.specification.exports ∧
+      ReaderFrame (sources.pool.take sources.used) parsed.specification.exports ∧
+      parsed.body.info.Typed ∧ parsed.body.info.units = sources.units ∧
+      (other.packageMain sources parsed.specification.exports parsed.body.info).accepted = true := by
+  have trace := analyzeApplication_trace accepted
+  obtain ⟨parsed⟩ := AcceptedTrace.package_history represented trace
+  have valid : sources.Valid := ⟨represented, trace.layout⟩
+  have specificationTyped := Specification.readPackage_typed reader
+    (specification_prefix_valid sources valid .packageSpecification) {units := sources.units}
+    (specification_seed_typed sources represented)
+  rw [parsed.specified] at specificationTyped
+  have bodyFramed : ReaderFrame (sources.prefix .packageBody) parsed.specification.exports :=
+    ⟨specificationTyped.2.typed, parsed.bodyState⟩
+  have mainFramed : ReaderFrame (sources.pool.take sources.used) parsed.specification.exports :=
+    ⟨specificationTyped.2.typed, parsed.mainState⟩
+  have bodyTyped : parsed.body.info.Typed := by
+    have typed := PackageReaders.readUnit_typed file length reader cells base ambient
+      (sources.prefix .packageBody) parsed.specification.exports parsed.specification.info
+      (specification_prefix_valid sources valid .packageBody) bodyFramed specificationTyped.1
+      (by rw [parsed.parsed]; exact parsed.bodyAccepted)
+    rwa [parsed.parsed] at typed
+  have units : parsed.body.info.units = sources.units := by
+    have specificationUnits := Specification.readPackage_units reader
+      (sources.prefix .packageSpecification) {units := sources.units}
+    rw [parsed.specified] at specificationUnits
+    exact parsed.history.units.trans specificationUnits
+  have mainAccepted : (other.packageMain sources parsed.specification.exports parsed.body.info).accepted = true := by
+    change ((packageReaders reader file length cells base ambient other).packageMain sources
+      parsed.specification.exports parsed.body.info).accepted = true
+    rwa [parsed.main]
+  exact ⟨parsed, valid, bodyFramed, mainFramed, bodyTyped, units, mainAccepted⟩
+
+end Current
+
 end Silver.ApplicationAdmission

@@ -1,5 +1,6 @@
 module
 
+public import Silver.ProtectedGetterHead
 public import Silver.ScalarCallSourceFormals
 public import Silver.ComposeBooleanDeclarationSource
 public import Silver.ProcedureMetadataSemantics
@@ -9,6 +10,7 @@ public import Silver.PackageInterfaces
 
 namespace Silver.ScalarFunctions.Occurrence.Mixed.ProcedureCallNative
 open PackageBindings Predicate SourceBridge
+open Packages.ProtectedObjects
 
 inductive Identity | localProcedure (id : Nat) | libraryProcedure (id : Nat)
   deriving DecidableEq, Repr
@@ -24,12 +26,12 @@ def Lookup.eval (text : Text) (catalog : Visibility.Catalog) (locals : Procedure
     if id = 0 then none else some (.localProcedure id, ref.after)
   | .libraryTable =>
     let id := lookupRoutine text catalog.library (Visibility.member ref) true
-    if id = 0 ∨ (catalog.library.routineAt id).kind ≠ .procedure then none
+    if id = 0 ∨ id ≤ catalog.library.protectedRoutineCount ∨ (catalog.library.routineAt id).kind ≠ .procedure then none
     else some (.libraryProcedure id, ref.after)
 
 def Lookup.render : Lookup → List String
   | .localTable => expectedTokens "Local := Procedures.Lookup (Text, Locals, Name.First, Name.After); return (if Local = 0 then No_Procedure_Head else (Local_Procedure, Ref.After, Local));"
-  | .libraryTable => expectedTokens "Library := Packages.Lookup_Routine (Text, Catalog.Library_Info, Name); if Library = 0 or else Catalog.Library_Info.Routines (Library).Kind /= Packages.Procedure_Routine then return No_Procedure_Head; end if; return (Library_Procedure, Ref.After, Library);"
+  | .libraryTable => expectedTokens "Library := Packages.Lookup_Routine (Text, Catalog.Library_Info, Name); if Library = 0 or else Library <= Catalog.Library_Info.Protected_Routine_Count or else Catalog.Library_Info.Routines (Library).Kind /= Packages.Procedure_Routine then return No_Procedure_Head; end if; return (Library_Procedure, Ref.After, Library);"
 
 structure Resolver where
   bareLocal : Lookup
@@ -37,11 +39,11 @@ structure Resolver where
 
 def resolver : Resolver := ⟨.localTable, .libraryTable⟩
 
-def Resolver.eval (r : Resolver) (text : Text) (ctx : ParseContext) (catalog : Visibility.Catalog)
+def Resolver.ordinary (r : Resolver) (text : Text) (ctx : ParseContext) (catalog : Visibility.Catalog)
     (locals : ProcedureBindings.Metadata) (p : Nat) : Head :=
   let ref := QualifiedNames.read text.bytes p
   let clear := fun name => !Visibility.hidden text ctx catalog name {}
-  if ref.after = 0 ∨ catalog.role = .noUserCalls then none
+  if ref.after = 0 ∨ catalog.role = .noUserCalls ∨ catalog.role = .protectedAction then none
   else if ref.qualifierFirst = 0 then
     if !clear (Visibility.member ref) then none
     else if catalog.role = .main ∨ catalog.role = .closedLocal then r.bareLocal.eval text catalog locals ref
@@ -51,9 +53,16 @@ def Resolver.eval (r : Resolver) (text : Text) (ctx : ParseContext) (catalog : V
       !clear (Visibility.qualifier ref) then none
   else r.library.eval text catalog locals ref
 
+def Resolver.eval (r : Resolver) (text : Text) (ctx : ParseContext) (catalog : Visibility.Catalog)
+    (locals : ProcedureBindings.Metadata) (p : Nat) : Head :=
+  if (QualifiedNames.read text.bytes p).after = 0 ∨ catalog.role = .noUserCalls ∨ catalog.role = .protectedAction then none
+  else match Resolution.Native.reader.eval catalog text ctx p .procedure with
+    | some (id, after) => some (.libraryProcedure id, after)
+    | none => r.ordinary text ctx catalog locals p
+
 def Resolver.render (r : Resolver) : List String :=
-  expectedTokens "Ref : constant Scalar_Expressions.Name_Reference := Scalar_Expressions.Read_Reference (Text, Position); Name : constant Packages.Name_Span := (Ref.First, Ref.After); Qualifier : constant Packages.Name_Span := (Ref.Qualifier_First, Ref.Qualifier_After); Local : Procedures.Procedure_Count; Library : Packages.Routine_Count_Type; begin" ++
-  expectedTokens "if Ref.After = 0 or else Catalog.Role = No_User_Calls then return No_Procedure_Head; end if; if Ref.Qualifier_First = 0 then if Head_Hidden (Text, Context, Catalog, Name, Packages.No_Name) then return No_Procedure_Head; end if; if Catalog.Role in Main_Unit | Closed_Local then" ++
+  expectedTokens "Ref : constant Scalar_Expressions.Name_Reference := Scalar_Expressions.Read_Reference (Text, Position); Name : constant Packages.Name_Span := (Ref.First, Ref.After); Qualifier : constant Packages.Name_Span := (Ref.Qualifier_First, Ref.Qualifier_After); Local : Procedures.Procedure_Count; Library : Packages.Routine_Count_Type; Protected_Op : Protected_Reference; begin" ++
+  expectedTokens "if Ref.After = 0 or else Catalog.Role in No_User_Calls | Protected_Action then return No_Procedure_Head; end if; Protected_Op := Protected_Operation_At (Text, Context, Catalog, Position, Packages.Procedure_Routine); if Protected_Op.Id /= 0 then return (Library_Procedure, Protected_Op.After, Protected_Op.Id); end if; if Ref.Qualifier_First = 0 then if Head_Hidden (Text, Context, Catalog, Name, Packages.No_Name) then return No_Procedure_Head; end if; if Catalog.Role in Main_Unit | Closed_Local then" ++
   r.bareLocal.render ++ expectedTokens "end if; elsif Catalog.Role /= Main_Unit or else not Packages.Same_Name (Text, Qualifier, (Catalog.Library_Info.Name_First, Catalog.Library_Info.Name_After)) or else Head_Hidden (Text, Context, Catalog, Qualifier, Packages.No_Name) then return No_Procedure_Head; end if;" ++
   r.library.render ++ expectedTokens "end Resolve_Procedure;"
 
@@ -61,12 +70,12 @@ def lookupPrefix : Visibility.Prefix → Lookup
   | .localFunctions => .localTable
   | .packageFunctions => .libraryTable
 
-theorem resolution_equation (text : Text) (ctx : ParseContext) (catalog : Visibility.Catalog)
+theorem ordinary_equation (text : Text) (ctx : ParseContext) (catalog : Visibility.Catalog)
     (locals : ProcedureBindings.Metadata) (p : Nat) :
-    resolver.eval text ctx catalog locals p =
+    resolver.ordinary text ctx catalog locals p =
       let ref := QualifiedNames.read text.bytes p
       (Visibility.selectPrefix text ctx catalog {} ref).bind fun pre => (lookupPrefix pre).eval text catalog locals ref := by
-  unfold Resolver.eval
+  unfold Resolver.ordinary
   dsimp only
   generalize QualifiedNames.read text.bytes p = ref
   cases role : catalog.role <;> by_cases after : ref.after = 0 <;> by_cases bare : ref.qualifierFirst = 0 <;>
@@ -97,7 +106,7 @@ def Selected (text : Text) (catalog : Visibility.Catalog) (locals : ProcedureBin
     Visibility.Latest (localName text.bytes locals (Visibility.member ref)) locals.items.length id
   | .packageFunctions, .libraryProcedure id =>
     Visibility.Latest (Visibility.packageName text catalog.library (Visibility.member ref)) catalog.library.completed id ∧
-      (catalog.library.routineAt id).kind = .procedure
+      catalog.library.protectedRoutineCount < id ∧ (catalog.library.routineAt id).kind = .procedure
   | _, _ => False
 
 private theorem lookup_iff (text : Text) (catalog : Visibility.Catalog) (locals : ProcedureBindings.Metadata)
@@ -138,14 +147,14 @@ private theorem lookup_iff (text : Text) (catalog : Visibility.Catalog) (locals 
 
 /-- The declaration selected at this cursor is the most recent matching local
 or completed package routine visible at this particular reference. -/
-def HeadAt (text : Text) (ctx : ParseContext) (catalog : Visibility.Catalog)
+def OrdinaryHeadAt (text : Text) (ctx : ParseContext) (catalog : Visibility.Catalog)
     (locals : ProcedureBindings.Metadata) (p : Nat) (id : Identity) (after : Nat) : Prop :=
   ∃ ref pre, QualifiedNames.At text.bytes p ref ∧ Visibility.VisiblePrefix text ctx catalog {} ref pre ∧
     Selected text catalog locals ref pre id ∧ ref.after = after
 
-theorem resolve_iff {text : Text} {ctx catalog locals p id after} (bound : p ≤ text.bytes.length + 1) :
-    resolver.eval text ctx catalog locals p = some (id, after) ↔ HeadAt text ctx catalog locals p id after := by
-  rw [resolution_equation]
+theorem ordinary_iff {text : Text} {ctx catalog locals p id after} (bound : p ≤ text.bytes.length + 1) :
+    resolver.ordinary text ctx catalog locals p = some (id, after) ↔ OrdinaryHeadAt text ctx catalog locals p id after := by
+  rw [ordinary_equation]
   constructor
   · intro chosen
     obtain ⟨pre, route, found⟩ := Option.bind_eq_some_iff.mp chosen
@@ -159,6 +168,54 @@ theorem resolve_iff {text : Text} {ctx catalog locals p id after} (bound : p ≤
     rw [read] at span ⊢
     exact Option.bind_eq_some_iff.mpr ⟨pre, (Visibility.selectPrefix_iff _ _ _ _ _ _).mpr visible,
       (lookup_iff _ _ _ _ ⟨span.1, span.2.1⟩ _ _ _).mpr ⟨selected, ending⟩⟩
+
+/-- A qualified protected procedure takes priority over ordinary lookup. Its
+source extent includes the third member in Main's two-qualification form. -/
+def HeadAt (text : Text) (ctx : ParseContext) (catalog : Visibility.Catalog)
+    (locals : ProcedureBindings.Metadata) (p : Nat) (id : Identity) (after : Nat) : Prop :=
+  (∃ i, id = .libraryProcedure i ∧ Resolution.Selected catalog text ctx p .procedure i after) ∨
+    (Resolution.read catalog text ctx p .procedure = none ∧ OrdinaryHeadAt text ctx catalog locals p id after)
+
+theorem resolve_iff {text : Text} {ctx catalog locals p id after} (bound : p ≤ text.bytes.length + 1) :
+    resolver.eval text ctx catalog locals p = some (id, after) ↔ HeadAt text ctx catalog locals p id after := by
+  unfold Resolver.eval HeadAt
+  rw [Resolution.Native.reader_meaning]
+  cases picked : Resolution.read catalog text ctx p .procedure with
+  | none =>
+    have missing : ∀ i, ¬Resolution.Selected catalog text ctx p .procedure i after := by
+      intro i selected
+      rw [← Resolution.read_iff, picked] at selected
+      contradiction
+    simp only [missing, and_false, exists_false, false_or, true_and]
+    rw [← ordinary_iff bound]
+    split
+    · rename_i rejected
+      simp [Resolver.ordinary, rejected]
+    · rfl
+  | some pair =>
+    obtain ⟨i, stop⟩ := pair
+    have selected := Resolution.read_iff.mp picked
+    obtain ⟨_, _, _, _, roles⟩ := selected.slot
+    have head := selected.head.1
+    have eligible : ¬((QualifiedNames.read text.bytes p).after = 0 ∨ catalog.role = .noUserCalls ∨ catalog.role = .protectedAction) := by
+      rcases roles with role | role <;> simp [head, role]
+    rw [ite_eq_right eligible]
+    simp only [reduceCtorEq, false_and, or_false]
+    constructor
+    · intro result
+      cases Option.some.inj result
+      exact ⟨i, rfl, selected⟩
+    · rintro ⟨other, rfl, source⟩
+      have same := Option.some.inj (picked.symm.trans (Resolution.read_iff.mpr source))
+      cases same
+      rfl
+
+theorem HeadAt.not_protectedAction {text : Text} {ctx catalog locals p id after}
+    (source : HeadAt text ctx catalog locals p id after) (bound : p ≤ text.bytes.length + 1) :
+    catalog.role ≠ .protectedAction := by
+  intro role
+  have resolved := (resolve_iff bound).mpr source
+  simp [Resolver.eval, role] at resolved
 
 def resolverHeader := expectedTokens "(Text : String; Context : Body_Context; Catalog : Function_Catalog; Locals : Procedures.Metadata; Position : Literal_Position) return Procedure_Head"
 

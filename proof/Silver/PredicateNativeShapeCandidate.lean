@@ -2,6 +2,7 @@ module
 
 public import Silver.PredicateNativeSourceChecks
 public import Silver.PredicateCharacterSourceCandidate
+import Silver.PredicateReadEffectSource
 import Silver.OutputSourceBridge
 import Silver.ScalarCallConditionNativeLowerSourceChecks
 import Silver.ScalarCallConditionNativeSourceChecks
@@ -225,11 +226,11 @@ private theorem native_same_state_set_header : functionHeader "same_state_set" "
 private theorem native_same_state_set_body : expressionDeclaration "same_state_set" SourceShape.bodyTokens = some (same_state_set_expression, logical_equality_aspects) := by
   decide +kernel
 
-private theorem native_same_read_effect_header : functionHeader "same_read_effect" "is" SourceShape.bodyTokens = some same_read_effect_header := by
-  decide +kernel
+private theorem native_same_read_effect_header : functionHeader "same_read_effect" "is" SourceShape.bodyTokens = some same_read_effect_header :=
+  ReadEffectSource.reviewed_header
 
-private theorem native_same_read_effect_body : expressionDeclaration "same_read_effect" SourceShape.bodyTokens = some (same_read_effect_expression, logical_equality_aspects) := by
-  decide +kernel
+private theorem native_same_read_effect_body : expressionDeclaration "same_read_effect" SourceShape.bodyTokens = some (same_read_effect_expression, logical_equality_aspects) :=
+  ReadEffectSource.reviewed_body
 
 private theorem native_character : ScalarFunctions.Occurrence.Mixed.ConditionNative.CharacterChecked SourceShape.bodyTokens :=
   reviewed_body ▸ ScalarFunctions.Occurrence.Mixed.ConditionNative.actual_character

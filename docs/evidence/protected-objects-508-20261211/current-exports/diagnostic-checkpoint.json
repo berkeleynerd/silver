@@ -1,0 +1,61 @@
+{
+  "rounds": [
+    {
+      "run_id": "20261211T182213-ed37029e30fa",
+      "outcome": "failure",
+      "failure_keys": [
+        "lean:build:Silver/ProtectedSpecificationPost.lean:175:77:unexpected identifier; expected '}'"
+      ],
+      "phases": [
+        {
+          "phase": "build",
+          "elapsed_seconds": 482.513,
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "run_id": "20261211T183105-2e8e3369f675",
+      "outcome": "failure",
+      "failure_keys": [
+        "lean:build:Silver/ProtectedSpecificationExports.lean:164:12:a non-private declaration `Silver.Packages.ProtectedObjects.Specification.Step` has already been declared",
+        "lean:build:Silver/ProtectedSpecificationExports.lean:168:16:declaration uses `sorry`",
+        "lean:build:Silver/ProtectedSpecificationExports.lean:179:9:Application type mismatch: The argument",
+        "lean:build:Silver/ProtectedSpecificationExports.lean:187:9:Application type mismatch: The argument",
+        "lean:build:Silver/ProtectedSpecificationExports.lean:195:9:Application type mismatch: The argument",
+        "lean:build:Silver/ProtectedSpecificationExports.lean:213:9:Application type mismatch: The argument",
+        "lean:build:Silver/ProtectedSpecificationExports.lean:22:42:Application type mismatch: The argument",
+        "lean:build:Silver/ProtectedSpecificationExports.lean:230:9:Application type mismatch: The argument",
+        "lean:build:Silver/ProtectedSpecificationExports.lean:244:9:Application type mismatch: The argument",
+        "lean:build:Silver/ProtectedSpecificationExports.lean:253:9:Application type mismatch: The argument",
+        "lean:build:Silver/ProtectedSpecificationExports.lean:279:21:Unknown identifier `step_exports`",
+        "lean:build:Silver/ProtectedSpecificationExports.lean:284:21:Unknown identifier `step_exports`",
+        "lean:build:Silver/ProtectedSpecificationExports.lean:289:21:Unknown identifier `step_exports`",
+        "lean:build:Silver/ProtectedSpecificationExports.lean:292:0:unused termination hints, function is not recursive"
+      ],
+      "phases": [
+        {
+          "phase": "build",
+          "elapsed_seconds": 18.5,
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "run_id": "20261211T183219-b38ac5d72089",
+      "outcome": "failure",
+      "failure_keys": [
+        "lean:build:Silver/ProtectedApplicationExports.lean:16:38:Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+      ],
+      "phases": [
+        {
+          "phase": "build",
+          "elapsed_seconds": 6.769,
+          "exit_code": 1
+        }
+      ]
+    }
+  ],
+  "assessment": "The structural specification module elaborates. The remaining failure is confined to reducing the known SpecificationStart.loop branch before applying history.evaluated; the proof uses that equality directly after rewriting the entry. No domain, contract, algorithm or proof-limit change is needed.",
+  "next_check": "Canonical focused check of ProtectedSpecificationExports and ProtectedApplicationExports, followed by the fresh imported-declaration audit."
+}

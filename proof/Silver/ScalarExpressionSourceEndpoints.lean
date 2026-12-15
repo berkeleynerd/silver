@@ -70,20 +70,24 @@ theorem packed (outer : Application.OuterReaders) (units : ApplicationUnits.Nati
     {sources : ApplicationUnits.Bundle} (represented : sources.Representable)
     {Artifact : Type} {tools : Silver.ApplicationPackageOriginal.OriginalTools.Tools Artifact}
     (toolContract : Application.CurrentTools.ToolContract
-      ((libraries source workers execution contracts outer units unitSource cells).context ambient) tools) :
+      ((libraries source workers execution contracts outer units unitSource cells).context ambient storage) tools) :
     let lib := libraries source workers execution contracts outer units unitSource cells
-    let ctx := lib.context ambient
+    let ctx := lib.context ambient storage
     let actual := WorkerScanner.PackedApplication.callees lib sources represented storage backing
     (ApplicationAdmission.Native.analyzeBody.eval actual (ctx.locals sources)).accepted = true →
       ∃ reading : Application.CurrentTools.Reading ctx sources, ∃ artifact steps,
-        Application.CurrentTools.CheckedExecution tools reading artifact steps (readers source workers execution contracts) := by
+        Application.CurrentTools.CheckedExecution tools reading artifact steps := by
   dsimp only
   intro accepted
   let lib := libraries source workers execution contracts outer units unitSource cells
-  have same := WorkerScanner.PackedApplication.analyze lib ((lib.context ambient).locals sources)
+  have same := WorkerScanner.PackedApplication.analyze lib ((lib.context ambient storage).locals sources)
     represented storage backing
+  let ctx := lib.context ambient storage
+  have original := Application.CurrentOuter.analyze lib.outer lib.units lib.unitSource storage
+    (ctx.callbacks sources represented) rfl rfl rfl (ctx.locals sources) represented
   exact lib.execution ambient storage represented toolContract
-    ((congrArg ApplicationAdmission.AnalysisResult.accepted same).symm.trans accepted)
+    ((congrArg ApplicationAdmission.AnalysisResult.accepted original).trans
+      ((congrArg ApplicationAdmission.AnalysisResult.accepted same).symm.trans accepted))
 
 end Silver.ScalarFunctions.Initializers.SourceEndpoints
 

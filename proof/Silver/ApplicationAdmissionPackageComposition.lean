@@ -4,6 +4,8 @@ public import Silver.ApplicationPackageUnitMetadata
 public import Silver.ApplicationPackageSpecificationMetadataImports
 public import Silver.ApplicationPackageMainBodyComposition
 public import Silver.ApplicationAdmissionEquations
+public import Silver.ProtectedApplicationAdmissionHistory
+public import Silver.ProtectedPackageReaderTypes
 
 @[expose] public section
 
@@ -18,6 +20,8 @@ has accepted. Keep the guard in the order of the source expression. -/
 def checkedResult (callees : Callees) (sources : Bundle) (value : AnalysisResult) : AnalysisResult :=
   let text := sources.pool.take sources.used
   if !value.accepted || !unitsEqual value.packageInfo.units sources.units ||
+      (decide (value.packageInfo.protectedObject ≠ callees.function _ .noName) &&
+        !(callees.function _ .hasMainDeclaration text value.packageInfo)) ||
       !(callees.function _ .completeMetadata text value.packageInfo) ||
       !(callees.function _ .functionsValid text value.mainFunctions) ||
       !(callees.function _ .proceduresValid text value.mainProcedures) then invalidAnalysis
@@ -207,8 +211,8 @@ theorem analyzeBody_control (callees : Callees) (locals : ApplicationNative.Loca
 
 end Native
 
-/-- Preserve the wrapper's source/budget interfaces while composing its original
-Specification, Unit and Main readers. The source and budget imports are connected
+/-- Preserve the ordinary-package model's source/budget interfaces while
+composing its Specification, Unit and Main readers. The source and budget imports are connected
 separately; this definition is not an application safety certificate. -/
 noncomputable def packageCalls (library : ApplicationPackageCompletion.Library)
     (reader : BooleanElaboration.Native.Reader) (main : ApplicationPackageMain.Calls)
@@ -300,5 +304,77 @@ theorem package_main_native (library : ApplicationPackageCompletion.Library)
         (locals .bundle "sources") := by
   rw [Native.analyzeBody_meaning]
   exact package_main_imports library reader main mainOther other _ represented
+
+namespace Current
+open Packages.ProtectedObjects
+open ScalarFunctions ScalarFunctions.Occurrence ScalarFunctions.Initializers ScalarFunctions.ExpressionFunctions.PackageNative
+
+attribute [local irreducible] Specification.readPackage PackageReaders.readUnit
+
+/-- Install the complete current original specification and unit readers.
+The caller supplies Main, source-policy and budget callbacks unchanged. -/
+noncomputable def packageCalls (reader : BooleanElaboration.Native.Reader)
+    (file : OriginalFile) (length : file.prefixBytes.length ≤ maxSourceLength)
+    (cells : ArrayBindings.InitializerCells.Storage) (base : OrdinaryCalls)
+    (ambient : ApplicationNative.Locals) (other : Calls) : Calls :=
+  packageReaders reader file length cells base ambient other
+
+/-- The real specification and unit guards supply Main's native frame and
+metadata domains. Agreement is needed only at the reached original Main call. -/
+theorem package_main_congr (reader : BooleanElaboration.Native.Reader)
+    (file : OriginalFile) (length : file.prefixBytes.length ≤ maxSourceLength)
+    (cells : ArrayBindings.InitializerCells.Storage) (base : OrdinaryCalls)
+    (ambient : ApplicationNative.Locals) (other : Calls)
+    (left right : Bundle → ParserState → PackageBindings.Metadata → AnalysisResult)
+    (sources : Bundle) (represented : sources.Representable)
+    (same : sources.Valid → ∀ (exports : ParserState) (info : PackageBindings.Metadata),
+      ReaderFrame (sources.pool.take sources.used) exports → info.Typed →
+      PackageBindings.completeMetadata ⟨1, sources.pool.take sources.used⟩ info = true →
+      info.units = sources.units →
+      left sources exports info = right sources exports info) :
+    analyzeApplication {packageCalls reader file length cells base ambient other with packageMain := left} sources =
+      analyzeApplication {packageCalls reader file length cells base ambient other with packageMain := right} sources := by
+  apply analyze_main_congr (packageCalls reader file length cells base ambient other) left right sources
+  intro layout
+  dsimp only
+  intro specificationValid accepted complete mainValid
+  have valid : sources.Valid := ⟨represented, layout⟩
+  have specified := Specification.readPackage_typed reader
+    (specification_prefix_valid sources valid .packageSpecification)
+    {units := sources.units} (specification_seed_typed sources represented)
+  have framed : ReaderFrame (sources.prefix .packageBody)
+      (Specification.readPackage reader (sources.prefix .packageSpecification) {units := sources.units}).exports :=
+    ⟨specified.2.typed, specificationValid⟩
+  have typed := PackageReaders.readUnit_typed file length reader cells base ambient
+    (sources.prefix .packageBody) _ _ (specification_prefix_valid sources valid .packageBody)
+    framed specified.1 accepted
+  have bodyUnits := readUnit_units reader file length cells base ambient
+    (sources.prefix .packageBody) _ _ accepted
+  have units := bodyUnits.trans (Specification.readPackage_units reader
+    (sources.prefix .packageSpecification) {units := sources.units})
+  exact same valid _ _ ⟨specified.2.typed, mainValid⟩ typed complete units
+
+/-- The original wrapper command tree carries the reached Main agreement
+without restricting scratch locals or replacing a protected body callback. -/
+theorem package_main_native (reader : BooleanElaboration.Native.Reader)
+    (file : OriginalFile) (length : file.prefixBytes.length ≤ maxSourceLength)
+    (cells : ArrayBindings.InitializerCells.Storage) (base : OrdinaryCalls)
+    (ambient : ApplicationNative.Locals) (other : Calls)
+    (left right : Bundle → ParserState → PackageBindings.Metadata → AnalysisResult)
+    (locals : ApplicationNative.Locals)
+    (represented : (locals .bundle "sources").Representable)
+    (same : (locals .bundle "sources").Valid → ∀ (exports : ParserState) (info : PackageBindings.Metadata),
+      ReaderFrame ((locals .bundle "sources").pool.take (locals .bundle "sources").used) exports → info.Typed →
+      PackageBindings.completeMetadata ⟨1, (locals .bundle "sources").pool.take (locals .bundle "sources").used⟩ info = true →
+      info.units = (locals .bundle "sources").units →
+      left (locals .bundle "sources") exports info = right (locals .bundle "sources") exports info) :
+    Native.analyzeBody.eval (Native.modelCallees
+      {packageCalls reader file length cells base ambient other with packageMain := left}) locals =
+      analyzeApplication {packageCalls reader file length cells base ambient other with packageMain := right}
+        (locals .bundle "sources") := by
+  rw [Native.analyzeBody_meaning]
+  exact package_main_congr reader file length cells base ambient other left right _ represented same
+
+end Current
 
 end Silver.ApplicationAdmission

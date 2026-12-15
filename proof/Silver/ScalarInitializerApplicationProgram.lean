@@ -4,6 +4,7 @@ public import Silver.ScalarInitializerPackedSelectedExecution
 public import Silver.ScalarExpressionFunctionPackageUnitPrefix
 public import Silver.ApplicationPackageUnitTotal
 public import Silver.ApplicationAdmissionEquations
+public import Silver.ScalarInitializerApplicationInputs
 
 @[expose] public section
 
@@ -12,22 +13,6 @@ open Compose Compose.Expressions Predicate Packages Occurrence Occurrence.Mixed 
 open ApplicationAdmission ApplicationPackages ApplicationPackageDeclarations ApplicationPackageBodies
 open ApplicationPackageInitializers ApplicationPackageObjectRows ApplicationPackageExportRows
 open ApplicationPackageMain ApplicationPackageFrames
-
-/-- Callbacks shared by the package-unit and Main readers. The specification
-reader is a separate parameter so the original Boolean interpretation can be
-used for ordered package elaboration. -/
-structure Imports where
-  cells : ArrayBindings.InitializerCells.Storage
-  ordinary : PackageNative.OrdinaryCalls
-  main : ApplicationPackageMain.Calls
-  allowedSource : Source → Bool
-  chargeUnit : Source → Nat → ChargeResult
-
-theorem bodyLength {sources : ApplicationUnits.Bundle} (represented : sources.Representable) :
-    (OriginalFile.packed sources .packageBody).prefixBytes.length ≤ maxSourceLength := by
-  change (sources.pool.take _).length ≤ maxSourceLength
-  rw [List.length_take, represented.1]
-  exact Nat.min_le_right _ _
 
 noncomputable def Imports.unit (imports : Imports) (reader : BooleanElaboration.Native.Reader)
     (file : OriginalFile) (length : file.prefixBytes.length ≤ maxSourceLength) : UnitCalls :=
@@ -68,10 +53,6 @@ private theorem completion_bound (imports : Imports) (reader : BooleanElaboratio
     obtain ⟨_, _, stored⟩ := PackageNative.checkedEnding_source closed
     rw [stored]
     exact fixedAfter_result_bound text _ ";" false (by decide)
-
-def unitLocals (ambient : ApplicationNative.Locals) (text : Source)
-    (exports : ParserState) (info : PackageBindings.Metadata) : ApplicationNative.Locals :=
-  ((ambient.set .source "text" text).set .state "exports" exports).set .metadata "info" info
 
 theorem unit_total (imports : Imports) (reader : BooleanElaboration.Native.Reader) (file : OriginalFile)
     (length : file.prefixBytes.length ≤ maxSourceLength) (locals : ApplicationNative.Locals) :
@@ -153,7 +134,7 @@ def Invocation (other : ApplicationPackageMain.Calls) (sources : ApplicationUnit
   let h := packageHeader (bodyHelpers other) sources specification.exports info
   PackageMain.entered calls sources specification.exports info = start.state ∧
     PackageMain.scanned calls (textOf sources) info (PackageMain.entered calls sources specification.exports info) = out ∧
-    PackageMain.Completed calls file.prefixBytes info start.state (packageIOLoaded (bodyHelpers other) sources info) out answer ∧
+    PackageMain.Completed calls file.prefixBytes info (mainDeclaration calls.helpers sources info) start.state (packageIOLoaded (bodyHelpers other) sources info) out answer ∧
     ∃ option final rows checks code stores result, ChosenArgument file.prefixBytes h args option ∧
       PackageNative.PrefixFacts info final.functions library ∧
       AtBegin (originalMain file info.stateSchema .empty {} option info) (sourceMainInputs info.stateSchema option raw)
@@ -173,7 +154,7 @@ def SelectedInvocation (other : ApplicationPackageMain.Calls) (sources : Applica
   let out := mainScan file .application start info
   PackageMain.entered calls sources specification.exports info = start.state ∧
     PackageMain.scanned calls (textOf sources) info (PackageMain.entered calls sources specification.exports info) = out ∧
-    PackageMain.Completed calls file.prefixBytes info start.state (packageIOLoaded (bodyHelpers other) sources info) out answer ∧
+    PackageMain.Completed calls file.prefixBytes info (mainDeclaration calls.helpers sources info) start.state (packageIOLoaded (bodyHelpers other) sources info) out answer ∧
     ∃ main : PackedReading other sources specification.exports info prior library,
       PackageNative.PrefixFacts info main.final.functions library
 

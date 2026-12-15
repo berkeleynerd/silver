@@ -1,0 +1,46 @@
+{
+  "reviewer": "/root/recover_operations/main_composition_design",
+  "selected_policy": "Astra Max",
+  "actual_runtime_model_effort": "unavailable",
+  "token_cost_telemetry": "unavailable",
+  "reviewed_base": "f2ae55af4c28a8830f481d53314678d0c0a941dd",
+  "started_at": "2026-12-12T12:32:54Z",
+  "finished_at": "2026-12-12T12:38:08Z",
+  "reviewed_files_sha256": {
+    "proof/Silver/PredicateValidFlowTokens.lean": "676a8c367a2f1e0d5a1649b0869592cb96a42e344325843dcb2a0d412eade00b",
+    "proof/Silver/PredicateValidFlowSource.lean": "1c08e4c887d7fac34137d6fac9b56f522e024a918b3b043b61446d6b4939f225"
+  },
+  "findings": [],
+  "scope": "Read-only diagnosis and structural review; no edits, proof launches or validator/cache mutations. Complete177-token expression and original full-file selector/type retained; no import cycle or budget change. Runtime validation is separate.",
+  "diagnosis": "The failed kernel computation combined full-file selection over124793 tokens and normalization of a707-character literal. Individual memory contributions are not isolated;5775s is module time, not declaration time. The complete expression matches the unique original Ada selection at4647-4658 and the existing validity candidate.",
+  "next_check": "Complete normalized full-file helper, then integrate into complete body source candidate and affected callers. If the isolated helper still exhausts memory, try the established kernel_exact reflexivity technique at unchanged statement/limits before broad retry.",
+  "followup_import_factoring": {
+    "completed_at": "2026-12-12T12:41:20Z",
+    "reviewer": "/root/recover_operations/main_composition_design",
+    "review_scope": "Read-only review of the proposed exact full-file normalized statement, two lightweight imports and candidate transport. No findings; no proof jobs. Parent compared implemented statement/imports/proof with the reviewed proposal.",
+    "implemented_source_sha256": "91b13070506cfe35520c74573575caae2fc0544df4e90bc7a6ef25b918334c82",
+    "static_project_closure": 10,
+    "preserved": "Full-file expressionBody selector and uniqueness, all177 tokens, original candidate obligation and authoritative-source bridge. No new assumption or budget change.",
+    "previous_helper_draft": "tmp/protected-coordination-417/510-valid-flow-source-before-import-factoring.lean"
+  },
+  "final_candidate_integration_review": {
+    "started_at": "2026-12-12T12:45:28Z",
+    "finished_at": "2026-12-12T12:46:28Z",
+    "reviewed_base": "f2ae55af4c28a8830f481d53314678d0c0a941dd",
+    "reviewed_files_sha256": {
+      "proof/Silver/PredicateValidFlowTokens.lean": "676a8c367a2f1e0d5a1649b0869592cb96a42e344325843dcb2a0d412eade00b",
+      "proof/Silver/PredicateValidFlowSource.lean": "91b13070506cfe35520c74573575caae2fc0544df4e90bc7a6ef25b918334c82",
+      "proof/Silver/PredicateBodySourceCandidate.lean": "ca2c4aaf1055aaf81d1d6798aca69a3dbf3ca95b7be2133627cfb90b79ae289a"
+    },
+    "findings": [],
+    "scope": "Read-only exact integration and source-correspondence review; original theorem, all Checked fields, checked assembly and actual-source profile transport preserved. Only one import and the failed theorem proof change.",
+    "independent_evidence_check": {
+      "normalization309_relevant_inputs": 163,
+      "full_source310_relevant_inputs": 166,
+      "mismatches": []
+    },
+    "validation_limit": "The two complete helpers passed; compilation of the integrated containing candidate remains subsequent validation.",
+    "selected_policy": "Astra Max",
+    "runtime_model_effort_tokens_cost": "unavailable"
+  }
+}

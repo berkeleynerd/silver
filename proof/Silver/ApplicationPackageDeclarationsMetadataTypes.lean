@@ -40,7 +40,7 @@ theorem routine_default : Routine.Typed ({} : Routine) := by
   simp [Routine.Typed, NameSpan.Typed, Integer.Interval.empty_bounded, emptyStateSet]
 
 theorem parameter_at {info : Metadata} (typed : info.Typed) (index : Nat) : (info.parameterAt index).Typed := by
-  rcases typed with ⟨_, _, _, _, _, _, _, _, _, _, _, parameters⟩
+  rcases typed with ⟨_, _, _, _, _, _, _, _, _, _, _, parameters, _⟩
   unfold Metadata.parameterAt
   simp only [List.getD_eq_getElem?_getD]
   cases selected : info.parameters[index - 1]? with
@@ -64,9 +64,9 @@ theorem routine_body {item : Routine} (typed : item.Typed) (name : NameSpan) (na
     (first : Nat) (bounded : first ≤ maxSourceLength + 1) :
     ({item with bodyName := name, bodyFirst := first} : Routine).Typed := by
   rcases typed with ⟨specName, _, specResult, bodyResult, specFirst, specAfter, _, bodyAfter,
-    formalFirst, count, bounds, identity, reads, writes⟩
+    formalFirst, count, bounds, identity, reads, writes, callees⟩
   exact ⟨specName, named, specResult, bodyResult, specFirst, specAfter, bounded, bodyAfter,
-    formalFirst, count, bounds, identity, reads, writes⟩
+    formalFirst, count, bounds, identity, reads, writes, callees⟩
 
 theorem routine_result {item : Routine} (typed : item.Typed) (name : NameSpan) (named : name.Typed) :
     ({item with bodyResultName := name} : Routine).Typed := by
@@ -76,8 +76,8 @@ theorem routine_result {item : Routine} (typed : item.Typed) (name : NameSpan) (
 theorem set_parameter {info : Metadata} (typed : info.Typed) (index : Nat) (item : Formal)
     (itemTyped : item.Typed) : ({info with parameters := info.parameters.set index item} : Metadata).Typed := by
   rcases typed with ⟨name, bodyName, units, exports, states, routines, completed, parameters,
-    exportTypes, stateTypes, routineTypes, parameterTypes⟩
-  refine ⟨name, bodyName, units, exports, states, routines, completed, ?_, exportTypes, stateTypes, routineTypes, ?_⟩
+    exportTypes, stateTypes, routineTypes, parameterTypes, protectedTypes⟩
+  refine ⟨name, bodyName, units, exports, states, routines, completed, ?_, exportTypes, stateTypes, routineTypes, ?_, protectedTypes⟩
   · simpa only [List.length_set] using parameters
   · intro value member
     rcases List.mem_or_eq_of_mem_set member with prior | rfl
@@ -87,8 +87,8 @@ theorem set_parameter {info : Metadata} (typed : info.Typed) (index : Nat) (item
 theorem set_routine {info : Metadata} (typed : info.Typed) (index : Nat) (item : Routine)
     (itemTyped : item.Typed) : ({info with routines := info.routines.set index item} : Metadata).Typed := by
   rcases typed with ⟨name, bodyName, units, exports, states, routines, completed, parameters,
-    exportTypes, stateTypes, routineTypes, parameterTypes⟩
-  refine ⟨name, bodyName, units, exports, states, ?_, completed, parameters, exportTypes, stateTypes, ?_, parameterTypes⟩
+    exportTypes, stateTypes, routineTypes, parameterTypes, protectedTypes⟩
+  refine ⟨name, bodyName, units, exports, states, ?_, completed, parameters, exportTypes, stateTypes, ?_, parameterTypes, protectedTypes⟩
   · simpa only [List.length_set] using routines
   · intro value member
     rcases List.mem_or_eq_of_mem_set member with prior | rfl

@@ -101,7 +101,8 @@ private theorem finish_fields (c : Invocation) (parsed : Frame) (checked : Appli
   | libraryProcedure i =>
     let initial : ApplicationScan := {c.applyEffects checked with
       reads := stateUnion checked.reads ((Identity.libraryProcedure i).hiddenReads c.site.catalog.library)
-      writes := stateUnion checked.writes parsed.writes}
+      writes := stateUnion checked.writes parsed.writes
+      directCallees := checked.directCallees.set (i - 1) true}
     exact reset_fold_fields c.site parsed.writes (List.range' 1 c.site.catalog.library.states.length) initial
 
 theorem CallAt.transfer {c read start parsed entries checked result}

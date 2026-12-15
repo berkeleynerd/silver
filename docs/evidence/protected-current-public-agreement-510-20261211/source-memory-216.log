@@ -1,0 +1,44 @@
+Lean phase build started at 2026-12-11T23:55:13.269700+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=16384 build +Silver.ScalarOutputConsumerSourceChecks +Silver.ScalarCallConditionNativeClassifierSourceChecks +Silver.ScalarCallConditionNativeLowerSourceChecks +Silver.ScalarOutputTextContractsFragment +Silver.ScalarOutputTextWorkerFragment +Silver.FunctionSourceParts.CallsArrayActual +Silver.FunctionSourceParts.CallsIncludedBody +Silver.ScalarCallConditionNativeModelContractCandidate +Silver.ScalarFlowWrapperSourceParts +Silver.NativeTypeSpanSourceParts +Silver.ComposeExpressionHeaderSourcePart +Silver.AxiomAudit
+✖ [820/837] Building Silver.ScalarOutputConsumerSourceChecks (1646s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/Silver/ScalarOutputConsumerSourceChecks.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ScalarOutputConsumerSourceChecks.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ScalarOutputConsumerSourceChecks.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ScalarOutputConsumerSourceChecks.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ScalarOutputConsumerSourceChecks.setup.json --json
+error: Silver/ScalarOutputConsumerSourceChecks.lean:83:13: (kernel) excessive memory consumption detected
+✔ [840/861] Built Silver.ScalarCallConditionNativeClassifierSourceChecks (105s)
+✔ [853/865] Built Silver.ScalarOutputTextContractsFragment (425s)
+✖ [861/867] Building Silver.ScalarOutputTextWorkerFragment (827s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/Silver/ScalarOutputTextWorkerFragment.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ScalarOutputTextWorkerFragment.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ScalarOutputTextWorkerFragment.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ScalarOutputTextWorkerFragment.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ScalarOutputTextWorkerFragment.setup.json --json
+error: Silver/ScalarOutputTextWorkerFragment.lean:83:2: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+error: Silver/ScalarOutputTextWorkerFragment.lean:86:2: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+error: Silver/ScalarOutputTextWorkerFragment.lean:143:2: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+✖ [867/875] Building Silver.ScalarCallConditionNativeLowerSourceChecks (858s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/Silver/ScalarCallConditionNativeLowerSourceChecks.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ScalarCallConditionNativeLowerSourceChecks.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ScalarCallConditionNativeLowerSourceChecks.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ScalarCallConditionNativeLowerSourceChecks.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ScalarCallConditionNativeLowerSourceChecks.setup.json --json
+error: Silver/ScalarCallConditionNativeLowerSourceChecks.lean:22:17: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+error: Silver/ScalarCallConditionNativeLowerSourceChecks.lean:30:12: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+✔ [876/884] Built Silver.ScalarCallConditionNativeModelContractCandidate (248s)
+✔ [879/885] Built Silver.NativeTypeSpanSourceParts (162s)
+✔ [880/885] Built Silver.ScalarFlowWrapperSourceParts (234s)
+✖ [881/885] Building Silver.ComposeExpressionHeaderSourcePart (241s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/Silver/ComposeExpressionHeaderSourcePart.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ComposeExpressionHeaderSourcePart.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ComposeExpressionHeaderSourcePart.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ComposeExpressionHeaderSourcePart.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-lean-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ComposeExpressionHeaderSourcePart.setup.json --json
+error: Silver/ComposeExpressionHeaderSourcePart.lean:20:96: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+✔ [884/885] Built Silver.FunctionSourceParts.CallsIncludedBody (72s)
+✔ [885/885] Built Silver.FunctionSourceParts.CallsArrayActual (225s)
+Some required targets logged failures:
+- Silver.ScalarOutputConsumerSourceChecks
+- Silver.ScalarOutputTextWorkerFragment
+- Silver.ScalarCallConditionNativeLowerSourceChecks
+- Silver.ComposeExpressionHeaderSourcePart
+error: build failed
+
+Lean phase build finished at 2026-12-12T01:19:33.081075+00:00; elapsed 5059.761s; exit 1

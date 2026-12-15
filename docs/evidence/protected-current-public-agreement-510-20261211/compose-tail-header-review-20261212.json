@@ -1,0 +1,18 @@
+{
+  "base_commit": "ec8fc147b3de81664ac7555f1a339dd0dcd76b98",
+  "reviewer": "main_composition_design",
+  "scope": "Read-only exact claim/source and kernel trust comparison for the composed tail-header proof factorization",
+  "selected_policy": "Astra Max",
+  "actual_model_effort": "unavailable",
+  "tokens_cost": "unavailable",
+  "start_utc": "2026-12-12T05:59:53Z",
+  "end_utc": "2026-12-12T06:00:59Z",
+  "elapsed_seconds": 66,
+  "findings": [],
+  "conclusion": "No concrete gap found. The new helper retains unique complete-header selection from the full reviewed token stream and equality to tailSpecification. It follows the checked expression-header pattern, uses an unconditional normalization theorem, and submits its witness to the kernel at the exact goal type. No assumptions, domains, source checks or proof limits were weakened.",
+  "limitations": "Read-only review, no proof jobs. Candidate and final authoritative-source transport remain required.",
+  "sha256": {
+    "proof/Silver/ComposeTailHeaderSourcePart.lean": "f46f788affd5ad3fa0f008930aa5de1c7ed6a0fb9b21896bd608854ba30ce20b",
+    "proof/Silver/ComposeContractSourceCandidate.lean": "21c924e4f2ebd14e79b2bfc563736f32b9ae57e5a9b8320cf7f47379bb4458bf"
+  }
+}

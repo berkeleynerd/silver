@@ -47,15 +47,7 @@ private theorem scalar_canonical (origin : ReadEffects.Context) (slot : Nat) :
     let qualified := decide (row.qualifierFirst ≠ 0)
     let definition : NameSpan := ⟨row.first, row.after⟩
     change (ReadEffects.bindingRead origin definition .integer qualified).Canonical
-    have object : (objectRead origin.catalog.library origin.watch definition .integer qualified).Canonical := by
-      cases qualified with
-      | true => exact noReads_canonical
-      | false =>
-        change (if privateStateOf origin.catalog.library (some (definition, .integer)) = 0 then emptyStateSet
-          else emptyStateSet.set (privateStateOf origin.catalog.library (some (definition, .integer)) - 1) true).length = maxStates
-        split <;> simp [emptyStateSet]
-    cases role : origin.catalog.role <;> simp only [ReadEffects.bindingRead, role]
-    all_goals first | exact object | simp [ReadEffect.Canonical, emptyStateSet]
+    exact ReadEffects.bindingRead_canonical ..
   · exact noReads_canonical
 
 theorem scalar_atom (user array) (f : AtomSource.Frame) (text : Source) (p : Nat) (mode : ArrayReadMode)

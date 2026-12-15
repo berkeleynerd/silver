@@ -8,6 +8,7 @@ public import Silver.NativeTypeSpanSourceParts
 public import Silver.ComposeArrayDeclarationSource
 public import Silver.ComposeContracts
 public import Silver.ComposeExpressionHeaderSourcePart
+public import Silver.ComposeTailHeaderSourcePart
 public import Silver.ProcedureContextOperationsCandidate
 public import Silver.ComposeBooleanDeclarationSource
 public import Silver.ReviewedOutputShape
@@ -137,7 +138,8 @@ private theorem refinement_fact_23 :
   functionHeader "lookup_from" ";" Output.SourceShape.outputImplementation = some (["(", "text", ":", "string", ";", "names", ":", "binding_environment", ";", "first", ",", "after", ":", "cursor", ";", "index", ":", "positive", ")", "return", "binding_count", "with", "ghost", "=>", "static", ",", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "valid_names", "(", "text", ",", "names", ")", "and", "then", "first", "<", "after", "and", "then", "after", "<=", "text", "'", "last", "+", "1", "and", "then", "index", "<=", "names", ".", "count", "+", "1", ",", "post", "=>", "lookup_from", "'", "result", "<=", "names", ".", "count", ",", "subprogram_variant", "=>", "(", "increases", "=>", "index", ")"]) := by decide +kernel
 
 private theorem refinement_fact_24 :
-  functionHeader "expression_tail" ";" Output.SourceShape.outputImplementation = some (NativeText.WorkerSource.tailSpecification) := by decide +kernel
+  functionHeader "expression_tail" ";" Output.SourceShape.outputImplementation = some (NativeText.WorkerSource.tailSpecification) :=
+    ContextSourceParts.tail_header
 
 private theorem refinement_fact_26 :
   functionHeader "work_tail" ";" Output.SourceShape.outputImplementation = some (["(", "text", ":", "string", ";", "position", ":", "literal_position", ";", "remaining", ":", "concatenation_count", ")", "return", "boolean", "with", "ghost", "=>", "static", ",", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "max_source_length", "and", "then", "position", "<=", "text", "'", "last", "+", "1", ",", "subprogram_variant", "=>", "(", "decreases", "=>", "(", "text", "'", "last", "+", "1", ")", "-", "position", ")"]) := by decide +kernel

@@ -1,5 +1,6 @@
 module
 
+public import Silver.PackageBindingsCompletionFacts
 public import Silver.ScalarInitializerMainDeclarationPath
 public import Silver.ScalarInitializerMainImported
 public import Silver.ScalarExpressionFunctionPackageNativeSuccessor
@@ -82,7 +83,7 @@ theorem headerOrigins (other : ApplicationPackageMain.Calls) (sources : Applicat
     (complete : PackageBindings.completeMetadata (ApplicationPackageNames.metadataText (textOf sources)) info = true) :
     ScalarsFrom (sources.units .mainBody).first (packageHeader other sources exports info).scalarNames := by
   have name := PackageBindings.SourceBridge.validMetadata_name_and_main PackageBindings.Native.modelCalls
-    PackageBindings.Native.model_primitives PackageBindings.Native.model_equations _ _ (Bool.and_eq_true_iff.mp complete).1
+    PackageBindings.Native.model_primitives PackageBindings.Native.model_equations _ _ (PackageBindings.completeMetadata_valid complete)
   exact imported_scalars_checked (Nat.ne_of_gt (ApplicationPackageNames.Native.validName_domain name.1).2.1)
 
 theorem specificationArgumentAbsent {sources : ApplicationUnits.Bundle} {reader : BooleanElaboration.Native.Reader}
@@ -144,7 +145,7 @@ theorem selectPackageDeclarations (other : ApplicationPackageMain.Calls) {source
   have textEq : file.prefixBytes = textOf sources := packedText valid
   have positive : h.position ≠ 0 := headerPresent (file := file) (schema := info.stateSchema) (globals := .empty) (bits := {})
     (library := info) (arguments := packageArguments other sources specification.exports info) (s := Cursor.state s) accepted
-  have validated := (Bool.and_eq_true_iff.mp complete).1
+  have validated := (PackageBindings.completeMetadata_valid complete)
   have spec := readSpecification_exec reader (sources.prefix .packageSpecification) {units := sources.units}
   rw [specified] at spec
   have domain := headerDomain other valid spec framed typed complete
@@ -153,7 +154,7 @@ theorem selectPackageDeclarations (other : ApplicationPackageMain.Calls) {source
     (RuntimeArraySeed.specification_seed spec).arrays
   have starts := headerStart other sources specification.exports info positive
   have origins := headerOrigins other sources specification.exports info complete
-  have full : info.completed = info.routines.length := (of_decide_eq_true (Bool.and_eq_true_iff.mp complete).2).2
+  have full : info.completed = info.routines.length := PackageBindings.completeMetadata_count complete
   obtain ⟨option, final, rows, checks, selected⟩ := selectHeader (file := file) (schema := info.stateSchema) (globals := .empty)
     (bits := {}) (library := info) (s := s) valid (textEq ▸ textOf_valid valid) (info.stateSchema_valid typed validated)
     (packageArguments other sources specification.exports info) seed.1 prefixReady.valid

@@ -40,6 +40,7 @@ theorem invocation_locals {file : OriginalFile} {length reader cells base global
       discharged (initializerChecks ctx first rows) = true ∧
       (∀ d ∈ rows, d.PackageShape env.functions) ∧
       (∀ cell ∈ packageInitializerReads env.functions rows, cell ∈ h.signature.info.effectCells locals.reads) ∧
+      locals.frame.directCallees = packageInitializerCallees h.frame.directCallees rows ∧
       ∀ captured values, info.stateSchema.Fits captured →
         ArgumentsFit (h.item.signature h.signature.info).inputTypes values →
         let seeded := invocationFrame captured inputs values (seeds.map ConstantSeed.initializer)
@@ -68,17 +69,18 @@ theorem invocation_locals {file : OriginalFile} {length reader cells base global
   have modes := readSignature_formal_modes file.prefixBytes globals info true history.declared
   have interfaces := history.interfaces.of_declarations tables.declared tables.routineDeclarations
   have header := packageHeader_frame size history.framed history.typed
-  obtain ⟨known, stored, _⟩ := header_tables (file := file) (globals := globals) prior noLocals room ⟨h.frame, [], false⟩
+  obtain ⟨known, stored, _⟩ := header_tables (file := file) (globals := globals) prior noLocals room {frame := h.frame, reads := []}
   rw [← schema] at known
   have capacity := (readSignature_completion_typed size globals history.framed info history.typed).2.2.2.2.1
-  obtain ⟨rows, final, sourceRows, _, formed, checked, localState, dischargedRows, shapes, reads, invoke⟩ :=
+  obtain ⟨rows, final, sourceRows, _, formed, checked, localState, dischargedRows, shapes, reads, callees, invoke⟩ :=
     PackageSeed.invocation cells specified specOrder specEmpty specValid specFrame valid length
       (states ▸ history.initial) history.tables (states ▸ history.origin) window history.separated order.bounded written present
-      header.typed (cursor ▸ Nat.le_trans started (Nat.le_of_lt order.progress)) header.cursor rfl rfl
+      header.typed (cursor ▸ Nat.le_trans started (Nat.le_of_lt order.progress)) header.cursor rfl
+      (by cases held : h.inAction <;> simp [PackageHeader.catalog])
       (schema ▸ prior.valid) stored capacity known (schema ▸ schemaValid) (interfaces.routine_inputs modes member)
       (c := ordinaryCalls file length reader cells base) rfl parsed
   obtain ⟨fields, _, _, _⟩ := local_fields size history started signed present parsed
-  refine ⟨rows, final, sourceRows, formed, checked, dischargedRows, shapes, reads, ?_⟩
+  refine ⟨rows, final, sourceRows, formed, checked, dischargedRows, shapes, reads, callees, ?_⟩
   intro captured values fits args
   obtain ⟨seeded, _, stores, executed, fitted, trace⟩ :=
     invoke captured values (schema ▸ fits) ((routineInputs_interface modes member) ▸ args)

@@ -1,0 +1,604 @@
+{
+  "host": "linux-x86_64",
+  "native_candidate": "245c444ac1324d1faa774382168f13f96cad4ee9",
+  "policy": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60"
+  ],
+  "namespace": "focused/97769bfda44bef44",
+  "units": [
+    {
+      "run": "20261211T050317-a6551a0c572d",
+      "selector": "silver_package_bindings",
+      "flow": 36,
+      "proof": 144,
+      "entities": 19,
+      "reports_sha256": {
+        "silver_package_bindings.spark": "e849475d95ca8c0010104e1419565ae9f0056e9bae9f09b06b8454b4af48f73c",
+        "gnatprove.out": "733edf6d0403058ca9e478778d2704bcff80db6ea3832ed8743ab33d877760f7",
+        "gnatprove.sarif": "dc511aa080b0a203ec5120b65c31106d09e6cc4e69b92b1ab9014e9aa1f132a0"
+      }
+    },
+    {
+      "run": "20261211T050447-7d6245af72f9",
+      "selector": "silver_scalar_expressions",
+      "flow": 43,
+      "proof": 189,
+      "entities": 23,
+      "reports_sha256": {
+        "silver_scalar_expressions.spark": "a7702a3a7b6efe73461d287192d1d8c886131b6ee5e89be727cf22b72ab5f281",
+        "gnatprove.out": "aa86411bccb219fc4acef1ec7a3523e20771a78921e86167d648f23f1ca809c5",
+        "gnatprove.sarif": "a89956684bfc7a4f75bbbd04bbe8fa48521505ed004087a96fa3971dfe1b2a45"
+      }
+    },
+    {
+      "run": "20261211T063420-74322abaa299",
+      "selector": "silver_application_report_metadata",
+      "flow": 52,
+      "proof": 107,
+      "entities": 27,
+      "reports_sha256": {
+        "silver_application_report_metadata.spark": "482b90202a181289aadcc282ddf36353db5c30a9151fe1389eccd33c14beb59d",
+        "gnatprove.out": "945450c763527e7b3b50de8443b1b7f1cf01d2ee3f30b94f9f4e719c9b0b8751",
+        "gnatprove.sarif": "dd28666d334a754c80e0509c9dc0e7d6951a9e3f217a34c425e1c760990352ac"
+      }
+    },
+    {
+      "run": "20261213T010019-4806ad2c0a3d",
+      "selector": "silver_protected_report_evidence",
+      "flow": 56,
+      "proof": 186,
+      "entities": 28,
+      "reports_sha256": {
+        "silver_protected_report_evidence.spark": "720cce0b973d49d2da9fc766e393a506ab73e0e85630bd83c202b4723a7a0451",
+        "gnatprove.out": "43df3c1b77aa0382d9167b9f6ff2df4f59df64ec9b0a8fd787ff47e99ea0b3db",
+        "gnatprove.sarif": "cccaeca5dc7b80ebe96398b6ca29131761fa1cd01cbfe8123a07a9b28160ed75"
+      }
+    },
+    {
+      "run": "20261213T001404-8274ce81ab18",
+      "selector": "silver",
+      "flow": 44,
+      "proof": 230,
+      "entities": 15,
+      "reports_sha256": {
+        "silver.spark": "e223850d2ef893721c92815571549bc255cf2273c62dfe7534828ca5e712a93a",
+        "gnatprove.out": "cc8ff5b3d20d2d1e627f77457d2e30bd9852f88bc50ac710b94e80ed736f8d4d",
+        "gnatprove.sarif": "19f8b5b7e1c5700a02bda5be313d65ab6f8139c9c465b073d6e3a4aeed7404ef"
+      }
+    },
+    {
+      "run": "20261213T011242-390fb0063a6c",
+      "selector": "silver_library_reports",
+      "flow": 429,
+      "proof": 3999,
+      "entities": 317,
+      "overloads": {
+        "Silver_Library_Reports.Audit_Of": 2,
+        "Silver_Library_Reports.Source_Name_Valid": 3
+      },
+      "reports_sha256": {
+        "silver_library_reports.spark": "a421db73b361040295c527398d4eacb31f0a0ed99983d3d50fcfaa509c9f7c6f",
+        "gnatprove.out": "341b86db980ffddf3558badc94177c268f78353156ba4352f05340f36faa2cb9",
+        "gnatprove.sarif": "edaddc5b4c7027e1f1e94c544c9919d2b727e92e4936051018d1a10b15da44e3"
+      }
+    }
+  ],
+  "output_profile": [
+    {
+      "run": "20261212T230320-98a71774fa66",
+      "selector": "--limit-subp=silver_output_profile.ads:154",
+      "flow": 2,
+      "proof": 1,
+      "subprogram": "Silver_Output_Profile.Accepts_Application"
+    },
+    {
+      "run": "20261211T051932-50f692fa1dac",
+      "selector": "--limit-subp=silver_output_profile.adb:2855",
+      "flow": 2,
+      "proof": 4,
+      "subprogram": "Silver_Output_Profile.Add_Binding"
+    },
+    {
+      "run": "20261212T221143-90d5a46ec4ac",
+      "selector": "--limit-subp=silver_output_profile.ads:135",
+      "flow": 2,
+      "proof": 7,
+      "subprogram": "Silver_Output_Profile.Analyze"
+    },
+    {
+      "run": "20261211T111251-df2feb9e839b",
+      "selector": "--limit-subp=silver_output_profile.adb:11573",
+      "flow": 5,
+      "proof": 27,
+      "subprogram": "Silver_Output_Profile.Analyze_Application"
+    },
+    {
+      "run": "20261212T230151-3735ae2d6665",
+      "selector": "--limit-subp=silver_output_profile.ads:132",
+      "flow": 2,
+      "proof": 0,
+      "subprogram": "Silver_Output_Profile.Analyze_Model"
+    },
+    {
+      "run": "20261212T225452-16f0490d28b3",
+      "selector": "--limit-subp=silver_output_profile.adb:8897",
+      "flow": 2,
+      "proof": 9,
+      "subprogram": "Silver_Output_Profile.Append_Array_Parameter"
+    },
+    {
+      "run": "20261211T100654-f940653e2a2c",
+      "selector": "--limit-subp=silver_output_profile.adb:10745",
+      "flow": 11,
+      "proof": 45,
+      "subprogram": "Silver_Output_Profile.Application_Basic"
+    },
+    {
+      "run": "20261211T114459-c093aaa06484",
+      "selector": "--limit-subp=silver_output_profile.adb:10820",
+      "flow": 11,
+      "proof": 145,
+      "subprogram": "Silver_Output_Profile.Application_Statement"
+    },
+    {
+      "run": "20261211T085710-31437a8cdc78",
+      "selector": "--limit-subp=silver_output_profile.adb:4117",
+      "flow": 2,
+      "proof": 65,
+      "subprogram": "Silver_Output_Profile.Array_Declaration_At"
+    },
+    {
+      "run": "20261212T223038-1b5e85b91b3f",
+      "selector": "--limit-subp=silver_output_profile.adb:3676",
+      "flow": 2,
+      "proof": 61,
+      "subprogram": "Silver_Output_Profile.Array_Declaration_Model"
+    },
+    {
+      "run": "20261211T055313-f37e8212e008",
+      "selector": "--limit-subp=silver_output_profile.adb:3781",
+      "flow": 2,
+      "proof": 64,
+      "subprogram": "Silver_Output_Profile.Array_Values_At"
+    },
+    {
+      "run": "20261211T054157-ac97adf87360",
+      "selector": "--limit-subp=silver_output_profile.adb:3566",
+      "flow": 2,
+      "proof": 19,
+      "subprogram": "Silver_Output_Profile.Array_Values_Model"
+    },
+    {
+      "run": "20261211T050711-8a189b9ba3ed",
+      "selector": "--limit-subp=silver_output_profile.adb:1229",
+      "flow": 2,
+      "proof": 1,
+      "subprogram": "Silver_Output_Profile.Binding_Read"
+    },
+    {
+      "run": "20261211T075115-f030f2c3624e",
+      "selector": "--limit-subp=silver_output_profile.adb:3964",
+      "flow": 2,
+      "proof": 75,
+      "subprogram": "Silver_Output_Profile.Boolean_Array_Values_At"
+    },
+    {
+      "run": "20261211T054544-e2878ad466f5",
+      "selector": "--limit-subp=silver_output_profile.adb:3621",
+      "flow": 2,
+      "proof": 17,
+      "subprogram": "Silver_Output_Profile.Boolean_Array_Values_Model"
+    },
+    {
+      "run": "20261211T052804-3a67ef36d785",
+      "selector": "--limit-subp=silver_output_profile.adb:4158",
+      "flow": 4,
+      "proof": 39,
+      "subprogram": "Silver_Output_Profile.Boolean_Declaration_At"
+    },
+    {
+      "run": "20261211T085437-18db1b6b7308",
+      "selector": "--limit-subp=silver_output_profile.adb:3553",
+      "flow": 3,
+      "proof": 9,
+      "subprogram": "Silver_Output_Profile.Boolean_Initializer"
+    },
+    {
+      "run": "20261211T085013-92c336b3da30",
+      "selector": "--limit-subp=silver_output_profile.adb:3543",
+      "flow": 2,
+      "proof": 7,
+      "subprogram": "Silver_Output_Profile.Boolean_Initializer_Model"
+    },
+    {
+      "run": "20261212T222019-48e47c8d77d2",
+      "selector": "--limit-subp=silver_output_profile.adb:1151",
+      "flow": 3,
+      "proof": 9,
+      "subprogram": "Silver_Output_Profile.Call_Function_Head"
+    },
+    {
+      "run": "20261211T050919-f930db0a9155",
+      "selector": "--limit-subp=silver_output_profile.adb:7558",
+      "flow": 2,
+      "proof": 5,
+      "subprogram": "Silver_Output_Profile.Call_Value"
+    },
+    {
+      "run": "20261212T223831-08643940f68f",
+      "selector": "--limit-subp=silver_output_profile.adb:10555",
+      "flow": 2,
+      "proof": 7,
+      "subprogram": "Silver_Output_Profile.Component_Literal"
+    },
+    {
+      "run": "20261212T223649-d73b8267a1c9",
+      "selector": "--limit-subp=silver_output_profile.adb:8629",
+      "flow": 2,
+      "proof": 9,
+      "subprogram": "Silver_Output_Profile.Hidden_Outer"
+    },
+    {
+      "run": "20261211T102814-c3563ebef3dc",
+      "selector": "--limit-subp=silver_output_profile.adb:11410",
+      "flow": 2,
+      "proof": 7,
+      "subprogram": "Silver_Output_Profile.Imported_Frame"
+    },
+    {
+      "run": "20261211T051828-8ac14ac1a4d9",
+      "selector": "--limit-subp=silver_output_profile.adb:5135",
+      "flow": 1,
+      "proof": 8,
+      "subprogram": "Silver_Output_Profile.Lemma_Body_Equality"
+    },
+    {
+      "run": "20261211T073546-24130ef13d26",
+      "selector": "--limit-subp=silver_output_profile.adb:3902",
+      "flow": 1,
+      "proof": 25,
+      "subprogram": "Silver_Output_Profile.Lemma_Boolean_Array_Values_Step"
+    },
+    {
+      "run": "20261211T051624-7784d2eb734b",
+      "selector": "--limit-subp=silver_output_profile.adb:5067",
+      "flow": 1,
+      "proof": 69,
+      "subprogram": "Silver_Output_Profile.Lemma_Condition_Equality"
+    },
+    {
+      "run": "20261211T051350-619e36d4e332",
+      "selector": "--limit-subp=silver_output_profile.adb:3433",
+      "flow": 1,
+      "proof": 1,
+      "subprogram": "Silver_Output_Profile.Lemma_Parser_State_Equality"
+    },
+    {
+      "run": "20261211T051439-f8b1c7883d39",
+      "selector": "--limit-subp=silver_output_profile.adb:3444",
+      "flow": 1,
+      "proof": 39,
+      "subprogram": "Silver_Output_Profile.Lemma_Parser_State_Same"
+    },
+    {
+      "run": "20261212T221542-6194b27b8b97",
+      "selector": "--limit-subp=silver_output_profile.adb:995",
+      "flow": 2,
+      "proof": 12,
+      "subprogram": "Silver_Output_Profile.Local_Catalog"
+    },
+    {
+      "run": "20261212T221418-c0d5f402a0b9",
+      "selector": "--limit-subp=silver_output_profile.adb:989",
+      "flow": 2,
+      "proof": 0,
+      "subprogram": "Silver_Output_Profile.Main_Catalog"
+    },
+    {
+      "run": "20261211T192859-429977a4859e",
+      "selector": "--limit-subp=silver_output_profile.adb:11356",
+      "flow": 7,
+      "proof": 31,
+      "subprogram": "Silver_Output_Profile.Package_Body_At"
+    },
+    {
+      "run": "20261212T221637-87550e3668aa",
+      "selector": "--limit-subp=silver_output_profile.adb:1010",
+      "flow": 2,
+      "proof": 5,
+      "subprogram": "Silver_Output_Profile.Package_Catalog"
+    },
+    {
+      "run": "20261211T191114-96616bed6272",
+      "selector": "--limit-subp=silver_output_profile.adb:11112",
+      "flow": 15,
+      "proof": 46,
+      "subprogram": "Silver_Output_Profile.Package_Completion_At"
+    },
+    {
+      "run": "20261211T105410-5f79af15fdda",
+      "selector": "--limit-subp=silver_output_profile.adb:11458",
+      "flow": 6,
+      "proof": 50,
+      "subprogram": "Silver_Output_Profile.Package_Main_At"
+    },
+    {
+      "run": "20261212T222123-88b5a1e03b61",
+      "selector": "--limit-subp=silver_output_profile.adb:9900",
+      "flow": 2,
+      "proof": 5,
+      "subprogram": "Silver_Output_Profile.Package_Name_Fresh"
+    },
+    {
+      "run": "20261211T101119-08a592b5e920",
+      "selector": "--limit-subp=silver_output_profile.adb:10187",
+      "flow": 8,
+      "proof": 27,
+      "subprogram": "Silver_Output_Profile.Package_Object_At"
+    },
+    {
+      "run": "20261211T111556-578b23a1c055",
+      "selector": "--limit-subp=silver_output_profile.adb:10357",
+      "flow": 14,
+      "proof": 67,
+      "subprogram": "Silver_Output_Profile.Package_Signature_At"
+    },
+    {
+      "run": "20261211T113247-cd6b086a895f",
+      "selector": "--limit-subp=silver_output_profile.adb:10641",
+      "flow": 9,
+      "proof": 38,
+      "subprogram": "Silver_Output_Profile.Package_Spec_At"
+    },
+    {
+      "run": "20261211T095904-de657907a504",
+      "selector": "--limit-subp=silver_output_profile.adb:7963",
+      "flow": 4,
+      "proof": 59,
+      "subprogram": "Silver_Output_Profile.Procedure_Call"
+    },
+    {
+      "run": "20261211T192432-d30c4b4df917",
+      "selector": "--limit-subp=silver_output_profile.adb:11299",
+      "flow": 6,
+      "proof": 27,
+      "subprogram": "Silver_Output_Profile.Protected_Body_At"
+    },
+    {
+      "run": "20261212T221843-ab4759fef6c4",
+      "selector": "--limit-subp=silver_output_profile.adb:1105",
+      "flow": 5,
+      "proof": 11,
+      "subprogram": "Silver_Output_Profile.Protected_Operation_At"
+    },
+    {
+      "run": "20261212T224018-1c5af93bdb65",
+      "selector": "--limit-subp=silver_output_profile.adb:10573",
+      "flow": 7,
+      "proof": 35,
+      "subprogram": "Silver_Output_Profile.Protected_Spec_At"
+    },
+    {
+      "run": "20261211T050808-3dd76b107b0c",
+      "selector": "--limit-subp=silver_output_profile.adb:3271",
+      "flow": 2,
+      "proof": 3,
+      "subprogram": "Silver_Output_Profile.Put_Array_Value"
+    },
+    {
+      "run": "20261212T225742-e0d5951084aa",
+      "selector": "--limit-subp=silver_output_profile.adb:1383",
+      "flow": 2,
+      "proof": 27,
+      "subprogram": "Silver_Output_Profile.Read_Atom"
+    },
+    {
+      "run": "20261212T230005-565332961a3b",
+      "selector": "--limit-subp=silver_output_profile.adb:5432",
+      "flow": 4,
+      "proof": 19,
+      "subprogram": "Silver_Output_Profile.Read_Boolean_Leaf"
+    },
+    {
+      "run": "20261211T100414-cc51656670c3",
+      "selector": "--limit-subp=silver_output_profile.adb:1269",
+      "flow": 3,
+      "proof": 29,
+      "subprogram": "Silver_Output_Profile.Read_User_Call"
+    },
+    {
+      "run": "20261212T221727-6afa65976fea",
+      "selector": "--limit-subp=silver_output_profile.adb:1059",
+      "flow": 4,
+      "proof": 13,
+      "subprogram": "Silver_Output_Profile.Resolve_Function"
+    },
+    {
+      "run": "20261211T114300-8574f1f370ee",
+      "selector": "--limit-subp=silver_output_profile.adb:7810",
+      "flow": 5,
+      "proof": 16,
+      "subprogram": "Silver_Output_Profile.Resolve_Procedure"
+    },
+    {
+      "run": "20261211T102948-a2dca88066e8",
+      "selector": "--limit-subp=silver_output_profile.adb:11062",
+      "flow": 4,
+      "proof": 18,
+      "subprogram": "Silver_Output_Profile.Routine_Frame"
+    },
+    {
+      "run": "20261212T225552-87133798e871",
+      "selector": "--limit-subp=silver_output_profile.adb:5121",
+      "flow": 2,
+      "proof": 1,
+      "subprogram": "Silver_Output_Profile.Same_Body"
+    },
+    {
+      "run": "20261212T225653-0fa72833f8dd",
+      "selector": "--limit-subp=silver_output_profile.adb:5132",
+      "flow": 2,
+      "proof": 1,
+      "subprogram": "Silver_Output_Profile.Same_Condition"
+    },
+    {
+      "run": "20261211T051252-a803b22ccb32",
+      "selector": "--limit-subp=silver_output_profile.adb:3390",
+      "flow": 2,
+      "proof": 1,
+      "subprogram": "Silver_Output_Profile.Same_Parser_State"
+    },
+    {
+      "run": "20261211T051144-e6d85e7271b7",
+      "selector": "--limit-subp=silver_output_profile.adb:5042",
+      "flow": 2,
+      "proof": 1,
+      "subprogram": "Silver_Output_Profile.Same_Read_Effect"
+    },
+    {
+      "run": "20261211T052049-b0ed21dc6cf0",
+      "selector": "--limit-subp=silver_output_profile.adb:3121",
+      "flow": 2,
+      "proof": 23,
+      "subprogram": "Silver_Output_Profile.Scalar_Declaration_At"
+    },
+    {
+      "run": "20261212T222230-4548ca42bb95",
+      "selector": "--limit-subp=silver_output_profile.adb:10547",
+      "flow": 2,
+      "proof": 0,
+      "subprogram": "Silver_Output_Profile.State_Declaration"
+    },
+    {
+      "run": "20261213T010658-b3a0a66b2b8b",
+      "selector": "--limit-subp=silver_output_profile.adb:9972",
+      "flow": 5,
+      "proof": 17,
+      "subprogram": "Silver_Output_Profile.Static_Boolean_At"
+    },
+    {
+      "run": "20261213T005622-14de3660133a",
+      "selector": "--limit-subp=silver_output_profile.adb:9963",
+      "flow": 2,
+      "proof": 3,
+      "subprogram": "Silver_Output_Profile.Static_Boolean_Atom_After"
+    },
+    {
+      "run": "20261213T010212-c8a595d60cf2",
+      "selector": "--limit-subp=silver_output_profile.adb:10016",
+      "flow": 2,
+      "proof": 9,
+      "subprogram": "Silver_Output_Profile.Static_Boolean_Factor"
+    },
+    {
+      "run": "20261213T005815-1a0bec659096",
+      "selector": "--limit-subp=silver_output_profile.adb:9981",
+      "flow": 3,
+      "proof": 21,
+      "subprogram": "Silver_Output_Profile.Static_Boolean_Primary"
+    },
+    {
+      "run": "20261213T010341-a242d53beffc",
+      "selector": "--limit-subp=silver_output_profile.adb:10032",
+      "flow": 6,
+      "proof": 14,
+      "subprogram": "Silver_Output_Profile.Static_Boolean_Relation"
+    }
+  ],
+  "library_selections_included_in_unit": [
+    {
+      "run": "20261213T010709-1f56838d67fb",
+      "selector": "--limit-subp=silver_library_reports.adb:5692",
+      "flow": 1,
+      "proof": 27,
+      "subprogram": "Silver_Library_Reports.Mixed_Assumption_Sets"
+    },
+    {
+      "run": "20261213T011041-f0657a3ddc2d",
+      "selector": "--limit-subp=silver_library_reports.adb:2589",
+      "flow": 2,
+      "proof": 20,
+      "subprogram": "Silver_Library_Reports.Assumption_Sets_OK"
+    }
+  ],
+  "library_report_diagnostics": {
+    "run": "20261213T011242-390fb0063a6c",
+    "sha256": {
+      "silver_library_reports.spark": "a421db73b361040295c527398d4eacb31f0a0ed99983d3d50fcfaa509c9f7c6f",
+      "gnatprove.sarif": "edaddc5b4c7027e1f1e94c544c9919d2b727e92e4936051018d1a10b15da44e3"
+    },
+    "exact_matches": 782,
+    "classes": [
+      [
+        "contracts-recursive",
+        "warning",
+        "silver_library_reports.adb",
+        "function contract might not be available on recursive calls [contracts-recursive]",
+        13
+      ],
+      [
+        "contracts-recursive",
+        "warning",
+        "silver_library_reports.adb",
+        "implicit function contract might not be available on recursive calls [contracts-recursive]",
+        2
+      ],
+      [
+        "contracts-recursive",
+        "warning",
+        "silver_report_observations.ads",
+        "function contract might not be available on recursive calls [contracts-recursive]",
+        2
+      ],
+      [
+        "error",
+        "info",
+        "silver_library_reports.adb",
+        "cannot unroll loop (too many loop iterations) [info-unrolling-inlining]",
+        2
+      ],
+      [
+        "error",
+        "warning",
+        "a-nbnbin.ads",
+        "function Is_Valid is assumed to return True",
+        722
+      ],
+      [
+        "numeric-variant",
+        "warning",
+        "silver_library_reports.adb",
+        "expression function body of subprograms with a numeric variant might not be available on recursive calls [numeric-variant]",
+        24
+      ],
+      [
+        "numeric-variant",
+        "warning",
+        "silver_report_observations.ads",
+        "expression function body of subprograms with a numeric variant might not be available on recursive calls [numeric-variant]",
+        2
+      ],
+      [
+        "numeric-variant",
+        "warning",
+        "silver_report_projection_observations.ads",
+        "expression function body of subprograms with a numeric variant might not be available on recursive calls [numeric-variant]",
+        3
+      ],
+      [
+        "operator-reassociation",
+        "warning",
+        "silver_library_reports.adb",
+        "possible reassociation due to missing parentheses [operator-reassociation]",
+        12
+      ]
+    ]
+  }
+}

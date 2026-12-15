@@ -17,7 +17,8 @@ structure ClosedDeclarationFrame (header state : ParserState) (facts : Facts) : 
     position := state.position
     scalarNames := state.scalarNames
     booleanNames := state.booleanNames
-    directUses := header.directUses.withValidityQuery state.directUses.validity}
+    directUses := header.directUses.withValidityQuery state.directUses.validity
+    directCallees := state.directCallees}
   ranges : ScalarExpression.ranges (ScalarExpression.bodyEnvironment state.scalarNames) = facts.body
 
 theorem ClosedHeaderAt.emptyObjects {text outer arguments proc state}
@@ -48,28 +49,31 @@ theorem closedReadKind {file arguments state before ctx s readers selected}
 
 private theorem ClosedDeclarationFrame.declaredFields {header state facts}
     (base : ClosedDeclarationFrame header state facts) (position : Nat)
-    (scalars : ScalarExpression.Environment) (bits : BooleanBindings.Environment) (query : Bool) :
+    (scalars : ScalarExpression.Environment) (bits : BooleanBindings.Environment) (effect : DeclarationEffects) :
     {state with
       position := position
       scalarNames := scalars
       booleanNames := bits
-      directUses := state.directUses.withValidityQuery query} =
+      directUses := state.directUses.withValidityQuery effect.queriesValidity
+      directCallees := DeclarationEffects.accumulate state.directCallees effect} =
     {header with
       position := position
       scalarNames := scalars
       booleanNames := bits
-      directUses := header.directUses.withValidityQuery (state.directUses.withValidityQuery query).validity} := by
-  have accumulated : (header.directUses.withValidityQuery state.directUses.validity).withValidityQuery query =
-      header.directUses.withValidityQuery (state.directUses.withValidityQuery query).validity := by
-    change {header.directUses with validity := (header.directUses.validity || state.directUses.validity) || query} =
-      {header.directUses with validity := header.directUses.validity || (state.directUses.validity || query)}
+      directUses := header.directUses.withValidityQuery (state.directUses.withValidityQuery effect.queriesValidity).validity
+      directCallees := DeclarationEffects.accumulate state.directCallees effect} := by
+  have accumulated : (header.directUses.withValidityQuery state.directUses.validity).withValidityQuery effect.queriesValidity =
+      header.directUses.withValidityQuery (state.directUses.withValidityQuery effect.queriesValidity).validity := by
+    change {header.directUses with validity := (header.directUses.validity || state.directUses.validity) || effect.queriesValidity} =
+      {header.directUses with validity := header.directUses.validity || (state.directUses.validity || effect.queriesValidity)}
     rw [Bool.or_assoc]
   rw [← accumulated]
   exact congrArg (fun q : ParserState => {q with
     position := position
     scalarNames := scalars
     booleanNames := bits
-    directUses := q.directUses.withValidityQuery query}) base.fields
+    directUses := q.directUses.withValidityQuery effect.queriesValidity
+    directCallees := DeclarationEffects.accumulate q.directCallees effect}) base.fields
 
 private theorem ClosedDeclarationFrame.step {header file arguments state before ctx s readers selected}
     (base : ClosedDeclarationFrame header state before)
@@ -79,7 +83,7 @@ private theorem ClosedDeclarationFrame.step {header file arguments state before 
   rcases closedReadKind read with ⟨r, chosen⟩ | ⟨r, chosen⟩ <;> rw [chosen]
   · constructor
     · exact base.declaredFields r.following (state.scalarNames ++ [r.head.binding (s.caller ctx before) r.value])
-        state.booleanNames (ReadEffects.queries (.integer r.value.original.value.term) r.value.original.value.entries)
+        state.booleanNames (DeclarationEffects.ofSource (.integer r.value.original.value.term) r.value.original.value.entries)
     · change ScalarExpression.ranges (ScalarExpression.bodyEnvironment
           (state.scalarNames ++ [r.head.binding (s.caller ctx before) r.value])) =
         put before.body (state.scalarNames.length + 1)
@@ -91,7 +95,7 @@ private theorem ClosedDeclarationFrame.step {header file arguments state before 
       rfl
   · constructor
     · exact base.declaredFields r.following state.scalarNames (r.nextState file state).booleanNames
-        (NativeBoolean.queries (some r.value))
+        (NativeBoolean.effects (some r.value))
     · exact base.ranges
 
 theorem StoredObjectsAt.closedFrame {header file arguments ctx s readers state before result}

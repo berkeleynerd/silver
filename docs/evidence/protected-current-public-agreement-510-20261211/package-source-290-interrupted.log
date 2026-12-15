@@ -1,0 +1,25 @@
+Lean phase build started at 2026-12-12T08:14:44.994872+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-initial-values-check-509/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=16384 build +Silver.ApplicationPackageSourceActual +Silver.AxiomAudit
+✔ [1720/1726] Built Silver.ProtectedCompletionSource (1.2s)
+✔ [1721/1726] Built Silver.ApplicationAdmissionChargeSourceCandidate (4.7s)
+✔ [1722/1753] Built Silver.ApplicationAdmissionChargeSourceChecks (24s)
+✔ [1762/1774] Built Silver.NamedSourceBridge (13s)
+✔ [1763/1774] Built Silver.ApplicationPackageNamesSourceRequirements (851ms)
+✔ [1764/1774] Built Silver.ProtectedCompletionOutputTokens (44s)
+✔ [1765/1774] Built Silver.NamesSourceChecks (72s)
+✔ [1766/1774] Built Silver.ApplicationPackageSpellingSourceChecks (102s)
+✔ [1767/1776] Built Silver.ApplicationPackageNamesSourceCandidate (81s)
+✔ [1768/1776] Built Silver.NamesSourceBridge (1.2s)
+✔ [1769/1776] Built Silver.ProtectedCompletionCandidate (96s)
+✔ [1771/1779] Built Silver.ProtectedCompletionActual (28s)
+✔ [1773/1781] Built Silver.ApplicationPackageCurrentBodiesSource (1.5s)
+✔ [1776/1787] Built Silver.ApplicationPackageBodiesSourceChecks (1.4s)
+✔ [1782/1787] Built Silver.ProtectedOperationHeaderTokens (81s)
+✔ [1783/1803] Built Silver.ApplicationPackageNamesSourceChecks (187s)
+✔ [1811/1820] Built Silver.ProtectedOperationTokenWitnesses (30s)
+✔ [1814/1823] Built Silver.ProtectedOperationCandidate (2.4s)
+✔ [1816/1834] Built Silver.ProtectedOperationSourceChecks (52s)
+✔ [1829/1834] Built Silver.PredicateFunctionCallGhostSource (1.2s)
+✔ [1830/1835] Built Silver.PredicateFunctionCallSource (1.2s)
+
+Lean phase build interrupted after 510.209s: KeyboardInterrupt

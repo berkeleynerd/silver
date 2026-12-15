@@ -8,12 +8,6 @@ namespace Silver.ScalarFunctions.Initializers.MainPhysical.Application.CurrentTo
 open Predicate Occurrence.Mixed ExpressionFunctions
 open Silver.ApplicationPackageOriginal.OriginalTools (Tools Pipeline BoundedFragment)
 
-/-- The original package, local routine and Main scans determine their
-blocks at every reached cursor, including the masks carried by each scan. -/
-theorem readings_agree (context : Context) : ReadingsAgree context :=
-  readings_agree_of_bodies context (fun _ _ => PackageNative.body_agreement _)
-    (fun _ _ => Ordinary.localBodyAgreement _) (fun _ _ => mainBlockAgreement _)
-
 theorem model_tool_contract (context : Context) : ToolContract context (modelTools context) :=
   model_tool_contract_of_agreement context (readings_agree context)
 
@@ -54,10 +48,8 @@ theorem admitted_execution {context : Context} {sources : ApplicationUnits.Bundl
     ∃ reading : Reading context sources, ∃ artifact steps, Execution tools reading artifact steps := by
   obtain ⟨reading⟩ := context.reading admitted
   obtain ⟨artifact, steps, ran⟩ := automatic_pipeline contract reading
-  obtain ⟨discharged, terminates⟩ := reading.original.discharge
-  have agreement (original : Reading context sources) :=
-    Reading.observations_of_bodies (PackageNative.body_agreement _) (Ordinary.localBodyAgreement _)
-      (mainBlockAgreement _) reading original
+  obtain ⟨discharged, terminates⟩ := reading.discharge
+  have agreement (original : Reading context sources) := reading.observations original
   refine ⟨reading, artifact, steps, reading.fragment, discharged, terminates, ran,
     fun original => (agreement original).2.1, reading.original.invalid_observation, ?_⟩
   intro original

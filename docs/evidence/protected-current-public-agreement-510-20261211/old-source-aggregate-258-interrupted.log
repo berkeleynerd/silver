@@ -1,0 +1,533 @@
+Lean phase build started at 2026-12-12T02:38:00.798511+00:00
++ /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.tools/linux-x86_64/lean/bin/lake --rehash --reconfigure -K silverThreads=1 -K silverMemoryMb=16384 build +Silver.ApplicationPackageSourceActual +Silver.ScalarWorkerSourceChecks +Silver.ScalarInitializerPackedSourceExecution +Silver.AxiomAudit
+✔ [1701/1704] Built Silver.ApplicationAdmissionChargeSourceCandidate (5.0s)
+✖ [1702/1704] Building Silver.ApplicationAdmissionSourceChecks (205s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/Silver/ApplicationAdmissionSourceChecks.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ApplicationAdmissionSourceChecks.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ApplicationAdmissionSourceChecks.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ApplicationAdmissionSourceChecks.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ApplicationAdmissionSourceChecks.setup.json --json
+error: Silver/ApplicationAdmissionSourceChecks.lean:20:22: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide (SourceBridge.functionHeader "analyze_application" "is" Source.outputBodyTokens = some analyzeHeader) = true →
+    decide (SourceBridge.functionHeader "analyze_application" "is" Source.outputBodyTokens = some analyzeHeader) = true
+error: Silver/ApplicationAdmissionSourceChecks.lean:23:4: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide
+        (Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "analyze_application" Source.outputBodyTokens =
+          some
+            (List.flatMap Declaration.render
+                    [{ type := ApplicationNative.Ty.metadata, name := "info",
+                        initial := some ApplicationNative.Expr.emptyMetadata },
+                      { type := ApplicationNative.Ty.state, name := "exports" },
+                      { type := ApplicationNative.Ty.number, name := "remaining",
+                        initial := some ApplicationNative.Expr.maxConcatenations },
+                      { type := ApplicationNative.Ty.truth, name := "accepted" },
+                      { type := ApplicationNative.Ty.analysis, name := "result" }] ++
+                  ["begin"] ++
+                (["if"] ++ ApplicationNative.Expr.render (fun {ty} => functionNames) sourceRejected ++ ["then"] ++
+                        (["return"] ++
+                            ApplicationNative.Expr.render (fun {ty} => functionNames)
+                              ApplicationNative.Expr.invalidAnalysis ++
+                          [";"]) ++
+                      [] ++
+                    ["end", "if", ";"] ++
+                  (["for", "unit", "in", "units", ".", "unit_kind", "loop"] ++
+                        (["charge_unit", "("] ++
+                                      ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                        ((ApplicationNative.Expr.function Fn.normalized).app
+                                          (((ApplicationNative.Expr.function Fn.unitSource).app sourceBundle).app
+                                            (ApplicationNative.Expr.variable "unit"))) ++
+                                    [","] ++
+                                  ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                    (Location.variable "remaining").expression ++
+                                [","] ++
+                              ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                (Location.variable "accepted").expression ++
+                            [")", ";"] ++
+                          (["if"] ++
+                                      ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                        (ApplicationNative.Expr.variable "accepted").not ++
+                                    ["then"] ++
+                                  (["return"] ++
+                                      ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                        ApplicationNative.Expr.invalidAnalysis ++
+                                    [";"]) ++
+                                [] ++
+                              ["end", "if", ";"] ++
+                            [])) ++
+                      ["end", "loop", ";"] ++
+                    (ApplicationNative.Expr.render (fun {ty} => functionNames)
+                              (Location.field ApplicationNative.Field.infoUnits
+                                  (Location.variable "info")).expression ++
+                            [":="] ++
+                          ApplicationNative.Expr.render (fun {ty} => functionNames)
+                            (ApplicationNative.Expr.field ApplicationNative.Field.bundleUnits sourceBundle) ++
+                        [";"] ++
+                      (["package_spec_at", "("] ++
+                                    ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                      (unitPrefix ApplicationUnits.UnitKind.packageSpecification) ++
+                                  [","] ++
+                                ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                  (Location.variable "info").expression ++
+                              [","] ++
+                            ApplicationNative.Expr.render (fun {ty} => functionNames)
+                              (Location.variable "exports").expression ++
+                          [")", ";"] ++
+                        (["if"] ++ ApplicationNative.Expr.render (fun {ty} => functionNames) specificationRejected ++
+                                  ["then"] ++
+                                (["return"] ++
+                                    ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                      ApplicationNative.Expr.invalidAnalysis ++
+                                  [";"]) ++
+                              [] ++
+                            ["end", "if", ";"] ++
+                          (["package_body_at", "("] ++
+                                            ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                              (unitPrefix ApplicationUnits.UnitKind.packageBody) ++
+                                          [","] ++
+                                        ApplicationNative.Expr.render (fun {ty} => functionNames) exports ++
+                                      [","] ++
+                                    ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                      (Location.variable "info").expression ++
+                                  [","] ++
+                                ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                  (Location.variable "accepted").expression ++
+                              [")", ";"] ++
+                            (["if"] ++ ApplicationNative.Expr.render (fun {ty} => functionNames) bodyRejected ++
+                                      ["then"] ++
+                                    (["return"] ++
+                                        ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                          ApplicationNative.Expr.invalidAnalysis ++
+                                      [";"]) ++
+                                  [] ++
+                                ["end", "if", ";"] ++
+                              (ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                        (Location.variable "result").expression ++
+                                      [":="] ++
+                                    ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                      ((((ApplicationNative.Expr.function Fn.packageMain).app sourceBundle).app
+                                            exports).app
+                                        info) ++
+                                  [";"] ++
+                                (["if"] ++ ApplicationNative.Expr.render (fun {ty} => functionNames) resultRejected ++
+                                          ["then"] ++
+                                        (["return"] ++
+                                            ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                              ApplicationNative.Expr.invalidAnalysis ++
+                                          [";"]) ++
+                                      [] ++
+                                    ["end", "if", ";"] ++
+                                  (["return"] ++ ApplicationNative.Expr.render (fun {ty} => functionNames) result ++
+                                      [";"] ++
+                                    [])))))))))) ++
+              ["end", "analyze_application", ";"])) =
+      true →
+    decide
+        (Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "analyze_application" Source.outputBodyTokens =
+          some
+            (List.flatMap Declaration.render
+                    [{ type := ApplicationNative.Ty.metadata, name := "info",
+                        initial := some ApplicationNative.Expr.emptyMetadata },
+                      { type := ApplicationNative.Ty.state, name := "exports" },
+                      { type := ApplicationNative.Ty.number, name := "remaining",
+                        initial := some ApplicationNative.Expr.maxConcatenations },
+                      { type := ApplicationNative.Ty.truth, name := "accepted" },
+                      { type := ApplicationNative.Ty.analysis, name := "result" }] ++
+                  ["begin"] ++
+                (["if"] ++ ApplicationNative.Expr.render (fun {ty} => functionNames) sourceRejected ++ ["then"] ++
+                        (["return"] ++
+                            ApplicationNative.Expr.render (fun {ty} => functionNames)
+                              ApplicationNative.Expr.invalidAnalysis ++
+                          [";"]) ++
+                      [] ++
+                    ["end", "if", ";"] ++
+                  (["for", "unit", "in", "units", ".", "unit_kind", "loop"] ++
+                        (["charge_unit", "("] ++
+                                      ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                        ((ApplicationNative.Expr.function Fn.normalized).app
+                                          (((ApplicationNative.Expr.function Fn.unitSource).app sourceBundle).app
+                                            (ApplicationNative.Expr.variable "unit"))) ++
+                                    [","] ++
+                                  ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                    (Location.variable "remaining").expression ++
+                                [","] ++
+                              ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                (Location.variable "accepted").expression ++
+                            [")", ";"] ++
+                          (["if"] ++
+                                      ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                        (ApplicationNative.Expr.variable "accepted").not ++
+                                    ["then"] ++
+                                  (["return"] ++
+                                      ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                        ApplicationNative.Expr.invalidAnalysis ++
+                                    [";"]) ++
+                                [] ++
+                              ["end", "if", ";"] ++
+                            [])) ++
+                      ["end", "loop", ";"] ++
+                    (ApplicationNative.Expr.render (fun {ty} => functionNames)
+                              (Location.field ApplicationNative.Field.infoUnits
+                                  (Location.variable "info")).expression ++
+                            [":="] ++
+                          ApplicationNative.Expr.render (fun {ty} => functionNames)
+                            (ApplicationNative.Expr.field ApplicationNative.Field.bundleUnits sourceBundle) ++
+                        [";"] ++
+                      (["package_spec_at", "("] ++
+                                    ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                      (unitPrefix ApplicationUnits.UnitKind.packageSpecification) ++
+                                  [","] ++
+                                ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                  (Location.variable "info").expression ++
+                              [","] ++
+                            ApplicationNative.Expr.render (fun {ty} => functionNames)
+                              (Location.variable "exports").expression ++
+                          [")", ";"] ++
+                        (["if"] ++ ApplicationNative.Expr.render (fun {ty} => functionNames) specificationRejected ++
+                                  ["then"] ++
+                                (["return"] ++
+                                    ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                      ApplicationNative.Expr.invalidAnalysis ++
+                                  [";"]) ++
+                              [] ++
+                            ["end", "if", ";"] ++
+                          (["package_body_at", "("] ++
+                                            ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                              (unitPrefix ApplicationUnits.UnitKind.packageBody) ++
+                                          [","] ++
+                                        ApplicationNative.Expr.render (fun {ty} => functionNames) exports ++
+                                      [","] ++
+                                    ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                      (Location.variable "info").expression ++
+                                  [","] ++
+                                ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                  (Location.variable "accepted").expression ++
+                              [")", ";"] ++
+                            (["if"] ++ ApplicationNative.Expr.render (fun {ty} => functionNames) bodyRejected ++
+                                      ["then"] ++
+                                    (["return"] ++
+                                        ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                          ApplicationNative.Expr.invalidAnalysis ++
+                                      [";"]) ++
+                                  [] ++
+                                ["end", "if", ";"] ++
+                              (ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                        (Location.variable "result").expression ++
+                                      [":="] ++
+                                    ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                      ((((ApplicationNative.Expr.function Fn.packageMain).app sourceBundle).app
+                                            exports).app
+                                        info) ++
+                                  [";"] ++
+                                (["if"] ++ ApplicationNative.Expr.render (fun {ty} => functionNames) resultRejected ++
+                                          ["then"] ++
+                                        (["return"] ++
+                                            ApplicationNative.Expr.render (fun {ty} => functionNames)
+                                              ApplicationNative.Expr.invalidAnalysis ++
+                                          [";"]) ++
+                                      [] ++
+                                    ["end", "if", ";"] ++
+                                  (["return"] ++ ApplicationNative.Expr.render (fun {ty} => functionNames) result ++
+                                      [";"] ++
+                                    [])))))))))) ++
+              ["end", "analyze_application", ";"])) =
+      true
+✔ [1703/1707] Built Silver.ApplicationAdmissionChargeSourceChecks (25s)
+✔ [1766/1774] Built Silver.ApplicationPackageNamesSourceRequirements (1.0s)
+✔ [1767/1774] Built Silver.ApplicationPackageSpellingSourceChecks (95s)
+✔ [1769/1776] Built Silver.ApplicationPackageNamesSourceCandidate (78s)
+✔ [1770/1776] Built Silver.ApplicationPackageNamesSourceChecks (183s)
+✔ [1772/1779] Built Silver.ApplicationPackageFramesSource (823ms)
+✔ [1773/1779] Built Silver.ApplicationPackageFramesCandidate (38s)
+✔ [1775/1780] Built Silver.ApplicationPackageEffectsSource (887ms)
+✔ [1777/1781] Built Silver.ApplicationPackageEffectsCandidate (46s)
+✔ [1779/1783] Built Silver.ApplicationStateValidityCandidate (4.4s)
+✔ [1780/1783] Built Silver.ApplicationStateValidityTablesCandidate (2.6s)
+✔ [1781/1783] Built Silver.ApplicationStateValidityPrimitiveCandidate (136s)
+✖ [1782/1787] Building Silver.ApplicationPackageSupportSourceChecks (359s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/Silver/ApplicationPackageSupportSourceChecks.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ApplicationPackageSupportSourceChecks.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ApplicationPackageSupportSourceChecks.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ApplicationPackageSupportSourceChecks.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ApplicationPackageSupportSourceChecks.setup.json --json
+error: Silver/ApplicationPackageSupportSourceChecks.lean:34:144: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide
+        (Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "imported_frame" Source.outputBodyTokens =
+          Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "imported_frame"
+            ApplicationPackageFrames.Native.Source.candidateTokens) =
+      true →
+    decide
+        (Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "imported_frame" Source.outputBodyTokens =
+          Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction "imported_frame"
+            ApplicationPackageFrames.Native.Source.candidateTokens) =
+      true
+✔ [1783/1787] Built Silver.ProtectedOperationHeaderTokens (85s)
+✔ [1784/1787] Built Silver.ProtectedOperationTokenWitnesses (32s)
+✔ [1785/1792] Built Silver.ProtectedOperationCandidate (2.4s)
+✔ [1786/1803] Built Silver.ProtectedOperationSourceChecks (54s)
+✔ [1803/1805] Built Silver.ScalarFlowBindingSourceChecks (68s)
+✔ [1804/1810] Built Silver.ScalarExpressionSourceShape (2.0s)
+✔ [1809/1820] Built Silver.ScalarOutputReaderPolicySourceChecks (172s)
+✔ [1816/1820] Built Silver.ScalarCallFunctionInputSourceChecks (1042s)
+✔ [1818/1824] Built Silver.ScalarCallConditionNativeClassifierSourceChecks (109s)
+✔ [1820/1824] Built Silver.ScalarExpressionSourceChecks (184s)
+✔ [1822/1825] Built Silver.ScalarCallConditionNativeSourceChecks (422s)
+✔ [1824/1833] Built Silver.ScalarOutputTextContractsFragment (486s)
+✔ [1829/1834] Built Silver.PredicateFunctionCallGhostSource (1.3s)
+✔ [1830/1835] Built Silver.ScalarOutputTextSourceChecks (394s)
+✔ [1831/1837] Built Silver.PredicateFunctionCallSource (998ms)
+✔ [1832/1837] Built Silver.ScalarCallConditionNativeModelContractCandidate (242s)
+✔ [1833/1837] Built Silver.FunctionSourceParts.CallsArrayActual (198s)
+✔ [1834/1837] Built Silver.FunctionSourceParts.CallsIncludedBody (61s)
+✔ [1835/1839] Built Silver.PredicateSourceShape (594ms)
+✔ [1836/1839] Built Silver.PredicateNativeHelpersCandidate (2745s)
+✔ [1837/1841] Built Silver.ScalarFlowWrapperSourceParts (218s)
+✔ [1838/1841] Built Silver.ScalarFlowWrapperReviewedSource (458s)
+✔ [1839/1842] Built Silver.NativeTypeSpanSourceParts (149s)
+✔ [1840/1845] Built Silver.ComposeArrayDeclarationSource (1.0s)
+✔ [1842/1846] Built Silver.ProcedureContextOperationsCandidate (230s)
+✖ [1843/1847] Building Silver.ComposeContractSourceCandidate (3035s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/Silver/ComposeContractSourceCandidate.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ComposeContractSourceCandidate.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ComposeContractSourceCandidate.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ComposeContractSourceCandidate.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ComposeContractSourceCandidate.setup.json --json
+error: Silver/ComposeContractSourceCandidate.lean:140:136: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+✔ [1845/1848] Built Silver.PredicateAssociationWholeSourceParts.FunctionFormalModel (189s)
+✔ [1846/1849] Built Silver.PredicateAssociationWholeSourceParts.FunctionFormalAt (195s)
+✔ [1847/1850] Built Silver.PredicateAssociationWholeSourceParts.ProcedureFormalModel (195s)
+✔ [1848/1851] Built Silver.PredicateAssociationWholeSourceParts.ProcedureFormalAt (189s)
+✔ [1849/1853] Built Silver.PredicateAssociationWholeSourceParts.FunctionAssociation (190s)
+✔ [1850/1853] Built Silver.PredicateAssociationWholeSourceParts.ProcedureAssociation (184s)
+✔ [1851/1853] Built Silver.PredicateAssociationWholeSourceParts.Types (125s)
+✔ [1852/1856] Built Silver.PredicateAssociationWholeSourceCandidate (949ms)
+✔ [1856/1863] Built Silver.PredicateProcedureCallGhostSource (1.8s)
+✔ [1857/1863] Built Silver.PredicateProcedureCallSource (1.9s)
+✖ [1858/1867] Building Silver.PredicateProcedureCallWholeSourceParts.BodyEquality (391s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/Silver/PredicateProcedureCallWholeSourceParts/BodyEquality.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/PredicateProcedureCallWholeSourceParts/BodyEquality.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/PredicateProcedureCallWholeSourceParts/BodyEquality.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/PredicateProcedureCallWholeSourceParts/BodyEquality.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/PredicateProcedureCallWholeSourceParts/BodyEquality.setup.json --json
+error: Silver/PredicateProcedureCallWholeSourceParts/BodyEquality.lean:18:18: Tactic `decide` proved that the proposition
+  SourceBridge.expressionDeclaration "same_read_effect" Source.outputBodyTokens =
+    some (BodyEquality.readRendered, BodyEquality.sameBodyAspects)
+is false
+error: Silver/PredicateProcedureCallWholeSourceParts/BodyEquality.lean:21:18: (kernel) application type mismatch
+  id (Eq.refl true)
+argument has type
+  true = true
+but function has type
+  decide
+        (Lexical.SourceBridge.discriminatedRecordDeclaration "application_scan" Source.outputBodyTokens =
+          some
+            (SourceBridge.expectedTokens
+              "(Count : Scalar_Expressions.Binding_Count) is record Scan : Body_Scan (Count); Allow_Procedure_Calls : Boolean := True; end record")) =
+      true →
+    decide
+        (Lexical.SourceBridge.discriminatedRecordDeclaration "application_scan" Source.outputBodyTokens =
+          some
+            (SourceBridge.expectedTokens
+              "(Count : Scalar_Expressions.Binding_Count) is record Scan : Body_Scan (Count); Allow_Procedure_Calls : Boolean := True; end record")) =
+      true
+✔ [1859/1867] Built Silver.PredicateProcedureCallWholeSourceParts.InvalidActual (63s)
+✔ [1860/1867] Built Silver.PredicateProcedureCallWholeSourceParts.ActualResult (63s)
+✔ [1861/1867] Built Silver.PredicateProcedureCallWholeSourceParts.ProcedureTargetActual (191s)
+✖ [1862/1871] Building Silver.ScalarProcedureCheckedActual (1.3s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/Silver/ScalarProcedureCheckedActual.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ScalarProcedureCheckedActual.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ScalarProcedureCheckedActual.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ScalarProcedureCheckedActual.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ScalarProcedureCheckedActual.setup.json --json
+error: Silver/ScalarProcedureCheckedActual.lean:22:50: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Silver.ScalarReadEffects.ReadEffect.mk` has 4 explicit field, but only 3 were provided
+error: Silver/ScalarProcedureCheckedActual.lean:25:2: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Silver.ScalarFunctions.Occurrence.Mixed.ProcedureCallNative.Actual.mk` has 9 explicit field, but only 8 were provided
+error: Silver/ScalarProcedureCheckedActual.lean:28:53: Application type mismatch: The argument
+  rfl
+has type
+  ?m.9 = ?m.9
+but is expected to have type
+  r.model.record = r
+in the application
+  ⟨?m.7, rfl⟩
+error: Silver/ScalarProcedureCheckedActual.lean:30:0: Not a definitional equality: the left-hand side
+  { }.record
+is not definitionally equal to the right-hand side
+  { }
+error: Silver/ScalarProcedureCheckedActual.lean:30:78: Type mismatch
+  rfl
+has type
+  ?m.18 = ?m.18
+but is expected to have type
+  { }.record = { }
+error: Silver/ScalarProcedureCheckedActual.lean:37:57: Tactic `rfl` failed: The left-hand side
+  { }.record
+is not definitionally equal to the right-hand side
+  { }
+
+case pos
+s : Site
+read : ReadInput
+p : Nat
+f : ProcedureBindings.Formal
+missing : (s.input read p f NativeInput.ordinary).after = 0
+⊢ { }.record = { }
+error: Silver/ScalarProcedureCheckedActual.lean:37:57: Tactic `rfl` failed: The left-hand side
+  (Actual.ofInput p (s.input read p f NativeInput.ordinary)).record
+is not definitionally equal to the right-hand side
+  { first := p, after := (s.input read p f NativeInput.ordinary).after,
+    reads := (s.input read p f NativeInput.ordinary).reads }
+
+case neg
+s : Site
+read : ReadInput
+p : Nat
+f : ProcedureBindings.Formal
+missing : ¬(s.input read p f NativeInput.ordinary).after = 0
+⊢ (Actual.ofInput p (s.input read p f NativeInput.ordinary)).record =
+    { first := p, after := (s.input read p f NativeInput.ordinary).after,
+      reads := (s.input read p f NativeInput.ordinary).reads }
+error: Silver/ScalarProcedureCheckedActual.lean:48:57: Tactic `rfl` failed: The left-hand side
+  { }.record
+is not definitionally equal to the right-hand side
+  { }
+
+case pos
+s : Site
+read : ReadInput
+p : Nat
+f : ProcedureBindings.Formal
+missing : Option.isNone (watched s.ctx (s.target p f)) = true
+⊢ { }.record = { }
+error: Silver/ScalarProcedureCheckedActual.lean:48:57: Tactic `rfl` failed: The left-hand side
+  (if false = true then { }
+    else
+      { first := p, after := (s.target p f).after, target := s.target p f, object := watched s.ctx (s.target p f),
+        state := s.privateId (watched s.ctx (s.target p f)),
+        reads := ownReads (s.privateId (watched s.ctx (s.target p f))) f.mode }).record
+is not definitionally equal to the right-hand side
+  if false = true then { }
+  else
+    { first := p, after := (s.target p f).after, target := s.target p f, object := watched s.ctx (s.target p f),
+      state := s.privateId (watched s.ctx (s.target p f)),
+      reads :=
+        { stateReads := ownReads (s.privateId (watched s.ctx (s.target p f))) f.mode,
+          watchedObject := noReads.watchedObject, queriesValidity := noReads.queriesValidity,
+          directCallees := noReads.directCallees } }
+
+case neg
+s : Site
+read : ReadInput
+p : Nat
+f : ProcedureBindings.Formal
+missing : ¬Option.isNone (watched s.ctx (s.target p f)) = true
+⊢ (if false = true then { }
+      else
+        { first := p, after := (s.target p f).after, target := s.target p f, object := watched s.ctx (s.target p f),
+          state := s.privateId (watched s.ctx (s.target p f)),
+          reads := ownReads (s.privateId (watched s.ctx (s.target p f))) f.mode }).record =
+    if false = true then { }
+    else
+      { first := p, after := (s.target p f).after, target := s.target p f, object := watched s.ctx (s.target p f),
+        state := s.privateId (watched s.ctx (s.target p f)),
+        reads :=
+          { stateReads := ownReads (s.privateId (watched s.ctx (s.target p f))) f.mode,
+            watchedObject := noReads.watchedObject, queriesValidity := noReads.queriesValidity,
+            directCallees := noReads.directCallees } }
+error: Silver/ScalarProcedureCheckedActual.lean:53:108: unsolved goals
+before : Frame
+row : Written
+⊢ { stateReads := PackageBindings.stateUnion before.result.reads row.actual.reads,
+      watchedObject := before.result.watchedObject || row.actual.watchedObject,
+      queriesValidity := before.result.queriesValidity || row.actual.queriesValidity,
+      directCallees := PackageBindings.unionCallees before.result.directCallees row.actual.directCallees } =
+    { stateReads := PackageBindings.stateUnion before.result.reads row.actual.reads,
+      watchedObject := before.result.watchedObject || row.actual.watchedObject,
+      queriesValidity := before.result.queriesValidity || row.actual.queriesValidity,
+      directCallees := PackageBindings.unionCallees before.result.directCallees sorry }
+error: Silver/ScalarProcedureCheckedActual.lean:54:56: declaration uses `sorry`
+✔ [1864/1871] Built Silver.PredicateProcedureCallWholeSourceCandidate (832ms)
+✔ [1867/1873] Built Silver.ApplicationPackageCallsValidityCandidate (7.3s)
+✔ [1868/1873] Built Silver.ApplicationPackageValiditySourceChecks (97s)
+✔ [1869/1873] Built Silver.ApplicationPackageImportCandidate (3.1s)
+✔ [1870/1873] Built Silver.ApplicationPackageCurrentValidity (1.9s)
+✔ [1872/1879] Built Silver.ApplicationPackageImportSourceChecks (37s)
+✔ [1876/1881] Built Silver.ScalarControlApplicationSource (1.5s)
+✔ [1877/1885] Built Silver.ScalarWorkerLoopSourceTree (4.7s)
+✔ [1880/1895] Built Silver.ScalarWorkerApplicationSourceTree (1.8s)
+✔ [1887/1895] Built Silver.ApplicationPackageRoutineFrameSource (1.0s)
+✔ [1889/1897] Built Silver.ApplicationPackageRoutineFrameCandidate (18s)
+✔ [1890/1901] Built Silver.ApplicationPackageCurrentStatementSource (315s)
+✔ [1891/1903] Built Silver.ScalarWorkerApplicationStatementSource (2.4s)
+✔ [1893/1903] Built Silver.ScalarWorkerApplicationStatementCandidate (128s)
+✔ [1897/1903] Built Silver.ScalarWorkerApplicationStatementSourceChecks (1.9s)
+✔ [1899/1906] Built Silver.ApplicationPackageStatementSourceChecks (1.8s)
+✔ [1903/1908] Built Silver.ScalarAssignmentCurrentSource (943ms)
+✔ [1904/1908] Built Silver.PredicateBooleanBodySource (961ms)
+✔ [1905/1908] Built Silver.PredicateScalarBodySource (978ms)
+✔ [1906/1908] Built Silver.PredicateBooleanArrayBodySource (1.2s)
+✔ [1907/1914] Built Silver.ScalarWorkerAssignmentSource (1.4s)
+✔ [1910/1914] Built Silver.ScalarControlOrdinarySource (1.2s)
+✔ [1914/1923] Built Silver.ScalarWorkerDispatchSource (1.8s)
+✔ [1918/1923] Built Silver.ScalarWorkerOrdinaryLoopSource (1.7s)
+✔ [1920/1927] Built Silver.ScalarWorkerOrdinaryTailSource (2.1s)
+✔ [1922/1927] Built Silver.ProtectedApplicationBasicBounds (982ms)
+✔ [1923/1927] Built Silver.ScalarWorkerApplicationBounds (2.3s)
+✔ [1924/1927] Built Silver.ScalarWorkerSingleAdapterSource (1.4s)
+✔ [1925/1929] Built Silver.ScalarWorkerApplicationTailSource (1.9s)
+✔ [1926/1929] Built Silver.ScalarWorkerSource (1.4s)
+✔ [1927/1930] Built Silver.ComposeBindingSource (59s)
+✔ [1928/1932] Built Silver.ComposeBoundIntegerReaderSource (933ms)
+✔ [1929/1933] Built Silver.ComposeScalarTypeSourcePart (124s)
+✔ [1930/1933] Built Silver.ComposeWorkBudgetSource (61s)
+✔ [1931/1934] Built Silver.ComposeCatalogueSourceCandidate (130s)
+✔ [1932/1934] Built Silver.ComposeExpressionSourceCandidate (1428s)
+✔ [1933/1937] Built Silver.ComposeResultRecords (1.2s)
+✔ [1934/1937] Built Silver.ComposeDeclarationExpectedTokens (2.9s)
+✖ [1935/1942] Building Silver.ComposeParserStateSourcePart (426s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/Silver/ComposeParserStateSourcePart.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ComposeParserStateSourcePart.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ComposeParserStateSourcePart.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ComposeParserStateSourcePart.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ComposeParserStateSourcePart.setup.json --json
+error: Silver/ComposeParserStateSourcePart.lean:52:816: (kernel) excessive memory consumption detected
+error: Silver/ComposeParserStateSourcePart.lean:55:800: (kernel) excessive memory consumption detected
+✔ [1937/1946] Built Silver.ScalarInitializerArrayValueContracts (1.5s)
+✔ [1938/1946] Built Silver.ScalarInitializerArrayObjectSource (1.2s)
+✔ [1939/1946] Built Silver.ScalarInitializerArrayWorkers (1.2s)
+✔ [1940/1948] Built Silver.ComposeCurrentDeclarationSourceParts (58s)
+✔ [1941/1949] Built Silver.ComposeArrayTypeSourceCandidate (329s)
+✔ [1942/1949] Built Silver.ComposeBooleanArraySource (1.4s)
+✔ [1943/1949] Built Silver.NamesOperationSourceChecks (47s)
+✔ [1944/1949] Built Silver.ComposeArrayImportMeaning (1.3s)
+✖ [1945/1953] Building Silver.ComposeBooleanArraySourceCandidate (3337s)
+trace: .> LEAN_PATH=/home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean /home/canto/src/github.com/berkeleynerd/silver/tmp/procedure-effects-proof-445/.tools/linux-x86_64/lean/bin/lean -j1 -M16384 -DwarningAsError=true /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/Silver/ComposeBooleanArraySourceCandidate.lean -o /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ComposeBooleanArraySourceCandidate.olean -i /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/lib/lean/Silver/ComposeBooleanArraySourceCandidate.ilean -c /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ComposeBooleanArraySourceCandidate.c --setup /home/canto/src/github.com/berkeleynerd/silver/tmp/protected-main-facade-check-510/.silver/linux-x86_64/proof/.lake/build/ir/Silver/ComposeBooleanArraySourceCandidate.setup.json --json
+error: Silver/ComposeBooleanArraySourceCandidate.lean:21:2: Tactic `decide` proved that the proposition
+  functionHeader "put_array_value" "is" Output.SourceShape.outputImplementation =
+    some
+      (expectedTokens
+        "(State : Parser_State; Value : Scalars.Interval; Queries_Validity : Boolean) return Parser_State")
+is false
+error: Silver/ComposeBooleanArraySourceCandidate.lean:43:0: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (10000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: Silver/ComposeBooleanArraySourceCandidate.lean:58:2: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+error: Silver/ComposeBooleanArraySourceCandidate.lean:62:2: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+error: Silver/ComposeBooleanArraySourceCandidate.lean:66:2: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+error: Silver/ComposeBooleanArraySourceCandidate.lean:70:2: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+error: Silver/ComposeBooleanArraySourceCandidate.lean:89:2: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+error: Silver/ComposeBooleanArraySourceCandidate.lean:97:2: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+
+  (kernel) excessive memory consumption detected
+error: Silver/ComposeBooleanArraySourceCandidate.lean:193:8: (kernel) unknown constant 'Silver.Compose.BooleanArraySource.candidate_models'
+✔ [1950/1955] Built Silver.ArgumentsSpecSource (765ms)
+✔ [1952/1956] Built Silver.ArgumentsSpecCertificate (16s)
+✔ [1953/1960] Built Silver.ArgumentsBodySource (563ms)
+✔ [1955/1961] Built Silver.ArgumentsBodyCertificate (11s)
+✔ [1956/1961] Built Silver.RuntimeSpecSource (465ms)
+✔ [1957/1961] Built Silver.ScalarExpressionSourceBridge (1.4s)
+✔ [1958/1963] Built Silver.RuntimeSpecCertificate (10s)
+✔ [1959/1963] Built Silver.ArgumentsSourceBridge (34s)
+✔ [1960/1966] Built Silver.IntegerImageNativeExpressions (1.8s)
+
+Lean phase build interrupted after 20321.951s: KeyboardInterrupt

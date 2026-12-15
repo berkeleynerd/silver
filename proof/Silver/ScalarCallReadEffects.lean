@@ -20,8 +20,19 @@ def bindingRead (ctx : Context) (definition : NameSpan) (kind : ScalarKind)
     (qualified : Bool) : ReadEffect :=
   match ctx.catalog.role with
   | .noUserCalls | .closedLocal =>
-      ⟨emptyStateSet, !qualified && decide (ctx.watch = some (definition, kind)), false⟩
-  | .main | .packageRoutine => objectRead ctx.catalog.library ctx.watch definition kind qualified
+      {noReads with watchedObject := !qualified && decide (ctx.watch = some (definition, kind))}
+  | .main | .packageRoutine | .protectedAction => objectRead ctx.catalog.library ctx.watch definition kind qualified
+
+theorem bindingRead_canonical (ctx : Context) (name : NameSpan) (kind : ScalarKind) (qualified : Bool) :
+    (bindingRead ctx name kind qualified).Canonical := by
+  have object : (objectRead ctx.catalog.library ctx.watch name kind qualified).Canonical := by
+    cases qualified with
+    | true => exact noReads_canonical
+    | false =>
+      by_cases absent : privateStateOf ctx.catalog.library (some (name, kind)) = 0 <;>
+        simp [objectRead, ReadEffect.Canonical, absent, emptyStateSet]
+  cases role : ctx.catalog.role <;> simp only [bindingRead, role]
+  all_goals first | exact object | exact noReads_canonical
 
 def scalarRead (ctx : Context) (slot : Nat) : ReadEffect :=
   if 0 < slot ∧ slot ≤ ctx.names.scalarNames.length then
@@ -39,7 +50,7 @@ def calleeRead (ctx : Context) (key : Key) : ReadEffect :=
   match key.callee with
   | .localFunction _ => noReads
   | .packageFunction identity =>
-      calleeReads ctx.catalog.library ctx.watch (ctx.catalog.library.routineAt identity).mayRead
+      calleeReads ctx.catalog.library ctx.watch identity
 
 /-- Arrays and text objects cannot be private scalar state or a writable scalar
 actual. Their computed subscripts, slice bounds and Image operands still read

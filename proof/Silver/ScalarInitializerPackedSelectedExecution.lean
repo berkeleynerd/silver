@@ -1,5 +1,6 @@
 module
 
+public import Silver.PackageBindingsCompletionFacts
 public import Silver.ScalarInitializerMainSelectedBody
 public import Silver.ScalarInitializerPackedExecution
 
@@ -46,7 +47,7 @@ theorem packedSelectedExecution (other : ApplicationPackageMain.Calls) {sources 
     let out := mainScan file .application start info
     PackageMain.entered calls sources specification.exports info = start.state ∧
       PackageMain.scanned calls (textOf sources) info (PackageMain.entered calls sources specification.exports info) = out ∧
-      PackageMain.Completed calls file.prefixBytes info start.state (packageIOLoaded (bodyHelpers other) sources info) out (PackageMain.invoke calls ambient sources specification.exports info) ∧
+      PackageMain.Completed calls file.prefixBytes info (mainDeclaration calls.helpers sources info) start.state (packageIOLoaded (bodyHelpers other) sources info) out (PackageMain.invoke calls ambient sources specification.exports info) ∧
       ∃ main : PackedReading other sources specification.exports info prior library, PackageNative.PrefixFacts info main.final.functions library := by
   let file := OriginalFile.packed sources .mainBody
   let read := packageDeclarations (bodyHelpers other) sources specification.exports info
@@ -62,7 +63,7 @@ theorem packedSelectedExecution (other : ApplicationPackageMain.Calls) {sources 
   rw [scanEq] at scan finished
   have ok : out.scan.position ≠ 0 := fixedAfter_nonzero (fixedAfter_nonzero (fixedAfter_nonzero finished.ended))
   have reached : completed out.scan.facts.path = true := finished.path
-  have metadata := (Bool.and_eq_true_iff.mp complete).1
+  have metadata := PackageBindings.completeMetadata_valid complete
   have earlier := metadata_states_before_main metadata
   rw [units] at earlier
   obtain ⟨_, _, _, _, path, fit, prefixReady⟩ :=

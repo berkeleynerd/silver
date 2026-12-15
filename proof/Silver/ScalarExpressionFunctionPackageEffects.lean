@@ -2,6 +2,7 @@ module
 
 public import Silver.ScalarExpressionFunctionPackage
 public import Silver.ScalarCallReadEffectFootprints
+public import Silver.ScalarCallDirectCallees
 
 @[expose] public section
 
@@ -69,14 +70,14 @@ def PackageHeader.footprint (h : PackageHeader) (file : OriginalFile) (prior : P
   ⟨ReadEffects.Footprint.complete (h.layout file) prior.reads original.term original.nested, []⟩
 
 theorem finished_reads (h : PackageHeader) (globals : Compose.ParserState) (after : Nat)
-    (reads : PackageBindings.StateSet) :
+    (reads : ScalarReadEffects.ReadEffect) :
     (h.finish globals after reads).info.effectCells (h.finishedItem after reads).mayRead =
-      h.signature.info.effectCells reads := rfl
+      h.signature.info.effectCells reads.stateReads := rfl
 
 private theorem footprint_included (h : PackageHeader) (file : OriginalFile) (prior : Prefix)
     (body : CheckedBody) (globals : Compose.ParserState)
     (covered : ReadEffects.Covers h.signature.info (h.footprint file prior body).reads (h.bodyReads body)) :
-    let reads := (h.bodyReads body).stateReads
+    let reads := (h.bodyReads body)
     EffectSummaries.Included (h.footprint file prior body)
       ((h.finishedItem body.after reads).effects (h.finish globals body.after reads).info) := by
   constructor
@@ -111,9 +112,9 @@ theorem readPackageCompletion_included {file : OriginalFile} {grammars globals i
     change h.signature.info.states.length ≤ _
     rw [states]
     exact capacity
-  have coverage := ReadEffects.complete_covered ctx (Or.inr rfl) bound file.prefixBytes.length prior.reads
+  have coverage := ReadEffects.complete_covered ctx (by cases held : h.inAction <;> simp [ctx, ReadEffects.Context.packageReads, PackageHeader.catalog, held]) bound file.prefixBytes.length prior.reads
     preserved.covered body.result.originalInput.value.term body.result.originalInput.value.nested
-  let reads := (h.bodyReads body).stateReads
+  let reads := (h.bodyReads body)
   have fields := finish_package_fields eligible body.after reads
   refine ⟨body, parsed, ?_⟩
   change EffectSummaries.Included (h.footprint file prior body)
@@ -138,7 +139,7 @@ theorem readPackageCompletion_stored {file : OriginalFile} {grammars globals inf
   obtain ⟨body, parsed, rfl⟩ := Option.map_eq_some_iff.mp completed
   let h := packageHeader file.prefixBytes globals info
   have eligible : h.Eligible file.prefixBytes info := (readPackage_source started grammatical parsed).1
-  let reads := (h.bodyReads body).stateReads
+  let reads := (h.bodyReads body)
   let result := h.finish globals body.after reads
   have fields := finish_package_fields eligible body.after reads
   have states : result.info.states = info.states := readSignature_states file.prefixBytes globals info true
@@ -148,8 +149,28 @@ theorem readPackageCompletion_stored {file : OriginalFile} {grammars globals inf
     simp [count]
   · intro f selected
     cases selected
-    change h.signature.info.effectCells reads = result.info.effectCells (result.info.routineAt _).mayRead
+    change h.signature.info.effectCells reads.stateReads = result.info.effectCells (result.info.routineAt _).mayRead
     rw [count, fields.2.2.2.1]
     exact (finished_reads h globals body.after reads).symm
+
+/-- The completed expression-function row stores the declaration identities
+read from its original operand and every nested actual, independently of the
+callee's transitive state-read footprint. -/
+theorem readPackageCompletion_callees {file : OriginalFile} {grammars globals info out} {prior : Prefix}
+    (started : file.first ≤ globals.position)
+    (grammatical : let h := packageHeader file.prefixBytes globals info
+      (grammars h.context h.catalog).Original (callerAt h.context))
+    (completed : readPackageCompletion file grammars globals info prior = some out) :
+    ∃ body, readPackage file grammars globals info prior = some body ∧
+      (out.info.routineAt out.info.completed).directCallees =
+        ReadEffects.directCallees body.result.originalInput.value.term body.result.originalInput.value.nested := by
+  obtain ⟨body, parsed, rfl⟩ := Option.map_eq_some_iff.mp completed
+  let h := packageHeader file.prefixBytes globals info
+  have eligible := (readPackage_source started grammatical parsed).1
+  have fields := finish_package_fields eligible body.after (h.bodyReads body)
+  refine ⟨body, parsed, ?_⟩
+  change ((h.finish globals body.after (h.bodyReads body)).info.routineAt (info.completed + 1)).directCallees = _
+  rw [fields.2.2.2.1]
+  exact ReadEffects.complete_callees ⟨h.context, h.catalog, none⟩ _ _
 
 end Silver.ScalarFunctions.ExpressionFunctions

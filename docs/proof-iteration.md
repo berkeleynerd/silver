@@ -90,14 +90,40 @@ is the subprogram declaration line. Select one form; omit `--full`, `--cold` and
 forwarded subdirectory or solver overrides. `--unit` includes the body when a
 specification is selected, checking owned-entity coverage through the existing
 native auditor, including its pinned import/vendor-spec exceptions. Both forms
-use the complete compiler policy's solver/budget options, including 60 seconds
-per prover.
+use the same `--timeout=60 --memlimit=4000` settings as incremental, full and
+cold compiler proofs. On Linux the address-space limit is 4,000 MiB per solver
+process. Eight simultaneous solvers can use up to 31.25 GiB in total. Allow
+room for GNATprove, Lean and the OS when allocating workers. The pinned
+GNATprove guide documents that macOS does not enforce this limit.
+The separate application proof command in `silver compile` is unchanged.
 
 GNATprove may expand an always-inlined local subprogram selector into its calling
 context. The focused runner rejects that expansion as whole-helper evidence;
 `--unit` can inspect the containing context, but a call-site proof does not
 establish a standalone helper contract over its full declared domain. Choose
 applicable whole-helper evidence and review affected callees/callers explicitly.
+
+Normal full and incremental runs keep solver answers under
+`proof-cache/gnatprove/policy-<options-digest>/<lock-digest>/` in the host
+artifacts. The options include the solver memory and time limits. A changed
+budget leaves the previous cache intact and selects a separate directory.
+Changing the worker count or editing a source file keeps the directory.
+GNATprove decides which tasks match.
+
+The three compiler provers [share the Why3 server's worker slots](evidence/scalar-expression-calls-444-20261130/resources-20261202/README.md#current-resource-observations).
+Eight workers give the portfolio eight slots in total. A warm retry
+with fewer workers can reuse [out-of-memory replies](evidence/protected-objects-508-20261211/integration-review/cache-budget-531.md).
+A successful cached check can also contain individual timeout attempts.
+The [reported timeout](evidence/bounded-library-packages-416-20261128/native-performance-diagnosis/timeout-semantics.md#reported-timeout-times-are-normalized)
+can be a normalized value. Neither a fast retry nor a timeout label
+establishes that contention caused a failure.
+
+For suspected reuse, compare the selected policy, toolchain lock, task
+identity, cache origin and raw replies before changing limits. When a
+fresh full measurement is warranted, `python3 scripts/dev.py prove --cold`
+isolates outputs, sessions and cache while preserving the warm evidence.
+Record the worker allocation and concurrent load alongside the result.
+Keep cold mode separate from focused selectors.
 
 Focused proof uses the reserved `compiler/obj/focused/<policy-digest>/` namespace
 under the native compiler workspace, with its own sessions and lock-keyed cache.

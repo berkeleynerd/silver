@@ -1,0 +1,20 @@
+{
+  "reviewed_base_commit": "480a3c1abb37d62b420a1e89c496447c6e3fdbc3",
+  "reviewer": "/root/recover_operations/main_composition_design",
+  "selected_model": "GPT-6 Astra",
+  "selected_effort": "Max",
+  "actual_model_and_effort": "not exposed",
+  "token_and_cost_telemetry": "unavailable",
+  "started_at": "2026-12-12T07:18:34Z",
+  "finished_at": "2026-12-12T07:20:27Z",
+  "elapsed_seconds": 113,
+  "files_sha256": {
+    "proof/Silver/ComposeDeclarationExpectedTokens.lean": "297fb8c7add9992fadf6b051833d3d24277d98bb99d0725c6188f44d88fc65ba",
+    "proof/Silver/ComposeParserStateSourcePart.lean": "4278d676a09ddd95b56363c95bce6200c2da7d562b0aa0a592f04229a73d92bc",
+    "src/silver_output_profile.adb": "72927fee283d829a7305e075618e139ac45e6e39848954aaed70a8aa375f2969"
+  },
+  "findings": [],
+  "scope": "Read-only exact statement, character/token, Ada default and kernel proof-path comparison",
+  "result": "Both theorem statements are byte-identical. Each declaration has 104 tokens. All default values, complete declaration selection, lexical alphabet/fuel checks, kernel checking and proof budgets are unchanged. No source-pin substitution or weakened claim found.",
+  "limits": "Helper286 evidence reviewed; complete parser source validation remains separate. No whole-parser memory improvement inferred and no peak-memory telemetry reviewed. No proof jobs, edits or publication."
+}

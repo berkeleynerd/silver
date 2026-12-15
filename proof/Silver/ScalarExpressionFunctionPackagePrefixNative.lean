@@ -17,7 +17,7 @@ def prefixCalls (primitives : CompletionCalls) : CompletionCalls :=
 /-- Interpret the declared Package_Catalog value passed unaltered to both arms. -/
 def sourceBranch (expression : RunExpression) (routines : OrdinaryCalls) (text : Source) (globals : ParserState)
     (h : PackageHeader) : Option ArmResult :=
-  let catalog := RoutineCatalogNative.packageCatalogAt h.frame h.signature.info h.item
+  let catalog := RoutineCatalogNative.packageCatalogAt h.frame h.signature.info h.item h.inAction
   if selected text h then expressionResult globals (expression text h.context h.frame.position (mark h) catalog)
   else ordinaryBody routines text globals h catalog
 
