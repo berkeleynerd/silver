@@ -1,0 +1,99 @@
+{
+  "run": "20261215T060408-b8630b154d0e",
+  "revision": "a17fcdb8bf6fecd03f3e8cb507ff793e99955f2f",
+  "managed_seconds": 27882.586158629,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6
+  ],
+  "input_count": 2732,
+  "unit_count": 85,
+  "flow": 2423,
+  "proof": 21369,
+  "failed": [
+    {
+      "check_col": 27,
+      "check_file": "silver_output_profile.adb",
+      "check_line": 9699,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 60
+            },
+            "Z3": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 60
+            },
+            "altergo": {
+              "result": "Timeout",
+              "steps": 1,
+              "time": 60
+            }
+          },
+          "transformations": {
+            "introduce_premises": [
+              {
+                "proof_attempts": {
+                  "CVC5_CE": {
+                    "result": "Timeout",
+                    "steps": 1,
+                    "time": 10
+                  }
+                },
+                "transformations": {}
+              }
+            ]
+          }
+        }
+      ],
+      "col": 27,
+      "entity": 136,
+      "file": "silver_output_profile.adb",
+      "how_proved": "prover",
+      "line": 9699,
+      "message": {
+        "text": "postcondition might fail"
+      },
+      "msg_id": 6022,
+      "rule": "VC_POSTCONDITION",
+      "severity": "medium",
+      "unproved_status": {
+        "memory": false,
+        "status": "limit",
+        "steps": false,
+        "time": true
+      }
+    }
+  ],
+  "open_goals": [
+    [
+      "silver_output_profile__read_form",
+      "def'vc"
+    ],
+    [
+      "silver_output_profile__read_form",
+      "def'vc.162"
+    ],
+    [
+      "silver_output_profile__read_form",
+      "def'vc.162.0"
+    ]
+  ],
+  "report_count": 87,
+  "hashes": {
+    "events.jsonl": "a47838ff9f1903bae5397c3ce7a95e9de3f2ed7a7093be166c21c1668b057a46",
+    "native.log": "11f5c1b397b91f93f3982c63b9377ba19277ad3617d2ab3b9bb5b4b696c088a5",
+    "proof-inputs.json": "59442a52f6c0dd6431b11486f9e377c578fe178097cb3593967ee002abadd9cc",
+    "gnatprove.sarif": "0b1afc59cec5e059c40185821718dcfa362505ed2a1eb2de8721e59a89f59c24",
+    "silver_output_profile.spark": "47d8f204b0ae4183bd3f1ead8caa6dd48498da5d77900b5aa3724a6def968d26",
+    "why3session.xml": "a1048fdddb6c401d953a519502af034fb2e2aed73c93853a15c9179689cdfd3e"
+  }
+}

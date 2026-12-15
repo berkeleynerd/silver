@@ -282,7 +282,8 @@ first. On failure, the [inventory](../proof/Silver/StaticTaskInventory.lean)
 uses the original package specification, body and Main. It follows the
 successful protected declaration and operation readers up to the two
 task suffixes, verifies the declaration and body order, and requires a
-null Main. Its identity checks use offsets in the same packed pool.
+[null Main](../proof/Silver/StaticTaskMain.lean). Its identity checks use
+offsets in the same packed pool.
 The [loop and target interpretation](../proof/Silver/StaticTaskNative.lean)
 uses the fixed keyword, punctuation and operation operands. The complete
 suffix traversal through the package footer matters. A helper that
@@ -298,6 +299,11 @@ reader expects a footer where a task declaration begins. The
 [inspection program](../proof/Silver/StaticTaskInspectSource.lean) and
 [worker traversal](../proof/Silver/StaticTaskTraversal.lean) account for the
 complete task suffixes. A finite acceptance takes precedence.
+As for the protected package, the physical comparison takes the worker
+interpretation, contracts and backing storage as parameters. It gives
+a result for each such reading. A closed example instantiating the
+protected worker library and the separate question of trace uniqueness
+remain with [#542](https://github.com/berkeleynerd/silver/issues/542).
 
 The [source argument](../proof/Silver/StaticTaskSourceSafety.lean) gives
 each worker a resolved, parameterless action and gives every action the

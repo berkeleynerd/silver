@@ -1,0 +1,97 @@
+{
+  "run": "20261215T060413-6e56922e180e",
+  "revision": "a17fcdb8bf6fecd03f3e8cb507ff793e99955f2f",
+  "host": "linux-x86_64",
+  "toolchain": "4.34.1",
+  "phases": [
+    [
+      "build",
+      0
+    ],
+    [
+      "audit",
+      0
+    ]
+  ],
+  "workers": 1,
+  "threads": 1,
+  "affinity": [
+    7
+  ],
+  "memory_mib": 16384,
+  "clean": false,
+  "kernel_recheck": null,
+  "seconds": 418.381,
+  "started": "2026-12-15T06:04:28.517442+00:00",
+  "finished": "2026-12-15T06:11:12.300443+00:00",
+  "modules": 3017,
+  "task_modules": [
+    "Silver.StaticTaskAccepted",
+    "Silver.StaticTaskAli",
+    "Silver.StaticTaskAliBytes",
+    "Silver.StaticTaskAliNative",
+    "Silver.StaticTaskAliProgram",
+    "Silver.StaticTaskAliRows",
+    "Silver.StaticTaskBound",
+    "Silver.StaticTaskBoundContext",
+    "Silver.StaticTaskBoundInventory",
+    "Silver.StaticTaskBoundMetadata",
+    "Silver.StaticTaskBoundSource",
+    "Silver.StaticTaskBoundSyntax",
+    "Silver.StaticTaskBoundWorker",
+    "Silver.StaticTaskClaims",
+    "Silver.StaticTaskDelivery",
+    "Silver.StaticTaskDispatch",
+    "Silver.StaticTaskGraph",
+    "Silver.StaticTaskGraphSource",
+    "Silver.StaticTaskHistory",
+    "Silver.StaticTaskInspectChecks",
+    "Silver.StaticTaskInspectNative",
+    "Silver.StaticTaskInspectSource",
+    "Silver.StaticTaskInventory",
+    "Silver.StaticTaskLexical",
+    "Silver.StaticTaskMain",
+    "Silver.StaticTaskNative",
+    "Silver.StaticTaskNativeSource",
+    "Silver.StaticTaskPhysical",
+    "Silver.StaticTaskPhysicalCalls",
+    "Silver.StaticTaskPhysicalUnit",
+    "Silver.StaticTaskPolicy",
+    "Silver.StaticTaskPolicyPieces",
+    "Silver.StaticTaskPolicySource",
+    "Silver.StaticTaskPrefix",
+    "Silver.StaticTaskProjection",
+    "Silver.StaticTaskReader",
+    "Silver.StaticTaskReferences",
+    "Silver.StaticTaskSourceSafety",
+    "Silver.StaticTaskToolDomain",
+    "Silver.StaticTaskToolDriver",
+    "Silver.StaticTaskToolPipeline",
+    "Silver.StaticTaskToolSafety",
+    "Silver.StaticTaskTraversal",
+    "Silver.StaticTaskWidths",
+    "Silver.StaticTasksBodyCertificate",
+    "Silver.StaticTasksBodySource",
+    "Silver.StaticTasksSpecCertificate",
+    "Silver.StaticTasksSpecSource"
+  ],
+  "declarations": 290597,
+  "foundations": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "inputs": 3133,
+  "workspace_inputs": 3019,
+  "artifacts": 18094,
+  "inputs_digest": "c41141873bea7d3af9980da3c15796d8c855060f4da1ce439bd73707e1d090a6",
+  "tools": {
+    ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d"
+  },
+  "receipts": {
+    "events.jsonl": "05cf1ac31e761750e5d7155c225bdf3cb5aead2e7fb0ce9559702b729ce402e4",
+    "lean-proof.log": "601f96ce9ce3a437fe524d21ec10930d3bd1b18239b512a71e5a26152d1846e1",
+    "lean-evidence.json": "48b732d1d1c5f2fe5237831334379f3f806f8ab18bffd2ff0254e86893f67acf"
+  }
+}

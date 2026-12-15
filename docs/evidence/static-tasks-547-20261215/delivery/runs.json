@@ -1,0 +1,2537 @@
+[
+  {
+    "run_id": "20261215T013652-49e32bbee4a5",
+    "task": "#547",
+    "kind": "tool-gnatprove",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/pair-production-io/probe.gpr"
+    ],
+    "started": "2026-12-15T01:37:04.105131+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-15T01:37:23.852912+00:00",
+    "seconds": 19.748
+  },
+  {
+    "run_id": "20261215T013739-e17741550cea",
+    "task": "#547",
+    "kind": "tool-gprbuild",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/pair-production-io/probe.gpr"
+    ],
+    "started": "2026-12-15T01:37:48.656851+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-15T01:37:59.758974+00:00",
+    "seconds": 11.103
+  },
+  {
+    "run_id": "20261215T013759-caebae72339e",
+    "task": "#547",
+    "kind": "tool-gnatprove",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/single-production-io/probe.gpr"
+    ],
+    "started": "2026-12-15T01:38:08.880007+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-15T01:38:26.680704+00:00",
+    "seconds": 17.801
+  },
+  {
+    "run_id": "20261215T013826-2128fd0b4bfb",
+    "task": "#547",
+    "kind": "tool-gnatprove",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/shared-production-io/probe.gpr"
+    ],
+    "started": "2026-12-15T01:38:36.296876+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-15T01:38:54.489640+00:00",
+    "seconds": 18.193
+  },
+  {
+    "run_id": "20261215T013854-15793ca28bd4",
+    "task": "#547",
+    "kind": "tool-gprbuild",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/single-production-io/probe.gpr"
+    ],
+    "started": "2026-12-15T01:39:04.099861+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-15T01:39:23.405146+00:00",
+    "seconds": 19.306
+  },
+  {
+    "run_id": "20261215T013907-d8aa2d9a019b",
+    "task": "#549",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskPrefix"
+    ],
+    "started": "2026-12-15T01:39:22.571570+00:00",
+    "input_fingerprint": "7c1a5dc42143ae03488b3860f9d7d1d5f797576ec05ff321f7683c87460d6fc0",
+    "status": "failure",
+    "finished": "2026-12-15T01:39:42.428982+00:00",
+    "seconds": 19.858
+  },
+  {
+    "run_id": "20261215T013923-7968d147e083",
+    "task": "#547",
+    "kind": "tool-gprbuild",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/shared-production-io/probe.gpr"
+    ],
+    "started": "2026-12-15T01:39:32.325737+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-15T01:39:43.227433+00:00",
+    "seconds": 10.902
+  },
+  {
+    "run_id": "20261215T014004-13b4fb56a40c",
+    "task": "#548",
+    "kind": "prove",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "compiler",
+      "silver_static_tasks"
+    ],
+    "started": "2026-12-15T01:40:13.620258+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-15T01:41:04.788574+00:00",
+    "seconds": 51.168
+  },
+  {
+    "run_id": "20261215T014004-79a9bff47f71",
+    "task": "#549",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskHistory"
+    ],
+    "started": "2026-12-15T01:40:21.913984+00:00",
+    "input_fingerprint": "8dd67037a244e4f27c53b99c4c41957cd42caf5b2df6d050d49e2c3eb71bb3b6",
+    "status": "success",
+    "finished": "2026-12-15T01:40:49.215238+00:00",
+    "seconds": 27.301
+  },
+  {
+    "run_id": "20261215T014118-295e732b8cc2",
+    "task": "#547",
+    "kind": "tool-gnatprove",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/checkpoint-production-io/probe.gpr"
+    ],
+    "started": "2026-12-15T01:41:27.843745+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-15T01:41:45.640765+00:00",
+    "seconds": 17.796
+  },
+  {
+    "run_id": "20261215T014145-438adbae9db9",
+    "task": "#547",
+    "kind": "tool-gprbuild",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/checkpoint-production-io/probe.gpr"
+    ],
+    "started": "2026-12-15T01:41:55.107602+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-15T01:42:06.202020+00:00",
+    "seconds": 11.095
+  },
+  {
+    "run_id": "20261215T014358-3c42837f6044",
+    "task": "#548",
+    "kind": "test",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "-p",
+      "test_static_task_reader.py"
+    ],
+    "started": "2026-12-15T01:44:07.312753+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-15T01:44:19.372357+00:00",
+    "seconds": 12.06
+  },
+  {
+    "run_id": "20261215T014423-395181dca926",
+    "task": "#549",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.ProtectedActionCurrentLibrary",
+      "Silver.ProtectedOrdinaryExpressionSource",
+      "Silver.ProtectedOrdinaryPrelude"
+    ],
+    "started": "2026-12-15T01:44:32.618961+00:00",
+    "input_fingerprint": "ac9dee787dafab010da06db2cc24de86628f6f4d1e9f7f507ba20a1a7d578ab8",
+    "status": "failure",
+    "finished": "2026-12-15T01:44:58.393714+00:00",
+    "seconds": 25.775
+  },
+  {
+    "run_id": "20261215T014553-a70d44056061",
+    "task": "#548",
+    "kind": "prove",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:11704"
+    ],
+    "started": "2026-12-15T01:46:02.744412+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-15T01:46:49.252739+00:00",
+    "seconds": 46.509
+  },
+  {
+    "run_id": "20261215T014616-de5f24c877da",
+    "task": "#549",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.ProtectedActionCurrentLibrary",
+      "Silver.ProtectedCurrentActions",
+      "Silver.ProtectedOrdinaryExpressionSource",
+      "Silver.ProtectedOrdinaryPrelude"
+    ],
+    "started": "2026-12-15T01:46:26.079034+00:00",
+    "input_fingerprint": "5d174b33e11b9e8b066cf91bc98e347a29746fddf92e4131aba3941cfb12d2e2",
+    "status": "success",
+    "finished": "2026-12-15T01:47:36.047624+00:00",
+    "seconds": 69.968
+  },
+  {
+    "run_id": "20261215T014649-03969fb4355e",
+    "task": "#548",
+    "kind": "prove",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.ads:168"
+    ],
+    "started": "2026-12-15T01:46:58.570316+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-15T01:50:45.297464+00:00",
+    "seconds": 226.732
+  },
+  {
+    "run_id": "20261215T014807-9bef494e59dc",
+    "task": "#549",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskSourceSafety"
+    ],
+    "started": "2026-12-15T01:48:17.207012+00:00",
+    "input_fingerprint": "af447483392e8b07d41e7a7f3ad2111d8dcf5fd547a8ce8720493f8eb0fafabf",
+    "status": "failure",
+    "finished": "2026-12-15T01:48:40.990719+00:00",
+    "seconds": 23.784
+  },
+  {
+    "run_id": "20261215T014947-d8a030f2023b",
+    "task": "#549",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskSourceSafety"
+    ],
+    "started": "2026-12-15T01:49:57.214297+00:00",
+    "input_fingerprint": "5a20b9ebd76e76f3b3af4ae260a3471eefb6f35fe44b628e27bdf8dabde12d79",
+    "status": "failure",
+    "finished": "2026-12-15T01:50:12.903505+00:00",
+    "seconds": 15.689
+  },
+  {
+    "run_id": "20261215T015049-7ad8e5b69982",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.StaticTaskReader"
+    ],
+    "started": "2026-12-15T01:50:58.532906+00:00",
+    "input_fingerprint": "423bfb0ab668f3414e803c94d6d54dbc8c3b294ad73baa08cbaddcd60bed00f7",
+    "status": "failure",
+    "finished": "2026-12-15T01:51:20.397362+00:00",
+    "seconds": 21.865
+  },
+  {
+    "run_id": "20261215T015108-d7116cec98d6",
+    "task": "#549",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskSourceSafety"
+    ],
+    "started": "2026-12-15T01:51:17.701927+00:00",
+    "input_fingerprint": "e2f90ed85a934f2cb3f83fd29010bd1e165ab8eab92b365bc685081440dd664e",
+    "status": "success",
+    "finished": "2026-12-15T01:51:55.930754+00:00",
+    "seconds": 38.228
+  },
+  {
+    "run_id": "20261215T015136-a820ca96ec57",
+    "task": "#548",
+    "kind": "test",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "-p",
+      "test_static_task*.py"
+    ],
+    "started": "2026-12-15T01:51:46.087763+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-15T01:52:01.084096+00:00",
+    "seconds": 14.996
+  },
+  {
+    "run_id": "20261215T015214-819c36bf3139",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.StaticTaskReader"
+    ],
+    "started": "2026-12-15T01:52:24.184352+00:00",
+    "input_fingerprint": "aee5e5e61902e79527436469f3c3473b3bcd3ea7f51dabc7d872da5cc42d87b1",
+    "status": "failure",
+    "finished": "2026-12-15T01:53:32.412508+00:00",
+    "seconds": 68.228
+  },
+  {
+    "run_id": "20261215T015258-d18bed0614d2",
+    "task": "#549",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskSourceSafety"
+    ],
+    "started": "2026-12-15T01:53:08.587698+00:00",
+    "input_fingerprint": "da597dd0eccaec5207d8be06dd7f4e09546adbad3c8bdedf6b9acc31ca92ad07",
+    "status": "failure",
+    "finished": "2026-12-15T01:53:23.386067+00:00",
+    "seconds": 14.798
+  },
+  {
+    "run_id": "20261215T015350-3ca7b8cbc5d8",
+    "task": "#547",
+    "kind": "tool-gnatprove",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/null-production-io/probe.gpr"
+    ],
+    "started": "2026-12-15T01:53:59.590193+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-15T01:54:28.444664+00:00",
+    "seconds": 28.854
+  },
+  {
+    "run_id": "20261215T015350-436e638aaa9e",
+    "task": "#549",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskSourceSafety"
+    ],
+    "started": "2026-12-15T01:54:08.001327+00:00",
+    "input_fingerprint": "263d5c88395f99f28338a2dcdd10c916f2acc21d873e0463e7ab7fffa8a16012",
+    "status": "success",
+    "finished": "2026-12-15T01:54:39.216121+00:00",
+    "seconds": 31.215
+  },
+  {
+    "run_id": "20261215T015440-ca47c0133457",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.StaticTaskReader"
+    ],
+    "started": "2026-12-15T01:54:50.210075+00:00",
+    "input_fingerprint": "5189acbdea1ea6dcdf6f51ba5cb00c64c9c0e3c598913a73e08d35397a2d1db6",
+    "status": "failure",
+    "finished": "2026-12-15T01:55:11.419401+00:00",
+    "seconds": 21.209
+  },
+  {
+    "run_id": "20261215T015443-159d9bb26d29",
+    "task": "#549",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskSourceSafety"
+    ],
+    "started": "2026-12-15T01:54:58.614651+00:00",
+    "input_fingerprint": "7daa6246f981f5ed6a6deede093d5bbb865f009c607cdf96f1b972cccb06eb74",
+    "status": "success",
+    "finished": "2026-12-15T01:55:37.582861+00:00",
+    "seconds": 38.968
+  },
+  {
+    "run_id": "20261215T015514-89a089340bb1",
+    "task": "#547",
+    "kind": "tool-gnatprove",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/advisory-production-io/probe.gpr"
+    ],
+    "started": "2026-12-15T01:55:23.675653+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-15T01:55:41.142323+00:00",
+    "seconds": 17.467
+  },
+  {
+    "run_id": "20261215T015546-ac8dafcca9c6",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.StaticTaskReader"
+    ],
+    "started": "2026-12-15T01:55:55.838049+00:00",
+    "input_fingerprint": "84ffad1c662be31c9c95dd6ad0322008a6a156e231a49cb572f1d6c849dafa50",
+    "status": "failure",
+    "finished": "2026-12-15T01:56:25.715173+00:00",
+    "seconds": 29.877
+  },
+  {
+    "run_id": "20261215T015553-3eff972219a2",
+    "task": "#549",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskSourceSafety"
+    ],
+    "started": "2026-12-15T01:56:04.221990+00:00",
+    "input_fingerprint": "7c8d19d4fdd9160c104dbacc1cbfea8680bd0267339caeb21b992866a274e6cc",
+    "status": "success",
+    "finished": "2026-12-15T01:56:29.508541+00:00",
+    "seconds": 25.286
+  },
+  {
+    "run_id": "20261215T015638-7fbe3d940b98",
+    "task": "#548",
+    "kind": "prove",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.ads:168"
+    ],
+    "started": "2026-12-15T01:56:47.780682+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-15T02:00:55.000592+00:00",
+    "seconds": 247.225
+  },
+  {
+    "run_id": "20261215T015947-b215b5c19100",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskToolDomain"
+    ],
+    "started": "2026-12-15T01:59:57.780605+00:00",
+    "input_fingerprint": "8a80365ad76c7a3c9eeac036aa797709c3b53d5ab2c2227adbd208d857ae8a1c",
+    "status": "failure",
+    "finished": "2026-12-15T02:01:30.611578+00:00",
+    "seconds": 92.831
+  },
+  {
+    "run_id": "20261215T020057-9ea8df7ff842",
+    "task": "#548",
+    "kind": "test",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "-p",
+      "test_static_task*.py"
+    ],
+    "started": "2026-12-15T02:01:06.882613+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-15T02:01:20.998465+00:00",
+    "seconds": 14.116
+  },
+  {
+    "run_id": "20261215T020121-f5ca1ebfc208",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.StaticTaskReader"
+    ],
+    "started": "2026-12-15T02:01:30.584646+00:00",
+    "input_fingerprint": "efab9f9b37b2077d1284d671db625e4f133e76e7d422766bd006d6daca5c174e",
+    "status": "success",
+    "finished": "2026-12-15T02:01:59.903745+00:00",
+    "seconds": 29.319
+  },
+  {
+    "run_id": "20261215T020141-553bdc3eb2e2",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskToolDomain"
+    ],
+    "started": "2026-12-15T02:01:51.290405+00:00",
+    "input_fingerprint": "af4654b1ada92f44f1cb4f67527f72dd3c49efc07977a9bfd21627f44a112d6a",
+    "status": "failure",
+    "finished": "2026-12-15T02:02:13.826796+00:00",
+    "seconds": 22.536
+  },
+  {
+    "run_id": "20261215T020204-b8799935c76e",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.StaticTaskInventory"
+    ],
+    "started": "2026-12-15T02:02:13.814616+00:00",
+    "input_fingerprint": "c0745c85ac8f4c0c2d173c02ffdc53cd93fd2b8ae1232f688f3c592aaedec94f",
+    "status": "failure",
+    "finished": "2026-12-15T02:03:31.037120+00:00",
+    "seconds": 77.222
+  },
+  {
+    "run_id": "20261215T020226-f67f25182780",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskToolSafety"
+    ],
+    "started": "2026-12-15T02:02:36.858857+00:00",
+    "input_fingerprint": "843aa78d3246177f914b5be737f0e1205e36ce7f2f08cf4565c80e3c751c86af",
+    "status": "success",
+    "finished": "2026-12-15T02:03:10.555492+00:00",
+    "seconds": 33.696
+  },
+  {
+    "run_id": "20261215T020341-ef59ce06d64e",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.StaticTaskInventory"
+    ],
+    "started": "2026-12-15T02:03:50.671983+00:00",
+    "input_fingerprint": "9f24a4f595f282e3ee87b04a06ffefe832f1df9e52cb227582d7fdb8b802ef35",
+    "status": "success",
+    "finished": "2026-12-15T02:04:43.299726+00:00",
+    "seconds": 52.628
+  },
+  {
+    "run_id": "20261215T020345-19e01aa3819a",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskToolSafety"
+    ],
+    "started": "2026-12-15T02:03:59.081561+00:00",
+    "input_fingerprint": "14be391c714ed5af46238fd74be682b56e0c2b7c9c00a9d64e73e3f09955e820",
+    "status": "success",
+    "finished": "2026-12-15T02:04:45.723156+00:00",
+    "seconds": 46.641
+  },
+  {
+    "run_id": "20261215T020414-26df45520c78",
+    "task": "#550",
+    "kind": "test",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "-p",
+      "test_static_task_reports.py"
+    ],
+    "started": "2026-12-15T02:04:24.320230+00:00",
+    "mode": "test",
+    "status": "failure",
+    "finished": "2026-12-15T02:04:35.330817+00:00",
+    "seconds": 11.011
+  },
+  {
+    "run_id": "20261215T020523-2082dd9d332a",
+    "task": "#550",
+    "kind": "test",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "-p",
+      "test_static_task_reports.py"
+    ],
+    "started": "2026-12-15T02:05:32.634680+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-15T02:05:49.044175+00:00",
+    "seconds": 16.41
+  },
+  {
+    "run_id": "20261215T020549-7450bf9c0572",
+    "task": "#550",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "silver_static_task_reports"
+    ],
+    "started": "2026-12-15T02:06:06.997331+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-15T02:06:29.325513+00:00",
+    "seconds": 22.328
+  },
+  {
+    "run_id": "20261215T020549-fb5881ccfb22",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskToolPipeline"
+    ],
+    "started": "2026-12-15T02:05:58.534692+00:00",
+    "input_fingerprint": "f8c227bf5d13dbc6dbaf937a6b32009c41d4457bac204ac7fb08b1cd259162ad",
+    "status": "success",
+    "finished": "2026-12-15T02:07:02.497849+00:00",
+    "seconds": 63.962
+  },
+  {
+    "run_id": "20261215T020634-cb4889fe2bbf",
+    "task": "#548",
+    "kind": "test",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "scope": [
+      "-p",
+      "test_lean_source.py"
+    ],
+    "started": "2026-12-15T02:06:43.631549+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-15T02:08:18.046329+00:00",
+    "seconds": 94.415
+  },
+  {
+    "run_id": "20261215T020646-fc7f7abbd4fe",
+    "task": "#550",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "silver_application_report_metadata"
+    ],
+    "started": "2026-12-15T02:07:02.490341+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-15T02:07:44.326913+00:00",
+    "seconds": 41.837
+  },
+  {
+    "run_id": "20261215T020719-8e8e67f333ff",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskToolPipeline"
+    ],
+    "started": "2026-12-15T02:07:28.830645+00:00",
+    "input_fingerprint": "99f31574a2db5e6c81dd4fdca99b88c383ff3a6d1e77f162b7f45e863f4936e8",
+    "status": "failure",
+    "finished": "2026-12-15T02:07:53.648557+00:00",
+    "seconds": 24.818
+  },
+  {
+    "run_id": "20261215T020744-7518ff317c36",
+    "task": "#550",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "silver_library_reports"
+    ],
+    "started": "2026-12-15T02:07:53.637334+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-15T04:51:59.496881+00:00",
+    "seconds": 9845.657
+  },
+  {
+    "run_id": "20261215T020754-dbe3d8607f61",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskToolPipeline"
+    ],
+    "started": "2026-12-15T02:08:02.893386+00:00",
+    "input_fingerprint": "d0ad89ba96d3bb0ebcba05d38de1006d74334c6beb7b733b147bbab6c2dbd416",
+    "status": "success",
+    "finished": "2026-12-15T02:08:41.635332+00:00",
+    "seconds": 38.742
+  },
+  {
+    "run_id": "20261215T020845-b314b93415d0",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.StaticTasksBodyCertificate",
+      "Silver.StaticTasksSpecCertificate"
+    ],
+    "started": "2026-12-15T02:08:54.773378+00:00",
+    "input_fingerprint": "240598edd219a2a523c8544b9ec4b5efdd981dfc53d3ce359af394bd0b4d43f9",
+    "status": "success",
+    "finished": "2026-12-15T02:11:23.605855+00:00",
+    "seconds": 148.781
+  },
+  {
+    "run_id": "20261215T020901-c80f97feefdb",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskToolPipeline"
+    ],
+    "started": "2026-12-15T02:09:11.175615+00:00",
+    "input_fingerprint": "6dd2697465c912387744726d5fc3a5f42b911413e05b745c87cd31439c5bdf47",
+    "status": "success",
+    "finished": "2026-12-15T02:09:44.790262+00:00",
+    "seconds": 33.614
+  },
+  {
+    "run_id": "20261215T021146-0587f91f0f5e",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.StaticTaskAccepted",
+      "Silver.StaticTaskNative"
+    ],
+    "started": "2026-12-15T02:12:08.377237+00:00",
+    "input_fingerprint": "4720e320afddcad707555276101191855c79d75a563ca2be94aaaca1196d3ffc",
+    "status": "failure",
+    "finished": "2026-12-15T03:43:47.487524+00:00",
+    "seconds": 5499.009
+  },
+  {
+    "run_id": "20261215T021305-212462bfa9ab",
+    "task": "#550",
+    "kind": "prove",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "compiler",
+      "silver_static_task_evidence"
+    ],
+    "started": "2026-12-15T02:13:19.641450+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-15T02:14:07.719354+00:00",
+    "seconds": 48.078
+  },
+  {
+    "run_id": "20261215T021411-73d08fdcf3b9",
+    "task": "#550",
+    "kind": "test",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "-p",
+      "test_static_task_evidence.py"
+    ],
+    "started": "2026-12-15T02:14:21.860018+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-15T02:14:38.803058+00:00",
+    "seconds": 16.943
+  },
+  {
+    "run_id": "20261215T021439-92cec453c8dc",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskNative"
+    ],
+    "started": "2026-12-15T02:14:48.986053+00:00",
+    "input_fingerprint": "78610fca086ad9c26fa471ed3c1c558a2f0a18d1676958d1cf83faa2b0eb09dd",
+    "status": "success",
+    "finished": "2026-12-15T02:15:11.735677+00:00",
+    "seconds": 22.749
+  },
+  {
+    "run_id": "20261215T021616-b3bf3cdc3091",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskNativeSource"
+    ],
+    "started": "2026-12-15T02:16:25.948208+00:00",
+    "input_fingerprint": "e314b62e765af78da8229a679df60824d5d72ebc103106b7f6e7721e6aa81459",
+    "status": "failure",
+    "finished": "2026-12-15T02:18:08.348107+00:00",
+    "seconds": 102.4
+  },
+  {
+    "run_id": "20261215T021809-1d673f77834b",
+    "task": "#550",
+    "kind": "build",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-15T02:18:18.481229+00:00",
+    "mode": "build",
+    "status": "success",
+    "finished": "2026-12-15T02:18:31.615649+00:00",
+    "seconds": 13.134
+  },
+  {
+    "run_id": "20261215T021831-33adebefa901",
+    "task": "#550",
+    "kind": "test",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "-p",
+      "test_static_task*.py"
+    ],
+    "started": "2026-12-15T02:18:41.085560+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-15T02:18:56.378210+00:00",
+    "seconds": 15.293
+  },
+  {
+    "run_id": "20261215T021945-6e0812c54411",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskNativeSource"
+    ],
+    "started": "2026-12-15T02:19:55.052720+00:00",
+    "input_fingerprint": "c27b210554afad4cb42cbdaaed81786b2215927c001207aba1bd4ed5ad0be466",
+    "status": "success",
+    "finished": "2026-12-15T02:20:33.481112+00:00",
+    "seconds": 38.428
+  },
+  {
+    "run_id": "20261215T022220-3f7a2ebc2b89",
+    "task": "#550",
+    "kind": "test",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "-p",
+      "test_evidence.py"
+    ],
+    "started": "2026-12-15T02:22:29.850058+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-15T02:22:43.582226+00:00",
+    "seconds": 13.732
+  },
+  {
+    "run_id": "20261215T022243-20584fe36050",
+    "task": "#550",
+    "kind": "test",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "-p",
+      "test_protected_reports.py"
+    ],
+    "started": "2026-12-15T02:22:52.717080+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-15T02:23:08.020339+00:00",
+    "seconds": 15.303
+  },
+  {
+    "run_id": "20261215T022308-f2f26db4ab74",
+    "task": "#550",
+    "kind": "prove",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "compiler",
+      "silver"
+    ],
+    "started": "2026-12-15T02:23:18.946114+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-15T02:41:56.027610+00:00",
+    "seconds": 1117.082
+  },
+  {
+    "run_id": "20261215T024200-39c464645b5a",
+    "task": "#551",
+    "kind": "test",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "-p",
+      "test_static_task_execution.py"
+    ],
+    "started": "2026-12-15T02:42:10.160546+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-15T02:42:39.881868+00:00",
+    "seconds": 29.721
+  },
+  {
+    "run_id": "20261215T024240-9c6063d50e80",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.ProtectedToolRoute",
+      "Silver.StaticTaskAli",
+      "Silver.StaticTaskGraph",
+      "Silver.StaticTaskInspectNative"
+    ],
+    "started": "2026-12-15T02:42:49.860517+00:00",
+    "input_fingerprint": "3b1833bbdcc80176afd2ae07b8c27f6836f02effdd445c1b4ffce2fbfa81be30",
+    "status": "failure",
+    "finished": "2026-12-15T02:44:06.584678+00:00",
+    "seconds": 76.724
+  },
+  {
+    "run_id": "20261215T024410-272230c795f8",
+    "task": "#551",
+    "kind": "build",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-15T02:44:20.376958+00:00",
+    "mode": "build",
+    "status": "success",
+    "finished": "2026-12-15T02:44:32.528369+00:00",
+    "seconds": 12.151
+  },
+  {
+    "run_id": "20261215T024432-3d1dbc48c73e",
+    "task": "#551",
+    "kind": "test",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "-k",
+      "test_manifest_protected_samples",
+      "-k",
+      "test_catalogue_is_json",
+      "-k",
+      "test_rosetta",
+      "-k",
+      "test_static_task_execution"
+    ],
+    "started": "2026-12-15T02:44:41.934492+00:00",
+    "mode": "test",
+    "status": "failure",
+    "finished": "2026-12-15T02:46:13.524059+00:00",
+    "seconds": 91.589
+  },
+  {
+    "run_id": "20261215T024614-1629572ee2b5",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskGraphSource",
+      "Silver.StaticTaskInspectNative",
+      "Silver.StaticTaskLexical",
+      "Silver.StaticTaskPolicySource",
+      "Silver.StaticTaskTraversal"
+    ],
+    "started": "2026-12-15T02:46:24.469754+00:00",
+    "input_fingerprint": "3e841b0b38dc4433d6632274cdd4a54a1fda35624a1a2128d89f4e1dae543aed",
+    "status": "failure",
+    "finished": "2026-12-15T02:49:53.007129+00:00",
+    "seconds": 208.537
+  },
+  {
+    "run_id": "20261215T024955-7bf090bba745",
+    "task": "#551",
+    "kind": "test",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "-p",
+      "test_silver.py",
+      "-k",
+      "test_catalogue_is_json"
+    ],
+    "started": "2026-12-15T02:50:05.172834+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-15T02:50:17.077124+00:00",
+    "seconds": 11.904
+  },
+  {
+    "run_id": "20261215T025017-41954d2f578f",
+    "task": "#551",
+    "kind": "prove",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "compiler",
+      "silver_catalogue"
+    ],
+    "started": "2026-12-15T02:50:26.641261+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-15T02:51:43.447490+00:00",
+    "seconds": 76.809
+  },
+  {
+    "run_id": "20261215T025144-95cff03b54f0",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskLexical",
+      "Silver.StaticTaskPolicySource",
+      "Silver.StaticTaskProjection",
+      "Silver.StaticTaskTraversal"
+    ],
+    "started": "2026-12-15T02:51:53.990125+00:00",
+    "input_fingerprint": "f3480874db5dc53fda4351121fcfadeb2f5d6875679c7ef3620817306230bd57",
+    "status": "failure",
+    "finished": "2026-12-15T03:01:13.416321+00:00",
+    "seconds": 559.376
+  },
+  {
+    "run_id": "20261215T030116-74a3d81260d4",
+    "task": "#550",
+    "kind": "test",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "-p",
+      "test_static_task_execution.py",
+      "-k",
+      "test_why_keyword_as_action_name"
+    ],
+    "started": "2026-12-15T03:01:32.740553+00:00",
+    "mode": "test",
+    "status": "failure",
+    "finished": "2026-12-15T03:01:56.756732+00:00",
+    "seconds": 24.016
+  },
+  {
+    "run_id": "20261215T030208-df1775c3ee32",
+    "task": "#550",
+    "kind": "test",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "-k",
+      "test_static_task_audit",
+      "-k",
+      "test_static_task_execution",
+      "-k",
+      "test_static_task_reports",
+      "-k",
+      "test_evidence",
+      "-k",
+      "test_protected_reports"
+    ],
+    "started": "2026-12-15T03:02:18.728245+00:00",
+    "mode": "test",
+    "status": "failure",
+    "finished": "2026-12-15T03:06:05.137418+00:00",
+    "seconds": 226.409
+  },
+  {
+    "run_id": "20261215T030607-c14aa3fa2ddf",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskInspectNative",
+      "Silver.StaticTaskPolicySource"
+    ],
+    "started": "2026-12-15T03:06:17.716328+00:00",
+    "input_fingerprint": "56aa9313925ebc904c77aa7d140cc35a425b288f7fc3f9700d4e20dd44802150",
+    "status": "failure",
+    "finished": "2026-12-15T03:08:14.290044+00:00",
+    "seconds": 116.573
+  },
+  {
+    "run_id": "20261215T030815-19d125054d7f",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskAli",
+      "Silver.StaticTaskBoundWorker",
+      "Silver.StaticTaskPolicySource"
+    ],
+    "started": "2026-12-15T03:08:26.221160+00:00",
+    "input_fingerprint": "e3d7f32f9b2b4d32c33d156d8fb88daa118354181d1bc87f4a760ed816bd1d5e",
+    "status": "failure",
+    "finished": "2026-12-15T03:09:05.974450+00:00",
+    "seconds": 39.753
+  },
+  {
+    "run_id": "20261215T030922-4b51b1a4d0e2",
+    "task": "#550",
+    "kind": "test",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "-k",
+      "test_static_task_audit",
+      "-k",
+      "test_static_task_execution",
+      "-k",
+      "test_static_task_reports",
+      "-k",
+      "test_evidence",
+      "-k",
+      "test_protected_reports"
+    ],
+    "started": "2026-12-15T03:09:33.422992+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-15T03:12:44.787753+00:00",
+    "seconds": 191.365
+  },
+  {
+    "run_id": "20261215T031246-045b39e1d1ea",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskBoundContext",
+      "Silver.StaticTaskBoundMetadata",
+      "Silver.StaticTaskBoundWorker",
+      "Silver.StaticTaskGraphSource",
+      "Silver.StaticTaskInspectNative"
+    ],
+    "started": "2026-12-15T03:12:56.209555+00:00",
+    "input_fingerprint": "ebde6e2dc5ae490e68762445b1631e2e743c5ffc6e8eeeabd963c4bc6bba7482",
+    "status": "failure",
+    "finished": "2026-12-15T03:13:37.464621+00:00",
+    "seconds": 41.255
+  },
+  {
+    "run_id": "20261215T031339-7a85f95ed389",
+    "task": "#550",
+    "kind": "test",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "-k",
+      "test_static_task_evidence",
+      "-k",
+      "test_static_task_audit"
+    ],
+    "started": "2026-12-15T03:13:49.919958+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-15T03:14:04.024047+00:00",
+    "seconds": 14.104
+  },
+  {
+    "run_id": "20261215T031406-0446350142c8",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskClaims",
+      "Silver.StaticTaskGraphSource"
+    ],
+    "started": "2026-12-15T03:14:16.640780+00:00",
+    "input_fingerprint": "c58b4393e9bd6988998c6a04997a89a2f2ddd2477dddfb35d2cb2e74b3bce41a",
+    "status": "failure",
+    "finished": "2026-12-15T03:15:43.578618+00:00",
+    "seconds": 86.938
+  },
+  {
+    "run_id": "20261215T031546-45cae0a1fa0e",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskBoundContext",
+      "Silver.StaticTaskBoundMetadata",
+      "Silver.StaticTaskClaims",
+      "Silver.StaticTaskWidths"
+    ],
+    "started": "2026-12-15T03:15:57.095350+00:00",
+    "input_fingerprint": "48823efde5b868b82cbd2ba52caa1290f06b112ae8d867b542261a2f8be79e05",
+    "status": "failure",
+    "finished": "2026-12-15T03:16:16.839101+00:00",
+    "seconds": 19.744
+  },
+  {
+    "run_id": "20261215T031644-e9768a619013",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskBoundContext",
+      "Silver.StaticTaskBoundMetadata",
+      "Silver.StaticTaskClaims",
+      "Silver.StaticTaskGraphSource",
+      "Silver.StaticTaskInspectNative",
+      "Silver.StaticTaskLexical",
+      "Silver.StaticTaskPolicySource",
+      "Silver.StaticTaskWidths"
+    ],
+    "started": "2026-12-15T03:16:54.712045+00:00",
+    "input_fingerprint": "4d51f960a607f01b561e62b25754ee57005b07b2440367c1fb8b354e0db90940",
+    "status": "success",
+    "finished": "2026-12-15T03:17:29.630286+00:00",
+    "seconds": 34.918
+  },
+  {
+    "run_id": "20261215T031854-5e0f551298ea",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskGraphSource",
+      "Silver.StaticTaskPolicySource"
+    ],
+    "started": "2026-12-15T03:19:04.643157+00:00",
+    "input_fingerprint": "5fa30002c0762d4dcf1a617eafb749a6972386735c8423d074409fe59b11f84c",
+    "status": "success",
+    "finished": "2026-12-15T03:20:39.432109+00:00",
+    "seconds": 94.789
+  },
+  {
+    "run_id": "20261215T032105-662b4d9c8f29",
+    "task": "#548",
+    "kind": "test",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "-p",
+      "test_lean_source.py"
+    ],
+    "started": "2026-12-15T03:21:15.136263+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-15T03:22:45.547593+00:00",
+    "seconds": 90.411
+  },
+  {
+    "run_id": "20261215T032248-9f86770853cc",
+    "task": "#548",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.ProtectedPhysicalUnit"
+    ],
+    "started": "2026-12-15T03:22:58.993364+00:00",
+    "input_fingerprint": "e56d2522636d5575ec67b1f3240c370e021cffc807966236223284be662d2301",
+    "status": "success",
+    "finished": "2026-12-15T03:23:34.682197+00:00",
+    "seconds": 35.689
+  },
+  {
+    "run_id": "20261215T032850-6fe11f4d8d5d",
+    "task": "#551-regression",
+    "kind": "build",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-15T03:29:01.170182+00:00",
+    "mode": "build",
+    "status": "success",
+    "finished": "2026-12-15T03:29:17.140003+00:00",
+    "seconds": 15.97
+  },
+  {
+    "run_id": "20261215T033020-b42f85c8419c",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskClaims"
+    ],
+    "started": "2026-12-15T03:30:29.651640+00:00",
+    "input_fingerprint": "13923a152397849b441bded0bd2c70e59b04dca77774fddc02764a9b459cfe2c",
+    "status": "failure",
+    "finished": "2026-12-15T03:30:43.038920+00:00",
+    "seconds": 13.387
+  },
+  {
+    "run_id": "20261215T033127-a3afc3015c7b",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskClaims"
+    ],
+    "started": "2026-12-15T03:31:36.913170+00:00",
+    "input_fingerprint": "b31d938df1567ae4c1d1cb21d00710ed33e53536117ef9e5a7e4064d25e46e4e",
+    "status": "success",
+    "finished": "2026-12-15T03:32:00.691777+00:00",
+    "seconds": 23.778
+  },
+  {
+    "run_id": "20261215T033211-05cbdb89c844",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskAliBytes"
+    ],
+    "started": "2026-12-15T03:32:21.414742+00:00",
+    "input_fingerprint": "b9e5337e36d44ce174b644a82b71a1e95b28dd64703366544aac6163183d6483",
+    "status": "failure",
+    "finished": "2026-12-15T03:32:39.211175+00:00",
+    "seconds": 17.796
+  },
+  {
+    "run_id": "20261215T033359-3f5012667e4b",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskPolicySource"
+    ],
+    "started": "2026-12-15T03:34:08.998587+00:00",
+    "input_fingerprint": "48a832585bc7e0919056544c45015c78ea4810441a6dbd2dd8202acd1a30a667",
+    "status": "success",
+    "finished": "2026-12-15T03:34:54.797575+00:00",
+    "seconds": 45.799
+  },
+  {
+    "run_id": "20261215T033504-96e33f8f3420",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskAliBytes",
+      "Silver.StaticTaskAliRows"
+    ],
+    "started": "2026-12-15T03:35:13.864131+00:00",
+    "input_fingerprint": "34453a52a21f55fd47fde134f7ce130aa4c49b8c6561776b28a1eab70a115a60",
+    "status": "failure",
+    "finished": "2026-12-15T03:35:58.781895+00:00",
+    "seconds": 44.918
+  },
+  {
+    "run_id": "20261215T033600-f7c0b86396f7",
+    "task": "#551",
+    "kind": "test",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "scope": [
+      "-k",
+      "test_long_logical_package_uses_physical_alias",
+      "-k",
+      "test_mixed_task_and_finite_package_is_rejected_before_tools",
+      "-k",
+      "test_static_task_driver"
+    ],
+    "started": "2026-12-15T03:36:09.864559+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-15T03:36:40.841018+00:00",
+    "seconds": 30.977
+  },
+  {
+    "run_id": "20261215T033705-acd97f41de31",
+    "task": "#551-regression",
+    "kind": "test",
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "scope": [
+      "all-tests"
+    ],
+    "started": "2026-12-15T03:37:15.847181+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-15T07:56:44.706633+00:00",
+    "seconds": 15568.555
+  },
+  {
+    "run_id": "20261215T033714-29cdddcb7dad",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 3,
+    "cpu_affinity": [
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskAliNative"
+    ],
+    "started": "2026-12-15T03:37:25.201539+00:00",
+    "input_fingerprint": "f4e0cc872c788bcf9ee077d9d2328550238083bf947edeacc1ff35abe5cfae8d",
+    "status": "failure",
+    "finished": "2026-12-15T03:38:21.045684+00:00",
+    "seconds": 55.844
+  },
+  {
+    "run_id": "20261215T033901-80737db76580",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 3,
+    "cpu_affinity": [
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskGraphSource"
+    ],
+    "started": "2026-12-15T03:39:11.207618+00:00",
+    "input_fingerprint": "8a1a6706c2d43f8a5d6d757685fb409b9f2ea4ceb1bcd1dfe8cfaa1aa02760c5",
+    "status": "failure",
+    "finished": "2026-12-15T03:39:59.602423+00:00",
+    "seconds": 48.395
+  },
+  {
+    "run_id": "20261215T034020-95e8c40cbda7",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 3,
+    "cpu_affinity": [
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskGraphSource"
+    ],
+    "started": "2026-12-15T03:40:30.812415+00:00",
+    "input_fingerprint": "59bfff1e3f9d57c9316d4f6f27d67f7d8e0514afac15c62ba228274b77d48b5f",
+    "status": "failure",
+    "finished": "2026-12-15T03:41:00.627760+00:00",
+    "seconds": 29.815
+  },
+  {
+    "run_id": "20261215T034159-8c334466a285",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 3,
+    "cpu_affinity": [
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskGraphSource"
+    ],
+    "started": "2026-12-15T03:42:08.276384+00:00",
+    "input_fingerprint": "77e366f9d049442f87f664dde4d1105a00178b34a45fe6ff11e0122222a29088",
+    "status": "success",
+    "finished": "2026-12-15T03:43:56.319172+00:00",
+    "seconds": 107.992
+  },
+  {
+    "run_id": "20261215T034408-28e983e2e0b5",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 5,
+    "cpu_affinity": [
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskDelivery"
+    ],
+    "started": "2026-12-15T03:44:18.755167+00:00",
+    "input_fingerprint": "aa82aa7f579c2c5abfffc5ff4008a375257b1a2f87f636b713e3687f77877efc",
+    "status": "failure",
+    "finished": "2026-12-15T04:31:40.940648+00:00",
+    "seconds": 2842.185
+  },
+  {
+    "run_id": "20261215T043204-97be18c2a4d7",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 5,
+    "cpu_affinity": [
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskGraphSource",
+      "Silver.StaticTaskPolicySource"
+    ],
+    "started": "2026-12-15T04:32:21.713859+00:00",
+    "input_fingerprint": "4efbed79d29a2d8c2cffff3d4cd8ee3339f9766c192fb78794fb0d88497a8c4d",
+    "status": "failure",
+    "finished": "2026-12-15T04:34:38.419696+00:00",
+    "seconds": 136.705
+  },
+  {
+    "run_id": "20261215T043439-054f2b94c51a",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 5,
+    "cpu_affinity": [
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskPhysicalCalls",
+      "Silver.StaticTaskProjection"
+    ],
+    "started": "2026-12-15T04:34:49.710152+00:00",
+    "input_fingerprint": "7e86cf58fe9016af9db84756f3d54071db30881e8a0551ca072f4c6910dbc0f4",
+    "status": "failure",
+    "finished": "2026-12-15T04:35:41.320785+00:00",
+    "seconds": 51.61
+  },
+  {
+    "run_id": "20261215T043648-e873ed6d3d79",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 5,
+    "cpu_affinity": [
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskPhysical",
+      "Silver.StaticTaskProjection"
+    ],
+    "started": "2026-12-15T04:36:58.597600+00:00",
+    "input_fingerprint": "869e3f9f16c6a974ffdaf20d87890ad7481a5556c1073284f1196861d23ab616",
+    "status": "failure",
+    "finished": "2026-12-15T05:59:34.577675+00:00",
+    "seconds": 4955.93
+  },
+  {
+    "run_id": "20261215T045224-d51c9888a945",
+    "task": "#550",
+    "kind": "build",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-15T04:52:39.057330+00:00",
+    "mode": "build",
+    "status": "success",
+    "finished": "2026-12-15T04:52:53.149683+00:00",
+    "seconds": 14.092
+  },
+  {
+    "run_id": "20261215T050626-44161db3cfd0",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "Silver.StaticTaskMain"
+    ],
+    "started": "2026-12-15T05:06:37.096238+00:00",
+    "input_fingerprint": "4c967d817e9161a9a56942b7ed54119ba0352ef2ffc8a3e7945b722311284591",
+    "status": "failure",
+    "finished": "2026-12-15T05:07:07.268309+00:00",
+    "seconds": 30.171
+  },
+  {
+    "run_id": "20261215T050715-439742d67995",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "Silver.StaticTaskMain"
+    ],
+    "started": "2026-12-15T05:07:25.008129+00:00",
+    "input_fingerprint": "48d75189c144673380c9cdb966c173751a7e8dbf6a44752404227a64fea9fde5",
+    "status": "failure",
+    "finished": "2026-12-15T05:07:57.516343+00:00",
+    "seconds": 32.508
+  },
+  {
+    "run_id": "20261215T050844-1d4b5938da5b",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "Silver.StaticTaskMain"
+    ],
+    "started": "2026-12-15T05:08:54.264982+00:00",
+    "input_fingerprint": "3d2a69cc95b36719190d21ff71b6c69fb536598e55885c2c2e241ffe346a4b01",
+    "status": "success",
+    "finished": "2026-12-15T05:09:31.454952+00:00",
+    "seconds": 37.189
+  },
+  {
+    "run_id": "20261215T055944-702f1a639cd5",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 7,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.OutputSourceBridge",
+      "Silver.StaticTaskDelivery"
+    ],
+    "started": "2026-12-15T05:59:56.291031+00:00",
+    "input_fingerprint": "a1a1e121caee0807c74d9250d8d498c07c1bade731597188fc7756fe773d5e63",
+    "status": "failure",
+    "finished": "2026-12-15T06:01:43.138561+00:00",
+    "seconds": 106.847
+  },
+  {
+    "run_id": "20261215T060151-771fb6144cd8",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 7,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskDelivery"
+    ],
+    "started": "2026-12-15T06:02:01.898900+00:00",
+    "input_fingerprint": "95d94d4525493ebfcb1475f9569758b0251432d613e0bff57a597994b8d2f3ed",
+    "status": "failure",
+    "finished": "2026-12-15T06:02:46.749918+00:00",
+    "seconds": 44.851
+  },
+  {
+    "run_id": "20261215T060304-d030848d53d2",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 7,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskDelivery"
+    ],
+    "started": "2026-12-15T06:03:15.089240+00:00",
+    "input_fingerprint": "4bc654b766592d2038fa9393967b54562ee7c87b0c810bd4475daa09ac71ab83",
+    "status": "success",
+    "finished": "2026-12-15T06:03:52.550002+00:00",
+    "seconds": 37.461
+  },
+  {
+    "run_id": "20261215T060408-b8630b154d0e",
+    "task": "#550",
+    "kind": "prove",
+    "workers": 6,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-15T06:04:18.941881+00:00",
+    "mode": "full",
+    "status": "failure",
+    "finished": "2026-12-15T13:49:02.035601+00:00",
+    "seconds": 27882.586
+  },
+  {
+    "run_id": "20261215T060413-6e56922e180e",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "scope": [
+      "complete"
+    ],
+    "started": "2026-12-15T06:04:28.517442+00:00",
+    "input_fingerprint": "02e3eea82f484ee22182e82cc7be5a8085a2f1dc6dc286491fe49f48630f18eb",
+    "status": "success",
+    "finished": "2026-12-15T06:11:12.300443+00:00",
+    "seconds": 403.732
+  },
+  {
+    "run_id": "20261215T061654-1378bd68ecc1",
+    "task": "#551",
+    "kind": "build",
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-15T06:17:06.509087+00:00",
+    "mode": "build",
+    "status": "success",
+    "finished": "2026-12-15T06:17:30.931682+00:00",
+    "seconds": 24.423
+  },
+  {
+    "run_id": "20261215T061731-80b77d1d0331",
+    "task": "#551",
+    "kind": "tool-python3",
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "scope": [
+      "mode:all",
+      "compiler"
+    ],
+    "started": "2026-12-15T06:17:43.383476+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-15T06:18:26.427083+00:00",
+    "seconds": 43.297
+  },
+  {
+    "run_id": "20261215T075657-672714950d97",
+    "task": "#551-regression",
+    "kind": "test",
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "scope": [
+      "-k",
+      "test_lean_source.",
+      "-k",
+      "test_platforms."
+    ],
+    "started": "2026-12-15T07:57:10.416395+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-15T08:07:06.401282+00:00",
+    "seconds": 595.985
+  },
+  {
+    "run_id": "20261215T135031-4540a3df7026",
+    "task": "#550",
+    "kind": "prove",
+    "workers": 8,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:9697"
+    ],
+    "started": "2026-12-15T13:50:40.682320+00:00",
+    "mode": "prove",
+    "status": "failure",
+    "finished": "2026-12-15T13:59:45.392184+00:00",
+    "seconds": 544.725
+  },
+  {
+    "run_id": "20261215T140027-8e63a6c3d15d",
+    "task": "#550",
+    "kind": "prove",
+    "workers": 8,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:9697"
+    ],
+    "started": "2026-12-15T14:00:36.598463+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-15T14:05:48.930183+00:00",
+    "seconds": 312.356
+  },
+  {
+    "run_id": "20261215T140639-d375db70ebcd",
+    "task": "#551",
+    "kind": "build",
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-15T14:06:49.691435+00:00",
+    "mode": "build",
+    "status": "success",
+    "finished": "2026-12-15T14:07:14.879939+00:00",
+    "seconds": 25.189
+  },
+  {
+    "run_id": "20261215T140646-b7cccf3d6eaa",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 3,
+    "cpu_affinity": [
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.OutputSourceBridge",
+      "Silver.ProcedureDirectUsesMeaning",
+      "Silver.StaticTaskDelivery"
+    ],
+    "started": "2026-12-15T14:06:59.156473+00:00",
+    "input_fingerprint": "e6dda7529291c1538dd37d3d174e3580e844b24585bbba4818233669e3f75b75",
+    "status": "success",
+    "finished": "2026-12-15T17:19:48.658106+00:00",
+    "seconds": 11569.299
+  },
+  {
+    "run_id": "20261215T140934-79016e263455",
+    "task": "#550",
+    "kind": "build",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-15T14:09:44.117472+00:00",
+    "mode": "build",
+    "status": "success",
+    "finished": "2026-12-15T14:10:05.828982+00:00",
+    "seconds": 21.712
+  },
+  {
+    "run_id": "20261215T140956-279c9b8a43a0",
+    "task": "#551-regression",
+    "kind": "test",
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "scope": [
+      "-k",
+      "test_lean_source.",
+      "-k",
+      "test_platforms.",
+      "-k",
+      "test_output_integrity.",
+      "-k",
+      "test_static_task_driver.",
+      "-k",
+      "test_silver.SilverIntegrationTests.test_tool_failures_and_source_changes_do_not_report_success",
+      "-k",
+      "test_library_reports.LibraryReportTests.",
+      "-k",
+      "test_image_reports.NativeImageReportTests.",
+      "-k",
+      "test_image_reports.NativeArrayReportTests.",
+      "-k",
+      "test_operator_reports.NativeOperatorReportTests.",
+      "-k",
+      "test_procedure_runtime_reports.ProcedureRuntimeNativeReportTests.",
+      "-k",
+      "test_report_projection.ReportProjectionTests.",
+      "-k",
+      "test_protected_reports.NativeProtectedReports.",
+      "-k",
+      "test_protected_object_readers.ProtectedCallGraphTests.",
+      "-k",
+      "test_static_task_evidence.StaticTaskEvidenceTests.",
+      "-k",
+      "test_static_task_inventory.StaticTaskInventoryTests.",
+      "-k",
+      "test_static_task_reports.StaticTaskReports.",
+      "-k",
+      "test_output.LiteralOutputTests.test_empty_escaped_and_maximum_literals_execute",
+      "-k",
+      "test_command_line_greeting.CommandLineGreetingTests.test_native_obligations_output_bounds_and_failures"
+    ],
+    "started": "2026-12-15T14:10:05.408117+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-15T14:25:39.724456+00:00",
+    "seconds": 934.265
+  },
+  {
+    "run_id": "20261215T141013-450e5cb25ec9",
+    "task": "#550",
+    "kind": "prove",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-15T14:10:25.338006+00:00",
+    "mode": "full",
+    "status": "interrupted",
+    "last_event": {
+      "event": "phase-start",
+      "utc": "2026-12-15T14:10:37.149194+00:00",
+      "phase": "native-tool"
+    },
+    "lease_observation": {
+      "observed_utc": "2026-12-15T22:26:13.779118394+00:00",
+      "upper_bound_utc": "2026-12-15T22:26:14+00:00",
+      "source": "runs-released-2226.json",
+      "source_sha256": "0929c3740ff2c1ad6d2e3c7d2b989c1d254c6f18b38752e6adaa4fe4715c48d8",
+      "usage": "reservation-overlap check only"
+    }
+  },
+  {
+    "run_id": "20261215T142548-f570897eb5a6",
+    "task": "#551",
+    "kind": "tool-python3",
+    "workers": 1,
+    "cpu_affinity": [
+      4
+    ],
+    "scope": [
+      "mode:all",
+      "compiler"
+    ],
+    "started": "2026-12-15T14:25:58.031131+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-15T14:26:31.373181+00:00",
+    "seconds": 33.396
+  },
+  {
+    "run_id": "20261215T172007-2eb8757f6bb7",
+    "task": "#550",
+    "kind": "lean",
+    "workers": 3,
+    "cpu_affinity": [
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "complete"
+    ],
+    "started": "2026-12-15T17:20:16.350643+00:00",
+    "input_fingerprint": "d06bc4c654dc600dc962a171f179938c3513c8188f2148a4b4a3679909e4ef0d",
+    "status": "success",
+    "finished": "2026-12-15T17:22:17.305943+00:00",
+    "seconds": 120.955
+  },
+  {
+    "run_id": "20261215T222819-6d18d1416112",
+    "task": "#550",
+    "kind": "prove",
+    "workers": 8,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-15T22:28:29.211589+00:00",
+    "mode": "full",
+    "status": "success",
+    "finished": "2026-12-15T22:51:39.234132+00:00",
+    "seconds": 1389.986
+  }
+]

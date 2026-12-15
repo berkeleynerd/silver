@@ -95,6 +95,31 @@ sites and no caller-owned values crossing an acquisition. The
 [capacity ledger](evidence/static-tasks-547-20261215/capacity.md) accounts for
 both worker identities even when the target is shared.
 
+## Why the form is bounded
+
+* **Lifetime and identity.** Named library objects give each worker one
+  declaration, activation and lifetime for the partition. Task types,
+  arrays, nested dependents and allocation would need a different account
+  of instance identity, resource bounds and termination. The first form
+  needs only two workers to exercise contention.
+* **Ownership and control.** One lock protects all persistent application
+  data. There is no package-body state, exported data or second lock to
+  track across a task switch. A single call with no parameters leaves no
+  worker-local values to carry between acquisitions. Additional statements,
+  local control flow, getters and ordinary wrappers would require more
+  program points and an account of interference between them. The
+  [finite wrapper and rejection tests](../tests/test_static_task_inventory.py)
+  check the boundary for [#543 F3](protected-objects.md#response-to-review-543).
+* **Waiting and time.** Lock contention can delay a call. Entry queues and
+  Boolean barriers need separate bounds in [#419](https://github.com/berkeleynerd/silver/issues/419).
+  Clock arithmetic and absolute delays require a clock-domain argument
+  in [#420](https://github.com/berkeleynerd/silver/issues/420).
+* **Environment.** The silent workers share no output stream. Output
+  ownership, explicit priorities and integrated runtime assurance belong
+  to [#421](https://github.com/berkeleynerd/silver/issues/421).
+  [#422](https://github.com/berkeleynerd/silver/issues/422) tracks the
+  later Jorvik reassessment. This delivery does not select those extensions.
+
 ## Execution and evidence
 
 The [Ada single-task and body rules](../references/ada/2022/RM-9-1.html),
@@ -145,6 +170,24 @@ persistence for that interval under those conditions. The schedule and
 history proofs establish the corresponding universal safety claims.
 
 ## Delivery checks
+
+[PR #553](https://github.com/berkeleynerd/silver/pull/553) proposes the
+implementation at [`337427a7f0`](https://github.com/berkeleynerd/silver/tree/337427a7f0e26aa8cf12694a4d8516839cdc107c). The [Linux evidence](evidence/static-tasks-547-20261215/delivery/README.md)
+maps the five increments to their results. The [review dispositions](evidence/static-tasks-547-20261215/delivery/findings.md)
+trace each material finding to its reviewed version, repair and issue.
+The [independent source review](evidence/static-tasks-547-20261215/delivery/delivery-review-a17f.md)
+found no blocking discrepancy on the documented domain at `a17fcdb8bf`.
+The [repair review](evidence/static-tasks-547-20261215/delivery/repair-proof-review.md)
+covers the subsequent change to the form reader's proof and its Lean
+source correspondence.
+
+The physical comparison uses the inherited worker interpretation and
+contracts. A closed example and trace uniqueness remain separate questions
+under [#542](https://github.com/berkeleynerd/silver/issues/542). The Lean
+comparison uses normalized reports and reaches the publication request.
+The shared SPARK policy checks the raw report. The independent audit
+also examines Why and SARIF evidence. Successful publication still
+requires successful filesystem operations.
 
 The [independent admission review](evidence/static-tasks-547-20261215/admission-review.md)
 covers the worker reader, its schedule semantics and the bounded

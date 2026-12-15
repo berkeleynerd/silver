@@ -60,8 +60,10 @@ identifier `tasking` remains unsupported.
 | 5 | Reconcile all parent criteria, bounded execution, documentation, Rosetta and the complete Linux audits with independent review | [#551](https://github.com/berkeleynerd/silver/issues/551) |
 
 The [delivery plan](docs/ravenscar-tasking-plan.md#static-task-delivery)
-records the resolution of the task, operation and runtime choices. Keep #418 open through
-verified integration of the whole increment. The owner decides the merge.
+records the task, operation and runtime choices. [PR #553](https://github.com/berkeleynerd/silver/pull/553)
+includes the [Linux qualification and review](docs/evidence/static-tasks-547-20261215/delivery/README.md)
+for the five increments. Keep #418 open through integration on main.
+The owner decides the merge.
 
 **Merged on 2026-12-15 — one library-level protected object
 [#417](https://github.com/berkeleynerd/silver/issues/417).** The owner authorized
@@ -88,13 +90,13 @@ and assurance record ([#540](https://github.com/berkeleynerd/silver/issues/540))
 are part of the [renewed Linux validation and review](docs/evidence/protected-objects-508-20261211/integration-review/delivery-review-532.md).
 The [second review response](docs/protected-objects.md#response-to-review-543)
 records the remaining assumptions and the deferred driver contract work
-in [#545](https://github.com/berkeleynerd/silver/issues/545). Before
-admitting concurrent callers, #418 must establish [what each getter can
-observe across task switches](docs/ravenscar-tasking-plan.md#getter-observations-across-task-switches).
+in [#545](https://github.com/berkeleynerd/silver/issues/545). The #418
+form [excludes getters and ordinary wrappers](docs/ravenscar-tasking-plan.md#getter-observations-across-task-switches)
+from worker programs. Each direct call uses the state at its own acquisition.
 The [merge on main](https://github.com/berkeleynerd/silver/commit/85de4bb2f68364bb3b517197eda95da02041637d)
 has the same tree as `8c510b4033` and completes all four increments of #417.
 
-The environment task is the sole caller of the singleton's nonblocking
+In the #417 form the environment task alone calls the singleton's nonblocking
 procedures and read-only functions. PR #513 includes the long package name
 repair and the Singleton sample. The later Ravenscar increments #418–#421
 retain their order below.
@@ -253,7 +255,7 @@ preserved. The owner authorized its merge, completed as `e61805d3f6`.
 Following its merge, the owner selected #416 and the upfront #421 runtime/profile
 feasibility check, with relevant Rosetta samples included at each feature delivery.
 The [dated implementation authorization](docs/session-memory.md#2026-11-22--bounded-packages-and-ravenscar-feasibility-authorized)
-starts this increment; later tasking implementation remains planned.
+started the package increment. The near-term queue records later selections.
 The selected language delivery sequence is
 [milestone 28, Ravenscar foundations](https://github.com/berkeleynerd/silver/milestone/28);
 its [bounded plan](docs/ravenscar-tasking-plan.md) records scope, dependencies,

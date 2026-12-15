@@ -1,0 +1,29 @@
+{
+  "revision": "337427a7f0e26aa8cf12694a4d8516839cdc107c",
+  "run": "20261215T142548-f570897eb5a6",
+  "build": "20261215T140639-d375db70ebcd",
+  "cases": {
+    "null": {
+      "main.adb": "33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba",
+      "protected_example.adb": "83531a578e9e4c9cd4e8e42c5e49865a4ee85b7f88c0e28a075db3c725796697",
+      "protected_example.ads": "5c141fc66668b483e83cb6ec962a604a6ab5c48e887d534c05032add29051a62"
+    },
+    "advisory": {
+      "main.adb": "33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba",
+      "protected_example.adb": "d4c54b993388118a5e9f835b5ffcf6926b10462ce6c8779a0f2a31cd671f6c37",
+      "protected_example.ads": "5c141fc66668b483e83cb6ec962a604a6ab5c48e887d534c05032add29051a62"
+    }
+  },
+  "inputs": 257,
+  "binaries": {
+    "silver": "5dfba708bd2ef7f527ea7818aa9a7121fc7d4dc072d7ba30c7ee68a7492ca92d",
+    "silver_image_adapter": "e66a27f33405be2d888dc26a91a38358c541319ff70c503e15a8e89a3d378c75"
+  },
+  "managed_seconds": 33.395805761,
+  "digests": {
+    "events.jsonl": "bf79ada442f02c9b667a4b9219752e87c40d4b9ea9555119f9cdb92b75f4d61b",
+    "native.log": "2119c5cd791544334e7a2f52a658581dbcd802d096babe16519736fc6342542b",
+    "repair-cli.log": "70495cae87c093a89e7e56cf8ad7780138cb4faf1b7281588bd078107adb1f22",
+    "repair-cli.py": "76998f07c934a346792130b2c409fe5552cdd6f7963fa2c2d31bc992ec344821"
+  }
+}

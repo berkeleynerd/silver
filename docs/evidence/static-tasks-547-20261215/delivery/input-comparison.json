@@ -1,0 +1,45 @@
+{
+  "revision": "337427a7f0e26aa8cf12694a4d8516839cdc107c",
+  "native_preparation": "20261215T222819-6d18d1416112",
+  "regression_build": "20261215T140639-d375db70ebcd",
+  "regression": "20261215T140956-279c9b8a43a0",
+  "lean_focused": "20261215T140646-b7cccf3d6eaa",
+  "lean_complete": "20261215T172007-2eb8757f6bb7",
+  "matching_tool_digests": 12,
+  "matching_build_digests": 2729,
+  "differing_build_inputs": {
+    ".silver/linux-x86_64/generated/silver_build.ads": {
+      "native": "21d5ccd9ffd484014f34f268e2d9214ca406008e0ad1f7ef0e7b6ebdb981e4b5",
+      "regression_build": "bab7bd0757108bb642959b24d62c58b05348a1f3b5efd97fa07075ceb1af4d34",
+      "worktree_prefix_occurrences": 8
+    },
+    ".silver/linux-x86_64/generated/silver_image_config.ads": {
+      "native": "2ab5dd4ee46b41af5c7d8115c0d587ea5551512590556682dcf64ffe631063e1",
+      "regression_build": "9a1d40e57c0d787bb564fe09aa8ac09bdecf75ce2dabb0546ec476ddeb0dd15c",
+      "worktree_prefix_occurrences": 1
+    },
+    ".tools/linux-x86_64/alire/settings/settings.toml": {
+      "native": "c72170f763c44d8e016b233011deaec7afd97e3dca02dd2706c868c3b7b6ba8d",
+      "regression_build": "e191938f31523e8ca8dc68782ba88b4d2c2af92231a2f646459da09116edaa1c",
+      "worktree_prefix_occurrences": 2,
+      "index.last_update": {
+        "native": 299086051,
+        "regression_build": 299129277
+      }
+    }
+  },
+  "lean_native_identical_inputs": 159,
+  "lean_tests_identical_inputs": 3133,
+  "regression_build_tests_identical_inputs": 168,
+  "repair_git_sha256": {
+    "proof/Silver/OutputBodyCertificate.lean": "b49cadb3d65208397d0af89f7206c6939ecf3bb60604292583ff77b8c250b104",
+    "proof/Silver/OutputBodyLines0.lean": "c555b6acd9017e69806d5e52ece0746ead6eac17b30a8b1192c5cdcca29e05a1",
+    "proof/Silver/OutputBodyLines5.lean": "c9feb3df25963facedb90785c03b88b4e524ffaa1334e301a0fb2676310312e0",
+    "proof/Silver/OutputBodyLines6.lean": "7051a07b013fe31d2b387103e1a0974c25f59529ab15b08206b0a3ad24c568d5",
+    "proof/Silver/ReviewedOutputShape.lean": "26643047eaba991e17efc08d01faa46381d2b5ac2a691c9882672f89a2790c17",
+    "src/silver_output_profile.adb": "f4c7d238dfd2f910374edbf3764f05c916fb746792ef633708a21f22f09a352e"
+  },
+  "cli": "20261215T142548-f570897eb5a6",
+  "cli_inputs": 257,
+  "interrupted_preparation_identical": "20261215T141013-450e5cb25ec9"
+}
