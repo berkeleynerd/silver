@@ -480,6 +480,68 @@ def protected_inventory(package_name: str, package_inventory: dict, main_invento
                 integer_initializer_sites=set(initializers))
 
 
+def task_work_order_json(text: str):
+    """Decode deeply nested Why terms without depending on Python's call stack.
+
+    A legal eager Boolean chain can put more than a thousand arrays inside
+    one work order. Keep the standard decoder for scalar tokens, including
+    string escapes, and track open containers explicitly.
+    """
+    decoder = json.JSONDecoder()
+    space = re.compile(r"[ \t\r\n]*")
+
+    def skip(pos):
+        return space.match(text, pos).end()
+
+    def malformed(pos):
+        return json.JSONDecodeError("Malformed task work order", text, pos)
+
+    stack = []
+    pos = skip(0)
+    while True:
+        token = text[pos:pos + 1]
+        if token in ("[", "{"):
+            container = [] if token == "[" else {}
+            pos = skip(pos + 1)
+            closing = "]" if token == "[" else "}"
+            if text[pos:pos + 1] != closing:
+                stack.append(container)
+                continue
+            value = container
+            pos += 1
+        else:
+            value, pos = decoder.raw_decode(text, pos)
+
+        while True:
+            pos = skip(pos)
+            if not stack:
+                if pos != len(text):
+                    raise malformed(pos)
+                return value
+            parent = stack[-1]
+            if isinstance(parent, dict):
+                if not isinstance(value, str) or text[pos:pos + 1] != ":":
+                    raise malformed(pos)
+                require(value not in parent, "static tasks: duplicate JSON object member")
+                stack.append(value)
+                pos = skip(pos + 1)
+                break
+            if isinstance(parent, str):
+                stack.pop()
+                stack[-1][parent] = value
+                closing = "}"
+            else:
+                parent.append(value)
+                closing = "]"
+            if text[pos:pos + 1] == ",":
+                pos = skip(pos + 1)
+                break
+            if text[pos:pos + 1] != closing:
+                raise malformed(pos)
+            pos += 1
+            value = stack.pop()
+
+
 def read_main_work_order(path: Path, *, task: bool = False) -> dict | None:
     """Read a present work order and distinguish it from a genuinely absent one."""
     subject = "static task" if task else "Main"
@@ -494,7 +556,7 @@ def read_main_work_order(path: Path, *, task: bool = False) -> dict | None:
         with open(path, encoding="utf-8", opener=lambda name, flags: os.open(name, flags | os.O_NONBLOCK)) as stream:
             require(stat.S_ISREG(os.fstat(stream.fileno()).st_mode),
                     f"application: {subject} proof work order is not a regular file: {path}")
-            tree = json.load(stream, object_pairs_hook=unique_json_object if task else None)
+            tree = task_work_order_json(stream.read()) if task else json.load(stream)
     except (OSError, UnicodeError, json.JSONDecodeError, RecursionError) as error:
         raise EvidenceError(f"application: cannot read {subject} proof work order: {path}") from error
     require(isinstance(tree, dict) and isinstance(tree.get("theory_declarations"), list),
@@ -992,6 +1054,7 @@ def static_task_ali(report_dir: Path, inventory: dict) -> str:
         headers = [row for row in rows if row[0] == "QQ"]
         require(len(headers) == 1 and len(headers[0]) == 4
                 and headers[0][:3] == ("QQ", "SPARKVERSION", "FSF")
+                and len(headers[0][3]) <= 4096 + 16
                 and re.fullmatch(r"16\.1\.(?:0|[1-9][0-9]*)", headers[0][3]),
                 "static tasks: invalid ALI proof version")
         header, = headers
@@ -1005,14 +1068,24 @@ def static_task_ali(report_dir: Path, inventory: dict) -> str:
         originals = [(unit + "%b", physical + ".adb")]
         if unit == package:
             originals.append((unit + "%s", stem + ".ads"))
-        require([row[1:3] for row in rows if row[0] == "U"] == [tuple(item) for item in originals],
+        units = [row for row in rows if row[0] == "U"]
+        require(all(len(row) >= 4 for row in units) and [row[1:3] for row in units] == originals,
                 "static tasks: ALI selects the wrong original sources")
-        checksums = [row[3] for row in rows if len(row) == 5 and row[:2] == ("D", stem + ".ads")
-                     and row[4] == package + "%s" and re.fullmatch(r"[0-9a-fA-F]{8}", row[3])]
-        require(len(checksums) == 1, "static tasks: missing original specification dependency")
-        spec_checksums.update(checksums)
+        dependencies = [row for row in rows if row[0] == "D"]
+        require(all(len(row) >= 2 for row in dependencies), "static tasks: malformed dependency")
+        specs = [row for row in dependencies if row[1] == stem + ".ads"]
+        require(len(specs) == 1 and len(specs[0]) == 5 and specs[0][4] == package + "%s"
+                and re.fullmatch(r"[0-9a-fA-F]{8}", specs[0][3])
+                and rows.index(units[-1]) < rows.index(specs[0]) < rows.index(header),
+                "static tasks: missing or malformed original specification dependency")
+        spec_checksums.add(specs[0][3])
         actual = Counter(row[1:] for row in proof_rows if row[1] in kinds)
         require(actual == Counter(expected), "static tasks: ALI task instances, direct calls or locks disagree")
+        if unit == package:
+            for worker, action in targets.items():
+                require(proof_rows.index(("GG", "EK_DIRECT_CALLS", worker, "1", action))
+                        < proof_rows.index(("GG", "EK_LOCKING_CALL", worker, instance, action)),
+                        "static tasks: ALI locking edge precedes its direct call")
     require(len(versions) == 1 and len(spec_checksums) == 1,
             "static tasks: ALI versions or specification dependencies disagree")
     return versions.pop()
@@ -1031,7 +1104,7 @@ def why_nodes(term):
             pending.extend(item for item in reversed(node) if isinstance(item, list))
 
 
-def why_check(node):
+def why_check(node, *, action_span=None):
     if not why_tag(node, "W_LOC_LABEL", 5) or not why_tag(node[4], "W_LABEL", 5):
         return None
     labels = node[4][3]
@@ -1043,7 +1116,14 @@ def why_check(node):
                          checks[0])
     require(match is not None, "static tasks: malformed Why check label")
     check_id, rule, file, line, column = match.groups()
-    require(node[3] == [file, int(line)], "static tasks: inconsistent Why check location")
+    # W_LOC_LABEL records Safe_First_Sloc. GP_Check uses the operator's
+    # Sloc for a scalar expression, which can start on an earlier line.
+    location = node[3]
+    require(isinstance(location, list) and len(location) == 2 and location[0] == file
+            and type(location[1]) is int and
+            (location[1] == int(line) if action_span is None else
+             action_span[0][0] <= location[1] <= int(line) <= action_span[1][0]),
+            "static tasks: inconsistent Why check location")
     return check_id, rule, file, int(line), int(column)
 
 
@@ -1073,6 +1153,18 @@ def why_definition(tree: dict, theory_name: str) -> list:
     return definitions[0]
 
 
+# GNATprove 16.1, why-keywords.adb Update_Keywords. GNAT2Why appends
+# two underscores to a reserved Why short name. The expanded module
+# name and the physical work order keep the original identifier.
+WHY_KEYWORDS = frozenset("""
+abstract absurd alias any as assert assume at axiom begin break by check clone coinductive
+constant continue diverges do done downto else end ensures epsilon exception exists export false
+float for forall fun function ghost goal if import in inductive invariant label lemma let match
+meta module mutable not old partial predicate private pure raise raises range reads rec ref
+requires return returns scope so then theory to true try type use val variant while with writes
+""".split())
+
+
 def static_task_work(report_dir: Path, inventory: dict) -> dict[str, Counter]:
     """Check worker work orders and recover scalar checks independently of .spark."""
     expected: dict[str, Counter] = {}
@@ -1087,12 +1179,15 @@ def static_task_work(report_dir: Path, inventory: dict) -> dict[str, Counter]:
         point = inventory["owners"][owner]
         post = why_check(definition[7])
         require(post is not None and post[1:] == (TASK_NONTERMINATION, spec, *point)
-                and why_tag(definition[7][4][4], "W_LITERAL", 4) and definition[7][4][4][3] == 1,
+                and why_tag(definition[7][4][4], "W_LITERAL", 4)
+                and type(definition[7][4][4][3]) is int and definition[7][4][4][3] == 1,
                 "static tasks: invalid nontermination Why postcondition")
         body = list(why_nodes(definition[9]))
         checks = [(node, check) for node in body if (check := why_check(node)) is not None]
-        assertions = [node[3] for node in body if why_tag(node, "W_ASSERT", 4)]
-        require(len(checks) == 1 and checks[0][0] in assertions
+        # EW_Check is 1. EW_Assume has the same payload but supplies no proof.
+        assertions = [node[3] for node in body if why_tag(node, "W_ASSERT", 5)
+                      and type(node[4]) is int and node[4] == 1]
+        require(len(checks) == 1 and any(checks[0][0] is assertion for assertion in assertions)
                 and checks[0][1][1:] == (TASK_CEILING, spec, *point),
                 "static tasks: missing or misplaced ceiling Why assertion")
         ceiling = checks[0][0][4][4]
@@ -1107,7 +1202,10 @@ def static_task_work(report_dir: Path, inventory: dict) -> dict[str, Counter]:
         require(len(calls) == len(loops) == 1 and any(node is calls[0] for node in why_nodes(loops[0][6])),
                 "static tasks: expected one Why acquisition inside the worker loop")
         name, module = why_identifier(calls[0][3])
-        require(isinstance(name, str) and name.lower() == target.rsplit(".", 1)[1]
+        short = target.rsplit(".", 1)[1]
+        if short in WHY_KEYWORDS:
+            short += "__"
+        require(isinstance(name, str) and name.lower() == short
                 and module.lower() == symbols[target].lower() + "___program_fun",
                 "static tasks: Why worker acquisition disagrees with original source")
         expected[owner] = Counter({(TASK_NONTERMINATION, spec, *point): 1, (TASK_CEILING, spec, *point): 1})
@@ -1119,7 +1217,8 @@ def static_task_work(report_dir: Path, inventory: dict) -> dict[str, Counter]:
             continue
         suffix = "__subprogram_def" if owner in inventory["actions"] else "__protected_type"
         terms = why_definition(tree, symbol + suffix)[9]
-        checks = {check for node in why_nodes(terms) if (check := why_check(node)) is not None}
+        span = inventory["actions"].get(owner)
+        checks = {check for node in why_nodes(terms) if (check := why_check(node, action_span=span)) is not None}
         require(bool(checks) and len({check[0] for check in checks}) == len(checks),
                 "static tasks: invalid scalar Why work order")
         expected[owner] = Counter(check[1:] for check in checks)

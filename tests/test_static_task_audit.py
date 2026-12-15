@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from scripts.check_evidence import EvidenceError, audit_reports
+from scripts.check_evidence import EvidenceError, audit_reports, task_work_order_json
 from tests.test_protected_reports import CASES as FINITE_CASES, blob
 
 
@@ -290,6 +290,64 @@ class StaticTaskAuditTests(unittest.TestCase):
         self.write_reports()
         with self.assertRaisesRegex(EvidenceError, "claims or dependencies"):
             self.audit()
+
+    def test_deep_work_order_and_strict_json(self):
+        depth = 2500
+        term = '["W_CALL",' * depth + '"end"' + ']' * depth
+        parsed = task_work_order_json('{"theory_declarations":' + term + '}')
+        node = parsed["theory_declarations"]
+        for _ in range(depth):
+            self.assertEqual(node[0], "W_CALL")
+            node = node[1]
+        self.assertEqual(node, "end")
+        payload = {"a": [1, False, None, {}, {"α": "[],\"{}"}], "b": [1.5, []]}
+        self.assertEqual(task_work_order_json(json.dumps(payload, indent=2)), payload)
+        for text in ('[1,]', '{"a":0,}', '[1 2]', '[1}', '{"a":}', '{"a" 0}', '[] []',
+                     '{false:1}', '[', '["x"', '{}x', '{"a":1,"\\u0061":2}'):
+            with self.subTest(text=text), self.assertRaises((EvidenceError, json.JSONDecodeError)):
+                task_work_order_json(text)
+
+    def test_worker_assertion_cannot_be_assumed_or_untyped(self):
+        self.prepare("single")
+        self.write_reports()
+        path = self.reports / (STEM + "__producerTK.gnat-json")
+        original = path.read_text()
+        for kind in (2, True, None):
+            with self.subTest(kind=kind):
+                tree = json.loads(original)
+                assertion = tree["theory_declarations"][0][3][0][9][0]
+                if kind is None:
+                    assertion.pop()
+                else:
+                    assertion[4] = kind
+                self.write(path.name, tree)
+                with self.assertRaisesRegex(EvidenceError, "ceiling Why assertion"):
+                    self.audit()
+        tree = json.loads(original)
+        tree["theory_declarations"][0][3][0][7][4][4][3] = True
+        self.write(path.name, tree)
+        with self.assertRaisesRegex(EvidenceError, "nontermination Why"):
+            self.audit()
+
+    def test_indexed_headers_and_call_order_even_when_phases_match(self):
+        self.prepare("single")
+        self.write_reports()
+        path = self.reports / (STEM + "~1.ali")
+        original = path.read_text()
+        unit, spec, dependency, version = original.splitlines()[:4]
+        direct, lock = ["GG " + row for row in self.package_rows[-2:]]
+        for old, new in ((dependency, dependency + "\nD " + SPEC + " bad"),
+                         (unit, unit.rsplit(" ", 1)[0]),
+                         (spec + "\n" + dependency, dependency + "\n" + spec),
+                         (version, version[:-1] + "1" * 4108),
+                         (direct + "\n" + lock, lock + "\n" + direct)):
+            with self.subTest(old=old):
+                changed = original.replace(old, new)
+                self.assertNotEqual(original, changed)
+                path.write_text(changed)
+                (self.reports / "phase1" / path.name).write_text(changed)
+                with self.assertRaises(EvidenceError):
+                    self.audit()
 
     def test_long_worker_uses_full_theory_inside_shortened_file(self):
         self.prepare("single")

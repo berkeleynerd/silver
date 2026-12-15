@@ -40,10 +40,10 @@ def linux_stack(mib: int):
         resource.setrlimit(resource.RLIMIT_STACK, original)
 
 
-def invoke(*args: str | Path, cwd: Path = ROOT) -> subprocess.CompletedProcess[str]:
+def invoke(*args: str | Path, cwd: Path = ROOT, timeout: int = 120) -> subprocess.CompletedProcess[str]:
     return subprocess.run([str(SILVER), *(str(arg) for arg in args)], cwd=cwd,
                           text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                          timeout=120)
+                          timeout=timeout)
 
 
 class SilverIntegrationTests(unittest.TestCase):

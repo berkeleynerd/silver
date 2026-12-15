@@ -9,7 +9,7 @@ with Silver_Package_Bindings;
 with Silver_Report_Reader;
 
 --  Exercise the native .spark policy in isolation. The driver separately
---  checks the ALI and Why evidence before selecting the Main ceiling state.
+--  checks the ALI call graph. The Python audit also checks Why and SARIF.
 procedure Static_Task_Report_Probe is
    package Units renames Silver_Application_Units;
    package Metadata renames Silver_Application_Report_Metadata;
