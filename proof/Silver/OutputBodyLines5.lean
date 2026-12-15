@@ -735,6 +735,12 @@ def outputBodyTokens_line_1de9e4d4ef23844879fe755cd90442362244f51e24816e522ed78d
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_1df06f424cb9c0bf83372bbc4600609b8a7f7773d9700a58694fb0c86ac69c8c : LineCertificate where
+  text := "        Main_Name), Semicolon);"
+  tokens := ["main_name", ")", ",", "semicolon", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_1dfffc702d0de457799eec84a7d535322d20fbd2e4142e96164fc544fa4b73e9 : LineCertificate where
   text := "      elsif Declaration_At (Text, State, Arguments, Library_Info).Position = 0 then Invalid_State"
   tokens := ["elsif", "declaration_at", "(", "text", ",", "state", ",", "arguments", ",", "library_info", ")", ".", "position", "=", "0", "then", "invalid_state"]
@@ -918,6 +924,12 @@ def outputBodyTokens_line_2599bf60498631b5fc0e7051d194808c0cba506a864e85b7631e67
 def outputBodyTokens_line_259b9d177bb28fb386274a6537be9c730f7bca099a6e8ba8668891a765223890 : LineCertificate where
   text := "      Scalar_Names : Scalar_Expressions.Environment;"
   tokens := ["scalar_names", ":", "scalar_expressions", ".", "environment", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_259f2549b1a63c94dd22f9ceff8fd0cb68605ce6508001bbae2717133311773b : LineCertificate where
+  text := "            return No_Tasks;"
+  tokens := ["return", "no_tasks", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
@@ -1803,6 +1815,12 @@ def outputBodyTokens_line_4d9ed6e26c953ee53658b3dc32c4bb66a6ff7eba737c59377fea9f
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_4db94789c002fd63168d4b0c9d2c875c2d68d745d543fd41b7d9d43d1dae6d29 : LineCertificate where
+  text := "         Charge_Unit (Normalized (Units.Unit_Source (Sources, Unit)), Remaining, Charged);"
+  tokens := ["charge_unit", "(", "normalized", "(", "units", ".", "unit_source", "(", "sources", ",", "unit", ")", ")", ",", "remaining", ",", "charged", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_4dbdb0814fa078f8fba705573723c403c90634453df29bc082c871d2c05ad830 : LineCertificate where
   text := "     (Text : String; Environment : Procedures.Metadata; Item : Procedures.Signature)"
   tokens := ["(", "text", ":", "string", ";", "environment", ":", "procedures", ".", "metadata", ";", "item", ":", "procedures", ".", "signature", ")"]
@@ -2184,6 +2202,12 @@ def outputBodyTokens_line_5dbd6fc8a3520a923cace5ec428af3c581c165653f75d5c32045e7
 def outputBodyTokens_line_5dc160cffb38ef0e37ef74ad30d304ce9a598addf502497cb8b14422099fd8dc : LineCertificate where
   text := "             Mask_First, Mask_After, Catalog) = Expected"
   tokens := ["mask_first", ",", "mask_after", ",", "catalog", ")", "=", "expected"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_5dc6790508e8e49bd8e08962570b2e108a379067c0c50fe138f41ec2d5b5364c : LineCertificate where
+  text := "   end Task_Main;"
+  tokens := ["end", "task_main", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
@@ -3345,6 +3369,12 @@ def outputBodyTokens_line_9503cba9d0c45c2bf63deb7e1de03133a2ff0aef23a557abbafc0d
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_950baa9c4c846986f9bf282e8a4c4a8911e6778a61b62658811c18317d41259e : LineCertificate where
+  text := "         Text : constant String := Sources.Pool (1 .. Sources.Used);"
+  tokens := ["text", ":", "constant", "string", ":=", "sources", ".", "pool", "(", "1", "..", "sources", ".", "used", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_950ce35f22d913b314350998491f9c53afce04b14862971bc03b9792d573d695 : LineCertificate where
   text := "         if Inner_Scan.Position <= Scan.Position then return Invalid_Body (Scan); end if;"
   tokens := ["if", "inner_scan", ".", "position", "<=", "scan", ".", "position", "then", "return", "invalid_body", "(", "scan", ")", ";", "end", "if", ";"]
@@ -3462,6 +3492,12 @@ def outputBodyTokens_line_95f6f602bb4a2b9ebbd9d1a78c8256baba4ac1505c70c2e1af7137
 def outputBodyTokens_line_9d14d5cfb727a5823344fcf1d01fb7b173d49c73a1facff175da961f60e6cfbd : LineCertificate where
   text := "   type Subtype_Environment is record"
   tokens := ["type", "subtype_environment", "is", "record"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_9d17e2349800bcbc593bb28472b68c4cd260f526e816ac57056cc42c298df26c : LineCertificate where
+  text := "         Workers := Silver_Static_Tasks.Completions (Impl, Frame.Position, Info, Declared);"
+  tokens := ["workers", ":=", "silver_static_tasks", ".", "completions", "(", "impl", ",", "frame", ".", "position", ",", "info", ",", "declared", ")", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

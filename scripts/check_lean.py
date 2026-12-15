@@ -61,6 +61,8 @@ CERTIFICATE_ROOTS = {
     Path("Silver/IntegerLiteralBodyCertificate.lean"): "silver_integer_literals.adb",
     Path("Silver/ProfileSpecCertificate.lean"): "silver_profile.ads",
     Path("Silver/ProfileBodyCertificate.lean"): "silver_profile.adb",
+    Path("Silver/StaticTasksSpecCertificate.lean"): "silver_static_tasks.ads",
+    Path("Silver/StaticTasksBodyCertificate.lean"): "silver_static_tasks.adb",
     Path("Silver/OutputSpecCertificate.lean"): "silver_output_profile.ads",
     Path("Silver/OutputBodyCertificate.lean"): "silver_output_profile.adb",
     Path("Silver/OutputLexicalSpecCertificate.lean"): "silver_output_lexical.ads",

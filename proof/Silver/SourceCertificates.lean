@@ -2,6 +2,8 @@ module
 
 public import Silver.ApplicationUnitsSpecCertificate
 public import Silver.ApplicationUnitsBodyCertificate
+public import Silver.StaticTasksSpecCertificate
+public import Silver.StaticTasksBodyCertificate
 public import Silver.PackageBindingsSpecCertificate
 public import Silver.PackageBindingsBodyCertificate
 

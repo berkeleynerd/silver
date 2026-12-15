@@ -24,6 +24,14 @@ input_file profileBodySource where
   path := "../src/silver_profile.adb"
   text := false
 
+input_file staticTasksSpecSource where
+  path := "../src/silver_static_tasks.ads"
+  text := false
+
+input_file staticTasksBodySource where
+  path := "../src/silver_static_tasks.adb"
+  text := false
+
 input_file outputProfileSpecSource where
   path := "../src/silver_output_profile.ads"
   text := false
@@ -102,6 +110,16 @@ lean_lib ProfileBodySource where
   roots := #[]
   globs := #[.one `Silver.ProfileBodySource]
   needs := #[profileBodySource]
+
+lean_lib StaticTasksSpecSource where
+  roots := #[]
+  globs := #[.one `Silver.StaticTasksSpecSource]
+  needs := #[staticTasksSpecSource]
+
+lean_lib StaticTasksBodySource where
+  roots := #[]
+  globs := #[.one `Silver.StaticTasksBodySource]
+  needs := #[staticTasksBodySource]
 
 lean_lib OutputProfileSpecSource where
   roots := #[]

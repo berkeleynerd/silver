@@ -81,6 +81,12 @@ def outputBodyTokens_line_0651e81f3b3d71875510bb47c052fbe3f841de71106e42f5640922
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_0658ce13da709eab7bdebd74f66a93b9f82d7b0d57d9bb641d408a63df5b0387 : LineCertificate where
+  text := "         Spec : constant String := Units.Prefix (Sources, Units.Package_Specification);"
+  tokens := ["spec", ":", "constant", "string", ":=", "units", ".", "prefix", "(", "sources", ",", "units", ".", "package_specification", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_0662d2b39d8f600e8f172b75ee26c0672946899e50e420cc5d23fd42d6a91985 : LineCertificate where
   text := "   function Character_At"
   tokens := ["function", "character_at"]
@@ -1647,6 +1653,12 @@ def outputBodyTokens_line_4e1828769505e6e989d99dbc16c4fcb450cb3f3424adc70d383345
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_4e213c088f204e6eeb9870030051953cdad442fbdf877e07fea02f24c59d16c4 : LineCertificate where
+  text := "      return (if Skip_At (Text, P) = Text'Last + 1 then Name else Packages.No_Name);"
+  tokens := ["return", "(", "if", "skip_at", "(", "text", ",", "p", ")", "=", "text", "'", "last", "+", "1", "then", "name", "else", "packages", ".", "no_name", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_4e214b138af24f2ad701e4883cf012f01b2e5f8227925e3f1795f6a00389c166 : LineCertificate where
   text := "   function Primary_Model"
   tokens := ["function", "primary_model"]
@@ -2199,6 +2211,12 @@ def outputBodyTokens_line_5eeed473ad6217b2c599a96c90e0dfb08fe8138aa76d6596c487f3
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_660418415da38a8ef379b9ed1e135b0a7d791a352d9a9a634996dbb38d820e62 : LineCertificate where
+  text := "           or else not Packages.Same_Name (Impl, (First, Last), (Info.Name_First, Info.Name_After))"
+  tokens := ["or", "else", "not", "packages", ".", "same_name", "(", "impl", ",", "(", "first", ",", "last", ")", ",", "(", "info", ".", "name_first", ",", "info", ".", "name_after", ")", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_66061f2f2bd1750de3f830c3640e15af98b0045544fc7a2a9c6e357831351949 : LineCertificate where
   text := "          (Text, Delimiter_After, Scalar_Names, Arrays => Arrays);"
   tokens := ["(", "text", ",", "delimiter_after", ",", "scalar_names", ",", "arrays", "=>", "arrays", ")", ";"]
@@ -2367,6 +2385,12 @@ def outputBodyTokens_line_6e2011cb2cfd4c9349afa61e4110815dfc2253fa5861e366140ee5
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_6e2ec629a0ca78245ecf0fabb0a96e3442b0652151be826bba6edb6c1a102b1b : LineCertificate where
+  text := "         if Frame.Position = 0 or else not Valid_State (Impl, Frame) then return No_Tasks; end if;"
+  tokens := ["if", "frame", ".", "position", "=", "0", "or", "else", "not", "valid_state", "(", "impl", ",", "frame", ")", "then", "return", "no_tasks", ";", "end", "if", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_6e4836f3cfe21e8bb3daf736fec54bc916c39a5e4331b5e52303b2baa56f11c4 : LineCertificate where
   text := "      and then Left.Dynamic_First = Right.Dynamic_First and then Left.Dynamic_After = Right.Dynamic_After"
   tokens := ["and", "then", "left", ".", "dynamic_first", "=", "right", ".", "dynamic_first", "and", "then", "left", ".", "dynamic_after", "=", "right", ".", "dynamic_after"]
@@ -2460,6 +2484,12 @@ def outputBodyTokens_line_6ecf6aced7fba30a8eacfe87d7522fd4d7a5430eb982e6f00a366b
 def outputBodyTokens_line_6edf6f9a262ce5f3e04bea83ff5f416507a3e5fe1216b9699181e8b6ec3f6dec : LineCertificate where
   text := "   --  A:Boolean:=B; consumes thirteen bytes. Boolean metadata is immutable;"
   tokens := []
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_6ee3214eea690f6d137d451aa95849115e0da470989c5be8786d1b9445d6ada9 : LineCertificate where
+  text := "         if Info.Units /= Sources.Units or else not Packages.Has_Main_Declaration (Text, Info)"
+  tokens := ["if", "info", ".", "units", "/=", "sources", ".", "units", "or", "else", "not", "packages", ".", "has_main_declaration", "(", "text", ",", "info", ")"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
@@ -2913,6 +2943,12 @@ def outputBodyTokens_line_864034e7a2cf6212a4ce441e74fdb7a404fa64f474111f2d180b26
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_8642439892d10b0285f5cbf7537e980f87ba445d33e8e37f35868899d1c3e70d : LineCertificate where
+  text := "         if Frame.Position = 0 or else not Valid_State (Spec, Frame) then return No_Tasks; end if;"
+  tokens := ["if", "frame", ".", "position", "=", "0", "or", "else", "not", "valid_state", "(", "spec", ",", "frame", ")", "then", "return", "no_tasks", ";", "end", "if", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_864964a5eb8cc1405c9a02f474d082caee0eae145c79414c73cf1f4103a61da8 : LineCertificate where
   text := "       Post => Valid_State (Text, Step'Result);"
   tokens := ["post", "=>", "valid_state", "(", "text", ",", "step", "'", "result", ")", ";"]
@@ -3033,6 +3069,12 @@ def outputBodyTokens_line_8e5c890987cbeff503d26e9933c8fd8dc5da5fd435e5ec7eddf28e
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_8e5f759b9bb5e7983304bd3a748d0cd9f9a056cd784004d82a5e60fee92087e1 : LineCertificate where
+  text := "      P := Take_Token (Text, Last, Semicolon);"
+  tokens := ["p", ":=", "take_token", "(", "text", ",", "last", ",", "semicolon", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_8e6a61a9fa10b56401f5c27860baaf003d2af63357c446a6c209f87f0c07d329 : LineCertificate where
   text := "                        when Names.Validity_Call => \"input_is_valid\","
   tokens := ["when", "names", ".", "validity_call", "=>", "\"input_is_valid\"", ","]
@@ -3072,6 +3114,12 @@ def outputBodyTokens_line_8e8e397aa6a80f1636a855b6268f1d06df1e19d86fec375d7dea8d
 def outputBodyTokens_line_8e95264a4e25ddfc160c2b67c410523acd7f1c2aa904a327b46f7a3c11f18b02 : LineCertificate where
   text := "              (Text, Frame, Result, Frame.Procedures.Parameters (Index), Declaration_Count, Catalog);"
   tokens := ["(", "text", ",", "frame", ",", "result", ",", "frame", ".", "procedures", ".", "parameters", "(", "index", ")", ",", "declaration_count", ",", "catalog", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_8ea6389c27f950df807bf358b9a882cb929ef6f74e46acfc0873fcafd989702e : LineCertificate where
+  text := "         return No_Tasks;"
+  tokens := ["return", "no_tasks", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
@@ -3246,6 +3294,12 @@ def outputBodyTokens_line_969499624072f60d517909f6f2410186685e1ac6e4398d4519a858
 def outputBodyTokens_line_96991768a604ab16e9662120e92210ada057bc9914170186a2759d5c10f5dd5f : LineCertificate where
   text := "         Original_Tail : constant Body_Scan (Scan.Count) :="
   tokens := ["original_tail", ":", "constant", "body_scan", "(", "scan", ".", "count", ")", ":="]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_96a879fcd8a75461f0c21740c6536ee0517801f1c7a453f8957b93d150743a98 : LineCertificate where
+  text := "     (Text : String; Start : Literal_Position; Unit_Name : Packages.Name_Span)"
+  tokens := ["(", "text", ":", "string", ";", "start", ":", "literal_position", ";", "unit_name", ":", "packages", ".", "name_span", ")"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
@@ -3549,6 +3603,12 @@ def outputBodyTokens_line_a62b7dfe00d491726b462c356133a0c9d33e6d9eaa4e25f9b108e3
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_a63e0dfbbf0c53610362c92ed2468d3331bb4b5684b4145ff90d813deee5a31b : LineCertificate where
+  text := "           Package_Word (Impl, Package_Word (Impl, Clauses.After, \"package\"), \"body\"));"
+  tokens := ["package_word", "(", "impl", ",", "package_word", "(", "impl", ",", "clauses", ".", "after", ",", "\"package\"", ")", ",", "\"body\"", ")", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_a64d6cdfc6f0b3bd504412576e3af2e3e4efa15a8d8f6812caa98a4a43d148b5 : LineCertificate where
   text := "               exit when not With_Clause and then not Use_Clause;"
   tokens := ["exit", "when", "not", "with_clause", "and", "then", "not", "use_clause", ";"]
@@ -3738,6 +3798,12 @@ def outputBodyTokens_line_ae66a28190060281996b157783e2075c2689a9748db37284743934
 def outputBodyTokens_line_ae71599a54a13502bbc3050896ee4a2a1c5895be8ce3c031e43c5306d7dac080 : LineCertificate where
   text := "      Locals : Procedures.Metadata; Position : Literal_Position) return Procedure_Head is"
   tokens := ["locals", ":", "procedures", ".", "metadata", ";", "position", ":", "literal_position", ")", "return", "procedure_head", "is"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_ae768cf4d22eeea3a6b1230a717748045acef3e483d078e620f140d57b26c523 : LineCertificate where
+  text := "         First : constant Literal_Position := Skip_At (Spec, Package_Word (Spec, 1, \"package\"));"
+  tokens := ["first", ":", "constant", "literal_position", ":=", "skip_at", "(", "spec", ",", "package_word", "(", "spec", ",", "1", ",", "\"package\"", ")", ")", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
@@ -4863,6 +4929,12 @@ def outputBodyTokens_line_def8037b9ad1220755af0a60c7bd87b4810587a60661565225bea7
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_defbf18749d6778b983867bd3f0c1896c45a0224e651dc34b362b5079f1252e7 : LineCertificate where
+  text := "   --  Main cannot enter an ordinary wrapper while a worker is running."
+  tokens := []
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_e604ba8401706ca7a08f83032c990cc9cd31017a9c1bb6dc05898ab201a469eb : LineCertificate where
   text := "         Inner_Scan.Writes := Result.Writes;"
   tokens := ["inner_scan", ".", "writes", ":=", "result", ".", "writes", ";"]
@@ -4920,6 +4992,12 @@ def outputBodyTokens_line_e62e6c5a12a8d88c7640b6d9b02f56b7cef14cf5cb040fb9b2578d
 def outputBodyTokens_line_e62f27cbf98889dc00ec5116b08f76362c4db48a430990e2a1882746de1551bf : LineCertificate where
   text := "        and then Lowercase (Text (Position + 2)) = 'r'"
   tokens := ["and", "then", "lowercase", "(", "text", "(", "position", "+", "2", ")", ")", "=", "'r'"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_e63f80313dbcf8abd07b31b8e176d9794e468f0207c9de373d518d80026273a7 : LineCertificate where
+  text := "      First : constant Literal_Position := Skip_At (Text, Take_Token (Text, Start, With_Keyword));"
+  tokens := ["first", ":", "constant", "literal_position", ":=", "skip_at", "(", "text", ",", "take_token", "(", "text", ",", "start", ",", "with_keyword", ")", ")", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
@@ -5337,6 +5415,12 @@ def outputBodyTokens_line_f6d4edf1d51ed05861d39f448cf79a571ccae0d13f61182ba3a59d
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_f6e8e370c876a2ca475c741fe8c83890c50ae9e13f194581820044ba7423837a : LineCertificate where
+  text := "           (Info.Name_First, Info.Name_After));"
+  tokens := ["(", "info", ".", "name_first", ",", "info", ".", "name_after", ")", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_f6ec86a9dbf2769e418193e15bc7f9dd80a7874be2cb0c4dc69b6fcd15643f58 : LineCertificate where
   text := "   end Body_Tail;"
   tokens := ["end", "body_tail", ";"]
@@ -5508,6 +5592,12 @@ def outputBodyTokens_line_fef178152f89c0ec6976563430b738dbf474be58cd263b226285ee
 def outputBodyTokens_line_fef5902e1858bc038b4c0e95ce069933333596fb378af3175fa8c365824abc7b : LineCertificate where
   text := "            (Parameter.First, Parameter.After, False, 0, 0, False, False))))))"
   tokens := ["(", "parameter", ".", "first", ",", "parameter", ".", "after", ",", "false", ",", "0", ",", "0", ",", "false", ",", "false", ")", ")", ")", ")", ")", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_fef9e88c31ead1c937306b2ed0ed10eb79ea998e0741927e0f32c1414416ca96 : LineCertificate where
+  text := "         if not Packages.Complete_Metadata (Text, Info) then return No_Tasks; end if;"
+  tokens := ["if", "not", "packages", ".", "complete_metadata", "(", "text", ",", "info", ")", "then", "return", "no_tasks", ";", "end", "if", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

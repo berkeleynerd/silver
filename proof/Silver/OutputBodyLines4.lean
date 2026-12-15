@@ -147,6 +147,12 @@ def outputBodyTokens_line_04d3d8282a551b9a34f519002e76978c21a2214a8ab618a648bb62
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_04d631425e0b287947bb3bdf38c2fdb929d74a3598a2d398d74416ee4e405c5c : LineCertificate where
+  text := "         if not Valid_State (Impl, Frame) or else Clauses.After /= Start"
+  tokens := ["if", "not", "valid_state", "(", "impl", ",", "frame", ")", "or", "else", "clauses", ".", "after", "/=", "start"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_04d69d38d96cb4186f0d235ed2862d7e36718d9ea27af4869a04ebadd4896a89 : LineCertificate where
   text := "   type Function_Catalog (Formal_Count : Functions.Formal_Count) is record"
   tokens := ["type", "function_catalog", "(", "formal_count", ":", "functions", ".", "formal_count", ")", "is", "record"]
@@ -846,6 +852,12 @@ def outputBodyTokens_line_2c18a42c82022c4e4c0c7e96e67a46710f1557d11f558234a72674
 def outputBodyTokens_line_2c196d8432b1af24c839b28cdfa0f8f176f607459950b50ba5476d6bda58e6ba : LineCertificate where
   text := "         pragma Loop_Invariant (Result.Count = Context.Scalar_Names.Count);"
   tokens := ["pragma", "loop_invariant", "(", "result", ".", "count", "=", "context", ".", "scalar_names", ".", "count", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_2c1fb1ab61e8315f51c7c014d14074bbb1f5dbe0213feb77f7bdc0e9f8639091 : LineCertificate where
+  text := "         Info.IO_Loaded := Clauses.IO_With or Clauses.Arguments_With;"
+  tokens := ["info", ".", "io_loaded", ":=", "clauses", ".", "io_with", "or", "clauses", ".", "arguments_with", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
@@ -1728,6 +1740,12 @@ def outputBodyTokens_line_5458a6160268fab98a5bc9cbf96274dd29e0e04ff70cab149e3b3f
 def outputBodyTokens_line_545933d54fea1a71c1c57d747da4825f32b67ee4a5f69ecb0231f2524a2842d2 : LineCertificate where
   text := "               Input.Scan.Reads.State_Reads := Reads;"
   tokens := ["input", ".", "scan", ".", "reads", ".", "state_reads", ":=", "reads", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_545db64c91ad4777af4e866abaf72f684e27f1de221114cf06304c5af8f815bf : LineCertificate where
+  text := "         Info.Body_Name_After := Last;"
+  tokens := ["info", ".", "body_name_after", ":=", "last", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
@@ -3705,6 +3723,12 @@ def outputBodyTokens_line_a4854f6dfa7f05cee5b45345124add4718c78ca9ae278fe6ef4e29
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_a485acb57539781a5320110ddfad6f69a0392e1bbbfda9637fcef10e35c19f20 : LineCertificate where
+  text := "      --  Every admitted operation has a source caller. No unused, ordinary"
+  tokens := []
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_a495c5bfef14f098e456184779e9865c6b53d1b9d262686407cccb573c566f0b : LineCertificate where
   text := "         --  Even an uninitialized out formal hides a same-spelled global."
   tokens := []
@@ -4005,6 +4029,12 @@ def outputBodyTokens_line_b48b3d6eb782350f62f1eaa0afd766dc956d6fa0191a8b1ea9cc6d
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_b48b67b61764a21f595edd3a9933edae8bdc4d5d5f458be1de1755ac3dfa4b11 : LineCertificate where
+  text := "         if not Charged then return No_Tasks; end if;"
+  tokens := ["if", "not", "charged", "then", "return", "no_tasks", ";", "end", "if", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_b4915bbdb198bf585a62158ca6eafa04815d3b65c079332d8f58f4ae275c45f3 : LineCertificate where
   text := "            Result.Reads := Scalar_Expressions.Union_Reads (Left_Reads, Result.Reads);"
   tokens := ["result", ".", "reads", ":=", "scalar_expressions", ".", "union_reads", "(", "left_reads", ",", "result", ".", "reads", ")", ";"]
@@ -4182,6 +4212,12 @@ def outputBodyTokens_line_c40d11249666a02b2f1f982d82b8f6a616cfbbf558f591bb3187d6
 def outputBodyTokens_line_c40f12dcba96509835ca715e54e7a2813acc5637f7284d982eb68a52e81b867d : LineCertificate where
   text := "   function Local_Catalog (Frame : Parser_State; Procedure_Body : Boolean) return Function_Catalog is"
   tokens := ["function", "local_catalog", "(", "frame", ":", "parser_state", ";", "procedure_body", ":", "boolean", ")", "return", "function_catalog", "is"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_c41e28a22dfa0b927e57dc19b49f665c9efab7bd2e8f05c31f9157c8b05a2311 : LineCertificate where
+  text := "      Charged : Boolean;"
+  tokens := ["charged", ":", "boolean", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

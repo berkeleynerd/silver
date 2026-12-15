@@ -357,6 +357,12 @@ def outputBodyTokens_line_0fa6d03b799fcdd9ec873b47204908d416eada7c3553b4d4105f2c
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_0fb15bffe842ec583ae9398596c9169abeefde040dbb899c71855cc52c68ba46 : LineCertificate where
+  text := "         Info.Body_Name_First := First;"
+  tokens := ["info", ".", "body_name_first", ":=", "first", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_0fb261c10903752f01761e0a27e213fc541c871034fa86ddb95b96c94f45d284 : LineCertificate where
   text := "       Mask_After => (if First > 0 and then After > First then After else 0)));"
   tokens := ["mask_after", "=>", "(", "if", "first", ">", "0", "and", "then", "after", ">", "first", "then", "after", "else", "0", ")", ")", ")", ";"]
@@ -1203,6 +1209,12 @@ def outputBodyTokens_line_37d549ac77c92d6924e922bbd79505a1fb75ce20b5b414ee930e0c
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_37de995e918cfef9c366178308ab858540cb4d2714fd92088d21e48fd27253d5 : LineCertificate where
+  text := "         Info.Main_Name := Task_Main (Text, Sources.Units (Units.Main_Body).First,"
+  tokens := ["info", ".", "main_name", ":=", "task_main", "(", "text", ",", "sources", ".", "units", "(", "units", ".", "main_body", ")", ".", "first", ","]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_37e02b83c9d6df93f0e5c894ba963e45bd7def42115da4ad01036a0520bf4fd5 : LineCertificate where
   text := "     (Read_Scalar_In_Flow (Text, Context, Position, Facts, Mask_First, Mask_After,"
   tokens := ["(", "read_scalar_in_flow", "(", "text", ",", "context", ",", "position", ",", "facts", ",", "mask_first", ",", "mask_after", ","]
@@ -1917,6 +1929,12 @@ def outputBodyTokens_line_57e4e4d5c8dc3a5b70991ddca0e99e10d4db46ba578aac1993fb00
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_57e70abfb51f0b5a2bd6ae78cd9c9f451d3aca348707616a44b127f626267b7a : LineCertificate where
+  text := "   --  The only context item is the package whose task objects are activated."
+  tokens := []
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_57e9d149a2212aa416cd60905669046e36a7627320b0fc2b1841885516d99dfe : LineCertificate where
   text := "   procedure Package_Completion_At"
   tokens := ["procedure", "package_completion_at"]
@@ -2082,6 +2100,12 @@ def outputBodyTokens_line_5fc10a01fc240fec165bf93eb1cd5e33c5f5a5c47f9aed7b6b9c46
 def outputBodyTokens_line_5fc44fcec24407586e31e9a1e2e6732695cf28aae5070a5261f9bc7d7a2082a2 : LineCertificate where
   text := "      When_False => (Facts with delta Path => Paths.Empty_Context))"
   tokens := ["when_false", "=>", "(", "facts", "with", "delta", "path", "=>", "paths", ".", "empty_context", ")", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_5fc5fe04c27be5471610d53a1454d43449bea1373d6493fb678171ab27166f21 : LineCertificate where
+  text := "           Package_First => First, Package_After => Last);"
+  tokens := ["package_first", "=>", "first", ",", "package_after", "=>", "last", ")", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
@@ -3186,6 +3210,12 @@ def outputBodyTokens_line_8f6d5638c7992c804c9c9e11b3c2477ae919a410b4ac406d4eb08f
 def outputBodyTokens_line_8f88b82ed9fa75a8b5eeda4429d401ee350ae21bab180a35513b0c54ee1d6ffd : LineCertificate where
   text := "         Mark_Input'Result (I) = (if I = Slot then True else Seen (I)));"
   tokens := ["mark_input", "'", "result", "(", "i", ")", "=", "(", "if", "i", "=", "slot", "then", "true", "else", "seen", "(", "i", ")", ")", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_8f9ff85ffa7d25ceec4b117fc5da2e0d12d9a989de8f3580cebcf44807d02193 : LineCertificate where
+  text := "        Null_Keyword), Semicolon);"
+  tokens := ["null_keyword", ")", ",", "semicolon", ")", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

@@ -2,6 +2,8 @@ module
 
 public import Silver.ApplicationUnitsSpecSource
 public import Silver.ApplicationUnitsBodySource
+public import Silver.StaticTasksSpecSource
+public import Silver.StaticTasksBodySource
 public import Silver.PackageBindingsSpecSource
 public import Silver.PackageBindingsBodySource
 
