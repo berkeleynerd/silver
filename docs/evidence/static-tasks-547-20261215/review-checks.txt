@@ -1,0 +1,53 @@
+20261215T013652-49e32bbee4a5
+pair-production-io Total                            72    19 (26%)                               53 (74%)           .          .
+Raw bytes {'main~1.spark': 1019, 'protected_example~1.spark': 19447}
+Checked original calls, both ALI copies, declarations, ownership, claims, proof sites, SARIF and worker Why labels/operands/callees.
+  ('Main', 'CLAIM_EFFECTS', ())
+  ('Protected_Example', 'CLAIM_AORTE', ())
+  ('Protected_Example.Consumer', 'CLAIM_AORTE', (('Protected_Example.Counter.Decrement', 'CLAIM_AORTE'), ('Protected_Example.Counter.Decrement', 'CLAIM_EFFECTS')))
+  ('Protected_Example.Consumer', 'CLAIM_EFFECTS', (('Protected_Example.Counter.Decrement', 'CLAIM_EFFECTS'),))
+  ('Protected_Example.Counter', 'CLAIM_AORTE', ())
+  ('Protected_Example.Counter.Decrement', 'CLAIM_AORTE', ())
+  ('Protected_Example.Counter.Decrement', 'CLAIM_EFFECTS', ())
+  ('Protected_Example.Counter.Increment', 'CLAIM_AORTE', ())
+  ('Protected_Example.Counter.Increment', 'CLAIM_EFFECTS', ())
+  ('Protected_Example.Producer', 'CLAIM_AORTE', (('Protected_Example.Counter.Increment', 'CLAIM_AORTE'), ('Protected_Example.Counter.Increment', 'CLAIM_EFFECTS')))
+  ('Protected_Example.Producer', 'CLAIM_EFFECTS', (('Protected_Example.Counter.Increment', 'CLAIM_EFFECTS'),))
+  ('Protected_Example.Consumer', 'VC_CEILING_PRIORITY_PROTOCOL', 'protected_example.ads', 10, 9, 'ceiling priority protocol is respected for "Protected_Example.Counter"')
+  ('Protected_Example.Consumer', 'VC_TASK_TERMINATION', 'protected_example.ads', 10, 9, 'nontermination of task proved')
+  ('Protected_Example.Counter.Decrement', 'VC_RANGE_CHECK', 'protected_example.adb', 13, 28, 'range check proved')
+  ('Protected_Example.Counter.Increment', 'VC_RANGE_CHECK', 'protected_example.adb', 7, 28, 'range check proved')
+  ('Protected_Example.Producer', 'VC_CEILING_PRIORITY_PROTOCOL', 'protected_example.ads', 9, 9, 'ceiling priority protocol is respected for "Protected_Example.Counter"')
+  ('Protected_Example.Producer', 'VC_TASK_TERMINATION', 'protected_example.ads', 9, 9, 'nontermination of task proved')
+20261215T013759-caebae72339e
+single-production-io Total                            69    19 (28%)                            50 (72%)           .          .
+Raw bytes {'main~1.spark': 1019, 'protected_example~1.spark': 10380}
+Checked original calls, both ALI copies, declarations, ownership, claims, proof sites, SARIF and worker Why labels/operands/callees.
+  ('Main', 'CLAIM_EFFECTS', ())
+  ('Protected_Example', 'CLAIM_AORTE', ())
+  ('Protected_Example.Counter', 'CLAIM_AORTE', ())
+  ('Protected_Example.Counter.Increment', 'CLAIM_AORTE', ())
+  ('Protected_Example.Counter.Increment', 'CLAIM_EFFECTS', ())
+  ('Protected_Example.Producer', 'CLAIM_AORTE', (('Protected_Example.Counter.Increment', 'CLAIM_AORTE'), ('Protected_Example.Counter.Increment', 'CLAIM_EFFECTS')))
+  ('Protected_Example.Producer', 'CLAIM_EFFECTS', (('Protected_Example.Counter.Increment', 'CLAIM_EFFECTS'),))
+  ('Protected_Example.Counter.Increment', 'VC_RANGE_CHECK', 'protected_example.adb', 7, 28, 'range check proved')
+  ('Protected_Example.Producer', 'VC_CEILING_PRIORITY_PROTOCOL', 'protected_example.ads', 8, 9, 'ceiling priority protocol is respected for "Protected_Example.Counter"')
+  ('Protected_Example.Producer', 'VC_TASK_TERMINATION', 'protected_example.ads', 8, 9, 'nontermination of task proved')
+20261215T013826-2128fd0b4bfb
+shared-production-io Total                            71    19 (27%)                            52 (73%)           .          .
+Raw bytes {'main~1.spark': 1019, 'protected_example~1.spark': 15344}
+Checked original calls, both ALI copies, declarations, ownership, claims, proof sites, SARIF and worker Why labels/operands/callees.
+  ('Main', 'CLAIM_EFFECTS', ())
+  ('Protected_Example', 'CLAIM_AORTE', ())
+  ('Protected_Example.Counter', 'CLAIM_AORTE', ())
+  ('Protected_Example.Counter.Increment', 'CLAIM_AORTE', ())
+  ('Protected_Example.Counter.Increment', 'CLAIM_EFFECTS', ())
+  ('Protected_Example.Other', 'CLAIM_AORTE', (('Protected_Example.Counter.Increment', 'CLAIM_AORTE'), ('Protected_Example.Counter.Increment', 'CLAIM_EFFECTS')))
+  ('Protected_Example.Other', 'CLAIM_EFFECTS', (('Protected_Example.Counter.Increment', 'CLAIM_EFFECTS'),))
+  ('Protected_Example.Producer', 'CLAIM_AORTE', (('Protected_Example.Counter.Increment', 'CLAIM_AORTE'), ('Protected_Example.Counter.Increment', 'CLAIM_EFFECTS')))
+  ('Protected_Example.Producer', 'CLAIM_EFFECTS', (('Protected_Example.Counter.Increment', 'CLAIM_EFFECTS'),))
+  ('Protected_Example.Counter.Increment', 'VC_RANGE_CHECK', 'protected_example.adb', 7, 28, 'range check proved')
+  ('Protected_Example.Other', 'VC_CEILING_PRIORITY_PROTOCOL', 'protected_example.ads', 9, 9, 'ceiling priority protocol is respected for "Protected_Example.Counter"')
+  ('Protected_Example.Other', 'VC_TASK_TERMINATION', 'protected_example.ads', 9, 9, 'nontermination of task proved')
+  ('Protected_Example.Producer', 'VC_CEILING_PRIORITY_PROTOCOL', 'protected_example.ads', 8, 9, 'ceiling priority protocol is respected for "Protected_Example.Counter"')
+  ('Protected_Example.Producer', 'VC_TASK_TERMINATION', 'protected_example.ads', 8, 9, 'nontermination of task proved')
