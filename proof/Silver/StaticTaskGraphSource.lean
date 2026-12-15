@@ -123,7 +123,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
    type Worker_Set is array (Tasks.Worker_Index) of Boolean;
    type Parser is record
       Good : Boolean := True;
-      Part : Section := Need_Body;
+      Part : Section := "### ++
+  Native.initialSection.label ++
+  driver_chars% r###";
       Spec_Hash : Hash := (others => ' ');
       Release : Word;
       Root, Singleton : Boolean := False;
@@ -154,7 +156,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
   driver_chars% r###" else Stem & "### ++
   literal (Ali.Tag.word .adb) ++
   driver_chars% r###"));
-            State.Part := (if Main then Need_Dependency else Need_Spec);
+            "### ++
+  Native.Section.assignByMain Native.afterBody ++
+  driver_chars% r###"
          else
             State.Good := State.Part = Need_Spec and then Row.Count >= 4
               and then Matches (F (2), Unit_Name & "### ++
@@ -162,7 +166,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
   driver_chars% r###") and then Matches (F (3), Stem & "### ++
   literal (Ali.Tag.word .ads) ++
   driver_chars% r###");
-            State.Part := Need_Dependency;
+            "### ++
+  Native.afterSpec.assign ++
+  driver_chars% r###"
          end if;
       elsif Matches (F (1), "### ++
   literal (Ali.Tag.word .dependency) ++
@@ -179,7 +185,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
   literal (Ali.Tag.word .specMark) ++
   driver_chars% r###");
             State.Spec_Hash := F (4).Data (Hash'Range);
-            State.Part := Need_Version;
+            "### ++
+  Native.afterDependency.assign ++
+  driver_chars% r###"
          end if;
       elsif Matches (F (1), "### ++
   literal (Ali.Tag.word .version) ++
@@ -192,7 +200,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
   driver_chars% r###")
            and then Supported (F (4));
          State.Release := F (4);
-         State.Part := Graph;
+         "### ++
+  Native.afterVersion.assign ++
+  driver_chars% r###"
       elsif Matches (F (1), "### ++
   literal (Ali.Tag.word .graph) ++
   driver_chars% r###") then
@@ -222,7 +232,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
   literal (Ali.Tag.word .finish) ++
   driver_chars% r###") then
          State.Good := Row.Count = 2;
-         State.Part := Finished;
+         "### ++
+  Native.afterMarker.assign ++
+  driver_chars% r###"
          return;
       elsif Matches (F (2), "### ++
   literal singletonTag.toList ++

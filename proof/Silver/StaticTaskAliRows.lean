@@ -156,7 +156,44 @@ inductive Parser
   | graph (hash release : Bytes) (seen : State)
   | finished (hash release : Bytes) (seen : State)
 
-def initial : Parser := .header .body []
+/-- The initial section and every assignment to State.Part use the
+same destination in the parser and the rendered Ada. The two branches
+after a body differ because Main has no specification row. -/
+inductive Section
+  | need (part : Need)
+  | graph
+  | finished
+
+def Section.label : Section → Bytes
+  | .need .body => driver_chars% "Need_Body"
+  | .need .spec => driver_chars% "Need_Spec"
+  | .need .dependency => driver_chars% "Need_Dependency"
+  | .need .version => driver_chars% "Need_Version"
+  | .graph => driver_chars% "Graph"
+  | .finished => driver_chars% "Finished"
+
+def Section.assign (next : Section) : Bytes :=
+  driver_chars% "State.Part := " ++ next.label ++ [';']
+
+def Section.assignByMain (next : Bool → Section) : Bytes :=
+  driver_chars% "State.Part := (if Main then " ++ (next true).label ++
+    driver_chars% " else " ++ (next false).label ++ [')', ';']
+
+def Section.activate (next : Section) (hash : Bytes) (release : Bytes := []) (seen : State := []) :
+    Parser :=
+  match next with
+  | .need part => .header part hash
+  | .graph => .graph hash release seen
+  | .finished => .finished hash release seen
+
+def initialSection : Section := .need .body
+def afterBody (main : Bool) : Section := .need (if main then .dependency else .spec)
+def afterSpec : Section := .need .dependency
+def afterDependency : Section := .need .version
+def afterVersion : Section := .graph
+def afterMarker : Section := .finished
+
+def initial : Parser := initialSection.activate []
 
 def check (field value : Bytes) := matchBytes (capture field) value
 
@@ -174,10 +211,10 @@ def takeUnit (e : Input) (part : Need) (hash : Bytes) : Line → Option Parser
     | .body =>
       if check name ((if e.main then Ali.mainName else e.unitName) ++ word .bodyMark) &&
          check file (if e.main then word .mainFile else e.stem ++ word .adb)
-      then some (.header (if e.main then .dependency else .spec) hash) else none
+      then some ((afterBody e.main).activate hash) else none
     | .spec =>
       if check name (e.unitName ++ word .specMark) && check file (e.stem ++ word .ads)
-      then some (.header .dependency hash) else none
+      then some (afterSpec.activate hash) else none
     | _ => none
   | _ => none
 
@@ -188,14 +225,14 @@ def takeDependency (e : Input) (part : Need) (hash : Bytes) : Line → Option Pa
       match rest with
       | [_, checksum, name] =>
         if part = .dependency ∧ validHash checksum ∧ check name (e.unitName ++ word .specMark)
-        then some (.header .version ((chars (capture checksum)).take 8)) else none
+        then some (afterDependency.activate ((chars (capture checksum)).take 8)) else none
       | _ => none
     else some (.header part hash)
 
 def takeVersion (part : Need) (hash : Bytes) : Line → Option Parser
   | [spark, fsf, release] =>
     if part = .version ∧ check spark (word .spark) ∧ check fsf (word .fsf) ∧ supported release
-    then some (.graph hash (chars (capture release)) []) else none
+    then some (afterVersion.activate hash (chars (capture release))) else none
   | _ => none
 
 def headerRow (e : Input) (part : Need) (hash : Bytes) : Line → Option Parser
@@ -262,7 +299,7 @@ def graphRow (e : Input) (hash release : Bytes) (s : State) : Line → Option Pa
   | tag :: kind :: tail =>
     if !check tag graphTag.toList then none
     else if check kind (word .finish) then
-      if tail.isEmpty then some (.finished hash release s) else none
+      if tail.isEmpty then some (afterMarker.activate hash release s) else none
     else if selectedTag kind then
       (register e s ((tag :: kind :: tail).map String.ofList)).map (.graph hash release)
     else some (.graph hash release s)
@@ -413,7 +450,8 @@ private theorem dependency_row (capacity : Ali.Capacities u) (written : Ali.Head
     show matchBytes (capture (word .dependency)) (word .unitRow) = false by rfl,
     show matchBytes (capture (word .dependency)) (word .dependency) = true by rfl,
     Bool.false_eq_true, ↓reduceIte, takeDependency, original, hit fileFits, hit nameFits,
-    good, and_self, Ali.Native.chars_capture fitsHash, List.take_of_length_le (Nat.le_of_eq written.eight)]
+    good, and_self, Ali.Native.chars_capture fitsHash, List.take_of_length_le (Nat.le_of_eq written.eight),
+    afterDependency, Section.activate]
 
 theorem header_visits (capacity : Ali.Capacities u) (written : Ali.HeaderFields m doc) :
     Visits (original u ws m) inHeader initial (Ali.headerRows u m doc) (.header .version doc.hash) := by

@@ -339,6 +339,16 @@ count the two predicates separately for each of the seven possible owners.
 A flow advisory affects only the corresponding action's Effects claim.
 Each worker still needs its own references to the action it calls.
 
+For the producer layout, the [paired ALI byte loop](../proof/Silver/StaticTaskAliBytes.lean)
+reads matching final and first-phase files. The [section transitions](../proof/Silver/StaticTaskAliRows.lean)
+check the header and graph records. The [reader comparison](../proof/Silver/StaticTaskAliNative.lean)
+connects those transitions through the final marker to the instance,
+call and lock arrays. The [outer assessment](../proof/Silver/StaticTaskAliProgram.lean)
+checks the directory, file paths, package stem and agreement between the
+two units. This proof uses the [source reconstruction](../proof/Silver/StaticTaskGraphSource.lean)
+and the pinned producer's supported file layout. Malformed-file controls
+exercise the rejection paths separately.
+
 The [report projection](../proof/Silver/StaticTaskProjection.lean) starts
 with decoded records. Its successful driver trace reaches the request to
 publish. The [SPARK contracts](../src/silver_library_reports.ads) separately
