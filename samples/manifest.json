@@ -4533,6 +4533,62 @@
         "stderr": "",
         "exit_status": 0
       }
+    },
+    {
+      "source": "static_task_counter/main.adb",
+      "capabilities": [
+        "main_procedure",
+        "spark_mode_on",
+        "null_statement",
+        "bounded_library_packages",
+        "library_level_protected_objects",
+        "static_protected_task_loops",
+        "named_integer_variable",
+        "scalar_integer_literal",
+        "integer_range_constraint",
+        "integer_assignment",
+        "integer_expression",
+        "integer_comparison",
+        "scalar_guard_refinement"
+      ],
+      "specification": "../language.md#static-tasks-and-persistent-protected-calls",
+      "application_package": {
+        "name": "Protected_Example",
+        "specification": "static_task_counter/protected_example.ads",
+        "body": "static_task_counter/protected_example.adb"
+      },
+      "persistent_observation": {
+        "workers": 2,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "source": "rosetta_checkpoint_synchronization/main.adb",
+      "capabilities": [
+        "main_procedure",
+        "spark_mode_on",
+        "null_statement",
+        "bounded_library_packages",
+        "library_level_protected_objects",
+        "static_protected_task_loops",
+        "named_boolean_variable",
+        "boolean_assignment",
+        "boolean_expression",
+        "boolean_predicate",
+        "statement_sequence"
+      ],
+      "specification": "../language.md#static-tasks-and-persistent-protected-calls",
+      "application_package": {
+        "name": "Protected_Example",
+        "specification": "rosetta_checkpoint_synchronization/protected_example.ads",
+        "body": "rosetta_checkpoint_synchronization/protected_example.adb"
+      },
+      "persistent_observation": {
+        "workers": 2,
+        "stdout": "",
+        "stderr": ""
+      }
     }
   ]
 }

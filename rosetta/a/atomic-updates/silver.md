@@ -1,6 +1,6 @@
 # Atomic updates
 
-**Unlikely to prove automatically: tasking, overflow, range.** The two transfer workers must preserve the total under every interleaving. The protected-object grammar allows only the environment task to call the singleton and only scalar cells in its private state.
+**Unlikely to prove automatically: tasking, overflow, range.** The two transfer workers must preserve the total under every interleaving. The required bucket lookup and parameterized clamped transfers, plus the proposed concurrent snapshot reader, extend beyond the fixed protected-call loops and their scalar state.
 
 ## Approach
 
@@ -23,4 +23,4 @@ Integers, integer division, modular types, ranged subtypes, arrays, for loops, w
 
 Initially assessed on 2026-10-15 against page revision 413337 of the [task](https://rosettacode.org/wiki/Atomic_updates) by claude-opus-5-5 at high effort; current confidence medium. The inclusion policy is in `rosetta/coverage.json`.
 
-Revised on 2026-12-13 by Codex through targeted source review; see the [review record](../../assessment-protected-objects-20261211.md#tasking-review).
+Revised on 2026-12-15 by Codex through targeted source review; see the [review record](../../assessment-static-tasks-20261215.md#review-of-the-remaining-tasking-candidates).

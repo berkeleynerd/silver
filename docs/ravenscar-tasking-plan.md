@@ -119,8 +119,9 @@ name rules, calls, diagnostics, ownership and Main form under validation.
 The [Linux producer record](evidence/static-tasks-547-20261215/README.md)
 covers distinct and shared targets and the
 [resource calculation](evidence/static-tasks-547-20261215/capacity.md)
-bounds the chosen forms. Public admission awaits the integrated proofs,
-evidence checks, controls and review.
+bounds the chosen forms. See the [assurance argument](assurance.md#static-tasks-and-persistent-loops)
+and [runtime boundary](trusted-boundary.md#static-task-boundary) for the
+scope of the resulting claims.
 
 Check complete sequential elaboration before activation. Account for a
 worker running while another is still activating, for waiting at a busy
@@ -216,13 +217,15 @@ weaken input domains or add author proof annotations to discharge this case.
 
 ### Getter observations across task switches
 
-Before [#418](https://github.com/berkeleynerd/silver/issues/418) admits
-concurrent calls, extend the [ordinary procedure output prefix](protected-objects.md#response-to-review-543)
+The [#418 package](static-tasks.md) excludes getters and ordinary
+procedure wrappers. The finite package still excludes workers. The
+[rejection controls](../tests/test_static_task_inventory.py) exercise this
+boundary. If a future fragment admits both, extend the
+[ordinary procedure output prefix](protected-objects.md#response-to-review-543)
 argument to all permitted schedules. Each getter must read the protected
 state at its own acquisition. A task resuming the wrapper or copying back
-its outputs must preserve intervening changes to shared state. Where the
-rules exclude an intervening writer, prove that exclusion before applying
-the sequential result. Keep ordinary output visibility and alias checks.
+its outputs must preserve intervening changes to shared state. Keep
+ordinary output visibility and alias checks.
 
 Use a deterministic schedule in the regression. Start a cell at zero.
 One wrapper initializes two `out` formals with separate calls to the same

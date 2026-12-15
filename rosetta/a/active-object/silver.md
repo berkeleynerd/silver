@@ -1,6 +1,6 @@
 # Active object
 
-**Excluded from Silver: clock, delay.** The integrator must keep updating while clients set the input or read the result. The protected-object configuration supplies Ravenscar, but this design still needs a concurrent worker, clock and delay operations, and bounds on the floating-point integration steps and accumulator.
+**Excluded from Silver: clock, delay.** The integrator must keep updating while clients set the input or read the result. The assessed design needs concurrent client access, clock and delay effects, and bounds on the floating-point integration steps and accumulator.
 
 ## Language surface recorded by this assessment
 
@@ -14,4 +14,4 @@ Tasking, floating point, enumerations, records, loops, subprograms and packages.
 
 Initially assessed on 2026-10-15 against page revision 413970 of the [task](https://rosettacode.org/wiki/Active_object) by claude-opus-5-5 at high effort; current confidence medium. The inclusion policy is in `rosetta/coverage.json`.
 
-Revised on 2026-12-13 by Codex through targeted source review; see the [review record](../../assessment-protected-objects-20261211.md#tasking-review).
+Revised on 2026-12-15 by Codex through targeted source review; see the [review record](../../assessment-static-tasks-20261215.md#review-of-the-remaining-tasking-candidates).

@@ -43,7 +43,13 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 [#418](https://github.com/berkeleynerd/silver/issues/418).** The
 [owner authorized](docs/session-memory.md#2026-12-15--implement-static-tasks-and-persistent-loops)
 one delivery in [milestone 28](https://github.com/berkeleynerd/silver/milestone/28).
-These are planned forms. The current language still has one environment caller.
+The [static task form](docs/static-tasks.md) permits one or two named
+workers. Their only shared state is the protected singleton. The existing
+finite package form retains its sole environment caller. The two forms
+cannot be combined. The [Rosetta checkpoint](rosetta/assessment-static-tasks-20261215.md)
+uses exactly this fragment. [Stage issue #554](https://github.com/berkeleynerd/silver/issues/554)
+tracks `static-protected-task-loops` with #551. The broader Rosetta
+identifier `tasking` remains unsupported.
 
 | Order | Required result | Issue |
 | --- | --- | --- |
@@ -54,8 +60,7 @@ These are planned forms. The current language still has one environment caller.
 | 5 | Reconcile all parent criteria, bounded execution, documentation, Rosetta and the complete Linux audits with independent review | [#551](https://github.com/berkeleynerd/silver/issues/551) |
 
 The [delivery plan](docs/ravenscar-tasking-plan.md#static-task-delivery)
-identifies the remaining choices. Proof and report work can proceed
-together once they share the source inventory. Keep #418 open through
+records the resolution of the task, operation and runtime choices. Keep #418 open through
 verified integration of the whole increment. The owner decides the merge.
 
 **Merged on 2026-12-15 — one library-level protected object

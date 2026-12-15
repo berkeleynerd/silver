@@ -167,7 +167,9 @@ end Probe;
             for altered in (row.rsplit(" ", 1)[0], row + " extra"):
                 with self.subTest(altered=altered):
                     self.check(self.reports(change(PACKAGE, row, altered)), False)
-        for altered in (change(PACKAGE, VERSION, "GG EK_FLOW_SCOPE note", VERSION),
+        for altered in (change(PACKAGE, VERSION, "D", VERSION),
+                        change(PACKAGE, VERSION, P_INSTANCE, VERSION),
+                        change(PACKAGE, VERSION, "GG EK_FLOW_SCOPE note", VERSION),
                         change(PACKAGE, VERSION, VERSION, "U stray"),
                         change(PACKAGE, END, END, SCOPE),
                         change(PACKAGE, END, "GG", END)):
