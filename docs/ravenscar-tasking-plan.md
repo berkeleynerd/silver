@@ -2,6 +2,10 @@
 
 ## Selection and scope
 
+**Selection on 2026-12-15.** The owner selected [static tasks](#static-task-delivery)
+after the protected-object merge. The [delivery sequence](../roadmap.md#near-term-feature-queue)
+keeps entries, time and integrated profile support separate.
+
 **Sequencing on 2026-12-11.** Procedure effects merged in
 [PR #482](https://github.com/berkeleynerd/silver/pull/482). The owner requested
 sub-issues covering the entire protected-object increment and subsequently
@@ -104,6 +108,33 @@ delivered #417 on 2026-12-15. Tasks and
 activation belong to #418, waiting entries and queue bounds to #419, time and
 delay to #420, and integrated runtime and output ownership to #421. The mailbox
 operations for #417 can be exercised by ordinary sequential callers.
+
+## Static task delivery
+
+[#418](https://github.com/berkeleynerd/silver/issues/418) starts from
+the [Linux feasibility evidence](evidence/ravenscar-feasibility-421-20261122/README.md)
+and the [protected operation proof](protected-objects.md#delivery-assurance-and-validation).
+The first experiment uses one or two named library tasks, each repeating
+a direct protected procedure call, and a Main with a null statement.
+Resolve task declaration placement, permitted local state, calls per
+iteration, name and report bounds, and the required stack and runtime
+assumptions from the language rules and actual producer observations.
+No task form is admitted by this plan.
+
+Check complete sequential elaboration before activation. Account for a
+worker running while another is still activating, for waiting at a busy
+object, and for the partition remaining active after Main returns.
+Prove safety at every reachable finite prefix without assuming a fair
+schedule. Establish [per-acquisition observations or exclusion](#getter-observations-across-task-switches)
+from the accepted program. Retain the existing finite results for
+task-free units. Check the actual owners and locations of nontermination,
+ceiling, flow and arithmetic checks, including those outside Main.
+
+At integration, test successful and rejected topologies, preservation
+of private state, unreachable task ends and the evidence policy. Observe
+a persistent executable under a time bound and record how it was
+stopped. Reconcile the [five work items](../roadmap.md#near-term-feature-queue)
+with all parent criteria before closing #418.
 
 ## Concrete drivers and boundaries
 

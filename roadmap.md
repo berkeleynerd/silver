@@ -39,6 +39,25 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
+**Selected on 2026-12-15 — static tasks and persistent loops
+[#418](https://github.com/berkeleynerd/silver/issues/418).** The
+[owner authorized](docs/session-memory.md#2026-12-15--implement-static-tasks-and-persistent-loops)
+one delivery in [milestone 28](https://github.com/berkeleynerd/silver/milestone/28).
+These are planned forms. The current language still has one environment caller.
+
+| Order | Required result | Issue |
+| --- | --- | --- |
+| 1 | Set the task and loop rules, resolve activation, profile and resource questions and inspect actual producer output | [#547](https://github.com/berkeleynerd/silver/issues/547) |
+| 2 | Recognize the static topology on the original units and establish ownership, binding and initial state | [#548](https://github.com/berkeleynerd/silver/issues/548) |
+| 3 | Prove safety of every finite prefix, including interference or its exclusion, with the existing finite semantics preserved | [#549](https://github.com/berkeleynerd/silver/issues/549) |
+| 4 | Derive and check all task obligations, calls, locks, effects and reports on the same program | [#550](https://github.com/berkeleynerd/silver/issues/550) |
+| 5 | Reconcile all parent criteria, bounded execution, documentation, Rosetta and the complete Linux audits with independent review | [#551](https://github.com/berkeleynerd/silver/issues/551) |
+
+The [delivery plan](docs/ravenscar-tasking-plan.md#static-task-delivery)
+identifies the remaining choices. Proof and report work can proceed
+together once they share the source inventory. Keep #418 open through
+verified integration of the whole increment. The owner decides the merge.
+
 **Merged on 2026-12-15 — one library-level protected object
 [#417](https://github.com/berkeleynerd/silver/issues/417).** The owner authorized
 delivery of the full protected-object increment. Its four sub-issues are in
@@ -235,8 +254,9 @@ The selected language delivery sequence is
 its [bounded plan](docs/ravenscar-tasking-plan.md) records scope, dependencies,
 assurance questions and completion criteria. The package increment is complete
 as recorded below. The completed #444 and #445 batches preceded #417. The
-merged #417 increment is recorded in the near-term queue. #418–#420 remain
-planned. #421 began with feasibility and remains open for integrated assurance.
+merged #417 increment and selected #418 work are recorded in the near-term
+queue. #419 and #420 remain planned. #421 began with feasibility and
+remains open for integrated assurance.
 
 **Complete on Linux, 2026-11-30 (PR #424):** the
 [repaired checkpoint](docs/bounded-library-packages.md#external-review-validation--2026-11-30)
