@@ -60,7 +60,12 @@ theorem main_source {text start unitName name} (selected : taskMain text start u
   let after := tokenAfter text entry (.word "main")
   let p := sparkPragmaAfter text (tokenAfter text after (.word "is"))
   let next := tokenAfter text (tokenAfter text (tokenAfter text p (.word "begin")) (.word "null")) (.symbol ";")
-  exact selected_null text (sameName (metadataText text) ⟨first, last⟩ unitName)
-    ⟨entry, after⟩ next name selected live
+  have result := selected_null text (sameName (metadataText text) ⟨first, last⟩ unitName)
+    ⟨entry, after⟩ next name
+  dsimp only [taskMain, Main.eval, mainBody, Lexeme.token, takeAll, List.foldl_cons,
+    List.foldl_nil] at selected
+  dsimp only [next, p, after, entry, last, first] at result
+  dsimp only [NullMain]
+  exact result selected live
 
 end Silver.Packages.ProtectedObjects.StaticTasks.InspectNative
