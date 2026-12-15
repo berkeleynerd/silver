@@ -128,7 +128,7 @@ theorem run_native (lib : SourceLibraries) (ambient : ApplicationNative.Locals)
     run lib ambient storage backing sources represented =
       InspectNative.run (lib.context ambient storage) sources represented := by
   unfold run
-  rw [same_calls] <;> rfl
+  rw [same_calls (selected lib ambient storage backing sources)] <;> rfl
 
 theorem run_eq (lib : SourceLibraries) (ambient : ApplicationNative.Locals)
     (storage : WrapperStorage) (backing : ObjectStorage) (sources : Bundle)

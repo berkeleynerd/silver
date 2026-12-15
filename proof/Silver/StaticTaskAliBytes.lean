@@ -31,7 +31,13 @@ variable {α : Type}
 def pending (d : α) (done : Line) (item : Bytes) (path : Bool) : Stream α :=
   ⟨d, done, item, if done.length < 5 then capture item else {}, path⟩
 
-def clean (d : α) : Stream α := pending d [] [] false
+def pathAfterRow : Bool := false
+
+def clean (d : α) : Stream α := pending d [] [] pathAfterRow
+
+def resetSource : Bytes :=
+  driver_chars% "Row.Count := 0;\n            Row.Absolute_Dependency := " ++
+    (if pathAfterRow then driver_chars% "True" else driver_chars% "False") ++ [';']
 
 def fields (s : Stream α) : Line :=
   if s.item = [] then s.done else s.done ++ [s.item]
@@ -106,14 +112,32 @@ def forbidden : Fragment (Stream α → Char → Bool) :=
 def delimiter : Fragment (Char → Bool) :=
   ⟨driver_chars% "' ' | ASCII.HT | ASCII.CR | ASCII.LF", fun c => space c || lf c⟩
 
+/-- None is reached only on a simultaneous, error-free EOF. It must
+dispatch the last row even when there is no terminating LF. -/
+inductive RowEnd | eof | newline
+
+def RowEnd.test : RowEnd → Option Char → Bool
+  | .eof, c => c.isNone
+  | .newline, some c => lf c
+  | .newline, none => false
+
+def RowEnd.source : RowEnd → Bytes
+  | .eof => driver_chars% "EOF"
+  | .newline => driver_chars% "C = ASCII.LF"
+
+def flush : Fragment (Option Char → Bool) :=
+  let ends : List RowEnd := [.eof, .newline]
+  ⟨List.intercalate (driver_chars% " or else ") (ends.map RowEnd.source),
+   fun c => ends.any fun event => event.test c⟩
+
 def byte (step : Step α) (s : Stream α) (c : Char) : Option (Stream α) :=
   if forbidden.run s c then none
   else if delimiter.run c then
-    if lf c then finish step s else some (endWord s)
+    if flush.run (some c) then finish step s else some (endWord s)
   else some (append.run s c)
 
 def compareLoop (step : Step α) : Bytes → Bytes → Stream α → Option (Stream α)
-  | [], [], s => finish step s
+  | [], [], s => if flush.run none then finish step s else some s
   | a :: left, b :: right, s =>
     if a ≠ b then none else (byte step s a).bind (compareLoop step left right)
   | _, _, _ => none
@@ -141,10 +165,9 @@ def readerLoop {β : Type} (dispatch : Fragment (β → Step α)) :
                Append (Row, C);
             end if;
          end if;
-         if State.Good and then (EOF or else C = ASCII.LF) and then Row.Count > 0 then
+         if State.Good and then ("### ++ flush.source ++ driver_chars% r###") and then Row.Count > 0 then
             "### ++ dispatch.source ++ driver_chars% r###"
-            Row.Count := 0;
-            Row.Absolute_Dependency := False;
+            "### ++ resetSource ++ driver_chars% r###"
          end if;
       end loop;"###,
    fun input => compareLoop (dispatch.run input)⟩
@@ -315,7 +338,7 @@ theorem run_lines {physical : List Bytes} {rows : List Line} (raw : Separated lf
         (initial_safe (allowed _ (.head _)))
       have advance : step d row = some e := by
         simpa only [List.foldlM_cons, List.foldlM_nil, bind_pure] using ok
-      rw [clean, run, Option.bind_some, finish, state, final, List.nil_append, advance]
+      rw [clean, pathAfterRow, run, Option.bind_some, finish, state, final, List.nil_append, advance]
       rfl
   | @next w c cs lines _ within gap _ ih =>
     have lfChar := beq_iff_eq.mp gap

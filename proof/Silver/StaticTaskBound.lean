@@ -254,7 +254,7 @@ theorem package_valid (host : Host) {bounded : sources.Representable}
     rw [ownedProcedures, procedure_loop]
     simpa only [procedureParameters, List.length_map] using b.parameters
   have count : (ownedProcedures a.original.finalInfo).items.length = a.original.finalInfo.routines.length :=
-    (congrArg List.length a.procedure_rows).trans List.length_map
+    (congrArg List.length a.procedure_rows).trans (List.length_map procedureView)
   exact .inr ⟨rfl, (BoundMetadata.declared a.original).2, a.routine_count.1, a.routine_count.2,
     b.routines.symm, b.states.symm, b.unlocked, b.callees, rfl, a.no_io admitted, BoundMetadata.uses a.original,
     rfl, noFunctions, noFunctionParameters, noProcedureParameters, count, a.report_worker,
