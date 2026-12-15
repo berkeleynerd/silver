@@ -230,7 +230,12 @@ class SilverIntegrationTests(unittest.TestCase):
             if name == "null":
                 continue
             self.assertEqual(composition["context_is_exact_package_set"],
-                             name == "argument_statements")
+                             name in {"argument_statements", "static_protected_tasks"})
+            if name == "static_protected_tasks":
+                # Its only declarative item is the required pragma.
+                self.assertNotIn("declaration_list", composition)
+                self.assertNotIn("optional_context", composition)
+                continue
             if name == "static_statements":
                 self.assertEqual(composition["optional_context"], ["argument_context"])
             declarations = composition["declaration_list"]
