@@ -95,8 +95,9 @@ theorem task_route_exact (a : Inventory ctx sources) (host : Host) :
   simp only [task_route _ _ selected, route_exact, reports, selected, ↓reduceIte, List.append_assoc,
     List.cons_append, List.nil_append]
 
-private theorem after_failed (ok : Request → Bool) (before after : List Request)
-    {guard target : Request} (failed : ok guard = false) (later : target ∉ before) :
+private theorem after_failed (ok : CurrentTools.Protected.Driver.Request → Bool)
+    (before after : List CurrentTools.Protected.Driver.Request)
+    {guard target : CurrentTools.Protected.Driver.Request} (failed : ok guard = false) (later : target ∉ before) :
     target ∉ run ok (before ++ guard :: after) := by
   induction before with
   | nil => simp [run, failed]
@@ -106,14 +107,15 @@ private theorem after_failed (ok : Request → Bool) (before after : List Reques
 
 /-- Even with arbitrary responses to *all other* requests the early return
 on a failed task assessment precludes the Main reader, Build and Publish. -/
-theorem assessment_failed (a : Inventory ctx sources) (host : Host) (ok : Request → Bool)
+theorem assessment_failed (a : Inventory ctx sources) (host : Host)
+    (ok : CurrentTools.Protected.Driver.Request → Bool)
     (failed : ok (.assess (a.reading.job host)) = false) :
     let unit := a.reading.job host
     let trace := run ok (routeWith unit a.original.workers)
     .mainReport unit ∉ trace ∧ .build unit ∉ trace ∧ .publish ∉ trace := by
   let unit := a.reading.job host
   let prior := writes unit ++ [.prove unit, .packageReport unit]
-  let rest := [Request.mainReport unit, .libraryReports unit, .libraries (.same .afterProof) unit.libraries] ++
+  let rest := [CurrentTools.Protected.Driver.Request.mainReport unit, .libraryReports unit, .libraries (.same .afterProof) unit.libraries] ++
     compared unit .afterProof ++ [.build unit] ++ compared unit .afterBuild ++
     [.libraries (.same .afterBuild) unit.libraries, .publish]
   have ordered : routeWith unit a.original.workers = prior ++ .assess unit :: rest := by
@@ -134,7 +136,7 @@ passed to Compile. The observed library identities are a separate input,
 as on the finite route. The effects of Publish itself are outside the trace. -/
 def SatisfiedTask (tools : Tools n Artifact) (output : Generated n) (artifact : Artifact)
     (workspace : Workspace) (workers : Gate.Workers) (responses : Gate.TaskReports)
-    (libraries : List (String × String)) : Request → Prop
+    (libraries : List (String × String)) : CurrentTools.Protected.Driver.Request → Prop
   | .author op file => workspace.author op file.1 = some file.2
   | .configuration op file => workspace.configuration op file.1 = some file.2
   | .libraries op files => workspace.libraries op = files
@@ -151,7 +153,7 @@ def SatisfiedTask (tools : Tools n Artifact) (output : Generated n) (artifact : 
 
 def acceptsTask (tools : Tools n Artifact) (output : Generated n) (artifact : Artifact)
     (workspace : Workspace) (workers : Gate.Workers) (responses : Gate.TaskReports)
-    (libraries : List (String × String)) (request : Request) : Bool := by
+    (libraries : List (String × String)) (request : CurrentTools.Protected.Driver.Request) : Bool := by
   classical
   exact decide (SatisfiedTask tools output artifact workspace workers responses libraries request)
 
@@ -208,7 +210,7 @@ theorem task_requests_iff {r : OriginalPrefix ctx sources} {reading : Reading r 
     have libraryReports : ok (.libraryReports unit) := ⟨observed, l, librariesProved⟩
     have build : ok (.build unit) := ⟨stable.project .afterBuild, b, built⟩
     have publish : ok .publish := True.intro
-    have empty : ∀ request ∈ ([] : List Request), ok request := by simp
+    have empty : ∀ request ∈ ([] : List CurrentTools.Protected.Driver.Request), ok request := by simp
     change ∀ request ∈ route unit, ok request
     rw [route_exact]
     simp only [writes, reports, selected, ↓reduceIte, compared, List.forall_mem_append, List.forall_mem_cons,
