@@ -6,7 +6,7 @@ public import Silver.StaticTaskInventory
 noncomputable section
 
 namespace Silver.Packages.ProtectedObjects.StaticTasks.InspectNative
-open Compose PackageBindings
+open Compose PackageBindings ApplicationPackageNames
 
 set_option maxRecDepth 100000
 
