@@ -1,5 +1,16 @@
 # Session memory
 
+## 2026-12-15 — Implement static tasks and persistent loops
+
+After [PR #513](https://github.com/berkeleynerd/silver/pull/513) merged,
+the owner replied **“Proceed.”** to the proposed next
+increment, [#418](https://github.com/berkeleynerd/silver/issues/418).
+Deliver the bounded static task fragment through a validated and
+independently reviewed PR. The [roadmap](../roadmap.md#near-term-feature-queue)
+assigns every parent criterion. Preserve the [getter requirement](ravenscar-tasking-plan.md#getter-observations-across-task-switches)
+and the existing finite-program guarantees. The owner retains the feature
+merge decision. This selects no later tasking increment or Oracle change.
+
 ## 2026-12-15 — Merge the protected-object delivery
 
 After the [independent review of the response to #543](evidence/protected-objects-508-20261211/integration-review/delivery-review-532.md#independent-review-of-the-response-to-543),
