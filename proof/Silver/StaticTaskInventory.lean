@@ -12,21 +12,66 @@ open ApplicationAdmission ApplicationPackageBodies ScalarFunctions ScalarFunctio
 open ScalarFunctions.Initializers MainPhysical.Application
 open ScalarFunctions.ExpressionFunctions ScalarFunctions.ExpressionFunctions.PackageNative
 
-/-- The sole visible context item is the task-bearing package. A null statement
-is the entire Main body. As with the native helper, zero is a sticky failure. -/
-def taskMain (text : Source) (start : Nat) (unitName : NameSpan) : NameSpan :=
-  let first := skipAt text (tokenAfter text start (.word "with"))
+namespace InspectNative
+
+/-- Only these Take_Token operands occur in Task_Main. The same constructors
+select the native token and its word-boundary or punctuation check. -/
+inductive Lexeme
+  | context | separator | procedure | main | intro | start | skip | close
+
+def Lexeme.token : Lexeme → ShellToken
+  | .context => .word "with"
+  | .separator => .symbol ";"
+  | .procedure => .word "procedure"
+  | .main => .word "main"
+  | .intro => .word "is"
+  | .start => .word "begin"
+  | .skip => .word "null"
+  | .close => .word "end"
+
+def Lexeme.render : Lexeme → String
+  | .context => "with_keyword"
+  | .separator => "semicolon"
+  | .procedure => "procedure_keyword"
+  | .main => "main_name"
+  | .intro => "is_keyword"
+  | .start => "begin_keyword"
+  | .skip => "null_keyword"
+  | .close => "end_keyword"
+
+structure Main where
+  context : Lexeme
+  separator : Lexeme
+  procedure : Lexeme
+  name : Lexeme
+  intro : Lexeme
+  statements : List Lexeme
+  footer : List Lexeme
+
+def mainBody : Main :=
+  ⟨.context, .separator, .procedure, .main, .intro,
+    [.start, .skip, .separator], [.close, .main, .separator]⟩
+
+def takeAll (text : Source) (p : Nat) (items : List Lexeme) : Nat :=
+  items.foldl (fun pos item => tokenAfter text pos item.token) p
+
+def Main.eval (t : Main) (text : Source) (start : Nat) (unitName : NameSpan) : NameSpan :=
+  let first := skipAt text (tokenAfter text start t.context.token)
   let last := nameAfter text first
   if !sameName (metadataText text) ⟨first, last⟩ unitName then {} else
-  let p := tokenAfter text last (.symbol ";")
-  let entry := skipAt text (tokenAfter text p (.word "procedure"))
-  let after := tokenAfter text entry (.word "main")
-  let p := sparkPragmaAfter text (tokenAfter text after (.word "is"))
-  let p := tokenAfter text (tokenAfter text (tokenAfter text p (.word "begin"))
-    (.word "null")) (.symbol ";")
-  let p := tokenAfter text (tokenAfter text (tokenAfter text p (.word "end"))
-    (.word "main")) (.symbol ";")
+  let p := tokenAfter text last t.separator.token
+  let entry := skipAt text (tokenAfter text p t.procedure.token)
+  let after := tokenAfter text entry t.name.token
+  let p := sparkPragmaAfter text (tokenAfter text after t.intro.token)
+  let p := takeAll text p t.statements
+  let p := takeAll text p t.footer
   if skipAt text p = text.length + 1 then ⟨entry, after⟩ else {}
+
+end InspectNative
+
+/-- The inventory evaluates the same command operands rendered by Task_Main.
+The only accepted body is a single null statement following the SPARK pragma. -/
+def taskMain := InspectNative.mainBody.eval
 
 def targeted (workers : List Reader.Worker) (count : Nat) : Bool :=
   (List.range count).all fun index => workers.any fun w => w.target == index + 1

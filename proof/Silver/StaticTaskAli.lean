@@ -1,0 +1,315 @@
+module
+
+public import Silver.StaticTaskGraph
+public import Silver.ProtectedAliHeader
+
+@[expose] public section
+noncomputable section
+
+namespace Silver.Packages.ProtectedObjects.StaticTasks.Graph
+open ScalarFunctions.Initializers.MainPhysical.Application.CurrentTools.Protected
+open Driver (Job)
+open Ali (Bytes Line Header Files Document)
+open Ali.Tag (word)
+
+def forJob (unit : Job) (workers : List Reader.Worker) :=
+  names (String.ofList ∘ Ali.spelling unit) unit.analysis.packageInfo workers
+
+/-- The selected GG rows have no unbounded trailing fields. Discarded
+analyses occur in both units, including references to workers in Main. -/
+def relevant (line : Line) : Bool :=
+  match line with
+  | tag :: kind :: _ => tag == graphTag.toList &&
+    decide (kind ∈ [Kind.direct.tag.toList, Kind.locking.tag.toList,
+      singletonTag.toList, Kind.instanceRow.tag.toList])
+  | _ => false
+
+def project (lines : List Line) := (lines.filter relevant).map (List.map String.ofList)
+
+def headerValid (m : Bool) (h : Header) :=
+  h.bodySeen && (h.specSeen == !m) && h.dependency
+
+/-- Every field of a selected row is matched. A long field never matches
+its stored prefix. Ignored analyses have no width or cardinality bound. -/
+def fits (row : List String) := row.all fun field => decide (field.length ≤ Ali.maxWord)
+
+def verifyGraph (ns : Names) (m : Bool) (a n : Nat) (lines : List Line) : Bool :=
+  (project lines).all fits &&
+  match (project lines).foldlM (consume ns m a n) [] with
+  | none => false
+  | some s => covered m a n s
+
+inductive HeaderStep | keep | ignore | version | reject
+
+/-- Before QQ every GG is fatal, even one with no kind or a kind used by
+another analysis. D needs a filename before it can be ignored. -/
+def headerStep (unit : Job) : Line → HeaderStep
+  | [] => .ignore
+  | tag :: fields =>
+    if tag = word .unitRow then .keep
+    else if tag = word .dependency then
+      match fields with
+      | [] => .reject
+      | file :: _ => if Ali.matchesWord file (Ali.stem unit ++ word .ads) then .keep else .ignore
+    else if tag = word .version then .version
+    else if tag = word .graph then .reject
+    else .ignore
+
+def splitHeader (unit : Job) : List Line → Option (List Line × List Line)
+  | [] => none
+  | row :: rest =>
+    match headerStep unit row with
+    | .ignore => splitHeader unit rest
+    | .keep => (splitHeader unit rest).map fun parts => (row :: parts.1, parts.2)
+    | .version => some ([row], rest)
+    | .reject => none
+
+theorem early_graph (unit : Job) (fields : Line) (rest : List Line) :
+    splitHeader unit ((word .graph :: fields) :: rest) = none := rfl
+
+theorem short_dependency (unit : Job) (rest : List Line) :
+    splitHeader unit ([word .dependency] :: rest) = none := rfl
+
+/-- Inserting either malformed record anywhere before the first QQ
+invalidates both header shapes, regardless of any later valid rows. -/
+theorem rejects_in_header (unit : Job) (before rest : List Line)
+    (early : ∀ row ∈ before, headerStep unit row ≠ .version)
+    (bad : Line) (malformed : bad = [word .dependency] ∨ ∃ fields, bad = word .graph :: fields) :
+    splitHeader unit (before ++ bad :: rest) = none := by
+  induction before with
+  | nil =>
+    rcases malformed with rfl | ⟨fields, rfl⟩
+    · exact short_dependency unit rest
+    · exact early_graph unit fields rest
+  | cons row rows ih =>
+    have tail := ih (fun r mem => early r (List.mem_cons_of_mem _ mem))
+    rw [List.cons_append, splitHeader]
+    cases step : headerStep unit row with
+    | ignore => exact tail
+    | keep => rw [tail]; rfl
+    | version => exact False.elim (early row (List.mem_cons_self ..) step)
+    | reject => rfl
+
+def nonblank (rows : List Line) := rows.filter fun line => !line.isEmpty
+
+def graphLine (line : Line) : Bool :=
+  match line with
+  | tag :: kind :: _ => tag == graphTag.toList && kind != word .finish
+  | _ => false
+
+def read (unit : Job) (workers : List Reader.Worker) (m : Bool)
+    (final phase : Bytes) : Option Header := do
+  unless final == phase do return ← none
+  let lines := Ali.lex final
+  unless lines.all Ali.supportedBytes && final.all Ali.octet do return ← none
+  let (beginning, following) ← splitHeader unit lines
+  let (h, extra) ← Ali.readHeader unit m beginning
+  unless extra.isEmpty && headerValid m h do return ← none
+  let graph := nonblank following
+  unless graph.getLast? == some Ali.endMarker && graph.dropLast.all graphLine do return ← none
+  unless verifyGraph (forJob unit workers) m unit.analysis.packageInfo.protectedRoutineCount
+      workers.length graph.dropLast do return ← none
+  return h
+
+def compare (one two : Header) : Bool :=
+  one.checksum == two.checksum && one.release == two.release
+
+def assess (unit : Job) (workers : List Reader.Worker) (files : Files) : Bool :=
+  match read unit workers true files.main files.mainPhaseOne with
+  | none => false
+  | some one =>
+    match read unit workers false files.packageFinal files.packagePhaseOne with
+    | none => false
+    | some two => compare one two
+
+variable {unit : Job} {workers : List Reader.Worker} {m : Bool} {final phase : Bytes}
+  {files : Files} {lines : List Line} {h : Header}
+
+private theorem header_note {row} (note : Ali.HeaderNote unit row) :
+    headerStep unit row = .ignore := by
+  cases note with
+  | blank => rfl
+  | dependency different =>
+    simp [headerStep, Ali.matchesWord, different, show word .dependency ≠ word .unitRow by decide]
+  | «opaque» other =>
+    simp only [List.mem_cons, List.not_mem_nil, or_false, not_or] at other
+    simp [headerStep, other.1, other.2.1, other.2.2.1, other.2.2.2]
+
+private theorem header_kept (capacity : Ali.Capacities unit) (doc : Document) :
+    ∀ row ∈ Ali.headerRows unit m doc, headerStep unit row = .keep := by
+  have fitsFile : (Ali.stem unit ++ word .ads).length ≤ Ali.maxWord := by
+    have limit := capacity.stemWidth
+    rw [List.length_append, show (word .ads).length = 4 by rfl, Ali.maxWord]
+    omega
+  cases m <;> simp [Ali.headerRows, headerStep, Ali.matches_self fitsFile,
+    show word .dependency ≠ word .unitRow by decide]
+
+theorem split_decorated {core header} (notes : Ali.Decorated (Ali.HeaderNote unit) core header)
+    (kept : ∀ row ∈ core, headerStep unit row = .keep) (version : Bytes) (rest : List Line) :
+    splitHeader unit (header ++ Ali.versionRow version :: rest) =
+      some (core ++ [Ali.versionRow version], rest) := by
+  induction notes with
+  | nil => rfl
+  | insert note _ ih =>
+    rw [List.cons_append, splitHeader, header_note note]
+    exact ih kept
+  | keep _ ih =>
+    rw [List.cons_append, splitHeader, kept _ (List.mem_cons_self ..)]
+    have tail := ih (fun row mem => kept row (List.mem_cons_of_mem _ mem))
+    rw [tail]
+    rfl
+
+/-- An unrelated analysis in the graph is an actual GG record. In
+particular a task instance is never decoration, even in Main. -/
+inductive GraphNote : Line → Prop
+  | blank : GraphNote []
+  | other {tag rest} : tag ≠ word .finish →
+      tag ∉ [Kind.direct.tag.toList, Kind.locking.tag.toList,
+        singletonTag.toList, Kind.instanceRow.tag.toList] →
+      GraphNote (word .graph :: tag :: rest)
+
+def printedLine (ns : Names) (main : Bool) (key : Key) : Line :=
+  (physical ns main key).map String.toList
+
+private theorem kept_graph (ns : Names) (main : Bool) (key : Key) :
+    let row := printedLine ns main key
+    row.isEmpty = false ∧ graphLine row = true ∧ relevant row = true := by
+  cases key with
+  | worker k i => cases k <;> exact ⟨rfl, rfl, rfl⟩
+  | _ => exact ⟨rfl, rfl, rfl⟩
+
+private theorem erase_graph {core body} (notes : Ali.Decorated GraphNote core body)
+    (kept : ∀ row ∈ core, row.isEmpty = false ∧ graphLine row = true ∧ relevant row = true) :
+    (nonblank body).all graphLine = true ∧
+      project (nonblank body) = core.map (List.map String.ofList) := by
+  induction notes with
+  | nil => exact ⟨rfl, rfl⟩
+  | insert note _ ih =>
+    obtain ⟨valid, rows⟩ := ih kept
+    cases note with
+    | blank => exact ⟨valid, rows⟩
+    | other finish unrelated =>
+      simp only [nonblank, project] at valid rows ⊢
+      simp only [List.filter_cons, List.isEmpty_cons, Bool.not_false, ↓reduceIte,
+        List.all_cons, graphLine, relevant, show (word .graph == graphTag.toList) = true by rfl,
+        bne_iff_ne.mpr finish, decide_eq_false unrelated, Bool.true_and, Bool.false_eq_true,
+        valid, rows, and_self]
+  | keep _ ih =>
+    obtain ⟨used, good, selected⟩ := kept _ (List.mem_cons_self ..)
+    obtain ⟨valid, rows⟩ := ih (fun row mem => kept row (List.mem_cons_of_mem _ mem))
+    simp only [nonblank, project] at valid rows ⊢
+    simp only [List.filter_cons, used, Bool.not_false, ↓reduceIte, List.all_cons,
+      good, selected, List.map_cons, valid, rows, Bool.and_self, and_self]
+
+theorem graph_decorated {ns : Names} {keys : List Key} {body : List Line}
+    (notes : Ali.Decorated GraphNote (keys.map (printedLine ns m)) body) :
+    (nonblank body).all graphLine = true ∧
+      project (nonblank body) = keys.map (physical ns m) := by
+  have kept : ∀ row ∈ keys.map (printedLine ns m),
+      row.isEmpty = false ∧ graphLine row = true ∧ relevant row = true := by
+    intro row member
+    obtain ⟨key, _, rfl⟩ := List.mem_map.mp member
+    exact kept_graph ns m key
+  obtain ⟨valid, projected⟩ := erase_graph notes kept
+  refine ⟨valid, projected.trans ?_⟩
+  rw [List.map_map]
+  apply List.map_congr_left
+  intro key _
+  simp [printedLine, List.map_map, Function.comp_def]
+
+private theorem graph_end (body trailing : List Line) (blank : ∀ row ∈ trailing, row = []) :
+    nonblank (body ++ Ali.endMarker :: trailing) = nonblank body ++ [Ali.endMarker] := by
+  have empty : nonblank trailing = [] := by
+    apply List.filter_eq_nil_iff.mpr
+    intro row mem
+    rw [blank row mem]
+    decide
+  unfold nonblank at empty ⊢
+  rw [List.filter_append, List.filter_cons, empty]
+  rfl
+
+def Widths (unit : Job) (workers : List Reader.Worker) : Prop :=
+  ∀ m key, active m unit.analysis.packageInfo.protectedRoutineCount workers.length key = true →
+    fits (physical (forJob unit workers) m key) = true
+
+private theorem written_fits {ns m a n s keys}
+    (written : Emitted m a n s keys)
+    (widths : ∀ k, active m a n k = true → fits (physical ns m k) = true) :
+    (keys.map (physical ns m)).all fits = true := by
+  induction written with
+  | done => rfl
+  | next enabled _ _ _ ih => rw [List.map_cons, List.all_cons, widths _ enabled, ih, Bool.and_self]
+
+theorem graph_complete {ns m a n ks} (projected : project lines = ks.map (physical ns m))
+    (distinct : Distinct ns m a n) (written : Emitted m a n [] ks)
+    (widths : ∀ k, active m a n k = true → fits (physical ns m k) = true) :
+    verifyGraph ns m a n lines = true := by
+  obtain ⟨s, seen, full⟩ := emitted_ok distinct written
+  simp only [verifyGraph, projected, written_fits written widths, seen, full, Bool.and_self]
+
+/-- This is the producer's physical layout and census, without a premise
+that either phase was accepted. The checksums, owner rows and release all
+belong to the same document and the same original application. -/
+structure Printed (unit : Job) (workers : List Reader.Worker) (m : Bool)
+    (final phase : Bytes) (doc : Document) where
+  header : List Line
+  body : List Line
+  trailing : List Line
+  keys : List Key
+  paired : final = phase
+  layout : Ali.Layout final
+    (header ++ Ali.versionRow doc.release :: (body ++ Ali.endMarker :: trailing))
+  headers : Ali.Decorated (Ali.HeaderNote unit) (Ali.headerRows unit m doc) header
+  rows : Ali.Decorated GraphNote (keys.map (printedLine (forJob unit workers) m)) body
+  blank : ∀ row ∈ trailing, row = []
+  version : Ali.Compatible doc.release
+  fields : Ali.HeaderFields m doc
+  emitted : Emitted m unit.analysis.packageInfo.protectedRoutineCount workers.length [] keys
+
+def Identified (unit : Job) (workers : List Reader.Worker) (m : Bool) :=
+  Distinct (forJob unit workers) m unit.analysis.packageInfo.protectedRoutineCount workers.length
+
+theorem read_printed {doc} (producer : Printed unit workers m final phase doc)
+    (capacity : Ali.Capacities unit) (widths : Widths unit workers) (unique : Identified unit workers m) :
+    read unit workers m final phase = some ⟨true, !m, true, doc.hash, doc.release⟩ := by
+  have bytes := List.all_eq_true.mpr producer.layout.standard
+  have chars := List.all_eq_true.mpr producer.layout.characters
+  have sections := split_decorated producer.headers (header_kept capacity doc) doc.release
+    (producer.body ++ Ali.endMarker :: producer.trailing)
+  obtain ⟨gg, rows⟩ := graph_decorated producer.rows
+  have header := producer.fields.header producer.version capacity []
+  have success := graph_complete rows unique producer.emitted (widths m)
+  simp [read, ← producer.paired, producer.layout.lex, bytes, chars, sections,
+    graph_end producer.body producer.trailing producer.blank, header, headerValid, success]
+  exact List.all_eq_true.mp gg
+
+theorem matched {one two} (a : Printed unit workers true files.main files.mainPhaseOne one)
+    (b : Printed unit workers false files.packageFinal files.packagePhaseOne two)
+    (capacity : Ali.Capacities unit) (widths : Widths unit workers)
+    (unique : ∀ flag, Identified unit workers flag)
+    (checksum : one.hash = two.hash) (release : one.release = two.release) :
+    assess unit workers files = true := by
+  simp [assess, read_printed a capacity widths (unique true), read_printed b capacity widths (unique false),
+    compare, checksum, release]
+
+theorem paired (accepted : read unit workers m final phase = some h) :
+    final = phase := by
+  by_cases other : final = phase
+  · exact other
+  simp [read, other] at accepted
+
+theorem phase_agreement (accepted : assess unit workers files = true) :
+    files.main = files.mainPhaseOne ∧ files.packageFinal = files.packagePhaseOne ∧
+    ∃ one two, read unit workers true files.main files.mainPhaseOne = some one ∧
+      read unit workers false files.packageFinal files.packagePhaseOne = some two ∧
+      one.checksum = two.checksum ∧ one.release = two.release := by
+  unfold assess at accepted
+  split at accepted
+  · contradiction
+  · rename_i one a
+    split at accepted
+    · contradiction
+    · rename_i two b
+      exact ⟨paired a, paired b, one, two, a, b, by simpa [compare] using accepted⟩
+
+end Silver.Packages.ProtectedObjects.StaticTasks.Graph

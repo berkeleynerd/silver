@@ -1,6 +1,8 @@
 module
 
 public import Silver.ProtectedDriverGate
+public import Silver.StaticTaskReader
+public meta import Silver.ProtectedToolLiterals
 
 @[expose] public section
 
@@ -120,4 +122,260 @@ theorem ordinary_files (host : Host) {ctx sources} (reading : Reading ctx source
   simp only [packageFiles, job, select, flag, Bool.false_eq_true, ↓reduceIte]
   rfl
 
+noncomputable section
+namespace Gate
+
+/-- The active prefix of the native topology. Its order is the package
+declaration order. A task's completion, closing name, call operands and
+resolved target accompany its declaration through Compile. -/
+abbrev Workers := List Packages.ProtectedObjects.StaticTasks.Reader.Worker
+
+inductive WorkerSource | empty | formal | inspected
+
+def WorkerSource.eval (workers : Workers) : WorkerSource → Workers
+  | .empty => []
+  | .formal | .inspected => workers
+
+def WorkerSource.render : WorkerSource → List Char
+  | .empty => driver_chars% "Silver_Static_Tasks.Empty"
+  | .formal => driver_chars% "Workers"
+  | .inspected => driver_chars% "Tasks.Workers"
+
+inductive CountTest | zero | positive
+
+def CountTest.eval (workers : Workers) : CountTest → Bool
+  | .zero => decide (workers.length = 0)
+  | .positive => decide (workers.length > 0)
+
+def CountTest.render (arg : WorkerSource) (test : CountTest) : List Char :=
+  arg.render ++ match test with
+    | .zero => driver_chars% ".Count = 0"
+    | .positive => driver_chars% ".Count > 0"
+
+theorem empty_test {workers : Workers} (present : workers ≠ []) :
+    CountTest.zero.eval workers = false := by
+  simp [CountTest.eval, present]
+
+theorem positive_test {workers : Workers} (present : workers ≠ []) :
+    CountTest.positive.eval workers = true :=
+  decide_eq_true (List.length_pos_iff.mpr present)
+
+structure Inspection where
+  packageInfo : PackageBindings.Metadata
+  workers : Workers
+
+/-- Failure of Inspect_Tasks returns the default empty record. -/
+def noTasks : Inspection := ⟨{}, []⟩
+
+def Inspection.analysis (tasks : Inspection) : ApplicationAdmission.AnalysisResult :=
+  {accepted := true, packageInfo := tasks.packageInfo}
+
+inductive Command | check | compile | run
+  deriving DecidableEq
+
+inductive Dispatch
+  | rejected
+  | checked
+  | compile (unit : Job) (workers : Workers) (runAfter : Bool)
+
+inductive Arguments | finite | persistent
+
+def Arguments.workers : Arguments → WorkerSource
+  | .finite => .empty
+  | .persistent => .inspected
+
+def Arguments.analysis (finite : ApplicationAdmission.AnalysisResult) (tasks : Inspection) :
+    Arguments → ApplicationAdmission.AnalysisResult
+  | .finite => finite
+  | .persistent => tasks.analysis
+
+def Arguments.invoke (host : Host) (cmd : Command) (sources : ApplicationUnits.Bundle)
+    (finite : ApplicationAdmission.AnalysisResult) (tasks : Inspection) (args : Arguments) : Dispatch :=
+  if cmd = .check then .checked else
+    .compile (select host sources (args.analysis finite tasks)) (args.workers.eval tasks.workers) (cmd == .run)
+
+structure Selection where
+  accepted : Arguments
+  empty : CountTest
+  fallback : Arguments
+
+def selection : Selection := ⟨.finite, .zero, .persistent⟩
+
+/-- The finite answer has priority. The second call is reached only
+after the first analysis failed, with the *same* packed originals. -/
+def Selection.dispatch (s : Selection) (host : Host) (cmd : Command) (sources : ApplicationUnits.Bundle)
+    (finite : ApplicationAdmission.AnalysisResult) (tasks : Inspection) : Dispatch :=
+  if finite.accepted then s.accepted.invoke host cmd sources finite tasks
+  else if s.empty.eval tasks.workers then .rejected
+  else s.fallback.invoke host cmd sources finite tasks
+
+/-- Projection of Original_Application used by both Compile and Publish. -/
+def Original (finite : ApplicationAdmission.AnalysisResult) (tasks : Inspection)
+    (unit : Job) (workers : Workers) : Prop :=
+  if CountTest.zero.eval workers then unit.analysis = finite
+  else workers = tasks.workers ∧ unit.analysis = tasks.analysis
+
+structure TaskInput where
+  unit : Job
+  workers : Workers
+  directory : String
+  stem : String
+
+structure TaskCall where
+  folder : String
+  source : Operand ApplicationUnits.Bundle
+  info : Operand PackageBindings.Metadata
+  workers : WorkerSource
+
+def taskCall : TaskCall := ⟨directory, .source, .info, .formal⟩
+
+def TaskCall.inputs (call : TaskCall) (unit : Job) (workers : Workers) : TaskInput :=
+  ⟨{unit with
+      sources := call.source.eval unit
+      analysis := {unit.analysis with packageInfo := call.info.eval unit}},
+    call.workers.eval workers, call.folder, stem (packageName unit.sources unit.analysis.packageInfo)⟩
+
+theorem taskCall_inputs (unit : Job) (workers : Workers) :
+    taskCall.inputs unit workers =
+      ⟨unit, workers, "obj/gnatprove", stem (packageName unit.sources unit.analysis.packageInfo)⟩ := rfl
+
+theorem taskCall_stem (host : Host) (unit : Job) (workers : Workers) :
+    let locals : Locals := ⟨host, packageName unit.sources unit.analysis.packageInfo, mode unit.analysis⟩
+    stemArgument.eval locals = (taskCall.inputs unit workers).stem := rfl
+
+/-- Compile derives both contexts from Analysis. The package and Main
+deltas replace the empty topology before either policy runs. -/
+structure ReportInput where
+  unit : Job
+  workers : Workers
+  scope : Scope
+  ceiling : Option Bool
+
+def forPackage := Scope.packageUnit
+def viewWorkers := WorkerSource.empty
+def packageWorkers := WorkerSource.formal
+def mainWorkers := WorkerSource.formal
+
+def view (unit : Job) (scope : Scope) : ReportInput :=
+  ⟨unit, viewWorkers.eval [], scope, initial.eval scope unit.analysis.packageInfo⟩
+
+def packageInput (unit : Job) (workers : Workers) : ReportInput :=
+  {view unit forPackage with workers := packageWorkers.eval workers}
+
+def mainInput (unit : Job) (workers : Workers) (ceiling : Option Bool) : ReportInput :=
+  {view unit forMain with workers := mainWorkers.eval workers, ceiling}
+
+theorem package_input (unit : Job) (workers : Workers) :
+    packageInput unit workers = ⟨unit, workers, .packageUnit, some false⟩ := by
+  simp [packageInput, view, forPackage, initial, InitialCeiling.eval, packageWorkers, WorkerSource.eval]
+
+theorem main_input (unit : Job) (workers : Workers) (ceiling : Option Bool) :
+    mainInput unit workers ceiling = ⟨unit, workers, .main, ceiling⟩ := rfl
+
+structure TaskReports where
+  packageProof : ReportInput → Flags
+  assess : TaskInput → Bool
+  mainProof : ReportInput → Flags
+
+def Flags.usable (f : Flags) := f.read && !f.tooLong && f.complete
+
+/-- The typed arm owns the count selector, exact Assess arguments and
+the destination and value of the success-only assignment. A false
+assessment returns before the assignment and before Read_Proof. -/
+structure TaskArm where
+  enabled : CountTest
+  call : TaskCall
+  destination : ContextSlot
+  value : Option Bool
+
+def taskArm : TaskArm := ⟨.positive, taskCall, .main, some false⟩
+def evidenceInitial := CountTest.zero
+def evidenceFlag : List Char := driver_chars% "Task_Evidence_Complete"
+
+def TaskArm.execute (arm : TaskArm) (p : Program) (unit : Job) (workers : Workers)
+    (answer : Job → Option Bool) (reports : TaskReports) : Except Failure (Bool × Frame) :=
+  let report := fun ceiling => reports.mainProof (mainInput unit workers ceiling)
+  if arm.enabled.eval workers then
+    let complete := reports.assess (arm.call.inputs unit workers)
+    if !complete then .error .assessment
+    else
+      let start : Frame := {ceiling := initial.eval forMain unit.analysis.packageInfo}
+      let assigned := arm.destination.store start arm.value
+      (p.mainBody.foldlM (Statement.step p unit answer report) assigned).map (fun s => (complete, s))
+  else
+    (p.execute unit answer report).map (fun s => (evidenceInitial.eval workers, s))
+
+theorem finite_gate (p : Program) (unit : Job) (answer : Job → Option Bool) (reports : TaskReports) :
+    taskArm.execute p unit [] answer reports =
+      (p.execute unit answer (fun c => reports.mainProof (mainInput unit [] c))).map (fun s => (true, s)) :=
+  rfl
+
+/-- Any finite receipt callback is ignored on the worker arm. On success
+the returned Boolean is exactly the Task_Evidence_Complete precondition
+of both Build and Publish. Read_Proof uses the assigned Main ceiling. -/
+theorem task_gate {workers : Workers} (present : workers ≠ []) (unit : Job)
+    (answer : Job → Option Bool) (reports : TaskReports) :
+    taskArm.execute program unit workers answer reports =
+      if reports.assess (taskCall.inputs unit workers) then
+        let flags := reports.mainProof (mainInput unit workers (some false))
+        if flags.usable then .ok (true, ⟨some false, some (some false), flags⟩)
+        else .error .report
+      else .error .assessment := by
+  let report := fun c => reports.mainProof (mainInput unit workers c)
+  have main :
+      program.mainBody.foldlM (Statement.step program unit answer report) {ceiling := some false} =
+        let flags := report (some false)
+        if flags.usable then .ok ⟨some false, some (some false), flags⟩ else .error .report := by
+    generalize val : report (some false) = f
+    rcases f with ⟨r,t,c⟩
+    cases r <;> cases t <;> cases c <;>
+      simp [Flags.usable, program, List.foldlM, Statement.step, Condition.eval, Flag.load,
+        reader_exact, val, Except.bind, bind, pure, Except.pure]
+  dsimp only [report] at main
+  simp only [TaskArm.execute, taskArm, positive_test present, ↓reduceIte, ContextSlot.store, main]
+  cases reports.assess (taskCall.inputs unit workers)
+  · rfl
+  · cases (reports.mainProof (mainInput unit workers (some false))).usable <;> rfl
+
+/-- Start at Read_Package_Proof. In particular a failed package read
+cannot be hidden by a successful task assessment or Main report. -/
+def TaskReports.throughMain (reports : TaskReports) (unit : Job) (workers : Workers)
+    (answer : Job → Option Bool) : Except Failure (Bool × Frame) :=
+  if (reports.packageProof (packageInput unit workers)).usable then
+    taskArm.execute program unit workers answer reports
+  else .error .report
+
+end Gate
+
+/-- The successful request trace records an assessment by job. The
+worker argument selects which assessment interprets that request.
+The remaining stages, original inputs and all comparisons are shared. -/
+def Stage.requestsWith (unit : Job) (workers : Gate.Workers) : Stage → List Request
+  | .assess =>
+      if Gate.taskArm.enabled.eval workers then
+        [.assess (Gate.taskArm.call.inputs unit workers).unit]
+      else Stage.assess.requests unit
+  | stage => stage.requests unit
+
+def routeWith (unit : Job) (workers : Gate.Workers) :=
+  stages.flatMap (Stage.requestsWith unit workers)
+
+theorem finite_route (unit : Job) : routeWith unit [] = route unit := by
+  have same : Stage.requestsWith unit [] = Stage.requests unit := by
+    funext stage
+    cases stage <;> rfl
+  rw [routeWith, same, route]
+
+theorem task_route (unit : Job) (workers : Gate.Workers) (selected : mode unit.analysis = true) :
+    routeWith unit workers = route unit := by
+  have same : Stage.requestsWith unit workers = Stage.requests unit := by
+    funext stage
+    cases stage <;> try rfl
+    simp only [Stage.requestsWith, Stage.requests, selected, ↓reduceIte, Gate.program,
+      List.flatMap_cons, List.flatMap_nil, Gate.Statement.requests, Gate.assessCall_inputs,
+      List.append_nil]
+    split <;> rfl
+  rw [routeWith, same, route]
+
+end
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application.CurrentTools.Protected.Driver

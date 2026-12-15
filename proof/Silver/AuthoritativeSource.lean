@@ -10,6 +10,11 @@ public import Silver.PackageBindingsBodySource
 public import Silver.DriverSource
 public import Silver.AssessmentSource
 public import Silver.ApplicationReportMetadataSource
+public import Silver.TaskEvidenceSpecSource
+public import Silver.TaskEvidenceBodySource
+public import Silver.TaskReportsSpecSource
+public import Silver.TaskReportsBodySource
+public import Silver.ApplicationPolicyBodySource
 public import Silver.AssessmentBodySource
 public import Silver.ApplicationReportMetadataBodySource
 
