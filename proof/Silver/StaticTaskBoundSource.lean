@@ -119,8 +119,8 @@ def Valid.run (checks : List Guard) (q : Gate.ReportInput) : Valid → Prop
   | .procedures => (TaskReports.procedures q).items.length =
     if TaskReports.owns q then q.unit.analysis.packageInfo.routines.length else 0
   | .workers => ∀ w ∈ q.workers, every (Guard.run (TaskReports.source q) q.unit.analysis.packageInfo w) checks
-  | .pair pair => ∀ u v, q.workers = [u,v] → every (Pair.run (TaskReports.source q) u v) pair
-  | .rows rows => ∀ id, 1 ≤ id → id ≤ q.unit.analysis.packageInfo.routines.length → every (Row.run q id) rows
+  | .pair tests => ∀ u v, q.workers = [u,v] → every (Pair.run (TaskReports.source q) u v) tests
+  | .rows tests => ∀ id, 1 ≤ id → id ≤ q.unit.analysis.packageInfo.routines.length → every (Row.run q id) tests
 
 def Report.run (p : Report) (q : Gate.ReportInput) : Prop :=
   p.bypass.read q.unit.analysis.packageInfo q.workers = 0 ∨ every (Valid.run p.worker q) p.active
