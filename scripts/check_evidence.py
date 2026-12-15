@@ -190,9 +190,18 @@ def require(condition: bool, message: str) -> None:
         raise EvidenceError(message)
 
 
-def read_json(path: Path) -> dict:
+def unique_json_object(pairs: list[tuple]) -> dict:
+    result = dict(pairs)
+    require(len(result) == len(pairs), "static tasks: duplicate JSON object member")
+    return result
+
+
+def read_json(path: Path, *, unique: bool = False) -> dict:
     require(path.is_file(), f"missing report: {path}")
-    value = json.loads(path.read_text())
+    try:
+        value = json.loads(path.read_text(), object_pairs_hook=unique_json_object if unique else None)
+    except (OSError, UnicodeError, json.JSONDecodeError, RecursionError) as error:
+        raise EvidenceError(f"cannot read report: {path}") from error
     require(isinstance(value, dict), f"not a report object: {path}")
     return value
 
@@ -471,24 +480,25 @@ def protected_inventory(package_name: str, package_inventory: dict, main_invento
                 integer_initializer_sites=set(initializers))
 
 
-def read_main_work_order(path: Path) -> dict | None:
+def read_main_work_order(path: Path, *, task: bool = False) -> dict | None:
     """Read a present work order and distinguish it from a genuinely absent one."""
+    subject = "static task" if task else "Main"
     try:
         path.lstat()
     except FileNotFoundError:
         return None
     except OSError as error:
-        raise EvidenceError(f"application: cannot inspect Main proof work order: {path}") from error
+        raise EvidenceError(f"application: cannot inspect {subject} proof work order: {path}") from error
 
     try:
         with open(path, encoding="utf-8", opener=lambda name, flags: os.open(name, flags | os.O_NONBLOCK)) as stream:
             require(stat.S_ISREG(os.fstat(stream.fileno()).st_mode),
-                    f"application: Main proof work order is not a regular file: {path}")
-            tree = json.load(stream)
-    except (OSError, UnicodeError, json.JSONDecodeError) as error:
-        raise EvidenceError(f"application: cannot read Main proof work order: {path}") from error
+                    f"application: {subject} proof work order is not a regular file: {path}")
+            tree = json.load(stream, object_pairs_hook=unique_json_object if task else None)
+    except (OSError, UnicodeError, json.JSONDecodeError, RecursionError) as error:
+        raise EvidenceError(f"application: cannot read {subject} proof work order: {path}") from error
     require(isinstance(tree, dict) and isinstance(tree.get("theory_declarations"), list),
-            "application: malformed Main proof work order")
+            f"application: malformed {subject} proof work order")
     return tree
 
 
@@ -796,6 +806,495 @@ def runtime_output_target(target: str, callee: str, owner: str, inventory: dict,
     return eligible_procedure_call(owner, callee, inventory, package=package)
 
 
+
+TASK_CEILING = "VC_CEILING_PRIORITY_PROTOCOL"
+TASK_NONTERMINATION = "VC_TASK_TERMINATION"
+TASK_SCALAR_CHECKS = {"VC_RANGE_CHECK", "VC_OVERFLOW_CHECK", "VC_DIVISION_CHECK"}
+TASK_EFFECTS = "CLAIM_EFFECTS"
+TASK_AORTE = "CLAIM_AORTE"
+UNSAFE_RECORD_FIELDS = {"suppressed", "justification", "justified", "annot_kind", "justif_msg"}
+
+
+def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
+    """Read physical names and positions from the three selected, admitted sources."""
+    require(isinstance(sources, tuple) and len(sources) == 3
+            and all(isinstance(path, Path) and path.is_file() for path in sources),
+            "static tasks: expected Main, package specification and package body snapshots")
+    data = [path.read_bytes() for path in sources]
+    require(all(unit for unit in data) and sum(map(len, data)) <= 4096,
+            "static tasks: original sources exceed the shared source bound")
+    identifier = r"[A-Za-z](?:[A-Za-z0-9]|_[A-Za-z0-9])*"
+    lexer = re.compile(r"--[^\n]*|[A-Za-z][A-Za-z0-9_]*|:=|\S")
+    tokens = []
+    positions = []
+    for unit in data:
+        require(all(byte in (9, 10, 13) or 32 <= byte <= 126 for byte in unit),
+                "static tasks: unsupported original source byte")
+        rows = unit.decode("ascii").splitlines()
+        tokens.append([(m[0].lower(), (row, m.start() + 1))
+                       for row, line in enumerate(rows, 1) for m in lexer.finditer(line.expandtabs())
+                       if not m[0].startswith("--")])
+        positions.append({(row, column) for row, line in enumerate(rows, 1)
+                          for column in range(1, len(line.expandtabs()) + 1)})
+
+    def cursor(unit):
+        offset = 0
+
+        def take(*words):
+            nonlocal offset
+            items = unit[offset:offset + len(words)]
+            require(len(items) == len(words) and all(
+                actual == word if word is not None else re.fullmatch(identifier, actual)
+                for word, (actual, _) in zip(words, items)),
+                "static tasks: unexpected original source topology")
+            offset += len(words)
+            return items
+
+        def peek():
+            return unit[offset][0] if offset < len(unit) else None
+
+        def finish():
+            require(offset == len(unit), "static tasks: unexpected original source suffix")
+
+        return take, peek, finish
+
+    pragma = ("pragma", "spark_mode", "(", "on", ")", ";")
+    spec, peek, finish = cursor(tokens[1])
+    package_name, package_point = spec("package", None, "is", *pragma)[1]
+    object_name, object_point = spec("protected", None, "is")[1]
+    singleton = package_name + "." + object_name
+    owners = {package_name: package_point, singleton: object_point}
+    actions = {}
+    while peek() == "procedure":
+        name, point = spec("procedure", None, ";")[1]
+        owner = singleton + "." + name
+        require(owner not in owners, "static tasks: duplicate original action")
+        actions[name] = owner
+        owners[owner] = point
+    spec("private")
+    components = {}
+    initializers = []
+    while peek() != "end":
+        name, point = spec(None, ":")[0]
+        require(name not in components, "static tasks: duplicate original component")
+        components[name] = point
+        mark, _ = spec(None)[0]
+        require(mark in {"integer", "boolean"}, "static tasks: invalid original component mark")
+        while peek() not in {":=", ";", None}:
+            spec(peek())
+        spec(":=")
+        first = None
+        while peek() not in {";", None}:
+            _, point = spec(peek())[0]
+            if first is None:
+                first = point
+        _, after = spec(";")[0]
+        require(first is not None, "static tasks: missing original component initialization")
+        if mark == "integer":
+            initializers.append((first, after))
+    spec("end", object_name, ";")
+    tasks = {}
+    while peek() == "task":
+        name, point = spec("task", None, ";")[1]
+        owner = package_name + "." + name
+        require(name != package_name and owner not in owners,
+                "static tasks: duplicate original task")
+        tasks[name] = owner
+        owners[owner] = point
+    spec("end", package_name, ";")
+    finish()
+    require(bool(components) and 1 <= len(actions) <= len(tasks) <= 2,
+            "static tasks: unexpected original declaration counts")
+
+    body, peek, finish = cursor(tokens[2])
+    body("package", "body", package_name, "is", *pragma, "protected", "body", object_name, "is")
+    action_spans = {}
+    for name, owner in actions.items():
+        _, first = body("procedure", name, "is")[0]
+        # An admitted action contains scalar declarations and statements. Its
+        # only named closing clause is the end of this procedure.
+        while True:
+            if peek() == "end":
+                body("end")
+                if peek() == name:
+                    _, end = body(name, ";")[-1]
+                    break
+            else:
+                require(peek() is not None, "static tasks: missing original action completion")
+                body(peek())
+        action_spans[owner] = (first, end)
+    body("end", object_name, ";")
+    targets = {}
+    for name, owner in tasks.items():
+        target, _ = body("task", "body", name, "is", "begin", "loop", object_name, ".", None,
+                         ";", "end", "loop", ";", "end", name, ";")[8]
+        require(target in actions, "static tasks: unknown original task acquisition")
+        targets[owner] = actions[target]
+    body("end", package_name, ";")
+    finish()
+    require(set(targets.values()) == set(actions.values()), "static tasks: unused original action")
+
+    main, _, finish = cursor(tokens[0])
+    _, main_point = main("with", package_name, ";", "procedure", "main", "is", *pragma,
+                         "begin", "null", ";", "end", "main", ";")[4]
+    finish()
+    stem = package_name if len(package_name) <= 64 else "pkg_unit"
+    require(tuple(path.name for path in sources) == ("main.adb", stem + ".ads", stem + ".adb"),
+            "static tasks: wrong physical source snapshot names")
+    return dict(package=package_name, singleton=singleton, stem=stem, owners=owners, main=main_point,
+                actions=action_spans, targets=targets, initializers=initializers,
+                points=dict(zip((path.name for path in sources), positions)))
+
+
+def static_task_symbols(inventory: dict) -> dict[str, str]:
+    singleton = inventory["singleton"]
+    instance = singleton.replace(".", "__")
+    return {
+        **{owner: owner.replace(".", "__") + "TK" for owner in inventory["targets"]},
+        **{owner: instance + "T__" + owner.rsplit(".", 1)[1] for owner in inventory["actions"]},
+        singleton: instance + "T",
+    }
+
+
+def static_task_ali(report_dir: Path, inventory: dict) -> str:
+    """Check the exact source-derived direct calls, task instances and lock rows."""
+    package, stem = inventory["package"], inventory["stem"]
+    instance = inventory["singleton"].replace(".", "__")
+    symbols = static_task_symbols(inventory)
+    targets = {symbols[worker]: symbols[action] for worker, action in inventory["targets"].items()}
+    package_rows = [
+        ("EK_DIRECT_CALLS", package, "0"),
+        ("EK_PROTECTED_INSTANCE", instance, "DEFAULT_PRIO"),
+    ]
+    package_rows.extend(("EK_DIRECT_CALLS", symbols[action], "0") for action in inventory["actions"])
+    for worker, action in targets.items():
+        package_rows.extend((("EK_TASK_INSTANCE", worker, worker[:-2], "1"),
+                             ("EK_DIRECT_CALLS", worker, "1", action),
+                             ("EK_LOCKING_CALL", worker, instance, action)))
+    kinds = {row[0] for row in package_rows}
+    versions, spec_checksums = set(), set()
+    for unit, physical, expected in (("main", "main", [("EK_DIRECT_CALLS", "main", "0")]),
+                                     (package, stem, package_rows)):
+        filename = physical + "~1.ali"
+        before = report_dir / "phase1" / filename
+        after = report_dir / filename
+        require(before.is_file() and after.is_file(), "static tasks: missing indexed ALI")
+        contents = before.read_bytes()
+        require(contents == after.read_bytes() and b"\0" not in contents,
+                "static tasks: inconsistent or malformed indexed ALI")
+        rows = []
+        for line in contents.split(b"\n"):
+            parts = re.findall(rb"[^ \t\r]+", line)
+            if parts:
+                absolute = len(parts) >= 2 and parts[0] == b"D" and parts[1].startswith((b"/", b'"/'))
+                require(line.isascii() or absolute, "static tasks: non-ASCII ALI evidence")
+                rows.append(tuple(part.decode("latin-1") for part in parts))
+        headers = [row for row in rows if row[0] == "QQ"]
+        require(len(headers) == 1 and len(headers[0]) == 4
+                and headers[0][:3] == ("QQ", "SPARKVERSION", "FSF")
+                and re.fullmatch(r"16\.1\.(?:0|[1-9][0-9]*)", headers[0][3]),
+                "static tasks: invalid ALI proof version")
+        header, = headers
+        versions.add(header[3])
+        proof_rows = rows[rows.index(header) + 1:]
+        require(bool(proof_rows) and all(len(row) >= 2 and row[0] == "GG" for row in proof_rows)
+                and proof_rows[-1] == ("GG", "EK_END_MARKER")
+                and proof_rows.count(proof_rows[-1]) == 1
+                and all(row[0] != "GG" for row in rows[:rows.index(header)]),
+                "static tasks: malformed ALI proof section")
+        originals = [(unit + "%b", physical + ".adb")]
+        if unit == package:
+            originals.append((unit + "%s", stem + ".ads"))
+        require([row[1:3] for row in rows if row[0] == "U"] == [tuple(item) for item in originals],
+                "static tasks: ALI selects the wrong original sources")
+        checksums = [row[3] for row in rows if len(row) == 5 and row[:2] == ("D", stem + ".ads")
+                     and row[4] == package + "%s" and re.fullmatch(r"[0-9a-fA-F]{8}", row[3])]
+        require(len(checksums) == 1, "static tasks: missing original specification dependency")
+        spec_checksums.update(checksums)
+        actual = Counter(row[1:] for row in proof_rows if row[1] in kinds)
+        require(actual == Counter(expected), "static tasks: ALI task instances, direct calls or locks disagree")
+    require(len(versions) == 1 and len(spec_checksums) == 1,
+            "static tasks: ALI versions or specification dependencies disagree")
+    return versions.pop()
+
+
+def why_tag(node, tag: str, size: int) -> bool:
+    return isinstance(node, list) and len(node) >= size and node[0] == tag
+
+
+def why_nodes(term):
+    pending = [term]
+    while pending:
+        node = pending.pop()
+        if isinstance(node, list):
+            yield node
+            pending.extend(item for item in reversed(node) if isinstance(item, list))
+
+
+def why_check(node):
+    if not why_tag(node, "W_LOC_LABEL", 5) or not why_tag(node[4], "W_LABEL", 5):
+        return None
+    labels = node[4][3]
+    if not isinstance(labels, list) or "vc:annotation" not in labels:
+        return None
+    checks = [tag for tag in labels if isinstance(tag, str) and tag.startswith("GP_Check:")]
+    require(len(checks) == 1, "static tasks: ambiguous Why check label")
+    match = re.fullmatch(r"GP_Check:([0-9]+):(VC_[A-Z_]+):([^:]+):([1-9][0-9]*):([1-9][0-9]*)",
+                         checks[0])
+    require(match is not None, "static tasks: malformed Why check label")
+    check_id, rule, file, line, column = match.groups()
+    require(node[3] == [file, int(line)], "static tasks: inconsistent Why check location")
+    return check_id, rule, file, int(line), int(column)
+
+
+def why_identifier(term):
+    if not why_tag(term, "W_IDENTIFIER", 4) or not why_tag(term[3], "W_NAME", 6):
+        return None, None
+    name = term[3]
+    module = name[5]
+    return name[3], module[4] if why_tag(module, "W_MODULE", 5) else None
+
+
+def why_work_order(report_dir: Path, symbol: str) -> dict | None:
+    # GNAT truncates the work order filename, while the theory retains its
+    # complete owner identity.
+    ordinary = symbol if len(symbol) <= 54 else hashlib.sha1(symbol.encode("ascii")).hexdigest()[:20] + "-" + symbol[-33:]
+    return read_main_work_order(report_dir / (ordinary + ".gnat-json"), task=True)
+
+
+def why_definition(tree: dict, theory_name: str) -> list:
+    theories = [theory for theory in tree["theory_declarations"]
+                if why_tag(theory, "W_THEORY_DECLARATION", 5) and isinstance(theory[4], str)
+                and theory[4].lower() == theory_name.lower() and isinstance(theory[3], list)]
+    require(len(theories) == 1, "static tasks: missing or duplicate original Why theory")
+    definitions = [decl for decl in theories[0][3] if why_tag(decl, "W_FUNCTION_DECL", 10)
+                   and why_identifier(decl[3]) == ("def", None)]
+    require(len(definitions) == 1, "static tasks: missing or duplicate original Why definition")
+    return definitions[0]
+
+
+def static_task_work(report_dir: Path, inventory: dict) -> dict[str, Counter]:
+    """Check worker work orders and recover scalar checks independently of .spark."""
+    expected: dict[str, Counter] = {}
+    spec = inventory["stem"] + ".ads"
+    symbols = static_task_symbols(inventory)
+    require(why_work_order(report_dir, "main") is None, "static tasks: unexpected Main Why work order")
+    for owner, target in inventory["targets"].items():
+        symbol = symbols[owner]
+        tree = why_work_order(report_dir, symbol)
+        require(tree is not None, "static tasks: missing worker Why work order")
+        definition = why_definition(tree, symbol + "__task_body")
+        point = inventory["owners"][owner]
+        post = why_check(definition[7])
+        require(post is not None and post[1:] == (TASK_NONTERMINATION, spec, *point)
+                and why_tag(definition[7][4][4], "W_LITERAL", 4) and definition[7][4][4][3] == 1,
+                "static tasks: invalid nontermination Why postcondition")
+        body = list(why_nodes(definition[9]))
+        checks = [(node, check) for node in body if (check := why_check(node)) is not None]
+        assertions = [node[3] for node in body if why_tag(node, "W_ASSERT", 4)]
+        require(len(checks) == 1 and checks[0][0] in assertions
+                and checks[0][1][1:] == (TASK_CEILING, spec, *point),
+                "static tasks: missing or misplaced ceiling Why assertion")
+        ceiling = checks[0][0][4][4]
+        require(why_tag(ceiling, "W_CALL", 5) and why_identifier(ceiling[3]) == ("<=", "Int")
+                and isinstance(ceiling[4], list)
+                and [why_identifier(arg) for arg in ceiling[4]] == [("last", "System__priority")] * 2,
+                "static tasks: unexpected default-priority ceiling operands")
+        calls = [node for node in body if why_tag(node, "W_CALL", 5)
+                 and isinstance(module := why_identifier(node[3])[1], str)
+                 and module.lower().endswith("___program_fun")]
+        loops = [node for node in body if why_tag(node, "W_LOOP", 7)]
+        require(len(calls) == len(loops) == 1 and any(node is calls[0] for node in why_nodes(loops[0][6])),
+                "static tasks: expected one Why acquisition inside the worker loop")
+        name, module = why_identifier(calls[0][3])
+        require(isinstance(name, str) and name.lower() == target.rsplit(".", 1)[1]
+                and module.lower() == symbols[target].lower() + "___program_fun",
+                "static tasks: Why worker acquisition disagrees with original source")
+        expected[owner] = Counter({(TASK_NONTERMINATION, spec, *point): 1, (TASK_CEILING, spec, *point): 1})
+    for owner in (*inventory["actions"], inventory["singleton"]):
+        symbol = symbols[owner]
+        tree = why_work_order(report_dir, symbol)
+        if tree is None:
+            expected[owner] = Counter()
+            continue
+        suffix = "__subprogram_def" if owner in inventory["actions"] else "__protected_type"
+        terms = why_definition(tree, symbol + suffix)[9]
+        checks = {check for node in why_nodes(terms) if (check := why_check(node)) is not None}
+        require(bool(checks) and len({check[0] for check in checks}) == len(checks),
+                "static tasks: invalid scalar Why work order")
+        expected[owner] = Counter(check[1:] for check in checks)
+    require(why_work_order(report_dir, inventory["package"]) is None,
+            "static tasks: unexpected package elaboration Why work order")
+    return expected
+
+
+def static_task_advisory(rule: str, message: str, spec: bool, action: str) -> bool:
+    if spec:
+        return ((rule == "UNUSED_VARIABLE" and re.fullmatch(r'unused variable "[A-Za-z][A-Za-z0-9_]*"', message))
+                or (rule == "INEFFECTIVE" and message.lower() == f'subprogram "{action}" has no effect'))
+    return ((rule == "DEAD_CODE" and message == "this statement is never reached")
+            or (rule == "INEFFECTIVE"
+                and (message in {"unused assignment", "statement has no effect"}
+                     or re.fullmatch(r'initialization of "[A-Za-z][A-Za-z0-9_]*" has no effect', message))))
+
+
+def audit_static_task_report(unit: str, report: dict, summary: tuple[int, int], inventory: dict,
+                             work: dict[str, Counter]) -> tuple[list, list, list, int, int]:
+    """Audit exact static-task claims, proof coverage and source-scoped advisories."""
+    main = unit == "main"
+    declarations = {"main": inventory["main"]} if main else inventory["owners"]
+    stem = "main" if main else inventory["stem"]
+    spec = stem + (".adb" if main else ".ads")
+    body = stem + ".adb"
+    require(report.get("progress") == "PROGRESS_PROOF" and report.get("stop_reason") == "STOP_REASON_NONE"
+            and all(report.get(key) == [] for key in ("skip_flow_proof", "skip_proof", "pragma_assume")),
+            f"{unit}: incomplete static task analysis")
+    entities = report.get("entities")
+    require(isinstance(entities, dict) and len(entities) == len(declarations)
+            and report.get("spark") == dict.fromkeys(entities, "all")
+            and summary == (len(declarations), len(declarations)),
+            f"{unit}: unexpected static task entity coverage")
+    owners = {}
+    for key, entity in entities.items():
+        require(re.fullmatch(r" ?[1-9][0-9]*", key) and isinstance(entity, dict)
+                and isinstance(entity.get("name"), str),
+                f"{unit}: invalid static task entity")
+        spelling = entity["name"]
+        name = spelling.lower()
+        number = int(key)
+        require(number not in owners and name in declarations,
+                f"{unit}: unexpected or duplicate static task owner")
+        line, column = declarations[name]
+        locations = entity.get("sloc")
+        require(isinstance(locations, list) and len(locations) == 1 and isinstance(locations[0], dict)
+                and all(type(locations[0].get(field)) is int for field in ("line", "column"))
+                and locations == [{"file": spec, "line": line, "column": column}],
+                f"{unit}: static task entity location disagrees with original source")
+        owners[number] = spelling
+    require({name.lower() for name in owners.values()} == declarations.keys(),
+            f"{unit}: missing original static task owner")
+
+    def resolve(value) -> str:
+        require(type(value) is int and value in owners, f"{unit}: unknown static task owner reference")
+        return owners[value]
+
+    def diagnostic(record):
+        position = (record.get("line"), record.get("col"))
+        file = record.get("file")
+        message = record.get("message")
+        require(isinstance(file, str) and file in {spec, body}
+                and all(type(value) is int for value in position)
+                and position in inventory["points"][file]
+                and isinstance(record.get("rule"), str)
+                and isinstance(message, dict) and type(message.get("text")) is str,
+                f"{unit}: malformed static task diagnostic")
+        return record["rule"], file, *position, message["text"]
+
+    for section in ("flow", "proof", "warn_error", "assumptions"):
+        require(isinstance(report.get(section), list)
+                and all(isinstance(item, dict) for item in report[section]),
+                f"{unit}: missing or malformed static task {section} records")
+    require(not main or not any(report[section] for section in ("flow", "proof", "warn_error")),
+            "static tasks: null Main has diagnostics")
+
+    diagnostics = []
+    warnings = []
+    reassociations = []
+    affected = set()
+    for record in report["flow"]:
+        spelling = resolve(record.get("entity"))
+        owner = spelling.lower()
+        rule, file, line, col, message = item = diagnostic(record)
+        point = (line, col)
+        bounds = inventory["actions"].get(owner)
+        require(bounds is not None
+                and (bounds[0] <= point <= bounds[1] if file == body else point == declarations[owner])
+                and static_task_advisory(rule, message, file == spec, owner.rsplit(".", 1)[1])
+                and record.get("severity") == "warning" and record.get("how_proved") == "flow"
+                and record.get("unproved_status") == {"status": "unknown"}
+                and not UNSAFE_RECORD_FIELDS & record.keys(),
+                f"{unit}: invalid static task action advisory")
+        affected.add(owner)
+        warnings.append((item, spelling))
+        diagnostics.append(item)
+    require(len(warnings) == len(set(warnings)), f"{unit}: duplicate static task action advisory")
+    for record in report["warn_error"]:
+        item = diagnostic(record)
+        _, file, line, col, _ = item
+        require(record == {
+                    "rule": "operator-reassociation", "severity": "warning", "how_proved": "trivial",
+                    "file": body, "line": line, "col": col,
+                    "message": {"text": OPERATOR_REASSOCIATION_ADVISORY_TEXT},
+                    "unproved_status": {"status": "unknown"}, "check_tree": {}, "suppressed": "",
+                } and file == body and any(first <= (line, col) <= last
+                                           for first, last in inventory["actions"].values()),
+                f"{unit}: invalid static task reassociation advisory")
+        reassociations.append(item)
+        diagnostics.append(item)
+
+    expected_claims = {("main", TASK_EFFECTS): set()} if main else {
+        (unit, TASK_AORTE): set(), (inventory["singleton"], TASK_AORTE): set()}
+    if not main:
+        for action in inventory["actions"]:
+            expected_claims[action, TASK_AORTE] = set()
+            if action not in affected:
+                expected_claims[action, TASK_EFFECTS] = set()
+        for worker, target in inventory["targets"].items():
+            expected_claims[worker, TASK_EFFECTS] = {(target, TASK_EFFECTS)}
+            expected_claims[worker, TASK_AORTE] = {(target, TASK_EFFECTS), (target, TASK_AORTE)}
+
+    def reference(item) -> tuple[str, str]:
+        require(isinstance(item, dict) and item.keys() == {"arg", "predicate"}
+                and item["predicate"] in (TASK_EFFECTS, TASK_AORTE),
+                f"{unit}: malformed static task assumption reference")
+        return resolve(item["arg"]).lower(), item["predicate"]
+
+    claims = {}
+    for item in report["assumptions"]:
+        require(item.keys() == {"claim", "assumptions"} and isinstance(item["assumptions"], list),
+                f"{unit}: malformed static task claim")
+        claim = reference(item["claim"])
+        dependencies = [reference(dependency) for dependency in item["assumptions"]]
+        require(claim not in claims and len(dependencies) == len(set(dependencies)),
+                f"{unit}: duplicate static task claim or dependency")
+        claims[claim] = set(dependencies)
+    require(claims == expected_claims, f"{unit}: static task claims or dependencies disagree")
+
+    checks = {owner: Counter() for owner in work}
+    witnesses = []
+    for record in report["proof"]:
+        spelling = resolve(record.get("entity"))
+        owner = spelling.lower()
+        rule, file, line, col, message = item = diagnostic(record)
+        point = (line, col)
+        require(record.get("severity") == "info" and record.get("how_proved") == "prover"
+                and record.get("unproved_status") == {"status": "unknown"}
+                and record.get("check_file") == file
+                and all(type(record.get("check_" + key)) is int and record["check_" + key] == value
+                        for key, value in (("line", line), ("col", col)))
+                and not UNSAFE_RECORD_FIELDS & record.keys(),
+                f"{unit}: unproved or misplaced static task check")
+        if owner in inventory["targets"]:
+            ceiling = re.fullmatch(r'ceiling priority protocol is respected for "([A-Za-z0-9_.]+)"', message)
+            valid = (file == spec and point == declarations[owner]
+                     and ((rule == TASK_NONTERMINATION and message == "nontermination of task proved")
+                          or (rule == TASK_CEILING and ceiling is not None
+                              and ceiling[1].lower() == inventory["singleton"])))
+        elif owner == inventory["singleton"]:
+            valid = (file == spec and rule in {"VC_RANGE_CHECK", "VC_OVERFLOW_CHECK"}
+                     and any(first <= point < after for first, after in inventory["initializers"]))
+        else:
+            bounds = inventory["actions"].get(owner)
+            valid = (bounds is not None and file == body and rule in TASK_SCALAR_CHECKS
+                     and bounds[0] <= point <= bounds[1])
+        require(valid, f"{unit}: incorrect static task check owner, rule, site or subject")
+        checks[owner][rule, file, line, col] += 1
+        diagnostics.append(item)
+        witnesses.append((item, spelling))
+    require(main or checks == work, f"{unit}: static task checks differ from original Why work orders")
+    return diagnostics, witnesses, warnings, reassociations, len(entities), len(report["proof"])
+
+
 def audit_reports(report_dir: Path, expected_units: set[str],
                   trusted_import_units: set[str] | None = None, *,
                   effective_command: list[str] | None = None,
@@ -807,6 +1306,7 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                   application_runtime: Mapping | None = None,
                   indexed_main: bool = False,
                   indexed_packages: bool = False,
+                  static_task_sources: tuple[Path, Path, Path] | None = None,
                   proof_instance: tuple[int, int, int] | None = None,
                   proof_instances: dict[str, tuple[int, int, int]] | None = None,
                   signed_conversion_instance: tuple[int, int, int] | None = None) -> dict[str, int]:
@@ -833,8 +1333,36 @@ def audit_reports(report_dir: Path, expected_units: set[str],
     declaration order to tuples of their direct operation names. ``may_output``
     lists transitive syntactic printers. ``io_loaded`` records whether this
     unit withs Silver_IO or Silver_Arguments, whose spec itself withs Silver_IO.
+
+    ``static_task_sources`` selects the separate static-task application audit.
+    It supplies (Main, specification, body) paths to the exact admitted physical
+    source snapshots in the proof job, including the private `pkg_unit` alias
+    when used. The caller must bind those snapshots and the proof directory to
+    the job. This audit reads the task topology independently of reports. It
+    checks both indexed application units and the four selected runtime units,
+    including the application ALIs, Why work orders and report/SARIF agreement.
     """
     require(bool(expected_units), "no implementation units selected for auditing")
+    task_inventory = None
+    task_unit = None
+    task_work = {}
+    task_ali_version = None
+    if static_task_sources is not None:
+        require(application_kind is None and not application_functions
+                and application_procedures is None and application_formals is None
+                and application_package is None and application_runtime is None
+                and proof_instance is None and not proof_instances and signed_conversion_instance is None,
+                "static tasks: conflicting application or compiler policy")
+        task_inventory = static_task_inventory(static_task_sources)
+        task_unit = task_inventory["package"]
+        require(task_unit != "main" and task_unit not in SELECTED_RUNTIME_PACKAGES
+                and expected_units == {"main", task_unit} | SELECTED_RUNTIME_PACKAGES.keys()
+                and trusted_import_units == {"silver_output_libc", "silver_runtime"},
+                "static tasks: unexpected application or selected runtime units")
+        indexed_main = True
+        application_kind = "static"
+        task_ali_version = static_task_ali(report_dir, task_inventory)
+        task_work = static_task_work(report_dir, task_inventory)
     require(not indexed_main or "main" in expected_units,
             "indexed Main audit requires Main")
     main_inventory = application_inventory("main", application_functions,
@@ -883,16 +1411,17 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                 and all(isinstance(written, tuple) and set(written) <= set(package_states)
                         and len(set(written)) == len(written) for written in package_writes.values()),
                 "application: invalid package write effects")
-    require(not indexed_packages or application_package is not None,
+    require(not indexed_packages or application_package is not None or task_inventory is not None,
             "indexed package reports require a source package inventory")
     # One selected package shares the fresh workspace with Main and the fixed
     # runtime. The project maps its logical unit to this physical source stem.
     package_stem = package_unit
-    if indexed_packages and len(package_unit) > 64:
+    if indexed_packages and package_unit is not None and len(package_unit) > 64:
         package_stem = "pkg_unit"
-    source_stems = {unit: package_stem if unit == package_unit else unit for unit in expected_units}
+    source_stems = {unit: package_stem if unit == package_unit else
+                    task_inventory["stem"] if unit == task_unit else unit for unit in expected_units}
     report_names = {unit: (f"{source_stems[unit]}~1.spark" if (indexed_main and unit == "main")
-                           or (indexed_packages and unit == package_unit) else f"{unit}.spark")
+                           or (indexed_packages and unit == package_unit) or unit == task_unit else f"{unit}.spark")
                     for unit in expected_units}
     require({path.name for path in report_dir.glob("*.spark")} == set(report_names.values()),
             "missing report or unexpected compilation-unit report")
@@ -935,21 +1464,27 @@ def audit_reports(report_dir: Path, expected_units: set[str],
     ceiling_required, ali_version = (protected_call_evidence(
         report_dir, package_unit, package_stem, protected, main_inventory, main_runtime, package_runtime)
         if protected else (False, None))
-    has_callables = bool(all_callable_names) or application_package is not None
+    if task_inventory is not None:
+        ali_version = task_ali_version
+    has_callables = bool(all_callable_names) or application_package is not None or task_inventory is not None
     application_files = {"main.adb"} | ({package_stem + ".ads", package_stem + ".adb"}
                                       if package_unit is not None else set())
+    if task_inventory is not None:
+        application_files.update((task_inventory["stem"] + ".ads", task_inventory["stem"] + ".adb"))
     if application_kind is not None:
         require("main" in expected_units, "application audit requires Main")
         stats["assignment_advisories"] = 0
         stats["image_advisories"] = 0
         stats["termination_checks"] = 0
         stats["initialization_checks"] = 0
-    reports = {unit: read_json(report_dir / name) for unit, name in report_names.items()}
+    reports = {unit: read_json(report_dir / name, unique=task_inventory is not None)
+               for unit, name in report_names.items()}
     owned_names: set[str] = set()
     owned_locations: dict[str, set[str]] = {}
     diagnostics: Counter = Counter()
     required_witnesses: Counter = Counter()
     assignment_diagnostics: Counter = Counter()
+    task_advisory_owners: Counter = Counter()
     math_diagnostics: Counter = Counter()
     image_diagnostics: Counter = Counter()
     array_initialization_diagnostics: Counter = Counter()
@@ -961,6 +1496,8 @@ def audit_reports(report_dir: Path, expected_units: set[str],
             "coverage summary has missing or unexpected units")
     summaries = {summary_units[name]: counts for name, counts in summaries_by_report.items()}
     for unit, report in reports.items():
+        if task_inventory is not None and unit in ("main", task_unit):
+            continue
         for key, entity in report.get("entities", {}).items():
             if any(Path(location["file"]).stem == source_stems[unit] for location in entity.get("sloc", [])):
                 owned_names.add(entity["name"])
@@ -968,6 +1505,20 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                     Path(location["file"]).name for location in entity["sloc"])
     for unit in sorted(expected_units):
         report = reports[unit]
+        if task_inventory is not None and unit in ("main", task_unit):
+            checks, witnesses, warnings, reassociations, entity_count, proof_count = audit_static_task_report(
+                unit, report, summaries[unit], task_inventory, task_work)
+            diagnostics.update(checks)
+            required_witnesses.update(witnesses)
+            task_advisory_owners.update(warnings)
+            assignment_diagnostics.update(check for check, _ in warnings)
+            operator_reassociation_diagnostics.update(reassociations)
+            stats["units"] += 1
+            stats["entities"] += entity_count
+            stats["proof_checks"] += proof_count
+            stats["assignment_advisories"] += len(warnings)
+            stats["operator_reassociation_advisories"] += len(reassociations)
+            continue
         source_stem = source_stems[unit]
         require(report.get("progress") == "PROGRESS_PROOF", f"{unit}: proof phase incomplete")
         require(report.get("stop_reason") == "STOP_REASON_NONE", f"{unit}: analysis stopped early")
@@ -1461,7 +2012,7 @@ def audit_reports(report_dir: Path, expected_units: set[str],
         stats["flow_checks"] += (len(termination_entities) + len(initialization_entities)) if application else len(report["flow"])
         stats["proof_checks"] += len(report["proof"])
 
-    sarif = read_json(report_dir / "gnatprove.sarif")
+    sarif = read_json(report_dir / "gnatprove.sarif", unique=task_inventory is not None)
     require(sarif.get("version") == "2.1.0", "unsupported SARIF schema")
     runs = sarif.get("runs")
     require(isinstance(runs, list) and len(runs) == 1, "missing or ambiguous GNATprove invocation")
@@ -1497,11 +2048,17 @@ def audit_reports(report_dir: Path, expected_units: set[str],
         require(values == [expected], f"conflicting/repeated {option} configuration")
     require(not has_callables or "--no-inlining" in arguments,
             "application: subprogram proofs require modular no-inlining analysis")
+    if task_inventory is not None:
+        require("-U" in arguments and "--no-loop-unrolling" in arguments
+                and [arg for arg in arguments if arg.startswith("--checks-as-errors=")] == ["--checks-as-errors=on"],
+                "static tasks: expected full-unit modular proof configuration")
     results = run.get("results")
     require(isinstance(results, list), "missing SARIF results")
     sarif_diagnostics: Counter = Counter()
     required_witness_sites = {diagnostic for diagnostic, _ in required_witnesses}
     sarif_required_witnesses: Counter = Counter()
+    task_advisory_sites = {diagnostic for diagnostic, _ in task_advisory_owners}
+    sarif_task_advisory_owners: Counter = Counter()
     for result in results:
         reassociation_note = (result.get("ruleId") == "operator-reassociation"
                               or (isinstance(result.get("message"), dict)
@@ -1549,6 +2106,15 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                     and result.get("kind") == "open" and result.get("level") == "warning")
         require(diagnostic not in assignment_diagnostics or advisory,
                 "assignment: SARIF must preserve unused-value advisory classification")
+        if diagnostic in task_advisory_sites:
+            logical = locations[0].get("logicalLocations")
+            owner = (logical[0].get("name") if isinstance(logical, list) and len(logical) == 1
+                     and isinstance(logical[0], dict) else None)
+            require(isinstance(owner, str) and logical == [{"name": owner}]
+                    and (diagnostic, owner) in task_advisory_owners
+                    and type(region["startLine"]) is int and type(region["startColumn"]) is int,
+                    "static tasks: incorrect SARIF action advisory owner or location")
+            sarif_task_advisory_owners[diagnostic, owner] += 1
         limitation = (result.get("ruleId") in PROOF_LIMITATION_NOTES
                       and result.get("kind") in ("open", "informational")
                       and result.get("level") == "warning")
@@ -1593,6 +2159,8 @@ def audit_reports(report_dir: Path, expected_units: set[str],
         sarif_diagnostics[diagnostic] += 1
     require(required_witnesses == sarif_required_witnesses,
             "SARIF and SPARK required runtime postcondition or package witness multiplicities disagree")
+    require(task_advisory_owners == sarif_task_advisory_owners,
+            "static tasks: SARIF and SPARK action advisories disagree")
     require(diagnostics == sarif_diagnostics, "SARIF and SPARK diagnostic coverage disagree")
     total_rows = re.findall(r"(?m)^Total\s+.*$", summary)
     require(len(total_rows) == 1, "missing/ambiguous proof totals in coverage summary")
