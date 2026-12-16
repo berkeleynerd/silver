@@ -209,8 +209,9 @@ theorem scan_sound (scan : rows.foldlM (advance e) s = some t) (valid : s.Nodup)
       obtain ⟨ks, parsed, final, nodup⟩ := ih next valid
       exact ⟨ks, .skip unused parsed, final, nodup⟩
 
-/-- In particular both phases can agree on a mutated row without the
-row satisfying this census. A duplicate or a second caller fails here. -/
+/-- Matching phases must also satisfy the census for the supplied environment.
+The audit rejects duplicate keys. A second entry caller would disagree with
+the worker targets of an admitted original. -/
 theorem audit_sound (ok : audit e rows = true) : Census e rows := by
   cases h : rows.foldlM (advance e) [] with
   | none => simp [audit, h] at ok

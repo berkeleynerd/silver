@@ -105,3 +105,13 @@ the mailbox evidence. The corrected checker rejected each one. Linux
 build `20261216T025334-3a43d25d5e21` and the 133 tests in
 `20261216T025403-0676041e2f7a` passed at the reviewed revision, including
 both ALI readers and the genuine warning and mailbox controls.
+
+The [ALI proof review](evidence/protected-entries-570-20261216/ali-proof-review.md)
+found no blocking discrepancy at `4e63cf6be8`.
+[Finding #582](https://github.com/berkeleynerd/silver/issues/582) asked
+where caller uniqueness enters the argument. The
+[census](../proof/Silver/StaticTaskAliCensus.lean) checks agreement with
+a supplied worker list. The [source proof](../proof/Silver/StaticTaskSourceSafety.lean)
+uses coverage of both actions to exclude two entry callers from an
+admitted program. Matching reports for a hypothetical two-caller list
+would establish agreement with that list alone.
