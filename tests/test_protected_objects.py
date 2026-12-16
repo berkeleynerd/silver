@@ -8,7 +8,7 @@ import tempfile
 from textwrap import dedent
 import unittest
 
-from tests.test_silver import ROOT, invoke, linux_stack
+from tests.test_silver import PROTECTED_CONFIGURATION, ROOT, invoke, linux_stack
 
 
 class ProtectedObjectTests(unittest.TestCase):
@@ -26,9 +26,7 @@ class ProtectedObjectTests(unittest.TestCase):
         for original in sources.glob("*.ad?"):
             self.assertEqual((workspace / original.name).read_bytes(), original.read_bytes())
         configuration = workspace / "ravenscar.adc"
-        self.assertEqual(configuration.read_bytes(),
-                         b"pragma Profile (Ravenscar);\n"
-                         b"pragma Partition_Elaboration_Policy (Sequential);\n")
+        self.assertEqual(configuration.read_bytes(), PROTECTED_CONFIGURATION)
         self.assertIn('for Global_Configuration_Pragmas use "ravenscar.adc";',
                       (workspace / "program.gpr").read_text())
         return executable

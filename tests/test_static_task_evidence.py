@@ -63,8 +63,9 @@ def globals_row(owner, kind, calls="0"):
 CALLER = globals_row(C + "TK", "E_TASK_TYPE", "1 " + QUEUE_NAME)
 SIGNALLER = globals_row(P + "TK", "E_TASK_TYPE")
 ACTION = globals_row(DEC, "E_ENTRY")
+PACKAGE_GLOBALS = globals_row(UNIT, "E_PACKAGE")
 MAIN_GLOBALS = globals_row("main", "E_PROCEDURE")
-ENTRY_PACKAGE = change(PACKAGE, END, QUEUE, globals_row(UNIT, "E_PACKAGE"),
+ENTRY_PACKAGE = change(PACKAGE, END, QUEUE, PACKAGE_GLOBALS,
                        globals_row(INC, "E_PROCEDURE"), ACTION, CALLER, SIGNALLER, END)
 ENTRY_MAIN = change(MAIN, END, MAIN_GLOBALS, END)
 
@@ -172,6 +173,23 @@ end Probe;
                 self.check_entry(False, change(ENTRY_PACKAGE, original, altered))
         caller = MAIN_GLOBALS.replace("ENTRY_CALLS 0", "ENTRY_CALLS 1 " + QUEUE_NAME)
         self.check_entry(False, main=change(ENTRY_MAIN, MAIN_GLOBALS, caller))
+
+    def test_entry_globals_require_exact_flags_and_owner_kinds(self):
+        self.check_entry(True)
+        # reports() applies the same mutation to both phases of the unit.
+        for name, row, old, new in (
+            ("caller locality", CALLER, " local ", " global "),
+            ("caller flag", CALLER, " FALSE ", " TRUE "),
+            ("unsynchronized access", CALLER, "UNSYNCH_ACCESSES 0", "UNSYNCH_ACCESSES 1"),
+            ("worker kind", CALLER, "E_TASK_TYPE", "E_PROCEDURE"),
+            ("package kind", PACKAGE_GLOBALS, "E_PACKAGE", "E_PROCEDURE"),
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(row.count(old), 1)
+                self.check_entry(False, package=change(ENTRY_PACKAGE, row, row.replace(old, new)))
+        with self.subTest(name="Main kind"):
+            altered = MAIN_GLOBALS.replace("E_PROCEDURE", "E_TASK_TYPE")
+            self.check_entry(False, main=change(ENTRY_MAIN, MAIN_GLOBALS, altered))
 
     def test_exactly_one_of_each_selected_row_in_each_unit(self):
         for unit, rows in (("package", PACKAGE), ("main", MAIN)):
