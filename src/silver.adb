@@ -219,7 +219,14 @@ procedure Silver with SPARK_Mode => On is
            & Directory (Directory'Last - 5 .. Directory'Last);
          LF : constant Character := Character'Val (10);
          Configuration_Text : constant String :=
-           "pragma Profile (Ravenscar);" & LF &
+           "pragma Profile (Jorvik);" & LF &
+           "pragma Restrictions (Max_Entry_Queue_Length => 1);" & LF &
+           "pragma Restrictions (Max_Protected_Entries => 1);" & LF &
+           "pragma Restrictions (Simple_Barriers);" & LF &
+           "pragma Restrictions (No_Implicit_Heap_Allocations);" & LF &
+           "pragma Restrictions (No_Relative_Delay);" & LF &
+           "pragma Restrictions (No_Dependence => Ada.Calendar);" & LF &
+           "pragma Restrictions (No_Dependence => Ada.Synchronous_Barriers);" & LF &
            "pragma Partition_Elaboration_Policy (Sequential);" & LF;
          Project_Text : constant String :=
            "project Program is" & LF &

@@ -163,7 +163,7 @@ package body Silver_Catalogue with SPARK_Mode => On is
       Put_Line ("        ""procedure_call"": ""standalone statement after the output initialization prefix; scalar association, nonaliasing and copy-back rules apply"",");
       Put_Line ("        ""getter_call"": ""whole assignment to a writable bare ordinary scalar, including a package procedure output-prefix assignment; one snapshot per call"",");
       Put_Line ("        ""action_effects"": ""private cells accessible only in the object; calls, loops, external effects and potentially blocking operations excluded from every protected action"",");
-      Put_Line ("        ""configuration"": ""compiler-owned Ravenscar profile and sequential partition elaboration; default priority and object ceiling; the finite form has one environment task""");
+      Put_Line ("        ""configuration"": ""compiler-owned Ravenscar restrictions and policies via Jorvik with explicit restrictions, including Max_Entry_Queue_Length => 1, and sequential partition elaboration; default priority and object ceiling; the finite form has one environment task""");
       Put_Line ("      }");
       Put_Line ("    },");
       Put_Line ("    {");
@@ -199,7 +199,7 @@ package body Silver_Catalogue with SPARK_Mode => On is
       Put_Line ("        ""each_operation_has_worker"": true,");
       Put_Line ("        ""protected_cells"": ""initialized private Integer or Boolean cells, with the existing protected literal initializer and Integer range rules"",");
       Put_Line ("        ""protected_actions"": ""call-free parameterless procedures or the procedure and entry pair over full cell domains; initialized invocation-local scalars, null, scalar assignments and scalar conditionals"",");
-      Put_Line ("        ""activation"": ""Ravenscar and Sequential partition elaboration; library elaboration precedes worker activation and Main follows activation"",");
+      Put_Line ("        ""activation"": ""Ravenscar restrictions and policies with Sequential partition elaboration; library elaboration precedes worker activation and Main follows activation"",");
       Put_Line ("        ""application_output"": false,");
       Put_Line ("        ""accesses_arguments"": false,");
       Put_Line ("        ""normal_partition_termination"": false,");
