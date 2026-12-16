@@ -15,6 +15,8 @@ structure Names where
   worker : Nat → String
   action : Nat → String
   operation : Nat → String
+  entryName : String
+  target : Nat → Nat
 
 inductive WorkerName | declaration | operation
 
@@ -40,7 +42,9 @@ def names (spell : PackageBindings.NameSpan → String) (info : PackageBindings.
     singleton := obj
     worker := fun i => p ++ separator ++ spell (WorkerName.declaration.atIndex workers i)
     action := fun i => obj ++ actionSuffix ++ spell (info.routineAt i).specName
-    operation := fun i => obj ++ actionSuffix ++ spell (WorkerName.operation.atIndex workers i) }
+    operation := fun i => obj ++ actionSuffix ++ spell (WorkerName.operation.atIndex workers i)
+    entryName := obj ++ separator ++ spell (info.routineAt 2).specName
+    target := fun i => ((workers[i-1]?).map Reader.Worker.target).getD 0 }
 
 inductive Kind
   | instanceRow | direct | locking

@@ -154,11 +154,12 @@ theorem report_match (admitted : inspect ctx sources bounded = some a)
   have bound : boundInput (Gate.taskCall.inputs (a.reading.job host) a.original.workers) :=
     (Bounds.evidence_iff _ _ _).mpr a.bound
   have capacity := job_capacity host a
+  have widths := Graph.widths capacity a.bound_worker (a.bound.routines ▸ a.bound.bounded)
   dsimp only [Observation.responses]
   rw [decide_eq_true bound, Graph.calls_at_paths _ _ _ _ _ e.observed e.paths
-    e.mainLayout e.packageLayout capacity (Graph.widths capacity a.bound_worker) e.distinct]
+    e.mainLayout e.packageLayout capacity widths e.distinct]
   exact Graph.matched e.mainLayout e.packageLayout capacity
-    (Graph.widths capacity a.bound_worker) e.distinct e.checksum e.release
+    widths e.distinct e.checksum e.release
 
 /-- The active task rows select the physical pair of indices used by
 Direct_Target. In particular a second worker may also use action one. -/

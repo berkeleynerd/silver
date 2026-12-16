@@ -141,9 +141,57 @@ private theorem five {kind owner arg last : String}
     fits [graphTag, kind, owner, arg, last] = true := by
   simp [fits, show graphTag.length ≤ Ali.maxWord by decide, tag, name, fourth, fifth]
 
+private theorem entry_width (capacity : Ali.Capacities unit)
+    (present : unit.analysis.packageInfo.protectedRoutineCount = 2) :
+    (forJob unit workers).entryName.toList.length ≤ Ali.maxWord := by
+  have action := action_width (workers := workers) capacity (i := 2) (by decide) (Nat.le_of_eq present.symm)
+  change ((forJob unit workers).singleton ++ actionSuffix ++
+    String.ofList (Ali.spelling unit (unit.analysis.packageInfo.routineAt 2).specName)).length ≤ _ at action
+  change ((forJob unit workers).singleton ++ separator ++
+    String.ofList (Ali.spelling unit (unit.analysis.packageInfo.routineAt 2).specName)).toList.length ≤ _
+  simp only [String.length_toList, String.length_append,
+    show separator.length = 2 by rfl, show actionSuffix.length = 3 by rfl] at action ⊢
+  omega
+
+open Entries in
+private theorem entry_capacity (capacity : Ali.Capacities unit)
+    (bound : ∀ w ∈ workers, BoundWorker (text unit.sources) unit.analysis.packageInfo w)
+    (size : unit.analysis.packageInfo.protectedRoutineCount ≤ workers.length) (m : Bool) :
+    Entries.Capacity (context unit workers m) := by
+  intro k wanted
+  have has : declared unit = true := (Bool.and_eq_true_iff.mp wanted).1
+  have present := (of_decide_eq_true has).1
+  have name := entry_width (workers := workers) capacity present
+  have action (i) (lo : 0 < i) (hi : i ≤ 2) :
+      ((forJob unit workers).action i).toList.length ≤ Ali.maxWord := by
+    rw [String.length_toList]
+    exact action_width capacity lo (by omega)
+  have workerFits (i) (hi : i ≤ 2) : Fits (Entries.worker (context unit workers m) i) := by
+    refine ⟨?_, by decide, ?_⟩
+    · simp only [context, String.length_toList]
+      exact (worker_width capacity bound (i := i) (by omega)).1
+    · unfold room
+      split <;> simp [context, name]
+  cases k with
+  | queue => exact name
+  | root =>
+    cases m
+    · refine ⟨?_, (by decide : packageKind.length ≤ Ali.maxWord), by simp [room]⟩
+      change (forJob unit workers).libraryName.toList.length ≤ _
+      rw [library_spelling capacity]
+      exact Nat.le_trans capacity.unitWidth (Nat.le_add_right _ _)
+    · exact ⟨(by decide : Ali.mainName.length ≤ Ali.maxWord),
+        (by decide : procedureKind.length ≤ Ali.maxWord), by simp [room]⟩
+  | procedure => exact ⟨action 1 (by decide) (by decide), by decide, by simp [room]⟩
+  | entry => exact ⟨action 2 (by decide) (by decide), by decide, by simp [room]⟩
+  | first => exact workerFits 1 (by decide)
+  | second => exact workerFits 2 (by decide)
+
 theorem widths (capacity : Ali.Capacities unit)
-    (bound : ∀ w ∈ workers, BoundWorker (text unit.sources) unit.analysis.packageInfo w) :
+    (bound : ∀ w ∈ workers, BoundWorker (text unit.sources) unit.analysis.packageInfo w)
+    (size : unit.analysis.packageInfo.protectedRoutineCount ≤ workers.length) :
     Widths unit workers := by
+  refine ⟨size, entry_capacity capacity bound size, ?_⟩
   have root : (forJob unit workers).libraryName.length ≤ Ali.maxWord := by
     rw [← String.length_toList, library_spelling capacity]
     exact Nat.le_trans capacity.unitWidth (Nat.le_add_right _ _)
