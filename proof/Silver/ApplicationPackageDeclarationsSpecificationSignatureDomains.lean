@@ -37,7 +37,7 @@ private theorem start (text : Source) (outer : ParserState) (info : PackageBindi
     StartDomain text (signatureStart modelSignatureCalls text outer info false) := by
   let original := skipAt text outer.position
   let functionEnd := tokenAfter text outer.position (.word "function")
-  let procedureEnd := tokenAfter text outer.position (.word "procedure")
+  let procedureEnd := procedureOrEntry tokenAfter text outer.position
   let first := skipAt text (if functionEnd ≠ 0 then functionEnd else procedureEnd)
   let last := nameAfter text first
   change StartDomain text (if original = 0 ∨ (functionEnd = 0 ∧ procedureEnd = 0) ∨ first = 0 ∨ last ≤ first then _ else _)

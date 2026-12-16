@@ -50,14 +50,14 @@ theorem signature_start (library : NameLibraries) (other : SignatureCalls)
       signatureStart modelSignatureCalls text outer info completing := by
   let original := skipAt text outer.position
   let functionEnd := tokenAfter text outer.position (.word "function")
-  let procedureEnd := tokenAfter text outer.position (.word "procedure")
+  let procedureEnd := procedureOrEntry tokenAfter text outer.position
   let selected := if functionEnd ≠ 0 then functionEnd else procedureEnd
   let first := skipAt text selected
   let last := Compose.nameAfter text first
   have functionBound : ValidCursor text functionEnd :=
     fixedAfter_result_bound text outer.position "function" true (by decide)
   have procedureBound : ValidCursor text procedureEnd :=
-    fixedAfter_result_bound text outer.position "procedure" true (by decide)
+    procedureOrEntry_bound text outer.position
   have selectedBound : ValidCursor text selected := by
     dsimp only [selected]; split <;> assumption
   have firstBound := model_skip_valid text selected selectedBound
@@ -65,10 +65,14 @@ theorem signature_start (library : NameLibraries) (other : SignatureCalls)
   have originalEq := interpreted_skip _ library.shared.inherited text valid outer.position state.cursor
   have functionEq := interpreted_take _ library.shared.inherited text valid outer.position (.word "function")
     state.cursor (by unfold ValidToken; decide)
-  have procedureEq := interpreted_take _ library.shared.inherited text valid outer.position (.word "procedure")
+  have procedureToken := interpreted_take _ library.shared.inherited text valid outer.position (.word "procedure")
     state.cursor (by unfold ValidToken; decide)
   change library.shared.composed.function .takeToken text outer.position (.word "function") = functionEnd at functionEq
-  change library.shared.composed.function .takeToken text outer.position (.word "procedure") = procedureEnd at procedureEq
+  have procedureEq : procedureOrEntry (library.shared.composed.function .takeToken) text outer.position =
+      procedureEnd := by
+    dsimp only [procedureEnd, procedureOrEntry]
+    rw [procedureToken]
+    rfl
   have firstEq := interpreted_skip _ library.shared.inherited text valid selected selectedBound
   have lastEq := interpreted_name _ library.shared.inherited text valid first firstBound
   have sameName (left right : PackageBindings.NameSpan) := PackageBindings.Native.interpreted_sameName

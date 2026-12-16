@@ -110,7 +110,7 @@ theorem signature_start_framed {text : Source} (outer : ParserState) (framed : R
     SignatureStartFramed text (signatureStart modelSignatureCalls text outer info completing) := by
   let original := skipAt text outer.position
   let functionEnd := tokenAfter text outer.position (.word "function")
-  let procedureEnd := tokenAfter text outer.position (.word "procedure")
+  let procedureEnd := procedureOrEntry tokenAfter text outer.position
   let first := skipAt text (if functionEnd ≠ 0 then functionEnd else procedureEnd)
   let last := nameAfter text first
   change SignatureStartFramed text (if original = 0 ∨ (functionEnd = 0 ∧ procedureEnd = 0) ∨ first = 0 ∨ last ≤ first then _ else _)

@@ -28,7 +28,7 @@ theorem after_type (text : Source) (outer : ParserState) (state : SignatureState
         · exact MetadataTypes.routine_result typed.2 mark.name named
         · exact typed.2
       let position := if item.kind = .function then mark.after else state.header.position
-      let following := modelSignatureCalls.take text position (.word "is")
+      let following := modelSignatureCalls.take text (afterBarrier text position item true) (.word "is")
       let header := {state.header with position := following}
       change (if decide (following ≤ outer.position) || !modelSignatureCalls.stateValid text header then
         rejectedSignature state.info else

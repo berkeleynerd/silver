@@ -25,6 +25,7 @@ inductive Fn : Ty → Type
   | completeMetadata : Fn (.arrow .source (.arrow .metadata .truth))
   | functionsValid : Fn (.arrow .source (.arrow .functions .truth))
   | proceduresValid : Fn (.arrow .source (.arrow .procedures .truth))
+  | entryFree : Fn (.arrow .source (.arrow .metadata .truth))
   | packageMain : Fn (.arrow .bundle (.arrow .state (.arrow .metadata .analysis)))
   | analyzeApplication : Fn (.arrow .bundle .analysis)
   | analyzeModel : Fn (.arrow .bundle .analysis)
@@ -42,6 +43,7 @@ def functionNames : FunctionNames Fn
   | _, .completeMetadata => ["packages", ".", "complete_metadata"]
   | _, .functionsValid => ["functions", ".", "valid_metadata"]
   | _, .proceduresValid => ["procedures", ".", "valid_metadata"]
+  | _, .entryFree => ["entry_free"]
   | _, .packageMain => ["package_main_at"]
   | _, .analyzeApplication => ["analyze_application"]
   | _, .analyzeModel => ["analyze_model"]

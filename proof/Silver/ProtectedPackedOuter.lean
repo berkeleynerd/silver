@@ -27,6 +27,7 @@ def functions (outer : OuterReaders) (units : ApplicationUnits.Native.Calls)
   | _, .completeMetadata => fun text => PackageBindings.Native.modelCalls.completeMetadata
       (ApplicationPackageNames.metadataText text)
   | _, .functionsValid => FunctionBindings.Native.modelCalls.validMetadata
+  | _, .entryFree => ApplicationPackageNames.entryFree
   | _, .proceduresValid => ProcedureBindings.Native.modelCalls.validMetadata
   | _, .packageMain => calls.packageMain
   | _, .analyzeApplication | _, .analyzeModel | _, .analyze => fun _ => invalidAnalysis

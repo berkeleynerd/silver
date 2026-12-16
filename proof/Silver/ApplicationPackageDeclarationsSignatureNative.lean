@@ -11,6 +11,8 @@ open Compose ApplicationNative Control
 inductive Function : Ty → Type
   | skip : Function (.arrow .source (.arrow .number .number))
   | nameAfter : Function (.arrow .source (.arrow .number .number))
+  | procedureOrEntry : Function (.arrow .source (.arrow .number .number))
+  | afterBarrier : Function (.arrow .source (.arrow .number (.arrow .routine (.arrow .truth .number))))
   | take : Function (.arrow .source (.arrow .number (.arrow .token .number)))
   | validName : Function (.arrow .source (.arrow .nameSpan .truth))
   | sameName : Function (.arrow .source (.arrow .nameSpan (.arrow .nameSpan .truth)))
@@ -27,6 +29,8 @@ inductive Function : Ty → Type
 
 def functionNames : FunctionNames Function
   | _, .skip => ["skip_at"] | _, .nameAfter => ["silver_output_profile",".","name_after"]
+  | _, .procedureOrEntry => ["procedure_or_entry"]
+  | _, .afterBarrier => ["after_barrier"]
   | _, .take => ["take_token"] | _, .validName => ["packages",".","valid_name"]
   | _, .sameName => ["packages",".","same_name"] | _, .fresh => ["package_name_fresh"]
   | _, .scopedFresh => ["package_name_fresh"]
@@ -41,6 +45,8 @@ structure Calls where
   functionMetadata : Source → FunctionBindings.Metadata → Bool
 
 def Calls.get (calls : Calls) : ApplicationNative.Calls Function
+  | _, .procedureOrEntry => ApplicationPackageNames.procedureOrEntry calls.base.take
+  | _, .afterBarrier => ApplicationPackageNames.afterBarrier
   | _, .skip => calls.base.skip | _, .nameAfter => calls.base.nameAfter | _, .take => calls.base.take
   | _, .validName => calls.base.validName | _, .sameName => calls.base.sameName | _, .fresh => calls.base.fresh
   | _, .scopedFresh => fun text info name _ => calls.base.fresh text info name
@@ -248,7 +254,8 @@ def finish : S := .list [
     .assign (.field .routineFormalCount item) formalCount.expression,
     .assign (.field .routineFormalFirst item) formalStart.expression ]) .nothing,
   .choose itemFunction resultType .nothing,
-  .assign position (call3 .take text position.expression (.group (.ite completing (.token (.word "is")) (.token (.symbol ";"))))),
+  .assign position (call3 .take text (call4 .afterBarrier text position.expression item.expression completing)
+    (.group (.ite completing (.token (.word "is")) (.token (.symbol ";"))))),
   rejectIf (.orElse (.le position.expression outerPosition) (.not validState)),
   .choose (.not completing) (.list [
     .assign (.field .routineSpecAfter item) position.expression,
@@ -260,7 +267,7 @@ def body : Control.Body Function where
   declarations := [
     constant .number "original" ["literal_position"] (call2 .skip text outerPosition),
     constant .number "function_end" ["literal_position"] (take outerPosition (.word "function")),
-    constant .number "procedure_end" ["literal_position"] (take outerPosition (.word "procedure")),
+    constant .number "procedure_end" ["literal_position"] (call2 .procedureOrEntry text outerPosition),
     constant .number "name_first" ["literal_position"] (call2 .skip text (.group (.ite (present functionEnd) functionEnd procedureEnd))),
     constant .number "name_after" ["literal_position"] (call2 .nameAfter text nameFirst),
     localDeclaration .routine "item" ["packages",".","routine"],

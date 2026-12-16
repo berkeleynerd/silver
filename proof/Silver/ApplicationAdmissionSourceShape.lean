@@ -1,6 +1,7 @@
 module
 
 public import Silver.ApplicationAdmissionExpressions
+public import Silver.ApplicationEntrySourceRequirements
 public import Silver.ComposeBooleanDeclarationSource
 
 @[expose] public section
@@ -30,6 +31,7 @@ def aliasHeader (name : String) : List String :=
 
 structure Checked (specification implementation : List String) : Prop where
   trees : CheckedTrees
+  entries : ApplicationPackageNames.EntryNative.Checked implementation
   wrapperHeader : functionHeader "analyze_application" "is" implementation = some analyzeHeader
   wrapperBody : Compose.BooleanDeclarationNative.SourceChecks.ordinaryFunction
     "analyze_application" implementation = some analyzeBody.render

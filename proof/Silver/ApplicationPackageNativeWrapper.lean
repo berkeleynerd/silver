@@ -27,6 +27,7 @@ def wrapperFunctions (mainOther : ApplicationPackageMain.Calls) (storage : Wrapp
   | _, .completeMetadata => fun text => source.completion.objects.names.shared.packages.completeMetadata
       (ApplicationPackageNames.metadataText text)
   | _, .functionsValid => source.completion.objects.names.validity.functions.validMetadata
+  | _, .entryFree => ApplicationPackageNames.entryFree
   | _, .proceduresValid => source.completion.objects.names.validity.procedures.validMetadata
   | _, .packageMain => source.nativeMain mainOther storage
   | _, .analyzeApplication | _, .analyzeModel | _, .analyze => analysis
@@ -79,8 +80,10 @@ private theorem result_guards (reader : BooleanElaboration.Native.Reader) (mainO
     have proceduresEq : actual.function _ .proceduresValid text result.mainProcedures =
         modeled.function _ .proceduresValid text result.mainProcedures :=
       source.procedures_guard text (ApplicationPackageMain.textOf_valid valid) result.mainProcedures procedures
+    have entryFreeEq : actual.function _ .entryFree text result.packageInfo =
+        modeled.function _ .entryFree text result.packageInfo := rfl
     dsimp only [Native.checkedResult]
-    rw [noNameEq, mainDeclarationEq, completeEq, functionsEq, proceduresEq]
+    rw [noNameEq, mainDeclarationEq, completeEq, functionsEq, proceduresEq, entryFreeEq]
   · have failed := Bool.eq_false_iff.mpr accepted
     simp only [Native.checkedResult, failed, Bool.not_false, Bool.true_or, ↓reduceIte]
 

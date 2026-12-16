@@ -73,7 +73,7 @@ theorem start {text : Source} (valid : ValidText text) (outer : ParserState)
     StartTyped (signatureStart modelSignatureCalls text outer info false) := by
   let original := skipAt text outer.position
   let functionEnd := tokenAfter text outer.position (.word "function")
-  let procedureEnd := tokenAfter text outer.position (.word "procedure")
+  let procedureEnd := procedureOrEntry tokenAfter text outer.position
   let first := skipAt text (if functionEnd ≠ 0 then functionEnd else procedureEnd)
   let last := nameAfter text first
   have originalBound : original ≤ maxSourceLength + 1 :=
