@@ -1,0 +1,47 @@
+{
+  "prior": "20261216T033516-864e3dfe0e15",
+  "run": "20261216T202341-4e4ee65c8fe6",
+  "revision": "d9a37489c5eb2cb34a57b4a814607324b8d492df",
+  "policy_sha256": "68de436393e706d31c083c3f2376e7757854f5584e2ecdc964af0547cbd3d6de",
+  "lock_sha256": "ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329",
+  "salt": "salt",
+  "arguments_before_entity": "gnatwhy3 --timeout 60 --steps 0 --ce-steps 0 --memlimit 4000 --prover cvc5,z3,altergo --proof per_check --counterexample on --giant-step-rac on --rac-prover cvc5 --warn-prover cvc5 --ce-timeout 10 --entity ",
+  "orders": 1191,
+  "matched_proof_rows": 21416,
+  "matched_edited_unit_rows_with_owner": 260,
+  "maximum_matched_entity": 147324,
+  "reply_inventory_sha256": "c7c70bb270ce95cccd6349735cd35d1c1cc38e736e391e3d346e40e9177d4473",
+  "example": {
+    "order": "silver_catalogue__bytes.gnat-json",
+    "key": "1879af9b1ba275f60dde726879eb6e14e96c0096",
+    "entity": 868,
+    "rows": 2
+  },
+  "inventory": [
+    {
+      "reply_mtime": "before prior run",
+      "session_pair": "no XML",
+      "orders": 834,
+      "proofs": 15051
+    },
+    {
+      "reply_mtime": "current run",
+      "session_pair": "new",
+      "orders": 4,
+      "proofs": 55
+    },
+    {
+      "reply_mtime": "current run",
+      "session_pair": "rewritten",
+      "orders": 8,
+      "proofs": 163
+    },
+    {
+      "reply_mtime": "prior run",
+      "session_pair": "unchanged",
+      "orders": 345,
+      "proofs": 6147
+    }
+  ],
+  "scope": "Compared order bytes and outer reply results with the complete report check trees. No live trace of reads or individual solver executions."
+}

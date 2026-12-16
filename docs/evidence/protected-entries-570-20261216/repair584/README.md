@@ -169,3 +169,56 @@ only `propext`, `Classical.choice` and `Quot.sound`. Verification covered
 3,144 shared inputs, 3,030 workspace inputs and 18,160 artifacts.
 This used two workers on CPUs 4–5, two threads and 24,576 MiB per
 process, with ordinary imported artifacts.
+
+### Complete native proof and the warm cache
+
+The [complete GNATprove run](native-full-inventory.json) at
+`d9a37489c5` succeeded on Linux x86-64. Managed run
+`20261216T202341-4e4ee65c8fe6` took 902.7 seconds with six workers
+on CPUs 0–5. It used CVC5, Z3 and Alt-Ergo at 60 seconds and 4,000 MiB
+per solver. This forced full unit analysis with existing sessions and
+a warm cache. The figure does not estimate a cold run.
+
+The managed audit, 85 unit reports, text summary, SARIF and matching
+provenance cover 1,563 entities, 2,447 flow checks and 21,416 proof
+checks. The inventory includes 18 imported and 62 vendor specification
+entities. All 67,764 solver groups have a valid result. The 19 individual
+limit records can include cached attempts. None left an open obligation.
+The [two focused runs](focused-verified.json) agree with the full sites,
+rules and owners. Their 312 checks are included in the full total.
+
+The [reconciliation](session-summary.json) compares the earlier full run
+`20261216T033516-864e3dfe0e15` with this one. All 12 tool hashes and
+2,732 of 2,734 input hashes agree. The only differences are the driver
+and catalogue bodies. For the 84 units other than the driver, all 2,401
+flow and 21,183 proof rows agree as multisets after resolving entity IDs
+and dropping message numbers. That comparison includes proof trees.
+For the driver the 46 flow and 233 proof sites agree by owner name after
+accounting for the seven added lines. That historical site comparison
+excludes solver trees and statistics. The current full audit checked
+the actual solver groups.
+
+An initial follow-up script assumed an unchanged Why3 session could not
+have a new work order. It stopped at `silver_catalogue__bytes`. The
+compiler proof and report audit had already succeeded. We retained both
+results and checked the work orders and session files separately.
+
+* All 1,191 work orders were written during this run. Of the 357 session
+  and shape pairs, 345 kept the prior bytes and timestamps, eight were
+  rewritten with matching prior backups, and four were new.
+* The 36,501, 876 and 317 goal nodes in those respective groups all have
+  the proved flag. The counts include intermediate nodes. The other 834
+  work orders have no corresponding session directory.
+* The [inventory](session-comparison.json) records file hashes and
+  classifications. These counts cannot establish which cache entries
+  were consumed. The current discharge evidence comes from the audited
+  reports and inputs.
+
+The [independent cache review](cache-review.md) reconstructed 1,191
+distinct keys from the actual work orders and matched the corresponding
+replies to all 21,416 proof rows by check kind and proof tree. For the two
+changed units it also matched all 260 proof rows by qualified owner. The
+lead reran the [read-only comparison](cache-review-keys.py) on the same
+retained installation and obtained byte-identical [results](cache-review-keys.json).
+The comparison needs the original native work directory and policy cache.
+It does not run any solver.
