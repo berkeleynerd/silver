@@ -58,6 +58,15 @@ requires no arithmetic VC. A bare component read needs no arithmetic
 check. Flow checks distinct callers and potentially blocking operations.
 There is no independent success VC for queue capacity or barrier truth.
 
+The [pinned translator](https://github.com/AdaCore/spark2014/blob/42554fc241fcd1fdf08d3a2feccb3f86912acbc0/src/why/gnat2why-subprograms.adb#L4683-L4699)
+conjoins the barrier with the assumed precondition of the entry body.
+In the retained `protected_example__gateT__take.gnat-json`, the comment
+`Assume Pre of the subprogram protected_example.ads:5` precedes a
+`W_ASSERT` of kind 2. It assumes the protected `Pending` field is true.
+This is the state required to start service. Silver checks the scalar
+action over the full declared domains. The [prefix proof](../../../proof/Silver/StaticTaskPrefix.lean)
+also covers a false barrier and a caller who waits indefinitely.
+
 The direct and locking edge uses `protected_example__gateT__take`.
 The consumer's `ENTRY_CALLS 1` and the single `EK_MAX_QUEUE_LENGTH`
 row instead name `protected_example__gate__take`. The latter row's zero
@@ -87,7 +96,8 @@ buffer in sequence. This calculation concerns projected SPARK data.
 The [ALI reader](../../../src/silver_static_task_evidence.adb) streams
 both files. A queue name contains disjoint package, singleton and entry
 identifiers plus four separator bytes. The callable form adds one type
-marker. Both fit in a 4,112-byte word. The six field slots and the
+marker. The same name inequalities give limits of 996 bytes for the queue,
+997 for the callable and 1,326 for the worker. Each fits in a 4,112-byte word. The six field slots and the
 saved kind and target have room for eight such payloads, or 32,896
 bytes per line record plus tags, lengths and alignment. Intermediate
 globals words reuse the sixth slot. An overlong field cannot equal a
@@ -103,8 +113,16 @@ lock and release before waiting. Lines 250–295 check for an occupied
 queue. Lines 381–411 remove a now-open call, run its action while
 holding the object, unlock and then wake the original caller. A
 subsequent iteration reuses the same record. There is no argument
-payload. The two worker stack and activation allowances from the
-earlier analysis still apply. Stack sufficiency, runtime correctness,
+payload. On this Linux x86-64 layout, `s-tposen.ads` lines 260–275 add
+four eight-byte fields to the 112-byte protection record. At 13 bytes
+per scalar declaration or more, the 4,096-byte source limit permits
+at most 315 private fields. Allowing eight bytes each including padding
+gives `144 + 8D ≤ 2,664` bytes for the object. The barrier and action
+pointers in `s-taprob.ads` lines 129–153 use another 16 bytes.
+`readelf --wide --symbols` on both saved event objects reports
+152 bytes for `gate`, 16 for `gateTA` and 3,504 for each worker.
+The two worker stack and activation allowances from the earlier
+analysis still apply. Stack sufficiency, runtime correctness,
 successful allocation and scheduling remain environment obligations.
 Thread counts and bounded observation cannot demonstrate service or
 prove a scheduling property.

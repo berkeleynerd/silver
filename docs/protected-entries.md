@@ -88,3 +88,20 @@ inventory check also required `entry` and `when`. Both corrections
 passed the original comparison and word checks. The
 [Rosetta reassessment](../rosetta/assessment-protected-entries-20261216.md)
 keeps the broader tasking cases out of scope.
+
+The [evidence review](evidence/protected-entries-570-20261216/policy-review.md)
+of `9079377f19` identified three gaps in the independent Python audit.
+The [follow-up review](evidence/protected-entries-570-20261216/policy-recheck.md)
+checked the fixes at `989b319997`.
+
+| Finding | Rejection control |
+| --- | --- |
+| [#579](https://github.com/berkeleynerd/silver/issues/579) | The first ALI end marker must be the exact footer even when both phases have the same corruption. |
+| [#580](https://github.com/berkeleynerd/silver/issues/580) | A warning that changes an action's Effects requirement must obey the native identifier and diagnostic rules. |
+| [#581](https://github.com/berkeleynerd/silver/issues/581) | Selected owners and Why identifiers must be ASCII before case folding. U+212A cannot substitute for `k`. |
+
+All four owner substitutions passed the previous Python checker on
+the mailbox evidence. The corrected checker rejected each one. Linux
+build `20261216T025334-3a43d25d5e21` and the 133 tests in
+`20261216T025403-0676041e2f7a` passed at the reviewed revision, including
+both ALI readers and the genuine warning and mailbox controls.

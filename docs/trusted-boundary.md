@@ -491,6 +491,11 @@ requires the per-worker claims and the selected action's dependencies.
 A flow warning can remove that action's own Effects claim. The independent
 audit also checks the Why and SARIF records and exact original snapshots.
 Its caller is responsible for identifying those snapshots in the proof job.
+The [entry-body work order](evidence/protected-entries-570-20261216/README.md#what-the-evidence-establishes)
+assumes the barrier at service. Neither reader interprets the entire
+Why formula. A coherent replacement of a whole job with matching topology
+can escape the selected comparisons. The invocation and its retained
+observations must belong to the original job.
 
 The [delivery theorem](../proof/Silver/StaticTaskDelivery.lean) assumes
 that each proof invocation issues authentic, stable observations at the
