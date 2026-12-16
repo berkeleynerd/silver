@@ -1,6 +1,7 @@
 module
 
 public import Silver.StaticTaskToolDomain
+public import Silver.StaticTaskQueueExamples
 
 @[expose] public section
 noncomputable section
@@ -71,37 +72,36 @@ theorem operation_safe (reading : Reading r n) {id} (positive : 0 < id)
   have fragment := reading.fragment check present
   exact ⟨present, Predicate.Check.fragment_valid fragment, Predicate.Check.fragment_discharge fragment⟩
 
-/-- This worker's call is unconditional. In isolation its first four
-choices already give a complete visit to the selected target. Other workers
-need not have activated, and the environment need not have run. -/
-theorem first_visit (reading : Reading r n) (i : Fin n) {world : World} (permitted : world.Fits) :
+/-- The first attempt reaches the loop head or the entry queue solely
+according to the initializer fold. No scheduling of a peer is needed. -/
+def FirstAttempt (reading : Reading r n) (i : Fin n) (world : World) : Prop :=
+  let p := reading.program
+  (p.Open i p.initial.store →
+    ∃ result, Prefix p world p.initial (firstFour i) [⟨i, result⟩]
+      (p.initial.update i .ready result.store)) ∧
+  (¬p.Open i p.initial.store →
+    Prefix p world p.initial (firstFour i) [] (p.initial.update i .queued p.initial.store))
+
+theorem first_attempt (reading : Reading r n) (i : Fin n) {world : World} (permitted : world.Fits) :
+    FirstAttempt reading i world :=
+  ⟨reading.safe.checked.first_visit permitted, Program.first_queued⟩
+
+/-- Preserve the four-selection result for every ordinary procedure,
+including both workers of a shared-target program. -/
+theorem first_visit (reading : Reading r n) (i : Fin n) {world : World} (permitted : world.Fits)
+    (ordinary : ¬reading.program.Entry i) :
     ∃ result final, Prefix reading.program world reading.program.initial
       [.worker i, .worker i, .worker i, .worker i] [⟨i, result⟩] final := by
-  let p := reading.program
-  let ready := p.initial.update i .ready p.initial.store
-  let pending := ready.update i .waiting ready.store
-  let held := pending.update i .holding pending.store
-  have a : Step p world p.initial (.worker i) none ready := .activate rfl
-  have b : Step p world ready (.worker i) none pending := .submit (by simp [ready, State.update])
-  have free : pending.Free := by
-    intro j
-    simp [pending, ready, State.update, Program.initial]
-    split <;> decide
-  have c : Step p world pending (.worker i) none held :=
-    .acquire (by simp [pending, State.update]) free
-  have checked : p.Checked := reading.safe.checked
-  obtain ⟨result, action⟩ := execute_action checked.valid permitted checked.actions
-    checked.initial.fits (checked.typed i)
-  obtain ⟨_, found, _, dispatched, _⟩ := action.performed
-  have d : Step p world held (.worker i) (some ⟨i, result⟩) (held.update i .ready result.store) :=
-    .release (result := result) (by simp [held, State.update]) found dispatched
-  exact ⟨result, _, .next a (.next b (.next c (.next d (.empty _))))⟩
+  obtain ⟨result, run⟩ := (first_attempt reading i permitted).1
+    (fun b present target => (ordinary ⟨b, present, target⟩).elim)
+  exact ⟨result, _, run⟩
 
 theorem worker_step {p : Program n} {world s i event t}
     (step : Step p world s (.worker i) event t) :
     t.phase i ∈ successors (s.phase i) := by
   cases step with
-  | activate start | submit start | wait start _ | acquire start _ | release start _ _ =>
+  | activate start | submit start | wait start | acquire start | enqueue start
+  | blocked start | release start | retain start | service start =>
     simp [State.update, start, successors]
 
 theorem main_step {p : Program n} {world s event t}
@@ -125,15 +125,17 @@ def WorkerCheck.Valid (reading : Reading r n) (i : Fin n) : WorkerCheck → Prop
       (reading.operationName i) (reading.target i) ∧
     Resolved ⟨1, sources.prefix .packageBody⟩ r.completed.info (reading.objectName i)
       (reading.operationName i) (reading.target i) ∧
-    (∀ (world : World), world.Fits → ∃ result final, Prefix reading.program world reading.program.initial
-      [.worker i, .worker i, .worker i, .worker i] [⟨i, result⟩] final) ∧
+    reading.entryCheck = true ∧
+    (∀ (world : World), world.Fits → FirstAttempt reading i world) ∧
+    (∀ s, Safe reading.program s → s.queue.length ≤ 1) ∧
     ∀ world s event t, Step reading.program world s (.worker i) event t →
       s.phase i = .ready → t.phase i = .waiting ∧ t.store = s.store ∧ event = none
   | .effects =>
     OperationSafe reading (reading.target i) ∧
-    ∀ (world : World), world.Fits → ∀ s t result, Safe reading.program s →
-      Step reading.program world s (.worker i) (some ⟨i, result⟩) t →
-      t.store = result.store ∧ t.phase i = .ready ∧ result.returned.outputs = [] ∧ result.returned.events = [] ∧
+    ∀ (world : World), world.Fits → ∀ s t pick result, Safe reading.program s →
+      Step reading.program world s pick (some ⟨i, result⟩) t →
+      s.Completed reading.program pick i t ∧ t.store = result.store ∧
+      result.returned.outputs = [] ∧ result.returned.events = [] ∧
       ∃ entry, reading.safe.table.library.procedureAt (reading.target i) = some entry ∧
         entry.signature = ⟨[]⟩ ∧ entry.effects = (r.completed.info.routineAt (reading.target i)).effects r.completed.info ∧
         entry.run world s.store [] = some (t.store, result.returned) ∧
@@ -145,8 +147,9 @@ def WorkerCheck.Valid (reading : Reading r n) (i : Fin n) : WorkerCheck → Prop
       s.phase i = .waiting ∧ s.Free ∧ t.store = s.store
   | .ceiling =>
     (97 : Nat) ≤ 97 ∧ (48 : Nat) ≤ 97 ∧
-    ∀ world s t, Step reading.program world s (.worker i) none t → t.phase i = .holding →
-      OriginalPrefix.workerPriority s i ≤ 97 ∧ OriginalPrefix.workerPriority t i = 97
+    (∀ world s t, Step reading.program world s (.worker i) none t → t.phase i = .holding →
+      OriginalPrefix.workerPriority s i ≤ 97 ∧ OriginalPrefix.workerPriority t i = 97) ∧
+    ∀ s : State n, s.phase i = .servicing → OriginalPrefix.workerPriority s i = 97
   | .nontermination =>
     closedLoop = true ∧
     (∀ world s event t, Step reading.program world s (.worker i) event t →
@@ -162,27 +165,30 @@ theorem worker_safe (reading : Reading r n) (i : Fin n) (kind : WorkerCheck) :
   | activation =>
     exact ⟨reading.safe.checked.nonempty, reading.bounded, rfl, fun _ => .activate rfl⟩
   | call =>
-    refine ⟨reading.safe.original i, reading.safe.resolved i, fun _ => first_visit reading i, ?_⟩
+    refine ⟨reading.safe.original i, reading.safe.resolved i, reading.entry_ok,
+      fun _ => first_attempt reading i, fun _ safe => safe.queue_bound reading.safe.checked, ?_⟩
     intro world s event t step ready
     cases step with
-    | activate start | wait start _ | acquire start _ | release start _ _ => simp [ready] at start
+    | activate start | wait start | acquire start | enqueue start | blocked start
+    | release start | retain start | service start => simp [ready] at start
     | submit _ => exact ⟨by simp [State.update], rfl, rfl⟩
   | effects =>
     have selected := reading.safe.resolved i
     refine ⟨operation_safe reading selected.positive selected.bound, ?_⟩
-    intro world permitted s t result before step
-    obtain ⟨_, _, ready, store, outputs, events, installed⟩ := reading.safe.release permitted before step
-    exact ⟨store, ready, outputs, events, installed⟩
+    intro world permitted s t pick result before step
+    exact reading.safe.release permitted before step
   | acquisition =>
     refine ⟨(reading.safe.locked i).1, (reading.safe.locked i).2, ?_⟩
     intro world s t step held
     obtain ⟨waiting, free, preserved, _⟩ := reading.safe.acquisition step held
     exact ⟨waiting, free, preserved⟩
   | ceiling =>
-    refine ⟨Nat.le_refl _, Locking.linux_priority, ?_⟩
-    intro world s t step held
-    obtain ⟨_, _, _, bounded, atCeiling, _⟩ := reading.safe.acquisition step held
-    exact ⟨bounded, atCeiling⟩
+    refine ⟨Nat.le_refl _, Locking.linux_priority, ?_, ?_⟩
+    · intro world s t step held
+      obtain ⟨_, _, _, bounded, atCeiling, _⟩ := reading.safe.acquisition step held
+      exact ⟨bounded, atCeiling⟩
+    · intro s held
+      simp [OriginalPrefix.workerPriority, held]
   | nontermination =>
     exact ⟨rfl, fun _ _ _ _ => worker_step, fun _ _ _ _ _ run => (run.persistent i).1,
       fun _ permitted _ before => reading.safe.checked.step permitted before (.worker i)⟩
@@ -276,5 +282,30 @@ theorem acquisitions {caller id} (edge : Edge reading caller id) :
   have resolved := reading.safe.resolved i
   exact ⟨⟨i, rfl, rfl, .worker .., .worker ..⟩,
     operation_safe reading resolved.positive resolved.bound, (reading.safe.locked i).2⟩
+
+/-- The transitive closure is taken over *potential* calls. It also
+contains paths beginning at Main and at routines if they have any edges. -/
+inductive Reaches (reading : Reading r n) : Caller n → Nat → Prop
+  | direct {caller id} (edge : Edge reading caller id) : Reaches reading caller id
+  | via {caller next id} (head : Edge reading caller next)
+      (tail : Reaches reading (.routine next) id) : Reaches reading caller id
+
+theorem path_is_direct {caller id} (path : Reaches reading caller id) : Edge reading caller id := by
+  induction path with
+  | direct edge => exact edge
+  | via head _ tail => exact ((acquisitions head).2.2 _ tail).elim
+
+/-- Every possible caller of the entry, including through an intermediate
+routine or from Main, equals the one statically identified worker. Queue
+service adds no new call edge. -/
+theorem entry_caller {b : Barrier} (present : reading.barrier = some b) :
+    ∃ i, Reaches reading (.worker i) b.target ∧
+      ∀ caller, Reaches reading caller b.target → caller = .worker i := by
+  obtain ⟨ordinal, _, _, _, _, _, _, ⟨i, called⟩⟩ := reading.safe.guard b present
+  have target := called.trans ordinal.symm
+  refine ⟨i, .direct target, ?_⟩
+  intro caller path
+  obtain ⟨j, rfl, other⟩ := edges.mp (path_is_direct path)
+  exact congrArg Caller.worker (reading.safe.checked.unique j i ⟨b, present, other⟩ ⟨b, present, target⟩)
 
 end Silver.Packages.ProtectedObjects.StaticTasks.Tool

@@ -23,12 +23,13 @@ structure Reading (r : OriginalPrefix ctx sources) (n : Nat) where
   objectName : Fin n → NameSpan
   operationName : Fin n → NameSpan
   target : Fin n → Nat
-  safe : r.Safety objectName operationName target
+  barrier : Option Barrier
+  safe : r.Safety objectName operationName target barrier
   bounded : n ≤ 2
   targeted : ∀ id, 0 < id → id ≤ r.completed.info.protectedRoutineCount → ∃ i, target i = id
   names : ∀ i, validName ⟨1, sources.prefix .packageSpecification⟩ (declaration i) = true
 
-abbrev Reading.program (reading : Reading r n) := reading.safe.table.program reading.target
+abbrev Reading.program (reading : Reading r n) := reading.safe.table.program reading.target reading.barrier
 
 /-- Main has no executable calls. Its metadata fields are also empty all
 the way from the fresh package through the last completed operation. -/
@@ -257,16 +258,19 @@ theorem worker_once (reading : Reading r n) (i : Fin n) (kind : WorkerCheck) :
   exact List.nodup_iff_count_of_mem.mp unique _ (List.mem_flatMap.mpr ⟨i, List.mem_finRange i,
     List.mem_map.mpr ⟨kind, worker_required kind, rfl⟩⟩)
 
-/-- Control successors for a single selection of this worker. A blocked
-selection can wait, and release returns to the loop head. -/
+/-- A worker can be woken by a service on its behalf. It cannot
+dispatch another call while queued. The service owner remains under the
+same ceiling until both calls have completed. -/
 def successors : Phase → List Phase
   | .dormant => [.ready]
   | .ready => [.waiting]
   | .waiting => [.waiting, .holding]
-  | .holding => [.ready]
+  | .holding => [.queued, .ready, .servicing]
+  | .queued => [.queued, .ready]
+  | .servicing => [.ready]
 
 def closedLoop : Bool :=
-  [Phase.ready, .waiting, .holding].all fun phase =>
+  [Phase.ready, .waiting, .holding, .queued, .servicing].all fun phase =>
     !(successors phase).isEmpty && (successors phase).all fun next => decide (next ≠ .dormant)
 
 /-- All worker checks retain both occurrence spans and the exact declaration
@@ -279,13 +283,34 @@ def Site.selected (site : Site) (sources : ApplicationUnits.Bundle) (info : Meta
     Locking.holds info (.routine site.target) && decide (item.kind = .procedure ∧ item.count = 0) &&
     sameName text site.operationName item.specName && sameName text site.objectName info.protectedObject
 
+/-- The extra call conditions are finite flow checks. They need no
+annotation or runtime history. The entry's barrier read is additional
+to the scalar effect summary of its unguarded body. -/
+def Reading.entryCheck (reading : Reading r n) : Bool :=
+  match reading.barrier with
+  | none => true
+  | some b =>
+    decide (b.target = 2 ∧ 1 ≤ b.cell ∧ b.cell ≤ r.completed.info.protectedStateCount ∧
+      b.cell ≤ r.completed.info.states.length ∧ (r.completed.info.stateAt b.cell).kind = .boolean ∧
+      (∃ i, reading.target i = b.target) ∧
+      ∀ i j, reading.target i = b.target → reading.target j = b.target → i = j)
+
+theorem Reading.entry_ok (reading : Reading r n) : reading.entryCheck = true := by
+  unfold entryCheck
+  cases present : reading.barrier with
+  | none => rfl
+  | some b =>
+    obtain ⟨ordinal, positive, bounded, inside, kind, _, _, ⟨i, target⟩⟩ := reading.safe.guard b present
+    refine decide_eq_true ⟨ordinal, positive, bounded, inside, kind, ⟨i, target.trans ordinal.symm⟩, ?_⟩
+    exact fun j k one two => reading.safe.checked.unique j k ⟨b, present, one⟩ ⟨b, present, two⟩
+
 def WorkerCheck.condition (kind : WorkerCheck) (sources : ApplicationUnits.Bundle)
-    (info : Metadata) (count : Nat) (site : Site) : Bool :=
+    (info : Metadata) (count : Nat) (site : Site) (entryCheck : Bool) : Bool :=
   let row := info.routineAt site.target
   match kind with
   | .activation => decide (0 < count ∧ count ≤ 2)
   | .effects => routineValid ⟨1, sources.pool.take sources.used⟩ info site.target
-  | .call => decide (site.target ≤ info.completed)
+  | .call => decide (site.target ≤ info.completed) && entryCheck
   | .acquisition => decide (row.directCallees = emptyRoutineSet) && !row.acquiresProtected
   | .ceiling => decide ((97 : Nat) ≤ 97)
   | .nontermination => closedLoop
@@ -305,7 +330,7 @@ def Duty.obligation (reading : Reading r n) : Duty n → Semantics.Obligation
       Locking.holds r.completed.info (.routine id) &&
       (List.finRange n).any (fun i => decide (reading.target i = id))⟩
   | .worker i site kind => ⟨kind.category, decide (reading.site i = site) &&
-      site.selected sources r.completed.info && kind.condition sources r.completed.info n site⟩
+      site.selected sources r.completed.info && kind.condition sources r.completed.info n site reading.entryCheck⟩
 
 theorem all_protected (r : OriginalPrefix ctx sources) :
     r.completed.info.routines.length = r.completed.info.protectedRoutineCount :=
@@ -352,7 +377,9 @@ theorem structural {d : Duty n} (required : Required reading d) :
     cases kind with
     | activation => exact decide_eq_true ⟨reading.safe.checked.nonempty, reading.bounded⟩
     | effects => exact slot_valid r resolved.positive resolved.bound
-    | call => exact decide_eq_true (by rw [r.body.prefix_shape.2.1]; exact resolved.bound)
+    | call =>
+      exact Bool.and_eq_true_iff.mpr
+        ⟨decide_eq_true (by rw [r.body.prefix_shape.2.1]; exact resolved.bound), reading.entry_ok⟩
     | acquisition =>
       obtain ⟨direct, unlocked⟩ := isolated r resolved.positive resolved.bound
       simp [WorkerCheck.condition, Reading.site, direct, unlocked]
