@@ -39,7 +39,7 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Validated on Linux — protected entries and Boolean barriers
+**Merged on 2026-12-16 — protected entries and Boolean barriers
 [#419](https://github.com/berkeleynerd/silver/issues/419).** The
 [owner selected](docs/session-memory.md#2026-12-16--implement-protected-entries-and-boolean-barriers)
 event-driven synchronization after #417 and #418 merged. The
@@ -59,9 +59,9 @@ The [entry scope and service rules](docs/protected-entries.md) describe the
 of bounded observation. [PR #576](https://github.com/berkeleynerd/silver/pull/576) includes the
 [original Linux checks](docs/evidence/protected-entries-570-20261216/delivery/README.md)
 and [#584 runtime qualification](docs/evidence/protected-entries-570-20261216/repair584/README.md).
-Keep #419 open through integration on main. The owner decides the feature
-merge. Clock support
-(#420) remains the provisional successor.
+The [owner-authorized merge](docs/session-memory.md#2026-12-16--merge-protected-entries-and-boolean-barriers)
+completed all five increments. Clock support
+([#420](https://github.com/berkeleynerd/silver/issues/420)) remains the provisional successor.
 
 The [Rosetta reassessment](rosetta/assessment-protected-entries-20261216.md)
 tracks `protected-entry-barriers` in [#577](https://github.com/berkeleynerd/silver/issues/577).
@@ -290,8 +290,8 @@ The selected language delivery sequence is
 its [bounded plan](docs/ravenscar-tasking-plan.md) records scope, dependencies,
 assurance questions and completion criteria. The package increment is complete
 as recorded below. The completed #444 and #445 batches preceded #417. The
-near-term queue records the merged #417 and #418 increments.
-The #419 entry variant has passed Linux validation. #420 remains planned. #421 began with feasibility and
+near-term queue records the merged #417, #418 and #419 increments.
+#420 remains planned. #421 began with feasibility and
 remains open for integrated assurance.
 
 **Complete on Linux, 2026-11-30 (PR #424):** the

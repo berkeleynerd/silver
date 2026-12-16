@@ -156,4 +156,9 @@ The first implementation of [#419](https://github.com/berkeleynerd/silver/issues
 [`6318cbf5af`](https://github.com/berkeleynerd/silver/tree/6318cbf5af2a55f43e4c69158c95f31846c9aa85). The
 [Linux delivery record](evidence/protected-entries-570-20261216/delivery/README.md) links the exact inputs, proof and regression
 coverage, [implementation review](evidence/protected-entries-570-20261216/delivery/implementation-review.md) and
-the remaining environmental assumptions. The owner retains the merge decision.
+the remaining environmental assumptions.
+
+On 2026-12-16 the [owner authorized the merge](session-memory.md#2026-12-16--merge-protected-entries-and-boolean-barriers).
+The [merge commit](https://github.com/berkeleynerd/silver/commit/ba72ed470ea52eba6debdb3098852148e3127f49)
+has the same tree as [`0abb8b207a`](https://github.com/berkeleynerd/silver/commit/0abb8b207a83ef6fc4ef543bd3b55882d8953198).
+The Linux results and runtime qualifications therefore apply to the merged code.
