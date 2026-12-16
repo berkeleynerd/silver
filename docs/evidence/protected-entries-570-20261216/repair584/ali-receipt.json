@@ -1,0 +1,36 @@
+{
+  "run": "20261216T195236-1d56fcc3a877",
+  "head": "8ef607ef83ca21f29d977a660ff6bac1a76be192",
+  "implementation": "6318cbf5af2a55f43e4c69158c95f31846c9aa85",
+  "workers": 4,
+  "affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "stack_kib": 65536,
+  "binaries": {
+    "silver": "c03511e76dffa85a675ea1158d77416619a94fbbcc694f74035a9d7c56d16cdb",
+    "silver_image_adapter": "1161be2df766269a4fdb2d8e5c2478b81d388553967224b344e0512668416ec8"
+  },
+  "inputs": 253,
+  "started": "2026-12-16T19:52:45.969769+00:00",
+  "finished": "2026-12-16T19:52:57.667176+00:00",
+  "elapsed_seconds": 11.70860032,
+  "hashes": {
+    "events.jsonl": "5b62b3c31f8706596008e4339017f77bfb14bba76e9bcd3b285b2d2149d776cc",
+    "native.log": "6428b9a31392e9bde506a19a1a3eb6b6fc9e02857e8cf6c27f0131b4a9cc101b",
+    "ali.log": "e69eb30bae625d18ea15183e5423fee69713947399b03980223be07f84ae8620",
+    "check-ali.py": "e34401442df52722c936be867390132a94f673ab0179f223229888bf522a142f"
+  },
+  "paired_mutations": [
+    "local",
+    "false",
+    "unsync",
+    "worker",
+    "package",
+    "main"
+  ],
+  "valid_control": true
+}

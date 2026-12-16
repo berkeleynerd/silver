@@ -133,8 +133,11 @@ The [Ada single-task and body rules](../references/ada/2022/RM-9-1.html),
 [partition execution](../references/ada/2022/RM-10-2.html) and
 [Ravenscar restrictions](../references/ada/2022/RM-D-13.html) apply together
 with the [SPARK tasking rules](../references/spark/16.1/docs/lrm/source/tasks-and-synchronization.rst).
-The compiler-owned project configuration selects Ravenscar and sequential
-partition elaboration on both proof and build.
+The [compiler-owned configuration](protected-objects-report-capacity.md#producer-and-audit)
+uses Jorvik with seven additional restrictions to preserve the Ravenscar
+requirements. Proof and build both use sequential partition elaboration.
+The [runtime boundary](trusted-boundary.md#static-task-boundary) distinguishes
+the entry caller's wait from the environment task's wait after Main.
 
 Declarations elaborate in source order. Ada permits different orders of
 initialization subject to its dependencies. Each component has a separate

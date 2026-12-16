@@ -1,0 +1,54 @@
+{
+  "head": "8ef607ef83ca21f29d977a660ff6bac1a76be192",
+  "base": "9dfe91205c1a3ceb4521c5891562d009d2c5e8f4",
+  "implementation": "6318cbf5af2a55f43e4c69158c95f31846c9aa85",
+  "source_files": 3714,
+  "manifest_sha256": "698ff8f7d145b22fe989894357ea80599ce7675082fd5ca027c1669a1c3e8644",
+  "carbon": {
+    "cli": "agy 1.5.32",
+    "selected_model": "gemini-4-carbon-high",
+    "effort": "high",
+    "cpus": "0-3",
+    "started": "2026-12-16T19:17:49Z",
+    "finished": "2026-12-16T19:35:45Z",
+    "elapsed_seconds": 1076.0,
+    "source_export_unchanged": true,
+    "request_sha256": "19f15277f506f84fb912cefc2d0720846632ded372d7e06f51417622656a7818",
+    "report_sha256": "ab5f2dc590f19405c7023f9da6789ce8b2ab7458829d8d58bfc70cada579432e",
+    "response_sha256": "b128cbd32708a8ff49077dc2b50731f59be477c3a8b7b2860591fd15c213701f",
+    "confirmed_selection": "Gemini 4 Carbon (High)",
+    "usage": {
+      "input_tokens": 1218513,
+      "output_tokens": 86297,
+      "thinking_tokens": 47612,
+      "cache_read_tokens": 10098361,
+      "total_tokens": 1304810
+    },
+    "estimated_list_usd": null
+  },
+  "fable": {
+    "cli": "claude 2.1.346 (Claude Code)",
+    "selected_model": "claude-fable-5-2",
+    "effort": "max",
+    "cpus": "4-7",
+    "started": "2026-12-16T19:17:49Z",
+    "finished": "2026-12-16T19:47:51Z",
+    "elapsed_seconds": 1802.0,
+    "source_export_unchanged": true,
+    "request_sha256": "3dfa71dd42ac0579ad02d17247564c18b6d6452d115ad61a07015f41914cf99b",
+    "report_sha256": "e18a41c6876967062f8ad9ea1399dad41b61ad61da9711380aa7b13117c44141",
+    "response_sha256": "6d42bd241325c57a463275db165b6ee234c73d61858b0fb1afdc9196a0c529a7",
+    "reported_models": [
+      "claude-fable-5-2"
+    ],
+    "usage": {
+      "input_tokens": 146,
+      "cache_creation_input_tokens": 601067,
+      "cache_read_input_tokens": 12480050,
+      "output_tokens": 138753
+    },
+    "estimated_list_usd": 18.609468200000002,
+    "turns": 159,
+    "denied_tool_count": 0
+  }
+}

@@ -162,8 +162,10 @@ suspends that caller outside the lock. If the procedure opens the barrier
 with a call queued, service uses the updated state before release. Each
 action must be safe over its full declared domains. The [prefix proof](assurance.md#static-tasks-and-persistent-loops)
 covers a barrier that stays closed forever. It assumes no fairness.
-The [Linux delivery record](evidence/protected-entries-570-20261216/delivery/README.md) covers the original units, both ALI phases,
-automatic discharge, rejection controls, tests and review.
+The [original Linux delivery](evidence/protected-entries-570-20261216/delivery/README.md)
+covers the original units, both ALI phases, automatic discharge, rejection
+controls, tests and review. The [#584 follow-up](evidence/protected-entries-570-20261216/repair584/README.md)
+qualifies completion after an early wake on the selected general entry path.
 
 ## Concrete drivers and boundaries
 
@@ -209,8 +211,11 @@ observed races is not the universal argument.
 The pinned [SPARK concurrency guide](../references/spark/16.1/docs/ug/en/source/concurrency.rst)
 expressly allows `Profile (Ravenscar)` and
 `Partition_Elaboration_Policy (Sequential)` in a configuration pragma file.
-Use one compiler-owned configuration consistently for proof, compilation and
-binding; retain all original application units. This preserves the sole permitted
+The [SPARK tasking rules](../references/spark/16.1/docs/lrm/source/tasks-and-synchronization.rst)
+also permit Jorvik. Silver's [current configuration](protected-objects-report-capacity.md#producer-and-audit)
+uses it with seven restrictions to preserve the Ravenscar requirements and
+select GNAT's completion loop. Use that configuration consistently for
+proof, compilation and binding and retain all original application units. This preserves the sole permitted
 source pragma, `SPARK_Mode (On)`, without hidden annotated replacements. Selecting
 configuration outside author source is a concrete implementation route, not
 permission to add assumptions or suppress required checks.

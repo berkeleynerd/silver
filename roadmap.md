@@ -57,8 +57,10 @@ uses a persistent producer and consumer to exercise a single bounded queue.
 The [entry scope and service rules](docs/protected-entries.md) describe the
 [mailbox](samples/static_task_mailbox/), the one-place queue and the limits
 of bounded observation. [PR #576](https://github.com/berkeleynerd/silver/pull/576) includes the
-[Linux checks and review](docs/evidence/protected-entries-570-20261216/delivery/README.md). Keep #419 open through
-integration on main. The owner decides the feature merge. Clock support
+[original Linux checks](docs/evidence/protected-entries-570-20261216/delivery/README.md)
+and [#584 runtime qualification](docs/evidence/protected-entries-570-20261216/repair584/README.md).
+Keep #419 open through integration on main. The owner decides the feature
+merge. Clock support
 (#420) remains the provisional successor.
 
 The [Rosetta reassessment](rosetta/assessment-protected-entries-20261216.md)
@@ -324,8 +326,12 @@ the protected object proofs. Integrated assurance remains open. The pinned
 [SPARK concurrency guide](references/spark/16.1/docs/ug/en/source/concurrency.rst)
 permits `pragma Profile (Ravenscar)` and
 `pragma Partition_Elaboration_Policy (Sequential)` in a configuration file.
-Use compiler-owned configuration consistently for proof, build and binding,
-while retaining the Oracle's sole permitted pragma in application source.
+For [#584](https://github.com/berkeleynerd/silver/issues/584), the
+[compiler-owned file](docs/protected-objects-report-capacity.md#producer-and-audit)
+uses Jorvik with seven additional restrictions and Sequential elaboration
+to enforce those requirements throughout proof, build and binding.
+The Oracle's sole permitted pragma in application source is unchanged.
+The wider Jorvik feature assessment remains with #422.
 Confirm the pinned toolchain/runtime recipe and its documented assumptions;
 this plan requires no Oracle amendment or hidden replacement of author source.
 The admitted forms fix the resource, shared-state, caller and queue bounds

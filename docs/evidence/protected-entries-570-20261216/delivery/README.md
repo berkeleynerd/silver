@@ -3,6 +3,9 @@
 [PR #576](https://github.com/berkeleynerd/silver/pull/576) · [Language](../../../../language.md#protected-entry-barriers) ·
 [Mailbox](../../../../samples/static_task_mailbox/) · [Safety argument](../../../assurance.md#static-tasks-and-persistent-loops)
 
+This record covers the initial delivery. The [#584 repair](../repair584/README.md)
+supersedes its runtime selection and records the subsequent validation.
+
 The implementation is [`6318cbf5af`](https://github.com/berkeleynerd/silver/tree/6318cbf5af2a55f43e4c69158c95f31846c9aa85) against [`9dfe91205c`](https://github.com/berkeleynerd/silver/tree/9dfe91205c1a3ceb4521c5891562d009d2c5e8f4).
 The original source determines whether an entry is present, which private
 Boolean guards it and which worker can call it. The other worker calls

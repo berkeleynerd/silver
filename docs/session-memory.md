@@ -10,6 +10,8 @@ The [#419](https://github.com/berkeleynerd/silver/issues/419) delivery includes
 the runtime wait, affected validation and independent review. Preserve the
 Ravenscar restrictions and the existing language. The owner retains the merge
 decision. This selects no additional tasking features or Oracle changes.
+The owner renewed hourly progress reports with a UTC readiness estimate
+during the [wait repair](evidence/protected-entries-570-20261216/repair584/README.md).
 
 ## 2026-12-16 — Implement protected entries and Boolean barriers
 

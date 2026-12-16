@@ -1,0 +1,37 @@
+{
+  "created": "2026-12-16T19:51:36.313586+00:00",
+  "head": "8ef607ef83ca21f29d977a660ff6bac1a76be192",
+  "host": "Linux x86_64",
+  "gnat": "16.1.0",
+  "host_libc_package": "libc6:amd64\t2.41-12+deb13u4+dhi1",
+  "host_libc_digest": "75c7cfd5d3cbc68681e4729d938adf61c2f671f52af21fc391cd722bb18d9dee",
+  "source_path": "entries-419/.tools/linux-x86_64/alire/toolchains/gnat_native_16.1.0_9f74f58a/lib/gcc/x86_64-pc-linux-gnu/16.1.0/adainclude",
+  "gnarl_archive_sha256": "0b277da8075d68deaa17bd4c52928b83c9d12653b171993db06801a751e26f37",
+  "source_sha256": {
+    "s-tposen.adb": "3dec91b562d63077ec65269066655484874f50aca9a16f5ac986a2f25ad1490c",
+    "s-tposen.ads": "974ed014d7b3da0270b1fb8b5cbf2b5f369bce41c1eac6358354f1bb46057621",
+    "s-taprob.ads": "d58e9742c835e214a77d7a432df2d438a0db5e5f19c142a8fda9dfc2ddc4b1d6",
+    "s-taprop.ads": "e7de47005664d8d9272d8e51ec2f11d47dd049eaac3722458f075648eb708a09",
+    "s-taprop.adb": "169121ca162329decae9986c22ddcca7620df7374a44e7b1c371ff58d77e8d0b",
+    "s-taenca.adb": "e1c6e13ae6ae8f07501c6c87dbeb4af8dc5acafa36a1c43557fa7deefea7651a"
+  },
+  "controls": {
+    "event": {
+      "build": "20261216T015852-5bf8e319d623",
+      "exe_sha256": "38cba7512ca9a4b817e8e25292f73226145ca433de92848810a796eff0faa369",
+      "obj_sha256": "6f35654ace26c60882ac1afe88c1d80da3dff4b6364b363e06ffa13164fe10ef",
+      "binder_sha256": "6bdf3204b63a592e16b5e84f7e34f28ba96f472eeb4525ebcacd8018d46fe332",
+      "observation_sha256": "1b273d2e33899b62e6179da3cc45f26b504c847a8a77fff9e9d3f6ba2f260369",
+      "disassembly_sha256": "4c27c9af9a80df29d350659203cba3f811d4f01e6af2bf4f945aabb787a064dd"
+    },
+    "initially-open": {
+      "build": "20261216T015942-f51c0604f75e",
+      "exe_sha256": "9c6462208070ae049fa8f585fab00eb403466396fa727b28be8848877373eb4b",
+      "obj_sha256": "62272047d733a608a60b7029f89fff8ce92889e1a230721fb521272841c03fb2",
+      "binder_sha256": "d03e5f5d9004a2eff8fa3c605ce1c89bc5d0bba5834436838cadafe1b2418f66",
+      "observation_sha256": "18be991122abd0e978e98493390fb5e358c65e2632c4fbb9f557fe6c3f876884",
+      "disassembly_sha256": "3740c9b8a508729f59eb0d14eef1eb53b9cefa9b006ec0ee4f0dc97043cdfd8e"
+    }
+  },
+  "scope": "Read-only comparison of retained binaries, binders, objects, observations and source. No induced wakeup, execution or observed Linux failure."
+}

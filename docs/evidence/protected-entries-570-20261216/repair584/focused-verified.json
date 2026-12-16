@@ -1,0 +1,88 @@
+[
+  {
+    "run": "20261216T200257-b0937fee0305",
+    "selection": "silver_catalogue.adb",
+    "owner": null,
+    "totals": [
+      8,
+      6,
+      27
+    ],
+    "body_or_spec_sha256": "08f18829f8a6c68d88f5915a514aa7957578001928af910fd83605ab1e5f2bc6",
+    "exact_file": true,
+    "sarif": 39,
+    "timing": {
+      "start_utc": "2026-12-16T20:03:06.646957+00:00",
+      "finish_utc": "2026-12-16T20:04:32.585538+00:00",
+      "managed_seconds": 85.953579218,
+      "phase_seconds": {
+        "preflight": 19.575783466,
+        "native-tool": 65.18958666
+      },
+      "workers": 4,
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "allocation": {
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "resource_reason": "host's eight-CPU allocation shared with Lean and runtime checks"
+    },
+    "groups": 92,
+    "hashes": {
+      "gnatprove.out": "93e2651282211c690e96f66487e5ddf2f314100edfd3d087c1d6a3988667742d",
+      "gnatprove.sarif": "8e11470eab10c4f264527ad4c88d48cd987e866f786fb500b0858abf35673d62",
+      "silver_catalogue.spark": "7e3b4c0d09d10d999c93529ce6c503e7c30d1da0861f19986ddba6aed80d18dd"
+    }
+  },
+  {
+    "run": "20261216T200432-041902426ebe",
+    "selection": "silver.adb",
+    "owner": null,
+    "totals": [
+      16,
+      46,
+      233
+    ],
+    "body_or_spec_sha256": "7607ffb48fd00fcf27386697e4c04ca90b2718fb25672b309365949c77073c10",
+    "exact_file": true,
+    "sarif": 289,
+    "timing": {
+      "start_utc": "2026-12-16T20:04:42.834663+00:00",
+      "finish_utc": "2026-12-16T20:21:54.730889+00:00",
+      "managed_seconds": 1031.84964755,
+      "phase_seconds": {
+        "preflight": 10.348666152,
+        "native-tool": 1020.595658716
+      },
+      "workers": 4,
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "allocation": {
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "resource_reason": "host's eight-CPU allocation shared with Lean and runtime checks"
+    },
+    "groups": 927,
+    "hashes": {
+      "gnatprove.out": "97d0143777edf8cb3af4ecb023e2c7834b8e43144be32049c7cfce587462637b",
+      "gnatprove.sarif": "49ce229a3b3e58debf0283b1352081c35390c0be048d307e55a728089fc3a613",
+      "silver.spark": "589ee42b5ade43a3ef144bc609c6bda305cb29671a410be94e2c065409175196"
+    }
+  }
+]

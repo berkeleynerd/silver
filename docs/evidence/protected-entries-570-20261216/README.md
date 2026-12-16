@@ -4,6 +4,10 @@
 [Mailbox and service rules](../../protected-entries.md) ·
 [Current issue](https://github.com/berkeleynerd/silver/issues/570)
 
+These controls record the original producer and `Single_Entry` runtime.
+For the current wait, service order, storage layout and compiler configuration
+see [the #584 qualification](repair584/README.md).
+
 ## What ran
 
 These are managed experimental producer runs on Linux x86-64. GNATprove

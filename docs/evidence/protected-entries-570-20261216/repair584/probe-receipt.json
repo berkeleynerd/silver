@@ -1,0 +1,32 @@
+{
+  "run": "20261216T193800-42100d46a1b0",
+  "head": "8ef607ef83ca21f29d977a660ff6bac1a76be192",
+  "implementation": "6318cbf5af2a55f43e4c69158c95f31846c9aa85",
+  "workers": 4,
+  "affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "stack_kib": 65536,
+  "binaries": {
+    "silver": "c03511e76dffa85a675ea1158d77416619a94fbbcc694f74035a9d7c56d16cdb",
+    "silver_image_adapter": "1161be2df766269a4fdb2d8e5c2478b81d388553967224b344e0512668416ec8"
+  },
+  "inputs": 261,
+  "started": "2026-12-16T19:38:10.136893+00:00",
+  "finished": "2026-12-16T19:38:48.707898+00:00",
+  "elapsed_seconds": 38.632811927,
+  "hashes": {
+    "events.jsonl": "5d43ba0ec08a351186e84fecb47c23c5235f0d1ff136093a1e26b4f76127676c",
+    "native.log": "4e6366618a62a1084220eaf67c1cef4b67ab07e47f84ae2810637008b9afd2ab",
+    "extra.log": "4d613a3b930777b543bb53b167f7ab5be5aebcaab5bc528db79c827a79e4f571",
+    "check-entries.py": "c3b31121733f98b7a369c2781dd1bbdf53d4bfc26de1f769c47bda35cfc8e373"
+  },
+  "cases": [
+    "guard",
+    "inverse",
+    "shadow"
+  ]
+}

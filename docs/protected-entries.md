@@ -2,7 +2,7 @@
 
 [Language rules](../language.md#protected-entry-barriers) ·
 [Mailbox source](../samples/static_task_mailbox/protected_example.adb) ·
-[Linux producer controls](evidence/protected-entries-570-20261216/README.md) ·
+[Linux runtime qualification](evidence/protected-entries-570-20261216/repair584/README.md) ·
 [Delivery plan](ravenscar-tasking-plan.md#protected-entry-delivery)
 
 ## A one-place mailbox
@@ -131,10 +131,26 @@ The export split the complete Lean scope into individual letters.
 The corrected inventory preserves the scope and agrees with all 85
 managed journals. This change leaves the proof inputs and results intact.
 
+[Finding #584](https://github.com/berkeleynerd/silver/issues/584) concerned
+an early wake while the entry was still closed. GNAT's original
+`Single_Entry` path checked completion only before sleep. The underlying
+primitive permits spurious wakeups. No application failure was observed.
+The compiler now preserves the Ravenscar requirements using Jorvik with
+seven explicit restrictions. With this configuration GNAT 16.1 selects
+the general path. A pending caller checks again after every wake.
+The procedure can signal completion before unlocking. Even if the caller
+immediately resumes, its next call must take the lock before reusing its
+record. A separate test link simulated four early returns and recorded
+a fifth wait attempt by the same caller. The [runtime assumptions](trusted-boundary.md#static-task-boundary)
+also cover the separate environment wait after Main.
+
 ## Delivery checks
 
-[PR #576](https://github.com/berkeleynerd/silver/pull/576) implements
-[#419](https://github.com/berkeleynerd/silver/issues/419) at
+The [current Linux evidence](evidence/protected-entries-570-20261216/repair584/README.md)
+covers the configuration change, linked wait path, controls and validation
+for [PR #576](https://github.com/berkeleynerd/silver/pull/576).
+
+The first implementation of [#419](https://github.com/berkeleynerd/silver/issues/419) was
 [`6318cbf5af`](https://github.com/berkeleynerd/silver/tree/6318cbf5af2a55f43e4c69158c95f31846c9aa85). The
 [Linux delivery record](evidence/protected-entries-570-20261216/delivery/README.md) links the exact inputs, proof and regression
 coverage, [implementation review](evidence/protected-entries-570-20261216/delivery/implementation-review.md) and

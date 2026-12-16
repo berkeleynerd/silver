@@ -1,0 +1,18 @@
+{
+  "revisions": [
+    "9ac6baf9364520395f3c7a0646afce8d0b0c6ac2",
+    "97ac907392b928267df9165b32e94cf11d43fe54"
+  ],
+  "fixtures": 626,
+  "file_sha256_map_digest": "8fe8e7fc68d5aa208339d8b13b94e12f554c352a17ab9ae3b79c9d26c84e7b08",
+  "decompressed_blobs": 435,
+  "entry_cases": 13,
+  "entry_inputs_and_reports": 129,
+  "entry_records_sha256": "7543f245a7497edecf7e1e2371824cbe24361b64640bf07c22b112de236c5022",
+  "samples": 103,
+  "language_fragments": 22,
+  "rosetta_sha256": {
+    "rosetta/assess.js": "bb316b8f9afccc6c2ecfcf4020f94a4f8123eede1f3e3bdf68f07236dc1b93b7",
+    "rosetta/refresh.py": "dd09f0b3906527c287e6a0402bd28f0727d01c8b8a046b9b1aa6677ef12897dd"
+  }
+}

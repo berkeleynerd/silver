@@ -1174,8 +1174,10 @@ the scalar parameter, range and alias rules. For example,
 `X := P.N.Read;` captures a value on which a later guard may rely. A second
 call starts with the full result domain.
 
-The finite form has one environment task. The compiler selects Ravenscar and
-sequential partition elaboration for proof and compilation. The object uses
+The finite form has one environment task. For proof and compilation the
+compiler enforces the Ravenscar restrictions and policies through
+[the Jorvik profile and seven explicit restrictions](docs/protected-objects-report-capacity.md#producer-and-audit).
+It selects sequential partition elaboration. The object uses
 Ada's default ceiling. The counter, two-field mailbox and Singleton exercise
 this scope.
 [Admission, runtime assumptions and controls](docs/protected-objects.md) ·
@@ -1237,9 +1239,10 @@ and routines, package-body state, getters, task entries and task types.
 It also excludes an ordinary procedure acquiring an output-prefix result
 in the presence of a worker.
 
-The compiler selects Ravenscar and sequential partition elaboration for
-proof and compilation. The object and tasks use Ada's default ceiling and
-priority rules. Library elaboration initializes the private cells before
+The same compiler-owned configuration enforces the Ravenscar requirements
+and sequential partition elaboration for proof and compilation. The object
+and tasks use Ada's default ceiling and priority rules. Library
+elaboration initializes the private cells before
 activation. A worker can run during activation of its peer. The
 environment enters Main after activation completes and waits for the
 dependent tasks when Main returns. Since every worker loops indefinitely,

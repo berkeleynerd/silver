@@ -1,0 +1,407 @@
+{
+  "host": "linux-x86_64",
+  "revision": "9ac6baf9364520395f3c7a0646afce8d0b0c6ac2",
+  "production": {
+    "run": "20261216T200657-829d82209fef",
+    "task": "#584-product",
+    "outcome": "success",
+    "started": "2026-12-16T20:07:07.927929+00:00",
+    "finished": "2026-12-16T20:08:02.583335+00:00",
+    "affinity": [
+      6,
+      7
+    ],
+    "workers": 2,
+    "elapsed_seconds": 54.703248675,
+    "inputs": 253,
+    "sha256": {
+      "events.jsonl": "f7100ae1b51d9aaeaaeebd1dea8ce68bb3ac98bdaf3d340d03087d0c66255193",
+      "native.log": "9fbab5fb7727cdb3e16e2a8535f48180c160718a1ebf7c2f842bd7fc3dc770fd"
+    }
+  },
+  "early_wake": {
+    "run": "20261216T200955-90dcd6c4ff7d",
+    "task": "#584-early-wake",
+    "outcome": "success",
+    "started": "2026-12-16T20:10:11.006117+00:00",
+    "finished": "2026-12-16T20:10:25.544137+00:00",
+    "affinity": [
+      6,
+      7
+    ],
+    "workers": 2,
+    "elapsed_seconds": 14.540704191,
+    "inputs": 21,
+    "sha256": {
+      "events.jsonl": "aaf170e5dba2789b11d64c139ec24094aea10e96283369281a9b0b22a0cf4aad",
+      "native.log": "3159607020447b6daf49d91e262189a4640c622071dd1859e06d6be35c2f768f"
+    },
+    "test_link": {
+      "case": "never-opens",
+      "wait": "system__tasking__entry_calls__wait_for_completion",
+      "early_returns": 4,
+      "worker_threads": 2,
+      "external_stop": "SIGTERM",
+      "return_site": "0x40d075",
+      "same_worker_and_condition": true,
+      "tests_only": "Separate test link with a condition-wait test double. Original production product and evidence unchanged.",
+      "sha256": {
+        "gcc": "238f4adafcb1425c84da6519068fdfcf33e57e406fc793e2958a9238789900de",
+        "main~1.bexch": "96a704aba7210b8867edca3f06c319ad0a2c3ff95e3af04a7c6e261d1154df17",
+        "main~1.o": "16ef610e9d611c17a21c37af7bdab21e2950a5b3a466a4c7a5bf91776544e097",
+        "b__main~1.o": "f38655124362de35163005dc36451c023de2d505b0ff78bfc686347616426f28",
+        "protected_example~1.o": "8af97c155d35af6b9b7791c48a7ebbe6d4db2485610b67beabdd87ee1f8d62bc",
+        "libgnarl.a": "0b277da8075d68deaa17bd4c52928b83c9d12653b171993db06801a751e26f37",
+        "libgnat.a": "0ad4faf3482b659765f96e1cc6fc3dcb13c7206b6f366d565a5d3d04a78a756d",
+        "early-wake.c": "56ef80c02c198ac09ac676f2b40449084dbf68e91da08d77e3eb66598f0ae097",
+        "early-wake.py": "986c08c80c986b41aa2e3763935a09180e312ee50cbbbdbf4e74500e3acd16c8",
+        "test-closed-wait": "5cb571aa654702e8d69003a2545f106a5ea1b71a1e4b8f06df006d11f0b733ea",
+        "test-closed-wait.txt": "f880413a3306615b0025bdc85b7044e9aa7d5ab567794e09147ca403e1b5cd03",
+        "main": "bbbb4de711435d998d11ef64962bbb80fc8037018b5d2912406b44cbd964d6f5"
+      },
+      "fifth_call": "Reached the same wait site a fifth time. The test double then forwards to pthread_cond_wait."
+    }
+  },
+  "configuration_sha256": "f4676f87dcc8db927c62a6d9671d4d197224dcf0d61892cfa36c4cc37bbb6f2b",
+  "probes": [
+    {
+      "case": "event",
+      "step": "build",
+      "run": "20261216T195650-89d2eaeb8df5",
+      "task": "#584",
+      "outcome": "success",
+      "started": "2026-12-16T19:57:00.160491+00:00",
+      "finished": "2026-12-16T19:57:11.570983+00:00",
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "workers": 4,
+      "elapsed_seconds": 11.410453647,
+      "inputs": 24,
+      "sha256": {
+        "events.jsonl": "806dbf26e01f0f77965628eaea17b175c368e5b5e774c96bad21606059ad8f4e",
+        "native.log": "8e373120483a88ea36ead82e6bdd36e6c1ec685f91ed4166b9ccdc2edcd34f0f"
+      },
+      "binary_sha256": "8c229e4ded7bb7ce28abe485bbb8fb299de45eb2072f29702c057b547082ec57"
+    },
+    {
+      "case": "event",
+      "step": "proof",
+      "run": "20261216T195711-78c9c5058ab5",
+      "task": "#584",
+      "outcome": "success",
+      "started": "2026-12-16T19:57:20.483899+00:00",
+      "finished": "2026-12-16T19:57:38.172370+00:00",
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "workers": 4,
+      "elapsed_seconds": 17.68889767,
+      "inputs": 24,
+      "sha256": {
+        "events.jsonl": "99d7a168a8b94a40594b3a4c869eeb7caa729cdb784316e744db93ea48232b9d",
+        "native.log": "4a75209a6337ec8d3972fec668bd28a8bdf4e0ede6a9af05a4bf25ce07f6bbe7"
+      }
+    },
+    {
+      "case": "two-callers",
+      "step": "proof",
+      "run": "20261216T195738-1e6541915d62",
+      "task": "#584",
+      "outcome": "failure",
+      "started": "2026-12-16T19:57:47.888765+00:00",
+      "finished": "2026-12-16T19:58:05.367542+00:00",
+      "affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "workers": 4,
+      "elapsed_seconds": 17.478874227,
+      "inputs": 24,
+      "sha256": {
+        "events.jsonl": "dd6014ee96a3bcdf778b2e3779664a907ccd7de23d9fa050ad7c6a5c3a95da49",
+        "native.log": "4f9a635fc185aa9edb4c2081676a48471de189afe8db0adaf6d3bc218af892d0"
+      },
+      "negative_diagnostic": "high: more tasks than allowed might queue on protected entry \"protected_example.gate.take\" (Max_Entry_Queue_Length = 1) (SPARK RM 9(11))",
+      "occurrences": 2
+    }
+  ],
+  "gnat_16_1_sha256": {
+    "s-tposen.adb": "3dec91b562d63077ec65269066655484874f50aca9a16f5ac986a2f25ad1490c",
+    "s-taprop.ads": "e7de47005664d8d9272d8e51ec2f11d47dd049eaac3722458f075648eb708a09",
+    "s-taprop.adb": "169121ca162329decae9986c22ddcca7620df7374a44e7b1c371ff58d77e8d0b",
+    "s-rident.ads": "e9baa9af82dd10ddcd9ac016f52e230babdcdf19f4f18b0ded647643324949a8",
+    "s-tpoben.ads": "274d948e58aa2ed639b51221a3ed20901e0ed1416d3157d2d5e3d9ffe9b4b6e6",
+    "s-tpoben.adb": "fc23fc95b2e2b65472a1d1a8eaf034df4dd366dc9bc3880ea1afa2e32392b931",
+    "s-tpobop.adb": "fa87ddadf56cc43b944193f863eaedb3da3312208dd297030538e92b47fe4258",
+    "s-taenca.adb": "e1c6e13ae6ae8f07501c6c87dbeb4af8dc5acafa36a1c43557fa7deefea7651a",
+    "s-tasque.adb": "bf9585b3b2f08961a50390cd76cef7839288facd392a3b51d1dbd6e3a048bd87",
+    "s-tasini.adb": "b4280afd37d9d778c77421f129554af1fb0ca44d429d568cf4760b5163355f85",
+    "s-taskin.ads": "f183af89bd8e54052d4aed93b745a37ff2eac66ea18f144ce43d665aa619d77b",
+    "s-tarest.adb": "717dd75f0d2221d936416157046d850acc39f330c816d77222bdca525561e8a1",
+    "s-stalib.adb": "66414f4968774b9ee18a1d44b2712dd19aa26f1c13bd49d49137c7940c1bf14f",
+    "s-taspri.ads": "3a164eb15bfe85718b065c9d1f67edb87815046d5f9de6c0460d0e1a66665cc2",
+    "s-finpri.ads": "a63e5973b33202f5f30b1d5c42e61f032e44c6a5a2f8561aaf22fe87c4703258",
+    "s-tasuti.adb": "c54f7ee0f9b32d2263e71bb47fb9b03e98ebaa168b729ca8d172975a3e8760af",
+    "libgnarl.a": "0b277da8075d68deaa17bd4c52928b83c9d12653b171993db06801a751e26f37",
+    "libgnat.a": "0ad4faf3482b659765f96e1cc6fc3dcb13c7206b6f366d565a5d3d04a78a756d"
+  },
+  "host_libc": {
+    "package": "libc6:amd64\t2.41-12+deb13u4+dhi1",
+    "sha256": "75c7cfd5d3cbc68681e4729d938adf61c2f671f52af21fc391cd722bb18d9dee"
+  },
+  "applications": {
+    "never-opens": {
+      "case": "never-opens",
+      "compiler": "17eaa117cb4c7f62af18ccb1c9fa786c3bd65bcb772a0e12005c40316f83e444",
+      "sha256": {
+        "source/main.adb": "33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba",
+        "source/protected_example.ads": "4d31b4f6fbd0161283094a6600564ee3e83f51a99ad34ad74f4dc462a1398471",
+        "source/protected_example.adb": "0844be993ee54c47649392044e6e9ec79f3fa8128713d2a1b5c3c4f1a2e13320",
+        "ravenscar.adc": "f4676f87dcc8db927c62a6d9671d4d197224dcf0d61892cfa36c4cc37bbb6f2b",
+        "program.gpr": "0c6af98ad551a7e5c37da12e2389abe20facc21269f8a7a3da78de1680129ba8",
+        "obj/protected_example~1.o": "8af97c155d35af6b9b7791c48a7ebbe6d4db2485610b67beabdd87ee1f8d62bc",
+        "obj/b__main~1.ads": "bb898db1b02304670c170af15032088c687aae5f8c77581b5c430362eee3fc62",
+        "bin/main": "bbbb4de711435d998d11ef64962bbb80fc8037018b5d2912406b44cbd964d6f5",
+        "obj/gnatprove/silver_output_libc.spark": "11c71b846406cb257a6612cda54649b3aaa0c2b9ac42245ba1fa580d3b83938c",
+        "obj/gnatprove/silver_io.spark": "38fc28c077e3c8c61eec1ae0122430f1bcafd4f8dedc545db4b62c52d839ddf9",
+        "obj/gnatprove/silver_runtime.spark": "0b848e3805109365c7341beb4f0b6bda565f7cee05c7dd14dad9284e057a0271",
+        "obj/gnatprove/protected_example~1.spark": "cb16e8f225eaa27e5c2307f89ed4cd05405bb6974d15e62f1138a3b0caef7aa1",
+        "obj/gnatprove/silver_arguments.spark": "8db714edf47d0e6bcabb8b742d3d13f48f08b94821180a37fd4f91394a719030",
+        "obj/gnatprove/main~1.spark": "90a14412e0e45953ad963370c95fd818a5bdde47e6081c0ed5efba402965042e",
+        "obj/gnatprove/silver_output_libc.ali": "1234c5549144c12203c665b369866b398888c31f0ffde35aeb3d271bf50b6207",
+        "obj/gnatprove/silver_io.ali": "635fa6929bfc3c0be906e244e03ddfc10852e67b40eb1d79c9f09a7fc577b7e0",
+        "obj/gnatprove/silver_runtime.ali": "4b99289e990ae302a5c70248cd11670886a255f866cd86573da462b1c9b9067b",
+        "obj/gnatprove/protected_example~1.ali": "3934bd1ba059ad1c40488fa0e266c265ca61be457b9ea318c4463cf6ded9ed9c",
+        "obj/gnatprove/silver_arguments.ali": "903c91c2f28199a2b6c11bf5a14e23ba1fe5a5c0a5baf5bcd597760055231dbc",
+        "obj/gnatprove/main~1.ali": "0467404dff447b805915eaa0ac1cd7dc90a7e18db15801fbce150ee0364caac9",
+        "obj/gnatprove/phase1/silver_output_libc.ali": "1234c5549144c12203c665b369866b398888c31f0ffde35aeb3d271bf50b6207",
+        "obj/gnatprove/phase1/silver_io.ali": "635fa6929bfc3c0be906e244e03ddfc10852e67b40eb1d79c9f09a7fc577b7e0",
+        "obj/gnatprove/phase1/silver_runtime.ali": "4b99289e990ae302a5c70248cd11670886a255f866cd86573da462b1c9b9067b",
+        "obj/gnatprove/phase1/protected_example~1.ali": "3934bd1ba059ad1c40488fa0e266c265ca61be457b9ea318c4463cf6ded9ed9c",
+        "obj/gnatprove/phase1/silver_arguments.ali": "903c91c2f28199a2b6c11bf5a14e23ba1fe5a5c0a5baf5bcd597760055231dbc",
+        "obj/gnatprove/phase1/main~1.ali": "0467404dff447b805915eaa0ac1cd7dc90a7e18db15801fbce150ee0364caac9",
+        "obj/b__main~1.adb": "6b4829330ae3c453329945008d035497cab212c2688fcf7850df200f00c6db19",
+        "obj/main~1.ali": "ab6d47fb3c76cce112e64eda4293dcab198ce58c320b1d5fd99ce0326ecd0ec9",
+        "obj/protected_example~1.ali": "40feae7f19a35d6d291d478c7084d6e142063566269c595774e4f641a8fb3b85"
+      },
+      "imports": [
+        "system__tasking__protected_objects__entries__finalize__2",
+        "system__tasking__protected_objects__entries__initialize_protection_entries",
+        "system__tasking__protected_objects__entries__lock_entries",
+        "system__tasking__protected_objects__entries__protection_entriesIP",
+        "system__tasking__protected_objects__operations__communication_blockIP",
+        "system__tasking__protected_objects__operations__complete_entry_body",
+        "system__tasking__protected_objects__operations__exceptional_complete_entry_body",
+        "system__tasking__protected_objects__operations__protected_entry_call",
+        "system__tasking__protected_objects__operations__service_entries"
+      ],
+      "entry_loop": true,
+      "checks": 70,
+      "object_bytes": {
+        "gateTA": 16,
+        "gateMN": 24,
+        "gate": 216,
+        "producer": 3504,
+        "consumer": 3504
+      },
+      "linked_sites": {
+        "consumer_call": "6625",
+        "sleep": "e5f0",
+        "retry_branch": "e607",
+        "retry_target": "e5e8"
+      }
+    },
+    "event": {
+      "case": "event",
+      "compiler": "17eaa117cb4c7f62af18ccb1c9fa786c3bd65bcb772a0e12005c40316f83e444",
+      "sha256": {
+        "source/main.adb": "33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba",
+        "source/protected_example.ads": "4d31b4f6fbd0161283094a6600564ee3e83f51a99ad34ad74f4dc462a1398471",
+        "source/protected_example.adb": "7b8bfa092d296c5680128824fd1e6203b91cc646df1d2ed0a45d2f1561839473",
+        "ravenscar.adc": "f4676f87dcc8db927c62a6d9671d4d197224dcf0d61892cfa36c4cc37bbb6f2b",
+        "program.gpr": "0c6af98ad551a7e5c37da12e2389abe20facc21269f8a7a3da78de1680129ba8",
+        "obj/protected_example~1.o": "80f623a5f9356d3021b2b8d54d2e7e45c2f5af573f532cacc0b8d54305b44340",
+        "obj/b__main~1.ads": "7998cc570b23395e3c77c4b69e90814d6ebb775ff69ec41589ab5de7b75614be",
+        "bin/main": "05cc4d6da8d85e93feb06ab5f10a1a355c8f44641809eb13c7a77d4de050f80b",
+        "obj/gnatprove/silver_output_libc.spark": "8131aa2068377da69324ebb6ce8672d603e869d257f9f387e0257a7603d1b553",
+        "obj/gnatprove/silver_io.spark": "1b5ee6570c7648d8e4f0d3a9c7071de160cd8d661c4f47d2e0273e518e34c058",
+        "obj/gnatprove/silver_runtime.spark": "571fa8ee3fdcb071eee1caa653253794d39ca40fcb7071cb26530d0a5ec12087",
+        "obj/gnatprove/protected_example~1.spark": "df4f61a0146e3468d4511515f3345e6a6f473eeca6b7ee8188b577ba03930a86",
+        "obj/gnatprove/silver_arguments.spark": "57bfca2ddb4e9b1b5e6bcb0fdd6ccde90aef1ae82a85c76c364fdb46c9eb962b",
+        "obj/gnatprove/main~1.spark": "07d583e209375956926ca2709179c8a92a2fbb558bdb8cfe3f1178e48e865510",
+        "obj/gnatprove/silver_output_libc.ali": "f8b02563cc22a27f5bd3857d066b9960ef58551aaeeaf378eb68bcc7c1961d3e",
+        "obj/gnatprove/silver_io.ali": "9304a59cd4e5a05cb80227e2442cf105a7e0864f8b0344e93e5a3160c8b38362",
+        "obj/gnatprove/silver_runtime.ali": "e4d5588ba98b19363e1648e978995b7a23ac75df9a19351894892a424647aedc",
+        "obj/gnatprove/protected_example~1.ali": "6a0e383fb59ed9799612e0858e599943f34616ddcf319466edb62ccf9bf209d3",
+        "obj/gnatprove/silver_arguments.ali": "13fd8ec74c613639d6bf0c0da537ecc5794ac935a18886f9dd4ffe2a24b88a0f",
+        "obj/gnatprove/main~1.ali": "e42ac87a113fe2cd353821d6b8e4a916a0ebfa5ae8a166c622e2c21ce0767198",
+        "obj/gnatprove/phase1/silver_output_libc.ali": "f8b02563cc22a27f5bd3857d066b9960ef58551aaeeaf378eb68bcc7c1961d3e",
+        "obj/gnatprove/phase1/silver_io.ali": "9304a59cd4e5a05cb80227e2442cf105a7e0864f8b0344e93e5a3160c8b38362",
+        "obj/gnatprove/phase1/silver_runtime.ali": "e4d5588ba98b19363e1648e978995b7a23ac75df9a19351894892a424647aedc",
+        "obj/gnatprove/phase1/protected_example~1.ali": "6a0e383fb59ed9799612e0858e599943f34616ddcf319466edb62ccf9bf209d3",
+        "obj/gnatprove/phase1/silver_arguments.ali": "13fd8ec74c613639d6bf0c0da537ecc5794ac935a18886f9dd4ffe2a24b88a0f",
+        "obj/gnatprove/phase1/main~1.ali": "e42ac87a113fe2cd353821d6b8e4a916a0ebfa5ae8a166c622e2c21ce0767198",
+        "obj/b__main~1.adb": "a1cad5d89b671001ad91a3c57bbc386e8f00da8204d77ab8f2b50591e0f24228",
+        "obj/main~1.ali": "94753598039feac48cce3b737bbca81caf810d809782e083eed458663df2fa74",
+        "obj/protected_example~1.ali": "30154ffe474119929b697486c91de79f4b0004aa803226c833f0c7be9794eed6"
+      },
+      "imports": [
+        "system__tasking__protected_objects__entries__finalize__2",
+        "system__tasking__protected_objects__entries__initialize_protection_entries",
+        "system__tasking__protected_objects__entries__lock_entries",
+        "system__tasking__protected_objects__entries__protection_entriesIP",
+        "system__tasking__protected_objects__operations__communication_blockIP",
+        "system__tasking__protected_objects__operations__complete_entry_body",
+        "system__tasking__protected_objects__operations__exceptional_complete_entry_body",
+        "system__tasking__protected_objects__operations__protected_entry_call",
+        "system__tasking__protected_objects__operations__service_entries"
+      ],
+      "entry_loop": true,
+      "checks": 70,
+      "object_bytes": {
+        "gateTA": 16,
+        "gateMN": 24,
+        "gate": 216,
+        "producer": 3504,
+        "consumer": 3504
+      },
+      "linked_sites": {
+        "consumer_call": "6625",
+        "sleep": "e5f0",
+        "retry_branch": "e607",
+        "retry_target": "e5e8"
+      }
+    },
+    "initially-open": {
+      "case": "initially-open",
+      "compiler": "17eaa117cb4c7f62af18ccb1c9fa786c3bd65bcb772a0e12005c40316f83e444",
+      "sha256": {
+        "source/main.adb": "33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba",
+        "source/protected_example.ads": "79405e3f3c3592c29fe49f312a80cf4745b23a3def6496c00c8d68ad4939a695",
+        "source/protected_example.adb": "7b8bfa092d296c5680128824fd1e6203b91cc646df1d2ed0a45d2f1561839473",
+        "ravenscar.adc": "f4676f87dcc8db927c62a6d9671d4d197224dcf0d61892cfa36c4cc37bbb6f2b",
+        "program.gpr": "0c6af98ad551a7e5c37da12e2389abe20facc21269f8a7a3da78de1680129ba8",
+        "obj/protected_example~1.o": "cb24db8ef818a1ee2718174097826170eb1bf6a4bfb99d2098dabd1bb72cab9f",
+        "obj/b__main~1.ads": "448431a0fdfd2590f287cdcd678c62993e4d9a02b3c517e052a68cabe93a586d",
+        "bin/main": "16296863fefe21ca20d0441d6932cc893accba42a1edb231b0ba5b095704de06",
+        "obj/gnatprove/silver_output_libc.spark": "317d226a8a4d8cbdbccfc7ed58bbfd0b649c236f4b9626c20e77c93eb7cf3153",
+        "obj/gnatprove/silver_io.spark": "64d72809085da85bbd99129c0cc495beceeac97b893ae4a09edb824837e3fdd2",
+        "obj/gnatprove/silver_runtime.spark": "5133ac5d493fa7d19232291cf40fb823baddc57114d4c92a54eb7f68775fda24",
+        "obj/gnatprove/protected_example~1.spark": "01da63070248fe159d079aa8a0a9e90439a61bc64799347b63c09ec9e62965c9",
+        "obj/gnatprove/silver_arguments.spark": "7d33a74cb917e72e060358563ec22de43383dc67990fc0b1861d34b59a7d1ec0",
+        "obj/gnatprove/main~1.spark": "616661de5e1272c52ea5705a7aef582a816c1b00211e8be0c471cf44746b1da7",
+        "obj/gnatprove/silver_output_libc.ali": "9ab5378fd49e49173b114040bca8aa823f98066dcff3a4d2d808dceb0943a5e5",
+        "obj/gnatprove/silver_io.ali": "fdfa3f00a9262de70d210ab349fa2149e260611175d0e857d60a50917b396bc4",
+        "obj/gnatprove/silver_runtime.ali": "acd4d1b5ff1f8a9476d9ee18deacd5ca03206bbd98dde98cef933368f00df315",
+        "obj/gnatprove/protected_example~1.ali": "cf10645ef42c8687df8e042dff9078b36e5be2ae2e87adb641e7c41acd9700ab",
+        "obj/gnatprove/silver_arguments.ali": "d8685d055387dfeed285ac7a960aa14b89a367c4eb9725a6787d40b3d11ef7b6",
+        "obj/gnatprove/main~1.ali": "e09c99c6ddee13e4dc9fc845637a5f2d609728f3c8ee0016533307c411bd8b72",
+        "obj/gnatprove/phase1/silver_output_libc.ali": "9ab5378fd49e49173b114040bca8aa823f98066dcff3a4d2d808dceb0943a5e5",
+        "obj/gnatprove/phase1/silver_io.ali": "fdfa3f00a9262de70d210ab349fa2149e260611175d0e857d60a50917b396bc4",
+        "obj/gnatprove/phase1/silver_runtime.ali": "acd4d1b5ff1f8a9476d9ee18deacd5ca03206bbd98dde98cef933368f00df315",
+        "obj/gnatprove/phase1/protected_example~1.ali": "cf10645ef42c8687df8e042dff9078b36e5be2ae2e87adb641e7c41acd9700ab",
+        "obj/gnatprove/phase1/silver_arguments.ali": "d8685d055387dfeed285ac7a960aa14b89a367c4eb9725a6787d40b3d11ef7b6",
+        "obj/gnatprove/phase1/main~1.ali": "e09c99c6ddee13e4dc9fc845637a5f2d609728f3c8ee0016533307c411bd8b72",
+        "obj/b__main~1.adb": "93ad8f2ace6fce329f0db2505a730d984566215cdd1ceba8001c915ded9e4971",
+        "obj/main~1.ali": "658556b2501ac10c8a055a660feb67ba321c450bf48dbf71b642a5a2faee3e87",
+        "obj/protected_example~1.ali": "82d4d4a3d976549bf851502c9acadbd9edf1649de6a8fcd16850aeaeb24f7b03"
+      },
+      "imports": [
+        "system__tasking__protected_objects__entries__finalize__2",
+        "system__tasking__protected_objects__entries__initialize_protection_entries",
+        "system__tasking__protected_objects__entries__lock_entries",
+        "system__tasking__protected_objects__entries__protection_entriesIP",
+        "system__tasking__protected_objects__operations__communication_blockIP",
+        "system__tasking__protected_objects__operations__complete_entry_body",
+        "system__tasking__protected_objects__operations__exceptional_complete_entry_body",
+        "system__tasking__protected_objects__operations__protected_entry_call",
+        "system__tasking__protected_objects__operations__service_entries"
+      ],
+      "entry_loop": true,
+      "checks": 70,
+      "object_bytes": {
+        "gateTA": 16,
+        "gateMN": 24,
+        "gate": 216,
+        "producer": 3504,
+        "consumer": 3504
+      },
+      "linked_sites": {
+        "consumer_call": "6625",
+        "sleep": "e5f0",
+        "retry_branch": "e607",
+        "retry_target": "e5e8"
+      }
+    },
+    "mailbox2": {
+      "case": "mailbox2",
+      "compiler": "17eaa117cb4c7f62af18ccb1c9fa786c3bd65bcb772a0e12005c40316f83e444",
+      "sha256": {
+        "source/main.adb": "33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba",
+        "source/protected_example.ads": "3bbbeffa65e4143eef9d5862a766c2139443c3c076cff9756dd69ba726ed5609",
+        "source/protected_example.adb": "e4452c723df55868f5316880514edc2c6845cc061fae6e613c3efa72db156197",
+        "ravenscar.adc": "f4676f87dcc8db927c62a6d9671d4d197224dcf0d61892cfa36c4cc37bbb6f2b",
+        "program.gpr": "0c6af98ad551a7e5c37da12e2389abe20facc21269f8a7a3da78de1680129ba8",
+        "obj/protected_example~1.o": "66912d525d14d99e5f5e6d8a45f3c7b1952e29ee9d560bfd7b5cf2aa3ec0f2e5",
+        "obj/b__main~1.ads": "d2a23cf782d4f30e098425c16ac9b04f6cecf796d994caf8565caa407ec76e89",
+        "bin/main": "e3c496a1469f318312b53734076b066ef2dd9b52a6066ac8c17cdc6c760f81bb",
+        "obj/gnatprove/silver_output_libc.spark": "06e6a5ec18ebdcf1826f1395e7969583be7d8ec3ec2a88343b4df75b8d0507d6",
+        "obj/gnatprove/silver_io.spark": "759c7b25313cded10ff78f6e2184317a9a2dbefebd5f21ac26c073b8948489c6",
+        "obj/gnatprove/silver_runtime.spark": "a4ed5a289a8ce218fa17f5388aed76d1e238408741631f11d4adcd0e1071c587",
+        "obj/gnatprove/protected_example~1.spark": "61f49b969ce5db94611e7817c163c861d00dd574aa79d856e8eee1831211a863",
+        "obj/gnatprove/silver_arguments.spark": "9f999f8c3a11690772dd01b02b6774bb807491ec95ab41d4c5f03c149727d25b",
+        "obj/gnatprove/main~1.spark": "ebcc1fd09be3d4ad8e73ec575902c9b4d09e3e006a39ef0947978dd18a552fc9",
+        "obj/gnatprove/silver_output_libc.ali": "74648911ca029f596eef704e10885d4f724f64e2dffa880b25478470236c15d8",
+        "obj/gnatprove/silver_io.ali": "7687cdf78f46f0082a18c2e7fa6a99a7c85c30ca21b470cc899d4a09ff27385b",
+        "obj/gnatprove/silver_runtime.ali": "24ad7311d23828a71f89ed91b677b421658a60b1f4d9a6e6f78a3b7ffffdab4c",
+        "obj/gnatprove/protected_example~1.ali": "cdfc0ffd7390b6886a57256e358ada87684bb8b80f950f3c832b31a13814e04d",
+        "obj/gnatprove/silver_arguments.ali": "f30c787d978ce0894f9f6e2c900781ae2cf9c2dd56d5e2705912e2d60e6334d8",
+        "obj/gnatprove/main~1.ali": "603d2d145934524e8ae7f95374f65a8d6799c75a85dfa914e805dce08a0043e1",
+        "obj/gnatprove/phase1/silver_output_libc.ali": "74648911ca029f596eef704e10885d4f724f64e2dffa880b25478470236c15d8",
+        "obj/gnatprove/phase1/silver_io.ali": "7687cdf78f46f0082a18c2e7fa6a99a7c85c30ca21b470cc899d4a09ff27385b",
+        "obj/gnatprove/phase1/silver_runtime.ali": "24ad7311d23828a71f89ed91b677b421658a60b1f4d9a6e6f78a3b7ffffdab4c",
+        "obj/gnatprove/phase1/protected_example~1.ali": "cdfc0ffd7390b6886a57256e358ada87684bb8b80f950f3c832b31a13814e04d",
+        "obj/gnatprove/phase1/silver_arguments.ali": "f30c787d978ce0894f9f6e2c900781ae2cf9c2dd56d5e2705912e2d60e6334d8",
+        "obj/gnatprove/phase1/main~1.ali": "603d2d145934524e8ae7f95374f65a8d6799c75a85dfa914e805dce08a0043e1",
+        "obj/b__main~1.adb": "cfcaba2cff48f2b04a0a5b5a4f82abdf4efe276efdbd67547887be99f038c160",
+        "obj/main~1.ali": "bf476d42e12f3ace8f6ea68227d7981b7148dc7edbff7a75edee8f510b702fa4",
+        "obj/protected_example~1.ali": "b73425ac864bd8b9acda5f74617d176afbc3d5f9dc098d2874db456937772a0a"
+      },
+      "imports": [
+        "system__tasking__protected_objects__entries__finalize__2",
+        "system__tasking__protected_objects__entries__initialize_protection_entries",
+        "system__tasking__protected_objects__entries__lock_entries",
+        "system__tasking__protected_objects__entries__protection_entriesIP",
+        "system__tasking__protected_objects__operations__communication_blockIP",
+        "system__tasking__protected_objects__operations__complete_entry_body",
+        "system__tasking__protected_objects__operations__exceptional_complete_entry_body",
+        "system__tasking__protected_objects__operations__protected_entry_call",
+        "system__tasking__protected_objects__operations__service_entries"
+      ],
+      "entry_loop": true,
+      "checks": 71,
+      "object_bytes": {
+        "gateTA": 16,
+        "gateMN": 24,
+        "gate": 216,
+        "producer": 3504,
+        "consumer": 3504
+      },
+      "linked_sites": {
+        "consumer_call": "66a5",
+        "sleep": "e670",
+        "retry_branch": "e687",
+        "retry_target": "e668"
+      }
+    }
+  }
+}
