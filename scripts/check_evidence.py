@@ -869,6 +869,7 @@ def runtime_output_target(target: str, callee: str, owner: str, inventory: dict,
 
 
 
+TASK_IDENTIFIER = r"[A-Za-z](?:[A-Za-z0-9]|_[A-Za-z0-9])*"
 TASK_CEILING = "VC_CEILING_PRIORITY_PROTOCOL"
 TASK_NONTERMINATION = "VC_TASK_TERMINATION"
 TASK_SCALAR_CHECKS = {"VC_RANGE_CHECK", "VC_OVERFLOW_CHECK", "VC_DIVISION_CHECK"}
@@ -885,7 +886,6 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
     data = [path.read_bytes() for path in sources]
     require(all(unit for unit in data) and sum(map(len, data)) <= 4096,
             "static tasks: original sources exceed the shared source bound")
-    identifier = r"[A-Za-z](?:[A-Za-z0-9]|_[A-Za-z0-9])*"
     lexer = re.compile(r"--[^\n]*|[A-Za-z][A-Za-z0-9_]*|:=|\S")
     tokens = []
     positions = []
@@ -906,7 +906,7 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
             nonlocal offset
             items = unit[offset:offset + len(words)]
             require(len(items) == len(words) and all(
-                actual == word if word is not None else re.fullmatch(identifier, actual)
+                actual == word if word is not None else re.fullmatch(TASK_IDENTIFIER, actual)
                 for word, (actual, _) in zip(words, items)),
                 "static tasks: unexpected original source topology")
             offset += len(words)
@@ -927,6 +927,8 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
     singleton = package_name + "." + object_name
     owners = {package_name: package_point, singleton: object_point}
     actions = {}
+    action_spellings = {}
+    spec_lines = data[1].decode("ascii").expandtabs().splitlines()
     entry = None
     while peek() in {"procedure", "entry"}:
         kind = peek()
@@ -937,6 +939,8 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
             require(len(actions) == 1, "static tasks: expected a single procedure before the entry")
             entry = owner
         actions[name] = owner
+        row, column = point
+        action_spellings[owner] = spec_lines[row - 1][column - 1:column - 1 + len(name)]
         owners[owner] = point
     spec("private")
     components = {}
@@ -1020,7 +1024,8 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
     require(tuple(path.name for path in sources) == ("main.adb", stem + ".ads", stem + ".adb"),
             "static tasks: wrong physical source snapshot names")
     return dict(package=package_name, singleton=singleton, stem=stem, owners=owners, main=main_point,
-                actions=action_spans, targets=targets, entry=entry, barrier=barrier, initializers=initializers,
+                actions=action_spans, action_spellings=action_spellings, targets=targets,
+                entry=entry, barrier=barrier, initializers=initializers,
                 points=dict(zip((path.name for path in sources), positions)))
 
 
@@ -1274,13 +1279,17 @@ def static_task_work(report_dir: Path, inventory: dict) -> dict[str, Counter]:
 
 
 def static_task_advisory(rule: str, message: str, spec: bool, action: str) -> bool:
+    def named(pattern: str) -> bool:
+        match = re.fullmatch(pattern, message)
+        return match is not None and len(match[1]) <= 4096
+
     if spec:
-        return ((rule == "UNUSED_VARIABLE" and re.fullmatch(r'unused variable "[A-Za-z][A-Za-z0-9_]*"', message))
-                or (rule == "INEFFECTIVE" and message.lower() == f'subprogram "{action}" has no effect'))
+        return ((rule == "UNUSED_VARIABLE" and named(rf'unused variable "({TASK_IDENTIFIER})"'))
+                or (rule == "INEFFECTIVE" and message == f'subprogram "{action}" has no effect'))
     return ((rule == "DEAD_CODE" and message == "this statement is never reached")
             or (rule == "INEFFECTIVE"
                 and (message in {"unused assignment", "statement has no effect"}
-                     or re.fullmatch(r'initialization of "[A-Za-z][A-Za-z0-9_]*" has no effect', message))))
+                     or named(rf'initialization of "({TASK_IDENTIFIER})" has no effect'))))
 
 
 def audit_static_task_report(unit: str, report: dict, summary: tuple[int, int], inventory: dict,
@@ -1354,7 +1363,7 @@ def audit_static_task_report(unit: str, report: dict, summary: tuple[int, int], 
         bounds = inventory["actions"].get(owner)
         require(bounds is not None
                 and (bounds[0] <= point <= bounds[1] if file == body else point == declarations[owner])
-                and static_task_advisory(rule, message, file == spec, owner.rsplit(".", 1)[1])
+                and static_task_advisory(rule, message, file == spec, inventory["action_spellings"][owner])
                 and record.get("severity") == "warning" and record.get("how_proved") == "flow"
                 and record.get("unproved_status") == {"status": "unknown"}
                 and not UNSAFE_RECORD_FIELDS & record.keys(),

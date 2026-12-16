@@ -279,6 +279,45 @@ class StaticTaskAuditTests(unittest.TestCase):
         self.write_reports()
         self.assertEqual(self.audit()["units"], 6)
 
+    def test_entry_advisory_names_match_native_policy(self):
+        sources = entry_fixtures.original("overwrite2", self.root)
+        entry_fixtures.reports("overwrite2", self.reports)
+        package = self.reports / (STEM + "~1.spark")
+        data = json.loads(package.read_bytes())
+        check, = data["flow"]
+        sarif = json.loads((self.reports / "gnatprove.sarif").read_bytes())
+        warning, = (item for item in sarif["runs"][0]["results"] if item["level"] == "warning")
+        self.assertEqual(check["message"], warning["message"])
+        self.assertEqual(sources, self.sources)
+        self.assertEqual(self.audit()["assignment_advisories"], 1)
+        for name in ("Bad__Name", "Bad_", "A" * 4097):
+            with self.subTest(length=len(name)):
+                text = f'initialization of "{name}" has no effect'
+                check["message"]["text"] = warning["message"]["text"] = text
+                self.write(package.name, data)
+                self.write("gnatprove.sarif", sarif)
+                with self.assertRaisesRegex(EvidenceError, "invalid static task action advisory"):
+                    self.audit()
+
+    def test_spec_advisory_uses_original_spelling(self):
+        self.prepare("advisory")
+        warning, = self.package["flow"]
+        warning.update(file=SPEC, line=4, col=17)
+        warning["message"]["text"] = 'subprogram "Increment" has no effect'
+        self.write_reports()
+        self.assertEqual(self.audit()["assignment_advisories"], 1)
+        for text in ('subprogram "increment" has no effect', 'Subprogram "Increment" has no effect'):
+            warning["message"]["text"] = text
+            self.write_reports()
+            with self.assertRaisesRegex(EvidenceError, "invalid static task action advisory"):
+                self.audit()
+        warning["rule"] = "UNUSED_VARIABLE"
+        for name in ("Bad__Name", "Bad_", "A" * 4097):
+            warning["message"]["text"] = f'unused variable "{name}"'
+            self.write_reports()
+            with self.assertRaisesRegex(EvidenceError, "invalid static task action advisory"):
+                self.audit()
+
     def test_warning_only_changes_the_owning_actions_effects_claim(self):
         self.prepare("advisory")
         self.write_reports()
