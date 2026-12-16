@@ -5,8 +5,9 @@ import subprocess
 import tempfile
 import unittest
 
+from scripts.check_evidence import EvidenceError, static_task_ali, static_task_inventory
 from scripts.platforms import alire_command, native_layout, tool_environment
-from tests.test_static_task_inventory import PAIR, SHARED, SINGLE, Sources
+from tests.test_static_task_inventory import ENTRY, PAIR, SHARED, SINGLE, Sources
 
 
 # Selected records from the pair probe, with insignificant whitespace normalized.
@@ -46,6 +47,26 @@ def change(rows, original, *replacement):
         raise AssertionError(f"expected one row matching {original!r}")
     i = rows.index(original)
     return rows[:i] + replacement + rows[i + 1:]
+
+
+# Queue operands use the singleton name. Direct and locking calls instead
+# use the protected type. Keep both spelling conventions in these controls.
+QUEUE_NAME = BOX + "__decrement"
+QUEUE = f"GG EK_MAX_QUEUE_LENGTH {QUEUE_NAME} 0"
+
+
+def globals_row(owner, kind, calls="0"):
+    return (f"GG EK_GLOBALS {owner} local FALSE {kind} ORIGIN_FLOW 0 calls_proof 0 calls 0 "
+            f"calls_conditional 0 ENTRY_CALLS {calls} SUSPENDS_ON 0 UNSYNCH_ACCESSES 0")
+
+
+CALLER = globals_row(C + "TK", "E_TASK_TYPE", "1 " + QUEUE_NAME)
+SIGNALLER = globals_row(P + "TK", "E_TASK_TYPE")
+ACTION = globals_row(DEC, "E_ENTRY")
+MAIN_GLOBALS = globals_row("main", "E_PROCEDURE")
+ENTRY_PACKAGE = change(PACKAGE, END, QUEUE, globals_row(UNIT, "E_PACKAGE"),
+                       globals_row(INC, "E_PROCEDURE"), ACTION, CALLER, SIGNALLER, END)
+ENTRY_MAIN = change(MAIN, END, MAIN_GLOBALS, END)
 
 
 class StaticTaskEvidenceTests(unittest.TestCase):
@@ -102,6 +123,49 @@ end Probe;
         folded = PAIR.change("specification", "task Producer;", "task prOducer;").change(
             "body", "Counter.Increment;", "cOuNtEr.iNcReMeNt;")
         self.check(self.reports(), True, folded, control="high_bounds")
+
+    def check_entry(self, expected, package=ENTRY_PACKAGE, main=ENTRY_MAIN):
+        directory = self.reports(package, main)
+        self.check(directory, expected, ENTRY)
+        paths = tuple(directory / name for name in ("main.adb", UNIT + ".ads", UNIT + ".adb"))
+        for path, text in zip(paths, (ENTRY.main, ENTRY.specification, ENTRY.body)):
+            path.write_text(text)
+        inventory = static_task_inventory(paths)
+        self.assertEqual(inventory["entry"], "protected_example.counter.decrement")
+        self.assertEqual(inventory["barrier"], "ready")
+        if expected:
+            self.assertEqual(static_task_ali(directory, inventory), "16.1.0")
+        else:
+            with self.assertRaises(EvidenceError):
+                static_task_ali(directory, inventory)
+
+    def test_entry_graph_census_in_both_phases(self):
+        self.check_entry(True)
+        for original in ENTRY_PACKAGE:
+            if original.startswith(("GG EK_GLOBALS ", "GG EK_MAX_QUEUE_LENGTH ")):
+                for count in (0, 2):
+                    with self.subTest(row=original, count=count):
+                        self.check_entry(False, change(ENTRY_PACKAGE, original, *([original] * count)))
+        self.check_entry(False, main=MAIN)
+        self.check_entry(False, main=change(ENTRY_MAIN, END, QUEUE, END))
+        self.check(self.reports(change(PACKAGE, END, QUEUE, END)), False)
+
+    def test_entry_graph_binds_queue_and_distinct_caller(self):
+        for original, altered in (
+            (QUEUE, QUEUE[:-1] + "1"),
+            (QUEUE, QUEUE.replace(QUEUE_NAME, DEC)),
+            (CALLER, CALLER.replace(QUEUE_NAME, DEC)),
+            (CALLER, CALLER.replace("1 " + QUEUE_NAME, "0")),
+            (SIGNALLER, SIGNALLER.replace("ENTRY_CALLS 0", "ENTRY_CALLS 1 " + QUEUE_NAME)),
+            (ACTION, ACTION.replace("E_ENTRY", "E_PROCEDURE")),
+            (ACTION, ACTION.replace("ENTRY_CALLS", "ENTRY_CALLS 0 ENTRY_CALLS")),
+            (CALLER, CALLER.replace("SUSPENDS_ON 0", "SUSPENDS_ON 1")),
+            (CALLER, CALLER + " 0"),
+        ):
+            with self.subTest(altered=altered):
+                self.check_entry(False, change(ENTRY_PACKAGE, original, altered))
+        caller = MAIN_GLOBALS.replace("ENTRY_CALLS 0", "ENTRY_CALLS 1 " + QUEUE_NAME)
+        self.check_entry(False, main=change(ENTRY_MAIN, MAIN_GLOBALS, caller))
 
     def test_exactly_one_of_each_selected_row_in_each_unit(self):
         for unit, rows in (("package", PACKAGE), ("main", MAIN)):

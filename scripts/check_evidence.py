@@ -927,10 +927,15 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
     singleton = package_name + "." + object_name
     owners = {package_name: package_point, singleton: object_point}
     actions = {}
-    while peek() == "procedure":
-        name, point = spec("procedure", None, ";")[1]
+    entry = None
+    while peek() in {"procedure", "entry"}:
+        kind = peek()
+        name, point = spec(kind, None, ";")[1]
         owner = singleton + "." + name
         require(owner not in owners, "static tasks: duplicate original action")
+        if kind == "entry":
+            require(len(actions) == 1, "static tasks: expected a single procedure before the entry")
+            entry = owner
         actions[name] = owner
         owners[owner] = point
     spec("private")
@@ -939,9 +944,9 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
     while peek() != "end":
         name, point = spec(None, ":")[0]
         require(name not in components, "static tasks: duplicate original component")
-        components[name] = point
         mark, _ = spec(None)[0]
         require(mark in {"integer", "boolean"}, "static tasks: invalid original component mark")
+        components[name] = mark
         while peek() not in {":=", ";", None}:
             spec(peek())
         spec(":=")
@@ -971,10 +976,18 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
     body, peek, finish = cursor(tokens[2])
     body("package", "body", package_name, "is", *pragma, "protected", "body", object_name, "is")
     action_spans = {}
+    barrier = None
     for name, owner in actions.items():
-        _, first = body("procedure", name, "is")[0]
+        if owner == entry:
+            header = body("entry", name, "when", None, "is")
+            _, first = header[0]
+            barrier, _ = header[3]
+            require(components.get(barrier) == "boolean",
+                    "static tasks: barrier must name a private Boolean component")
+        else:
+            _, first = body("procedure", name, "is")[0]
         # An admitted action contains scalar declarations and statements. Its
-        # only named closing clause is the end of this procedure.
+        # only named closing clause is the end of this action.
         while True:
             if peek() == "end":
                 body("end")
@@ -994,6 +1007,9 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
         targets[owner] = actions[target]
     body("end", package_name, ";")
     finish()
+    if entry is not None:
+        require(list(targets.values()).count(entry) == 1,
+                "static tasks: expected exactly one caller of the protected entry")
     require(set(targets.values()) == set(actions.values()), "static tasks: unused original action")
 
     main, _, finish = cursor(tokens[0])
@@ -1004,7 +1020,7 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
     require(tuple(path.name for path in sources) == ("main.adb", stem + ".ads", stem + ".adb"),
             "static tasks: wrong physical source snapshot names")
     return dict(package=package_name, singleton=singleton, stem=stem, owners=owners, main=main_point,
-                actions=action_spans, targets=targets, initializers=initializers,
+                actions=action_spans, targets=targets, entry=entry, barrier=barrier, initializers=initializers,
                 points=dict(zip((path.name for path in sources), positions)))
 
 
@@ -1016,6 +1032,32 @@ def static_task_symbols(inventory: dict) -> dict[str, str]:
         **{owner: instance + "T__" + owner.rsplit(".", 1)[1] for owner in inventory["actions"]},
         singleton: instance + "T",
     }
+
+
+def check_entry_globals(rows: list[tuple[str, ...]], inventory: dict, *, main: bool) -> None:
+    """Check the source-selected entry call set of every owner, including Main."""
+    entry = inventory["entry"]
+    symbols = static_task_symbols(inventory)
+    # GNAT uses the object's name for the queue, and its protected type
+    # (with an extra T) for the callable action.
+    queue = entry.replace(".", "__")
+    expected = {"main": ("E_PROCEDURE", ("0",))} if main else {
+        inventory["package"]: ("E_PACKAGE", ("0",)),
+        **{symbols[action]: ("E_ENTRY" if action == entry else "E_PROCEDURE", ("0",))
+           for action in inventory["actions"]},
+        **{symbols[worker]: ("E_TASK_TYPE", ("1", queue) if target == entry else ("0",))
+           for worker, target in inventory["targets"].items()},
+    }
+    for row in rows:
+        if row[1] != "EK_GLOBALS":
+            continue
+        require(len(row) >= 12 and row[2] in expected,
+                "static tasks: missing, duplicate or unknown entry graph owner")
+        kind, calls = expected.pop(row[2])
+        suffix = ("ENTRY_CALLS", *calls, "SUSPENDS_ON", "0", "UNSYNCH_ACCESSES", "0")
+        require(row[3:6] == ("local", "FALSE", kind) and row.count("ENTRY_CALLS") == 1
+                and row[-len(suffix):] == suffix, "static tasks: inconsistent entry call set")
+    require(not expected, "static tasks: incomplete entry graph")
 
 
 def static_task_ali(report_dir: Path, inventory: dict) -> str:
@@ -1033,7 +1075,9 @@ def static_task_ali(report_dir: Path, inventory: dict) -> str:
         package_rows.extend((("EK_TASK_INSTANCE", worker, worker[:-2], "1"),
                              ("EK_DIRECT_CALLS", worker, "1", action),
                              ("EK_LOCKING_CALL", worker, instance, action)))
-    kinds = {row[0] for row in package_rows}
+    if inventory["entry"] is not None:
+        package_rows.append(("EK_MAX_QUEUE_LENGTH", inventory["entry"].replace(".", "__"), "0"))
+    kinds = {row[0] for row in package_rows} | {"EK_MAX_QUEUE_LENGTH"}
     versions, spec_checksums = set(), set()
     for unit, physical, expected in (("main", "main", [("EK_DIRECT_CALLS", "main", "0")]),
                                      (package, stem, package_rows)):
@@ -1081,6 +1125,8 @@ def static_task_ali(report_dir: Path, inventory: dict) -> str:
         spec_checksums.add(specs[0][3])
         actual = Counter(row[1:] for row in proof_rows if row[1] in kinds)
         require(actual == Counter(expected), "static tasks: ALI task instances, direct calls or locks disagree")
+        if inventory["entry"] is not None:
+            check_entry_globals(proof_rows, inventory, main=unit == "main")
         if unit == package:
             for worker, action in targets.items():
                 require(proof_rows.index(("GG", "EK_DIRECT_CALLS", worker, "1", action))
