@@ -739,7 +739,12 @@ calls it once more. The guard inside `Step` keeps `Value` at 2 on the third call
 Main assigns the result of `Read` to `Captured` before printing it.
 [Counter source](../samples/protected_counter/) · [Regression test](../tests/test_protected_objects.py)
 
-The environment task makes all calls. User tasks and protected entries are
-later increments. See the [mailbox sample](../samples/protected_mailbox/),
-[Rosetta Singleton sample](../samples/rosetta_singleton/) and
+In this finite example the environment task makes every call. The
+[finite mailbox](../samples/protected_mailbox/) and
+[Rosetta Singleton](../samples/rosetta_singleton/) use the same
 [protected-object rules](protected-objects.md).
+
+For a producer and consumer that run until stopped, see the
+[two-worker mailbox](../samples/static_task_mailbox/). Each
+[worker](static-tasks.md) repeats one call. The consumer waits on a
+[protected entry](protected-entries.md) while the mailbox is empty.

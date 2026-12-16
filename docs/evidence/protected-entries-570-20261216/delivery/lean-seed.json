@@ -1,0 +1,58 @@
+{
+  "baseline": {
+    "donor": "20261215T172007-2eb8757f6bb7",
+    "eligible": 1332,
+    "prior": 0,
+    "size": 1800269959,
+    "tools": {
+      ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d"
+    },
+    "receipt": "767e2a286470931a252df848a01226ae4800c7e725394cc1ffd72fc50058831a",
+    "files": 21303,
+    "hash_manifest_sha256": "8fc6140344d2ca62af3dd9b184c92b83394d76a3baf0363cb955e466e1478e35",
+    "selected": 1332
+  },
+  "reader": {
+    "donor": "20261216T042340-9e950ad584b9",
+    "eligible": 2139,
+    "prior": 964,
+    "size": 2194216918,
+    "tools": {
+      ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d"
+    },
+    "receipt": "97b45aef53c6f5cec163a85895909bfe122cfb3232047edb278d60535f15bd90",
+    "files": 18800,
+    "hash_manifest_sha256": "cfddeaab6db62fd3ea845ab9941f67ae7f052b7505947874254f229010bc4fdd",
+    "selected": 1175
+  },
+  "projection": {
+    "donor": "20261216T043630-89555076fb8c",
+    "eligible": 2277,
+    "prior": 2224,
+    "size": 217740208,
+    "tools": {
+      ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d"
+    },
+    "receipt": "baba0a2f55da37d9256e72fe55722ec86164fa2b95e8426b81d7b5094b1fb0f2",
+    "files": 848,
+    "hash_manifest_sha256": "0f611d3bcc33555d6f6ef425d3e377b25e4ed638a3a73086f404b3bf5c266d30",
+    "selected": 53
+  },
+  "queue": {
+    "donor": "20261216T022428-3a7c66bd0314",
+    "eligible": 965,
+    "prior": 965,
+    "size": 0,
+    "tools": {
+      ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d"
+    },
+    "receipt": "bb6b4f1f8d11589960fd691313b161e7f9930f35511cfb56c7494b2433eff33e",
+    "files": 0,
+    "hash_manifest_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "selected": 0
+  }
+}

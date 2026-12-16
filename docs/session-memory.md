@@ -11,6 +11,8 @@ through a validated, independently reviewed PR. Cover the entire
 including indefinite waiting, and preserve the existing language guarantees.
 The owner retains the feature merge decision. The clock, integrated profile
 and any Oracle amendment remain outside this authorization.
+The owner requested hourly progress updates and readiness estimates for
+[PR #576](https://github.com/berkeleynerd/silver/pull/576) during delivery.
 
 ## 2026-12-16 — Merge static tasks and persistent loops
 

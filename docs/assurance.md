@@ -320,6 +320,8 @@ one-call loops and the exclusion of Main and indirect paths leave exactly
 one possible entry caller. Its suspension bounds the queue at one.
 The task graph must also agree with the queue and caller fields in both
 producer phases. The producer does not emit a separate queue-bound VC.
+The [two-caller control](evidence/protected-entries-570-20261216/README.md#what-the-evidence-establishes)
+has the same zero queue operand as the accepted program.
 
 [Prefix safety](../proof/Silver/StaticTaskPrefix.lean) covers activation,
 waiting, acquisition, execution, release and repetition. The
@@ -369,6 +371,16 @@ checks the directory, file paths, package stem and agreement between the
 two units. This proof uses the [source reconstruction](../proof/Silver/StaticTaskGraphSource.lean)
 and the pinned producer's supported file layout. Malformed-file controls
 exercise the rejection paths separately.
+
+For entries the [census](../proof/Silver/StaticTaskAliCensus.lean)
+checks agreement with a supplied worker list. The
+[combined caller proof](../proof/Silver/StaticTaskProjection.lean#L155)
+uses the admitted source to identify the unique worker that can reach
+the entry. Given successful assessment of that job's observed files
+and the final streams' lexical layouts, both ALI phase pairs agree,
+Main has no entry calls and only that worker has the entry in its call set.
+The package must also record the queue. The [Linux delivery record](evidence/protected-entries-570-20261216/delivery/README.md)
+links the complete checks and their input comparisons.
 
 The [report projection](../proof/Silver/StaticTaskProjection.lean) starts
 with decoded records. Its successful driver trace reaches the request to

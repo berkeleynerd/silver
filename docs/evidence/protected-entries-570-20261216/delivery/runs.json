@@ -1,0 +1,1773 @@
+[
+  {
+    "run_id": "20261216T015548-edee6f0ba886",
+    "task": "#570",
+    "kind": "tool-gnatprove",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/event-production-io/probe.gpr"
+    ],
+    "started": "2026-12-16T01:55:59.612845+00:00",
+    "mode": "tool",
+    "status": "interrupted",
+    "finished": "2026-12-16T01:57:29.961734+00:00",
+    "seconds": 90.349
+  },
+  {
+    "run_id": "20261216T015739-c16292276c11",
+    "task": "#570",
+    "kind": "build",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-16T01:57:50.707581+00:00",
+    "mode": "build",
+    "status": "success",
+    "finished": "2026-12-16T01:58:08.745667+00:00",
+    "seconds": 18.038
+  },
+  {
+    "run_id": "20261216T015822-9e49ed333db0",
+    "task": "#570",
+    "kind": "tool-gnatprove",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/event-production-io/probe.gpr"
+    ],
+    "started": "2026-12-16T01:58:33.859366+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-16T01:58:52.439700+00:00",
+    "seconds": 18.58
+  },
+  {
+    "run_id": "20261216T015852-5bf8e319d623",
+    "task": "#570",
+    "kind": "tool-gprbuild",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/event-production-io/probe.gpr"
+    ],
+    "started": "2026-12-16T01:59:02.072520+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-16T01:59:13.094320+00:00",
+    "seconds": 11.023
+  },
+  {
+    "run_id": "20261216T015914-9cf1cdde9b62",
+    "task": "#570",
+    "kind": "tool-gnatprove",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/initially-open-production-io/probe.gpr"
+    ],
+    "started": "2026-12-16T01:59:23.751025+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-16T01:59:41.920196+00:00",
+    "seconds": 18.169
+  },
+  {
+    "run_id": "20261216T015942-f51c0604f75e",
+    "task": "#570",
+    "kind": "tool-gprbuild",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/initially-open-production-io/probe.gpr"
+    ],
+    "started": "2026-12-16T01:59:51.412977+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-16T02:00:02.576386+00:00",
+    "seconds": 11.164
+  },
+  {
+    "run_id": "20261216T020003-71e5b52e5d13",
+    "task": "#570",
+    "kind": "tool-gnatprove",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/two-callers-production-io/probe.gpr"
+    ],
+    "started": "2026-12-16T02:00:13.133364+00:00",
+    "mode": "tool",
+    "status": "failure",
+    "finished": "2026-12-16T02:00:30.686078+00:00",
+    "seconds": 17.553
+  },
+  {
+    "run_id": "20261216T020031-36b65fa12b7f",
+    "task": "#570",
+    "kind": "tool-gnatprove",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/bad-barrier-production-io/probe.gpr"
+    ],
+    "started": "2026-12-16T02:00:40.369528+00:00",
+    "mode": "tool",
+    "status": "failure",
+    "finished": "2026-12-16T02:00:51.375538+00:00",
+    "seconds": 11.006
+  },
+  {
+    "run_id": "20261216T020051-d3ea4e5036db",
+    "task": "#570",
+    "kind": "tool-gnatprove",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/never-opens-production-io/probe.gpr"
+    ],
+    "started": "2026-12-16T02:01:00.704966+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-16T02:01:21.347652+00:00",
+    "seconds": 20.643
+  },
+  {
+    "run_id": "20261216T020156-525829a2d518",
+    "task": "#570",
+    "kind": "tool-gnatprove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/mailbox-production-io/probe.gpr"
+    ],
+    "started": "2026-12-16T02:02:05.894346+00:00",
+    "mode": "tool",
+    "status": "failure",
+    "finished": "2026-12-16T02:02:28.354748+00:00",
+    "seconds": 22.46
+  },
+  {
+    "run_id": "20261216T020209-9bc1d0e610c0",
+    "task": "#572",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskPrefix"
+    ],
+    "started": "2026-12-16T02:02:27.552520+00:00",
+    "status": "failure",
+    "input_fingerprint": "16bf60b54516d8fdc21ce6b26534c3adc815e945a948c70973455248735dcd98",
+    "finished": "2026-12-16T02:12:02.695444+00:00",
+    "seconds": 575.143
+  },
+  {
+    "run_id": "20261216T020228-a9fdcfdebe1d",
+    "task": "#570",
+    "kind": "tool-gnatprove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/keyword-production-io/probe.gpr"
+    ],
+    "started": "2026-12-16T02:02:38.517296+00:00",
+    "mode": "tool",
+    "status": "failure",
+    "finished": "2026-12-16T02:02:51.025586+00:00",
+    "seconds": 12.508
+  },
+  {
+    "run_id": "20261216T020251-2e6fd2f1cd10",
+    "task": "#570",
+    "kind": "tool-gnatprove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/null-production-io/probe.gpr"
+    ],
+    "started": "2026-12-16T02:03:01.832492+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-16T02:03:56.806916+00:00",
+    "seconds": 54.975
+  },
+  {
+    "run_id": "20261216T020255-6d0a8e337961",
+    "task": "#571",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.ApplicationAdmissionEquations"
+    ],
+    "started": "2026-12-16T02:03:11.819925+00:00",
+    "status": "failure",
+    "input_fingerprint": "cbc04d4ae83e06bcbcc7088ce63d43603674d97bacc5806432dd9daf8da4dd18",
+    "finished": "2026-12-16T02:07:28.103854+00:00",
+    "seconds": 256.284
+  },
+  {
+    "run_id": "20261216T020359-4e961e202c09",
+    "task": "#570",
+    "kind": "tool-gnatprove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/overwrite-production-io/probe.gpr"
+    ],
+    "started": "2026-12-16T02:04:12.959017+00:00",
+    "mode": "tool",
+    "status": "failure",
+    "finished": "2026-12-16T02:04:25.189996+00:00",
+    "seconds": 12.231
+  },
+  {
+    "run_id": "20261216T020425-8bd311694798",
+    "task": "#570",
+    "kind": "tool-gnatprove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/no-call-production-io/probe.gpr"
+    ],
+    "started": "2026-12-16T02:04:36.027813+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-16T02:05:07.129913+00:00",
+    "seconds": 31.102
+  },
+  {
+    "run_id": "20261216T020510-70a116a0cff7",
+    "task": "#570",
+    "kind": "tool-gnatprove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/mailbox2-production-io/probe.gpr"
+    ],
+    "started": "2026-12-16T02:05:23.266387+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-16T02:05:55.611570+00:00",
+    "seconds": 32.345
+  },
+  {
+    "run_id": "20261216T020555-812f37e51ce1",
+    "task": "#570",
+    "kind": "tool-gnatprove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/keyword2-production-io/probe.gpr"
+    ],
+    "started": "2026-12-16T02:06:06.538796+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-16T02:06:38.432276+00:00",
+    "seconds": 31.894
+  },
+  {
+    "run_id": "20261216T020638-ce766729bbc7",
+    "task": "#570",
+    "kind": "tool-gnatprove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "mode:all",
+      "project:probes/cases/overwrite2-production-io/probe.gpr"
+    ],
+    "started": "2026-12-16T02:06:48.952623+00:00",
+    "mode": "tool",
+    "status": "success",
+    "finished": "2026-12-16T02:07:19.861216+00:00",
+    "seconds": 30.909
+  },
+  {
+    "run_id": "20261216T020741-c1a99647063d",
+    "task": "#571",
+    "kind": "build",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-16T02:07:51.145818+00:00",
+    "mode": "build",
+    "status": "success",
+    "finished": "2026-12-16T02:08:43.269226+00:00",
+    "seconds": 52.123
+  },
+  {
+    "run_id": "20261216T020843-c965667df599",
+    "task": "#571",
+    "kind": "test",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "-p",
+      "test_static_task_*.py",
+      "-k",
+      "entry"
+    ],
+    "started": "2026-12-16T02:08:53.248319+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-16T02:09:14.966330+00:00",
+    "seconds": 21.718
+  },
+  {
+    "run_id": "20261216T020900-683247a91866",
+    "task": "#571",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.ApplicationAdmissionEquations",
+      "Silver.ApplicationPackageDeclarationsCompletionSpans",
+      "Silver.ApplicationPackageDeclarationsSignatureEquations",
+      "Silver.ApplicationPackageDeclarationsSignatureFinishImports",
+      "Silver.ApplicationPackageDeclarationsSignatureImports",
+      "Silver.ApplicationTaskEntries"
+    ],
+    "started": "2026-12-16T02:09:12.645899+00:00",
+    "status": "failure",
+    "input_fingerprint": "304d173882f2095b65b61a6742c621d3dd67898580dff5158371460e9672158f",
+    "finished": "2026-12-16T02:09:37.025851+00:00",
+    "seconds": 24.38
+  },
+  {
+    "run_id": "20261216T020915-35b61b01230b",
+    "task": "#573",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "silver_static_task_evidence"
+    ],
+    "started": "2026-12-16T02:09:25.858339+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-16T02:10:26.841467+00:00",
+    "seconds": 60.983
+  },
+  {
+    "run_id": "20261216T020955-c12bece70346",
+    "task": "#571",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.ApplicationAdmissionEquations",
+      "Silver.ApplicationPackageDeclarationsCompletionSpans",
+      "Silver.ApplicationPackageDeclarationsSignatureEquations",
+      "Silver.ApplicationPackageDeclarationsSignatureFinishImports",
+      "Silver.ApplicationPackageDeclarationsSignatureImports",
+      "Silver.ApplicationPackageDeclarationsSignatureMetadataTypes",
+      "Silver.ApplicationPackageDeclarationsSignatureSourceCandidate",
+      "Silver.ApplicationPackageDeclarationsSpecificationSignatureDomains",
+      "Silver.ApplicationTaskEntries",
+      "Silver.ProtectedMemberTypes"
+    ],
+    "started": "2026-12-16T02:10:05.161838+00:00",
+    "status": "failure",
+    "input_fingerprint": "494d6cb8385af120650172a8f1736af4e19f6bd27a291d145c52cd3f86e85a7b",
+    "finished": "2026-12-16T02:13:54.298613+00:00",
+    "seconds": 229.137
+  },
+  {
+    "run_id": "20261216T021030-9db43764d0ab",
+    "task": "#571",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:10357"
+    ],
+    "started": "2026-12-16T02:10:39.697149+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-16T02:11:24.546212+00:00",
+    "seconds": 44.85
+  },
+  {
+    "run_id": "20261216T021125-343ee7ca6005",
+    "task": "#571",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:10369"
+    ],
+    "started": "2026-12-16T02:11:35.197476+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-16T02:12:27.172676+00:00",
+    "seconds": 51.981
+  },
+  {
+    "run_id": "20261216T021216-9cd94380ef58",
+    "task": "#573",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskAliCensus"
+    ],
+    "started": "2026-12-16T02:12:26.653068+00:00",
+    "status": "failure",
+    "input_fingerprint": "f6f51df3d6abe98fbf8bc6b2c5ec0744773743c8912b7b7cd015ccf2e9e4764a",
+    "finished": "2026-12-16T02:12:59.329527+00:00",
+    "seconds": 32.677
+  },
+  {
+    "run_id": "20261216T021227-2d869ead769f",
+    "task": "#571",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:10374"
+    ],
+    "started": "2026-12-16T02:12:37.658614+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-16T02:13:24.602446+00:00",
+    "seconds": 46.949
+  },
+  {
+    "run_id": "20261216T021250-fe89ce33be46",
+    "task": "#572",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "scope": [
+      "Silver.StaticTaskQueueExamples",
+      "Silver.StaticTaskSourceSafety"
+    ],
+    "started": "2026-12-16T02:12:59.311764+00:00",
+    "status": "failure",
+    "input_fingerprint": "3271a4ef37d8209cdc97dfb62cd986c871201ab33996100c3d7019343c8d0bdf",
+    "finished": "2026-12-16T02:13:25.222599+00:00",
+    "seconds": 25.911
+  },
+  {
+    "run_id": "20261216T021308-182ca0789168",
+    "task": "#573",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskAliCensus"
+    ],
+    "started": "2026-12-16T02:13:24.029498+00:00",
+    "status": "failure",
+    "input_fingerprint": "94aa2926099c35ab068dce9209895b01265a04f132544c9a4da90c3dd49877ec",
+    "finished": "2026-12-16T02:13:54.287148+00:00",
+    "seconds": 30.258
+  },
+  {
+    "run_id": "20261216T021325-a3dfda94c0e4",
+    "task": "#571",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:10389"
+    ],
+    "started": "2026-12-16T02:13:34.665894+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-16T02:14:26.512753+00:00",
+    "seconds": 51.852
+  },
+  {
+    "run_id": "20261216T021338-95c5a8b88fec",
+    "task": "#572",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "scope": [
+      "Silver.StaticTaskQueueExamples",
+      "Silver.StaticTaskToolSafety"
+    ],
+    "started": "2026-12-16T02:13:54.234251+00:00",
+    "status": "interrupted",
+    "input_fingerprint": "6c0f31949c1c54eaa8540212467494951f887a6c3d45ad5ffa7009035b379051",
+    "finished": "2026-12-16T02:16:02.270803+00:00",
+    "seconds": 128.035
+  },
+  {
+    "run_id": "20261216T021402-a5e31f57b9cf",
+    "task": "#571",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.ApplicationAdmissionEquations",
+      "Silver.ApplicationEntryNative",
+      "Silver.ApplicationPackageDeclarationsCompletionSpans",
+      "Silver.ApplicationPackageDeclarationsSignatureEquations",
+      "Silver.ApplicationPackageDeclarationsSignatureFinishImports",
+      "Silver.ApplicationPackageDeclarationsSignatureImports",
+      "Silver.ApplicationPackageDeclarationsSignatureMetadataTypes",
+      "Silver.ApplicationPackageDeclarationsSignatureSourceCandidate",
+      "Silver.ApplicationPackageDeclarationsSpecificationSignatureDomains",
+      "Silver.ApplicationTaskEntries",
+      "Silver.ProtectedMemberTypes"
+    ],
+    "started": "2026-12-16T02:14:12.301993+00:00",
+    "status": "failure",
+    "input_fingerprint": "cfe7b403e0becc49d2d35da8ae71ef8a007185e1fec683f8c628f46470135c16",
+    "finished": "2026-12-16T02:15:40.427126+00:00",
+    "seconds": 88.125
+  },
+  {
+    "run_id": "20261216T021403-d002179f5473",
+    "task": "#573",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskAliCensus"
+    ],
+    "started": "2026-12-16T02:14:21.586319+00:00",
+    "status": "failure",
+    "input_fingerprint": "8af2154664fb328d0eced5441b274eec135c9618abe3cd8e5e34a105eb19659e",
+    "finished": "2026-12-16T02:14:50.111642+00:00",
+    "seconds": 28.525
+  },
+  {
+    "run_id": "20261216T021427-3938e186b043",
+    "task": "#571",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:11621"
+    ],
+    "started": "2026-12-16T02:14:36.734455+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-16T02:15:22.071865+00:00",
+    "seconds": 45.344
+  },
+  {
+    "run_id": "20261216T021522-277527c909b3",
+    "task": "#571",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:11786"
+    ],
+    "started": "2026-12-16T02:15:40.362833+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-16T02:16:49.450152+00:00",
+    "seconds": 69.093
+  },
+  {
+    "run_id": "20261216T021522-a9e82147906f",
+    "task": "#573",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskWidths"
+    ],
+    "started": "2026-12-16T02:15:31.827793+00:00",
+    "status": "failure",
+    "input_fingerprint": "5f82e2574675bbad7825e960d96f8e7e974792134953f0627dce3b6e53c6ef8c",
+    "finished": "2026-12-16T02:16:07.469556+00:00",
+    "seconds": 35.642
+  },
+  {
+    "run_id": "20261216T021548-fbfb6b008e6d",
+    "task": "#571",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.ApplicationAdmissionEquations",
+      "Silver.ApplicationAdmissionSourceShape",
+      "Silver.ApplicationEntryNative",
+      "Silver.ApplicationEntrySourcePilot",
+      "Silver.ApplicationPackageDeclarationsCompletionSpans",
+      "Silver.ApplicationPackageDeclarationsSignatureEquations",
+      "Silver.ApplicationPackageDeclarationsSignatureFinishImports",
+      "Silver.ApplicationPackageDeclarationsSignatureImports",
+      "Silver.ApplicationPackageDeclarationsSignatureMetadataTypes",
+      "Silver.ApplicationPackageDeclarationsSignatureSourceCandidate",
+      "Silver.ApplicationPackageDeclarationsSpecificationSignatureDomains",
+      "Silver.ApplicationTaskEntries",
+      "Silver.ProtectedMemberTypes"
+    ],
+    "started": "2026-12-16T02:16:00.774509+00:00",
+    "status": "failure",
+    "input_fingerprint": "4a851ba0c0560b28f2fbffabb56c38e22fac1ab8c009d0adf0fd9b3fb02def60",
+    "finished": "2026-12-16T02:16:22.771544+00:00",
+    "seconds": 21.997
+  },
+  {
+    "run_id": "20261216T021629-d8545b52c444",
+    "task": "#571",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.ApplicationAdmissionEquations",
+      "Silver.ApplicationAdmissionSourceShape",
+      "Silver.ApplicationEntryNative",
+      "Silver.ApplicationEntrySourcePilot",
+      "Silver.ApplicationPackageDeclarationsCompletionSpans",
+      "Silver.ApplicationPackageDeclarationsSignatureEquations",
+      "Silver.ApplicationPackageDeclarationsSignatureFinishImports",
+      "Silver.ApplicationPackageDeclarationsSignatureImports",
+      "Silver.ApplicationPackageDeclarationsSignatureMetadataTypes",
+      "Silver.ApplicationPackageDeclarationsSignatureSourceCandidate",
+      "Silver.ApplicationPackageDeclarationsSpecificationSignatureDomains",
+      "Silver.ApplicationTaskEntries",
+      "Silver.ProtectedMemberTypes"
+    ],
+    "started": "2026-12-16T02:16:39.579836+00:00",
+    "status": "failure",
+    "input_fingerprint": "89e3fa33bf31d841c9629840db0f385bf10449b6c106c15dd8776931960b7be7",
+    "finished": "2026-12-16T02:17:21.483795+00:00",
+    "seconds": 41.904
+  },
+  {
+    "run_id": "20261216T021649-3c60fe9ed967",
+    "task": "#572",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "scope": [
+      "Silver.StaticTaskQueueExamples",
+      "Silver.StaticTaskToolSafety"
+    ],
+    "started": "2026-12-16T02:16:58.766264+00:00",
+    "status": "interrupted",
+    "input_fingerprint": "966166e2a678b36c57a7dbf9e8eb6b6658950aab213043b3e121ca7cd02e766f",
+    "finished": "2026-12-16T02:18:40.126771+00:00",
+    "seconds": 101.36
+  },
+  {
+    "run_id": "20261216T021650-fa9692fdc35d",
+    "task": "#571",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:10401"
+    ],
+    "started": "2026-12-16T02:17:07.796666+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-16T02:34:53.083722+00:00",
+    "seconds": 1065.242
+  },
+  {
+    "run_id": "20261216T021730-cf47985a671c",
+    "task": "#573",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskAliBytes",
+      "Silver.StaticTaskWidths"
+    ],
+    "started": "2026-12-16T02:17:40.159841+00:00",
+    "status": "failure",
+    "input_fingerprint": "8270f542362a1143dd2b9d1a0af2e49608effc5aaa84ac17027327003393c4dd",
+    "finished": "2026-12-16T02:18:07.145259+00:00",
+    "seconds": 26.985
+  },
+  {
+    "run_id": "20261216T021757-9aec0ba2f13b",
+    "task": "#571",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.ApplicationAdmissionEquations",
+      "Silver.ApplicationAdmissionSourceShape",
+      "Silver.ApplicationEntryNative",
+      "Silver.ApplicationEntrySourcePilot",
+      "Silver.ApplicationPackageDeclarationsCompletionSpans",
+      "Silver.ApplicationPackageDeclarationsSignatureEquations",
+      "Silver.ApplicationPackageDeclarationsSignatureFinishImports",
+      "Silver.ApplicationPackageDeclarationsSignatureImports",
+      "Silver.ApplicationPackageDeclarationsSignatureMetadataTypes",
+      "Silver.ApplicationPackageDeclarationsSignatureSourceCandidate",
+      "Silver.ApplicationPackageDeclarationsSpecificationSignatureDomains",
+      "Silver.ApplicationTaskEntries",
+      "Silver.ProtectedMemberTypes"
+    ],
+    "started": "2026-12-16T02:18:07.133078+00:00",
+    "status": "failure",
+    "input_fingerprint": "4328746a86756047e8ef17b44f11a8fe4587f84f3fec02691c600b43dd64238a",
+    "finished": "2026-12-16T02:18:21.782687+00:00",
+    "seconds": 14.65
+  },
+  {
+    "run_id": "20261216T021830-e88396636d1b",
+    "task": "#571",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.ApplicationAdmissionEquations",
+      "Silver.ApplicationAdmissionSourceShape",
+      "Silver.ApplicationEntryNative",
+      "Silver.ApplicationEntrySourcePilot",
+      "Silver.ApplicationPackageDeclarationsCompletionSpans",
+      "Silver.ApplicationPackageDeclarationsSignatureEquations",
+      "Silver.ApplicationPackageDeclarationsSignatureFinishImports",
+      "Silver.ApplicationPackageDeclarationsSignatureImports",
+      "Silver.ApplicationPackageDeclarationsSignatureMetadataTypes",
+      "Silver.ApplicationPackageDeclarationsSignatureSourceCandidate",
+      "Silver.ApplicationPackageDeclarationsSpecificationSignatureDomains",
+      "Silver.ApplicationTaskEntries",
+      "Silver.ProtectedMemberTypes"
+    ],
+    "started": "2026-12-16T02:18:40.112087+00:00",
+    "status": "failure",
+    "input_fingerprint": "0e1db97f8b6af06b8f2490c3364c500b0b723f0f23fa7abe2e73cbe3b8cc25b7",
+    "finished": "2026-12-16T02:19:46.452654+00:00",
+    "seconds": 66.29
+  },
+  {
+    "run_id": "20261216T021856-75fe7213063e",
+    "task": "#573",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskAliProgram"
+    ],
+    "started": "2026-12-16T02:19:06.766845+00:00",
+    "status": "failure",
+    "input_fingerprint": "50fdfab49bcdf802fada362a9f3b899b53f8c3ab71dbbd26abc6682521d6e9ea",
+    "finished": "2026-12-16T02:20:45.777159+00:00",
+    "seconds": 98.959
+  },
+  {
+    "run_id": "20261216T021953-636e36f46fb0",
+    "task": "#572",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "scope": [
+      "Silver.StaticTaskQueueExamples",
+      "Silver.StaticTaskToolSafety"
+    ],
+    "started": "2026-12-16T02:20:03.180402+00:00",
+    "status": "success",
+    "input_fingerprint": "c0eb029d6768c1cdf618dba8a13d1b52192b4a18e3eee41208bcf1244b413f02",
+    "finished": "2026-12-16T02:20:53.673287+00:00",
+    "seconds": 50.493
+  },
+  {
+    "run_id": "20261216T022003-b3e269fb0919",
+    "task": "#571",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.ApplicationAdmissionEquations",
+      "Silver.ApplicationAdmissionSourceShape",
+      "Silver.ApplicationEntryNative",
+      "Silver.ApplicationEntrySourcePilot",
+      "Silver.ApplicationPackageDeclarationsCompletionSpans",
+      "Silver.ApplicationPackageDeclarationsSignatureEquations",
+      "Silver.ApplicationPackageDeclarationsSignatureFinishImports",
+      "Silver.ApplicationPackageDeclarationsSignatureImports",
+      "Silver.ApplicationPackageDeclarationsSignatureMetadataTypes",
+      "Silver.ApplicationPackageDeclarationsSignatureSourceCandidate",
+      "Silver.ApplicationPackageDeclarationsSpecificationSignatureDomains",
+      "Silver.ApplicationTaskEntries",
+      "Silver.ProtectedMemberTypes"
+    ],
+    "started": "2026-12-16T02:20:12.803491+00:00",
+    "status": "success",
+    "input_fingerprint": "4d90e63b3e4ea256ad643906c89eaa3eba36f41e220ad807488b1b3d8e0bcd41",
+    "finished": "2026-12-16T02:20:54.859516+00:00",
+    "seconds": 42.056
+  },
+  {
+    "run_id": "20261216T022127-98800a148ebc",
+    "task": "#573",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskAliProgram"
+    ],
+    "started": "2026-12-16T02:21:37.687122+00:00",
+    "status": "failure",
+    "input_fingerprint": "94e585e0aafd89c13eac46efa9491540ca8a038c2f5ed47d99cc88172915942f",
+    "finished": "2026-12-16T02:22:21.311144+00:00",
+    "seconds": 43.624
+  },
+  {
+    "run_id": "20261216T022137-304e0ae3058e",
+    "task": "#572",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "scope": [
+      "Silver.StaticTaskToolPipeline"
+    ],
+    "started": "2026-12-16T02:21:56.458156+00:00",
+    "status": "success",
+    "input_fingerprint": "d93efb5b7cccd2f2410f1d57677190f930b61da8768c88ec02c968be7c52ec18",
+    "finished": "2026-12-16T02:22:36.476054+00:00",
+    "seconds": 40.018
+  },
+  {
+    "run_id": "20261216T022210-8fbe5f18d892",
+    "task": "#571",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.ApplicationAdmissionSourceChecks",
+      "Silver.ApplicationPackageDeclarationsSourceChecks",
+      "Silver.ApplicationPackageNativeWrapper",
+      "Silver.ProtectedPackedOuter",
+      "Silver.ScalarInitializerPackedNativeCalls",
+      "Silver.StaticTaskAccepted",
+      "Silver.StaticTaskInspectChecks"
+    ],
+    "started": "2026-12-16T02:22:21.269738+00:00",
+    "status": "failure",
+    "input_fingerprint": "73d5e8e9b5ba447ee5208e23948a213181870052379ebfab26bc014f47575f71",
+    "finished": "2026-12-16T04:23:08.502755+00:00",
+    "seconds": 7247.131
+  },
+  {
+    "run_id": "20261216T022303-851618d9293e",
+    "task": "#573",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskProjection"
+    ],
+    "started": "2026-12-16T02:23:13.167565+00:00",
+    "status": "interrupted",
+    "input_fingerprint": "a2a29d50ca21f83b098ca6d91ebe8de695a072950d1ef16b423d29d9d1813b99",
+    "finished": "2026-12-16T02:28:49.291616+00:00",
+    "seconds": 336.124
+  },
+  {
+    "run_id": "20261216T022428-3a7c66bd0314",
+    "task": "#572",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "scope": [
+      "Silver.StaticTaskQueueExamples",
+      "Silver.StaticTaskToolPipeline"
+    ],
+    "started": "2026-12-16T02:24:38.549091+00:00",
+    "status": "success",
+    "input_fingerprint": "1d48997f424b3c15987ac5bfe5e5181227914c4fa7dac6d4bdd86115190cf62b",
+    "finished": "2026-12-16T02:25:20.274541+00:00",
+    "seconds": 41.725
+  },
+  {
+    "run_id": "20261216T022637-c183f8f2bad7",
+    "task": "#574",
+    "kind": "build",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-16T02:26:47.933518+00:00",
+    "mode": "build",
+    "status": "success",
+    "finished": "2026-12-16T02:27:06.647396+00:00",
+    "seconds": 18.714
+  },
+  {
+    "run_id": "20261216T022706-4ee653ecc561",
+    "task": "#573",
+    "kind": "test",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "scope": [
+      "-k",
+      "test_catalogue_is_json",
+      "-k",
+      "test_static_task_reports",
+      "-k",
+      "test_static_task_driver",
+      "-k",
+      "test_static_task_audit",
+      "-k",
+      "test_static_task_inventory",
+      "-k",
+      "test_static_task_evidence",
+      "-k",
+      "test_entry_rejections"
+    ],
+    "started": "2026-12-16T02:27:17.646162+00:00",
+    "mode": "test",
+    "status": "failure",
+    "finished": "2026-12-16T02:27:47.419859+00:00",
+    "seconds": 29.774
+  },
+  {
+    "run_id": "20261216T022747-9afccb0c97eb",
+    "task": "#574",
+    "kind": "test",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "scope": [
+      "-k",
+      "test_entry_workers_and_barriers",
+      "-k",
+      "test_manifest_protected_samples"
+    ],
+    "started": "2026-12-16T02:27:57.817235+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-16T02:30:17.037727+00:00",
+    "seconds": 139.221
+  },
+  {
+    "run_id": "20261216T022920-62a2d77b7b9a",
+    "task": "#573",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskGraphSource",
+      "Silver.StaticTaskProjection"
+    ],
+    "started": "2026-12-16T02:29:30.770252+00:00",
+    "status": "failure",
+    "input_fingerprint": "ae6ed1f4283ec60b8cbb0e511444eedf561a37ce9b1994c936220ab1257ea781",
+    "finished": "2026-12-16T02:35:47.995015+00:00",
+    "seconds": 377.225
+  },
+  {
+    "run_id": "20261216T023029-fa3dfc12a442",
+    "task": "#574",
+    "kind": "build",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-16T02:30:40.898267+00:00",
+    "mode": "build",
+    "status": "success",
+    "finished": "2026-12-16T02:30:54.951688+00:00",
+    "seconds": 14.053
+  },
+  {
+    "run_id": "20261216T023055-648224016cd6",
+    "task": "#574",
+    "kind": "test",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "scope": [
+      "-k",
+      "test_catalogue_is_json",
+      "-k",
+      "test_static_task_driver",
+      "-k",
+      "test_entry_claims_and_action_sites"
+    ],
+    "started": "2026-12-16T02:31:05.449714+00:00",
+    "mode": "test",
+    "status": "failure",
+    "finished": "2026-12-16T02:31:28.105352+00:00",
+    "seconds": 22.656
+  },
+  {
+    "run_id": "20261216T023200-c06f9ad37681",
+    "task": "#574",
+    "kind": "build",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-16T02:32:10.973645+00:00",
+    "mode": "build",
+    "status": "success",
+    "finished": "2026-12-16T02:32:24.510708+00:00",
+    "seconds": 13.537
+  },
+  {
+    "run_id": "20261216T023224-6012049dd245",
+    "task": "#574",
+    "kind": "test",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "scope": [
+      "-k",
+      "test_catalogue_is_json",
+      "-k",
+      "test_finite_route_excludes_entry_headers",
+      "-k",
+      "test_rosetta"
+    ],
+    "started": "2026-12-16T02:32:34.841871+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-16T02:33:01.162359+00:00",
+    "seconds": 26.32
+  },
+  {
+    "run_id": "20261216T023301-1832cb4500e6",
+    "task": "#574",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "scope": [
+      "compiler",
+      "silver_catalogue"
+    ],
+    "started": "2026-12-16T02:33:11.304366+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-16T02:34:39.382737+00:00",
+    "seconds": 88.079
+  },
+  {
+    "run_id": "20261216T023453-9e4f30fd4211",
+    "task": "#571",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:11628"
+    ],
+    "started": "2026-12-16T02:35:03.145995+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-16T02:38:06.309194+00:00",
+    "seconds": 183.169
+  },
+  {
+    "run_id": "20261216T023516-be866205d0d6",
+    "task": "#574-regression",
+    "kind": "test",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "scope": [
+      "all-tests"
+    ],
+    "started": "2026-12-16T02:35:25.765696+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-16T06:39:09.894167+00:00",
+    "seconds": 14623.876
+  },
+  {
+    "run_id": "20261216T023613-a73c9629913f",
+    "task": "#573",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskGraphSource",
+      "Silver.StaticTaskProjection"
+    ],
+    "started": "2026-12-16T02:36:24.226889+00:00",
+    "status": "failure",
+    "input_fingerprint": "a0b24b1e3802201f1958f4d35f99f1735a9cdf795ec9b0c3822a5532a7ddc92e",
+    "finished": "2026-12-16T02:36:56.318779+00:00",
+    "seconds": 32.092
+  },
+  {
+    "run_id": "20261216T023709-231f13ccc28f",
+    "task": "#573",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskGraphSource",
+      "Silver.StaticTaskProjection"
+    ],
+    "started": "2026-12-16T02:37:20.588147+00:00",
+    "status": "failure",
+    "input_fingerprint": "983d87e385d279a5ff2b5a1a3d8f63149b146609a6f6a29697cbceda056e6fd0",
+    "finished": "2026-12-16T02:39:41.250732+00:00",
+    "seconds": 140.662
+  },
+  {
+    "run_id": "20261216T023807-986d28c63d92",
+    "task": "#571",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:11807"
+    ],
+    "started": "2026-12-16T02:38:17.444062+00:00",
+    "mode": "prove",
+    "status": "failure",
+    "finished": "2026-12-16T02:45:21.119096+00:00",
+    "seconds": 423.681
+  },
+  {
+    "run_id": "20261216T024034-d9087fae35f8",
+    "task": "#573",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskGraphSource",
+      "Silver.StaticTaskProjection"
+    ],
+    "started": "2026-12-16T02:40:51.564923+00:00",
+    "status": "interrupted",
+    "input_fingerprint": "0ccd1f3b076474174a3a85100f9c8751fe79409089b00c06eb4edce6ead953fb",
+    "finished": "2026-12-16T02:46:28.974992+00:00",
+    "seconds": 337.41
+  },
+  {
+    "run_id": "20261216T024524-e0dcf5a25236",
+    "task": "#571",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:10618"
+    ],
+    "started": "2026-12-16T02:45:33.588379+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-16T02:54:25.223646+00:00",
+    "seconds": 531.641
+  },
+  {
+    "run_id": "20261216T024712-198cdc7ac455",
+    "task": "#573",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "scope": [
+      "Silver.StaticTaskGraphSource",
+      "Silver.StaticTaskProjection"
+    ],
+    "started": "2026-12-16T02:47:23.853372+00:00",
+    "status": "success",
+    "input_fingerprint": "659534fd96e3e7f3bab6a7456d3e53e7dfadff85d163db84018c2c932be7d154",
+    "finished": "2026-12-16T02:48:19.449709+00:00",
+    "seconds": 55.596
+  },
+  {
+    "run_id": "20261216T025132-bc86828d38fd",
+    "task": "#573",
+    "kind": "test",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "scope": [
+      "-k",
+      "test_static_task_audit"
+    ],
+    "started": "2026-12-16T02:51:43.304173+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-16T02:51:58.211299+00:00",
+    "seconds": 14.907
+  },
+  {
+    "run_id": "20261216T025334-3a43d25d5e21",
+    "task": "#574",
+    "kind": "build",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-16T02:53:45.116985+00:00",
+    "mode": "build",
+    "status": "success",
+    "finished": "2026-12-16T02:54:02.959476+00:00",
+    "seconds": 17.843
+  },
+  {
+    "run_id": "20261216T025403-0676041e2f7a",
+    "task": "#573",
+    "kind": "test",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "scope": [
+      "-k",
+      "test_static_task_evidence",
+      "-k",
+      "test_static_task_reports",
+      "-k",
+      "test_static_task_driver",
+      "-k",
+      "test_static_task_inventory",
+      "-k",
+      "test_entry_rejections",
+      "-k",
+      "test_protected_reports",
+      "-k",
+      "test_static_task_audit"
+    ],
+    "started": "2026-12-16T02:54:13.462857+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-16T02:54:49.452724+00:00",
+    "seconds": 35.99
+  },
+  {
+    "run_id": "20261216T025426-df559de2f7bd",
+    "task": "#571",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:10686"
+    ],
+    "started": "2026-12-16T02:54:36.804538+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-16T03:05:23.860220+00:00",
+    "seconds": 647.012
+  },
+  {
+    "run_id": "20261216T030524-58940715015d",
+    "task": "#571",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:11157"
+    ],
+    "started": "2026-12-16T03:05:34.356223+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-16T03:21:34.077733+00:00",
+    "seconds": 959.727
+  },
+  {
+    "run_id": "20261216T032134-d394c37367f3",
+    "task": "#571",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:11344"
+    ],
+    "started": "2026-12-16T03:21:44.497360+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-16T03:27:29.151654+00:00",
+    "seconds": 344.66
+  },
+  {
+    "run_id": "20261216T032729-42036111a732",
+    "task": "#571",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:11401"
+    ],
+    "started": "2026-12-16T03:27:39.737810+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-16T03:32:45.815585+00:00",
+    "seconds": 306.084
+  },
+  {
+    "run_id": "20261216T033258-23198435f923",
+    "task": "#571",
+    "kind": "prove",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.ads:168"
+    ],
+    "started": "2026-12-16T03:33:08.632425+00:00",
+    "mode": "prove",
+    "status": "success",
+    "finished": "2026-12-16T03:34:26.841758+00:00",
+    "seconds": 78.215
+  },
+  {
+    "run_id": "20261216T033440-c92a5dbed85d",
+    "task": "#574",
+    "kind": "build",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-16T03:34:50.234672+00:00",
+    "mode": "build",
+    "status": "success",
+    "finished": "2026-12-16T03:35:03.815657+00:00",
+    "seconds": 13.581
+  },
+  {
+    "run_id": "20261216T033516-864e3dfe0e15",
+    "task": "#573",
+    "kind": "prove",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      6,
+      7
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-16T03:35:26.646456+00:00",
+    "mode": "full",
+    "status": "success",
+    "finished": "2026-12-16T13:51:42.002245+00:00",
+    "seconds": 36974.705
+  },
+  {
+    "run_id": "20261216T042340-9e950ad584b9",
+    "task": "#571",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.ApplicationAdmissionSourceChecks",
+      "Silver.ApplicationPackageDeclarationsSourceChecks",
+      "Silver.ApplicationPackageNativeWrapper",
+      "Silver.ProtectedPackedOuter",
+      "Silver.ScalarInitializerPackedNativeCalls",
+      "Silver.StaticTaskAccepted",
+      "Silver.StaticTaskInspectChecks"
+    ],
+    "started": "2026-12-16T04:23:50.994530+00:00",
+    "status": "success",
+    "input_fingerprint": "7e9bf54f14e8c00d84475bceea0617c0de5b64b474ff7156421c2a375b9514c1",
+    "finished": "2026-12-16T04:33:39.021007+00:00",
+    "seconds": 588.026
+  },
+  {
+    "run_id": "20261216T043630-89555076fb8c",
+    "task": "#573",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.StaticTaskGraphSource",
+      "Silver.StaticTaskProjection"
+    ],
+    "started": "2026-12-16T04:36:40.620900+00:00",
+    "status": "success",
+    "input_fingerprint": "ed0860d08a31186d2de727d36b0e47eede7091a8c2924ccddd5ba95f56a83f3d",
+    "finished": "2026-12-16T04:39:27.915703+00:00",
+    "seconds": 167.295
+  },
+  {
+    "run_id": "20261216T044141-7cf965b98129",
+    "task": "#574",
+    "kind": "lean",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "scope": [
+      "Silver.ApplicationAdmissionSourceChecks",
+      "Silver.ApplicationPackageDeclarationsSourceChecks",
+      "Silver.ApplicationPackageNativeWrapper",
+      "Silver.OutputSourceBridge",
+      "Silver.ProtectedPackedOuter",
+      "Silver.ScalarInitializerPackedNativeCalls",
+      "Silver.StaticTaskAccepted",
+      "Silver.StaticTaskDelivery",
+      "Silver.StaticTaskGraphSource",
+      "Silver.StaticTaskInspectChecks",
+      "Silver.StaticTaskProjection",
+      "Silver.StaticTaskQueueExamples"
+    ],
+    "started": "2026-12-16T04:41:51.663419+00:00",
+    "status": "success",
+    "input_fingerprint": "63961cdedad9a09d679bd566f0375a89582a16c44decb848461b65ec42217e57",
+    "finished": "2026-12-16T09:03:53.654671+00:00",
+    "seconds": 15721.687
+  },
+  {
+    "run_id": "20261216T063944-116da85921bf",
+    "task": "#574",
+    "kind": "build",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-16T06:39:59.903518+00:00",
+    "mode": "build",
+    "status": "success",
+    "finished": "2026-12-16T06:40:14.751702+00:00",
+    "seconds": 14.848
+  },
+  {
+    "run_id": "20261216T064015-beea39cad83b",
+    "task": "#574-affected",
+    "kind": "test",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "scope": [
+      "-k",
+      "test_lean_source.",
+      "-k",
+      "test_platforms.",
+      "-k",
+      "test_static_task_execution.",
+      "-k",
+      "test_samples.SupportedSampleTests.test_manifest_protected_samples",
+      "-k",
+      "test_static_task_audit.",
+      "-k",
+      "test_static_task_evidence.",
+      "-k",
+      "test_static_task_driver."
+    ],
+    "started": "2026-12-16T06:40:26.443346+00:00",
+    "mode": "test",
+    "status": "success",
+    "finished": "2026-12-16T06:54:33.041429+00:00",
+    "seconds": 846.598
+  },
+  {
+    "run_id": "20261216T090421-006d4b9e0992",
+    "task": "#574",
+    "kind": "lean",
+    "workers": 4,
+    "cpu_affinity": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "scope": [
+      "c",
+      "o",
+      "m",
+      "p",
+      "l",
+      "e",
+      "t",
+      "e"
+    ],
+    "started": "2026-12-16T09:04:32.340492+00:00",
+    "status": "success",
+    "input_fingerprint": "b10e1acc17da897a98ffb18973c2ad22c4f8cef8115e7fe2b5375e310aa03cd9",
+    "finished": "2026-12-16T09:09:43.123961+00:00",
+    "seconds": 310.784
+  }
+]

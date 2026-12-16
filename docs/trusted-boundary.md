@@ -462,8 +462,9 @@ real-time scheduling success.
 The [entry form](protected-entries.md) further relies on Ada barrier
 evaluation under exclusion, storage for one pending call, suspension
 without holding the object, service of an opened queued call before
-unlocking and return to its original caller. The service thread may
-differ from the caller. The producer must implement SPARK's flow rules
+unlocking and completion on behalf of the original caller. The thread
+that services the call can differ from that caller. The scheduler can
+delay the caller's resumption. The producer must implement SPARK's flow rules
 for blocking and distinct callers, including implicit and indirect paths.
 The compiler also restricts the source call graph and checks the paired
 ALI records. The producer's queue metadata operand is not a measurement

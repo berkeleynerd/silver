@@ -1,0 +1,204 @@
+{
+  "silver_catalogue": {
+    "Silver_Catalogue.Export_Constructs": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Catalogue.Export_Tokens": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 9,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 6,
+        "VC_INDEX_CHECK": 1,
+        "VC_PRECONDITION": 2
+      }
+    },
+    "Silver_Catalogue.Form_Tokens": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 6,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 4,
+        "VC_INDEX_CHECK": 2
+      }
+    },
+    "Silver_Catalogue.Bytes": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 2
+      }
+    },
+    "Silver_Catalogue.Export_Rules": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 10,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 6,
+        "VC_PRECONDITION": 4
+      }
+    },
+    "Silver_Catalogue.Export_Compositions": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Catalogue": {
+      "mode": "all",
+      "flow": 0,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Catalogue.Export": {
+      "mode": "all",
+      "flow": 0,
+      "proof": 0,
+      "proof_rules": {}
+    }
+  },
+  "silver_static_task_evidence": {
+    "Silver_Static_Task_Evidence.Graph_Row": {
+      "mode": "all",
+      "flow": 2,
+      "proof": 10,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 9,
+        "VC_PRECONDITION": 1
+      }
+    },
+    "Silver_Static_Task_Evidence.Read_Unit": {
+      "mode": "all",
+      "flow": 11,
+      "proof": 7,
+      "proof_rules": {
+        "VC_PRECONDITION": 6,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Static_Task_Evidence.Uses_Entry": {
+      "mode": "all",
+      "flow": 5,
+      "proof": 5,
+      "proof_rules": {
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_RANGE_CHECK": 1,
+        "VC_PRECONDITION": 3
+      }
+    },
+    "Silver_Static_Task_Evidence.Spelling": {
+      "mode": "all",
+      "flow": 2,
+      "proof": 6,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 4,
+        "VC_LENGTH_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Static_Task_Evidence.Entry_Match": {
+      "mode": "all",
+      "flow": 2,
+      "proof": 9,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 9
+      }
+    },
+    "Silver_Static_Task_Evidence.Bound_Inventory": {
+      "mode": "all",
+      "flow": 2,
+      "proof": 4,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 4
+      }
+    },
+    "Silver_Static_Task_Evidence.Bound_Worker": {
+      "mode": "all",
+      "flow": 2,
+      "proof": 1,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Static_Task_Evidence.Supported": {
+      "mode": "all",
+      "flow": 2,
+      "proof": 2,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1,
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Static_Task_Evidence": {
+      "mode": "all",
+      "flow": 0,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Evidence.Bounded": {
+      "mode": "all",
+      "flow": 2,
+      "proof": 1,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Static_Task_Evidence.Append": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 13,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 3,
+        "VC_INDEX_CHECK": 10
+      }
+    },
+    "Silver_Static_Task_Evidence.Assess": {
+      "mode": "all",
+      "flow": 7,
+      "proof": 18,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_RANGE_CHECK": 14,
+        "VC_LENGTH_CHECK": 2
+      }
+    },
+    "Silver_Static_Task_Evidence.Covered": {
+      "mode": "all",
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Evidence.Required": {
+      "mode": "all",
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Evidence.Header_Row": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 7,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 7
+      }
+    },
+    "Silver_Static_Task_Evidence.Matches": {
+      "mode": "all",
+      "flow": 2,
+      "proof": 1,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Static_Task_Evidence.Tail_Word": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    }
+  }
+}

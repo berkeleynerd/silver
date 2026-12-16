@@ -1,0 +1,41 @@
+{
+  "revision": "6318cbf5af2a55f43e4c69158c95f31846c9aa85",
+  "native_revision": "25de3694f3b41c39061e9434d4565e6326bbc835",
+  "native_proof": "20261216T033516-864e3dfe0e15",
+  "native_build": "20261216T033440-c92a5dbed85d",
+  "regression_build": "20261216T063944-116da85921bf",
+  "affected_tests": "20261216T064015-beea39cad83b",
+  "lean_focused": "20261216T044141-7cf965b98129",
+  "matching_tool_digests": 12,
+  "matching_build_digests": 2731,
+  "differing_build_inputs": {
+    ".silver/linux-x86_64/generated/silver_build.ads": {
+      "native": "3479b2c3393f99ad1a0bfc3e0398c65e43f0f84c1b8b3a666eb9ac65aadf1def",
+      "regression_build": "d39b4d4a2b0d9b436bdf7f1cca07588e2820d7ee21a82a1651a825293f5e5ebd",
+      "worktree_prefix_occurrences": 8
+    },
+    ".silver/linux-x86_64/generated/silver_image_config.ads": {
+      "native": "fc11dcebc416037964bb5de6591aee9a24c2a93dc6e658bf1220e0c9411e073e",
+      "regression_build": "e1ef5fba64c6c975d1ab656ce95767fdfc4a4ae23929c7e24507ce7503d0cd1e",
+      "worktree_prefix_occurrences": 1
+    },
+    ".tools/linux-x86_64/alire/settings/settings.toml": {
+      "native": "486ccd89c74075e1cb3866b3b753aa1b52519c47985f6f98d01867e4bdc7bd22",
+      "regression_build": "c3033efda6d25b771a180ba315c8989133bf75f32ab9b76be7f425e2d4d2448c",
+      "worktree_prefix_occurrences": 2,
+      "index.last_update": {
+        "native": 299210065,
+        "regression_build": 299211990
+      }
+    }
+  },
+  "lean_native_identical_inputs": 159,
+  "lean_tests_identical_inputs": 3144,
+  "regression_build_tests_identical_inputs": 168,
+  "projection_git_sha256": {
+    "proof/Silver/StaticTaskProjection.lean": "c913207653c160be87dcf89f7af2367b78e73364e877efeb086483eeab2cccca"
+  },
+  "lean_complete": "20261216T090421-006d4b9e0992",
+  "workspace_identical_inputs": 3030,
+  "tracked_files_matching": 3406
+}

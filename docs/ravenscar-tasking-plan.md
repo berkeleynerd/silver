@@ -52,7 +52,7 @@ Ada tasking, every profile-permitted construct or a new task scheduler/runtime.
 | 1 | [#416 — Library packages and application units](https://github.com/berkeleynerd/silver/issues/416) | A bounded static package specification/body and Main, ordered visibility, initialized library state and nonrecursive package subprograms. Establish the complete dependency/elaboration model, exact author-unit closure and unit/entity audit coverage. |
 | 2 | [#417 — Protected state and operations](https://github.com/berkeleynerd/silver/issues/417) | One library-level protected object with initialized private Integer/Boolean state and nonblocking procedures and functions. The environment task is the sole caller. Derive ownership, shared access, preserved state and allowed call effects, with priority-ceiling rules. |
 | 3 | [#418 — Static tasks and persistent loops](https://github.com/berkeleynerd/silver/issues/418) | A finite static set of library-level task objects/bodies, activated after elaboration, with restricted loops whose end is unreachable. Establish concurrent step/finite-prefix safety while retaining existing finite-program guarantees. |
-| 4 | [#419 — Protected entries and barriers](https://github.com/berkeleynerd/silver/issues/419) | A simple Boolean-barrier entry per selected object, with at most one distinct caller task, including indirect calls and Main. Cover waiting/runnable states, queue bounds and protected-action blocking/locking rules. |
+| 4 | [#419 — Protected entries and barriers](https://github.com/berkeleynerd/silver/issues/419) | One procedure and one entry on the singleton. A private Boolean guards the entry. One worker per operation, null Main and direct calls bound the queue to one. |
 | 5 | [#420 — Clock and absolute delay](https://github.com/berkeleynerd/silver/issues/420) | Selected real-time clock, Time/Time_Span arithmetic and `delay until` for periodic workers. Cover full-domain time arithmetic and horizon exhaustion with executable behavior and explicit environmental assumptions. |
 | Integration across 1–5 | [#421 — Ravenscar profile and complete assurance](https://github.com/berkeleynerd/silver/issues/421) | Establish the pinned profile/runtime recipe at the start, before protected/task code needs it; close the combined delivery with complete current-input native/Lean/source assurance, regression coverage and independent review. |
 | Immediately afterward | [#422 — Reassess Jorvik](https://github.com/berkeleynerd/silver/issues/422) | Use delivered Ravenscar experience and real examples to decide whether richer barriers, additional entries/waiters or relative delay justify the next increment. This selects an assessment, not automatic Jorvik implementation. |
@@ -148,46 +148,37 @@ completed all five and closed #418 on 2026-12-16.
 
 ## Protected entry delivery
 
-[#419](https://github.com/berkeleynerd/silver/issues/419) will let a consumer
-wait for a signal from a producer. Start with one protected singleton,
-one parameterless signalling procedure and one parameterless entry guarded
-by a private Boolean cell. Use two persistent workers and a null Main.
-Check the proposed form against the pinned SPARK rules and real reports.
-Keep the existing finite and procedure-only task forms intact.
+[#419](https://github.com/berkeleynerd/silver/issues/419) adds one
+parameterless procedure followed by one parameterless entry on the
+protected singleton. The barrier names a private Boolean component
+directly. Two persistent workers each call one operation, covering
+both in either worker order. Main is null. No wrapper, nested call
+or second acquisition can introduce another caller. The
+[entry rules](../language.md#protected-entry-barriers) preserve the finite
+and procedure-only forms.
 
-Derive the unique entry caller from every possible call path, including
-Main and indirect calls. Show where the grammar excludes those paths.
-Check closed and initially open barriers, service of a waiting caller
-before release, and a barrier that stays closed. Bound the queue and
-preserve the ceiling and blocking rules. No claim depends on fair scheduling
-or eventual delivery. Reuse the existing activation and protected-action
-arguments where their premises hold.
-
-Validate original units under the same profile for proof, build and bind.
-Check evidence from a real two-worker event and rejection controls for
-duplicate callers, illegal barriers, nested blocking and damaged reports.
-Assess Rosetta **Events** against its actual observable requirements.
-Run focused contracts and source proofs before one integrated Linux
-validation and independent review. Check existing task and finite cases
-as well as the new form. Entry queues alone confer no clock or delay support.
+The sole caller can have at most one call pending. Calling a closed entry
+suspends that caller outside the lock. If the procedure opens the barrier
+with a call queued, service uses the updated state before release. Each
+action must be safe over its full declared domains. The [prefix proof](assurance.md#static-tasks-and-persistent-loops)
+covers a barrier that stays closed forever. It assumes no fairness.
+The [Linux delivery record](evidence/protected-entries-570-20261216/delivery/README.md) covers the original units, both ALI phases,
+automatic discharge, rejection controls, tests and review.
 
 ## Concrete drivers and boundaries
 
-Use a small package-based bounded counter to establish the unit/state foundation,
-then a protected scalar mailbox shared by a fixed producer and consumer. The
-integrated driver adds a periodic release through the admitted clock/delay
-operations. It exercises initialization before activation, private shared state,
-an entry barrier and safe arithmetic; task bodies intentionally persist.
-Use bounded observation in the test harness without pretending that an externally
-stopped task completed normally.
+The [protected counter](../samples/protected_counter/) exercises a finite
+sequence of calls. The [mailbox](protected-entries.md) has a producer and
+a consumer. The harness observes the silent process for a bounded time
+and stops it externally. That observation cannot tell us whether the
+consumer has received a value.
 
-Rosetta **Events** is a candidate for the later faithful task assessment.
-**Active object** and other concurrency tasks are research inputs, not promised
-gains: they may need additional numeric operations, interfaces or observable
-behavior outside this fragment. Existing assessments disagree about the profile
-pragma boundary; resolve those exact entries when making support claims.
-Do not promote `tasking`, clock or delay identifiers merely because this plan
-exists. Add precise supported identifiers and re-render only at validated delivery.
+A periodic release requires the planned clock and absolute delay work in
+[#420](https://github.com/berkeleynerd/silver/issues/420).
+The [Rosetta reassessment](../rosetta/assessment-protected-entries-20261216.md)
+records why **Events** still needs a timed signal. The entry increment adds
+`protected-entry-barriers` and no complete Rosetta task. Broader tasking,
+clock and delay support remain outside this increment.
 
 At each increment, assess and deliver the relevant Rosetta samples its new forms
 unlock, as requested by the owner. For packages, assess module/interface and
@@ -269,12 +260,12 @@ instead. These examples complement the safety proof over all schedules.
 
 ## Feasibility and validation plan
 
-At the start of #421, confirm the pinned GNAT/SPARK runtime and configuration
-support on the selected Linux target using the smallest faithful package/task
-example. Inspect actual task/protected/clock obligations and report entities
-before designing their admission and proof rules. Existing GNAT/OS runtime
-components keep documented trusted-boundary status; new Silver-owned wrappers,
-if necessary, remain SPARK with complete required native verification.
+The initial #421 feasibility check covered the pinned runtime and
+configuration on Linux. Integrated assurance remains open. Inspect actual
+clock obligations and report entities before designing time admission
+and proof rules. Existing GNAT and OS runtime components retain their
+documented trusted status. Any new Silver-owned wrappers must be SPARK
+with complete native verification.
 
 Define bounded program-unit count, dependency depth, total source, initialized
 state, task stacks, queues and report capacity for the chosen forms. Preserve a

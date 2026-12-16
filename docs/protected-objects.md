@@ -2,7 +2,7 @@
 
 ## Status and scope
 
-The reviewed Linux x86-64 implementation supports one library-level protected
+The finite package form on Linux x86-64 supports one library-level protected
 object of an anonymous type. The environment task is its sole caller.
 #508 defined the admitted forms. #509 implemented declarations,
 initialization and profile selection.
@@ -60,8 +60,9 @@ only this object qualifies for its package body. This fragment has one selected
 package and one protected singleton. Named protected types, additional instances,
 objects local to Main, discriminants, entries, interrupt handlers, task units,
 aspects, object renamings and executable package elaboration statements are
-outside its grammar. This bounds object ownership and lock acquisition before
-the later task and entry increments. [Ada RM 9.4](../references/ada/2022/RM-9-4.html)
+outside this finite grammar. See [static tasks](static-tasks.md) and
+[protected entries](protected-entries.md) for the persistent alternatives.
+[Ada RM 9.4](../references/ada/2022/RM-9-4.html)
 
 Each private component declaration has a single identifier, a scalar mark, an
 optional Integer range constraint, an explicit `:=`, and an initial value.

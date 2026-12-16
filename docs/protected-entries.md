@@ -54,9 +54,9 @@ allows two workers on one procedure.
 
 A closed entry waits outside the lock. A queued worker cannot make
 another call until it returns, so at most one pending call is stored.
-There is no per-call argument data. One signalling worker remains
-available even if it always leaves the barrier closed. A runnable worker
-need never be selected. The safety claim covers every finite prefix,
+There is no per-call argument data. The other worker calls only the
+procedure. That procedure can leave the barrier closed on every call.
+A runnable worker need never be selected. The safety claim covers every finite prefix,
 including activation and arbitrarily long waiting. It supplies no
 fairness, eventual opening, throughput or deadline guarantee.
 
@@ -115,3 +115,21 @@ a supplied worker list. The [source proof](../proof/Silver/StaticTaskSourceSafet
 uses coverage of both actions to exclude two entry callers from an
 admitted program. Matching reports for a hypothetical two-caller list
 would establish agreement with that list alone.
+
+The combined [`ali_entry_caller` theorem](../proof/Silver/StaticTaskProjection.lean#L155)
+starts from the admitted source and a successful assessment of the
+files observed for that job, with lexical layouts of the final streams.
+Both ALI phase pairs agree. Main has no entry calls. The package records
+the queue, and exactly the worker that can reach the entry has the
+corresponding entry call. This holds in either worker order. The
+[producer controls](evidence/protected-entries-570-20261216/README.md#what-the-evidence-establishes)
+show why the queue operand alone cannot establish the bound.
+
+## Delivery checks
+
+[PR #576](https://github.com/berkeleynerd/silver/pull/576) implements
+[#419](https://github.com/berkeleynerd/silver/issues/419) at
+[`6318cbf5af`](https://github.com/berkeleynerd/silver/tree/6318cbf5af2a55f43e4c69158c95f31846c9aa85). The
+[Linux delivery record](evidence/protected-entries-570-20261216/delivery/README.md) links the exact inputs, proof and regression
+coverage, [implementation review](evidence/protected-entries-570-20261216/delivery/implementation-review.md) and
+the remaining environmental assumptions. The owner retains the merge decision.

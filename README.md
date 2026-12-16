@@ -51,7 +51,8 @@ A second package form runs [one or two persistent workers](docs/static-tasks.md)
 Each worker makes one protected call per loop. Their Main returns, but
 the partition stays active. Use `silver compile` to obtain the executable
 and run it under an external observer that can stop it.
-An entry can wait on a private Boolean flag, as in the two-worker mailbox.
+In the mailbox variant, one worker calls a procedure and the other calls
+an entry that waits on a private Boolean flag.
 [Mailbox](samples/static_task_mailbox/) ·
 [Entry rules](docs/protected-entries.md) ·
 [Bounded counter](samples/static_task_counter/) ·

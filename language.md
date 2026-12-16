@@ -1179,7 +1179,7 @@ sequential partition elaboration for proof and compilation. The object uses
 Ada's default ceiling. The counter, two-field mailbox and Singleton exercise
 this scope.
 [Admission, runtime assumptions and controls](docs/protected-objects.md) ·
-[Later increments](docs/ravenscar-tasking-plan.md#ordered-increments-and-completion-boundaries)
+[Tasking scope and plan](docs/ravenscar-tasking-plan.md#ordered-increments-and-completion-boundaries)
 
 #### Static tasks and persistent protected calls
 

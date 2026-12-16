@@ -18,7 +18,7 @@ has completed the previous step. The
 covers the single-worker, distinct-target and shared-target topologies.
 
 The [mailbox](../samples/static_task_mailbox/protected_example.adb)
-adds a second topology with one procedure and one protected entry.
+illustrates the entry variant with one procedure and one protected entry.
 See [entry admission and service](protected-entries.md) for this extension.
 
 ## Original units
@@ -77,7 +77,7 @@ end Main;
   have initialized invocation-local scalar objects. The private schema is
   checked over its full domains, including states other workers can produce.
 * A worker has one unlabelled, unconditional loop with exactly one direct
-  selected call and no arguments. All declared procedures must be used.
+  selected call and no arguments. All declared operations must be used.
   The call cannot be elided by a source guard. A procedure can itself decide
   to do nothing. No exit, return, exception handler, delay, I/O, explicit
   synchronization pragma or additional statement is available in a worker.
@@ -155,7 +155,8 @@ copy-back or external event. Other workers cannot observe an intermediate
 update. The [schedule relation](../proof/Silver/StaticTaskPrefix.lean) and
 [history proof](../proof/Silver/StaticTaskHistory.lean) cover every finite
 prefix, including arbitrarily long delays. They give neither fairness nor
-deadlines. Completion of a particular waiting call depends on scheduling.
+deadlines. Scheduling can delay any call. An entry caller can also wait
+indefinitely for its barrier to open.
 
 Each worker needs its own nontermination and ceiling proofs at its original
 declaration, even if both choose one operation. The pinned producer compares
