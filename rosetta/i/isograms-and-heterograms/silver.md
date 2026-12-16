@@ -2,7 +2,7 @@
 
 **Candidate: proofs plausibly discharge automatically.** Every check follows from declared subtypes, fixed capacities with explicit reject guards, and loops in procedures, but it needs a file-reading library operation, string ordering and careful guard placement in the sort and the counting loops.
 
-Position 1472 in the [progression](../../progression.md#stage-27), in stage 27.
+Position 1473 in the [progression](../../progression.md#stage-27), in stage 27.
 
 ## Failure paths to test
 

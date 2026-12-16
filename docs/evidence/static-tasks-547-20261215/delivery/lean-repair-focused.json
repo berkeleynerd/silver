@@ -1,0 +1,19 @@
+{
+  "run": "20261215T140646-b7cccf3d6eaa",
+  "revision": "337427a7f0e26aa8cf12694a4d8516839cdc107c",
+  "targets": [
+    "Silver.StaticTaskDelivery",
+    "Silver.OutputSourceBridge",
+    "Silver.ProcedureDirectUsesMeaning"
+  ],
+  "modules": 2704,
+  "declarations": 265912,
+  "inputs": 3133,
+  "inputs_digest": "acd7953e4e40d62814c9f051fcf87f641172056a5cfe12e0436d54a01c279eed",
+  "seconds": 11581.562,
+  "receipts": {
+    "lean-focused.log": "8cdd934b4992ae07a9d3b70ede99258f8d0055f4d065c38a4ef1e4f48efe5e66",
+    "events.jsonl": "60dda03f08d0f976c08b064aef96479f15b9ccf1273768e147839b8e32d365d7",
+    "lean-focused-evidence.json": "cdf4482bf490a52fc0a75d2c71382eda9c619da5a40c30608249b3115a8bad64"
+  }
+}

@@ -58,7 +58,7 @@ prefix. A rejected row cannot be hidden in an accepted history, and no safe
 callable prefix is assumed beyond the one already built before this loop. -/
 theorem completion_library {file : OriginalFile} {length reader cells base expression before info rows final}
     {specText : Silver.Source} {specInfo : Metadata} {specResult : SpecificationResult}
-    (specified : Specification.ExportSource reader specText specInfo specResult)
+    (specified : Specification.ActionSeeds reader specText specInfo specResult)
     (acceptedSpec : specResult.exports.position ≠ 0)
     (specValid : ValidText specText) (specTyped : specInfo.Typed)
     (valid : file.Valid) (size : ValidText file.prefixBytes)

@@ -181,7 +181,15 @@ private theorem unitRow_exact {name file tail}
   | nil => exact (fields rfl).elim
   | cons => simp only [unitRow, decide_true, matches_self nameFits, matches_self fileFits, Bool.and_self]
 
-theorem Inventory.header (written : Inventory unit main doc) (version : Compatible doc.release)
+/-- The unit and dependency rows are independent of the graph which
+follows them. Both the finite and the persistent reader use this layout. -/
+structure HeaderFields (main : Bool) (doc : Document) : Prop where
+  eight : doc.hash.length = 8
+  hex : ∀ c ∈ doc.hash, hexadecimal c = true
+  bodyFields : doc.bodyTail ≠ []
+  specFields : main = false → doc.specTail ≠ []
+
+theorem HeaderFields.header (written : HeaderFields main doc) (version : Compatible doc.release)
     (names : Capacities unit) (rest : List Line) :
     readHeader unit main (headerRows unit main doc ++ versionRow doc.release :: rest) =
       some (⟨true, !main, true, doc.hash, doc.release⟩, rest) := by
@@ -211,5 +219,12 @@ theorem Inventory.header (written : Inventory unit main doc) (version : Compatib
     simp only [headerRows, versionRow, supportedVersion, and_self, ↓reduceIte, List.cons_append, List.nil_append,
       readHeader, unitRow_exact mainNameFits mainFileFits body, dependency, decide_true,
       matches_self f2, eight, hex, matches_self n2, Bool.and_self, Bool.not_true]
+
+theorem Inventory.header (written : Inventory unit main doc) (version : Compatible doc.release)
+    (names : Capacities unit) (rest : List Line) :
+    readHeader unit main (headerRows unit main doc ++ versionRow doc.release :: rest) =
+      some (⟨true, !main, true, doc.hash, doc.release⟩, rest) :=
+  HeaderFields.header ⟨written.eight, written.hex, written.bodyFields, written.specFields⟩
+    version names rest
 
 end Silver.ScalarFunctions.Initializers.MainPhysical.Application.CurrentTools.Protected.Ali

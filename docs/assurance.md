@@ -273,6 +273,111 @@ the instance and ceiling evidence, while the declaring package carried the
 operation rows. [Integrated control results](https://github.com/berkeleynerd/silver/issues/511#issuecomment-7611196901) ·
 [Producer evidence](evidence/protected-call-reports-511-20261211/README.md)
 
+### Static tasks and persistent loops
+
+The [task package](static-tasks.md) has a different execution endpoint
+from the finite package. The latter retains its original analysis,
+termination and external-result theorems. The driver tries that analysis
+first. On failure, the [inventory](../proof/Silver/StaticTaskInventory.lean)
+uses the original package specification, body and Main. It follows the
+successful protected declaration and operation readers up to the two
+task suffixes, verifies the declaration and body order, and requires a
+[null Main](../proof/Silver/StaticTaskMain.lean). Its identity checks use
+offsets in the same packed pool.
+The [loop and target interpretation](../proof/Silver/StaticTaskNative.lean)
+uses the fixed keyword, punctuation and operation operands. The complete
+suffix traversal through the package footer matters. A helper that
+identifies one worker alone cannot establish acceptance.
+
+The [physical comparison](../proof/Silver/StaticTaskPhysical.lean)
+uses the same packed originals, source libraries and scratch storage for
+the preceding finite analysis and the task inspection. The protected body
+reader starts at the frame reached by the package header. This lets the
+comparison cover success and rejection even though the finite package
+reader expects a footer where a task declaration begins. The
+[inspection checks](../proof/Silver/StaticTaskInspectChecks.lean),
+[inspection program](../proof/Silver/StaticTaskInspectSource.lean) and
+[worker traversal](../proof/Silver/StaticTaskTraversal.lean) account for the
+complete task suffixes. A finite acceptance takes precedence.
+As for the protected package, the physical comparison takes the worker
+interpretation, contracts and backing storage as parameters. It gives
+a result for each such reading. A closed example instantiating the
+protected worker library and the separate question of trace uniqueness
+remain with [#542](https://github.com/berkeleynerd/silver/issues/542).
+
+The [source argument](../proof/Silver/StaticTaskSourceSafety.lean) gives
+each worker a resolved, parameterless action and gives every action the
+protected state invariant for all component values in its declared domain.
+No getter, wrapper, output prefix, copy-back destination or unprotected
+mutable state is in the worker form. This discharges the exclusion case
+of [#543 F3](ravenscar-tasking-plan.md#getter-observations-across-task-switches).
+Every call sees the state at that acquisition. Calls on the same action
+still have separate owners.
+
+[Prefix safety](../proof/Silver/StaticTaskPrefix.lean) covers activation,
+waiting, acquisition, execution, release and repetition. The
+[history](../proof/Silver/StaticTaskHistory.lean) retains each completed
+operation and the shared state across every finite schedule prefix.
+Each action terminates. There is no transition to a task end. Returning
+from Main leaves the partition active. Neither eventual scheduling nor
+a bound on waiting is needed for safety.
+
+The [obligation inventory](../proof/Silver/StaticTaskToolDomain.lean)
+counts each worker's activation, effects, call, acquisition, ceiling and
+nontermination obligations separately. These are semantic obligations.
+Only the ceiling and nontermination pair must appear as per-worker VC
+records. [Validity and bounded discharge](../proof/Silver/StaticTaskToolSafety.lean)
+apply to the initializer and action checks as well. The
+[pipeline](../proof/Silver/StaticTaskToolPipeline.lean) uses the actual
+Ravenscar job and derives finite proof completion under the
+[external contract](trusted-boundary.md#static-task-boundary). Its compiled
+execution result concerns arbitrary finite prefixes, including prefixes
+where a particular worker never ran.
+
+[Delivery](../proof/Silver/StaticTaskDelivery.lean) takes the observation
+issued for that job, generated work and proof step count. It compares the
+observed library identities and uses the report inputs of the selected
+worker route. The [inventory bounds](../proof/Silver/StaticTaskBoundSource.lean)
+and [expanded name bounds](../proof/Silver/StaticTaskWidths.lean) follow
+from the original declarations, operation table and calls. The
+[worker checks](../proof/Silver/StaticTaskPolicy.lean) require one ceiling
+and one nontermination record per declaration. The [claim checks](../proof/Silver/StaticTaskClaims.lean)
+count the two predicates separately for each of the seven possible owners.
+The [decoded dependency loop](../proof/Silver/StaticTaskDispatch.lean)
+selects each claim owner, checks freshness, checks that claim's references
+and records the claim. The [assumption scan](../proof/Silver/StaticTaskReferences.lean)
+checks the direct target, rejects duplicate tokens and compares the final
+predicate set for each target. A flow advisory affects only the corresponding
+action's Effects claim. Each worker still needs its own references to the
+action it calls. The [source comparison](../proof/Silver/StaticTaskPolicySource.lean)
+uses the task branches of the shared string policy and the task report
+unit, including the selectors for both advisory scans.
+
+For the producer layout, the [paired ALI byte loop](../proof/Silver/StaticTaskAliBytes.lean)
+reads matching final and first-phase files. The [section transitions](../proof/Silver/StaticTaskAliRows.lean)
+check the header and graph records. The [reader comparison](../proof/Silver/StaticTaskAliNative.lean)
+connects those transitions through the final marker to the instance,
+call and lock arrays. The [outer assessment](../proof/Silver/StaticTaskAliProgram.lean)
+checks the directory, file paths, package stem and agreement between the
+two units. This proof uses the [source reconstruction](../proof/Silver/StaticTaskGraphSource.lean)
+and the pinned producer's supported file layout. Malformed-file controls
+exercise the rejection paths separately.
+
+The [report projection](../proof/Silver/StaticTaskProjection.lean) starts
+with decoded records. Its successful driver trace reaches the request to
+publish. The [SPARK contracts](../src/silver_library_reports.ads) separately
+relate the executable report audit and its bounded string policy to the
+raw policy. The common audit checks JSON structure, source locations,
+coverage, messages, scalar checks and suppressed or unproved results.
+The Lean projection alone establishes neither acceptance of raw bytes
+nor success of publication I/O.
+
+[Producer observations](evidence/static-tasks-547-20261215/README.md) and
+[report capacity](evidence/static-tasks-547-20261215/capacity.md) distinguish
+source obligations, retained checks and permitted eliminations. The
+[bounded observer](../tests/test_static_task_execution.py) checks the
+original inputs and output streams and then explicitly stops the application.
+
 ## Small nonrecursive scalar functions
 
 The [function increment](scalar-functions.md) extends ordered Main declarations

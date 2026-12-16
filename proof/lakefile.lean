@@ -24,6 +24,14 @@ input_file profileBodySource where
   path := "../src/silver_profile.adb"
   text := false
 
+input_file staticTasksSpecSource where
+  path := "../src/silver_static_tasks.ads"
+  text := false
+
+input_file staticTasksBodySource where
+  path := "../src/silver_static_tasks.adb"
+  text := false
+
 input_file outputProfileSpecSource where
   path := "../src/silver_output_profile.ads"
   text := false
@@ -102,6 +110,16 @@ lean_lib ProfileBodySource where
   roots := #[]
   globs := #[.one `Silver.ProfileBodySource]
   needs := #[profileBodySource]
+
+lean_lib StaticTasksSpecSource where
+  roots := #[]
+  globs := #[.one `Silver.StaticTasksSpecSource]
+  needs := #[staticTasksSpecSource]
+
+lean_lib StaticTasksBodySource where
+  roots := #[]
+  globs := #[.one `Silver.StaticTasksBodySource]
+  needs := #[staticTasksBodySource]
 
 lean_lib OutputProfileSpecSource where
   roots := #[]
@@ -421,6 +439,51 @@ lean_lib ApplicationReportMetadataSource where
   roots := #[]
   globs := #[.one `Silver.ApplicationReportMetadataSource]
   needs := #[applicationReportMetadataSource]
+
+input_file taskEvidenceSpecSource where
+  path := "../src/silver_static_task_evidence.ads"
+  text := false
+
+lean_lib TaskEvidenceSpecSource where
+  roots := #[]
+  globs := #[.one `Silver.TaskEvidenceSpecSource]
+  needs := #[taskEvidenceSpecSource]
+
+input_file taskEvidenceBodySource where
+  path := "../src/silver_static_task_evidence.adb"
+  text := false
+
+lean_lib TaskEvidenceBodySource where
+  roots := #[]
+  globs := #[.one `Silver.TaskEvidenceBodySource]
+  needs := #[taskEvidenceBodySource]
+
+input_file taskReportsSpecSource where
+  path := "../src/silver_static_task_reports.ads"
+  text := false
+
+lean_lib TaskReportsSpecSource where
+  roots := #[]
+  globs := #[.one `Silver.TaskReportsSpecSource]
+  needs := #[taskReportsSpecSource]
+
+input_file taskReportsBodySource where
+  path := "../src/silver_static_task_reports.adb"
+  text := false
+
+lean_lib TaskReportsBodySource where
+  roots := #[]
+  globs := #[.one `Silver.TaskReportsBodySource]
+  needs := #[taskReportsBodySource]
+
+input_file applicationPolicyBodySource where
+  path := "../src/silver_library_reports.adb"
+  text := false
+
+lean_lib ApplicationPolicyBodySource where
+  roots := #[]
+  globs := #[.one `Silver.ApplicationPolicyBodySource]
+  needs := #[applicationPolicyBodySource]
 
 input_file assessmentBodySource where
   path := "../src/silver_protected_report_evidence.adb"

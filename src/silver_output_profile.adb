@@ -9710,8 +9710,8 @@ is
          while Next_Token <= Tokens (Form)'Last loop
             pragma Loop_Invariant (Scan.State.Position > 0 and then Valid_State (Text, Scan.State));
             pragma Loop_Invariant (Static =>
-              Scan_Suffix (Text, Form, 1, Initial_Scan)
-              = Scan_Suffix (Text, Form, Next_Token, Scan));
+              Scan_Suffix (Text, Form, Next_Token, Scan)
+              = Form_Result (Source, Form));
             pragma Loop_Variant (Increases => Next_Token);
             Scan := Scan_Step (Text, Form, Tokens (Form) (Next_Token), Scan);
             if Scan.State.Position = 0 then return Invalid_Scan; end if;
@@ -11698,4 +11698,106 @@ is
          end;
       end;
    end Imported_Package;
+
+   --  Main cannot enter an ordinary wrapper while a worker is running.
+   --  The only context item is the package whose task objects are activated.
+   function Task_Main
+     (Text : String; Start : Literal_Position; Unit_Name : Packages.Name_Span)
+      return Packages.Name_Span
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Start <= Text'Last + 1
+   is
+      First : constant Literal_Position := Skip_At (Text, Take_Token (Text, Start, With_Keyword));
+      Last : constant Literal_Position := Name_After (Text, First);
+      Name : Packages.Name_Span;
+      P : Literal_Position;
+   begin
+      if not Packages.Same_Name (Text, (First, Last), Unit_Name) then return Packages.No_Name; end if;
+      P := Take_Token (Text, Last, Semicolon);
+      Name.First := Skip_At (Text, Take_Token (Text, P, Procedure_Keyword));
+      Name.After := Take_Token (Text, Name.First, Main_Name);
+      P := Spark_Pragma_After (Text, Take_Token (Text, Name.After, Is_Keyword));
+      P := Take_Token (Text, Take_Token (Text, Take_Token (Text, P, Begin_Keyword),
+        Null_Keyword), Semicolon);
+      P := Take_Token (Text, Take_Token (Text, Take_Token (Text, P, End_Keyword),
+        Main_Name), Semicolon);
+      return (if Skip_At (Text, P) = Text'Last + 1 then Name else Packages.No_Name);
+   end Task_Main;
+
+   function Inspect_Tasks (Sources : Units.Bundle) return Task_Inventory is
+      Info : Packages.Metadata := Packages.Empty_Metadata;
+      Frame : Parser_State;
+      Declared, Workers : Silver_Static_Tasks.Topology;
+      Remaining : Concatenation_Count := Max_Concatenations;
+      Charged : Boolean;
+   begin
+      if not Units.Valid (Sources) or else not Allowed_Source (Sources.Pool (1 .. Sources.Used)) then
+         return No_Tasks;
+      end if;
+      for Unit in Units.Unit_Kind loop
+         Charge_Unit (Normalized (Units.Unit_Source (Sources, Unit)), Remaining, Charged);
+         if not Charged then return No_Tasks; end if;
+      end loop;
+      Info.Units := Sources.Units;
+      declare
+         Spec : constant String := Units.Prefix (Sources, Units.Package_Specification);
+         First : constant Literal_Position := Skip_At (Spec, Package_Word (Spec, 1, "package"));
+         Last : constant Literal_Position := Name_After (Spec, First);
+      begin
+         if not Package_Name_Allowed (Spec, (First, Last)) then return No_Tasks; end if;
+         Info.Name_First := First;
+         Info.Name_After := Last;
+         Frame := (Initial_State with delta
+           Position => Spark_Pragma_After (Spec, Take_Token (Spec, Last, Is_Keyword)),
+           Package_First => First, Package_After => Last);
+         if Frame.Position = 0 or else not Valid_State (Spec, Frame) then return No_Tasks; end if;
+         Protected_Spec_At (Spec, Frame, Info);
+         if Frame.Position = 0 then return No_Tasks; end if;
+         Declared := Silver_Static_Tasks.Declarations (Spec, Frame.Position, Info);
+         if Declared.Count = 0 then return No_Tasks; end if;
+      end;
+      declare
+         Impl : constant String := Units.Prefix (Sources, Units.Package_Body);
+         Start : constant Cursor := Sources.Units (Units.Package_Body).First;
+         Clauses : constant Names.Context_Result := Names.Read_Context (Impl, Start);
+         First : constant Literal_Position := Skip_At (Impl,
+           Package_Word (Impl, Package_Word (Impl, Clauses.After, "package"), "body"));
+         Last : constant Literal_Position := Name_After (Impl, First);
+      begin
+         if not Valid_State (Impl, Frame) or else Clauses.After /= Start
+           or else not Packages.Same_Name (Impl, (First, Last), (Info.Name_First, Info.Name_After))
+         then
+            return No_Tasks;
+         end if;
+         Info.IO_Loaded := Clauses.IO_With or Clauses.Arguments_With;
+         Info.Body_Name_First := First;
+         Info.Body_Name_After := Last;
+         Frame.Context_First := Start;
+         Frame.Position := Spark_Pragma_After (Impl, Take_Token (Impl, Last, Is_Keyword));
+         if Frame.Position = 0 or else not Valid_State (Impl, Frame) then return No_Tasks; end if;
+         Protected_Body_At (Impl, Frame, Info);
+         if Frame.Position = 0 then return No_Tasks; end if;
+         Workers := Silver_Static_Tasks.Completions (Impl, Frame.Position, Info, Declared);
+         if Workers.Count = 0 then return No_Tasks; end if;
+      end;
+      --  Every admitted operation has a source caller. No unused, ordinary
+      --  or getter routines can smuggle an extra effect into this inventory.
+      for I in 1 .. Info.Protected_Routine_Count loop
+         if (for all J in 1 .. Workers.Count => Workers.Items (J).Target /= I) then
+            return No_Tasks;
+         end if;
+      end loop;
+      declare
+         Text : constant String := Sources.Pool (1 .. Sources.Used);
+      begin
+         if not Packages.Complete_Metadata (Text, Info) then return No_Tasks; end if;
+         Info.Main_Name := Task_Main (Text, Sources.Units (Units.Main_Body).First,
+           (Info.Name_First, Info.Name_After));
+         if Info.Units /= Sources.Units or else not Packages.Has_Main_Declaration (Text, Info)
+           or else not Packages.Complete_Metadata (Text, Info)
+         then return No_Tasks; end if;
+      end;
+      return (Workers, Info);
+   end Inspect_Tasks;
 end Silver_Output_Profile;

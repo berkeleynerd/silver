@@ -17,6 +17,7 @@ from scripts.platforms import native_layout
 
 ROOT = Path(__file__).resolve().parents[1]
 EMBEDDED = ("silver_application_units.ads", "silver_application_units.adb",
+            "silver_static_tasks.ads", "silver_static_tasks.adb",
             "silver_package_bindings.ads", "silver_package_bindings.adb",
             "silver_profile.ads", "silver_profile.adb", "silver_output_profile.ads",
             "silver_output_profile.adb", "silver_output_lexical.ads", "silver_output_lexical.adb",
@@ -33,6 +34,7 @@ EMBEDDED = ("silver_application_units.ads", "silver_application_units.adb",
             "silver_image_model_templates.ads", "silver_image_model_templates.adb")
 CERTIFICATE_MODULES = (
     "ApplicationUnitsSpecCertificate", "ApplicationUnitsBodyCertificate",
+    "StaticTasksSpecCertificate", "StaticTasksBodyCertificate",
     "PackageBindingsSpecCertificate", "PackageBindingsBodyCertificate",
     "ProfileSpecCertificate", "ProfileBodyCertificate",
     "OutputSpecCertificate", "OutputBodyCertificate",
@@ -55,6 +57,11 @@ EXTRA_SOURCE_BINDINGS = {
     "DriverSource": ("driver", "silver.adb"),
     "AssessmentSource": ("assessment", "silver_protected_report_evidence.ads"),
     "ApplicationReportMetadataSource": ("applicationReportMetadata", "silver_application_report_metadata.ads"),
+    "TaskEvidenceSpecSource": ("taskEvidenceSpec", "silver_static_task_evidence.ads"),
+    "TaskEvidenceBodySource": ("taskEvidenceBody", "silver_static_task_evidence.adb"),
+    "TaskReportsSpecSource": ("taskReportsSpec", "silver_static_task_reports.ads"),
+    "TaskReportsBodySource": ("taskReportsBody", "silver_static_task_reports.adb"),
+    "ApplicationPolicyBodySource": ("applicationPolicyBody", "silver_library_reports.adb"),
     "AssessmentBodySource": ("assessmentBody", "silver_protected_report_evidence.adb"),
     "ApplicationReportMetadataBodySource": ("applicationReportMetadataBody", "silver_application_report_metadata.adb"),
     "ImageFilesSpecSource": ("imageFilesSpec", "silver_image_files.ads"),

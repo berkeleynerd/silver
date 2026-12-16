@@ -1,0 +1,21 @@
+{
+  "run": "20261215T061731-80b77d1d0331",
+  "build": "20261215T061654-1378bd68ecc1",
+  "revision": "a17fcdb8bf6fecd03f3e8cb507ff793e99955f2f",
+  "cases": {
+    "null": {
+      "main.adb": "33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba",
+      "protected_example.adb": "83531a578e9e4c9cd4e8e42c5e49865a4ee85b7f88c0e28a075db3c725796697",
+      "protected_example.ads": "5c141fc66668b483e83cb6ec962a604a6ab5c48e887d534c05032add29051a62"
+    },
+    "advisory": {
+      "main.adb": "33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba",
+      "protected_example.adb": "d4c54b993388118a5e9f835b5ffcf6926b10462ce6c8779a0f2a31cd671f6c37",
+      "protected_example.ads": "5c141fc66668b483e83cb6ec962a604a6ab5c48e887d534c05032add29051a62"
+    }
+  },
+  "binaries": {
+    ".silver/linux-x86_64/compiler/bin/silver": "d054e9bdafb81c4456b0f57eb696b527597cd7429392e35d1ded13d3eee37bef",
+    ".silver/linux-x86_64/compiler/bin/silver_image_adapter": "cdb635b0ddbb244cb3baad8d999cac611b143c615a88b267c78ee6f9de2fdd8c"
+  }
+}

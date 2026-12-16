@@ -35,7 +35,7 @@ select one declaration sequence that initializes every fitting private store
 and every legal formal vector, including operations never called by Main. -/
 theorem local_invocation {file : OriginalFile} {length reader cells base globals info locals}
     {specText : Source} {specInfo : Metadata} {specResult : SpecificationResult}
-    (specified : Specification.ExportSource reader specText specInfo specResult)
+    (specified : Specification.ActionSeeds reader specText specInfo specResult)
     (acceptedSpec : specResult.exports.position ≠ 0)
     (specValid : ValidText specText) (specTyped : specInfo.Typed)
     (valid : file.Valid) (size : ValidText file.prefixBytes)

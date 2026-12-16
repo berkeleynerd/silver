@@ -10,6 +10,8 @@ independently reviewed PR. The [roadmap](../roadmap.md#near-term-feature-queue)
 assigns every parent criterion. Preserve the [getter requirement](ravenscar-tasking-plan.md#getter-observations-across-task-switches)
 and the existing finite-program guarantees. The owner retains the feature
 merge decision. This selects no later tasking increment or Oracle change.
+The owner requested hourly progress updates and readiness estimates for
+[PR #553](https://github.com/berkeleynerd/silver/pull/553) during delivery.
 
 ## 2026-12-15 — Merge the protected-object delivery
 

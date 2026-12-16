@@ -114,27 +114,31 @@ operations for #417 can be exercised by ordinary sequential callers.
 [#418](https://github.com/berkeleynerd/silver/issues/418) starts from
 the [Linux feasibility evidence](evidence/ravenscar-feasibility-421-20261122/README.md)
 and the [protected operation proof](protected-objects.md#delivery-assurance-and-validation).
-The first experiment uses one or two named library tasks, each repeating
-a direct protected procedure call, and a Main with a null statement.
-Resolve task declaration placement, permitted local state, calls per
-iteration, name and report bounds, and the required stack and runtime
-assumptions from the language rules and actual producer observations.
-No task form is admitted by this plan.
+The [bounded task design](static-tasks.md) fixes the declaration order,
+name rules, calls, diagnostics, ownership and Main form in [PR #553](https://github.com/berkeleynerd/silver/pull/553).
+The [Linux producer record](evidence/static-tasks-547-20261215/README.md)
+covers distinct and shared targets and the
+[resource calculation](evidence/static-tasks-547-20261215/capacity.md)
+bounds the chosen forms. See the [assurance argument](assurance.md#static-tasks-and-persistent-loops)
+and [runtime boundary](trusted-boundary.md#static-task-boundary) for the
+scope of the resulting claims.
 
-Check complete sequential elaboration before activation. Account for a
-worker running while another is still activating, for waiting at a busy
-object, and for the partition remaining active after Main returns.
-Prove safety at every reachable finite prefix without assuming a fair
-schedule. Establish [per-acquisition observations or exclusion](#getter-observations-across-task-switches)
-from the accepted program. Retain the existing finite results for
-task-free units. Check the actual owners and locations of nontermination,
-ceiling, flow and arithmetic checks, including those outside Main.
+The [prefix proof](../proof/Silver/StaticTaskPrefix.lean) starts activation
+after sequential elaboration. It permits a worker to run while another
+is still activating, to wait at a busy object and to continue after Main
+returns. Safety applies to every finite prefix without assuming a fair
+schedule. The [exclusion of getters and wrappers](#getter-observations-across-task-switches)
+follows from the admitted program. Task-free units retain their finite
+results. The [report policy](../proof/Silver/StaticTaskPolicy.lean) checks
+the owner and location of each worker's ceiling and nontermination pair,
+including when the two workers call the same action.
 
-At integration, test successful and rejected topologies, preservation
-of private state, unreachable task ends and the evidence policy. Observe
-a persistent executable under a time bound and record how it was
-stopped. Reconcile the [five work items](../roadmap.md#near-term-feature-queue)
-with all parent criteria before closing #418.
+The [Linux execution checks](evidence/static-tasks-547-20261215/delivery/README.md#regression-and-sample-execution)
+exercise admitted and rejected topologies and incomplete evidence.
+The observer checks each persistent executable for one second, sends
+SIGTERM to its process group and reaps it. The [delivery record](static-tasks.md#delivery-checks)
+maps the [five work items](../roadmap.md#near-term-feature-queue) to the
+parent. Keep #418 open until integration on main.
 
 ## Concrete drivers and boundaries
 
@@ -190,11 +194,10 @@ configuration outside author source is a concrete implementation route, not
 permission to add assumptions or suppress required checks.
 
 SPARK's [tasking rules](../references/spark/16.1/docs/lrm/source/tasks-and-synchronization.rst)
-require an unreachable task-body end for both profiles. The current finite
-effect-list/completed-result model must therefore be extended to persistent
-executions, including reachable blocked states. Keep the existing completion
-claims for the existing finite programs. Verification must finish automatically;
-that does not imply that a service task must terminate. Safety, bounded queue
+require an unreachable task-body end for both profiles. The #418
+[persistent execution model](../proof/Silver/StaticTaskHistory.lean) includes
+reachable waiting states and keeps finite-program completion separate.
+Verification must finish automatically even when a service task runs indefinitely. Safety, bounded queue
 storage, locking requirements, scheduler fairness and deadline satisfaction are
 different properties. State precisely which are established and which runtime or
 environmental assumptions apply; Bronze/Silver discharge alone is not a hard
@@ -215,13 +218,15 @@ weaken input domains or add author proof annotations to discharge this case.
 
 ### Getter observations across task switches
 
-Before [#418](https://github.com/berkeleynerd/silver/issues/418) admits
-concurrent calls, extend the [ordinary procedure output prefix](protected-objects.md#response-to-review-543)
+The [#418 package](static-tasks.md) excludes getters and ordinary
+procedure wrappers. The finite package still excludes workers. The
+[rejection controls](../tests/test_static_task_inventory.py) exercise this
+boundary. If a future fragment admits both, extend the
+[ordinary procedure output prefix](protected-objects.md#response-to-review-543)
 argument to all permitted schedules. Each getter must read the protected
 state at its own acquisition. A task resuming the wrapper or copying back
-its outputs must preserve intervening changes to shared state. Where the
-rules exclude an intervening writer, prove that exclusion before applying
-the sequential result. Keep ordinary output visibility and alias checks.
+its outputs must preserve intervening changes to shared state. Keep
+ordinary output visibility and alias checks.
 
 Use a deterministic schedule in the regression. Start a cell at zero.
 One wrapper initializes two `out` formals with separate calls to the same

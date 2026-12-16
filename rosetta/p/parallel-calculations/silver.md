@@ -1,6 +1,6 @@
 # Parallel calculations
 
-**Unlikely to prove automatically: tasking, overflow, index, division, initialization.** The task calls for parallel factorization across processors followed by a search of the results. This requires workers, synchronization and multicore execution beyond the protected scalar singleton.
+**Unlikely to prove automatically: tasking, overflow, index, division, initialization.** The task requires parallel factorization across processors followed by a search of the results. The fixed worker form serializes all action bodies under one lock and supplies no result collection by Main.
 
 ## Approach
 
@@ -24,4 +24,4 @@ Integers, integer division, ranged subtypes, Boolean objects, arrays, records, f
 
 Initially assessed on 2026-10-15 against page revision 414379 of the [task](https://rosettacode.org/wiki/Parallel_calculations) by claude-opus-5-5 at high effort; current confidence medium. The inclusion policy is in `rosetta/coverage.json`.
 
-Revised on 2026-12-13 by Codex through targeted source review; see the [review record](../../assessment-protected-objects-20261211.md#tasking-review).
+Revised on 2026-12-15 by Codex through targeted source review; see the [review record](../../assessment-static-tasks-20261215.md#review-of-the-remaining-tasking-candidates).

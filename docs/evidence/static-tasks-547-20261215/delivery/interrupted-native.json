@@ -1,0 +1,36 @@
+{
+  "run": "20261215T141013-450e5cb25ec9",
+  "revision": "337427a7f0e26aa8cf12694a4d8516839cdc107c",
+  "host": "linux-x86_64",
+  "status": "interrupted",
+  "last_event": {
+    "event": "phase-start",
+    "phase": "native-tool",
+    "utc": "2026-12-15T14:10:37.149194+00:00"
+  },
+  "terminal_event": false,
+  "complete_provenance": false,
+  "available_unit_reports": 84,
+  "missing_unit": "silver_output_profile.spark",
+  "saved_output_profile_sessions": 297,
+  "saved_goals_marked_proved": 33415,
+  "read_form_goals": 128,
+  "sha256": {
+    "events.jsonl": "f1dc31749e43d006582a84877a3155dabd28fc7969cab2bdc9d57fb0ea05679b",
+    "repair-full.log": "a112a18ebb6ee866956e0eb08bb9c55d6280166c855bd832f0c3f9fdb33c2298",
+    "proof-inputs.json": "df98073d76c6a0e0f42cac25f4eb820bc100633e872638760841d5165cd7640d",
+    "runs-released-2226.json": "0929c3740ff2c1ad6d2e3c7d2b989c1d254c6f18b38752e6adaa4fe4715c48d8",
+    "read_form/why3shapes": "6b2cb5015efe23f397b6dc60019fe102ab6d05dffd65b11819e2859a2b6dc3de",
+    "read_form/why3session.xml": "3fea4a658808fe843be8c4a47f323403908c1797b4099ca378590a4a21a101a6"
+  },
+  "next_run": "20261215T222819-6d18d1416112",
+  "identical_prepared_inputs": 2732,
+  "identical_tools": 12,
+  "gnatprove_command_change": {
+    "-j": [
+      4,
+      8
+    ]
+  },
+  "next_run_reused_sessions_and_policy_cache": true
+}

@@ -3,6 +3,7 @@ with Silver_Function_Bindings;
 with Silver_Procedure_Bindings;
 with Silver_Package_Bindings;
 with Silver_Names;
+with Silver_Static_Tasks;
 
 --  Source-derived report identities. These are views of admitted original
 --  declarations, never identities inferred from the producer's report.
@@ -42,6 +43,7 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
       Protected_Routine_Count : Packages.Routine_Count_Type := 0;
       Protected_State_Count : Packages.State_Count_Type := 0;
       Main_Acquires_Protected : Boolean := False;
+      Workers : Silver_Static_Tasks.Topology := Silver_Static_Tasks.Empty;
       Main_Direct_Callees : Packages.Routine_Set := Packages.Empty_Routine_Set;
       --  The caller supplies the independent retained locking closure for this
       --  proof invocation. It can be empty after ordinary-call elimination.
@@ -75,6 +77,7 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
       Protected_Routine_Count => Info.Protected_Routine_Count,
       Protected_State_Count => Info.Protected_State_Count,
       Main_Acquires_Protected => Info.Main_Acquires_Protected,
+      Workers => Silver_Static_Tasks.Empty,
       Main_Direct_Callees => Info.Main_Direct_Callees,
       Ceiling => (if Scope = Main_Report and then Info.Protected_Object /= Packages.No_Name then
                     Unresolved else Not_Required),

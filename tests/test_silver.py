@@ -40,10 +40,10 @@ def linux_stack(mib: int):
         resource.setrlimit(resource.RLIMIT_STACK, original)
 
 
-def invoke(*args: str | Path, cwd: Path = ROOT) -> subprocess.CompletedProcess[str]:
+def invoke(*args: str | Path, cwd: Path = ROOT, timeout: int = 120) -> subprocess.CompletedProcess[str]:
     return subprocess.run([str(SILVER), *(str(arg) for arg in args)], cwd=cwd,
                           text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                          timeout=120)
+                          timeout=timeout)
 
 
 class SilverIntegrationTests(unittest.TestCase):
@@ -144,8 +144,20 @@ class SilverIntegrationTests(unittest.TestCase):
         self.assertFalse(packages["additional_application_dependencies"])
         self.assertFalse(packages["package_arrays"])
         self.assertTrue(packages["package_io"])
+        tasks = constructs["static_protected_task_loops"]["conditions"]
+        self.assertEqual(packages["persistent_task_form"], "static_protected_task_loops")
+        self.assertEqual(tasks["protected_object_count"], 1)
+        self.assertEqual(tasks["worker_counts"], [1, 2])
+        self.assertEqual(tasks["operation_counts"], [1, 2])
+        self.assertEqual(tasks["operation_formal_count"], 0)
+        self.assertEqual(tasks["worker_name_exclusions"], ["Integer", "Boolean", "True", "False"])
+        self.assertEqual(tasks["package_context"], [])
+        self.assertTrue(tasks["shared_operation_target"])
+        self.assertTrue(tasks["each_operation_has_worker"])
+        self.assertFalse(tasks["normal_partition_termination"])
         compositions = {item["name"]: item for item in catalogue["compositions"]}
-        self.assertEqual(set(compositions), {"null", "static_statements", "argument_statements"})
+        self.assertEqual(set(compositions),
+                         {"null", "static_statements", "argument_statements", "static_protected_tasks"})
         self.assertEqual(compositions["null"]["statements"], ["null_statement"])
         self.assertEqual(compositions["null"]["context"], [])
         self.assertEqual(compositions["static_statements"]["statements"], ["statement_sequence"])
@@ -154,6 +166,13 @@ class SilverIntegrationTests(unittest.TestCase):
                          "every invalid-input execution rejects without any output call")
         self.assertEqual(compositions["argument_statements"]["declarative_items"],
                          ["spark_mode_on", "argument_initialization"])
+        persistent = compositions["static_protected_tasks"]
+        self.assertTrue(persistent["context_is_exact_package_set"])
+        self.assertEqual(persistent["context"], ["bounded_library_packages"])
+        self.assertEqual(persistent["declarative_items"], ["spark_mode_on"])
+        self.assertEqual(persistent["statements"], ["null_statement"])
+        self.assertEqual(persistent["package_form"], "static_protected_task_loops")
+        self.assertEqual(persistent["library_units"], compositions["static_statements"]["library_units"])
         for identifier in ("runtime_context", "argument_context"):
             context = constructs[identifier]["conditions"]
             for field in ("use_clause", "use_requires_preceding_with", "grouped_packages",
@@ -211,7 +230,12 @@ class SilverIntegrationTests(unittest.TestCase):
             if name == "null":
                 continue
             self.assertEqual(composition["context_is_exact_package_set"],
-                             name == "argument_statements")
+                             name in {"argument_statements", "static_protected_tasks"})
+            if name == "static_protected_tasks":
+                # Its only declarative item is the required pragma.
+                self.assertNotIn("declaration_list", composition)
+                self.assertNotIn("optional_context", composition)
+                continue
             if name == "static_statements":
                 self.assertEqual(composition["optional_context"], ["argument_context"])
             declarations = composition["declaration_list"]
@@ -367,6 +391,12 @@ class SilverIntegrationTests(unittest.TestCase):
                          ["<context_clauses>", "procedure", "main", "is", "pragma", "spark_mode", "(", "on", ")", ";",
                           "<argument_declaration>", "<declarations>", "begin", "<statements>",
                           "end", "main", ";"])
+        self.assertEqual(catalogue[tasks["worker_declaration_tokens"]], ["task", "<task_name>", ";"])
+        self.assertEqual(catalogue[tasks["worker_body_tokens"]],
+                         ["task", "body", "<same_task_name>", "is", "begin", "loop", "<protected_object_name>",
+                          ".", "<operation_name>", ";", "end", "loop", ";", "end", "<same_task_name>", ";"])
+        self.assertEqual(catalogue[persistent["tokens"]],
+                         ["with", "<package_name>", ";", *catalogue["null_tokens"]])
         self.assertEqual(constructs["scalar_function"]["ada_kind"],
                          "subprogram_body_or_expression_function_declaration")
         function = constructs["scalar_function"]["conditions"]

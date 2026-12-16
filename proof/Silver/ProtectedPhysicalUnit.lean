@@ -35,13 +35,17 @@ private theorem completions_equal (actual model : BodyFrame.CompletionReader) (t
     · rename_i advances
       exact ih (advance _ _ prior (Nat.lt_of_not_ge advances))
 
-private theorem protected_equal {file : OriginalFile} (workers : PhysicalWorkers) {length reader cells}
+/-- The protected pass needs the completion domain only after the private
+frame is installed. A direct caller can establish this at entry without
+reading either enclosing package footer. All rejected results are retained. -/
+theorem protected_equal {file : OriginalFile} (workers : PhysicalWorkers) {length reader cells}
     (storage : PackageCompletion.ObjectStorage) (base : OrdinaryCalls)
     (size : ValidText file.prefixBytes) {globals info}
     (compare : ∀ globals info, PackageCompletion.Prefix file globals info →
       PackageCompletion.completion workers file length reader cells storage base file.prefixBytes globals info =
         PackageReaders.completion file length reader cells base file.prefixBytes globals info)
-    (prior : Outer file globals info) :
+    (reached : ∀ saved state, BodyFrame.Entry file.prefixBytes globals info saved state →
+      PackageCompletion.Prefix file state saved) :
     BodyFrame.readBodyWith
         (PackageCompletion.completion workers file length reader cells storage base)
         file.prefixBytes globals info =
@@ -53,7 +57,7 @@ private theorem protected_equal {file : OriginalFile} (workers : PhysicalWorkers
     cases state with
     | none => rfl
     | some state =>
-      have domain := inner size prior (BodyFrame.enter_iff.mp entered)
+      have domain := reached saved state (BodyFrame.enter_iff.mp entered)
       dsimp only
       rw [completions_equal _ _ _ _ compare
         (fun _ _ before moved => PackageCompletion.advance base size before moved) _ domain]
@@ -532,7 +536,8 @@ theorem equal_of_completions (workers : PhysicalWorkers) (imports : Imports) (re
     refine ⟨protected_step_equal a c header.locals ?_, ?_⟩
     · rw [textAt]
       exact protected_equal (file := file) workers backing imports.ordinary
-        (specification_prefix_valid sources valid .packageBody) compare prior
+        (specification_prefix_valid sources valid .packageBody) compare
+        (fun _ _ entry => inner (specification_prefix_valid sources valid .packageBody) prior entry)
     · intro runningNext
       let next := Packages.ProtectedObjects.PackageUnit.protectedStep c header.locals
       have ready : next.locals .source "text" = file.prefixBytes ∧

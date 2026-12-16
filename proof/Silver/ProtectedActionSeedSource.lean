@@ -15,7 +15,7 @@ open ApplicationPackageFrameLayout ProtectedObjects
 private globals retain their own identities and declared ranges. -/
 theorem source_rows {reader : BooleanElaboration.Native.Reader} {specText : Source}
     {specInfo : PackageBindings.Metadata} {result : SpecificationResult}
-    (specified : Specification.ExportSource reader specText specInfo result)
+    (specified : Specification.ActionSeeds reader specText specInfo result)
     (accepted : result.exports.position ≠ 0)
     {calls : ApplicationPackageRoutineFrame.Calls}
     (body : calls.bodyEnvironment = ScalarExpression.bodyEnvironment)
@@ -58,7 +58,7 @@ private theorem source_inputs {info : PackageBindings.Metadata} {item : PackageB
 
 theorem source {reader : BooleanElaboration.Native.Reader} {specText : Source}
     {specInfo : PackageBindings.Metadata} {result : SpecificationResult}
-    (specified : Specification.ExportSource reader specText specInfo result)
+    (specified : Specification.ActionSeeds reader specText specInfo result)
     (accepted : result.exports.position ≠ 0)
     {calls : ApplicationPackageRoutineFrame.Calls}
     (body : calls.bodyEnvironment = ScalarExpression.bodyEnvironment)
@@ -93,7 +93,7 @@ theorem source {reader : BooleanElaboration.Native.Reader} {specText : Source}
 
 theorem local_state {reader : BooleanElaboration.Native.Reader} {specText : Source}
     {specInfo : PackageBindings.Metadata} {result : SpecificationResult}
-    (specified : Specification.ExportSource reader specText specInfo result)
+    (specified : Specification.ActionSeeds reader specText specInfo result)
     (accepted : result.exports.position ≠ 0)
     {calls : ApplicationPackageRoutineFrame.Calls}
     (body : calls.bodyEnvironment = ScalarExpression.bodyEnvironment)
@@ -121,7 +121,7 @@ theorem local_state {reader : BooleanElaboration.Native.Reader} {specText : Sour
 declarations succeeds for every fitting private frame and actual input list. -/
 theorem source_execution {reader : BooleanElaboration.Native.Reader} {specText : Source}
     {specInfo : PackageBindings.Metadata} {result : SpecificationResult}
-    (specified : Specification.ExportSource reader specText specInfo result)
+    (specified : Specification.ActionSeeds reader specText specInfo result)
     (specValid : ValidText specText) (specTyped : specInfo.Typed)
     {info : PackageBindings.Metadata} (entered : ParserState) {routine : Nat}
     (valid : info.stateSchema.Valid) (bindings : ∀ item ∈ routineInputs info (info.routineAt routine), item.Valid)
@@ -155,7 +155,7 @@ Callable semantics remains the explicit earlier-prefix contract. -/
 theorem invocation (cells : ArrayBindings.InitializerCells.Storage)
     {reader : BooleanElaboration.Native.Reader} {specText : Source}
     {specInfo : PackageBindings.Metadata} {result : SpecificationResult}
-    (specified : Specification.ExportSource reader specText specInfo result)
+    (specified : Specification.ActionSeeds reader specText specInfo result)
     (acceptedSpec : result.exports.position ≠ 0) (specValid : ValidText specText) (specTyped : specInfo.Typed)
     {file : OriginalFile} {globals : ParserState} {h : PackageHeader} {catalog : Visibility.Catalog}
     (valid : file.Valid) (length : file.prefixBytes.length ≤ maxSourceLength)

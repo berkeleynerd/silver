@@ -47,6 +47,13 @@ captures getter results in scalar assignments.
 [Linux counter lesson](docs/tutorial.md#try-a-protected-counter-on-linux) ·
 [Delivery record](docs/protected-objects.md#delivery-assurance-and-validation)
 
+A second package form runs [one or two persistent workers](docs/static-tasks.md).
+Each worker makes one protected call per loop. Their Main returns, but
+the partition stays active. Use `silver compile` to obtain the executable
+and run it under an external observer that can stop it.
+[Bounded counter](samples/static_task_counter/) ·
+[Checkpoint synchronization](samples/rosetta_checkpoint_synchronization/)
+
 Migration restored local evidence, caches and toolchains into the ignored
 `.silver/` and `.tools/` directories used by development. After verified recovery,
 the temporary non-dot `silver/` and `tools/` archive directories were removed

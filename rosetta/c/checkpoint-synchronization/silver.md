@@ -1,25 +1,22 @@
 # Checkpoint synchronization
 
-**Unlikely to prove automatically: tasking, overflow.** Real workers must synchronize repeatedly without losing a notification or counting a fast worker twice. The protected-object grammar excludes worker tasks and waiting entries.
+**Candidate: proofs likely to discharge automatically.** The second arrival closes the round inside the same exclusive action as its work step, and an early worker can only poll until then. The task permits a fixed pair of workers, with progress conditional on continued acquisitions by both. [Sample](../../../samples/rosetta_checkpoint_synchronization/main.adb) · [Source transition review](../../assessment-static-tasks-20261215.md#what-a-round-does)
+
+Position 96 in the [progression](../../progression.md#stage-1), in stage 1.
 
 ## Approach
 
-Use a fixed team of persistent workers and a protected checkpoint with separate arrival and departure entries under Jorvik. Each worker alternates the two calls. The last arrival opens departures and closes arrivals until the last departure resets the checkpoint. About 90 lines.
+Two single tasks repeatedly call their own protected step procedures. A worker with its ready bit set polls without changing state. Otherwise it flips its part bit and either marks its own arrival or consumes the peer's pending arrival to close the round. About 63 lines.
 
 ## Proof obligations to watch
 
-- **tasking**: Ravenscar permits one protected entry per object and one distinct caller per entry, while this checkpoint uses two entries shared by all workers.
-- **overflow**: Guard the count against the fixed team size on arrival and against zero on departure.
-- **tasking**: Each worker must arrive exactly once per round, and no worker may start another round until the whole team has arrived.
+- **tasking**: Exclusive protected actions preserve the one-arrival-per-round relation under every ordering of acquisitions, including repeated polling by an early worker.
+- **tasking**: Each original task declaration needs a separate ceiling and nontermination witness for its unconditional protected call loop.
 
 ## Language surface recorded by this assessment
 
-Tasking, packages, integers, ranged subtypes, Boolean objects, characters, arrays, for loops, while loops and procedures.
+Bounded scalar library packages and original application units, library-level protected scalar objects, scalar Boolean objects and expressions and static tasks with persistent protected calls.
 
-## External effects
+Initially assessed on 2026-10-15 against page revision 412050 of the [task](https://rosettacode.org/wiki/Checkpoint_synchronization) by claude-opus-5-5 at high effort; current confidence high. The inclusion policy is in `rosetta/coverage.json`.
 
-- **console output** (allowed): Main reports the observed phase of the checkpoint.
-
-Initially assessed on 2026-10-15 against page revision 412050 of the [task](https://rosettacode.org/wiki/Checkpoint_synchronization) by claude-opus-5-5 at high effort; current confidence medium. The inclusion policy is in `rosetta/coverage.json`.
-
-Revised on 2026-12-13 by Codex through targeted source review; see the [review record](../../assessment-protected-objects-20261211.md#tasking-review).
+Revised on 2026-12-15 by Codex through targeted source review; see the [review record](../../assessment-static-tasks-20261215.md#source-review--2026-12-15).
