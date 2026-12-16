@@ -70,3 +70,21 @@ on excluding every such path at admission. Extending this rule to wrappers
 would require a new caller analysis. See the
 [assurance account](assurance.md#static-tasks-and-persistent-loops)
 and [runtime assumptions](trusted-boundary.md#static-task-boundary).
+
+## Review and tests
+
+The [admission and queue review](evidence/protected-entries-570-20261216/admission-review.md)
+covers `16370a91bf`. It found no blocking discrepancy in that scope.
+[Finding #578](https://github.com/berkeleynerd/silver/issues/578) called
+for direct coverage of the earlier finite analysis. The
+[finite controls](../tests/test_static_task_inventory.py) now exercise
+a direct call from Main and an indirect call through a package wrapper.
+Each accepts an ordinary procedure and rejects an entry declaration,
+an entry completion, or both. The new cases passed on Linux.
+
+The initial catalogue comparison found that the command still printed
+the earlier task rules. After the entry fields were added, the word
+inventory check also required `entry` and `when`. Both corrections
+passed the original comparison and word checks. The
+[Rosetta reassessment](../rosetta/assessment-protected-entries-20261216.md)
+keeps the broader tasking cases out of scope.
