@@ -10352,6 +10352,50 @@ is
       end if;
    end Append_Package_Formal;
 
+   --  Procedure-shaped rows describe the action body. The two original
+   --  keyword positions distinguish a blocking entry from a procedure.
+   function Procedure_Or_Entry (Text : String; Position : Literal_Position)
+      return Literal_Position
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Position <= Text'Last + 1,
+       Post => Procedure_Or_Entry'Result <= Text'Last + 1
+   is
+      Next : constant Literal_Position := Take_Token (Text, Position, Procedure_Keyword);
+   begin
+      return (if Next = 0 then Package_Word (Text, Position, "entry") else Next);
+   end Procedure_Or_Entry;
+
+   function Entry_At (Text : String; Position : Literal_Position) return Boolean is
+     (Position <= Text'Last + 1 and then Package_Word (Text, Position, "entry") /= 0)
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+
+   function Barrier_Name (Text : String; Position : Literal_Position)
+      return Packages.Name_Span
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length,
+       Post => Barrier_Name'Result.After <= Text'Last + 1
+   is
+      First : constant Literal_Position :=
+        (if Position > Text'Last + 1 then 0
+         else Skip_At (Text, Package_Word (Text, Position, "when")));
+   begin
+      return (First, Name_After (Text, First));
+   end Barrier_Name;
+
+   --  The outer reader consumes the final "is" or semicolon. A missing
+   --  guard leaves a zero cursor, so a later token cannot restart the scan.
+   function After_Barrier
+     (Text : String; Position : Literal_Position; Item : Packages.Routine; Completing : Boolean)
+      return Literal_Position is
+     (if Completing and then Entry_At (Text, Item.Body_First)
+      then Barrier_Name (Text, Position).After else Position)
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+         and then Position <= Text'Last + 1,
+       Post => After_Barrier'Result <= Text'Last + 1;
+
    --  One unified completion index covers both function and procedure bodies.
    --  Each body formal retains the original specification formal's identity.
    procedure Package_Signature_At
@@ -10374,7 +10418,7 @@ is
    is
       Original : constant Literal_Position := Skip_At (Text, Outer.Position);
       Function_End : constant Literal_Position := Take_Token (Text, Outer.Position, Function_Keyword);
-      Procedure_End : constant Literal_Position := Take_Token (Text, Outer.Position, Procedure_Keyword);
+      Procedure_End : constant Literal_Position := Procedure_Or_Entry (Text, Outer.Position);
       Name_First : constant Literal_Position := Skip_At
         (Text, (if Function_End /= 0 then Function_End else Procedure_End));
       Name_After : constant Literal_Position := Silver_Output_Profile.Name_After (Text, Name_First);
@@ -10533,7 +10577,8 @@ is
          Header.Position := Mark.After;
       end if;
       Header.Position := Take_Token
-        (Text, Header.Position, (if Completing then Is_Keyword else Semicolon));
+        (Text, After_Barrier (Text, Header.Position, Item, Completing),
+         (if Completing then Is_Keyword else Semicolon));
       if Header.Position <= Outer.Position or else not Valid_State (Text, Header) then
          Header := Invalid_State; return;
       end if;
@@ -11571,6 +11616,15 @@ is
       end loop;
    end Charge_Unit;
 
+   --  Check both introducers. In particular, a mismatched completion
+   --  cannot turn an entry into an ordinary call through the finite path.
+   function Entry_Free (Text : String; Info : Packages.Metadata) return Boolean is
+     (for all I in 1 .. Info.Routine_Count =>
+        not Entry_At (Text, Info.Routines (I).Spec_First)
+        and then not Entry_At (Text, Info.Routines (I).Body_First))
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+
    function Analyze_Application (Sources : Units.Bundle) return Analysis_Result
      with Global => null,
        Post => (if Analyze_Application'Result.Accepted then
@@ -11610,6 +11664,7 @@ is
         or else not Packages.Complete_Metadata (Sources.Pool (1 .. Sources.Used), Result.Package_Info)
         or else not Functions.Valid_Metadata (Sources.Pool (1 .. Sources.Used), Result.Main_Functions)
         or else not Procedures.Valid_Metadata (Sources.Pool (1 .. Sources.Used), Result.Main_Procedures)
+        or else not Entry_Free (Sources.Pool (1 .. Sources.Used), Result.Package_Info)
       then return Invalid_Analysis; end if;
       return Result;
    end Analyze_Application;
@@ -11725,6 +11780,30 @@ is
       return (if Skip_At (Text, P) = Text'Last + 1 then Name else Packages.No_Name);
    end Task_Main;
 
+   --  The task grammar has exactly one direct call per worker, no
+   --  wrappers and a null Main. Covering two actions with at most two
+   --  workers leaves exactly one possible caller of the second action.
+   function Valid_Task_Entries (Text : String; Info : Packages.Metadata)
+      return Boolean
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+   is
+      Cell : Packages.State_Id;
+   begin
+      if Entry_Free (Text, Info) then return True; end if;
+      if Info.Routine_Count /= 2 or else Info.Protected_Routine_Count /= 2
+        or else Entry_At (Text, Info.Routines (1).Spec_First)
+        or else Entry_At (Text, Info.Routines (1).Body_First)
+        or else not Entry_At (Text, Info.Routines (2).Spec_First)
+        or else not Entry_At (Text, Info.Routines (2).Body_First)
+      then return False; end if;
+      --  Resolve in the original private declarations, before action locals.
+      Cell := Packages.Lookup_State (Text, Info,
+        Barrier_Name (Text, Info.Routines (2).Body_Name.After));
+      return Cell in 1 .. Info.Protected_State_Count
+        and then Info.States (Cell).Kind = Functions.Boolean_Kind;
+   end Valid_Task_Entries;
+
    function Inspect_Tasks (Sources : Units.Bundle) return Task_Inventory is
       Info : Packages.Metadata := Packages.Empty_Metadata;
       Frame : Parser_State;
@@ -11796,6 +11875,7 @@ is
            (Info.Name_First, Info.Name_After));
          if Info.Units /= Sources.Units or else not Packages.Has_Main_Declaration (Text, Info)
            or else not Packages.Complete_Metadata (Text, Info)
+           or else not Valid_Task_Entries (Text, Info)
          then return No_Tasks; end if;
       end;
       return (Workers, Info);
