@@ -117,9 +117,9 @@ def Expr.render : Expr → List Char
 local infixr:67 " +ᵢ " => Expr.cat Gap.space
 local infixr:66 " +ₙ " => Expr.cat Gap.line
 
-/-- Ada 2022 D.13 specifies the same policies and restrictions with
-this expansion of the Ravenscar profile. The explicit partition queue
-bound selects GNAT's completion loop for a single protected entry. -/
+/-- This configuration preserves the Ada 2022 D.13 Ravenscar requirements.
+The explicit partition limit retains the one-caller check. Without GNAT's
+No_Entry_Queue shortcut, GNAT 16.1 selects the general entry wait loop. -/
 def adc : Expr :=
   .raw (driver_chars% "pragma Profile (Jorvik);") +ᵢ .get .lf +ₙ
   .raw (driver_chars% "pragma Restrictions (Max_Entry_Queue_Length => 1);") +ᵢ .get .lf +ₙ
