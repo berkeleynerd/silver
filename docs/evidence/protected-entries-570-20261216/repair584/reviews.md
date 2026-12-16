@@ -87,6 +87,7 @@ checkpoint. Native tool durations are recorded separately in the receipts.
 | Test dependency inventory | GPT‑6.2 Sol Extra High | Reconciled 1,104 methods and 626 supplemental inputs, then checked Rosetta consumers. | 4 min |
 | Lead integration | Live settings unavailable | Reproduced the selection, changed the driver and its correspondence, verified controls and reconciled the test scope. | shared session |
 
-The next independent review concerns the assembled repair and validation
-at its final inputs. The two original reviews and the implementation
-review did not cover that complete target.
+The [independent closing review](closing-review.md) covers the assembled
+repair and the validation inputs at [`48cf406cc9`](https://github.com/berkeleynerd/silver/tree/48cf406cc95a682da96736171ec77c7608c27d23).
+It accepted the delivery on the qualified Linux x86-64 runtime.
+The [cache review](cache-review.md) records its own scope and timing.

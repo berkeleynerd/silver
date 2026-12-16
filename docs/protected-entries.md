@@ -149,6 +149,8 @@ also cover the separate environment wait after Main.
 The [current Linux evidence](evidence/protected-entries-570-20261216/repair584/README.md)
 covers the configuration change, linked wait path, controls and validation
 for [PR #576](https://github.com/berkeleynerd/silver/pull/576).
+The [independent closing review](evidence/protected-entries-570-20261216/repair584/closing-review.md)
+accepted the repaired implementation and its validation on Linux x86-64.
 
 The first implementation of [#419](https://github.com/berkeleynerd/silver/issues/419) was
 [`6318cbf5af`](https://github.com/berkeleynerd/silver/tree/6318cbf5af2a55f43e4c69158c95f31846c9aa85). The

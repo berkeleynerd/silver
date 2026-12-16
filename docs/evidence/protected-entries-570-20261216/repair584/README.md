@@ -1,6 +1,6 @@
 # Entry completion after an early wake
 
-[Finding #584](https://github.com/berkeleynerd/silver/issues/584) ·
+[Closing review](closing-review.md) · [Finding #584](https://github.com/berkeleynerd/silver/issues/584) ·
 [Language](../../../../language.md#protected-entry-barriers) ·
 [Runtime assumptions](../../../trusted-boundary.md#static-task-boundary) ·
 [Original delivery](../delivery/README.md)
@@ -275,5 +275,7 @@ in the shared inputs and in the generated workspace. All 3,144 final
 shared inputs match the affected test inventory. The other 46
 workspace files, including generated certificates and source lines,
 match the test and checked-in bytes. The comparison verified 3,406 tracked files against the
-applicable receipts. Subsequent changes are confined to documentation
-and evidence.
+applicable receipts. The [independent closing review](closing-review.md)
+covered [`48cf406cc9`](https://github.com/berkeleynerd/silver/tree/48cf406cc95a682da96736171ec77c7608c27d23), including the input
+comparison and the 1,059 retained and 45 fresh method results. The
+closing record changes only documentation and evidence.
