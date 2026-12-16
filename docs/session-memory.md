@@ -1,5 +1,17 @@
 # Session memory
 
+## 2026-12-16 — Implement protected entries and Boolean barriers
+
+After [PR #553](https://github.com/berkeleynerd/silver/pull/553) merged, the
+owner accepted [#419](https://github.com/berkeleynerd/silver/issues/419)
+and directed **“Agreed. Proceed. Drive through to merge readiness.”**
+Deliver the [five increments](../roadmap.md#near-term-feature-queue)
+through a validated, independently reviewed PR. Cover the entire
+[entry and barrier scope](ravenscar-tasking-plan.md#protected-entry-delivery),
+including indefinite waiting, and preserve the existing language guarantees.
+The owner retains the feature merge decision. The clock, integrated profile
+and any Oracle amendment remain outside this authorization.
+
 ## 2026-12-16 — Merge static tasks and persistent loops
 
 After [Linux qualification](evidence/static-tasks-547-20261215/delivery/qualification-review.md)

@@ -39,6 +39,26 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
+**Selected on 2026-12-16 — protected entries and Boolean barriers
+[#419](https://github.com/berkeleynerd/silver/issues/419).** The
+[owner selected](docs/session-memory.md#2026-12-16--implement-protected-entries-and-boolean-barriers)
+event-driven synchronization after #417 and #418 merged. The
+[entry plan](docs/ravenscar-tasking-plan.md#protected-entry-delivery)
+uses a persistent producer and consumer to exercise a single bounded queue.
+
+| Order | Required result | Issue |
+| --- | --- | --- |
+| 1 | Specify the barrier and service rules, measure producer evidence and bound runtime storage | [#570](https://github.com/berkeleynerd/silver/issues/570) |
+| 2 | Recognize original entry declarations and bodies and derive every possible caller | [#571](https://github.com/berkeleynerd/silver/issues/571) |
+| 3 | Prove safety and queue bounds for every execution prefix, including indefinite waits | [#572](https://github.com/berkeleynerd/silver/issues/572) |
+| 4 | Establish automatic discharge and source correspondence for entry, action and task reports | [#573](https://github.com/berkeleynerd/silver/issues/573) |
+| 5 | Validate the integrated example, controls, Rosetta assessment and full delivery with independent review | [#574](https://github.com/berkeleynerd/silver/issues/574) |
+
+Confirm the admitted source forms, barrier evaluation points, storage and
+producer record shapes before relying on them. Keep #419 open through
+integration on main. The owner decides the feature merge. Clock support
+(#420) remains the provisional successor.
+
 **Merged on 2026-12-16 — static tasks and persistent loops
 [#418](https://github.com/berkeleynerd/silver/issues/418).** The
 [owner authorized](docs/session-memory.md#2026-12-15--implement-static-tasks-and-persistent-loops)
@@ -262,7 +282,7 @@ its [bounded plan](docs/ravenscar-tasking-plan.md) records scope, dependencies,
 assurance questions and completion criteria. The package increment is complete
 as recorded below. The completed #444 and #445 batches preceded #417. The
 near-term queue records the merged #417 and #418 increments.
-#419 and #420 remain planned. #421 began with feasibility and
+The owner selected #419 next. #420 remains planned. #421 began with feasibility and
 remains open for integrated assurance.
 
 **Complete on Linux, 2026-11-30 (PR #424):** the
