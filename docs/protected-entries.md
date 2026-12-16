@@ -125,6 +125,12 @@ corresponding entry call. This holds in either worker order. The
 [producer controls](evidence/protected-entries-570-20261216/README.md#what-the-evidence-establishes)
 show why the queue operand alone cannot establish the bound.
 
+The [closing review](evidence/protected-entries-570-20261216/delivery/closing-review.md)
+identified [#583](https://github.com/berkeleynerd/silver/issues/583) in the run summary at `4897922e31`.
+The export split the complete Lean scope into individual letters.
+The corrected inventory preserves the scope and agrees with all 85
+managed journals. This change leaves the proof inputs and results intact.
+
 ## Delivery checks
 
 [PR #576](https://github.com/berkeleynerd/silver/pull/576) implements

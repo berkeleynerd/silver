@@ -1754,16 +1754,7 @@
       4,
       5
     ],
-    "scope": [
-      "c",
-      "o",
-      "m",
-      "p",
-      "l",
-      "e",
-      "t",
-      "e"
-    ],
+    "scope": "complete",
     "started": "2026-12-16T09:04:32.340492+00:00",
     "status": "success",
     "input_fingerprint": "b10e1acc17da897a98ffb18973c2ad22c4f8cef8115e7fe2b5375e310aa03cd9",

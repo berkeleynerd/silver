@@ -11,6 +11,13 @@ opens it while a caller waits, the queued action uses the updated state
 before release. Its logical caller need not execute the body or resume
 immediately. No fairness, eventual opening or delivery time is guaranteed.
 
+The [independent closing review](closing-review.md) covers the
+[evidence commit](https://github.com/berkeleynerd/silver/tree/4897922e31cf20fa892dd0304c182844611daf7a) and the corrected run inventory.
+[Finding #583](https://github.com/berkeleynerd/silver/issues/583) concerned how the summary exported
+the scope of the complete Lean run. The corrected [inventory](runs.json)
+preserves `complete` as one value. All 85 scopes match the journals
+after normalizing paths. The original verification receipts are unchanged.
+
 ## Coverage of #419
 
 | Issue | Delivery and evidence |
@@ -144,3 +151,8 @@ checked the ALI proof.
 | `entry_delivery_review` | gpt-6.3-astra / Max | 347 | 11,195 | 4.53 | Reviewed the implementation and final caller proof. No blocker found. |
 | `entry_docs_inventory` | gpt-6.2-sol / Extra High | 147 | 6,148 | 0.37 | Found stale descriptions of the finite and persistent examples. |
 | `entry_regression_close` | gpt-6.3-astra / Extra High | 332 | 11,838 | 1.87 | Verified every final test, the same installation at both pins and the tutorial fixtures. |
+| `entry_closing` | gpt-6.3-astra / Max | 503 | 3,325* | 1.38* | Checked the closing evidence, found #583 and verified the corrected scope. |
+
+\* The closing reviewer recorded 503 seconds of work. The token and
+price estimates for that row cover only the portion archived through
+13:54:53 UTC. The [review](closing-review.md) ended at 14:01:31 UTC.
