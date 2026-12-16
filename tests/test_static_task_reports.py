@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import unittest
 
+from tests import entry_fixtures
 from scripts.platforms import alire_command, native_layout, tool_environment
 
 
@@ -144,6 +145,25 @@ end Probe;
                              capture_output=True, text=True, timeout=30)
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertEqual(run.stdout.strip(), str(accepted).upper(), run.stderr)
+
+    def test_entry_claims_and_action_sites(self):
+        case = entry_fixtures.RECORDS["mailbox2"]
+        units = tuple(entry_fixtures.blob(case["inputs"][name]).decode("ascii")
+                      for name in (SPEC, BODY, "main.adb"))
+        raw = entry_fixtures.blob(case["reports"][PACKAGE.lower() + "~1.spark"])
+        self.audit(raw.decode("ascii"), True, units=units)
+        data = json.loads(raw)
+        names = {v["name"].split(".")[-1]: int(k) for k, v in data["entities"].items()}
+        record, = (r for r in data["proof"] if r["rule"] == "VC_RANGE_CHECK")
+        self.assertEqual(record["entity"], names["Take"])
+        record["entity"] = names["Signal"]
+        self.audit(data, False, units=units)
+        for predicate in (AORTE, EFFECTS):
+            data = json.loads(raw)
+            claim, = (r for r in data["assumptions"]
+                      if r["claim"] == {"arg": names["Take"], "predicate": predicate})
+            data["assumptions"].remove(claim)
+            self.audit(data, False, units=units)
 
     def test_original_inventory_and_claim_shapes(self):
         for case in ROWS:

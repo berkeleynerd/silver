@@ -14,6 +14,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from scripts.check_evidence import audit_reports, static_task_inventory
+from tests.entry_fixtures import original
 from tests.test_silver import HOST, ROOT, invoke
 
 
@@ -77,6 +78,28 @@ class StaticTaskExecutionTests(unittest.TestCase):
         for case, workers in (("single-production-io", 1), ("shared-production-io", 2)):
             with self.subTest(case=case):
                 self.check_application(CASES / case / "src", workers)
+
+    def test_entry_workers_and_barriers(self) -> None:
+        # Exercise a closed queue, an initially open barrier, a reversed
+        # declaration order with a Why keyword, and genuine flow advisories.
+        for case in ("never-opens", "initially-open", "keyword2", "null", "overwrite2"):
+            with self.subTest(case=case), TemporaryDirectory() as directory:
+                root = Path(directory)
+                original(case, root)
+                self.check_application(root, 2)
+
+    def test_entry_rejections_do_not_start_verification(self) -> None:
+        for case in ("two-callers", "no-call", "bad-barrier"):
+            with self.subTest(case=case), TemporaryDirectory() as directory:
+                units = original(case, Path(directory))
+                before = set(HOST.artifacts.glob("program-*"))
+                originals = tuple(path.read_bytes() for path in units)
+                for command in ("check", "compile"):
+                    result = invoke(command, units[0])
+                    self.assertEqual(result.returncode, 2, result.stdout)
+                    self.assertNotIn("Executable:", result.stdout)
+                    self.assertEqual(set(HOST.artifacts.glob("program-*")), before)
+                    self.assertEqual(tuple(path.read_bytes() for path in units), originals)
 
     def test_long_logical_package_uses_physical_alias(self) -> None:
         package = "Task_Package_" + "X" * 60

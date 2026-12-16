@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from scripts.check_evidence import EvidenceError, audit_reports, task_work_order_json
+from tests import entry_fixtures
 from tests.test_protected_reports import CASES as FINITE_CASES, blob
 
 
@@ -78,6 +79,53 @@ class StaticTaskAuditTests(unittest.TestCase):
         run["results"] = [row for row in run["results"]
                           if row["locations"][0]["physicalLocation"]["artifactLocation"]["uri"]
                           in runtime_sources]
+
+    def test_indexed_entry_reports(self):
+        for case in ("event", "initially-open", "never-opens", "keyword2", "null", "overwrite2",
+                     "mailbox2", "no-call", "two-callers"):
+            with self.subTest(case=case):
+                sources = entry_fixtures.original(case, self.root)
+                reports = self.root / case
+                entry_fixtures.reports(case, reports)
+                if case in ("no-call", "two-callers"):
+                    with self.assertRaises(EvidenceError):
+                        audit_reports(reports, RUNTIME | {"main", STEM}, IMPORTS, static_task_sources=sources)
+                else:
+                    stats = audit_reports(reports, RUNTIME | {"main", STEM}, IMPORTS, static_task_sources=sources)
+                    self.assertEqual(stats["units"], 6)
+
+    def test_entry_range_coverage_and_ali_identity(self):
+        sources = entry_fixtures.original("mailbox2", self.root)
+        entry_fixtures.reports("mailbox2", self.reports)
+
+        def audit():
+            audit_reports(self.reports, RUNTIME | {"main", STEM}, IMPORTS, static_task_sources=sources)
+
+        audit()
+        application = self.reports / (STEM + "~1.spark")
+        original = application.read_bytes()
+        data = json.loads(original)
+        check, = (r for r in data["proof"] if r["rule"] == RANGE)
+        self.assertEqual(data["entities"][f" {check['entity']}"]["name"], PACKAGE + ".Gate.Take")
+        data["proof"].remove(check)
+        application.write_text(json.dumps(data))
+        with self.assertRaises(EvidenceError):
+            audit()
+        application.write_bytes(original)
+        order = self.reports / (STEM + "__gateT__take.gnat-json")
+        retained = order.read_bytes()
+        order.unlink()
+        with self.assertRaises(EvidenceError):
+            audit()
+        order.write_bytes(retained)
+        # Even a matching pair of ALIs can belong to another entry.
+        stale = self.root / "stale"
+        entry_fixtures.reports("keyword2", stale)
+        for phase in (Path("."), Path("phase1")):
+            for name in ("main~1.ali", STEM + "~1.ali"):
+                (self.reports / phase / name).write_bytes((stale / phase / name).read_bytes())
+        with self.assertRaises(EvidenceError):
+            audit()
 
     def write(self, name, value):
         (self.reports / name).write_text(json.dumps(value))
