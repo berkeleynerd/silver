@@ -1196,7 +1196,8 @@ def why_work_order(report_dir: Path, symbol: str) -> dict | None:
 def why_definition(tree: dict, theory_name: str) -> list:
     theories = [theory for theory in tree["theory_declarations"]
                 if why_tag(theory, "W_THEORY_DECLARATION", 5) and isinstance(theory[4], str)
-                and theory[4].lower() == theory_name.lower() and isinstance(theory[3], list)]
+                and theory[4].isascii() and theory[4].lower() == theory_name.lower()
+                and isinstance(theory[3], list)]
     require(len(theories) == 1, "static tasks: missing or duplicate original Why theory")
     definitions = [decl for decl in theories[0][3] if why_tag(decl, "W_FUNCTION_DECL", 10)
                    and why_identifier(decl[3]) == ("def", None)]
@@ -1256,8 +1257,8 @@ def static_task_work(report_dir: Path, inventory: dict) -> dict[str, Counter]:
         short = target.rsplit(".", 1)[1]
         if short in WHY_KEYWORDS:
             short += "__"
-        require(isinstance(name, str) and name.lower() == short
-                and module.lower() == symbols[target].lower() + "___program_fun",
+        require(isinstance(name, str) and name.isascii() and name.lower() == short
+                and module.isascii() and module.lower() == symbols[target].lower() + "___program_fun",
                 "static tasks: Why worker acquisition disagrees with original source")
         expected[owner] = Counter({(TASK_NONTERMINATION, spec, *point): 1, (TASK_CEILING, spec, *point): 1})
     for owner in (*inventory["actions"], inventory["singleton"]):
@@ -1311,7 +1312,7 @@ def audit_static_task_report(unit: str, report: dict, summary: tuple[int, int], 
     owners = {}
     for key, entity in entities.items():
         require(re.fullmatch(r" ?[1-9][0-9]*", key) and isinstance(entity, dict)
-                and isinstance(entity.get("name"), str),
+                and isinstance(entity.get("name"), str) and entity["name"].isascii(),
                 f"{unit}: invalid static task entity")
         spelling = entity["name"]
         name = spelling.lower()

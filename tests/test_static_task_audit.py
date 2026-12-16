@@ -94,6 +94,35 @@ class StaticTaskAuditTests(unittest.TestCase):
                     stats = audit_reports(reports, RUNTIME | {"main", STEM}, IMPORTS, static_task_sources=sources)
                     self.assertEqual(stats["units"], 6)
 
+    def test_entry_selected_identifiers_must_be_ascii(self):
+        sources = entry_fixtures.original("mailbox2", self.root)
+        entry_fixtures.reports("mailbox2", self.reports)
+        self.assertEqual(sources, self.sources)
+        self.assertEqual(self.audit()["units"], 6)
+        # U+212A has the same lowercase mapping as ASCII k in Python.
+        owner = "Protected_Example.Gate.Take"
+        consumer = STEM + "__consumerTK.gnat-json"
+        entry = STEM + "__gateT__take.gnat-json"
+        for files, spelling, failure in (
+            ((STEM + "~1.spark", "gnatprove.sarif"), owner, "invalid static task entity"),
+            ((entry,), "Protected_example__gateT__take__subprogram_def", "original Why theory"),
+            ((consumer,), "take", "Why worker acquisition"),
+            ((consumer,), "Protected_example__gateT__take___program_fun", "Why worker acquisition"),
+        ):
+            with self.subTest(spelling=spelling):
+                originals = {self.reports / name: (self.reports / name).read_bytes() for name in files}
+                before = json.dumps(spelling).encode("ascii")
+                after = json.dumps(spelling.replace("k", "\u212a")).encode("ascii")
+                try:
+                    for path, original in originals.items():
+                        self.assertIn(before, original)
+                        path.write_bytes(original.replace(before, after))
+                    with self.assertRaisesRegex(EvidenceError, failure):
+                        self.audit()
+                finally:
+                    for path, original in originals.items():
+                        path.write_bytes(original)
+
     def test_entry_range_coverage_and_ali_identity(self):
         sources = entry_fixtures.original("mailbox2", self.root)
         entry_fixtures.reports("mailbox2", self.reports)
