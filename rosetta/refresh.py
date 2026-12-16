@@ -342,6 +342,7 @@ SURFACE_LABELS = {"integer-for-loops": "Integer range for loops",
                   "fixed-integer-arrays": "fixed-size Integer arrays",
                   "bounded-library-packages": "bounded scalar library packages and original application units",
                   "library-level-protected-objects": "library-level protected scalar objects",
+                  "protected-entry-barriers": "one protected entry with a private Boolean barrier",
                   "static-protected-task-loops": "static tasks with persistent protected calls",
                   "named-integer-array-parameters": "named constrained Integer-array inputs and static bounds queries",
                   "fixed-boolean-arrays": "fixed-size Boolean arrays",
@@ -378,6 +379,9 @@ USES = {"stdin": "standard input", "files": "files", "arguments": "arguments", "
 # The question each construct's admission must answer: the decidable rule under which every program
 # using it proves automatically.
 ADMISSION = {
+    "protected-entry-barriers": "How does one statically determined caller wait on a private Boolean "
+                                "component, with a one-place queue and service on the updated protected "
+                                "state before release, while preserving safety even if the barrier never opens?",
     "static-protected-task-loops": "How do one or two named single tasks repeatedly call one parameterless "
                                    "protected procedure each, keep the singleton's private state safe under every finite "
                                    "schedule prefix and account for each worker's ceiling and nontermination "

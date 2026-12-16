@@ -60,6 +60,11 @@ of bounded observation. Keep #419 open through
 integration on main. The owner decides the feature merge. Clock support
 (#420) remains the provisional successor.
 
+The [Rosetta reassessment](rosetta/assessment-protected-entries-20261216.md)
+tracks `protected-entry-barriers` in [#577](https://github.com/berkeleynerd/silver/issues/577).
+It adds no complete Rosetta task. Events still requires a timed signal.
+The broader `tasking` identifier remains outside this increment.
+
 **Merged on 2026-12-16 — static tasks and persistent loops
 [#418](https://github.com/berkeleynerd/silver/issues/418).** The
 [owner authorized](docs/session-memory.md#2026-12-15--implement-static-tasks-and-persistent-loops)

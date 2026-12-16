@@ -1,6 +1,6 @@
 # Metered concurrency
 
-**Excluded from Silver: delay.** Concurrent units must acquire a counting semaphore, report, delay and release. The proposed waiting entry and worker output and delay require additional operations and effects.
+**Excluded from Silver: delay.** The counting semaphore must let a worker acquire, report, delay two seconds and release. The single entry has one possible caller and each worker can call only one operation. Worker output and delay remain unavailable.
 
 ## Language surface recorded by this assessment
 
@@ -13,4 +13,4 @@ Tasking, integers, loops, subprograms and packages.
 
 Initially assessed on 2026-10-15 against page revision 412921 of the [task](https://rosettacode.org/wiki/Metered_concurrency) by claude-opus-5-5 at high effort; current confidence medium. The inclusion policy is in `rosetta/coverage.json`.
 
-Revised on 2026-12-15 by Codex through targeted source review; see the [review record](../../assessment-static-tasks-20261215.md#review-of-the-remaining-tasking-candidates).
+Revised on 2026-12-16 by Codex through targeted source review; see the [review record](../../assessment-protected-entries-20261216.md).
