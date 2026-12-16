@@ -150,6 +150,12 @@ end Probe;
         self.check_entry(False, main=change(ENTRY_MAIN, END, QUEUE, END))
         self.check(self.reports(change(PACKAGE, END, QUEUE, END)), False)
 
+    def test_entry_first_end_marker_must_be_the_footer(self):
+        for earlier in (END, END + " extra"):
+            with self.subTest(earlier=earlier):
+                self.check_entry(False, package=change(ENTRY_PACKAGE, END, earlier, END))
+                self.check_entry(False, main=change(ENTRY_MAIN, END, earlier, END))
+
     def test_entry_graph_binds_queue_and_distinct_caller(self):
         for original, altered in (
             (QUEUE, QUEUE[:-1] + "1"),

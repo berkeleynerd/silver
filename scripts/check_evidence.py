@@ -1106,7 +1106,7 @@ def static_task_ali(report_dir: Path, inventory: dict) -> str:
         proof_rows = rows[rows.index(header) + 1:]
         require(bool(proof_rows) and all(len(row) >= 2 and row[0] == "GG" for row in proof_rows)
                 and proof_rows[-1] == ("GG", "EK_END_MARKER")
-                and proof_rows.count(proof_rows[-1]) == 1
+                and all(row[1] != "EK_END_MARKER" for row in proof_rows[:-1])
                 and all(row[0] != "GG" for row in rows[:rows.index(header)]),
                 "static tasks: malformed ALI proof section")
         originals = [(unit + "%b", physical + ".adb")]
