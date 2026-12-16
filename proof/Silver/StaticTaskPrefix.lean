@@ -15,6 +15,13 @@ open ScalarProcedures (World)
 
 variable {n : Nat}
 
+/-- Both fields use one-based declaration order. The Boolean cell index
+counts every private component, including any preceding Integer cells. -/
+structure Barrier where
+  target : Nat
+  cell : Nat
+  deriving DecidableEq, Repr
+
 /-- Ordinals refer to the protected completion table, with its actual component
 schema. Different workers can select the same procedure. -/
 structure Program (n : Nat) where

@@ -386,6 +386,16 @@ theorem Table.procedure (table : r.Table) {objectName operationName target}
   rw [(table.signature_effects found).1, Routine.signature, resolved.kind]
   simp [Routine.formals, resolved.arity]
 
+/-- The reader resolves a bare guard name against the original private
+declarations. Target coverage supplies a producer and a consumer in either
+order. With at most two workers the entry has a single possible caller. -/
+def EntryChecked (r : OriginalPrefix ctx sources) {n : Nat} (target : Fin n → Nat)
+    (barrier : Option Barrier) : Prop :=
+  ∀ b, barrier = some b → b.target = 2 ∧ 1 ≤ b.cell ∧
+    b.cell ≤ r.completed.info.protectedStateCount ∧ b.cell ≤ r.completed.info.states.length ∧
+    (r.completed.info.stateAt b.cell).kind = .boolean ∧ n ≤ 2 ∧
+    (∃ i, target i = 1) ∧ ∃ i, target i = 2
+
 def Table.program (table : r.Table) {n : Nat} (target : Fin n → Nat) : Program n :=
   ⟨r.spec.info.stateSchema, table.operations, target⟩
 /-- Lookup commutes with retaining the declaration fields. Body spans,
