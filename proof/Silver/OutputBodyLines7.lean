@@ -111,6 +111,12 @@ def outputBodyTokens_line_077655aa2e78ff30975d1cc1a498a633b5dc5070e5e3a4a25376d3
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_077ffb114713af309f9cccfaa52b5f0df81e90bd2e5fbb434096732b57d5bb73 : LineCertificate where
+  text := "   end Valid_Task_Entries;"
+  tokens := ["end", "valid_task_entries", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_07857547412833e812f3c2fad251edfe2e20d726aa75ed7ffdd084de806e43f1 : LineCertificate where
   text := "            for Ordinal in First .. Last loop"
   tokens := ["for", "ordinal", "in", "first", "..", "last", "loop"]
@@ -588,6 +594,12 @@ def outputBodyTokens_line_17b03034ee8d24744988cace84d6ec815d74938eccd8a006791b87
 def outputBodyTokens_line_17b9396fdfdf27ea73b963febbc89670e5099a65726973a1d4abe5b6d244e72a : LineCertificate where
   text := "           Bound_Of (Context.Names.Items (Index)))));"
   tokens := ["bound_of", "(", "context", ".", "names", ".", "items", "(", "index", ")", ")", ")", ")", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_17d57ef1c32e8cd7988327765b0f9633910d2470f025a3878a6dd38d78bfbb33 : LineCertificate where
+  text := "     (if Completing and then Entry_At (Text, Item.Body_First)"
+  tokens := ["(", "if", "completing", "and", "then", "entry_at", "(", "text", ",", "item", ".", "body_first", ")"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
@@ -2403,6 +2415,12 @@ def outputBodyTokens_line_6f4ba55223346362750b1d5efd00d1fbeba2288c0a4d9eadf0666d
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_6f5087acf82c02d285a34e60c6298e025234927251ecba53980dda10ff3686bb : LineCertificate where
+  text := "      then Barrier_Name (Text, Position).After else Position)"
+  tokens := ["then", "barrier_name", "(", "text", ",", "position", ")", ".", "after", "else", "position", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_6f5b878aba22931c77700c50d55cd9780cb280754150cc60a58b5fc4c1cf2a55 : LineCertificate where
   text := "      Subtype_Names : Subtype_Environment;"
   tokens := ["subtype_names", ":", "subtype_environment", ";"]
@@ -2907,6 +2925,12 @@ def outputBodyTokens_line_7fd96a54e2400cfded7a165e84376ddf7126846e2d1a28859edaf7
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_7febdce3147bfa85ac24e519ede3cdeac2d43a0866564e0696ba45c0ed8f6282 : LineCertificate where
+  text := "   --  guard leaves a zero cursor, so a later token cannot restart the scan."
+  tokens := []
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_7feefa6795539e46fdd9ef9ae87b7fcced34e5dd4eea51c013b173ba680cd033 : LineCertificate where
   text := "      Temporary_Value : Scalars.Interval;"
   tokens := ["temporary_value", ":", "scalars", ".", "interval", ";"]
@@ -2946,6 +2970,12 @@ def outputBodyTokens_line_870cc2dd9a55e9897a15cc9d4ce34b76abf5604687ed6029b7a876
 def outputBodyTokens_line_8711793623a90c7764ba2a346bf62689137469485544b466533ed50903e6d548 : LineCertificate where
   text := "     (Text : String; State : Expression_State) return Boolean is"
   tokens := ["(", "text", ":", "string", ";", "state", ":", "expression_state", ")", "return", "boolean", "is"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_871224e9518023765be722f1be4f66a30fedc1e02538dc781753885867e858f6 : LineCertificate where
+  text := "   --  The task grammar has exactly one direct call per worker, no"
+  tokens := []
   correct := by decide +kernel
   noNewline := by decide +kernel
 

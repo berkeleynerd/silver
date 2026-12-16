@@ -87,6 +87,12 @@ def outputBodyTokens_line_01523de081bcd46d0a60eb465bfe882240f0ad202bcfed8a93f60a
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_015393b3797e7dd3b65537b60e4324cfeb372fe88e567020e8be7ea2cf314a89 : LineCertificate where
+  text := "        not Entry_At (Text, Info.Routines (I).Spec_First)"
+  tokens := ["not", "entry_at", "(", "text", ",", "info", ".", "routines", "(", "i", ")", ".", "spec_first", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_0153c4a42df17814670f73999f86c57f6747e999be3b0d83b8dd6fe2cb421cbd : LineCertificate where
   text := "      Model_State : constant Parser_State :="
   tokens := ["model_state", ":", "constant", "parser_state", ":="]
@@ -2151,6 +2157,12 @@ def outputBodyTokens_line_61198dcb45ce64e5b429188358303af9c2ab88900d78eaa3ff59b4
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_611f74d41394a940a28995993762fc062b4ebd09f9c1a5b11a66556c26ed0395 : LineCertificate where
+  text := "      First : constant Literal_Position :="
+  tokens := ["first", ":", "constant", "literal_position", ":="]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_6121be73e49ad53ce945847a4154e0c11fd855ab60e67fb5c1c0e07411283585 : LineCertificate where
   text := "   type Body_Scan (Count : Scalar_Expressions.Binding_Count) is record"
   tokens := ["type", "body_scan", "(", "count", ":", "scalar_expressions", ".", "binding_count", ")", "is", "record"]
@@ -2811,6 +2823,12 @@ def outputBodyTokens_line_7934b7d47bc0529635049a44de22986c6846487cdacb0db51a36cb
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_79358d78159df50160674feba3938a00681bde65dc7ed7bba0697838e4308b49 : LineCertificate where
+  text := "   function Entry_Free (Text : String; Info : Packages.Metadata) return Boolean is"
+  tokens := ["function", "entry_free", "(", "text", ":", "string", ";", "info", ":", "packages", ".", "metadata", ")", "return", "boolean", "is"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_7935f9b08a98112d6112a30c8b24962c22de5a0926b8f5e8194b47910769a1b4 : LineCertificate where
   text := "            pragma Loop_Invariant (Valid_Body (Text, Context, Result.Scan));"
   tokens := ["pragma", "loop_invariant", "(", "valid_body", "(", "text", ",", "context", ",", "result", ".", "scan", ")", ")", ";"]
@@ -3036,6 +3054,12 @@ def outputBodyTokens_line_8187e29876481f7d169edda6e70d48d9accdd2a78f73cb87c01df7
 def outputBodyTokens_line_818d4bb726a4b7b61c8f500ff624fd4c07e79e9f5750f61fb0966b3d1b84b765 : LineCertificate where
   text := "      elsif Take_Token (Text, Scan.Position, Else_Keyword) /= 0 then"
   tokens := ["elsif", "take_token", "(", "text", ",", "scan", ".", "position", ",", "else_keyword", ")", "/=", "0", "then"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_81a92d218ac04445844d608085a8ed248702a758ac948bb4a0b42fc52088d175 : LineCertificate where
+  text := "   --  workers leaves exactly one possible caller of the second action."
+  tokens := []
   correct := by decide +kernel
   noNewline := by decide +kernel
 
