@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from scripts.check_evidence import EvidenceError, audit_reports, task_work_order_json
+from tests import entry_fixtures
 from tests.test_protected_reports import CASES as FINITE_CASES, blob
 
 
@@ -78,6 +79,82 @@ class StaticTaskAuditTests(unittest.TestCase):
         run["results"] = [row for row in run["results"]
                           if row["locations"][0]["physicalLocation"]["artifactLocation"]["uri"]
                           in runtime_sources]
+
+    def test_indexed_entry_reports(self):
+        for case in ("event", "initially-open", "never-opens", "keyword2", "null", "overwrite2",
+                     "mailbox2", "no-call", "two-callers"):
+            with self.subTest(case=case):
+                sources = entry_fixtures.original(case, self.root)
+                reports = self.root / case
+                entry_fixtures.reports(case, reports)
+                if case in ("no-call", "two-callers"):
+                    with self.assertRaises(EvidenceError):
+                        audit_reports(reports, RUNTIME | {"main", STEM}, IMPORTS, static_task_sources=sources)
+                else:
+                    stats = audit_reports(reports, RUNTIME | {"main", STEM}, IMPORTS, static_task_sources=sources)
+                    self.assertEqual(stats["units"], 6)
+
+    def test_entry_selected_identifiers_must_be_ascii(self):
+        sources = entry_fixtures.original("mailbox2", self.root)
+        entry_fixtures.reports("mailbox2", self.reports)
+        self.assertEqual(sources, self.sources)
+        self.assertEqual(self.audit()["units"], 6)
+        # U+212A has the same lowercase mapping as ASCII k in Python.
+        owner = "Protected_Example.Gate.Take"
+        consumer = STEM + "__consumerTK.gnat-json"
+        entry = STEM + "__gateT__take.gnat-json"
+        for files, spelling, failure in (
+            ((STEM + "~1.spark", "gnatprove.sarif"), owner, "invalid static task entity"),
+            ((entry,), "Protected_example__gateT__take__subprogram_def", "original Why theory"),
+            ((consumer,), "take", "Why worker acquisition"),
+            ((consumer,), "Protected_example__gateT__take___program_fun", "Why worker acquisition"),
+        ):
+            with self.subTest(spelling=spelling):
+                originals = {self.reports / name: (self.reports / name).read_bytes() for name in files}
+                before = json.dumps(spelling).encode("ascii")
+                after = json.dumps(spelling.replace("k", "\u212a")).encode("ascii")
+                try:
+                    for path, original in originals.items():
+                        self.assertIn(before, original)
+                        path.write_bytes(original.replace(before, after))
+                    with self.assertRaisesRegex(EvidenceError, failure):
+                        self.audit()
+                finally:
+                    for path, original in originals.items():
+                        path.write_bytes(original)
+
+    def test_entry_range_coverage_and_ali_identity(self):
+        sources = entry_fixtures.original("mailbox2", self.root)
+        entry_fixtures.reports("mailbox2", self.reports)
+
+        def audit():
+            audit_reports(self.reports, RUNTIME | {"main", STEM}, IMPORTS, static_task_sources=sources)
+
+        audit()
+        application = self.reports / (STEM + "~1.spark")
+        original = application.read_bytes()
+        data = json.loads(original)
+        check, = (r for r in data["proof"] if r["rule"] == RANGE)
+        self.assertEqual(data["entities"][f" {check['entity']}"]["name"], PACKAGE + ".Gate.Take")
+        data["proof"].remove(check)
+        application.write_text(json.dumps(data))
+        with self.assertRaises(EvidenceError):
+            audit()
+        application.write_bytes(original)
+        order = self.reports / (STEM + "__gateT__take.gnat-json")
+        retained = order.read_bytes()
+        order.unlink()
+        with self.assertRaises(EvidenceError):
+            audit()
+        order.write_bytes(retained)
+        # Even a matching pair of ALIs can belong to another entry.
+        stale = self.root / "stale"
+        entry_fixtures.reports("keyword2", stale)
+        for phase in (Path("."), Path("phase1")):
+            for name in ("main~1.ali", STEM + "~1.ali"):
+                (self.reports / phase / name).write_bytes((stale / phase / name).read_bytes())
+        with self.assertRaises(EvidenceError):
+            audit()
 
     def write(self, name, value):
         (self.reports / name).write_text(json.dumps(value))
@@ -230,6 +307,45 @@ class StaticTaskAuditTests(unittest.TestCase):
         self.prepare("null")
         self.write_reports()
         self.assertEqual(self.audit()["units"], 6)
+
+    def test_entry_advisory_names_match_native_policy(self):
+        sources = entry_fixtures.original("overwrite2", self.root)
+        entry_fixtures.reports("overwrite2", self.reports)
+        package = self.reports / (STEM + "~1.spark")
+        data = json.loads(package.read_bytes())
+        check, = data["flow"]
+        sarif = json.loads((self.reports / "gnatprove.sarif").read_bytes())
+        warning, = (item for item in sarif["runs"][0]["results"] if item["level"] == "warning")
+        self.assertEqual(check["message"], warning["message"])
+        self.assertEqual(sources, self.sources)
+        self.assertEqual(self.audit()["assignment_advisories"], 1)
+        for name in ("Bad__Name", "Bad_", "A" * 4097):
+            with self.subTest(length=len(name)):
+                text = f'initialization of "{name}" has no effect'
+                check["message"]["text"] = warning["message"]["text"] = text
+                self.write(package.name, data)
+                self.write("gnatprove.sarif", sarif)
+                with self.assertRaisesRegex(EvidenceError, "invalid static task action advisory"):
+                    self.audit()
+
+    def test_spec_advisory_uses_original_spelling(self):
+        self.prepare("advisory")
+        warning, = self.package["flow"]
+        warning.update(file=SPEC, line=4, col=17)
+        warning["message"]["text"] = 'subprogram "Increment" has no effect'
+        self.write_reports()
+        self.assertEqual(self.audit()["assignment_advisories"], 1)
+        for text in ('subprogram "increment" has no effect', 'Subprogram "Increment" has no effect'):
+            warning["message"]["text"] = text
+            self.write_reports()
+            with self.assertRaisesRegex(EvidenceError, "invalid static task action advisory"):
+                self.audit()
+        warning["rule"] = "UNUSED_VARIABLE"
+        for name in ("Bad__Name", "Bad_", "A" * 4097):
+            warning["message"]["text"] = f'unused variable "{name}"'
+            self.write_reports()
+            with self.assertRaisesRegex(EvidenceError, "invalid static task action advisory"):
+                self.audit()
 
     def test_warning_only_changes_the_owning_actions_effects_claim(self):
         self.prepare("advisory")

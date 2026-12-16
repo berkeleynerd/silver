@@ -1,0 +1,216 @@
+{
+  "silver_catalogue": {
+    "Silver_Catalogue.Export_Constructs": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Catalogue.Export_Tokens": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 9,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 6,
+        "VC_INDEX_CHECK": 1,
+        "VC_PRECONDITION": 2
+      }
+    },
+    "Silver_Catalogue.Form_Tokens": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 6,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 4,
+        "VC_INDEX_CHECK": 2
+      }
+    },
+    "Silver_Catalogue.Bytes": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 2
+      }
+    },
+    "Silver_Catalogue.Export_Rules": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 10,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 6,
+        "VC_PRECONDITION": 4
+      }
+    },
+    "Silver_Catalogue.Export_Compositions": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Catalogue": {
+      "mode": "all",
+      "flow": 0,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Catalogue.Export": {
+      "mode": "all",
+      "flow": 0,
+      "proof": 0,
+      "proof_rules": {}
+    }
+  },
+  "silver": {
+    "Silver.Compile.B_2.Write_Package_Sources": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 11,
+      "proof_rules": {
+        "VC_PRECONDITION": 7,
+        "VC_RANGE_CHECK": 3,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver.Lower_Name": {
+      "mode": "all",
+      "flow": 2,
+      "proof": 15,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 7,
+        "VC_OVERFLOW_CHECK": 3,
+        "VC_INDEX_CHECK": 3,
+        "VC_LENGTH_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver.Valid_Command": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver.Compile.B_2.Read_Package_Proof": {
+      "mode": "all",
+      "flow": 3,
+      "proof": 5,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_RANGE_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver.Compile.B_2.Read_Proof": {
+      "mode": "all",
+      "flow": 0,
+      "proof": 8,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_RANGE_CHECK": 4,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver.Compile.B_2.Prove": {
+      "mode": "all",
+      "flow": 0,
+      "proof": 2,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver.Compile.B_2.Build": {
+      "mode": "all",
+      "flow": 0,
+      "proof": 4,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 3,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver.Failure": {
+      "mode": "all",
+      "flow": 0,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver.Execute": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 4,
+      "proof_rules": {
+        "VC_PRECONDITION": 1,
+        "VC_RANGE_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver.Compile.B_2.Publish": {
+      "mode": "all",
+      "flow": 1,
+      "proof": 13,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 12,
+        "VC_PRECONDITION": 1
+      }
+    },
+    "Silver.Compile.B_2.Same_Package_Sources": {
+      "mode": "all",
+      "flow": 3,
+      "proof": 17,
+      "proof_rules": {
+        "VC_PRECONDITION": 7,
+        "VC_RANGE_CHECK": 9,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver.Original_Application": {
+      "mode": "all",
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver": {
+      "mode": "all",
+      "flow": 10,
+      "proof": 32,
+      "proof_rules": {
+        "VC_PRECONDITION": 13,
+        "VC_RANGE_CHECK": 18,
+        "VC_LENGTH_CHECK": 1
+      }
+    },
+    "Silver.Same_Source": {
+      "mode": "all",
+      "flow": 4,
+      "proof": 7,
+      "proof_rules": {
+        "VC_PRECONDITION": 1,
+        "VC_RANGE_CHECK": 5,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver.Compile": {
+      "mode": "all",
+      "flow": 16,
+      "proof": 103,
+      "proof_rules": {
+        "VC_ASSERT": 2,
+        "VC_RANGE_CHECK": 81,
+        "VC_PRECONDITION": 20
+      }
+    },
+    "Silver.Sibling_Prefix": {
+      "mode": "all",
+      "flow": 2,
+      "proof": 12,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 4,
+        "VC_OVERFLOW_CHECK": 2,
+        "VC_INDEX_CHECK": 3,
+        "VC_LOOP_INVARIANT_INIT": 1,
+        "VC_LOOP_INVARIANT_PRESERV": 1,
+        "VC_POSTCONDITION": 1
+      }
+    }
+  }
+}

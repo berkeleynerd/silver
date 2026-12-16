@@ -1,5 +1,18 @@
 # Session memory
 
+## 2026-12-16 — Review and repair the protected entry wait
+
+The owner requested independent Claude Fable 5.2 Max and Gemini Carbon High
+reviews of [PR #576](https://github.com/berkeleynerd/silver/pull/576).
+After the review raised [#584](https://github.com/berkeleynerd/silver/issues/584),
+the owner directed **“Address any relevant findings and drive to merge readiness.”**
+The [#419](https://github.com/berkeleynerd/silver/issues/419) delivery includes
+the runtime wait, affected validation and independent review. Preserve the
+Ravenscar restrictions and the existing language. The owner retains the merge
+decision. This selects no additional tasking features or Oracle changes.
+The owner renewed hourly progress reports with a UTC readiness estimate
+during the [wait repair](evidence/protected-entries-570-20261216/repair584/README.md).
+
 ## 2026-12-16 — Implement protected entries and Boolean barriers
 
 After [PR #553](https://github.com/berkeleynerd/silver/pull/553) merged, the
@@ -11,6 +24,8 @@ through a validated, independently reviewed PR. Cover the entire
 including indefinite waiting, and preserve the existing language guarantees.
 The owner retains the feature merge decision. The clock, integrated profile
 and any Oracle amendment remain outside this authorization.
+The owner requested hourly progress updates and readiness estimates for
+[PR #576](https://github.com/berkeleynerd/silver/pull/576) during delivery.
 
 ## 2026-12-16 — Merge static tasks and persistent loops
 

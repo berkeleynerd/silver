@@ -1,6 +1,7 @@
 module
 
 public import Silver.ApplicationPackageDeclarationsModel
+public import Silver.ApplicationEntryReaders
 
 @[expose] public section
 
@@ -55,7 +56,7 @@ def signatureStart (calls : SignatureCalls) (text : Source) (outer : ParserState
     (info : PackageBindings.Metadata) (completing : Bool) : SignatureStart :=
   let original := calls.skip text outer.position
   let functionEnd := calls.take text outer.position (.word "function")
-  let procedureEnd := calls.take text outer.position (.word "procedure")
+  let procedureEnd := procedureOrEntry calls.take text outer.position
   let first := calls.skip text (if functionEnd ≠ 0 then functionEnd else procedureEnd)
   let last := calls.nameAfter text first
   if original = 0 ∨ (functionEnd = 0 ∧ procedureEnd = 0) ∨ first = 0 ∨ last ≤ first then
@@ -169,7 +170,8 @@ def finishSignature (calls : SignatureCalls) (text : Source) (outer : ParserStat
       else {item with resultKind := mark.kind, resultBounds := mark.bounds, resultTypeIdentity := mark.identity, specResultName := mark.name}
     else item
   let position := if item.kind = .function then mark.after else state.header.position
-  let following := calls.take text position (if completing then .word "is" else .symbol ";")
+  let following := calls.take text (afterBarrier text position item completing)
+    (if completing then .word "is" else .symbol ";")
   let header := {state.header with position := following}
   if decide (following ≤ outer.position) || !calls.stateValid text header then rejectedSignature state.info else
   let item := if completing then item else {item with specAfter := following}

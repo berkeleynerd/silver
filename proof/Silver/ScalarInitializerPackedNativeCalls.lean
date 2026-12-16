@@ -91,6 +91,7 @@ noncomputable def functions (outer : OuterReaders) (base : Imports) (units : App
   | _, .completeMetadata => fun text => PackageBindings.Native.modelCalls.completeMetadata
       (ApplicationPackageNames.metadataText text)
   | _, .functionsValid => FunctionBindings.Native.modelCalls.validMetadata
+  | _, .entryFree => ApplicationPackageNames.entryFree
   | _, .proceduresValid => ProcedureBindings.Native.modelCalls.validMetadata
   | _, .packageMain => fun sources exports info => PackageMain.invoke
       (packedCalls base.main sources exports info) storage.main sources exports info

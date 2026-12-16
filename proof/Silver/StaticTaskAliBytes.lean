@@ -1,6 +1,6 @@
 module
 
-public import Silver.ProtectedAliNativeResolve
+public import Silver.StaticTaskAliTail
 public meta import Silver.ProtectedToolLiterals
 
 @[expose] public section
@@ -16,20 +16,23 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 650000
 
 /-- The mathematical words witness the bytes supplied to Append. The
-active native word is reset at a separator. A sixth or later word never
-writes a slot. The comparison operations only see the five captured
-slices, their overflow flags and the saturated field count. -/
+active word is reset at a separator. The sixth slot is reused, while
+the live tail fields retain exactly the effect of prior completed words
+after the first five. The invariants also hold on overflowing fields. -/
 structure Stream (α : Type) where
   state : α
   done : Line
   item : Bytes
   stored : Why.Word
   absolutePath : Bool
+  tail : Entries.Tail
+  active : stored = capture item
+  completed : tail = Entries.progress done
 
 variable {α : Type}
 
 def pending (d : α) (done : Line) (item : Bytes) (path : Bool) : Stream α :=
-  ⟨d, done, item, if done.length < 5 then capture item else {}, path⟩
+  ⟨d, done, item, capture item, path, Entries.progress done, rfl, rfl⟩
 
 def pathAfterRow : Bool := false
 
@@ -37,7 +40,8 @@ def clean (d : α) : Stream α := pending d [] [] pathAfterRow
 
 def resetSource : Bytes :=
   driver_chars% "Row.Count := 0;\n            Row.Absolute_Dependency := " ++
-    (if pathAfterRow then driver_chars% "True" else driver_chars% "False") ++ [';']
+    (if pathAfterRow then driver_chars% "True" else driver_chars% "False") ++
+    driver_chars% ";\n            Row.Tail.Step := Need_Kind;"
 
 def fields (s : Stream α) : Line :=
   if s.item = [] then s.done else s.done ++ [s.item]
@@ -45,7 +49,7 @@ def fields (s : Stream α) : Line :=
 def count (row : Line) := min row.length 6
 
 theorem count_enter (row : Line) (w : Bytes) :
-    count (row ++ [w]) = if count row ≤ 5 then count row + 1 else count row := by
+    count (row ++ [w]) = if count row < 6 then count row + 1 else count row := by
   split <;> simp only [count, List.length_append, List.length_singleton] at * <;> omega
 
 def latch : Fragment (Stream α → Char → Bool) :=
@@ -62,13 +66,11 @@ def latch : Fragment (Stream α → Char → Bool) :=
 def append : Fragment (Stream α → Char → Stream α) :=
   ⟨driver_chars% r###"if not Row.In_Word then
          Row.In_Word := True;
-         if Row.Count <= Word_Array'Last then Row.Count := Row.Count + 1; end if;
-         if Row.Count in Word_Array'Range then
-            Row.Fields (Row.Count).Last := 0;
-            Row.Fields (Row.Count).Long := False;
-         end if;
+         if Row.Count < Word_Array'Last then Row.Count := Row.Count + 1; end if;
+         Row.Fields (Row.Count).Last := 0;
+         Row.Fields (Row.Count).Long := False;
       end if;
-      if Row.Count not in Word_Array'Range then return; end if;
+      if Row.Count = 0 then return; end if;
       --  Only an absolute configuration dependency can contain high bytes.
       --  Its path may be quoted and contain spaces.
       if "### ++ (latch (α := α)).source ++ driver_chars% r###"
@@ -88,21 +90,56 @@ def append : Fragment (Stream α → Char → Stream α) :=
       end;"###,
    fun s c =>
      {s with item := s.item ++ [c]
-             stored := if s.done.length < 5 then Why.Native.append s.stored c.toNat else {}
-             absolutePath := s.absolutePath || latch.run s c}⟩
+             stored := Why.Native.append s.stored c.toNat
+             absolutePath := s.absolutePath || latch.run s c
+             active := by rw [s.active, Why.Native.append_eq, Ali.Native.capture_append]}⟩
 
 theorem append_pending (d : α) (done : Line) (item : Bytes) (path : Bool) (c : Char) :
     append.run (pending d done item path) c =
       pending d done (item ++ [c]) (path || latch.run (pending d done item path) c) := by
-  by_cases fits : done.length < 5 <;>
-    simp only [append, pending, fits, ↓reduceIte, Why.Native.append_eq, Ali.Native.capture_append]
+  simp only [append, pending, Why.Native.append_eq, Ali.Native.capture_append]
 
-def endWord (s : Stream α) := pending s.state (fields s) [] s.absolutePath
+def closeTail : Fragment (Stream α → Entries.Tail) :=
+  ⟨driver_chars% "if Row.In_Word and then Row.Count = 6 then Tail_Word (Row.Tail, Row.Fields (6)); end if;",
+   fun s => if s.item ≠ [] ∧ count (fields s) = 6 then Entries.tailWord.run s.tail s.stored else s.tail⟩
 
-abbrev Step (α : Type) := α → Line → Option α
+/-- This transition runs on spaces, tabs, CR, LF and simultaneous EOF.
+There is no extra update for an empty word or repeated separators. -/
+theorem close_tail (s : Stream α) : closeTail.run s = Entries.progress (fields s) := by
+  by_cases empty : s.item = []
+  · simp [closeTail, fields, empty, s.completed]
+  · have test : count (fields s) = 6 ↔ 5 ≤ s.done.length := by
+      simp only [count, fields, empty, ↓reduceIte, List.length_append, List.length_singleton]
+      omega
+    by_cases full : 5 ≤ s.done.length
+    · change (if _ then _ else _) = _
+      rw [ite_eq_left ⟨empty, test.mpr full⟩, s.completed, s.active]
+      simp only [Entries.progress, fields, empty, ↓reduceIte, List.drop_append_of_le_length full,
+        List.foldl_append, List.foldl_cons, List.foldl_nil, Entries.feed]
+    · have short : (fields s).length ≤ 5 := by
+        simp only [fields, empty, ↓reduceIte, List.length_append, List.length_singleton]
+        omega
+      change (if _ then _ else _) = _
+      rw [ite_eq_right (fun h => full (test.mp h.2)), s.completed]
+      simp only [Entries.progress, List.drop_eq_nil_of_le short,
+        List.drop_eq_nil_of_le (Nat.le_of_lt (Nat.lt_of_not_ge full))]
+
+def endWord (s : Stream α) : Stream α :=
+  ⟨s.state, fields s, [], capture [], s.absolutePath, closeTail.run s, rfl, close_tail s⟩
+
+theorem end_eq (s : Stream α) : endWord s = pending s.state (fields s) [] s.absolutePath := by
+  simp only [endWord, pending, close_tail]
+
+abbrev Step (α : Type) := α → Line → Entries.Tail → Option α
+
+def canonical (step : Step α) (d : α) (row : Line) := step d row (Entries.progress row)
 
 def finish (step : Step α) (s : Stream α) : Option (Stream α) :=
-  (step s.state (fields s)).map clean
+  (step s.state (fields s) (closeTail.run s)).map clean
+
+theorem finish_eq (step : Step α) (s : Stream α) :
+    finish step s = (canonical step s.state (fields s)).map clean := by
+  rw [finish, close_tail, canonical]
 
 def forbidden : Fragment (Stream α → Char → Bool) :=
   ⟨driver_chars% "A = 0 or else A > 255 or else (A > 127 and then not Row.Absolute_Dependency)",
@@ -159,7 +196,10 @@ def readerLoop {β : Type} (dispatch : Fragment (β → Step α)) :
             State.Good := False;
          else
             C := Character'Val (A);
-            if C in "### ++ delimiter.source ++ driver_chars% r###" then
+         end if;
+         if State.Good then
+            if EOF or else C in "### ++ delimiter.source ++ driver_chars% r###" then
+               "### ++ (closeTail (α := α)).source ++ driver_chars% r###"
                Row.In_Word := False;
             else
                Append (Row, C);
@@ -184,6 +224,29 @@ theorem compare_same (step : Step α) (cs : Bytes) (s : Stream α) :
     cases byte step s c with
     | none => rfl
     | some t => exact ih t
+
+theorem same_bytes (step : Step α) {left right : Bytes} {s t : Stream α}
+    (accepted : compareLoop step left right s = some t) : left = right := by
+  induction left generalizing right s with
+  | nil =>
+    cases right with
+    | nil => rfl
+    | cons => contradiction
+  | cons a left ih =>
+    cases right with
+    | nil => contradiction
+    | cons b right =>
+      rw [compareLoop] at accepted
+      split at accepted
+      · contradiction
+      · rename_i equal
+        have first := Decidable.of_not_not equal
+        cases next : byte step s a with
+        | none => rw [next] at accepted; contradiction
+        | some r =>
+          have later : compareLoop step left right r = some t := by
+            simpa only [next, Option.bind_some] using accepted
+          rw [first, ih later]
 
 theorem byte_lf (step : Step α) (s : Stream α) : byte step s '\n' = finish step s := by rfl
 
@@ -305,7 +368,7 @@ private theorem line_words (layout : Separated space cs row)
     obtain ⟨t, tail, state, final⟩ := ih (fun _ h => valid _ (sub h)) (fun _ h => within _ (sub h)) next
     rw [List.foldlM_append, run]
     have moved : endWord (pending d done w path) = pending d (done ++ [w]) [] path := by
-      simp only [endWord, fields, pending, nonempty, ↓reduceIte]
+      simp only [end_eq, fields, pending, nonempty, ↓reduceIte]
     simp only [Option.bind_eq_bind, Option.bind_some, List.foldlM_cons, byte_space gap, moved]
     rw [List.append_assoc, List.singleton_append] at final
     exact ⟨t, tail, state, final⟩
@@ -313,33 +376,30 @@ private theorem line_words (layout : Separated space cs row)
 theorem run_lines {physical : List Bytes} {rows : List Line} (raw : Separated lf cs physical)
     (valid : ∀ c ∈ cs, octet c = true) (words : Lines physical rows)
     (allowed : ∀ line ∈ rows, supportedBytes line = true)
-    (idle : ∀ state, step state [] = some state) (ok : rows.foldlM step d = some e) :
-    (cs.foldlM (byte step) (clean d)).bind (finish step) = some (clean e) := by
+    (idle : ∀ state, canonical step state [] = some state) :
+    (cs.foldlM (byte step) (clean d)).bind (finish step) =
+      (rows.foldlM (canonical step) d).map clean := by
   induction raw generalizing d rows with
   | empty =>
     cases words
-    have same : d = e := by simpa using ok
-    subst e
-    change (step d []).map clean = _
+    change (canonical step d []).map clean = _
     rw [idle]; rfl
   | skip gap _ ih =>
     have lfChar := beq_iff_eq.mp gap
     cases lfChar
     have same : finish step (clean d) = some (clean d) := by
-      change (step d []).map clean = _
+      change (canonical step d []).map clean = _
       rw [idle]; rfl
     rw [List.foldlM_cons, byte_lf, same]
-    exact ih (fun _ h => valid _ (.tail _ h)) words allowed ok
+    exact ih (fun _ h => valid _ (.tail _ h)) words allowed
   | last _ within =>
     cases words with
     | @cons _ row _ _ layout tail =>
       cases tail
       obtain ⟨t, run, state, final⟩ := line_words (step := step) (d := d) layout valid within
         (initial_safe (allowed _ (.head _)))
-      have advance : step d row = some e := by
-        simpa only [List.foldlM_cons, List.foldlM_nil, bind_pure] using ok
-      rw [clean, pathAfterRow, run, Option.bind_some, finish, state, final, List.nil_append, advance]
-      rfl
+      rw [clean, pathAfterRow, run, Option.bind_some, finish_eq, state, final, List.nil_append]
+      simp only [List.foldlM_cons, List.foldlM_nil, bind_pure]
   | @next w c cs lines _ within gap _ ih =>
     have lfChar := beq_iff_eq.mp gap
     subst c
@@ -347,27 +407,31 @@ theorem run_lines {physical : List Bytes} {rows : List Line} (raw : Separated lf
     | @cons _ row _ _ layout tail =>
       obtain ⟨t, run, state, final⟩ := line_words (step := step) (d := d) layout
         (fun _ h => valid _ (List.mem_append_left _ h)) within (initial_safe (allowed _ (.head _)))
-      rw [List.foldlM_cons] at ok
-      cases advance : step d row with
-      | none => rw [advance] at ok; contradiction
+      rw [List.foldlM_append, show clean d = pending d [] [] false by rfl, run]
+      simp only [Option.bind_some, List.foldlM_cons, byte_lf, finish_eq, state,
+        final, List.nil_append, Option.bind_eq_bind]
+      cases advance : canonical step d row with
+      | none => rfl
       | some r =>
-        rw [advance, Option.bind_eq_bind, Option.bind_some] at ok
-        have later := ih (fun _ h => valid _ (List.mem_append_right _ (.tail _ h))) tail
-          (fun _ h => allowed _ (.tail _ h)) ok
-        have first : finish step t = some (clean r) := by
-          rw [finish, state, final, List.nil_append, advance]; rfl
-        rw [List.foldlM_append, show clean d = pending d [] [] false by rfl, run]
-        simp only [Option.bind_some, List.foldlM_cons, byte_lf, first, Option.bind_eq_bind]
-        exact later
+        exact ih (d := r) (fun _ h => valid _ (List.mem_append_right _ (.tail _ h))) tail
+          (fun _ h => allowed _ (.tail _ h))
 
-theorem run_layout {β : Type} {final phase : Bytes} {rows : List Line} (same : final = phase)
+theorem decode_layout {β : Type} {final phase : Bytes} {rows : List Line} (same : final = phase)
     (layout : Layout final rows) (dispatch : Fragment (β → Step α)) (input : β)
-    (idle : ∀ state, dispatch.run input state [] = some state)
-    (ok : rows.foldlM (dispatch.run input) d = some e) :
-    (readerLoop dispatch).run input final phase (clean d) = some (clean e) := by
+    (idle : ∀ state, canonical (dispatch.run input) state [] = some state) :
+    (readerLoop dispatch).run input final phase (clean d) =
+      (rows.foldlM (canonical (dispatch.run input)) d).map clean := by
   obtain ⟨physical, lines, words⟩ := layout.fields
   change compareLoop (dispatch.run input) final phase _ = _
   rw [← same, compare_same]
-  exact run_lines lines layout.standard words layout.characters idle ok
+  exact run_lines lines layout.standard words layout.characters idle
+
+theorem run_layout {β : Type} {final phase : Bytes} {rows : List Line} (same : final = phase)
+    (layout : Layout final rows) (dispatch : Fragment (β → Step α)) (input : β)
+    (idle : ∀ state, canonical (dispatch.run input) state [] = some state)
+    (ok : rows.foldlM (canonical (dispatch.run input)) d = some e) :
+    (readerLoop dispatch).run input final phase (clean d) = some (clean e) := by
+  rw [decode_layout same layout dispatch input idle, ok]
+  rfl
 
 end Silver.Packages.ProtectedObjects.StaticTasks.Graph.Native

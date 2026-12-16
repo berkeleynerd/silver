@@ -267,8 +267,10 @@ requirements.
 
 The integrated Linux compiler proved, built, bound and ran the saturating
 counter, two-field mailbox and Rosetta Singleton. These controls exercise the
-same three author units and generated Ravenscar configuration used by the
-driver. For the mailbox the retained Main unit acquired the lock and carried
+three author units and the driver's original named Ravenscar profile.
+[The current configuration](protected-objects-report-capacity.md#producer-and-audit)
+preserves those standard restrictions and policies. For the mailbox the
+retained Main unit acquired the lock and carried
 the instance and ceiling evidence, while the declaring package carried the
 operation rows. [Integrated control results](https://github.com/berkeleynerd/silver/issues/511#issuecomment-7611196901) ·
 [Producer evidence](evidence/protected-call-reports-511-20261211/README.md)
@@ -311,8 +313,22 @@ protected state invariant for all component values in its declared domain.
 No getter, wrapper, output prefix, copy-back destination or unprotected
 mutable state is in the worker form. This discharges the exclusion case
 of [#543 F3](ravenscar-tasking-plan.md#getter-observations-across-task-switches).
-Every call sees the state at that acquisition. Calls on the same action
-still have separate owners.
+An immediate call sees the acquired state. A [queued entry](protected-entries.md)
+runs on the state left by the signalling procedure under the same lock.
+Calls on the same action still have separate owners. The barrier read
+uses the resolved private Boolean cell. No action relies on that cell
+being true for its scalar safety checks. Two covered operations, two
+one-call loops and the exclusion of Main and indirect paths leave exactly
+one possible entry caller. Its suspension bounds the queue at one.
+The task graph must also agree with the queue and caller fields in both
+producer phases. The producer does not emit a separate queue-bound VC.
+The [original two-caller control](evidence/protected-entries-570-20261216/README.md#what-the-evidence-establishes)
+and accepted program both had a zero per-entry queue operand. The
+[revised configuration](evidence/protected-entries-570-20261216/repair584/README.md)
+retains the partition limit of one. GNATprove again rejected two distinct
+callers. The linked worker rechecks completion after every wake. The
+[environment wait](trusted-boundary.md#static-task-boundary) has a separate
+runtime premise.
 
 [Prefix safety](../proof/Silver/StaticTaskPrefix.lean) covers activation,
 waiting, acquisition, execution, release and repetition. The
@@ -329,7 +345,7 @@ Only the ceiling and nontermination pair must appear as per-worker VC
 records. [Validity and bounded discharge](../proof/Silver/StaticTaskToolSafety.lean)
 apply to the initializer and action checks as well. The
 [pipeline](../proof/Silver/StaticTaskToolPipeline.lean) uses the actual
-Ravenscar job and derives finite proof completion under the
+protected job and derives finite proof completion under the
 [external contract](trusted-boundary.md#static-task-boundary). Its compiled
 execution result concerns arbitrary finite prefixes, including prefixes
 where a particular worker never ran.
@@ -362,6 +378,17 @@ checks the directory, file paths, package stem and agreement between the
 two units. This proof uses the [source reconstruction](../proof/Silver/StaticTaskGraphSource.lean)
 and the pinned producer's supported file layout. Malformed-file controls
 exercise the rejection paths separately.
+
+For entries the [census](../proof/Silver/StaticTaskAliCensus.lean)
+checks agreement with a supplied worker list. The
+[combined caller proof](../proof/Silver/StaticTaskProjection.lean#L155)
+uses the admitted source to identify the unique worker that can reach
+the entry. Given successful assessment of that job's observed files
+and the final streams' lexical layouts, both ALI phase pairs agree,
+Main has no entry calls and only that worker has the entry in its call set.
+The package must also record the queue. See the [original Linux delivery](evidence/protected-entries-570-20261216/delivery/README.md)
+and [current configuration and validation](evidence/protected-entries-570-20261216/repair584/README.md)
+for the checks and their input comparisons.
 
 The [report projection](../proof/Silver/StaticTaskProjection.lean) starts
 with decoded records. Its successful driver trace reaches the request to
@@ -1978,7 +2005,7 @@ into a fresh private workspace. It rereads the snapshots after writing,
 proof and compilation. One generated project selects Ada 2022 and
 assertion/overflow checking for both tools. For a protected object it also
 selects a [separate compiler-owned configuration file](trusted-boundary.md#library-level-protected-object-boundary)
-for Ravenscar and sequential elaboration. The author units remain unchanged.
+for the Ravenscar requirements and sequential elaboration. The author units remain unchanged.
 
 SPARK Static ghost transcripts record actual read/write byte observations,
 EOF/closure, exact command text and returned status. `Same_Source` and the

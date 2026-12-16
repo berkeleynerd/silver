@@ -17,9 +17,13 @@ has completed the previous step. The
 [Linux producer evidence](evidence/static-tasks-547-20261215/README.md)
 covers the single-worker, distinct-target and shared-target topologies.
 
+The [mailbox](../samples/static_task_mailbox/protected_example.adb)
+illustrates the entry variant with one procedure and one protected entry.
+See [entry admission and service](protected-entries.md) for this extension.
+
 ## Original units
 
-The following schematic uses `P` for the package, `N` for the singleton and
+The following procedure-only schematic uses `P` for the package, `N` for the singleton and
 `T` for a task. The declaration and completion of a second task are optional.
 The two lists have equal lengths and identical order. `Op` names the
 operation chosen separately by each task. Each unit has exactly the shown
@@ -61,7 +65,7 @@ end Main;
 ```
 
 * Each single task declares one object of its anonymous type. No task types,
-  arrays, discriminants, entries, task-local declarations, nested tasks,
+  arrays, discriminants, task entries, task-local declarations, nested tasks,
   allocators or dynamic creation occur. Every written name follows the current
   identifier rules. Task names are distinct ignoring case, cannot equal the
   package or object name and cannot hide Integer, Boolean, True or False.
@@ -73,7 +77,7 @@ end Main;
   have initialized invocation-local scalar objects. The private schema is
   checked over its full domains, including states other workers can produce.
 * A worker has one unlabelled, unconditional loop with exactly one direct
-  selected call and no arguments. All declared procedures must be used.
+  selected call and no arguments. All declared operations must be used.
   The call cannot be elided by a source guard. A procedure can itself decide
   to do nothing. No exit, return, exception handler, delay, I/O, explicit
   synchronization pragma or additional statement is available in a worker.
@@ -110,8 +114,8 @@ both worker identities even when the target is shared.
   program points and an account of interference between them. The
   [finite wrapper and rejection tests](../tests/test_static_task_inventory.py)
   check the boundary for [#543 F3](protected-objects.md#response-to-review-543).
-* **Waiting and time.** Lock contention can delay a call. Entry queues and
-  Boolean barriers need separate bounds in [#419](https://github.com/berkeleynerd/silver/issues/419).
+* **Waiting and time.** Lock contention can delay a call. A [protected entry](protected-entries.md)
+  may also wait indefinitely in a one-place queue.
   Clock arithmetic and absolute delays require a clock-domain argument
   in [#420](https://github.com/berkeleynerd/silver/issues/420).
 * **Environment.** The silent workers share no output stream. Output
@@ -129,8 +133,11 @@ The [Ada single-task and body rules](../references/ada/2022/RM-9-1.html),
 [partition execution](../references/ada/2022/RM-10-2.html) and
 [Ravenscar restrictions](../references/ada/2022/RM-D-13.html) apply together
 with the [SPARK tasking rules](../references/spark/16.1/docs/lrm/source/tasks-and-synchronization.rst).
-The compiler-owned project configuration selects Ravenscar and sequential
-partition elaboration on both proof and build.
+The [compiler-owned configuration](protected-objects-report-capacity.md#producer-and-audit)
+uses Jorvik with seven additional restrictions to preserve the Ravenscar
+requirements. Proof and build both use sequential partition elaboration.
+The [runtime boundary](trusted-boundary.md#static-task-boundary) distinguishes
+the entry caller's wait from the environment task's wait after Main.
 
 Declarations elaborate in source order. Ada permits different orders of
 initialization subject to its dependencies. Each component has a separate
@@ -143,14 +150,16 @@ while another is still activating. The environment reaches Main only after
 activation completes. Returning from the null Main leaves the partition
 active because the workers never reach their ends.
 
-Each worker requests the singleton, waits while it is busy, acquires it,
-executes one terminating action on the state it finds and releases it
-before returning to the loop head. An operation has no outgoing call,
+A worker requests the singleton and waits while it is busy. With only
+procedures, each acquisition runs one terminating body before release.
+An entry call can instead queue. A procedure that opens a queued entry
+services it before release. The caller resumes its loop after completion. An operation has no outgoing call,
 copy-back or external event. Other workers cannot observe an intermediate
 update. The [schedule relation](../proof/Silver/StaticTaskPrefix.lean) and
 [history proof](../proof/Silver/StaticTaskHistory.lean) cover every finite
 prefix, including arbitrarily long delays. They give neither fairness nor
-deadlines. Completion of a particular waiting call depends on scheduling.
+deadlines. Scheduling can delay any call. An entry caller can also wait
+indefinitely for its barrier to open.
 
 Each worker needs its own nontermination and ceiling proofs at its original
 declaration, even if both choose one operation. The pinned producer compares

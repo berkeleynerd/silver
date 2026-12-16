@@ -30,7 +30,7 @@ def bodyRejected : Expr Fn .truth :=
     (.not (.app (.app (.function .stateValid) sourceText) exports))
 
 def resultRejected : Expr Fn .truth :=
-  .orElse (.orElse (.orElse (.orElse (.orElse
+  .orElse (.orElse (.orElse (.orElse (.orElse (.orElse
       (.not (.field .analysisAccepted result))
       (.unitMapNe (.field .infoUnits (.field .analysisPackageInfo result)) (.field .bundleUnits sourceBundle)))
       (.group (.andThen
@@ -38,7 +38,8 @@ def resultRejected : Expr Fn .truth :=
         (.not (.app (.app (.function .hasMainDeclaration) sourceText) (.field .analysisPackageInfo result))))))
       (.not (.app (.app (.function .completeMetadata) sourceText) (.field .analysisPackageInfo result))))
       (.not (.app (.app (.function .functionsValid) sourceText) (.field .analysisMainFunctions result))))
-      (.not (.app (.app (.function .proceduresValid) sourceText) (.field .analysisMainProcedures result)))
+      (.not (.app (.app (.function .proceduresValid) sourceText) (.field .analysisMainProcedures result))))
+      (.not (.app (.app (.function .entryFree) sourceText) (.field .analysisPackageInfo result)))
 
 def analyzeBody : Body :=
   { name := "analyze_application"
@@ -91,6 +92,7 @@ def modelFunctions (calls : ApplicationAdmission.Calls) : ApplicationNative.Call
   | _, .hasMainDeclaration => fun text info => PackageBindings.hasMainDeclaration ⟨1, text⟩ info
   | _, .completeMetadata => fun text info => PackageBindings.completeMetadata ⟨1, text⟩ info
   | _, .functionsValid => fun text functions => decide (FunctionBindings.ValidMetadata text functions)
+  | _, .entryFree => ApplicationPackageNames.entryFree
   | _, .proceduresValid => fun text procedures => decide (ProcedureBindings.ValidMetadata text procedures)
   | _, .packageMain => calls.packageMain
   | _, .analyzeApplication => ApplicationAdmission.analyzeApplication calls

@@ -39,7 +39,7 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Selected on 2026-12-16 — protected entries and Boolean barriers
+**Validated on Linux — protected entries and Boolean barriers
 [#419](https://github.com/berkeleynerd/silver/issues/419).** The
 [owner selected](docs/session-memory.md#2026-12-16--implement-protected-entries-and-boolean-barriers)
 event-driven synchronization after #417 and #418 merged. The
@@ -54,10 +54,19 @@ uses a persistent producer and consumer to exercise a single bounded queue.
 | 4 | Establish automatic discharge and source correspondence for entry, action and task reports | [#573](https://github.com/berkeleynerd/silver/issues/573) |
 | 5 | Validate the integrated example, controls, Rosetta assessment and full delivery with independent review | [#574](https://github.com/berkeleynerd/silver/issues/574) |
 
-Confirm the admitted source forms, barrier evaluation points, storage and
-producer record shapes before relying on them. Keep #419 open through
-integration on main. The owner decides the feature merge. Clock support
+The [entry scope and service rules](docs/protected-entries.md) describe the
+[mailbox](samples/static_task_mailbox/), the one-place queue and the limits
+of bounded observation. [PR #576](https://github.com/berkeleynerd/silver/pull/576) includes the
+[original Linux checks](docs/evidence/protected-entries-570-20261216/delivery/README.md)
+and [#584 runtime qualification](docs/evidence/protected-entries-570-20261216/repair584/README.md).
+Keep #419 open through integration on main. The owner decides the feature
+merge. Clock support
 (#420) remains the provisional successor.
+
+The [Rosetta reassessment](rosetta/assessment-protected-entries-20261216.md)
+tracks `protected-entry-barriers` in [#577](https://github.com/berkeleynerd/silver/issues/577).
+It adds no complete Rosetta task. Events still requires a timed signal.
+The broader `tasking` identifier remains outside this increment.
 
 **Merged on 2026-12-16 — static tasks and persistent loops
 [#418](https://github.com/berkeleynerd/silver/issues/418).** The
@@ -282,7 +291,7 @@ its [bounded plan](docs/ravenscar-tasking-plan.md) records scope, dependencies,
 assurance questions and completion criteria. The package increment is complete
 as recorded below. The completed #444 and #445 batches preceded #417. The
 near-term queue records the merged #417 and #418 increments.
-The owner selected #419 next. #420 remains planned. #421 began with feasibility and
+The #419 entry variant has passed Linux validation. #420 remains planned. #421 began with feasibility and
 remains open for integrated assurance.
 
 **Complete on Linux, 2026-11-30 (PR #424):** the
@@ -308,24 +317,28 @@ authorized by this delivery.
 | 1 | Bounded library packages, initialized library-level state and multiple application units | [#416](https://github.com/berkeleynerd/silver/issues/416) |
 | 2 | One library-level protected object with initialized scalar state and nonblocking procedures and functions, called by the environment task | [#417](https://github.com/berkeleynerd/silver/issues/417) |
 | 3 | A static set of library-level tasks with restricted persistent outer loops | [#418](https://github.com/berkeleynerd/silver/issues/418) |
-| 4 | Protected entries with simple Boolean barriers and statically bounded callers/queues | [#419](https://github.com/berkeleynerd/silver/issues/419) |
+| 4 | One procedure and one Boolean-guarded entry, one worker per operation, queue bound one | [#419](https://github.com/berkeleynerd/silver/issues/419) |
 | 5 | Selected real-time clock operations, safe `Time`/`Time_Span` arithmetic and `delay until` | [#420](https://github.com/berkeleynerd/silver/issues/420) |
 | Cross-cutting; final delivery | Compiler-owned profile configuration, runtime feasibility and integrated tasking assurance | [#421](https://github.com/berkeleynerd/silver/issues/421) |
 
-The #421 configuration/runtime feasibility check begins upfront, before protected
-object proof work; it is not deferred until the final integration. The pinned
+The initial #421 configuration and runtime feasibility check preceded
+the protected object proofs. Integrated assurance remains open. The pinned
 [SPARK concurrency guide](references/spark/16.1/docs/ug/en/source/concurrency.rst)
 permits `pragma Profile (Ravenscar)` and
 `pragma Partition_Elaboration_Policy (Sequential)` in a configuration file.
-Use compiler-owned configuration consistently for proof, build and binding,
-while retaining the Oracle's sole permitted pragma in application source.
+For [#584](https://github.com/berkeleynerd/silver/issues/584), the
+[compiler-owned file](docs/protected-objects-report-capacity.md#producer-and-audit)
+uses Jorvik with seven additional restrictions and Sequential elaboration
+to enforce those requirements throughout proof, build and binding.
+The Oracle's sole permitted pragma in application source is unchanged.
+The wider Jorvik feature assessment remains with #422.
 Confirm the pinned toolchain/runtime recipe and its documented assumptions;
 this plan requires no Oracle amendment or hidden replacement of author source.
-Remaining design decisions include whole-program unit/resource bounds, static
-priority/ceiling choices, the exact shared-state and caller rules, clock-domain
-exhaustion behavior and the runtime's external assumptions. Resolve these in the
-bounded plan before implementing the affected forms; records, task arrays and a
-general-purpose library system are not implicit additions to the scope.
+The admitted forms fix the resource, shared-state, caller and queue bounds
+described above. Remaining decisions include clock-domain exhaustion,
+any new priority or resource requirements and the runtime assumptions
+for timed work. Records, task arrays and a general-purpose library system
+remain outside this scope.
 
 Each increment must establish decidable admission, full-domain safety, complete
 automatic obligation discharge and correspondence to every actual author unit

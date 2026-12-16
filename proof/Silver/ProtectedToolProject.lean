@@ -117,8 +117,18 @@ def Expr.render : Expr → List Char
 local infixr:67 " +ᵢ " => Expr.cat Gap.space
 local infixr:66 " +ₙ " => Expr.cat Gap.line
 
+/-- This configuration preserves the Ada 2022 D.13 Ravenscar requirements.
+The explicit partition limit retains the one-caller check. Without GNAT's
+No_Entry_Queue shortcut, GNAT 16.1 selects the general entry wait loop. -/
 def adc : Expr :=
-  .raw (driver_chars% "pragma Profile (Ravenscar);") +ᵢ .get .lf +ₙ
+  .raw (driver_chars% "pragma Profile (Jorvik);") +ᵢ .get .lf +ₙ
+  .raw (driver_chars% "pragma Restrictions (Max_Entry_Queue_Length => 1);") +ᵢ .get .lf +ₙ
+  .raw (driver_chars% "pragma Restrictions (Max_Protected_Entries => 1);") +ᵢ .get .lf +ₙ
+  .raw (driver_chars% "pragma Restrictions (Simple_Barriers);") +ᵢ .get .lf +ₙ
+  .raw (driver_chars% "pragma Restrictions (No_Implicit_Heap_Allocations);") +ᵢ .get .lf +ₙ
+  .raw (driver_chars% "pragma Restrictions (No_Relative_Delay);") +ᵢ .get .lf +ₙ
+  .raw (driver_chars% "pragma Restrictions (No_Dependence => Ada.Calendar);") +ᵢ .get .lf +ₙ
+  .raw (driver_chars% "pragma Restrictions (No_Dependence => Ada.Synchronous_Barriers);") +ᵢ .get .lf +ₙ
   .raw (driver_chars% "pragma Partition_Elaboration_Policy (Sequential);") +ᵢ .get .lf
 
 def builder : Expr :=
@@ -187,14 +197,29 @@ def buildCommand : Expr :=
   .get .alire +ᵢ .raw (driver_chars% "gprbuild -P ") +ᵢ .get .directory +ᵢ .raw (driver_chars% "/program.gpr -p -j1 -cargs:Ada -gnatdM")
 
 def configurationText : String :=
-  "pragma Profile (Ravenscar);\npragma Partition_Elaboration_Policy (Sequential);\n"
+  "pragma Profile (Jorvik);\n" ++
+  "pragma Restrictions (Max_Entry_Queue_Length => 1);\n" ++
+  "pragma Restrictions (Max_Protected_Entries => 1);\n" ++
+  "pragma Restrictions (Simple_Barriers);\n" ++
+  "pragma Restrictions (No_Implicit_Heap_Allocations);\n" ++
+  "pragma Restrictions (No_Relative_Delay);\n" ++
+  "pragma Restrictions (No_Dependence => Ada.Calendar);\n" ++
+  "pragma Restrictions (No_Dependence => Ada.Synchronous_Barriers);\n" ++
+  "pragma Partition_Elaboration_Policy (Sequential);\n"
 
 def globalPragmas : String :=
   "   package Builder is\n      for Global_Configuration_Pragmas use \"ravenscar.adc\";\n   end Builder;\n"
 
 theorem configuration_exact (localValues : Locals) : adc.eval localValues = configurationText := by
-  change "pragma Profile (Ravenscar);" ++ "\n" ++
-    ("pragma Partition_Elaboration_Policy (Sequential);" ++ "\n") = configurationText
+  change "pragma Profile (Jorvik);" ++ "\n" ++
+    ("pragma Restrictions (Max_Entry_Queue_Length => 1);" ++ "\n" ++
+    ("pragma Restrictions (Max_Protected_Entries => 1);" ++ "\n" ++
+    ("pragma Restrictions (Simple_Barriers);" ++ "\n" ++
+    ("pragma Restrictions (No_Implicit_Heap_Allocations);" ++ "\n" ++
+    ("pragma Restrictions (No_Relative_Delay);" ++ "\n" ++
+    ("pragma Restrictions (No_Dependence => Ada.Calendar);" ++ "\n" ++
+    ("pragma Restrictions (No_Dependence => Ada.Synchronous_Barriers);" ++ "\n" ++
+    ("pragma Partition_Elaboration_Policy (Sequential);" ++ "\n")))))))) = configurationText
   decide +kernel
 
 theorem builder_exact (localValues : Locals) : builder.eval localValues = globalPragmas := by

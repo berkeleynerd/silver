@@ -20,6 +20,17 @@ ROOT = Path(__file__).resolve().parents[1]
 HOST = native_layout(ROOT)
 SILVER = HOST.compiler / "bin" / "silver"
 CANONICAL = b"procedure Main is pragma SPARK_Mode (On); begin null; end Main;"
+PROTECTED_CONFIGURATION = (
+    b"pragma Profile (Jorvik);\n"
+    b"pragma Restrictions (Max_Entry_Queue_Length => 1);\n"
+    b"pragma Restrictions (Max_Protected_Entries => 1);\n"
+    b"pragma Restrictions (Simple_Barriers);\n"
+    b"pragma Restrictions (No_Implicit_Heap_Allocations);\n"
+    b"pragma Restrictions (No_Relative_Delay);\n"
+    b"pragma Restrictions (No_Dependence => Ada.Calendar);\n"
+    b"pragma Restrictions (No_Dependence => Ada.Synchronous_Barriers);\n"
+    b"pragma Partition_Elaboration_Policy (Sequential);\n"
+)
 
 
 @contextmanager
@@ -155,6 +166,17 @@ class SilverIntegrationTests(unittest.TestCase):
         self.assertTrue(tasks["shared_operation_target"])
         self.assertTrue(tasks["each_operation_has_worker"])
         self.assertFalse(tasks["normal_partition_termination"])
+        self.assertEqual(tasks["second_operation_alternative"], "protected_entry_barriers")
+        entry = constructs[tasks["second_operation_alternative"]]["conditions"]
+        self.assertEqual(entry["package_form"], "static_protected_task_loops")
+        self.assertEqual(entry["operation_order"], ["procedure", "entry"])
+        self.assertEqual(entry["worker_count"], 2)
+        self.assertEqual(entry["parameter_count"], 0)
+        self.assertEqual(entry["queue_bound"], 1)
+        self.assertFalse(entry["eventual_opening_required"])
+        self.assertEqual(catalogue[entry["entry_declaration_tokens"]], ["entry", "<operation_name>", ";"])
+        self.assertEqual(catalogue[entry["entry_header_tokens"]],
+                         ["entry", "<same_operation_name>", "when", "<private_boolean_name>", "is"])
         compositions = {item["name"]: item for item in catalogue["compositions"]}
         self.assertEqual(set(compositions),
                          {"null", "static_statements", "argument_statements", "static_protected_tasks"})
@@ -839,7 +861,7 @@ class SilverIntegrationTests(unittest.TestCase):
         author_units.mkdir()
         for filename, digest in protected["sources"].items():
             (author_units / filename).write_bytes(blob(digest))
-        (sandbox / "expected-ravenscar.adc").write_bytes(blob(protected["configuration"]))
+        (sandbox / "expected-ravenscar.adc").write_bytes(PROTECTED_CONFIGURATION)
         reports = sandbox / "protected-reports"
         for filename, digest in protected["reports"].items():
             destination = reports / filename

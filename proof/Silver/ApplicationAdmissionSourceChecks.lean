@@ -1,6 +1,7 @@
 module
 
 public import Silver.ApplicationAdmissionSourceShape
+public import Silver.ApplicationEntrySourceChecks
 public import Silver.OutputSpecCertificate
 public import Silver.OutputBodyCertificate
 import all Init.Data.Repr
@@ -17,6 +18,7 @@ set_option maxHeartbeats 10000000
 
 theorem actual_checked : Checked Silver.Source.outputSpecTokens Silver.Source.outputBodyTokens where
   trees := checked_trees
+  entries := ApplicationPackageNames.EntryNative.actual
   wrapperHeader := by decide +kernel
   wrapperBody := by
     simp only [analyzeBody, Body.render, Command.list, List.foldr, Command.render, Command.renderElse]

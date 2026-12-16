@@ -36,12 +36,16 @@ package Silver_Static_Task_Evidence with SPARK_Mode => On is
 end Silver_Static_Task_Evidence;
 "###
 
+/-- Flatten by section so the kernel need not copy the preceding source
+for every field in a long left-associated append. -/
 def Program.render (p : Program) : List Char :=
+  List.flatten [
   driver_chars% r###"with Interfaces.C;
 with System;
 with Silver_Application_Report_Metadata;
 with Silver_Application_Units;
 with Silver_Libc;
+with Silver_Output_Lexical;
 with Silver_Platform;
 
 package body Silver_Static_Task_Evidence with SPARK_Mode => On is
@@ -75,6 +79,12 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
      (Name'First = 1 and then Name'Length <= Packages.Max_Source_Length)
      with Global => null;
 
+   --  The operation table uses the nullary procedure representation for
+   --  both actions. Read the introducer at the original declaration.
+"### ++
+  Entries.usesEntry.source,
+  driver_chars% r###"
+
    --  Every expanded name uses disjoint identifiers in the shared source
    --  budget, plus GNAT's separators and suffixes. The release also fits
    --  one word. An overlong field cannot match its retained prefix.
@@ -91,19 +101,38 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
   driver_chars% r###")
      with Global => null;
 
-   --  Selected graph rows have at most five fields. Saturating at six
-   --  detects trailing data without bounding the size of unrelated rows.
-   type Word_Array is array (1 .. 5) of Word;
+   --  Five permanent fields suffice for the direct and locking graph.
+   --  Reuse the sixth for each subsequent word of EK_GLOBALS. Capture
+   --  the entity kind and the unique ENTRY_CALLS suffix without a limit
+   --  on the width or number of intermediate fields.
+   type Tail_Step is (Need_Kind, Find_Calls, Need_Count, Need_Target,
+                      "### ++
+  List.intercalate (driver_chars% ", ") (Entries.trailer.map Entries.Guard.label) ++
+  driver_chars% r###", Done, Invalid);
+   type Globals_Tail is record
+      Step : Tail_Step := Need_Kind;
+      Entity, Target : Word;
+      One : Boolean := False;
+   end record;
+   type Word_Array is array (1 .. 6) of Word;
    type Line is record
       Fields : Word_Array;
-      Count : Natural range 0 .. Word_Array'Last + 1 := 0;
+      Count : Natural range 0 .. Word_Array'Last := 0;
+      Tail : Globals_Tail;
       In_Word, Absolute_Dependency : Boolean := False;
    end record;
+
+   procedure Tail_Word (Tail : in out Globals_Tail; Item : Word) with Global => null is
+   begin
+      "### ++
+  Entries.tailWord.source ++
+  driver_chars% r###"
+   end Tail_Word;
 
    procedure Append (Row : in out Line; C : Character) with Global => null is
    begin
       "### ++
-  (Native.append (α := Native.Parser)).source ++
+  (Native.append (α := Native.Combined)).source,
   driver_chars% r###"
    end Append;
 
@@ -121,16 +150,21 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
    subtype Hash is String (1 .. 8);
    type Section is (Need_Body, Need_Spec, Need_Dependency, Need_Version, Graph, Finished);
    type Worker_Set is array (Tasks.Worker_Index) of Boolean;
+   type Entry_Item is ("### ++
+  List.intercalate (driver_chars% ", ") (Entries.slots.map Entries.Item.label) ++
+  driver_chars% r###");
+   type Entry_Set is array (Entry_Item) of Boolean;
    type Parser is record
       Good : Boolean := True;
       Part : Section := "### ++
-  Native.initialSection.label ++
+  Native.initialSection.label,
   driver_chars% r###";
       Spec_Hash : Hash := (others => ' ');
       Release : Word;
       Root, Singleton : Boolean := False;
       Actions : Packages.Routine_Set := Packages.Empty_Routine_Set;
       Instances, Calls, Locks : Worker_Set := (others => False);
+      Seen : Entry_Set := (others => False);
    end record;
 
    --  U identifies each physical unit. The selected D record supplies
@@ -157,7 +191,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
   literal (Ali.Tag.word .adb) ++
   driver_chars% r###"));
             "### ++
-  Native.Section.assignByMain Native.afterBody ++
+  Native.Section.assignByMain Native.afterBody,
   driver_chars% r###"
          else
             State.Good := State.Part = Need_Spec and then Row.Count >= 4
@@ -167,7 +201,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
   literal (Ali.Tag.word .ads) ++
   driver_chars% r###");
             "### ++
-  Native.afterSpec.assign ++
+  Native.afterSpec.assign,
   driver_chars% r###"
          end if;
       elsif Matches (F (1), "### ++
@@ -186,7 +220,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
   driver_chars% r###");
             State.Spec_Hash := F (4).Data (Hash'Range);
             "### ++
-  Native.afterDependency.assign ++
+  Native.afterDependency.assign,
   driver_chars% r###"
          end if;
       elsif Matches (F (1), "### ++
@@ -204,16 +238,29 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
   Native.afterVersion.assign ++
   driver_chars% r###"
       elsif Matches (F (1), "### ++
-  literal (Ali.Tag.word .graph) ++
+  literal (Ali.Tag.word .graph),
   driver_chars% r###") then
          State.Good := False;
       end if;
    end Header_Row;
 
+   function Required (Item : Entry_Item; Main, Has_Entry : Boolean) return Boolean is
+     ("### ++
+  Entries.required.source ++
+  driver_chars% r###")
+     with Global => null;
+
+   --  The producer uses the anonymous type for direct calls and locking,
+   --  but the object itself for the queue and the worker's entry call.
+   --  Zero is the producer's queue operand, not a bound on live callers.
+"### ++
+  Entries.entryMatch.source,
+  driver_chars% r###"
+
    type Worker_Row is (Instance, Direct, Locking);
 
    procedure Graph_Row
-     (State : in out Parser; Row : Line; Main : Boolean; Source, Unit_Name : String;
+     (State : in out Parser; Row : Line; Main, Has_Entry : Boolean; Source, Unit_Name : String;
       Info : Packages.Metadata; Workers : Tasks.Topology)
      with Global => null, Pre => Bounded (Unit_Name)
    is
@@ -236,6 +283,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
   Native.afterMarker.assign ++
   driver_chars% r###"
          return;
+      "### ++
+  Entries.inspect.source,
+  driver_chars% r###"
       elsif Matches (F (2), "### ++
   literal singletonTag.toList ++
   driver_chars% r###") then
@@ -259,7 +309,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
             elsif not Main then
                for R in 1 .. Info.Protected_Routine_Count loop
                   if Matches (F (3), Object_Name & "### ++
-  literal actionSuffix.toList ++
+  literal actionSuffix.toList,
   driver_chars% r###" & Spelling (Source, Info.Routines (R).Spec_Name)) then
                      State.Good := not State.Actions (R) and then Matches (F (4), "0");
                      State.Actions (R) := True;
@@ -295,7 +345,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
   WorkerName.declaration.render ++
   driver_chars% r###");
             --  Bound_Worker checks the spelling at this call site against
-            --  the resolved procedure declaration before either ALI is read.
+            --  the resolved operation declaration before either ALI is read.
             Target : constant String := Object_Name & "### ++
   literal actionSuffix.toList ++
   driver_chars% r###" & Spelling (Source, "### ++
@@ -303,7 +353,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
   driver_chars% r###");
          begin
             if Matches (F (3), Worker_Name & "### ++
-  literal taskSuffix.toList ++
+  literal taskSuffix.toList,
   driver_chars% r###") then
                case Kind is
                   "### ++
@@ -313,7 +363,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
   Kind.direct.branch (pattern .direct) ++
   driver_chars% r###"
                   "### ++
-  Kind.locking.branch (pattern .locking) ++
+  Kind.locking.branch (pattern .locking),
   driver_chars% r###"
                end case;
                return;
@@ -324,7 +374,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
    end Graph_Row;
 
    function Covered
-     (State : Parser; Main : Boolean; Info : Packages.Metadata; Workers : Tasks.Topology) return Boolean is
+     (State : Parser; Main, Has_Entry : Boolean; Info : Packages.Metadata; Workers : Tasks.Topology) return Boolean is
      ("### ++
   Native.coverage.source ++
   driver_chars% r###")
@@ -339,6 +389,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
          and then Bounded (Stem) and then Bounded (Unit_Name)
    is
       use Silver_Libc;
+      Has_Entry : constant Boolean := Uses_Entry (Source, Info);
       Left, Right : System.Address;
       State : Parser;
       Row : Line;
@@ -347,7 +398,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
       EOF : Boolean := False;
    begin
       "### ++
-  Native.reader.source ++
+  Native.reader.source,
   driver_chars% r###"
    end Read_Unit;
 
@@ -400,7 +451,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
       end;
    end Assess;
 end Silver_Static_Task_Evidence;
-"###
+"###]
 
 theorem spec_exact : Source.taskEvidenceSpec = String.ofList specification := by
   kernel_exact (Eq.refl Source.taskEvidenceSpec)

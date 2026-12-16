@@ -16,7 +16,7 @@ from unittest import mock
 import xml.etree.ElementTree as ET
 
 from scripts.check_evidence import audit_reports
-from tests.test_silver import HOST, ROOT, SILVER, invoke
+from tests.test_silver import HOST, PROTECTED_CONFIGURATION, ROOT, SILVER, invoke
 from tests.test_static_task_execution import check_static_task_execution
 
 
@@ -353,8 +353,7 @@ class SupportedSampleTests(unittest.TestCase):
                                      f"missing byte-identical original unit: {name}")
                 if protected:
                     self.assertEqual((workspace / "ravenscar.adc").read_bytes(),
-                                     b"pragma Profile (Ravenscar);\n"
-                                     b"pragma Partition_Elaboration_Policy (Sequential);\n")
+                                     PROTECTED_CONFIGURATION)
                     self.assertIn('for Global_Configuration_Pragmas use "ravenscar.adc";',
                                   (workspace / "program.gpr").read_text())
                 reports = list(workspace.rglob("gnatprove.sarif"))

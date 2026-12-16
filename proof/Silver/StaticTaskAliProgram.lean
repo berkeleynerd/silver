@@ -10,10 +10,53 @@ noncomputable section
 namespace Silver.Packages.ProtectedObjects.StaticTasks.Graph
 open ScalarFunctions.Initializers.MainPhysical.Application.CurrentTools.Protected
 open Driver (Job)
-open Ali (Files Bytes)
+open Ali (Files Bytes Line)
 
 set_option maxRecDepth 8192
 set_option maxHeartbeats 550000
+
+namespace Entries
+
+private theorem Layout.member {e : Env} {rows : List Line} {ks : List Item} {k : Item}
+    (layout : Layout e rows ks) (inside : k ∈ ks) :
+    ∃ row ∈ rows, Shape (expect e k) row := by
+  induction layout with
+  | nil => contradiction
+  | skip _ _ ih =>
+    obtain ⟨row, mem, actual⟩ := ih inside
+    exact ⟨row, .tail _ mem, actual⟩
+  | keep _ shape _ ih =>
+    rcases List.mem_cons.mp inside with rfl | later
+    · exact ⟨_, .head _, shape⟩
+    · obtain ⟨row, mem, actual⟩ := ih later
+      exact ⟨row, .tail _ mem, actual⟩
+
+/-- The same spelling is required for the queue and each selected
+entry-call set. The target is read at the worker's declaration index,
+so swapping the two task declarations requires no change of policy. -/
+theorem package_records {rows : List Line} {u : Job} {ws : List Reader.Worker}
+    (evidence : Census (context u ws false) rows) (present : declared u = true) :
+    [graphTag.toList, queueTag, (forJob u ws).entryName.toList, zero] ∈ rows ∧
+    (∀ i, i = 1 ∨ i = 2 → ∀ w, ws[i-1]? = some w →
+      ∃ row ∈ rows, Shape (.globals ((forJob u ws).worker i ++ taskSuffix).toList taskKind
+        (if w.target = 2 then some (forJob u ws).entryName.toList else none)) row) := by
+  obtain ⟨ks, layout, _, all⟩ := evidence
+  have actual (k : Item) := layout.member ((all k).mpr (by simp [required, context, present]))
+  obtain ⟨row, member, printed⟩ := actual .queue
+  rw [printed] at member
+  refine ⟨member, ?_⟩
+  intro i index w selected
+  have workerRow : ∃ row ∈ rows, Shape (worker (context u ws false) i) row := by
+    rcases index with rfl | rfl
+    · exact actual .first
+    · exact actual .second
+  have target : (context u ws false).ns.target i = w.target := by
+    change ((ws[i - 1]?).map Reader.Worker.target).getD 0 = w.target
+    rw [selected]; rfl
+  simp only [worker, target] at workerRow
+  exact workerRow
+
+end Entries
 
 inductive File | main | mainPhase | library | libraryPhase
 
@@ -153,6 +196,33 @@ def Program.execute (p : Program) (input : Driver.Gate.TaskInput)
 theorem fail_closed (input : Driver.Gate.TaskInput) (validPath : String → Bool) (files : Option Files) :
     program.execute input false validPath files = false ∧ program.execute input true validPath none = false :=
   ⟨rfl, by simp [Program.execute]⟩
+
+/-- In the converse direction successful assessment alone identifies the
+two actual reads and the release and checksum comparison. In particular
+neither a producer census nor a paired-stream assumption is used here. -/
+theorem accepted_reads {q : Driver.Gate.TaskInput} {valid : Bool}
+    {validPath : String → Bool} {files : Option Files}
+    (accepted : program.execute q valid validPath files = true) :
+    ∃ (fs : Files) (one two : Ali.Header), files = some fs ∧
+      Native.readUnit q.unit q.workers true q.stem fs.main fs.mainPhaseOne = some one ∧
+      Native.readUnit q.unit q.workers false q.stem fs.packageFinal fs.packagePhaseOne = some two ∧
+      one.checksum = two.checksum ∧ one.release = two.release := by
+  cases files with
+  | none => simp [Program.execute] at accepted
+  | some fs =>
+    cases firstRead : program.one.invoke q fs with
+    | none => simp [Program.execute, firstRead] at accepted
+    | some one =>
+      cases secondRead : program.two.invoke q fs with
+      | none => simp [Program.execute, firstRead, secondRead] at accepted
+      | some two =>
+        refine ⟨fs, one, two, rfl, firstRead, secondRead, ?_⟩
+        simp only [Program.execute, firstRead, secondRead] at accepted
+        split at accepted
+        · contradiction
+        · split at accepted
+          · simpa [compare] using accepted
+          · contradiction
 
 open PackageBindings in
 theorem stem_bounds {unit : Job} (capacity : Ali.Capacities unit) :

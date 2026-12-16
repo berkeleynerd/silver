@@ -24,7 +24,8 @@ def checkedResult (callees : Callees) (sources : Bundle) (value : AnalysisResult
         !(callees.function _ .hasMainDeclaration text value.packageInfo)) ||
       !(callees.function _ .completeMetadata text value.packageInfo) ||
       !(callees.function _ .functionsValid text value.mainFunctions) ||
-      !(callees.function _ .proceduresValid text value.mainProcedures) then invalidAnalysis
+      !(callees.function _ .proceduresValid text value.mainProcedures) ||
+      !(callees.function _ .entryFree text value.packageInfo) then invalidAnalysis
   else value
 
 /-- The final application guard either preserves the complete Main result,

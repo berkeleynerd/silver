@@ -61,9 +61,23 @@ sources for GNATprove and GPRbuild. It sets `Builder.Global_Configuration_Pragma
 to the compiler-owned file containing these pragmas.
 
 ```ada
-pragma Profile (Ravenscar);
+pragma Profile (Jorvik);
+pragma Restrictions (Max_Entry_Queue_Length => 1);
+pragma Restrictions (Max_Protected_Entries => 1);
+pragma Restrictions (Simple_Barriers);
+pragma Restrictions (No_Implicit_Heap_Allocations);
+pragma Restrictions (No_Relative_Delay);
+pragma Restrictions (No_Dependence => Ada.Calendar);
+pragma Restrictions (No_Dependence => Ada.Synchronous_Barriers);
 pragma Partition_Elaboration_Policy (Sequential);
 ```
+
+The [driver](../src/silver.adb) writes 426 bytes with an LF after each
+line. The 4,096-byte comparison buffer covers this file.
+The [Lean rendering](../proof/Silver/ProtectedToolProject.lean) uses the
+same text. The [profile review](evidence/protected-entries-570-20261216/repair584/profile-review.md)
+compares the restrictions with Ada 2022 D.13. The qualified GNAT entry
+path depends on this complete configuration.
 
 The package route uses the production Image adapter, explicit indexed unit
 naming and `-U --mode=all --report=all --warnings=continue --checks-as-errors=on

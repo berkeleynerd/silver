@@ -1,5 +1,6 @@
 module
 
+public import Silver.ApplicationEntryReaders
 public import Silver.ApplicationUnitsEquations
 public import Silver.PackageBindings
 public import Silver.PredicateBodyScanner
@@ -81,7 +82,8 @@ def resultValid (sources : Bundle) (result : AnalysisResult) : Bool :=
       !PackageBindings.hasMainDeclaration ⟨1, sources.pool.take sources.used⟩ result.packageInfo) &&
     PackageBindings.completeMetadata ⟨1, sources.pool.take sources.used⟩ result.packageInfo &&
     decide (FunctionBindings.ValidMetadata (sources.pool.take sources.used) result.mainFunctions) &&
-    decide (ProcedureBindings.ValidMetadata (sources.pool.take sources.used) result.mainProcedures)
+    decide (ProcedureBindings.ValidMetadata (sources.pool.take sources.used) result.mainProcedures) &&
+    ApplicationPackageNames.entryFree (sources.pool.take sources.used) result.packageInfo
 
 def analyzeApplication (calls : Calls) (sources : Bundle) : AnalysisResult :=
   let text := sources.pool.take sources.used
@@ -171,9 +173,20 @@ theorem analyzeApplication_post {calls : Calls} {sources : Bundle}
   have trace := analyzeApplication_trace accepted
   obtain ⟨specification, body, _, _, _, _, _, _, _, _, valid⟩ := trace.readers
   simp only [resultValid, Bool.and_eq_true, decide_eq_true_eq, unitsEqual_iff] at valid
+  replace valid := valid.1
   refine ⟨⟨represented, trace.layout⟩, valid.1.1.1.1.2, ?_, valid.1.1.2, valid.1.2, valid.2⟩
   intro present
   simpa only [show decide ((analyzeApplication calls sources).packageInfo.protectedObject ≠ {}) = true from
     decide_eq_true present, Bool.true_and, Bool.not_not] using valid.1.1.1.2
+
+/-- Finite dispatch excludes an entry in either original unit, including an
+unused operation and a call hidden behind an ordinary package procedure. -/
+theorem analyzeApplication_entry_free {calls : Calls} {sources : Bundle}
+    (accepted : (analyzeApplication calls sources).accepted = true) :
+    ApplicationPackageNames.entryFree (sources.pool.take sources.used)
+      (analyzeApplication calls sources).packageInfo = true := by
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, valid⟩ := (analyzeApplication_trace accepted).readers
+  simp only [resultValid, Bool.and_eq_true] at valid
+  exact valid.2
 
 end Silver.ApplicationAdmission

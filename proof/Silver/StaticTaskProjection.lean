@@ -140,6 +140,68 @@ theorem job_capacity (host : Host) (a : Inventory ctx sources) :
   · exact Nat.zero_le _
   · exact Nat.zero_le _
 
+/-- Both consumers recover the entry at the same original byte offset. -/
+theorem ali_barrier (host : Host) (a : Inventory ctx sources) :
+    Graph.Entries.declared (a.reading.job host) = a.barrier.isSome := by
+  apply Bool.eq_iff_iff.mpr
+  simp only [Graph.Entries.declared, decide_eq_true_eq]
+  exact a.barrier_iff.symm
+
+open Graph Graph.Entries in
+/-- With arbitrary tokenized bytes at the four actual paths, a successful
+assessment must identify the one caller that can reach the entry in the
+source call graph. Both phases of each unit agree, Main has an empty
+entry-call set, and all other workers have empty entry-call sets. -/
+theorem ali_entry_caller {b : Barrier} {rows mainRows : List CurrentTools.Protected.Ali.Line}
+    {files : Files}
+    (present : a.barrier = some b)
+    (accepted : ReportsMatch o.responses (a.reading.job host) a.original.workers)
+    (observed : openFiles (Gate.taskCall.inputs (a.reading.job host) a.original.workers) o.lookup =
+      some files)
+    (mainPhysical : CurrentTools.Protected.Ali.Layout files.main mainRows)
+    (physical : CurrentTools.Protected.Ali.Layout files.packageFinal rows) :
+    let ns := forJob (a.reading.job host) a.original.workers
+    files.main = files.mainPhaseOne ∧ files.packageFinal = files.packagePhaseOne ∧
+    Census (Graph.Entries.context (a.reading.job host) a.original.workers true) mainRows ∧
+    Census (Graph.Entries.context (a.reading.job host) a.original.workers false) rows ∧
+    [graphTag.toList, queueTag, ns.entryName.toList, zero] ∈ rows ∧
+    ∃ i, Reaches a.reading (.worker i) b.target ∧
+      (∀ caller, Reaches a.reading caller b.target → caller = .worker i) ∧
+      ∀ j : Fin a.original.workers.length, ∃ row ∈ rows,
+        Shape (.globals (ns.worker (j.val + 1) ++ taskSuffix).toList taskKind
+          (if j = i then some ns.entryName.toList else none)) row := by
+  have entry : declared (a.reading.job host) = true := by
+    simp [ali_barrier, present]
+  have passed := accepted.2.1
+  dsimp only [Observation.responses] at passed
+  obtain ⟨actual, _, _, opened, mainRead, libRead, _⟩ := accepted_reads passed
+  rw [observed] at opened
+  cases Option.some.inj opened
+  obtain ⟨mainPaired, mainAudit⟩ := Graph.Native.readUnit_entries mainPhysical mainRead
+  obtain ⟨paired, census⟩ := Graph.Native.readUnit_entries physical libRead
+  obtain ⟨queue, workers⟩ := package_records (u := a.reading.job host) (ws := a.original.workers) census entry
+  obtain ⟨_, i, reaches, unique⟩ := a.entry_source present
+  refine ⟨mainPaired, paired, mainAudit, census, queue, i, reaches, unique, ?_⟩
+  intro j
+  have index : j.val + 1 = 1 ∨ j.val + 1 = 2 := by
+    have := a.count
+    omega
+  have actual : a.original.workers[j.val + 1 - 1]? = some (a.worker j) := by
+    rw [Nat.add_sub_cancel]
+    exact List.getElem?_eq_getElem j.isLt
+  have ordinal := (a.barrier_source present).1
+  have target : (a.worker j).target = 2 ↔ j = i := by
+    constructor
+    · intro hits
+      exact Caller.worker.inj (unique (.worker j) (.direct (hits.trans ordinal.symm)))
+    · intro same
+      subst j
+      have hits : (a.worker i).target = b.target := path_is_direct reaches
+      exact hits.trans ordinal
+  have selected := workers _ index _ actual
+  simp only [target] at selected
+  exact selected
+
 /-- Name lengths, pre-file inventory validation and the layout of both
 report inputs follow from inspection. GNAT supplies no such success bits. -/
 theorem report_match (admitted : inspect ctx sources bounded = some a)
@@ -154,11 +216,12 @@ theorem report_match (admitted : inspect ctx sources bounded = some a)
   have bound : boundInput (Gate.taskCall.inputs (a.reading.job host) a.original.workers) :=
     (Bounds.evidence_iff _ _ _).mpr a.bound
   have capacity := job_capacity host a
+  have widths := Graph.widths capacity a.bound_worker (a.bound.routines ▸ a.bound.bounded)
   dsimp only [Observation.responses]
   rw [decide_eq_true bound, Graph.calls_at_paths _ _ _ _ _ e.observed e.paths
-    e.mainLayout e.packageLayout capacity (Graph.widths capacity a.bound_worker) e.distinct]
+    e.mainLayout e.packageLayout capacity widths e.distinct]
   exact Graph.matched e.mainLayout e.packageLayout capacity
-    (Graph.widths capacity a.bound_worker) e.distinct e.checksum e.release
+    widths e.distinct e.checksum e.release
 
 /-- The active task rows select the physical pair of indices used by
 Direct_Target. In particular a second worker may also use action one. -/

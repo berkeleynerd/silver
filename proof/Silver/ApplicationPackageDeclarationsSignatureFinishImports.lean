@@ -24,15 +24,13 @@ theorem signature_after_type (library : NameLibraries) (other : SignatureCalls)
     · exact framed.cursor
   have tokenValid : ValidToken (if completing then ShellToken.word "is" else .symbol ";") := by
     cases completing <;> unfold ValidToken <;> decide
-  have lexical (kind : PackageBindings.RoutineKind) :
-      library.shared.composed.function .takeToken text
-          (if kind = .function then mark.after else state.header.position)
-          (if completing then .word "is" else .symbol ";") =
-        tokenAfter text (if kind = .function then mark.after else state.header.position)
-          (if completing then .word "is" else .symbol ";") := by
-    have meaning := interpreted_take _ library.shared.inherited text valid
-      (if kind = .function then mark.after else state.header.position)
-      (if completing then ShellToken.word "is" else .symbol ";") (positionBound kind) tokenValid
+  have lexical (kind : PackageBindings.RoutineKind) (updated : PackageBindings.Routine) :
+      let pos := afterBarrier text (if kind = .function then mark.after else state.header.position) updated completing
+      library.shared.composed.function .takeToken text pos (if completing then .word "is" else .symbol ";") =
+        tokenAfter text pos (if completing then .word "is" else .symbol ";") := by
+    have meaning := interpreted_take _ library.shared.inherited text valid _
+      (if completing then ShellToken.word "is" else .symbol ";")
+      (afterBarrier_bound text _ updated completing (positionBound kind)) tokenValid
     cases completing <;> exact meaning
   have checked (position : Nat) := ApplicationPackageFrames.Native.frameCalls_valid
     library.shared library.validity text valid {state.header with position} ⟨(framed.imported_types valid).functions, (framed.imported_types valid).procedures,

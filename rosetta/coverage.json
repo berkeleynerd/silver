@@ -35,7 +35,8 @@
   "scalar-expression-calls",
   "procedure-runtime-effects",
   "library-level-protected-objects",
-  "static-protected-task-loops"
+  "static-protected-task-loops",
+  "protected-entry-barriers"
  ],
  "tasks": {
   "100 doors": {
@@ -21735,15 +21736,15 @@
     "records",
     "packages"
    ],
-   "summary": "A manual-reset event must release a waiting worker after a one-second delay. The example needs a delay and a continuation after notification, beyond the fixed protected call loop.",
+   "summary": "A worker can wait on a private Boolean and the entry body can leave the flag set. The task also requires a one-second delay before the signal. Silver has no such delay in a worker.",
    "confidence": "high",
    "review": {
-    "date": "2026-12-15",
-    "record": "assessment-static-tasks-20261215.md#review-of-the-remaining-tasking-candidates",
-    "model": "gpt-6.2-sol",
-    "effort": "xhigh",
-    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
-    "method": "Compared the captured task requirements and the assessed design with the bounded static protected task grammar."
+    "date": "2026-12-16",
+    "record": "assessment-protected-entries-20261216.md",
+    "model": "Codex",
+    "effort": "unverified",
+    "setting_evidence": "Integration lead review. Runtime model version and effort unavailable for independent verification.",
+    "method": "Compared the captured task and existing assessment with the single entry, fixed worker roles and permitted effects."
    }
   },
   "Evolutionary algorithm": {
@@ -41386,15 +41387,15 @@
     "subprograms",
     "packages"
    ],
-   "summary": "Concurrent units must acquire a counting semaphore, report, delay and release. The proposed waiting entry and worker output and delay require additional operations and effects.",
+   "summary": "The counting semaphore must let a worker acquire, report, delay two seconds and release. The single entry has one possible caller and each worker can call only one operation. Worker output and delay remain unavailable.",
    "confidence": "medium",
    "review": {
-    "date": "2026-12-15",
-    "record": "assessment-static-tasks-20261215.md#review-of-the-remaining-tasking-candidates",
-    "model": "gpt-6.2-sol",
-    "effort": "xhigh",
-    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
-    "method": "Compared the captured task requirements and the assessed design with the bounded static protected task grammar."
+    "date": "2026-12-16",
+    "record": "assessment-protected-entries-20261216.md",
+    "model": "Codex",
+    "effort": "unverified",
+    "setting_evidence": "Integration lead review. Runtime model version and effort unavailable for independent verification.",
+    "method": "Compared the captured task and existing assessment with the single entry, fixed worker roles and permitted effects."
    }
   },
   "Metronome": {
@@ -43596,15 +43597,15 @@
    ],
    "size": 55,
    "approach": "A protected mutex has a Boolean availability flag, a Seize entry that waits for availability and clears the flag, and a Release procedure that restores it. Two persistent workers exercise the API in bounded loops, with one reporting acquisitions, then wait. This shared entry would need a profile such as Jorvik.",
-   "summary": "The mutex exposes separate acquire and release operations across a critical section. The protected-object grammar supplies no entry to wait for a previous caller to release the mutex.",
+   "summary": "A worker can wait at a guarded entry. The assessed mutex requires each client to acquire and release around its own critical section. The one-call loop cannot express that sequence or multiple waiting clients.",
    "confidence": "high",
    "review": {
-    "date": "2026-12-13",
-    "record": "assessment-protected-objects-20261211.md#tasking-review",
-    "model": "gpt-6.3-astra",
-    "effort": "xhigh",
-    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
-    "method": "Compared the captured task with the protected-object grammar, compiler configuration, pinned SPARK tasking rules and Rosetta rubric. Static review only."
+    "date": "2026-12-16",
+    "record": "assessment-protected-entries-20261216.md",
+    "model": "Codex",
+    "effort": "unverified",
+    "setting_evidence": "Integration lead review. Runtime model version and effort unavailable for independent verification.",
+    "method": "Compared the captured task and existing assessment with the single entry, fixed worker roles and permitted effects."
    }
   },
   "Mutual recursion": {

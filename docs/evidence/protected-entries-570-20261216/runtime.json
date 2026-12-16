@@ -1,0 +1,43 @@
+{
+  "runtime": {
+    "s-tposen.adb": "3dec91b562d63077ec65269066655484874f50aca9a16f5ac986a2f25ad1490c",
+    "s-tposen.ads": "974ed014d7b3da0270b1fb8b5cbf2b5f369bce41c1eac6358354f1bb46057621",
+    "s-taprob.ads": "d58e9742c835e214a77d7a432df2d438a0db5e5f19c142a8fda9dfc2ddc4b1d6"
+  },
+  "event": {
+    "binder_spec_sha256": "6bdf3204b63a592e16b5e84f7e34f28ba96f472eeb4525ebcacd8018d46fe332",
+    "package_object_sha256": "6f35654ace26c60882ac1afe88c1d80da3dff4b6364b363e06ffa13164fe10ef",
+    "single_entry_imports": [
+      "system__tasking__protected_objects__single_entry__exceptional_complete_single_entry_body",
+      "system__tasking__protected_objects__single_entry__initialize_protection_entry",
+      "system__tasking__protected_objects__single_entry__lock_entry",
+      "system__tasking__protected_objects__single_entry__protected_single_entry_call",
+      "system__tasking__protected_objects__single_entry__protection_entryIP",
+      "system__tasking__protected_objects__single_entry__service_entry"
+    ],
+    "object_bytes": {
+      "protected_example__gateTA": 16,
+      "protected_example__gate": 152,
+      "protected_example__producer": 3504,
+      "protected_example__consumer": 3504
+    }
+  },
+  "initially-open": {
+    "binder_spec_sha256": "d03e5f5d9004a2eff8fa3c605ce1c89bc5d0bba5834436838cadafe1b2418f66",
+    "package_object_sha256": "62272047d733a608a60b7029f89fff8ce92889e1a230721fb521272841c03fb2",
+    "single_entry_imports": [
+      "system__tasking__protected_objects__single_entry__exceptional_complete_single_entry_body",
+      "system__tasking__protected_objects__single_entry__initialize_protection_entry",
+      "system__tasking__protected_objects__single_entry__lock_entry",
+      "system__tasking__protected_objects__single_entry__protected_single_entry_call",
+      "system__tasking__protected_objects__single_entry__protection_entryIP",
+      "system__tasking__protected_objects__single_entry__service_entry"
+    ],
+    "object_bytes": {
+      "protected_example__gateTA": 16,
+      "protected_example__gate": 152,
+      "protected_example__producer": 3504,
+      "protected_example__consumer": 3504
+    }
+  }
+}

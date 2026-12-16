@@ -12,6 +12,7 @@ import unittest
 
 from scripts.bootstrap import prepare_context
 from scripts.platforms import HostLayout, alire_command, tool_environment
+from tests import entry_fixtures
 from tests.test_protected_reports import CASES as FINITE_CASES, blob
 from tests.test_silver import HOST, ROOT
 from tests.test_static_task_evidence import MAIN, PACKAGE, UNIT, DEC, INC, P_CALL, change
@@ -92,6 +93,36 @@ class StaticTaskDriverTests(unittest.TestCase):
             ("mismatched indexed ALI", phase1 / f"{UNIT}~1.ali", "\n".join(wrong_edge) + "\n",
              "Verification failure for admitted Silver: incomplete task-call evidence."),
         )
+        self.replay(host, directory, author, cases)
+
+        # The second pass uses unmodified Linux producer bytes for an entry.
+        # Removing a required entry claim or a queue row must stop publication,
+        # even if the producer returned zero and both ALIs agree.
+        shutil.rmtree(reports)
+        entry_fixtures.reports("mailbox2", reports)
+        entry_fixtures.original("mailbox2", author)
+        data = json.loads(package_report.read_bytes())
+        action, = (int(k) for k, v in data["entities"].items() if v["name"].endswith(".Gate.Take"))
+        claim, = (r for r in data["assumptions"]
+                  if r["claim"] == {"arg": action, "predicate": "CLAIM_AORTE"})
+        data["assumptions"].remove(claim)
+        self.replay(host, directory, author, (
+            ("complete entry", None, "", None),
+            ("missing entry safety claim", package_report, json.dumps(data),
+             "Verification failure for admitted Silver: missing or incomplete package evidence."),
+        ))
+        for destination in (reports, phase1):
+            path = destination / f"{UNIT}~1.ali"
+            rows = path.read_bytes().splitlines(keepends=True)
+            queue, = (row for row in rows if row.startswith(b"GG EK_MAX_QUEUE_LENGTH "))
+            rows.remove(queue)
+            path.write_bytes(b"".join(rows))
+        self.replay(host, directory, author, (
+            ("missing queue in both ALIs", None, "",
+             "Verification failure for admitted Silver: incomplete task-call evidence."),
+        ))
+
+    def replay(self, host: HostLayout, directory: Path, author: Path, cases) -> None:
         proof = host.root / "proof_completed"
         build = host.root / "build_invoked"
         originals = {path.name: path.read_bytes() for path in author.iterdir()}

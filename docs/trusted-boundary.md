@@ -447,7 +447,7 @@ deferred.
 ## Static task boundary
 
 The [persistent fragment](static-tasks.md) selects the same compiler-owned
-Ravenscar configuration and sequential partition elaboration as the
+Ravenscar restrictions, policies and sequential partition elaboration as the
 [finite protected form](#library-level-protected-object-boundary). The
 tool inputs and the environment and workspace assumptions below apply to
 both. The task form relies on the runtime to complete elaboration before
@@ -458,6 +458,37 @@ priority 48 and the conservative ceiling comparison 97 ≤ 97 are separate
 from the OS scheduling policy. The [experiments](evidence/static-tasks-547-20261215/README.md)
 ran unprivileged. There is no assumption of fairness, bounded waiting or
 real-time scheduling success.
+
+The [entry form](protected-entries.md) further relies on Ada barrier
+evaluation under exclusion, storage for one pending call, suspension
+without holding the object, service of an opened queued call before
+unlocking and completion on behalf of the original caller. The thread
+that services the call can differ from that caller. The scheduler can
+delay the caller's resumption. The producer must implement SPARK's flow rules
+for blocking and distinct callers, including implicit and indirect paths.
+The compiler also restricts the source call graph and checks the paired
+ALI records. The producer's queue metadata operand is not a measurement
+of available runtime storage.
+
+On the [qualified Linux x86-64 build](evidence/protected-entries-570-20261216/repair584/README.md),
+GNAT 16.1 uses its general protected-entry routines. An already completed
+call can return after an atomic state check. Otherwise the caller checks
+completion under its task lock after every wake. An early wake sends the caller
+back to the wait loop if the call is still pending. Service executes the action under the object lock,
+publishes completion and can signal the caller before releasing that lock.
+The next acquisition must succeed before the caller can reuse its record.
+This order permits an indefinite wait with no second submission.
+
+The environment task has a different wait. Activation loops on a count,
+but the restricted master waits once after Main. Its continued suspension
+relies on the [pinned glibc 2.41 condition-variable behavior](evidence/protected-entries-570-20261216/repair584/runtime-review.md),
+a fresh environment condition, working mutex and futex operations and
+the absence of cancellation, unrelated notifications or interposition.
+The last activation acknowledgement supplies the only possible signal.
+A signal consumed during activation cannot release the later master wait.
+This qualification is specific to the linked runtime and libc. Recheck
+it when either changes. The worker test does not exercise an early return
+from the master wait.
 
 The [external tool contract](../proof/Silver/StaticTaskToolPipeline.lean)
 requires successful parsing of the original job, faithful obligation
@@ -481,6 +512,11 @@ requires the per-worker claims and the selected action's dependencies.
 A flow warning can remove that action's own Effects claim. The independent
 audit also checks the Why and SARIF records and exact original snapshots.
 Its caller is responsible for identifying those snapshots in the proof job.
+The [entry-body work order](evidence/protected-entries-570-20261216/README.md#what-the-evidence-establishes)
+assumes the barrier at service. Neither reader interprets the entire
+Why formula. A coherent replacement of a whole job with matching topology
+can escape the selected comparisons. The invocation and its retained
+observations must belong to the original job.
 
 The [delivery theorem](../proof/Silver/StaticTaskDelivery.lean) assumes
 that each proof invocation issues authentic, stable observations at the
@@ -496,9 +532,15 @@ Publishing the executable also relies on the workspace and filesystem.
 ## Library-level protected object boundary
 
 For the #417 package form, the environment task is the only caller. Ordinary
-package wrappers execute at its priority. The compiler owns the configuration
-file containing `Profile (Ravenscar)` and
-`Partition_Elaboration_Policy (Sequential)`. The generated project names it
+package wrappers execute at its priority. The compiler owns
+[`ravenscar.adc`](protected-objects-report-capacity.md#producer-and-audit).
+It uses `Profile (Jorvik)`, seven additional restrictions and
+`Partition_Elaboration_Policy (Sequential)`. Together they enforce the
+Ada 2022 Ravenscar requirements for the admitted fragment. The direct
+private Boolean satisfies both simple and pure barrier rules. The
+[selection review](evidence/protected-entries-570-20261216/repair584/profile-review.md)
+explains why GNAT's internal `No_Entry_Queue` flag differs.
+The generated project names the file
 in `Builder.Global_Configuration_Pragmas` for proof and build. The driver checks
 the exact configuration, author units and selected runtime bytes at the tool
 boundaries. It writes the project once and passes the same path to both

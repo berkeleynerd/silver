@@ -64,6 +64,11 @@ def counter_sources(*calls, decrement=False):
 SINGLE = counter_sources(("Producer", "Increment"))
 PAIR = counter_sources(("Producer", "Increment"), ("Consumer", "Decrement"), decrement=True)
 SHARED = counter_sources(("Producer", "Increment"), ("Other", "Increment"))
+ENTRY = (PAIR.change("specification", "procedure Decrement;", "entry Decrement;")
+         .change("specification", "   end Counter;", "      Ready : Boolean := False;\n   end Counter;")
+         .change("body", "procedure Decrement is", "entry Decrement when Ready is")
+         .change("body", "      end Increment;", "         Ready := True;\n      end Increment;")
+         .change("body", "      end Decrement;", "         Ready := False;\n      end Decrement;"))
 CHECKPOINT = Sources(
     """package Protected_Example is
    pragma SPARK_Mode (On);
@@ -177,7 +182,7 @@ end Probe;
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         return result.stdout.splitlines()
 
-    def assert_inventory(self, sources, receiver, states, operations, workers):
+    def assert_inventory(self, sources, receiver, states, operations, workers, *, entry=None):
         spec, body, main = sources.specification, sources.body, sources.main
         body_offset = len(spec)
         expected = [row("TASKS", len(workers)),
@@ -185,8 +190,9 @@ end Probe;
                     row("PROTECTED", *site(spec, "protected ", receiver),
                         *site(body, "protected body ", receiver, offset=body_offset), states)]
         for index, operation in enumerate(operations, 1):
-            expected.append(row("OPERATION", index, *site(spec, "procedure ", operation),
-                                *site(body, "procedure ", operation, offset=body_offset)))
+            prefix = "entry " if operation == entry else "procedure "
+            expected.append(row("OPERATION", index, *site(spec, prefix, operation),
+                                *site(body, prefix, operation, offset=body_offset)))
         for index, (worker, target) in enumerate(workers, 1):
             operation = operations[target - 1]
             declaration = site(spec, "task ", worker)
@@ -200,6 +206,42 @@ end Probe;
 
     def assert_rejected(self, sources):
         self.assertEqual(self.observe(sources), ["TASKS 0"])
+
+    def test_guarded_entry_original_positions_and_unique_caller(self):
+        swapped = ENTRY.change("specification", "task Producer;\n   task Consumer;",
+                               "task Consumer;\n   task Producer;").change(
+            "body", task_body("Producer", "Counter", "Increment") + task_body("Consumer", "Counter", "Decrement"),
+            task_body("Consumer", "Counter", "Decrement") + task_body("Producer", "Counter", "Increment"))
+        for sources, callers in (
+            (ENTRY, (("Producer", 1), ("Consumer", 2))),
+            (swapped.change("body", "when Ready", "WhEn -- guard\n         rEaDy"),
+             (("Consumer", 2), ("Producer", 1))),
+        ):
+            self.assert_inventory(sources, "Counter", 2, ("Increment", "Decrement"), callers, entry="Decrement")
+
+    def test_entry_rejects_unbound_or_compound_barriers(self):
+        for clause in ("", "when", "when Value", "when Missing", "when True", "when not Ready",
+                       "when Ready or Ready", "when (Ready)", "when Counter.Ready"):
+            with self.subTest(clause=clause):
+                self.assert_rejected(ENTRY.change("body", "when Ready", clause))
+
+    def test_entry_rejects_mismatched_headers_and_extra_call_paths(self):
+        for unit, old, new in (
+            ("specification", "entry Decrement;", "procedure Decrement;"),
+            ("body", "entry Decrement when Ready is", "procedure Decrement is"),
+            ("specification", "procedure Increment;", "entry Increment;"),
+            ("body", "procedure Increment is", "entry Increment when Ready is"),
+            ("body", "Counter.Increment;", "Counter.Decrement;"),
+            ("body", "Counter.Decrement;", "Counter.Increment;"),
+            ("body", "Counter.Increment;", "Counter.Increment; Counter.Decrement;"),
+            ("body", "Ready := True;", "Decrement; Ready := True;"),
+            ("body", "Ready := False;", "Counter.Increment;"),
+            ("main", "null;", "Protected_Example.Counter.Decrement;"),
+            ("body", "   task body Producer", "   procedure Relay is begin Counter.Decrement; end Relay;\n"
+                                              "   task body Producer"),
+        ):
+            with self.subTest(unit=unit, replacement=new):
+                self.assert_rejected(ENTRY.change(unit, old, new))
 
     def test_three_producer_topologies(self):
         for name, sources, operations, workers in (
@@ -316,6 +358,27 @@ end Probe;
         # Move each split without changing the complete pool's bytes.
         self.assert_rejected(Sources(SINGLE.specification.removesuffix(FOOTER), FOOTER + SINGLE.body))
         self.assert_rejected(replace(SINGLE, body=SINGLE.body.removesuffix(FOOTER), main=FOOTER + MAIN))
+
+    def test_finite_route_excludes_entry_headers(self):
+        # With no task declarations or bodies, a procedure-shaped completion
+        # could otherwise slip through the earlier finite analysis.
+        plain = (counter_sources(decrement=True)
+                 .change("specification", "   end Counter;", "      Ready : Boolean := True;\n   end Counter;")
+                 .change("main", "   null;", "   Protected_Example.Counter.Decrement;"))
+        wrapped = (plain.change("specification", FOOTER, "   procedure Step;\n" + FOOTER)
+                   .change("body", FOOTER, "   procedure Step is begin Counter.Decrement; end Step;\n" + FOOTER)
+                   .change("main", "Protected_Example.Counter.Decrement;", "Protected_Example.Step;"))
+        for control in (plain, wrapped):
+            self.assertEqual(self.observe(control, "finite")[0], "FINITE TRUE")
+            for spec, body in ((True, True), (True, False), (False, True)):
+                candidate = control
+                if spec:
+                    candidate = candidate.change("specification", "procedure Decrement;", "entry Decrement;")
+                if body:
+                    candidate = candidate.change("body", "procedure Decrement is", "entry Decrement when Ready is")
+                with self.subTest(wrapper=control is wrapped, specification=spec, completion=body):
+                    self.assertEqual(self.observe(candidate, "finite"), ["FINITE FALSE"])
+                    self.assert_rejected(candidate)
 
     def test_finite_protected_call_remains_accepted_only_by_finite_analysis(self):
         finite = counter_sources().change("main", "   null;", "   Protected_Example.Counter.Increment;")

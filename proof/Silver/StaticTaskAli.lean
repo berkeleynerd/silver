@@ -1,6 +1,6 @@
 module
 
-public import Silver.StaticTaskGraph
+public import Silver.StaticTaskAliCensus
 public import Silver.ProtectedAliHeader
 
 @[expose] public section
@@ -11,9 +11,6 @@ open ScalarFunctions.Initializers.MainPhysical.Application.CurrentTools.Protecte
 open Driver (Job)
 open Ali (Bytes Line Header Files Document)
 open Ali.Tag (word)
-
-def forJob (unit : Job) (workers : List Reader.Worker) :=
-  names (String.ofList ∘ Ali.spelling unit) unit.analysis.packageInfo workers
 
 /-- The selected GG rows have no unbounded trailing fields. Discarded
 analyses occur in both units, including references to workers in Main. -/
@@ -109,6 +106,7 @@ def read (unit : Job) (workers : List Reader.Worker) (m : Bool)
   unless graph.getLast? == some Ali.endMarker && graph.dropLast.all graphLine do return ← none
   unless verifyGraph (forJob unit workers) m unit.analysis.packageInfo.protectedRoutineCount
       workers.length graph.dropLast do return ← none
+  unless Entries.audit (Entries.context unit workers m) graph.dropLast do return ← none
   return h
 
 def compare (one two : Header) : Bool :=
@@ -228,8 +226,10 @@ private theorem graph_end (body trailing : List Line) (blank : ∀ row ∈ trail
   rw [List.filter_append, List.filter_cons, empty]
   rfl
 
-def Widths (unit : Job) (workers : List Reader.Worker) : Prop :=
-  ∀ m key, active m unit.analysis.packageInfo.protectedRoutineCount workers.length key = true →
+structure Widths (unit : Job) (workers : List Reader.Worker) : Prop where
+  both : unit.analysis.packageInfo.protectedRoutineCount ≤ workers.length
+  entries : ∀ m, Entries.Capacity (Entries.context unit workers m)
+  rows : ∀ m key, active m unit.analysis.packageInfo.protectedRoutineCount workers.length key = true →
     fits (physical (forJob unit workers) m key) = true
 
 private theorem written_fits {ns m a n s keys}
@@ -261,6 +261,7 @@ structure Printed (unit : Job) (workers : List Reader.Worker) (m : Bool)
     (header ++ Ali.versionRow doc.release :: (body ++ Ali.endMarker :: trailing))
   headers : Ali.Decorated (Ali.HeaderNote unit) (Ali.headerRows unit m doc) header
   rows : Ali.Decorated GraphNote (keys.map (printedLine (forJob unit workers) m)) body
+  entries : Entries.Census (Entries.context unit workers m) body
   blank : ∀ row ∈ trailing, row = []
   version : Ali.Compatible doc.release
   fields : Ali.HeaderFields m doc
@@ -268,6 +269,18 @@ structure Printed (unit : Job) (workers : List Reader.Worker) (m : Bool)
 
 def Identified (unit : Job) (workers : List Reader.Worker) (m : Bool) :=
   Distinct (forJob unit workers) m unit.analysis.packageInfo.protectedRoutineCount workers.length
+
+theorem distinct_entries (widths : Widths unit workers) (unique : Identified unit workers m) :
+    Entries.Unique (Entries.context unit workers m) := by
+  refine Entries.owner_unique ?_ unique
+  intro has
+  have count := (of_decide_eq_true has).1
+  exact count ▸ widths.both
+
+theorem entry_audit {doc} (producer : Printed unit workers m final phase doc)
+    (widths : Widths unit workers) (unique : Identified unit workers m) :
+    Entries.audit (Entries.context unit workers m) producer.body = true :=
+  Entries.audit_complete (widths.entries m) (distinct_entries widths unique) producer.entries
 
 theorem read_printed {doc} (producer : Printed unit workers m final phase doc)
     (capacity : Ali.Capacities unit) (widths : Widths unit workers) (unique : Identified unit workers m) :
@@ -278,9 +291,12 @@ theorem read_printed {doc} (producer : Printed unit workers m final phase doc)
     (producer.body ++ Ali.endMarker :: producer.trailing)
   obtain ⟨gg, rows⟩ := graph_decorated producer.rows
   have header := producer.fields.header producer.version capacity []
-  have success := graph_complete rows unique producer.emitted (widths m)
+  have success := graph_complete rows unique producer.emitted (widths.rows m)
+  have entries : Entries.audit (Entries.context unit workers m) (nonblank producer.body) = true := by
+    rw [Entries.audit, nonblank, Entries.filter_blank]
+    exact entry_audit producer widths unique
   simp [read, ← producer.paired, producer.layout.lex, bytes, chars, sections,
-    graph_end producer.body producer.trailing producer.blank, header, headerValid, success]
+    graph_end producer.body producer.trailing producer.blank, header, headerValid, success, entries]
   exact List.all_eq_true.mp gg
 
 theorem matched {one two} (a : Printed unit workers true files.main files.mainPhaseOne one)

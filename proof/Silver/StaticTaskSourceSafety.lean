@@ -1,6 +1,6 @@
 module
 
-public import Silver.StaticTaskHistory
+public import Silver.StaticTaskQueueSchedules
 public import Silver.ProtectedCurrentActions
 public import Silver.ProtectedLockGraph
 public import Silver.PackageBindingsCompletionFacts
@@ -386,8 +386,20 @@ theorem Table.procedure (table : r.Table) {objectName operationName target}
   rw [(table.signature_effects found).1, Routine.signature, resolved.kind]
   simp [Routine.formals, resolved.arity]
 
-def Table.program (table : r.Table) {n : Nat} (target : Fin n → Nat) : Program n :=
-  ⟨r.spec.info.stateSchema, table.operations, target⟩
+/-- The reader resolves a bare guard name against the original private
+declarations. Target coverage supplies a producer and a consumer in either
+order. With at most two workers the entry has a single possible caller. -/
+def EntryChecked (r : OriginalPrefix ctx sources) {n : Nat} (target : Fin n → Nat)
+    (barrier : Option Barrier) : Prop :=
+  ∀ b, barrier = some b → b.target = 2 ∧ 1 ≤ b.cell ∧
+    b.cell ≤ r.completed.info.protectedStateCount ∧ b.cell ≤ r.completed.info.states.length ∧
+    (r.completed.info.stateAt b.cell).kind = .boolean ∧ n ≤ 2 ∧
+    (∃ i, target i = 1) ∧ ∃ i, target i = 2
+
+def Table.program (table : r.Table) {n : Nat} (target : Fin n → Nat) (barrier : Option Barrier) :
+    Program n :=
+  ⟨r.spec.info.stateSchema, table.operations, target, barrier⟩
+
 /-- Lookup commutes with retaining the declaration fields. Body spans,
 effect masks and completion status may change during installation. -/
 theorem declared_routine (r : OriginalPrefix ctx sources) (index : Nat) :
@@ -465,13 +477,54 @@ theorem Elaboration.discharge (e : r.Elaboration strings input flag) (table : r.
 open ScalarProcedures (World)
 variable {n : Nat}
 
+private theorem entry_cell {target : Fin n → Nat} {barrier : Option Barrier}
+    (guard : r.EntryChecked target barrier) {b} (present : barrier = some b) :
+    ⟨.boolean b.cell, .boolean, .boolean (r.completed.info.stateAt b.cell).booleanInitial⟩ ∈
+      r.spec.info.stateSchema := by
+  obtain ⟨_, positive, _, bounded, kind, _⟩ := guard b present
+  rw [← state_schema_equal r.states]
+  refine List.mem_map.mpr ⟨b.cell - 1, List.mem_range.mpr (by omega), ?_⟩
+  rw [Nat.sub_add_cancel positive]
+  simp only [PackageBindings.StateDeclaration.semantic, kind]
+
+private theorem entry_callers {target : Fin n → Nat} {barrier : Option Barrier}
+    (guard : r.EntryChecked target barrier) {b} (present : barrier = some b) :
+    (∃ i, target i ≠ b.target) ∧
+      ∀ i j, target i = b.target → target j = b.target → i = j := by
+  obtain ⟨ordinal, _, _, _, _, bound, ⟨producer, ordinary⟩, _⟩ := guard b present
+  refine ⟨⟨producer, by rw [ordinary, ordinal]; decide⟩, ?_⟩
+  intro i j first second
+  have distinct : ∀ k, target k = b.target → k ≠ producer := by
+    rintro k requested rfl
+    simp [ordinary, ordinal] at requested
+  have one := distinct i first
+  have two := distinct j second
+  omega
+
+theorem Table.checked_program (table : r.Table) {n : Nat} {target : Fin n → Nat}
+    {barrier : Option Barrier} (nonempty : 0 < n) (guard : r.EntryChecked target barrier)
+    (sites : ∀ i, ∃ body, lookupRoutine table.operations (target i) = some body ∧
+      body.signature = .procedure ⟨[]⟩) :
+    (table.program target barrier).Checked := by
+  refine ⟨nonempty, r.schema, table.checked, sites, ?_, ?_, ?_⟩
+  · exact fun _ present => ⟨_, entry_cell guard present⟩
+  · rintro i j ⟨a, first, one⟩ ⟨b, second, two⟩
+    cases Option.some.inj (first.symm.trans second)
+    exact (entry_callers guard first).2 i j one two
+  · cases present : barrier with
+    | none => exact ⟨⟨0, nonempty⟩, by simp [Program.Entry, Table.program]⟩
+    | some b =>
+      obtain ⟨i, ordinary⟩ := (entry_callers guard present).1
+      exact ⟨i, by simpa [Program.Entry, Table.program] using ordinary⟩
+
 /-- The source-selected table is ready before any worker starts. The
 worker schedule is universally quantified, and so are the raw executions
 for that schedule. A blocked choice does not imply system-wide deadlock. -/
 structure Safety (r : OriginalPrefix ctx sources) (objectName operationName : Fin n → NameSpan)
-    (target : Fin n → Nat) where
+    (target : Fin n → Nat) (barrier : Option Barrier) where
   table : r.Table
-  checked : (table.program target).Checked
+  guard : r.EntryChecked target barrier
+  checked : (table.program target barrier).Checked
   resolved : ∀ i, Resolved ⟨1, sources.prefix .packageBody⟩ r.completed.info
     (objectName i) (operationName i) (target i)
   original : ∀ i, Resolved ⟨1, sources.prefix .packageBody⟩ r.spec.info
@@ -480,28 +533,29 @@ structure Safety (r : OriginalPrefix ctx sources) (objectName operationName : Fi
     ∀ next, ¬Locking.Direct r.completed.info (.routine (target i)) next
   initialized : ∀ strings input flag, ∃ e : r.Elaboration strings input flag,
     Specification.loadOrderedComponents strings input flag 1 e.values
-      ⟨Integer.emptyStore, Boolean.emptyStore⟩ e.readings = (table.program target).initial.store ∧
+      ⟨Integer.emptyStore, Boolean.emptyStore⟩ e.readings = (table.program target barrier).initial.store ∧
       Discharged (e.checks table)
   schedules : ∀ (world : World), world.Fits → ∀ schedule,
-    ∃ visits final, StaticTasks.Prefix (table.program target) world
-      (table.program target).initial schedule visits final
+    ∃ visits final, StaticTasks.Prefix (table.program target barrier) world
+      (table.program target barrier).initial schedule visits final
   prefixes : ∀ (world : World), world.Fits → ∀ schedule visits final,
-    StaticTasks.Prefix (table.program target) world (table.program target).initial schedule visits final →
-    Safe (table.program target) final ∧
-    History r.spec.info.stateSchema world table.operations (table.program target).initial.store
-      (visits.map fun v => (table.program target).request v.worker) (visits.map Visit.result) final.store ∧
+    StaticTasks.Prefix (table.program target barrier) world (table.program target barrier).initial schedule visits final →
+    Safe (table.program target barrier) final ∧
+    History r.spec.info.stateSchema world table.operations (table.program target barrier).initial.store
+      (visits.map fun v => (table.program target barrier).request v.worker) (visits.map Visit.result) final.store ∧
     (∀ visit ∈ visits, visit.result.returned.outputs = [] ∧ visit.result.returned.events = []) ∧
-    ∃ i event next, Step (table.program target) world final (.worker i) event next ∧ next ≠ final
+    ∃ i event next, Step (table.program target barrier) world final (.worker i) event next ∧ next ≠ final
 
 theorem safety (r : OriginalPrefix ctx sources) {n : Nat}
     (nonempty : 0 < n) (objectName operationName : Fin n → NameSpan) (target : Fin n → Nat)
     (resolved : ∀ i, Resolved ⟨1, sources.prefix .packageBody⟩ r.completed.info
-      (objectName i) (operationName i) (target i)) :
-    Nonempty (r.Safety objectName operationName target) := by
+      (objectName i) (operationName i) (target i))
+    (barrier : Option Barrier) (guard : r.EntryChecked target barrier) :
+    Nonempty (r.Safety objectName operationName target barrier) := by
   obtain ⟨table⟩ := r.table
-  have checked : (table.program target).Checked :=
-    ⟨nonempty, r.schema, table.checked, fun i => table.procedure (resolved i)⟩
-  refine ⟨⟨table, checked, resolved, fun i => r.original_resolution (resolved i), ?_, ?_,
+  have checked : (table.program target barrier).Checked :=
+    table.checked_program nonempty guard (fun i => table.procedure (resolved i))
+  refine ⟨⟨table, guard, checked, resolved, fun i => r.original_resolution (resolved i), ?_, ?_,
     fun _ permitted => checked.run permitted checked.initial, ?_⟩⟩
   · intro i
     have held : Locking.holds r.completed.info (.routine (target i)) = true :=
@@ -517,49 +571,56 @@ theorem safety (r : OriginalPrefix ctx sources) {n : Nat}
     exact ⟨empty visit member, (history.actions_fit _ (List.mem_map.mpr ⟨visit, member, rfl⟩)).2⟩
 
 variable {objectName operationName : Fin n → NameSpan} {target : Fin n → Nat}
-  {world : World} {s t : StaticTasks.State n}
+  {barrier : Option Barrier} {world : World} {s t : StaticTasks.State n}
 
 /-- The static Linux rule assigns a worker the ceiling while it holds
 the lock and its base priority otherwise. The host scheduler is separate. -/
 def workerPriority (s : StaticTasks.State n) (i : Fin n) : Nat :=
-  if s.phase i = .holding then 97 else 48
+  if s.phase i = .holding ∨ s.phase i = .servicing then 97 else 48
 
-theorem Safety.acquisition (proof : r.Safety objectName operationName target) {i : Fin n}
-    (step : Step (proof.table.program target) world s (.worker i) none t)
+theorem Safety.acquisition (proof : r.Safety objectName operationName target barrier) {i : Fin n}
+    (step : Step (proof.table.program target barrier) world s (.worker i) none t)
     (acquired : t.phase i = .holding) :
     s.phase i = .waiting ∧ s.Free ∧ t.store = s.store ∧
       workerPriority s i ≤ 97 ∧ workerPriority t i = 97 ∧
       Locking.holds r.completed.info (.routine (target i)) = true ∧
       ∀ next, ¬Locking.Direct r.completed.info (.routine (target i)) next := by
   cases step with
-  | activate _ | submit _ => simp [StaticTasks.State.update] at acquired
-  | wait pending _ => simp [pending] at acquired
+  | activate _ | submit _ | enqueue => simp [StaticTasks.State.update] at acquired
+  | wait pending _ | blocked pending => simp [pending] at acquired
   | acquire pending free =>
     refine ⟨pending, free, rfl, ?_, by simp [workerPriority, acquired], proof.locked i⟩
-    simpa only [workerPriority, pending, reduceCtorEq, ↓reduceIte] using Locking.linux_priority
+    simp [workerPriority, pending]
 
-/-- Every completed worker call executes the installed procedure with no
-actuals on the incoming state. The exact result becomes the next state,
-and the loop resumes with no output tuple, I/O or pending copy-back. -/
-theorem Safety.release (proof : r.Safety objectName operationName target) {pick visit}
-    (permitted : world.Fits) (before : Safe (proof.table.program target) s)
-    (step : Step (proof.table.program target) world s pick (some visit) t) :
-    pick = .worker visit.worker ∧ s.phase visit.worker = .holding ∧ t.phase visit.worker = .ready ∧
+/-- The guard reads the exact declaration-order Boolean restored by the
+initializer fold. Its value is independent of the body's input and write
+masks. Other operation slots need no barrier. -/
+theorem Safety.initial_barrier (proof : r.Safety objectName operationName target barrier)
+    {b : Barrier} (present : barrier = some b) {i : Fin n} (called : target i = b.target) :
+    let p := proof.table.program target barrier
+    p.Open i p.initial.store ↔ (r.completed.info.stateAt b.cell).booleanInitial = true := by
+  have initial := initializeFrom_value r.schema (entry_cell proof.guard present)
+    ⟨Integer.emptyStore, Boolean.emptyStore⟩
+  have same : (initialState r.spec.info.stateSchema).booleans b.cell =
+      (r.completed.info.stateAt b.cell).booleanInitial :=
+    ScalarFunctions.Value.boolean.inj initial
+  simp [Program.Open, Table.program, Program.initial, present, called, same]
+
+/-- Every completed body is the installed action for the logical caller
+on its actual incoming state. Service of an entry uses the producer's
+poststore while that producer retains ownership. -/
+theorem Safety.release (proof : r.Safety objectName operationName target barrier) {pick visit}
+    (permitted : world.Fits) (before : Safe (proof.table.program target barrier) s)
+    (step : Step (proof.table.program target barrier) world s pick (some visit) t) :
+    s.Completed (proof.table.program target barrier) pick visit.worker t ∧
     t.store = visit.result.store ∧ visit.result.returned.outputs = [] ∧ visit.result.returned.events = [] ∧
     ∃ entry, proof.table.library.procedureAt (target visit.worker) = some entry ∧ entry.signature = ⟨[]⟩ ∧
       entry.effects = (r.completed.info.routineAt (target visit.worker)).effects r.completed.info ∧
       entry.run world s.store [] = some (t.store, visit.result.returned) ∧
       ChangesOnly entry.effects.writes s.store t.store := by
-  have call := (step.safe proof.checked permitted before).2
-  obtain ⟨store, action, outputs⟩ := call
+  obtain ⟨store, action, outputs⟩ := (step.safe proof.checked permitted before).2
   have installed := proof.table.dispatch (proof.resolved visit.worker) action
-  refine ⟨?_, ?_, ?_, store, outputs, action.quiet, by rw [store]; exact installed⟩
-  · cases step
-    rfl
-  · cases step with
-    | release held _ _ => exact held
-  · cases step
-    simp [StaticTasks.State.update]
+  exact ⟨step.completed, store, outputs, action.quiet, by rw [store]; exact installed⟩
 
 end OriginalPrefix
 end Silver.Packages.ProtectedObjects.StaticTasks

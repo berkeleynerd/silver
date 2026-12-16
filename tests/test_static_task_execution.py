@@ -14,7 +14,8 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from scripts.check_evidence import audit_reports, static_task_inventory
-from tests.test_silver import HOST, ROOT, invoke
+from tests.entry_fixtures import original
+from tests.test_silver import HOST, PROTECTED_CONFIGURATION, ROOT, invoke
 
 
 CASES = ROOT / "docs/evidence/static-tasks-547-20261215/cases"
@@ -78,6 +79,82 @@ class StaticTaskExecutionTests(unittest.TestCase):
             with self.subTest(case=case):
                 self.check_application(CASES / case / "src", workers)
 
+    def test_entry_workers_and_barriers(self) -> None:
+        # Exercise a closed queue, an initially open barrier, a reversed
+        # declaration order with a Why keyword, and genuine flow advisories.
+        for case in ("never-opens", "initially-open", "keyword2", "null", "overwrite2"):
+            with self.subTest(case=case), TemporaryDirectory() as directory:
+                root = Path(directory)
+                original(case, root)
+                executable = self.check_application(root, 2)
+                if case == "never-opens" and sys.platform.startswith("linux"):
+                    binders = list((executable.parent.parent / "obj").glob("b__*.ads"))
+                    self.assertEqual(len(binders), 1, binders)
+                    binder = binders[0].read_bytes()
+                    self.assertIn(b"system.tasking.protected_objects.operations%b", binder)
+                    self.assertNotIn(b"system.tasking.protected_objects.single_entry%", binder)
+
+    def test_entry_guards_and_local_shadowing(self) -> None:
+        main, specification, body = application_units(ROOT / "samples/static_task_mailbox", PACKAGE.lower())
+        original_body = body.read_bytes()
+        entry = b"""      entry Take when Pending is
+      begin
+         if Value > 0 then
+            Value := Value - 1;
+         end if;
+         Pending := False;
+      end Take;
+"""
+        self.assertEqual(original_body.count(entry), 1)
+        # The barrier resolves the private cell. The statements can test
+        # that cell, test its negation, or refer to a local of the same name.
+        for case, replacement in (
+            ("guard", b"""      entry Take when Pending is
+      begin
+         if Pending then
+            Pending := False;
+         else
+            Pending := True;
+         end if;
+      end Take;
+"""),
+            ("inverse", b"""      entry Take when Pending is
+      begin
+         if not Pending then
+            Value := 0;
+         end if;
+         Pending := False;
+      end Take;
+"""),
+            ("shadow", b"""      entry Take when Pending is
+         Pending : Boolean := False;
+      begin
+         if not Pending then
+            Value := 0;
+         end if;
+      end Take;
+"""),
+        ):
+            with self.subTest(case=case), TemporaryDirectory() as directory:
+                root = Path(directory)
+                shutil.copyfile(main, root / main.name)
+                shutil.copyfile(specification, root / specification.name)
+                (root / body.name).write_bytes(original_body.replace(entry, replacement))
+                self.check_application(root, 2, timeout=240)
+
+    def test_entry_rejections_do_not_start_verification(self) -> None:
+        for case in ("two-callers", "no-call", "bad-barrier"):
+            with self.subTest(case=case), TemporaryDirectory() as directory:
+                units = original(case, Path(directory))
+                before = set(HOST.artifacts.glob("program-*"))
+                originals = tuple(path.read_bytes() for path in units)
+                for command in ("check", "compile"):
+                    result = invoke(command, units[0])
+                    self.assertEqual(result.returncode, 2, result.stdout)
+                    self.assertNotIn("Executable:", result.stdout)
+                    self.assertEqual(set(HOST.artifacts.glob("program-*")), before)
+                    self.assertEqual(tuple(path.read_bytes() for path in units), originals)
+
     def test_long_logical_package_uses_physical_alias(self) -> None:
         package = "Task_Package_" + "X" * 60
         self.check_variant((PACKAGE.encode("ascii"), package.encode("ascii")),
@@ -136,7 +213,7 @@ class StaticTaskExecutionTests(unittest.TestCase):
             self.check_application(root, 1, package=package, snapshot_stem=snapshot_stem, timeout=timeout)
 
     def check_application(self, directory: Path, workers: int, *, package: str = PACKAGE,
-                          snapshot_stem: str | None = None, timeout: int = 120) -> None:
+                          snapshot_stem: str | None = None, timeout: int = 120) -> Path:
         author_units = application_units(directory, package.lower())
         originals = tuple(path.read_bytes() for path in author_units)
         source = author_units[0]
@@ -153,15 +230,14 @@ class StaticTaskExecutionTests(unittest.TestCase):
         snapshots = application_units(workspace, snapshot_stem or package.lower())
         for path, data in zip(snapshots, originals):
             self.assertEqual(path.read_bytes(), data, path.name)
-        self.assertEqual((workspace / "ravenscar.adc").read_bytes(),
-                         b"pragma Profile (Ravenscar);\n"
-                         b"pragma Partition_Elaboration_Policy (Sequential);\n")
+        self.assertEqual((workspace / "ravenscar.adc").read_bytes(), PROTECTED_CONFIGURATION)
         project = (workspace / "program.gpr").read_text()
         self.assertIn('for Global_Configuration_Pragmas use "ravenscar.adc";', project)
         self.assertIn(f'for Spec ("{package.lower()}") use "{snapshots[1].name}" at 1;', project)
         self.assertIn(f'for Body ("{package.lower()}") use "{snapshots[2].name}" at 1;', project)
         check_static_task_execution(self, executable, snapshots, workers=workers)
         self.assertEqual(tuple(path.read_bytes() for path in author_units), originals)
+        return executable
 
 
 if __name__ == "__main__":

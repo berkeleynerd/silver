@@ -1,0 +1,41 @@
+{
+  "prior_run": "20261216T033516-864e3dfe0e15",
+  "run": "20261216T202341-4e4ee65c8fe6",
+  "prior_revision": "25de3694f3b41c39061e9434d4565e6326bbc835",
+  "revision": "d9a37489c5eb2cb34a57b4a814607324b8d492df",
+  "same_input_digests": 2732,
+  "changed_inputs": {
+    "src/silver.adb": [
+      "4593f729c06388d3a2e0c53a9329c4d9d2af0ffe0fc1b963025f70fceba052dd",
+      "7607ffb48fd00fcf27386697e4c04ca90b2718fb25672b309365949c77073c10"
+    ],
+    "src/silver_catalogue.adb": [
+      "953e4fff7ae4370771a2596bd7f2d00ddac3404b67bd10f495ac1731baf551cf",
+      "08f18829f8a6c68d88f5915a514aa7957578001928af910fd83605ab1e5f2bc6"
+    ]
+  },
+  "matching_tools": 12,
+  "policy": "Identical apart from four versus six workers",
+  "same_rows_after_resolving_entity_and_omitting_message_id": {
+    "flow": 2401,
+    "proof": 21183
+  },
+  "driver_sites_after_relocation": {
+    "flow": 46,
+    "proof": 233
+  },
+  "session_files_by_pair": {
+    "new": 4,
+    "rewritten": 8,
+    "unchanged": 345
+  },
+  "goal_nodes_by_pair_kind": {
+    "new": 317,
+    "rewritten": 876,
+    "unchanged": 36501
+  },
+  "pair_inventory_sha256": "37ce67fca190819efe26e980a97b7b23f7c24756f6cef41db91eff4b38430e12",
+  "fresh_work_orders": 1191,
+  "order_inventory_sha256": "070b47665490e797ee3a989480bfd80a91fdc14de40125261783f64e8229d52c",
+  "scope": "Session and shape file inventory only. No inference of individual cache hits or current proof work from unchanged files. Current discharge comes from the forced full run and audited reports."
+}

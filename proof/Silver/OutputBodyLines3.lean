@@ -207,6 +207,12 @@ def outputBodyTokens_line_0b1e73757f2832d591aa44e5d18c2591ac2f30266dcc8ea8de476e
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_0b39f26e38175d86d8a55901d776a6c6b053abcb0253f02ad6d0214b2d03912b : LineCertificate where
+  text := "   --  cannot turn an entry into an ordinary call through the finite path."
+  tokens := []
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_0b461626b0e0ea740fc8c614836d476487d5fac8850812180a06001e56ab74fa : LineCertificate where
   text := "   type Scalar_Flow (Count : Scalar_Expressions.Binding_Count) is record"
   tokens := ["type", "scalar_flow", "(", "count", ":", "scalar_expressions", ".", "binding_count", ")", "is", "record"]
@@ -3657,6 +3663,12 @@ def outputBodyTokens_line_9bd7db85ce74e68faec10488bfaafc5a1edeaca1f79978882c635f
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_9bd92dddd93290af793ba51280ba065de58baec0099fcc0f65c38a887a351341 : LineCertificate where
+  text := "       Post => Barrier_Name'Result.After <= Text'Last + 1"
+  tokens := ["post", "=>", "barrier_name", "'", "result", ".", "after", "<=", "text", "'", "last", "+", "1"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_9bd9a0a528dd4320799ead934d0115ddf9f15a5825eaa83c7df3a80f7f047993 : LineCertificate where
   text := "           and then Left.When_True.Values (Index).Upper = Right.When_True.Values (Index).Upper));"
   tokens := ["and", "then", "left", ".", "when_true", ".", "values", "(", "index", ")", ".", "upper", "=", "right", ".", "when_true", ".", "values", "(", "index", ")", ".", "upper", ")", ")", ";"]
@@ -3726,6 +3738,12 @@ def outputBodyTokens_line_a30d9d2a0a22a787de3b218e4b845b7246d8114696d4dbd9c0425c
 def outputBodyTokens_line_a31074dcb1d147529b2cb34f7819299794d88801f4530f15e3773c8c275be5c4 : LineCertificate where
   text := "               Mark := (Name => Parameter.Body_Type_Name, After => Parameter.Body_Type_Name.After,"
   tokens := ["mark", ":=", "(", "name", "=>", "parameter", ".", "body_type_name", ",", "after", "=>", "parameter", ".", "body_type_name", ".", "after", ","]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_a311f3e965857ad2624e234d25de51a361e972745ecc25d194fad6f68b95bc60 : LineCertificate where
+  text := "      if Info.Routine_Count /= 2 or else Info.Protected_Routine_Count /= 2"
+  tokens := ["if", "info", ".", "routine_count", "/=", "2", "or", "else", "info", ".", "protected_routine_count", "/=", "2"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
@@ -5061,6 +5079,12 @@ def outputBodyTokens_line_db32457d8bcccd1183dc6c97619feab343a942c6f26abc6b43a1bb
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_db4b10a1dacd668d30eb64f17642c78fdea9b7fdcfc40c31a800e7d7c8c5bd58 : LineCertificate where
+  text := "        or else not Entry_At (Text, Info.Routines (2).Body_First)"
+  tokens := ["or", "else", "not", "entry_at", "(", "text", ",", "info", ".", "routines", "(", "2", ")", ".", "body_first", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_db4e906b017645069f799cb25b5c0e2d0027de09dec8dbf2ee9cd82d16698401 : LineCertificate where
   text := "      and then not Name_Is (Text, Name.First, Name.After, \"ascii\"))"
   tokens := ["and", "then", "not", "name_is", "(", "text", ",", "name", ".", "first", ",", "name", ".", "after", ",", "\"ascii\"", ")", ")"]
@@ -5154,6 +5178,12 @@ def outputBodyTokens_line_dbbbf86cbdf0bd9bc30471d30635344ea462a123b285645dea4ea1
 def outputBodyTokens_line_dbc00d6b0f3ad2165fac387637931c37b69057f24514ce51b7c69a44211ba8a6 : LineCertificate where
   text := "      Index : Functions.Formal_Index := First;"
   tokens := ["index", ":", "functions", ".", "formal_index", ":=", "first", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_dbd35db0e7dc183b2434fdb72e492e08ccf339020e8b059d75ae2203642693e4 : LineCertificate where
+  text := "   --  The outer reader consumes the final \"is\" or semicolon. A missing"
+  tokens := []
   correct := by decide +kernel
   noNewline := by decide +kernel
 

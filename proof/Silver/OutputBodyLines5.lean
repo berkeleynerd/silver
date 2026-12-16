@@ -891,6 +891,12 @@ def outputBodyTokens_line_2573f6c7483791bd2f9995742daa0d196eda976f308407fb7491e3
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_25812f81e7a876e8b6314ab5ae3017df69d4be6756a2a7128689b6f6c3a8517c : LineCertificate where
+  text := "        or else not Entry_At (Text, Info.Routines (2).Spec_First)"
+  tokens := ["or", "else", "not", "entry_at", "(", "text", ",", "info", ".", "routines", "(", "2", ")", ".", "spec_first", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_258b3ffed08cf09fc563e3019102b6d8a3146ab715e309585772e74be18848c1 : LineCertificate where
   text := "     (Text : String; Position : Literal_Position; Catalog : Functions.Metadata;"
   tokens := ["(", "text", ":", "string", ";", "position", ":", "literal_position", ";", "catalog", ":", "functions", ".", "metadata", ";"]
@@ -1308,6 +1314,12 @@ def outputBodyTokens_line_3590572b8adbb64efaacfab971f69613f35d3b9878c7683376baf4
 def outputBodyTokens_line_3592875a89eec156e9c3fd73d0a73890778209b052ae203e1164f031829f78d7 : LineCertificate where
   text := "   function Scan_Step"
   tokens := ["function", "scan_step"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_359473cefdbaaffd9832e5c66815f29e118b7ed04b4132b4d2d585aeca638195 : LineCertificate where
+  text := "      return (if Next = 0 then Package_Word (Text, Position, \"entry\") else Next);"
+  tokens := ["return", "(", "if", "next", "=", "0", "then", "package_word", "(", "text", ",", "position", ",", "\"entry\"", ")", "else", "next", ")", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
@@ -3633,6 +3645,12 @@ def outputBodyTokens_line_9de50b36d7514f7dd86668c0f1eb511855ab515c8dc6bbf16c807e
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_9deb4e03f87898f2b5ba12e92f25400bea9036ef6a4d241a61d4e4281f858e9e : LineCertificate where
+  text := "   function Barrier_Name (Text : String; Position : Literal_Position)"
+  tokens := ["function", "barrier_name", "(", "text", ":", "string", ";", "position", ":", "literal_position", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_9debea9f2411bc2e50ce10da7dbb2f913d95698b35d0d94f91d6b3910b3dc2a9 : LineCertificate where
   text := "         then Invalid_Body_Model (Scan)"
   tokens := ["then", "invalid_body_model", "(", "scan", ")"]
@@ -4212,6 +4230,12 @@ def outputBodyTokens_line_b5b31809dcf64b13c0350d039b24cd45d504ffcffdd4eee61ec3b3
 def outputBodyTokens_line_b5b4c9140113fa068b6351252e5c1c06c9ff2e8c692f84e1411bcde3bc5dd578 : LineCertificate where
   text := "           elsif Right_Target /= 0 and then Left.Static and then Left.Bounds.Lower = Left.Bounds.Upper"
   tokens := ["elsif", "right_target", "/=", "0", "and", "then", "left", ".", "static", "and", "then", "left", ".", "bounds", ".", "lower", "=", "left", ".", "bounds", ".", "upper"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_b5ba4ceb553ee3b337025309fbf9907739b923d7d96d4a33ce9f16aa24eaccdf : LineCertificate where
+  text := "   function Entry_At (Text : String; Position : Literal_Position) return Boolean is"
+  tokens := ["function", "entry_at", "(", "text", ":", "string", ";", "position", ":", "literal_position", ")", "return", "boolean", "is"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

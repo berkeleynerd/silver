@@ -1,6 +1,6 @@
 # Mutex
 
-**Unlikely to prove automatically: tasking, termination.** The mutex exposes separate acquire and release operations across a critical section. The protected-object grammar supplies no entry to wait for a previous caller to release the mutex.
+**Unlikely to prove automatically: tasking, termination.** A worker can wait at a guarded entry. The assessed mutex requires each client to acquire and release around its own critical section. The one-call loop cannot express that sequence or multiple waiting clients.
 
 ## Approach
 
@@ -22,4 +22,4 @@ Tasking, packages, Boolean objects, integers, for loops and procedures.
 
 Initially assessed on 2026-10-15 against page revision 412935 of the [task](https://rosettacode.org/wiki/Mutex) by claude-opus-5-5 at high effort; current confidence high. The inclusion policy is in `rosetta/coverage.json`.
 
-Revised on 2026-12-13 by Codex through targeted source review; see the [review record](../../assessment-protected-objects-20261211.md#tasking-review).
+Revised on 2026-12-16 by Codex through targeted source review; see the [review record](../../assessment-protected-entries-20261216.md).

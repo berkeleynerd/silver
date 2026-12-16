@@ -19,7 +19,7 @@ private theorem start_typed {text : Source} (valid : ValidText text) (outer : Pa
     StartTyped (signatureStart protectedSignatureCalls text outer info false) := by
   let original := skipAt text outer.position
   let functionEnd := tokenAfter text outer.position (.word "function")
-  let procedureEnd := tokenAfter text outer.position (.word "procedure")
+  let procedureEnd := procedureOrEntry tokenAfter text outer.position
   let first := skipAt text (if functionEnd ≠ 0 then functionEnd else procedureEnd)
   let last := nameAfter text first
   have originalBound : original ≤ maxSourceLength + 1 :=
@@ -64,7 +64,7 @@ private theorem start_framed {text : Source} (outer : ParserState) (framed : Rea
     SignatureStartFramed text (signatureStart protectedSignatureCalls text outer info completing) := by
   let original := skipAt text outer.position
   let functionEnd := tokenAfter text outer.position (.word "function")
-  let procedureEnd := tokenAfter text outer.position (.word "procedure")
+  let procedureEnd := procedureOrEntry tokenAfter text outer.position
   let first := skipAt text (if functionEnd ≠ 0 then functionEnd else procedureEnd)
   let last := nameAfter text first
   change SignatureStartFramed text (if original = 0 ∨ (functionEnd = 0 ∧ procedureEnd = 0) ∨ first = 0 ∨ last ≤ first then _ else _)

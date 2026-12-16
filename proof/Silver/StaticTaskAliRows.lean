@@ -142,9 +142,13 @@ structure Input where
   ns : Names
   actions : Nat
   workers : Nat
+  hasEntry : Bool
+
+def Input.entries (e : Input) : Entries.Env := ⟨e.main, e.hasEntry, e.ns⟩
 
 def original (u : Job) (ws : List Reader.Worker) (m : Bool) : Input :=
-  ⟨m, Ali.stem u, Ali.unitName u, forJob u ws, u.analysis.packageInfo.protectedRoutineCount, ws.length⟩
+  ⟨m, Ali.stem u, Ali.unitName u, forJob u ws, u.analysis.packageInfo.protectedRoutineCount,
+   ws.length, Entries.declared u⟩
 
 inductive Need | body | spec | dependency | version
   deriving DecidableEq

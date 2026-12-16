@@ -1,6 +1,7 @@
 module
 
 public import Silver.StaticTaskReader
+public import Silver.ApplicationTaskEntries
 public import Silver.StaticTaskSourceSafety
 
 @[expose] public section
@@ -110,6 +111,7 @@ structure Inventory (ctx : CurrentTools.Context) (sources : Bundle) where
   layout : original.finalInfo.units = sources.units
   main : hasMainDeclaration ⟨1, sources.pool.take sources.used⟩ original.finalInfo = true
   final : completeMetadata ⟨1, sources.pool.take sources.used⟩ original.finalInfo = true
+  entries : validTaskEntries (sources.pool.take sources.used) original.finalInfo = true
 
 def finalize (r : OriginalPrefix ctx sources) (declared : r.names ≠ []) :
     Option (Inventory ctx sources) :=
@@ -119,7 +121,9 @@ def finalize (r : OriginalPrefix ctx sources) (declared : r.names ≠ []) :
     if layout : unitsEqual r.finalInfo.units sources.units then
       if main : hasMainDeclaration text r.finalInfo then
         if final : completeMetadata text r.finalInfo then
-          some ⟨r, declared, present, called, (unitsEqual_iff ..).mp layout, main, final⟩
+          if entries : validTaskEntries (sources.pool.take sources.used) r.finalInfo then
+            some ⟨r, declared, present, called, (unitsEqual_iff ..).mp layout, main, final, entries⟩
+          else none
         else none
       else none
     else none
@@ -197,10 +201,52 @@ theorem resolved (i : Fin a.original.workers.length) :
     (Reader.completions_sound a.present).2 _ (List.get_mem _ i)
   exact ⟨lo, hi, kind, arity, op, owner⟩
 
+/-- Extract blocking semantics from the same admission answer. Both
+action rows retain their procedural body semantics for state transfer. -/
+def barrier : Option Barrier :=
+  let text := sources.pool.take sources.used
+  if entryFree text a.original.finalInfo then none else some ⟨2, taskCell text a.original.finalInfo⟩
+
+theorem barrier_source {b : Barrier} (selected : a.barrier = some b) :
+    b.target = 2 ∧ EntryBinding (sources.pool.take sources.used) a.original.finalInfo b.cell := by
+  dsimp only [barrier] at selected
+  split at selected
+  · contradiction
+  · rename_i present
+    cases Option.some.inj selected
+    exact ⟨rfl, bind_entry a.entries present⟩
+
+theorem no_barrier_iff :
+    a.barrier = none ↔ entryFree (sources.pool.take sources.used) a.original.finalInfo = true := by
+  simp only [barrier]
+  split <;> simp_all
+
+/-- Same discriminator as the ALI checker, including the protected
+count and the original packed source and cursor bounds. -/
+theorem barrier_iff :
+    a.barrier.isSome = true ↔
+      let t := sources.pool.take sources.used
+      let info := a.original.finalInfo
+      let pos := (info.routineAt 2).specFirst
+      info.protectedRoutineCount = 2 ∧ 0 < t.length ∧ t.length ≤ maxSourceLength ∧
+      0 < pos ∧ pos ≤ t.length + 1 ∧ packageWord t pos "entry" ≠ 0 := by
+  rw [← entry_keyword_iff (text := sources.pool.take sources.used) a.final a.entries]
+  dsimp only [barrier]
+  split <;> simp_all
+
+theorem entryChecked :
+    a.original.EntryChecked (fun i => (a.worker i).target) a.barrier := by
+  intro b selected
+  obtain ⟨id, binding⟩ := a.barrier_source selected
+  have n := a.count
+  have two : a.original.completed.info.protectedRoutineCount = 2 := binding.count
+  exact ⟨id, binding.positive, binding.privateCell, binding.bounded, binding.boolean, by omega,
+    targeted_all a.called 1 (by decide) (by omega), targeted_all a.called 2 (by decide) (by omega)⟩
+
 theorem safety :
     Nonempty (a.original.Safety (fun i => (a.worker i).objectName)
-      (fun i => (a.worker i).operationName) (fun i => (a.worker i).target)) :=
-  a.original.safety (by have := a.count; omega) _ _ _ a.resolved
+      (fun i => (a.worker i).operationName) (fun i => (a.worker i).target) a.barrier) :=
+  a.original.safety (by have := a.count; omega) _ _ _ a.resolved a.barrier a.entryChecked
 
 end Inventory
 end Silver.Packages.ProtectedObjects.StaticTasks
