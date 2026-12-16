@@ -359,6 +359,27 @@ end Probe;
         self.assert_rejected(Sources(SINGLE.specification.removesuffix(FOOTER), FOOTER + SINGLE.body))
         self.assert_rejected(replace(SINGLE, body=SINGLE.body.removesuffix(FOOTER), main=FOOTER + MAIN))
 
+    def test_finite_route_excludes_entry_headers(self):
+        # With no task declarations or bodies, a procedure-shaped completion
+        # could otherwise slip through the earlier finite analysis.
+        plain = (counter_sources(decrement=True)
+                 .change("specification", "   end Counter;", "      Ready : Boolean := True;\n   end Counter;")
+                 .change("main", "   null;", "   Protected_Example.Counter.Decrement;"))
+        wrapped = (plain.change("specification", FOOTER, "   procedure Step;\n" + FOOTER)
+                   .change("body", FOOTER, "   procedure Step is begin Counter.Decrement; end Step;\n" + FOOTER)
+                   .change("main", "Protected_Example.Counter.Decrement;", "Protected_Example.Step;"))
+        for control in (plain, wrapped):
+            self.assertEqual(self.observe(control, "finite")[0], "FINITE TRUE")
+            for spec, body in ((True, True), (True, False), (False, True)):
+                candidate = control
+                if spec:
+                    candidate = candidate.change("specification", "procedure Decrement;", "entry Decrement;")
+                if body:
+                    candidate = candidate.change("body", "procedure Decrement is", "entry Decrement when Ready is")
+                with self.subTest(wrapper=control is wrapped, specification=spec, completion=body):
+                    self.assertEqual(self.observe(candidate, "finite"), ["FINITE FALSE"])
+                    self.assert_rejected(candidate)
+
     def test_finite_protected_call_remains_accepted_only_by_finite_analysis(self):
         finite = counter_sources().change("main", "   null;", "   Protected_Example.Counter.Increment;")
         self.assertEqual(self.observe(finite, "finite"), ["FINITE TRUE", "MAIN ACQUISITION TRUE", "MAIN CALLS 1"])
