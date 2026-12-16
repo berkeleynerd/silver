@@ -1,5 +1,17 @@
 # Session memory
 
+## 2026-12-16 — Merge static tasks and persistent loops
+
+After [Linux qualification](evidence/static-tasks-547-20261215/delivery/qualification-review.md)
+and [two additional reviews](static-tasks.md#additional-reviews-of-the-published-head),
+the owner instructed **“Merge.”** [PR #553](https://github.com/berkeleynerd/silver/pull/553)
+merged at [`82b0d5d1a0`](https://github.com/berkeleynerd/silver/commit/82b0d5d1a06e9c15aec09b521b3a89eaf641bca3).
+Its tree matches the published head `661efde86b` exactly. This completes
+[#418](https://github.com/berkeleynerd/silver/issues/418) and its five
+[increments](../roadmap.md#near-term-feature-queue). Milestone 28 remains
+open for #419–#421. The owner selected no successor work. CLI memory was
+not updated.
+
 ## 2026-12-15 — Implement static tasks and persistent loops
 
 After [PR #513](https://github.com/berkeleynerd/silver/pull/513) merged,

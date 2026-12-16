@@ -24,8 +24,8 @@ planned, without new implementation authorization.
 authorized #416 and the upfront #421 feasibility check, with relevant Rosetta
 samples delivered alongside each new feature. The
 [dated authorization](session-memory.md#2026-11-22--bounded-packages-and-ravenscar-feasibility-authorized)
-supersedes the earlier planning-only status for this first increment. The other
-implementation issues retain their planned order and Backlog status. The runtime
+superseded the earlier planning-only status for this first increment. At that
+point the other implementation issues remained in Backlog. The runtime
 check does not complete #421's later integrated-assurance scope.
 
 The earlier planning selection established the five language foundations below
@@ -35,8 +35,9 @@ progression before considering concurrency. That planning selection alone did
 not authorize implementation or an Oracle amendment.
 
 The named-array review response and validation are complete in merged PR #412.
-[Milestone 28](https://github.com/berkeleynerd/silver/milestone/28) is now the active
-delivery sequence; bounded library packages are its first selected increment.
+[Milestone 28](https://github.com/berkeleynerd/silver/milestone/28) remains active.
+Library packages, protected objects and static tasks (#416–#418) have merged.
+Protected entries, time and integrated assurance (#419–#421) remain open.
 The milestone describes one small useful Ravenscar-compatible fragment, not all
 Ada tasking, every profile-permitted construct or a new task scheduler/runtime.
 
@@ -138,7 +139,8 @@ exercise admitted and rejected topologies and incomplete evidence.
 The observer checks each persistent executable for one second, sends
 SIGTERM to its process group and reaps it. The [delivery record](static-tasks.md#delivery-checks)
 maps the [five work items](../roadmap.md#near-term-feature-queue) to the
-parent. Keep #418 open until integration on main.
+parent. The [merge on main](https://github.com/berkeleynerd/silver/commit/82b0d5d1a06e9c15aec09b521b3a89eaf641bca3)
+completed all five and closed #418 on 2026-12-16.
 
 ## Concrete drivers and boundaries
 

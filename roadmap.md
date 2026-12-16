@@ -39,7 +39,7 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Selected on 2026-12-15 — static tasks and persistent loops
+**Merged on 2026-12-16 — static tasks and persistent loops
 [#418](https://github.com/berkeleynerd/silver/issues/418).** The
 [owner authorized](docs/session-memory.md#2026-12-15--implement-static-tasks-and-persistent-loops)
 one delivery in [milestone 28](https://github.com/berkeleynerd/silver/milestone/28).
@@ -48,7 +48,7 @@ workers. Their only shared state is the protected singleton. The existing
 finite package form retains its sole environment caller. The two forms
 cannot be combined. The [Rosetta checkpoint](rosetta/assessment-static-tasks-20261215.md)
 uses exactly this fragment. [Stage issue #554](https://github.com/berkeleynerd/silver/issues/554)
-tracks `static-protected-task-loops` with #551. The broader Rosetta
+closed with #551 for `static-protected-task-loops`. The broader Rosetta
 identifier `tasking` remains unsupported.
 
 | Order | Required result | Issue |
@@ -62,8 +62,8 @@ identifier `tasking` remains unsupported.
 The [delivery plan](docs/ravenscar-tasking-plan.md#static-task-delivery)
 records the task, operation and runtime choices. [PR #553](https://github.com/berkeleynerd/silver/pull/553)
 includes the [Linux qualification and review](docs/evidence/static-tasks-547-20261215/delivery/README.md)
-for the five increments. Keep #418 open through integration on main.
-The owner decides the merge.
+for the five increments. The [owner-authorized merge](https://github.com/berkeleynerd/silver/commit/82b0d5d1a06e9c15aec09b521b3a89eaf641bca3)
+preserved the tree of `661efde86b` and completed #418.
 
 **Merged on 2026-12-15 — one library-level protected object
 [#417](https://github.com/berkeleynerd/silver/issues/417).** The owner authorized
@@ -261,8 +261,8 @@ The selected language delivery sequence is
 its [bounded plan](docs/ravenscar-tasking-plan.md) records scope, dependencies,
 assurance questions and completion criteria. The package increment is complete
 as recorded below. The completed #444 and #445 batches preceded #417. The
-merged #417 increment and selected #418 work are recorded in the near-term
-queue. #419 and #420 remain planned. #421 began with feasibility and
+near-term queue records the merged #417 and #418 increments.
+#419 and #420 remain planned. #421 began with feasibility and
 remains open for integrated assurance.
 
 **Complete on Linux, 2026-11-30 (PR #424):** the

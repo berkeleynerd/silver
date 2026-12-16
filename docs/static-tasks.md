@@ -171,8 +171,14 @@ history proofs establish the corresponding universal safety claims.
 
 ## Delivery checks
 
-[PR #553](https://github.com/berkeleynerd/silver/pull/553) proposes the
-implementation at [`337427a7f0`](https://github.com/berkeleynerd/silver/tree/337427a7f0e26aa8cf12694a4d8516839cdc107c). The [Linux evidence](evidence/static-tasks-547-20261215/delivery/README.md)
+[PR #553](https://github.com/berkeleynerd/silver/pull/553) delivered the
+implementation at [`337427a7f0`](https://github.com/berkeleynerd/silver/tree/337427a7f0e26aa8cf12694a4d8516839cdc107c).
+The [qualification review](evidence/static-tasks-547-20261215/delivery/qualification-review.md)
+accepted `0cc110e03f`. The published head `661efde86b` added the review and
+its summary. The [December 16 merge](https://github.com/berkeleynerd/silver/commit/82b0d5d1a06e9c15aec09b521b3a89eaf641bca3)
+preserved that tree exactly.
+
+The [Linux evidence](evidence/static-tasks-547-20261215/delivery/README.md)
 maps the five increments to their results. The [review dispositions](evidence/static-tasks-547-20261215/delivery/findings.md)
 trace each material finding to its reviewed version, repair and issue.
 The [independent source review](evidence/static-tasks-547-20261215/delivery/delivery-review-a17f.md)
@@ -197,3 +203,35 @@ Matching an operation name during one iteration is insufficient.
 [Assurance](assurance.md#static-tasks-and-persistent-loops) ·
 [Trusted runtime and producer](trusted-boundary.md#static-task-boundary) ·
 [Rosetta assessment](../rosetta/assessment-static-tasks-20261215.md)
+
+### Additional reviews of the published head
+
+On December 15 the owner requested two static reviews of `661efde86b`.
+Both inspected the same source and retained Linux evidence. Neither ran
+builds, proofs or tests. Neither found a merge blocker.
+
+- Antigravity selected Gemini 4 Carbon High at high effort (18 min 49 s).
+  It returned no usage or cost data.
+- Claude Code reported Fable 5.2, requested at maximum effort (31 min 15 s).
+  It reported 3,456 input tokens and 186,852 output tokens. It also read
+  18,638,677 tokens from cache and wrote 658,760 tokens to cache. The
+  list-price estimate was $21.76.
+
+The intervals overlapped. Effective effort and actual billing were
+unavailable for both reviews.
+
+The [projection](../proof/Silver/StaticTaskProjection.lean) assumes distinct
+producer names. Neither review found a collision. Deriving distinctness
+from source would strengthen the result. The [compilation contract](../proof/Silver/StaticTaskToolPipeline.lean)
+uses both directions for exact trace correspondence. A separate safety
+result could use just the compiled-to-source direction. These suggestions
+leave the stated assumptions in place.
+
+The [policy source proof](../proof/Silver/StaticTaskPolicySource.lean)
+includes the worker branch of `Application_Check_Site`. For an
+operator-reassociation advisory, the [raw audit](../src/silver_library_reports.adb)
+checks the implementation file and positive coordinates. The
+[independent checker](../scripts/check_evidence.py) also checks that the
+location falls within a known action. Neither review
+identified an affected producer output. The [real advisory examples](evidence/static-tasks-547-20261215/delivery/repair-cli.json)
+passed separately. Adding them to routine regression remains a suggestion.
