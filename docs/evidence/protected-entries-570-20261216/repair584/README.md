@@ -222,3 +222,58 @@ lead reran the [read-only comparison](cache-review-keys.py) on the same
 retained installation and obtained byte-identical [results](cache-review-keys.json).
 The comparison needs the original native work directory and policy cache.
 It does not run any solver.
+
+## Regression and input applicability
+
+The [test inventory and receipts](regression-final.json) cover **1,104
+distinct top-level methods** on Linux. The complete run
+`20261216T201039-b993f6c829e2` at `9ac6baf936` passed all 1,104 in
+10,092.722 seconds. After checking the complete log, the input manifest
+and both executable hashes, the same checkout advanced to
+[`97ac907392`](https://github.com/berkeleynerd/silver/commit/97ac907392b928267df9165b32e94cf11d43fe54).
+Both runs used CPUs 6–7, a 65,536 KiB stack limit and private temporary
+storage. The compiler and Image adapter retained identical hashes.
+
+The changes after the full test pin were a three-line Lean doc comment
+and two Rosetta wording edits. Run `20261216T230000-8ca0fb5315c2` passed all 45
+methods in the following modules in 480.663 seconds. These results
+replace their earlier counterparts. The other 1,059 methods keep their
+full-run results. Neither run had a missing method, skip or failure.
+
+| Scope | Methods | Reason for the rerun |
+| --- | ---: | --- |
+| `test_lean_source` | 17 | Source-policy tests scan the actual Lean files, including comments. |
+| `test_platforms` | 16 | The fixture copies the proof tree and checks setup and routing, including through a symlink. |
+| `test_rosetta` | 12 | The tests import the renderer and exercise the CLI, cache fixtures and deterministic rendering. |
+
+The [input comparison](input-comparison.json) checks all 3,414 managed
+test inputs on each revision. Only `ProtectedToolProject.lean` and
+`rosetta/refresh.py` changed in that inventory. The latter edit affects
+the admission question for an already supported construct. The separate
+`assess.js` change edits only the assessor's prompt. The tests do not run
+that workflow. Node parsed the exported metadata and the workflow body
+inside an async function before and after. The template's top-level
+return requires the workflow context.
+
+The [supplemental check](fixtures.json) verified 626 additional files,
+including the tutorial and indexed reports, against both Git snapshots
+and current bytes. It checked the decompressed hashes of 435 blobs and
+the 22 language heading targets referenced by 103 samples. None of the
+later documentation edits touches a consumed fixture.
+
+### Matching checkouts
+
+The native build and full proof at `d9a37489c5` used the same 2,734
+inputs. The test-only commit at `9ac6baf936` changed five Python test
+files. Across the two compiler installations all 12 tool hashes and
+2,731 build inputs agree. The two generated specifications differ only
+in checkout paths. The Alire settings differ in paths and the index
+update time. The 159 inputs shared between native and Lean agree.
+
+The two complete Lean audits differ only in the commented file, both
+in the shared inputs and in the generated workspace. All 3,144 final
+shared inputs match the affected test inventory. The other 46
+workspace files, including generated certificates and source lines,
+match the test and checked-in bytes. The comparison verified 3,406 tracked files against the
+applicable receipts. Subsequent changes are confined to documentation
+and evidence.
