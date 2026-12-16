@@ -2,6 +2,10 @@
 
 ## Selection and scope
 
+**Selection on 2026-12-16.** After the static task merge, the owner selected
+[protected entries](#protected-entry-delivery) through independent review.
+The [roadmap](../roadmap.md#near-term-feature-queue) lists the five increments.
+
 **Selection on 2026-12-15.** The owner selected [static tasks](#static-task-delivery)
 after the protected-object merge. The [delivery sequence](../roadmap.md#near-term-feature-queue)
 keeps entries, time and integrated profile support separate.
@@ -141,6 +145,31 @@ SIGTERM to its process group and reaps it. The [delivery record](static-tasks.md
 maps the [five work items](../roadmap.md#near-term-feature-queue) to the
 parent. The [merge on main](https://github.com/berkeleynerd/silver/commit/82b0d5d1a06e9c15aec09b521b3a89eaf641bca3)
 completed all five and closed #418 on 2026-12-16.
+
+## Protected entry delivery
+
+[#419](https://github.com/berkeleynerd/silver/issues/419) will let a consumer
+wait for a signal from a producer. Start with one protected singleton,
+one parameterless signalling procedure and one parameterless entry guarded
+by a private Boolean cell. Use two persistent workers and a null Main.
+Check the proposed form against the pinned SPARK rules and real reports.
+Keep the existing finite and procedure-only task forms intact.
+
+Derive the unique entry caller from every possible call path, including
+Main and indirect calls. Show where the grammar excludes those paths.
+Check closed and initially open barriers, service of a waiting caller
+before release, and a barrier that stays closed. Bound the queue and
+preserve the ceiling and blocking rules. No claim depends on fair scheduling
+or eventual delivery. Reuse the existing activation and protected-action
+arguments where their premises hold.
+
+Validate original units under the same profile for proof, build and bind.
+Check evidence from a real two-worker event and rejection controls for
+duplicate callers, illegal barriers, nested blocking and damaged reports.
+Assess Rosetta **Events** against its actual observable requirements.
+Run focused contracts and source proofs before one integrated Linux
+validation and independent review. Check existing task and finite cases
+as well as the new form. Entry queues alone confer no clock or delay support.
 
 ## Concrete drivers and boundaries
 
