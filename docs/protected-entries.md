@@ -1,0 +1,72 @@
+# Protected entries and Boolean barriers
+
+[Language rules](../language.md#protected-entry-barriers) ·
+[Mailbox source](../samples/static_task_mailbox/protected_example.adb) ·
+[Linux producer controls](evidence/protected-entries-570-20261216/README.md) ·
+[Delivery plan](ravenscar-tasking-plan.md#protected-entry-delivery)
+
+## A one-place mailbox
+
+In the [specification](../samples/static_task_mailbox/protected_example.ads)
+`Gate` contains `Value` in `0 .. 100` and `Pending` initially false.
+`Producer` loops on `Gate.Signal`. `Consumer` loops on `Gate.Take`.
+
+`Signal` writes 42 and sets `Pending` only when the mailbox is empty.
+The entry `Take when Pending` decrements a positive value and clears
+`Pending`. The arithmetic guard keeps the decrement safe even if the
+incoming value were zero. A value left in an empty mailbox is ignored.
+The second cell is the barrier, so the example also tests the difference
+between a Boolean's position among all components and its position among
+Boolean components.
+
+| Order of calls | What happens under the lock |
+| --- | --- |
+| Producer first | Signal leaves 42 and true. Further signals preserve that value. The next Take sees an open barrier and leaves 41 and false. |
+| Consumer first | Take waits without changing either cell. Signal leaves 42 and true internally. The same protected action services Take and leaves 41 and false before release. |
+| Consumer again before another signal | The empty mailbox queues that call. There is no second outstanding Take. |
+
+The result of the first body can be internal to a protected action. No
+other acquisition intervenes between opening a queued entry and serving
+it. The producer can execute the body for a suspended consumer. The
+consumer remains the caller and resumes its loop only after completion.
+The operating system can delay either worker, including after unlock.
+A silent executable staying alive cannot establish whether a transfer occurred by any
+particular time. The sample harness checks persistence and external stop.
+
+## Limits and safety
+
+Use the [static task package](static-tasks.md) with the same original
+source, operator, naming, scalar domain and initialization limits. Only
+the second operation may be an entry. The specification declares it with
+no parameters. Its body must name a private Boolean component directly
+after `when`. Either Boolean initializer is valid. The barrier uses the
+component's identity before body locals come into scope. Action bodies
+are checked over their entire declared domains. Both may update the
+barrier or leave it unchanged.
+
+Covering two operations with at most two one-call loops assigns one
+worker to each action. Either declaration order works. Main is null.
+No package wrapper, getter, nested call, requeue, delay or other
+acquisition path is available. In particular, no lock holder can block
+on an entry. The finite package reader rejects an entry even if its
+declaration and completion disagree. The procedure-only task form still
+allows two workers on one procedure.
+
+A closed entry waits outside the lock. A queued worker cannot make
+another call until it returns, so at most one pending call is stored.
+There is no per-call argument data. One signalling worker remains
+available even if it always leaves the barrier closed. A runnable worker
+need never be selected. The safety claim covers every finite prefix,
+including activation and arbitrarily long waiting. It supplies no
+fairness, eventual opening, throughput or deadline guarantee.
+
+Ada [protected actions](../references/ada/2022/RM-9-5-1.html),
+[entry calls](../references/ada/2022/RM-9-5-3.html),
+[restrictions](../references/ada/2022/RM-D-7.html) and
+[Ravenscar](../references/ada/2022/RM-D-13.html) govern execution.
+The [SPARK tasking rules](../references/spark/16.1/docs/lrm/source/tasks-and-synchronization.rst)
+include environment and transitive calls. The caller argument above depends
+on excluding every such path at admission. Extending this rule to wrappers
+would require a new caller analysis. See the
+[assurance account](assurance.md#static-tasks-and-persistent-loops)
+and [runtime assumptions](trusted-boundary.md#static-task-boundary).

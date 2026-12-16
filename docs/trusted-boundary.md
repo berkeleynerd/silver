@@ -459,6 +459,16 @@ from the OS scheduling policy. The [experiments](evidence/static-tasks-547-20261
 ran unprivileged. There is no assumption of fairness, bounded waiting or
 real-time scheduling success.
 
+The [entry form](protected-entries.md) further relies on Ada barrier
+evaluation under exclusion, storage for one pending call, suspension
+without holding the object, service of an opened queued call before
+unlocking and return to its original caller. The service thread may
+differ from the caller. The producer must implement SPARK's flow rules
+for blocking and distinct callers, including implicit and indirect paths.
+The compiler also restricts the source call graph and checks the paired
+ALI records. The producer's queue metadata operand is not a measurement
+of available runtime storage.
+
 The [external tool contract](../proof/Silver/StaticTaskToolPipeline.lean)
 requires successful parsing of the original job, faithful obligation
 generation, legitimate elimination of any absent scalar checks, completion

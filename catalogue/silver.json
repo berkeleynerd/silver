@@ -157,14 +157,37 @@
         "worker_declaration_tokens": "static_task_declaration_tokens",
         "worker_body_tokens": "static_task_body_tokens",
         "shared_operation_target": true,
+        "second_operation_alternative": "protected_entry_barriers",
         "each_operation_has_worker": true,
         "protected_cells": "initialized private Integer or Boolean cells, with the existing protected literal initializer and Integer range rules",
-        "protected_actions": "call-free parameterless procedures over full cell domains; initialized invocation-local scalars, null, scalar assignments and scalar conditionals",
+        "protected_actions": "call-free parameterless procedures or the procedure and entry pair over full cell domains; initialized invocation-local scalars, null, scalar assignments and scalar conditionals",
         "activation": "Ravenscar and Sequential partition elaboration; library elaboration precedes worker activation and Main follows activation",
         "application_output": false,
         "accesses_arguments": false,
         "normal_partition_termination": false,
         "proof_coverage": "all application and selected runtime obligations; separate ceiling and nontermination witnesses for every worker"
+      }
+    },
+    {
+      "id": "protected_entry_barriers",
+      "ada_kind": "protected_entry_declaration_and_body",
+      "conditions": {
+        "package_form": "static_protected_task_loops",
+        "operation_order": [
+          "procedure",
+          "entry"
+        ],
+        "worker_count": 2,
+        "entry_declaration_tokens": "protected_entry_declaration_tokens",
+        "entry_header_tokens": "protected_entry_header_tokens",
+        "parameter_count": 0,
+        "barrier": "one bare private Boolean component name resolved before action locals",
+        "entry_body": "same full-domain scalar declarations and statements as the parameterless protected procedure",
+        "callers": "one distinct worker for each operation, in either order. No other acquisition paths",
+        "queue_bound": 1,
+        "closed_call": "wait without changing the store or retaining the lock",
+        "service": "evaluate under exclusion. Service an opened queued call on the updated store before release",
+        "eventual_opening_required": false
       }
     },
     {
@@ -2062,6 +2085,8 @@
   "string_index_tokens": ["<fixed_bound_string_name>", "(", "<integer_expression>", ")"],
   "string_element_assignment_tokens": ["<mutable_fixed_bound_string_name>", "(", "<integer_expression>", ")", ":=", "<character_expression>", ";"],
   "string_slice_tokens": ["<fixed_bound_string_name>", "(", "<integer_expression>", "..", "<integer_expression>", ")"],
+  "protected_entry_declaration_tokens": ["entry","<operation_name>",";"],
+  "protected_entry_header_tokens": ["entry","<same_operation_name>","when","<private_boolean_name>","is"],
   "static_task_declaration_tokens": ["task","<task_name>",";"],
   "static_task_body_tokens": ["task","body","<same_task_name>","is","begin","loop","<protected_object_name>",".","<operation_name>",";","end","loop",";","end","<same_task_name>",";"],
   "static_task_main_tokens": ["with","<package_name>",";","procedure","main","is","pragma","spark_mode","(","on",")",";","begin","null",";","end","main",";"],

@@ -311,8 +311,15 @@ protected state invariant for all component values in its declared domain.
 No getter, wrapper, output prefix, copy-back destination or unprotected
 mutable state is in the worker form. This discharges the exclusion case
 of [#543 F3](ravenscar-tasking-plan.md#getter-observations-across-task-switches).
-Every call sees the state at that acquisition. Calls on the same action
-still have separate owners.
+An immediate call sees the acquired state. A [queued entry](protected-entries.md)
+runs on the state left by the signalling procedure under the same lock.
+Calls on the same action still have separate owners. The barrier read
+uses the resolved private Boolean cell. No action relies on that cell
+being true for its scalar safety checks. Two covered operations, two
+one-call loops and the exclusion of Main and indirect paths leave exactly
+one possible entry caller. Its suspension bounds the queue at one.
+The task graph must also agree with the queue and caller fields in both
+producer phases. The producer does not emit a separate queue-bound VC.
 
 [Prefix safety](../proof/Silver/StaticTaskPrefix.lean) covers activation,
 waiting, acquisition, execution, release and repetition. The

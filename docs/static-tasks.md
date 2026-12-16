@@ -17,9 +17,13 @@ has completed the previous step. The
 [Linux producer evidence](evidence/static-tasks-547-20261215/README.md)
 covers the single-worker, distinct-target and shared-target topologies.
 
+The [mailbox](../samples/static_task_mailbox/protected_example.adb)
+adds a second topology with one procedure and one protected entry.
+See [entry admission and service](protected-entries.md) for this extension.
+
 ## Original units
 
-The following schematic uses `P` for the package, `N` for the singleton and
+The following procedure-only schematic uses `P` for the package, `N` for the singleton and
 `T` for a task. The declaration and completion of a second task are optional.
 The two lists have equal lengths and identical order. `Op` names the
 operation chosen separately by each task. Each unit has exactly the shown
@@ -61,7 +65,7 @@ end Main;
 ```
 
 * Each single task declares one object of its anonymous type. No task types,
-  arrays, discriminants, entries, task-local declarations, nested tasks,
+  arrays, discriminants, task entries, task-local declarations, nested tasks,
   allocators or dynamic creation occur. Every written name follows the current
   identifier rules. Task names are distinct ignoring case, cannot equal the
   package or object name and cannot hide Integer, Boolean, True or False.
@@ -110,8 +114,8 @@ both worker identities even when the target is shared.
   program points and an account of interference between them. The
   [finite wrapper and rejection tests](../tests/test_static_task_inventory.py)
   check the boundary for [#543 F3](protected-objects.md#response-to-review-543).
-* **Waiting and time.** Lock contention can delay a call. Entry queues and
-  Boolean barriers need separate bounds in [#419](https://github.com/berkeleynerd/silver/issues/419).
+* **Waiting and time.** Lock contention can delay a call. A [protected entry](protected-entries.md)
+  may also wait indefinitely in a one-place queue.
   Clock arithmetic and absolute delays require a clock-domain argument
   in [#420](https://github.com/berkeleynerd/silver/issues/420).
 * **Environment.** The silent workers share no output stream. Output
@@ -143,9 +147,10 @@ while another is still activating. The environment reaches Main only after
 activation completes. Returning from the null Main leaves the partition
 active because the workers never reach their ends.
 
-Each worker requests the singleton, waits while it is busy, acquires it,
-executes one terminating action on the state it finds and releases it
-before returning to the loop head. An operation has no outgoing call,
+A worker requests the singleton and waits while it is busy. With only
+procedures, each acquisition runs one terminating body before release.
+An entry call can instead queue. A procedure that opens a queued entry
+services it before release. The caller resumes its loop after completion. An operation has no outgoing call,
 copy-back or external event. Other workers cannot observe an intermediate
 update. The [schedule relation](../proof/Silver/StaticTaskPrefix.lean) and
 [history proof](../proof/Silver/StaticTaskHistory.lean) cover every finite

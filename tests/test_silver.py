@@ -155,6 +155,17 @@ class SilverIntegrationTests(unittest.TestCase):
         self.assertTrue(tasks["shared_operation_target"])
         self.assertTrue(tasks["each_operation_has_worker"])
         self.assertFalse(tasks["normal_partition_termination"])
+        self.assertEqual(tasks["second_operation_alternative"], "protected_entry_barriers")
+        entry = constructs[tasks["second_operation_alternative"]]["conditions"]
+        self.assertEqual(entry["package_form"], "static_protected_task_loops")
+        self.assertEqual(entry["operation_order"], ["procedure", "entry"])
+        self.assertEqual(entry["worker_count"], 2)
+        self.assertEqual(entry["parameter_count"], 0)
+        self.assertEqual(entry["queue_bound"], 1)
+        self.assertFalse(entry["eventual_opening_required"])
+        self.assertEqual(catalogue[entry["entry_declaration_tokens"]], ["entry", "<operation_name>", ";"])
+        self.assertEqual(catalogue[entry["entry_header_tokens"]],
+                         ["entry", "<same_operation_name>", "when", "<private_boolean_name>", "is"])
         compositions = {item["name"]: item for item in catalogue["compositions"]}
         self.assertEqual(set(compositions),
                          {"null", "static_statements", "argument_statements", "static_protected_tasks"})

@@ -54,8 +54,9 @@ uses a persistent producer and consumer to exercise a single bounded queue.
 | 4 | Establish automatic discharge and source correspondence for entry, action and task reports | [#573](https://github.com/berkeleynerd/silver/issues/573) |
 | 5 | Validate the integrated example, controls, Rosetta assessment and full delivery with independent review | [#574](https://github.com/berkeleynerd/silver/issues/574) |
 
-Confirm the admitted source forms, barrier evaluation points, storage and
-producer record shapes before relying on them. Keep #419 open through
+The [entry scope and service rules](docs/protected-entries.md) describe the
+[mailbox](samples/static_task_mailbox/), the one-place queue and the limits
+of bounded observation. Keep #419 open through
 integration on main. The owner decides the feature merge. Clock support
 (#420) remains the provisional successor.
 

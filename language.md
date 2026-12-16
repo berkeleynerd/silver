@@ -16,7 +16,9 @@ task calls it directly from Main or through ordinary package procedures.
 
 [#418](https://github.com/berkeleynerd/silver/issues/418) adds a bounded package
 form with one or two persistent workers calling a library-level protected
-object. The [language rules](#static-tasks-and-persistent-protected-calls) fix
+object. [#419](https://github.com/berkeleynerd/silver/issues/419) lets one
+worker wait on a private Boolean component of that object.
+The [language rules](#static-tasks-and-persistent-protected-calls) fix
 the worker topology and separate finite-prefix safety from scheduling progress.
 [Static task execution and evidence](docs/static-tasks.md)
 
@@ -1189,13 +1191,17 @@ naming that package, the required pragma, and one `null;` statement.
 
 ```text
 task_package_spec_items ::= "protected" object_name "is"
-                            task_procedure_signature [ task_procedure_signature ]
+                            task_procedure_signature [ task_procedure_signature | entry_signature ]
                             "private" protected_component+ "end" same_object_name ";"
                             task_declaration [ task_declaration ]
 task_procedure_signature ::= "procedure" operation_name ";"
+entry_signature ::= "entry" operation_name ";"
+entry_completion ::= "entry" same_operation_name "when" private_boolean_name "is"
+                     protected_locals "begin" protected_statements
+                     "end" same_operation_name ";"
 task_declaration ::= "task" task_name ";"
 task_package_body_items ::= "protected" "body" same_object_name "is"
-                            protected_operation_body [ protected_operation_body ]
+                            protected_operation_body [ protected_operation_body | entry_completion ]
                             "end" same_object_name ";" task_body [ task_body ]
 task_body ::= "task" "body" same_task_name "is" "begin"
               "loop" same_object_name "." operation_name ";" "end" "loop" ";"
@@ -1211,15 +1217,18 @@ protected object names and from one another, and exclude `Integer`,
 `Boolean`, `True` and `False`. All name matching and exclusions ignore
 ASCII case. Each task body has one unlabelled, unconditional loop containing
 the direct call shown, without actual arguments or parentheses. Both
-workers may use the same procedure. Each declared operation has at least
+workers may use the same procedure in a one-operation object.
+Each declared operation has at least
 one worker. The one-object and two-worker bounds give a fixed set of call
 sites and a single lock.
 
 The protected scalar component and operation rules apply in an empty
 package export environment. Private cells are initialized Integer or
 Boolean variables. Integer constraints and initializers follow the
-protected component rules. Matching parameterless procedure bodies appear
-in signature order. An action may declare fresh initialized scalar locals
+protected component rules. The parameterless completions appear in signature
+order and repeat each declaration's kind and name. In `entry_completion`,
+`protected_locals` and `protected_statements` have the same rules as the
+declarations and statements of a parameterless protected procedure. An action may declare fresh initialized scalar locals
 and execute null statements, scalar assignments and scalar conditionals.
 Every action is checked over the full declared cell domains, including
 states established by its peer. Only private cells carry application
@@ -1237,14 +1246,40 @@ dependent tasks when Main returns. Since every worker loops indefinitely,
 the partition stays active under the documented runtime assumptions. It
 produces no application output and reads no command-line arguments.
 
-Each completed protected action runs exclusively on the state it acquires
-and publishes its updates on release. The safety guarantee covers every
+A protected action has exclusive access until release. A direct call runs
+on the acquired state or waits as described below. The safety guarantee covers every
 permitted finite prefix, including arbitrarily long waits. Progress depends
 on scheduling and lock acquisition. Each worker needs its own
 nontermination and ceiling witnesses at its declaration, including workers
 that share a target. The [execution and evidence account](docs/static-tasks.md)
 gives the trusted runtime assumptions and distinguishes bounded observation
 from universal safety.
+
+##### Protected entry barriers
+
+The optional entry must follow one procedure. There must then be two
+workers, one per operation in either order. The entry caller can have
+only one call outstanding. Main never calls the object, no wrapper can
+call it, and neither operation can call another operation, wait or requeue.
+The finite package form excludes entries.
+
+The barrier names one private Boolean component of this object. Resolve
+it before entering the body, even if a local hides the name there.
+A literal, selected name, parenthesized name or compound expression is
+outside this grammar. The component's initializer sets the first value.
+Either body can change it. Check the body on the entire component domain,
+including states in which the barrier is false.
+
+Evaluate the barrier under the lock. If true, execute the entry body.
+If false, queue the call, leave the state unchanged and release the lock.
+The caller waits without making another call. At the end of a procedure
+body, test a queued call on the updated state. If the barrier is now true,
+execute the entry body on that state before releasing the lock. The call
+still belongs to the waiting worker. No other acquisition can observe an
+intermediate update. If the barrier remains false, release the lock with
+the call still queued. A call can remain queued indefinitely. The queue
+has room for one caller and carries no argument values.
+[Mailbox and service rules](docs/protected-entries.md)
 
 ### Named scalar argument associations
 
@@ -2116,7 +2151,8 @@ The catalogue uses these construct identifiers:
 | `scalar_function`, `scalar_function_call` | Closed scalar-result functions with Integer/Boolean and read-only named Integer-array inputs, block or actual expression bodies, earlier-only typed calls throughout permitted expressions and snapshot initializers, full declared results and unchanged caller frames. |
 | `bounded_library_packages` | One original package specification/body plus Main, initialized private scalar state, ordered scalar routines, qualified exports and complete unit/entity assurance. |
 | `library_level_protected_objects` | One library-level protected object with initialized private Integer or Boolean components and nonblocking scalar operations. In the finite form, Main calls directly or through ordinary package procedures. |
-| `static_protected_task_loops` | One or two single tasks declared in the package specification, each repeatedly calling one parameterless protected procedure in a closed package form with null Main. |
+| `static_protected_task_loops` | One or two single tasks declared in the package specification, each repeatedly calling one parameterless protected operation in a closed package form with null Main. |
+| `protected_entry_barriers` | One procedure and one entry guarded by a private Boolean cell, each called by its own worker. |
 | `scalar_procedure`, `scalar_procedure_call` | Zero-/input-only or writable-mode procedures with closed local object frames, read-only named Integer-array inputs, leading scalar output initialization, earlier-only positional/named/mixed calls and nonaliasing range-checked copy-back. |
 | `procedure_runtime_effects` | Existing output expressions, validity queries and returning rejection in ordinary local/package procedure statements, composed through calls with fresh invalid-output and guaranteed-rejection summaries. |
 | `named_boolean_constant`, `named_boolean_variable`, `boolean_assignment`, `boolean_expression`, `boolean_comparison` | Initialized scalar Boolean objects, snapshot copies, assignment, logical expressions and Boolean equality/inequality under the visibility, evaluation and xor restrictions above; stored flags retain no scalar or String/input facts. |
@@ -2233,7 +2269,10 @@ only Main can own the ceiling check. In the [static task form](#static-tasks-and
 the package also owns each worker. Each task declaration requires exactly
 one `VC_CEILING_PRIORITY_PROTOCOL` and one `VC_TASK_TERMINATION` proof of
 nontermination. This holds even when two workers call the same action.
-The null Main has no ceiling check. Successful `SUBPROGRAM_TERMINATION`
+The null Main has no ceiling check. For an entry the package report owns
+the entry action. Both ALI phases must identify the unique caller, the
+entry, its queue and the matching direct and locking calls.
+Successful `SUBPROGRAM_TERMINATION`
 flow records establish the reported subprogram termination checks.
 Local dependencies may name only the identified subprograms' effect and
 absence-of-runtime-error claims; no authored function contract is introduced.
@@ -2356,6 +2395,8 @@ The [sample manifest](samples/manifest.json) records each supported sample's
 capabilities and either finite output and exit expectations or a bounded
 persistent observation. The [static task counter](samples/static_task_counter/main.adb)
 has two workers calling guarded counter updates. The
+[mailbox](samples/static_task_mailbox/protected_example.adb) uses an
+entry to wait for the producer's signal. The
 [checkpoint synchronization sample](samples/rosetta_checkpoint_synchronization/main.adb)
 uses the same protected object to coordinate two workers' successive steps.
 Existing null, literal, named, command-line,
