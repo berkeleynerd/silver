@@ -1,5 +1,16 @@
 # Session memory
 
+## 2026-12-16 — Merge protected entries and Boolean barriers
+
+After the [repair of the entry wait](evidence/protected-entries-570-20261216/repair584/README.md)
+and [independent Linux review](evidence/protected-entries-570-20261216/repair584/closing-review.md),
+the owner instructed **“Merge it.”** [PR #576](https://github.com/berkeleynerd/silver/pull/576)
+merged into `main` at [`ba72ed470e`](https://github.com/berkeleynerd/silver/commit/ba72ed470ea52eba6debdb3098852148e3127f49).
+The merge preserved the exact tree of published head `0abb8b207a`.
+This completes [#419](https://github.com/berkeleynerd/silver/issues/419)
+and its [five increments](../roadmap.md#near-term-feature-queue).
+Milestone 28 remains open for #420 and #421. The owner selected no further work.
+
 ## 2026-12-16 — Review and repair the protected entry wait
 
 The owner requested independent Claude Fable 5.2 Max and Gemini Carbon High

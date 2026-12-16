@@ -40,8 +40,9 @@ not authorize implementation or an Oracle amendment.
 
 The named-array review response and validation are complete in merged PR #412.
 [Milestone 28](https://github.com/berkeleynerd/silver/milestone/28) remains active.
-Library packages, protected objects and static tasks (#416–#418) have merged.
-Protected entries, time and integrated assurance (#419–#421) remain open.
+Library packages, protected objects, static tasks and protected entries
+(#416–#419) have merged. Clock and absolute delay support (#420) and
+integrated assurance (#421) remain open.
 The milestone describes one small useful Ravenscar-compatible fragment, not all
 Ada tasking, every profile-permitted construct or a new task scheduler/runtime.
 
@@ -166,6 +167,8 @@ The [original Linux delivery](evidence/protected-entries-570-20261216/delivery/R
 covers the original units, both ALI phases, automatic discharge, rejection
 controls, tests and review. The [#584 follow-up](evidence/protected-entries-570-20261216/repair584/README.md)
 qualifies completion after an early wake on the selected general entry path.
+The [merge of PR #576](https://github.com/berkeleynerd/silver/commit/ba72ed470ea52eba6debdb3098852148e3127f49)
+completed #419 and its five increments on 2026-12-16.
 
 ## Concrete drivers and boundaries
 
