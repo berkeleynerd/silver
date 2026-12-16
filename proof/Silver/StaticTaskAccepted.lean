@@ -22,12 +22,22 @@ def reading : Tool.Reading a.original a.original.workers.length where
   objectName i := (a.worker i).objectName
   operationName i := (a.worker i).operationName
   target i := (a.worker i).target
+  barrier := a.barrier
   safe := Classical.choice a.safety
   bounded := by have := a.count; omega
   targeted := targeted_all a.called
   names := a.named
 
 theorem metadata : a.reading.analysis.packageInfo = a.original.finalInfo := rfl
+
+/-- The private guard and the unique possible caller are recovered
+from the very same original-unit inventory. Reaches includes Main and
+arbitrarily many intermediate routine calls. -/
+theorem entry_source {b : Barrier} (present : a.barrier = some b) :
+    ApplicationPackageNames.EntryBinding (sources.pool.take sources.used) a.original.finalInfo b.cell ∧
+      ∃ i, Tool.Reaches a.reading (.worker i) b.target ∧
+        ∀ caller, Tool.Reaches a.reading caller b.target → caller = .worker i :=
+  ⟨(a.barrier_source present).2, Tool.entry_caller (reading := a.reading) present⟩
 
 theorem obligations :
     Protected.Finished (Tool.inventory a.reading a.reading.checks (Tool.duties a.reading)) ∧

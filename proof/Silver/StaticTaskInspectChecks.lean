@@ -1,6 +1,7 @@
 module
 
 public import Silver.StaticTaskInspectNative
+public import Silver.ApplicationEntrySourceChecks
 public import Silver.ComposeBooleanDeclarationSource
 public import Silver.OutputBodyCertificate
 public import Silver.OutputSpecCertificate
@@ -94,7 +95,8 @@ def Command.render : {i j : Phase} → Command i j → List String
     expectedTokens "Info.Main_Name := Task_Main (Text, Sources.Units (Units.Main_Body).First," ++
     expectedTokens "(Info.Name_First, Info.Name_After));" ++
     reject (expectedTokens "Info.Units /= Sources.Units or else not Packages.Has_Main_Declaration (Text, Info)" ++
-      ["or", "else"] ++ metadataGuard) ++ ["end", ";"]
+      ["or", "else"] ++ metadataGuard ++
+      expectedTokens "or else not Valid_Task_Entries (Text, Info)") ++ ["end", ";"]
 
 def Program.render : {i : Phase} → Program i → List String
   | _, .done => expectedTokens "return (Workers, Info); end Inspect_Tasks;"
@@ -104,6 +106,7 @@ def Program.render : {i : Phase} → Program i → List String
 order and defaults of the result record identify the success pair and the
 failure return, including the empty topology. -/
 structure Checked (spec body : List String) : Prop where
+  entries : EntryNative.Checked body
   record : Silver.Lexical.SourceBridge.recordDeclaration "task_inventory" spec = some resultType
   empty : Silver.Source.declaration "no_tasks" spec = some (expectedTokens "constant Task_Inventory := (others => <>)")
   publicHeader : functionHeader "inspect_tasks" ";" spec = some contract
@@ -113,6 +116,7 @@ structure Checked (spec body : List String) : Prop where
   inspectBody : ordinaryFunction "inspect_tasks" body = some program.render
 
 theorem actual : Checked Silver.Source.outputSpecTokens Silver.Source.outputBodyTokens where
+  entries := EntryNative.actual
   record := by decide +kernel
   empty := by decide +kernel
   publicHeader := by decide +kernel

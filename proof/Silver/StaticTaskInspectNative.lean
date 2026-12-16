@@ -241,12 +241,15 @@ def finish (p : Completed ctx sources) (k : Inventory ctx sources → Answer ctx
       if layout : unitsEqual info.units sources.units then
         if main : hasMainDeclaration text info then
           if final : completeMetadata text info then
-            have same : info = r.finalInfo := installed p complete
-            k ⟨r, p.d.named, present,
-              (targets_eq p.workers p.result.info.protectedRoutineCount).symm.trans covered,
-              (unitsEqual_iff r.finalInfo.units sources.units).mp (by rw [← same]; exact layout),
-              by rw [← same]; exact main,
-              by rw [← same]; exact final⟩
+            if entries : validTaskEntries (sources.pool.take sources.used) info then
+              have same : info = r.finalInfo := installed p complete
+              k ⟨r, p.d.named, present,
+                (targets_eq p.workers p.result.info.protectedRoutineCount).symm.trans covered,
+                (unitsEqual_iff r.finalInfo.units sources.units).mp (by rw [← same]; exact layout),
+                by rw [← same]; exact main,
+                by rw [← same]; exact final,
+                by rw [← same]; exact entries⟩
+            else none
           else none
         else none
       else none
