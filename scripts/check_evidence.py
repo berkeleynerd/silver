@@ -878,6 +878,16 @@ TASK_AORTE = "CLAIM_AORTE"
 UNSAFE_RECORD_FIELDS = {"suppressed", "justification", "justified", "annot_kind", "justif_msg"}
 
 
+# These five external declarations occur in the package entity table only.
+# They are dependencies of the worker, never locally proved claim owners.
+TIME_DECLARATIONS = {
+    'Ada.Real_Time."+"': 73, 'Ada.Real_Time."-"': 77, "Ada.Real_Time.Clock": 69,
+    "Ada.Real_Time.Milliseconds": 127, "Ada.Real_Time.Seconds": 130,
+}
+TIME_CALLS = tuple("ada___ada__real_time__" + name
+                   for name in ("clock", "Oadd", "Osubtract", "milliseconds", "seconds"))
+
+
 def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
     """Read physical names and positions from the three selected, admitted sources."""
     require(isinstance(sources, tuple) and len(sources) == 3
@@ -886,7 +896,7 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
     data = [path.read_bytes() for path in sources]
     require(all(unit for unit in data) and sum(map(len, data)) <= 4096,
             "static tasks: original sources exceed the shared source bound")
-    lexer = re.compile(r"--[^\n]*|[A-Za-z][A-Za-z0-9_]*|:=|\S")
+    lexer = re.compile(r"--[^\n]*|[A-Za-z][A-Za-z0-9_]*|[0-9]+|:=|<=|\S")
     tokens = []
     positions = []
     for unit in data:
@@ -978,6 +988,15 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
             "static tasks: unexpected original declaration counts")
 
     body, peek, finish = cursor(tokens[2])
+    periodic = peek() == "with"
+    sites = {}
+    period = None
+    time = ("ada", ".", "real_time")
+    if periodic:
+        body("with", *time, ";")
+        require(len(tasks) == len(actions) == 1 and entry is None
+                and {package_name, object_name, *tasks}.isdisjoint({"ada", "period", "next"}),
+                "static tasks: invalid periodic topology or name hiding")
     body("package", "body", package_name, "is", *pragma, "protected", "body", object_name, "is")
     action_spans = {}
     barrier = None
@@ -1005,8 +1024,27 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
     body("end", object_name, ";")
     targets = {}
     for name, owner in tasks.items():
-        target, _ = body("task", "body", name, "is", "begin", "loop", object_name, ".", None,
-                         ";", "end", "loop", ";", "end", name, ";")[8]
+        body("task", "body", name, "is")
+        if periodic:
+            body("use", "type", *time, ".", "time", ";")
+            body("period", ":", "constant", *time, ".", "time_span", ":=", *time)
+            sites["milliseconds"] = body(".", "milliseconds", "(")[0][1]
+            literal = peek()
+            require(literal is not None and re.fullmatch("[1-9][0-9]{0,9}", literal)
+                    and int(literal) <= 2147483647, "static tasks: invalid period")
+            period = int(literal)
+            body(literal, ")", ";", "next", ":", *time, ".", "time", ":=", *time, ".", "clock", ";")
+        body("begin", "loop")
+        if periodic:
+            body("if", "next", "<=", *time, ".", "time_last")
+            sites["margin"] = body("-", *time)[0][1]
+            sites["seconds"] = body(".", "seconds", "(", "15811200", ")")[0][1]
+            sites["period"] = body("-", "period", "then", "next", ":=", "next")[0][1]
+            sites["addition"] = body("+", "period", ";", "delay", "until", "next", ";")[0][1]
+        target, _ = body(object_name, ".", None, ";")[2]
+        if periodic:
+            body("end", "if", ";")
+        body("end", "loop", ";", "end", name, ";")
         require(target in actions, "static tasks: unknown original task acquisition")
         targets[owner] = actions[target]
     body("end", package_name, ";")
@@ -1025,7 +1063,7 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
             "static tasks: wrong physical source snapshot names")
     return dict(package=package_name, singleton=singleton, stem=stem, owners=owners, main=main_point,
                 actions=action_spans, action_spellings=action_spellings, targets=targets,
-                entry=entry, barrier=barrier, initializers=initializers,
+                entry=entry, barrier=barrier, initializers=initializers, period=period, time_sites=sites,
                 points=dict(zip((path.name for path in sources), positions)))
 
 
@@ -1065,6 +1103,49 @@ def check_entry_globals(rows: list[tuple[str, ...]], inventory: dict, *, main: b
     require(not expected, "static tasks: incomplete entry graph")
 
 
+def periodic_ali(rows: list[tuple[str, ...]], inventory: dict, worker: str, action: str) -> None:
+    """Check the actual clock state, effect sets and ordered acquisition chain."""
+    unit = inventory["package"]
+    obj = inventory["singleton"].replace(".", "__")
+    clock = "ada___ada__real_time__clock_time"
+    inputs = tuple(sorted((clock, obj)))
+    dependencies = [
+        ("EK_TASK_INSTANCE", worker, worker[:-2], "1"),
+        ("EK_DIRECT_CALLS", worker, "6", *sorted((action, *TIME_CALLS))),
+        ("EK_PROOF_DEPENDENCIES", worker, "1", "ada___ada__real_time__milliseconds"),
+        ("EK_LOCKING_CALL", worker, obj, action),
+        ("EK_GLOBALS", worker, "local", "FALSE", "E_TASK_TYPE", "ORIGIN_FLOW", "1", unit,
+         "proper_proof_in", "0", "proper_input", "2", *inputs, "proper_output", "1", obj,
+         "refined_proof_in", "0", "refined_input", "2", *inputs, "refined_output", "1", obj,
+         "calls_proof", "0", "calls", "0", "calls_conditional", "0", "ENTRY_CALLS", "0",
+         "SUSPENDS_ON", "0", "UNSYNCH_ACCESSES", "0"),
+    ]
+    other = [
+        ("EK_PROOF_DEPENDENCIES", unit, "0"), ("EK_PROOF_DEPENDENCIES", action, "0"),
+        ("EK_REMOTE_STATES", "1", clock), ("EK_PREDEF_INIT_ENTITIES", "1", clock),
+        ("EK_VOLATILES", "AR", "2", *inputs, "AW", "2", *inputs, "ER", "0", "EW", "0"),
+        ("EK_SYNCHRONIZED", "3", *sorted((obj, worker[:-2], clock))),
+    ]
+    # Iteration order is immaterial within each set. Keep its size and
+    # multiplicity, and preserve the order of the worker's records.
+    sets = {"EK_DIRECT_CALLS": [(3, 9)], "EK_GLOBALS": [(12, 14), (21, 23)],
+            "EK_VOLATILES": [(3, 5), (7, 9)], "EK_SYNCHRONIZED": [(2, 5)]}
+    kinds = {row[0] for row in other}
+    chain, metadata = [], []
+    for _, kind, *fields in rows:
+        task = ((fields[:1] == [worker] and kind in {"EK_DIRECT_CALLS", "EK_PROOF_DEPENDENCIES", "EK_GLOBALS"})
+                or kind in {"EK_LOCKING_CALL", "EK_TASK_INSTANCE"}
+                or (kind == "EK_GLOBALS" and fields[3:4] == ["E_TASK_TYPE"]))
+        if not task and kind not in kinds:
+            continue
+        row = [kind, *fields]
+        for first, after in sets.get(kind, []):
+            row[first:after] = sorted(row[first:after])
+        (chain if task else metadata).append(tuple(row))
+    require(chain == dependencies and Counter(metadata) == Counter(other),
+            "static tasks: inconsistent periodic ALI proof, call or effect records")
+
+
 def static_task_ali(report_dir: Path, inventory: dict) -> str:
     """Check the exact source-derived direct calls, task instances and lock rows."""
     package, stem = inventory["package"], inventory["stem"]
@@ -1076,7 +1157,10 @@ def static_task_ali(report_dir: Path, inventory: dict) -> str:
         ("EK_PROTECTED_INSTANCE", instance, "DEFAULT_PRIO"),
     ]
     package_rows.extend(("EK_DIRECT_CALLS", symbols[action], "0") for action in inventory["actions"])
+    periodic = bool(inventory["time_sites"])
     for worker, action in targets.items():
+        if periodic:
+            continue
         package_rows.extend((("EK_TASK_INSTANCE", worker, worker[:-2], "1"),
                              ("EK_DIRECT_CALLS", worker, "1", action),
                              ("EK_LOCKING_CALL", worker, instance, action)))
@@ -1128,11 +1212,23 @@ def static_task_ali(report_dir: Path, inventory: dict) -> str:
                 and rows.index(units[-1]) < rows.index(specs[0]) < rows.index(header),
                 "static tasks: missing or malformed original specification dependency")
         spec_checksums.add(specs[0][3])
+        if periodic:
+            if unit == package:
+                (worker, action), = targets.items()
+                periodic_ali(proof_rows, inventory, worker, action)
+                proof_rows = [row for row in proof_rows if row[2:3] != (worker,)]
+            else:
+                require([row for row in proof_rows if row[1] in {
+                    "EK_TASK_INSTANCE", "EK_LOCKING_CALL", "EK_PROOF_DEPENDENCIES",
+                    "EK_REMOTE_STATES", "EK_PREDEF_INIT_ENTITIES", "EK_VOLATILES", "EK_SYNCHRONIZED"
+                } or (row[1] == "EK_GLOBALS" and row[5:6] == ("E_TASK_TYPE",))]
+                        == [("GG", "EK_PROOF_DEPENDENCIES", "main", "0")],
+                        "static tasks: inconsistent periodic Main ALI")
         actual = Counter(row[1:] for row in proof_rows if row[1] in kinds)
         require(actual == Counter(expected), "static tasks: ALI task instances, direct calls or locks disagree")
         if inventory["entry"] is not None:
             check_entry_globals(proof_rows, inventory, main=unit == "main")
-        if unit == package:
+        if unit == package and not periodic:
             for worker, action in targets.items():
                 require(proof_rows.index(("GG", "EK_DIRECT_CALLS", worker, "1", action))
                         < proof_rows.index(("GG", "EK_LOCKING_CALL", worker, instance, action)),
@@ -1235,7 +1331,33 @@ def static_task_work(report_dir: Path, inventory: dict) -> dict[str, Counter]:
                 and type(definition[7][4][4][3]) is int and definition[7][4][4][3] == 1,
                 "static tasks: invalid nontermination Why postcondition")
         body = list(why_nodes(definition[9]))
-        checks = [(node, check) for node in body if (check := why_check(node)) is not None]
+        timing = inventory["time_sites"]
+        extent = ((1, 1), (4096, 4096)) if timing else None
+        checks = [(node, check) for node in body
+                  if (check := why_check(node, action_span=extent)) is not None]
+        ranges = Counter()
+        if timing:
+            ranges = Counter(("VC_RANGE_CHECK", inventory["stem"] + ".adb", *point)
+                             for point in timing.values())
+            # EW_Assert is 0. A label on an assumption does not discharge a check.
+            proved = [node[3] for node in body if why_tag(node, "W_ASSERT", 5)
+                      and type(node[4]) is int and node[4] == 0]
+            timed = [(node, check) for node, check in checks if check[1] == "VC_RANGE_CHECK"]
+            comparison = "L_1_loop__if__cmp__call_Osubtract"
+            shapes = {
+                timing["milliseconds"]: "period_decl__call_milliseconds",
+                timing["seconds"]: comparison + "__call_Osubtract__call_seconds",
+                timing["margin"]: comparison + "__call_Osubtract",
+                timing["period"]: comparison,
+                timing["addition"]: "L_1_loop__if__next_assign__call_Oadd",
+            }
+            require(Counter(check[1:] for _, check in timed) == ranges
+                    and all([tag for tag in node[4][3] if isinstance(tag, str) and tag.startswith("GP_Shape:")]
+                            == ["GP_Shape:" + shapes[check[-2:]]] for node, check in timed)
+                    and len({c[0] for _, c in checks} | {post[0]}) == 7
+                    and all(any(node is assertion for assertion in proved) for node, _ in timed),
+                    "static tasks: missing or misplaced periodic Why assertion")
+            checks = [(node, check) for node, check in checks if check[1] != "VC_RANGE_CHECK"]
         # EW_Check is 1. EW_Assume has the same payload but supplies no proof.
         assertions = [node[3] for node in body if why_tag(node, "W_ASSERT", 5)
                       and type(node[4]) is int and node[4] == 1]
@@ -1251,6 +1373,15 @@ def static_task_work(report_dir: Path, inventory: dict) -> dict[str, Counter]:
                  and isinstance(module := why_identifier(node[3])[1], str)
                  and module.lower().endswith("___program_fun")]
         loops = [node for node in body if why_tag(node, "W_LOOP", 7)]
+        if timing:
+            require(len(calls) == 2 and len(loops) == 1
+                    and why_identifier(calls[0][3]) == ("clock", "Ada___ada__real_time__clock___program_fun")
+                    and body.index(calls[0]) < body.index(loops[0])
+                    and all((body.index(node) < body.index(calls[0]) if check[-2:] == timing["milliseconds"]
+                             else any(part is node for part in why_nodes(loops[0])))
+                            for node, check in timed),
+                    "static tasks: incorrect periodic clock read or loop")
+            calls = calls[1:]
         require(len(calls) == len(loops) == 1 and any(node is calls[0] for node in why_nodes(loops[0][6])),
                 "static tasks: expected one Why acquisition inside the worker loop")
         name, module = why_identifier(calls[0][3])
@@ -1260,7 +1391,7 @@ def static_task_work(report_dir: Path, inventory: dict) -> dict[str, Counter]:
         require(isinstance(name, str) and name.isascii() and name.lower() == short
                 and module.isascii() and module.lower() == symbols[target].lower() + "___program_fun",
                 "static tasks: Why worker acquisition disagrees with original source")
-        expected[owner] = Counter({(TASK_NONTERMINATION, spec, *point): 1, (TASK_CEILING, spec, *point): 1})
+        expected[owner] = ranges + Counter({(TASK_NONTERMINATION, spec, *point): 1, (TASK_CEILING, spec, *point): 1})
     for owner in (*inventory["actions"], inventory["singleton"]):
         symbol = symbols[owner]
         tree = why_work_order(report_dir, symbol)
@@ -1305,11 +1436,11 @@ def audit_static_task_report(unit: str, report: dict, summary: tuple[int, int], 
             and all(report.get(key) == [] for key in ("skip_flow_proof", "skip_proof", "pragma_assume")),
             f"{unit}: incomplete static task analysis")
     entities = report.get("entities")
-    require(isinstance(entities, dict) and len(entities) == len(declarations)
-            and report.get("spark") == dict.fromkeys(entities, "all")
+    external = TIME_DECLARATIONS if not main and inventory["time_sites"] else {}
+    require(isinstance(entities, dict) and len(entities) == len(declarations) + len(external)
             and summary == (len(declarations), len(declarations)),
             f"{unit}: unexpected static task entity coverage")
-    owners = {}
+    owners, covered = {}, {}
     for key, entity in entities.items():
         require(re.fullmatch(r" ?[1-9][0-9]*", key) and isinstance(entity, dict)
                 and isinstance(entity.get("name"), str) and entity["name"].isascii(),
@@ -1317,16 +1448,21 @@ def audit_static_task_report(unit: str, report: dict, summary: tuple[int, int], 
         spelling = entity["name"]
         name = spelling.lower()
         number = int(key)
-        require(number not in owners and name in declarations,
+        require(number not in owners and (name in declarations or spelling in external),
                 f"{unit}: unexpected or duplicate static task owner")
-        line, column = declarations[name]
+        if spelling in external:
+            file, line, column = "a-reatim.ads", external[spelling], 13
+        else:
+            covered[key] = "all"
+            file, (line, column) = spec, declarations[name]
         locations = entity.get("sloc")
         require(isinstance(locations, list) and len(locations) == 1 and isinstance(locations[0], dict)
                 and all(type(locations[0].get(field)) is int for field in ("line", "column"))
-                and locations == [{"file": spec, "line": line, "column": column}],
+                and locations == [{"file": file, "line": line, "column": column}],
                 f"{unit}: static task entity location disagrees with original source")
         owners[number] = spelling
-    require({name.lower() for name in owners.values()} == declarations.keys(),
+    require(report.get("spark") == covered
+            and {name.lower() for name in owners.values()} == declarations.keys() | {n.lower() for n in external},
             f"{unit}: missing original static task owner")
 
     def resolve(value) -> str:
@@ -1395,8 +1531,10 @@ def audit_static_task_report(unit: str, report: dict, summary: tuple[int, int], 
             if action not in affected:
                 expected_claims[action, TASK_EFFECTS] = set()
         for worker, target in inventory["targets"].items():
-            expected_claims[worker, TASK_EFFECTS] = {(target, TASK_EFFECTS)}
-            expected_claims[worker, TASK_AORTE] = {(target, TASK_EFFECTS), (target, TASK_AORTE)}
+            callees = {target} | {name.lower() for name in external}
+            expected_claims[worker, TASK_EFFECTS] = {(name, TASK_EFFECTS) for name in callees}
+            expected_claims[worker, TASK_AORTE] = {
+                (name, role) for name in callees for role in (TASK_EFFECTS, TASK_AORTE)}
 
     def reference(item) -> tuple[str, str]:
         require(isinstance(item, dict) and item.keys() == {"arg", "predicate"}
@@ -1435,6 +1573,8 @@ def audit_static_task_report(unit: str, report: dict, summary: tuple[int, int], 
                      and ((rule == TASK_NONTERMINATION and message == "nontermination of task proved")
                           or (rule == TASK_CEILING and ceiling is not None
                               and ceiling[1].lower() == inventory["singleton"])))
+            valid |= (file == body and point in inventory["time_sites"].values()
+                      and rule == "VC_RANGE_CHECK" and message == "range check proved")
         elif owner == inventory["singleton"]:
             valid = (file == spec and rule in {"VC_RANGE_CHECK", "VC_OVERFLOW_CHECK"}
                      and any(first <= point < after for first, after in inventory["initializers"]))
@@ -1447,7 +1587,7 @@ def audit_static_task_report(unit: str, report: dict, summary: tuple[int, int], 
         diagnostics.append(item)
         witnesses.append((item, spelling))
     require(main or checks == work, f"{unit}: static task checks differ from original Why work orders")
-    return diagnostics, witnesses, warnings, reassociations, len(entities), len(report["proof"])
+    return diagnostics, witnesses, warnings, reassociations, len(covered), len(report["proof"])
 
 
 def audit_reports(report_dir: Path, expected_units: set[str],

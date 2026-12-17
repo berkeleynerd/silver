@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 import unittest
 
+from tests import periodic_fixtures
 from scripts.platforms import alire_command, native_layout, tool_environment
 
 
@@ -206,6 +207,45 @@ end Probe;
 
     def assert_rejected(self, sources):
         self.assertEqual(self.observe(sources), ["TASKS 0"])
+
+    def test_periodic_offsets_and_period_bounds(self):
+        for case in periodic_fixtures.ACCEPTED:
+            main, spec, body = (data.decode("ascii") for data in periodic_fixtures.originals(case).values())
+            sources = Sources(spec, body, main)
+            original = spec + body
+            period = int(body.split("Milliseconds (")[1].split(")")[0])
+            sites = [original.rindex(".", 0, original.index("Milliseconds")),
+                     original.index("-", original.index("Time_Last")),
+                     original.index(".Seconds"), original.index("- Period"), original.index("+ Period")]
+            with self.subTest(case=case):
+                result = self.observe(sources)
+                self.assertEqual(result[0], "TASKS 1")
+                self.assertEqual(result[-1], row("PERIOD", period, *(site + 1 for site in sites)))
+
+    def test_periodic_refusals(self):
+        main, spec, body = (data.decode("ascii") for data in periodic_fixtures.originals().values())
+        source = Sources(spec, body, main)
+        for literal in ("0", "-1", "+1", "01", "1_0", "1.0", "1E2", "Other", "2147483648", "99999999999"):
+            with self.subTest(literal=literal):
+                self.assert_rejected(source.change("body", "Milliseconds (100)", f"Milliseconds ({literal})"))
+        for old, new in (
+            ("with Ada.Real_Time;", ""), ("with Ada.Real_Time;", "with Ada.Calendar;"),
+            ("use type Ada.Real_Time.Time;", "use Ada.Real_Time;"), ("constant ", ""),
+            ("Time_Span", "Time"), ("Milliseconds", "Seconds"), ("Clock;", "Time_Last;"),
+            (" <= ", " < "), (" - Period then", " then"), ("15811200", "15811199"),
+            (" - Ada.Real_Time.Seconds (15811200)", ""), ("Next + Period", "Ada.Real_Time.Clock + Period"),
+            ("delay until Next;", "delay 0.1;"), ("delay until Next;", "delay until Ada.Real_Time.Time_Last;"),
+            ("delay until Next;", ""), ("Gate.Signal;", "Gate.Signal; Gate.Signal;"),
+            ("Pending := not Pending;", "delay until Ada.Real_Time.Clock;"),
+            ("end if;", "else Next := Ada.Real_Time.Clock; end if;"),
+            ("delay until Next;\n            Gate.Signal;", "Gate.Signal; delay until Next;"),
+        ):
+            with self.subTest(old=old, new=new):
+                self.assert_rejected(source.change("body", old, new))
+        for old in ("Protected_Example", "Producer", "Gate"):
+            for new in ("AdA", "Period", "Next"):
+                with self.subTest(old=old, new=new):
+                    self.assert_rejected(Sources(*(s.replace(old, new) for s in (spec, body, main))))
 
     def test_guarded_entry_original_positions_and_unique_caller(self):
         swapped = ENTRY.change("specification", "task Producer;\n   task Consumer;",

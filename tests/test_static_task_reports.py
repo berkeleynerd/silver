@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import unittest
 
-from tests import entry_fixtures
+from tests import entry_fixtures, periodic_fixtures
 from scripts.platforms import alire_command, native_layout, tool_environment
 
 
@@ -145,6 +145,19 @@ end Probe;
                              capture_output=True, text=True, timeout=30)
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertEqual(run.stdout.strip(), str(accepted).upper(), run.stderr)
+
+    def test_periodic_dependencies_and_range_sites(self):
+        for case in periodic_fixtures.ACCEPTED:
+            main, spec, body = (data.decode("ascii") for data in periodic_fixtures.originals(case).values())
+            for scope, name in (("package", spec.split()[1].lower()), ("main", "main")):
+                with self.subTest(case=case, scope=scope):
+                    digest = periodic_fixtures.RECORDS[case]["reports"][name + "~1.spark"]
+                    self.audit(periodic_fixtures.blob(digest).decode("ascii"), True,
+                               scope=scope, units=(spec, body, main))
+        main, spec, body = (data.decode("ascii") for data in periodic_fixtures.originals().values())
+        for label, data in periodic_fixtures.invalid_reports():
+            with self.subTest(label=label):
+                self.audit(data, False, units=(spec, body, main))
 
     def test_entry_claims_and_action_sites(self):
         case = entry_fixtures.RECORDS["mailbox2"]
