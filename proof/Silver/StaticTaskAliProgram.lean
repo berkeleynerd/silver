@@ -224,6 +224,20 @@ theorem accepted_reads {q : Driver.Gate.TaskInput} {valid : Bool}
           · simpa [compare] using accepted
           · contradiction
 
+/-- Acceptance gives paired phases and all required periodic records
+on the original rows. No producer graph or agreement of phases is assumed. -/
+theorem accepted_periodic {q : Driver.Gate.TaskInput} {valid : Bool}
+    {validPath : String → Bool} {fs : Files} {mainRows unitRows : List Line}
+    (accepted : program.execute q valid validPath (some fs) = true)
+    (widths : Widths q.unit q.workers) (main : Ali.Layout fs.main mainRows)
+    (library : Ali.Layout fs.packageFinal unitRows) :
+    (fs.main = fs.mainPhaseOne ∧ Periodic.Census (Periodic.context q.unit q.workers true) mainRows) ∧
+    (fs.packageFinal = fs.packagePhaseOne ∧ Periodic.Census (Periodic.context q.unit q.workers false) unitRows) := by
+  obtain ⟨files, one, two, same, firstRead, secondRead, _⟩ := accepted_reads accepted
+  cases Option.some.inj same
+  exact ⟨Native.readUnit_periodic main widths firstRead,
+    Native.readUnit_periodic library widths secondRead⟩
+
 open PackageBindings in
 theorem stem_bounds {unit : Job} (capacity : Ali.Capacities unit) :
     let stem := Driver.stem (Driver.packageName unit.sources unit.analysis.packageInfo)

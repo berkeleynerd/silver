@@ -52,15 +52,15 @@ theorem fields_exact (row expected : List String) :
       exact ⟨fun h => ⟨⟨h.1.1, h.2.1⟩, h.1.2, h.2.2⟩,
         fun h => ⟨⟨h.1.1, h.2.1⟩, h.1.2, h.2.2⟩⟩
 
-/-- The native counter saturates at six. Every selected record checks
+/-- The native counter saturates at forty. Every selected record checks
 an exact count strictly below saturation before reading the operands. -/
 theorem saturated_count (ns : Names) (main : Bool) (key : Key) (row : List String) :
-    min row.length 6 = (physical ns main key).length ↔
+    min row.length 40 = (physical ns main key).length ↔
       row.length = (physical ns main key).length := by
-  have short : (physical ns main key).length < 6 := by
+  have short : (physical ns main key).length < 40 := by
     cases key with
-    | worker k i => cases k <;> exact (by decide : 5 < 6)
-    | _ => exact (by decide : 4 < 6)
+    | worker k i => cases k <;> exact (by decide : 5 < 40)
+    | _ => exact (by decide : 4 < 40)
   omega
 
 def Operand.render : Operand → List Char
@@ -143,12 +143,15 @@ structure Input where
   actions : Nat
   workers : Nat
   hasEntry : Bool
+  timed : Bool
 
 def Input.entries (e : Input) : Entries.Env := ⟨e.main, e.hasEntry, e.ns⟩
 
+def Input.timing (e : Input) : Periodic.Env := ⟨e.main, e.timed, e.ns⟩
+
 def original (u : Job) (ws : List Reader.Worker) (m : Bool) : Input :=
   ⟨m, Ali.stem u, Ali.unitName u, forJob u ws, u.analysis.packageInfo.protectedRoutineCount,
-   ws.length, Entries.declared u⟩
+   ws.length, Entries.declared u, Periodic.enabled.run ws⟩
 
 inductive Need | body | spec | dependency | version
   deriving DecidableEq
@@ -259,7 +262,7 @@ saturated arity. Operand failure never retries a later owner. -/
 def locate (e : Input) (row : List String) : Option Key :=
   (selected e.main e.actions e.workers).find? fun key =>
     let candidate := physical e.ns e.main key
-    decide (min row.length 6 = candidate.length) && matchesFields (row.take 3) (candidate.take 3)
+    decide (min row.length 40 = candidate.length) && matchesFields (row.take 3) (candidate.take 3)
 
 def register (e : Input) (s : State) (row : List String) : Option State := do
   let key ← locate e row
@@ -480,7 +483,7 @@ theorem version_row (e : Input) (compatible : Ali.Compatible doc.release) :
   rw [good, Ali.Native.chars_capture compatible.width]
   rfl
 
-private theorem graph_selected (e : Input) (hash release : Bytes) (s : State) (k : Key) :
+theorem graph_selected (e : Input) (hash release : Bytes) (s : State) (k : Key) :
     transition e (.graph hash release s) (printedLine e.ns e.main k) =
       (register e s ((printedLine e.ns e.main k).map String.ofList)).map (.graph hash release) := by
   cases k with

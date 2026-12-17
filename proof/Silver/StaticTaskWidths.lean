@@ -36,17 +36,6 @@ private theorem same_spelling {a b : NameSpan}
   rw [spelling_valid left, spelling_valid right,
     (Named.equalName_iff _ _ _ _ _ p (Nat.le_of_lt l) m q (Nat.le_of_lt r) n).mp names]
 
-/-- The name supplied to Header_Row and the prefix of every expanded
-graph owner use the same original package identifier as the project. -/
-theorem library_spelling (capacity : Ali.Capacities unit) :
-    (forJob unit workers).libraryName.toList = Ali.unitName unit := by
-  have valid := completeMetadata_valid capacity.complete
-  simp only [validMetadata, Bool.and_eq_true, and_assoc] at valid
-  change (String.ofList (Ali.spelling unit
-    ⟨unit.analysis.packageInfo.nameFirst, unit.analysis.packageInfo.nameAfter⟩)).toList = _
-  rw [String.toList_ofList, Ali.spelling, ite_eq_left valid.2.1, Ali.unitName,
-    Driver.packageName, String.toList_ofList]
-
 private theorem object_spelling (capacity : Ali.Capacities unit) :
     (forJob unit workers).singleton.toList = Ali.objectName unit := by
   change ((forJob unit workers).libraryName ++ separator ++
@@ -191,7 +180,10 @@ theorem widths (capacity : Ali.Capacities unit)
     (bound : ∀ w ∈ workers, BoundWorker (text unit.sources) unit.analysis.packageInfo w)
     (size : unit.analysis.packageInfo.protectedRoutineCount ≤ workers.length) :
     Widths unit workers := by
-  refine ⟨size, entry_capacity capacity bound size, ?_⟩
+  have target (nonempty : 0 < workers.length) : 0 < unit.analysis.packageInfo.protectedRoutineCount := by
+    have first := bound _ (List.getElem_mem nonempty)
+    exact Nat.le_trans first.positive first.bound
+  refine ⟨size, target, entry_capacity capacity bound size, ?_⟩
   have root : (forJob unit workers).libraryName.length ≤ Ali.maxWord := by
     rw [← String.length_toList, library_spelling capacity]
     exact Nat.le_trans capacity.unitWidth (Nat.le_add_right _ _)

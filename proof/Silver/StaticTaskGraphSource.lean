@@ -101,10 +101,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
   driver_chars% r###")
      with Global => null;
 
-   --  Five permanent fields suffice for the direct and locking graph.
-   --  Reuse the sixth for each subsequent word of EK_GLOBALS. Capture
-   --  the entity kind and the unique ENTRY_CALLS suffix without a limit
-   --  on the width or number of intermediate fields.
+   --  The longest selected periodic record has 39 fields. The counter
+   --  saturates one past that length. Feed every field after the first
+   --  five to the entry scanner, even after saturation.
    type Tail_Step is (Need_Kind, Find_Calls, Need_Count, Need_Target,
                       "### ++
   List.intercalate (driver_chars% ", ") (Entries.trailer.map Entries.Guard.label) ++
@@ -114,7 +113,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
       Entity, Target : Word;
       One : Boolean := False;
    end record;
-   type Word_Array is array (1 .. 6) of Word;
+   type Word_Array is array (1 .. 40) of Word;
    type Line is record
       Fields : Word_Array;
       Count : Natural range 0 .. Word_Array'Last := 0;
@@ -154,6 +153,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
   List.intercalate (driver_chars% ", ") (Entries.slots.map Entries.Item.label) ++
   driver_chars% r###");
    type Entry_Set is array (Entry_Item) of Boolean;
+"###,
+  Periodic.declaration,
+  driver_chars% r###"
    type Parser is record
       Good : Boolean := True;
       Part : Section := "### ++
@@ -165,6 +167,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
       Actions : Packages.Routine_Set := Packages.Empty_Routine_Set;
       Instances, Calls, Locks : Worker_Set := (others => False);
       Seen : Entry_Set := (others => False);
+      Timing : Periodic_Set := (others => False);
    end record;
 
    --  U identifies each physical unit. The selected D record supplies
@@ -255,6 +258,8 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
    --  Zero is the producer's queue operand, not a bound on live callers.
 "### ++
   Entries.entryMatch.source,
+  ['\n', '\n'],
+  Periodic.source,
   driver_chars% r###"
 
    type Worker_Row is (Instance, Direct, Locking);
@@ -320,6 +325,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
             State.Good := False;
             return;
          end if;
+"###,
+  Native.periodicCall.source,
+  driver_chars% r###"
          Kind := Direct;
       elsif Matches (F (2), "### ++
   ['"'] ++ Kind.instanceRow.tag.toList ++ ['"'] ++
