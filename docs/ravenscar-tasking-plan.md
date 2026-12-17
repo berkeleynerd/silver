@@ -170,6 +170,31 @@ qualifies completion after an early wake on the selected general entry path.
 The [merge of PR #576](https://github.com/berkeleynerd/silver/commit/ba72ed470ea52eba6debdb3098852148e3127f49)
 completed #419 and its five increments on 2026-12-16.
 
+## Periodic worker delivery
+
+[Issue #420](https://github.com/berkeleynerd/silver/issues/420) builds on
+the static worker and protected procedure. Start with a periodic worker
+that advances an absolute deadline from a clock sample and signals a
+protected object. The delay must occur outside the lock. Inspect the
+actual `Ada.Real_Time` contracts, target representation, wait code,
+tool diagnostics and evidence for original units under the same
+configuration used to build them. Select only the operations needed.
+
+Specify behavior for late releases and the last representable deadline.
+Use executable checks to handle the finite time range. Account for the
+runtime's own arithmetic and the possibility of preemption between a
+check and a wait. State clock, scheduling and failure assumptions explicitly.
+Show that every admitted period and clock value is safe, including the
+case where there is no room for another release. Preserve the safety
+and effect guarantees of every existing form.
+
+The [five increments](../roadmap.md#near-term-feature-queue) share a
+Linux validation and independent review. Exercise a periodic sample and
+the boundary and refusal cases, and reassess timed Rosetta tasks such
+as Events against their actual interfaces. Timing observations cannot
+establish fairness or a deadline guarantee. Relative delay remains with
+the Jorvik reassessment.
+
 ## Concrete drivers and boundaries
 
 The [protected counter](../samples/protected_counter/) exercises a finite
