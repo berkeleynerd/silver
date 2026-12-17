@@ -39,6 +39,25 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
+**Selected on 2026-12-17 — real-time clock and absolute delay
+[#420](https://github.com/berkeleynerd/silver/issues/420).** The
+[owner selected](docs/session-memory.md#2026-12-17--implement-periodic-workers-with-absolute-delays)
+periodic workers after #419 merged. This is planned support. The
+[delivery plan](docs/ravenscar-tasking-plan.md#periodic-worker-delivery)
+uses the existing static task and protected action. Clock limits, the
+wait implementation and the evidence produced by the pinned tools must
+be checked before fixing the grammar.
+
+| Order | Required result | Issue |
+| --- | --- | --- |
+| 1 | Qualify clock reads, time arithmetic, absolute waits and observable outcomes | [#586](https://github.com/berkeleynerd/silver/issues/586) |
+| 2 | Recognize the periodic worker on the original units and prove source correspondence | [#587](https://github.com/berkeleynerd/silver/issues/587) |
+| 3 | Prove deadline arithmetic, finite actions and execution prefix safety through exhaustion | [#588](https://github.com/berkeleynerd/silver/issues/588) |
+| 4 | Establish automatic discharge and correspondence of the actual task, clock and delay evidence | [#589](https://github.com/berkeleynerd/silver/issues/589) |
+| 5 | Exercise periodic release and boundary cases, assess Rosetta, validate and independently review the whole delivery | [#590](https://github.com/berkeleynerd/silver/issues/590) |
+
+The remaining integrated Ravenscar assurance belongs to #421.
+
 **Merged on 2026-12-16 — protected entries and Boolean barriers
 [#419](https://github.com/berkeleynerd/silver/issues/419).** The
 [owner selected](docs/session-memory.md#2026-12-16--implement-protected-entries-and-boolean-barriers)
@@ -60,8 +79,7 @@ of bounded observation. [PR #576](https://github.com/berkeleynerd/silver/pull/57
 [original Linux checks](docs/evidence/protected-entries-570-20261216/delivery/README.md)
 and [#584 runtime qualification](docs/evidence/protected-entries-570-20261216/repair584/README.md).
 The [owner-authorized merge](docs/session-memory.md#2026-12-16--merge-protected-entries-and-boolean-barriers)
-completed all five increments. Clock support
-([#420](https://github.com/berkeleynerd/silver/issues/420)) remains the provisional successor.
+completed all five increments.
 
 The [Rosetta reassessment](rosetta/assessment-protected-entries-20261216.md)
 tracks `protected-entry-barriers` in [#577](https://github.com/berkeleynerd/silver/issues/577).
@@ -291,7 +309,7 @@ its [bounded plan](docs/ravenscar-tasking-plan.md) records scope, dependencies,
 assurance questions and completion criteria. The package increment is complete
 as recorded below. The completed #444 and #445 batches preceded #417. The
 near-term queue records the merged #417, #418 and #419 increments.
-#420 remains planned. #421 began with feasibility and
+#420 is selected for delivery. #421 began with feasibility and
 remains open for integrated assurance.
 
 **Complete on Linux, 2026-11-30 (PR #424):** the

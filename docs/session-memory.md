@@ -1,5 +1,17 @@
 # Session memory
 
+## 2026-12-17 — Implement periodic workers with absolute delays
+
+The owner instructed **“Proceed to drive 420 to merge readiness.”**
+This selects [#420](https://github.com/berkeleynerd/silver/issues/420)
+through a validated, independently reviewed PR. The
+[delivery plan](ravenscar-tasking-plan.md#periodic-worker-delivery)
+covers the pinned clock and wait implementation, finite deadline arithmetic,
+source correspondence, assurance and periodic behavior. The
+[roadmap](../roadmap.md#near-term-feature-queue) assigns the five increments.
+The owner retains the feature merge decision. The remaining #421 work,
+the #422 reassessment and changes to the Oracle remain outside this scope.
+
 ## 2026-12-16 — Merge protected entries and Boolean barriers
 
 After the [repair of the entry wait](evidence/protected-entries-570-20261216/repair584/README.md)
