@@ -49,6 +49,17 @@ class PeriodicAudit(unittest.TestCase):
                 with self.assertRaises(EvidenceError):
                     self.audit()
 
+    def test_expression_start_is_distinct_from_operator(self):
+        self.load("guarded-late")
+        path = self.reports / "protected_example__producerTK.gnat-json"
+        # Both subtractions start on line 17. Their operators are on 18.
+        raw = path.read_bytes()
+        marker = b'["protected_example.adb", 17],["W_LABEL"'
+        self.assertIn(marker, raw)
+        path.write_bytes(raw.replace(marker, marker.replace(b"17", b"16")))
+        with self.assertRaisesRegex(EvidenceError, "wrong periodic expression start"):
+            self.audit()
+
     def test_worker_why(self):
         self.load()
         path = self.reports / "protected_example__producerTK.gnat-json"

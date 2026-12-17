@@ -990,6 +990,7 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
     body, peek, finish = cursor(tokens[2])
     periodic = peek() == "with"
     sites = {}
+    starts = {}
     period = None
     time = ("ada", ".", "real_time")
     if periodic:
@@ -1027,7 +1028,8 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
         body("task", "body", name, "is")
         if periodic:
             body("use", "type", *time, ".", "time", ";")
-            body("period", ":", "constant", *time, ".", "time_span", ":=", *time)
+            body("period", ":", "constant", *time, ".", "time_span", ":=")
+            starts["milliseconds"] = body(*time)[0][1]
             sites["milliseconds"] = body(".", "milliseconds", "(")[0][1]
             literal = peek()
             require(literal is not None and re.fullmatch("[1-9][0-9]{0,9}", literal)
@@ -1036,10 +1038,13 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
             body(literal, ")", ";", "next", ":", *time, ".", "time", ":=", *time, ".", "clock", ";")
         body("begin", "loop")
         if periodic:
-            body("if", "next", "<=", *time, ".", "time_last")
-            sites["margin"] = body("-", *time)[0][1]
+            body("if", "next", "<=")
+            starts["margin"] = starts["period"] = body(*time, ".", "time_last")[0][1]
+            sites["margin"] = body("-")[0][1]
+            starts["seconds"] = body(*time)[0][1]
             sites["seconds"] = body(".", "seconds", "(", "15811200", ")")[0][1]
-            sites["period"] = body("-", "period", "then", "next", ":=", "next")[0][1]
+            sites["period"] = body("-", "period", "then", "next", ":=")[0][1]
+            starts["addition"] = body("next")[0][1]
             sites["addition"] = body("+", "period", ";", "delay", "until", "next", ";")[0][1]
         target, _ = body(object_name, ".", None, ";")[2]
         if periodic:
@@ -1064,6 +1069,7 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
     return dict(package=package_name, singleton=singleton, stem=stem, owners=owners, main=main_point,
                 actions=action_spans, action_spellings=action_spellings, targets=targets,
                 entry=entry, barrier=barrier, initializers=initializers, period=period, time_sites=sites,
+                time_lines={point: starts[key][0] for key, point in sites.items()},
                 points=dict(zip((path.name for path in sources), positions)))
 
 
@@ -1251,7 +1257,7 @@ def why_nodes(term):
             pending.extend(item for item in reversed(node) if isinstance(item, list))
 
 
-def why_check(node, *, action_span=None):
+def why_check(node, *, action_span=None, time_lines=None):
     if not why_tag(node, "W_LOC_LABEL", 5) or not why_tag(node[4], "W_LABEL", 5):
         return None
     labels = node[4][3]
@@ -1266,9 +1272,14 @@ def why_check(node, *, action_span=None):
     # W_LOC_LABEL records Safe_First_Sloc. GP_Check uses the operator's
     # Sloc for a scalar expression, which can start on an earlier line.
     location = node[3]
+    first = int(line)
+    if time_lines is not None and rule == "VC_RANGE_CHECK":
+        first = time_lines.get((int(line), int(column)))
+        require(first is not None and location == [file, first],
+                "static tasks: wrong periodic expression start")
     require(isinstance(location, list) and len(location) == 2 and location[0] == file
             and type(location[1]) is int and
-            (location[1] == int(line) if action_span is None else
+            (location[1] == first if action_span is None else
              action_span[0][0] <= location[1] <= int(line) <= action_span[1][0]),
             "static tasks: inconsistent Why check location")
     return check_id, rule, file, int(line), int(column)
@@ -1332,9 +1343,10 @@ def static_task_work(report_dir: Path, inventory: dict) -> dict[str, Counter]:
                 "static tasks: invalid nontermination Why postcondition")
         body = list(why_nodes(definition[9]))
         timing = inventory["time_sites"]
-        extent = ((1, 1), (4096, 4096)) if timing else None
+        # Safe_First_Sloc points at the first operand, even across comments
+        # and newlines. The check label must still identify the exact operator.
         checks = [(node, check) for node in body
-                  if (check := why_check(node, action_span=extent)) is not None]
+                  if (check := why_check(node, time_lines=inventory["time_lines"])) is not None]
         ranges = Counter()
         if timing:
             ranges = Counter(("VC_RANGE_CHECK", inventory["stem"] + ".adb", *point)
