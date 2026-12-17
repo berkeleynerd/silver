@@ -184,6 +184,41 @@ theorem positive_span (next : Time) (period : Span) (positive : 0 < period.ticks
   unfold Fits horizon firstTick lastTick margin at *
   omega
 
+/-- At the representation limit U, the mathematical guard Next ≤ U − p
+is both necessary and sufficient for a positive increment to fit. The
+worker uses a lower cutoff to accommodate the runtime's own addition. -/
+theorem positive_last (next : Time) (period : Span) (positive : 0 < period.ticks) :
+    Fits (lastTick - period.ticks) ∧
+    (next.ticks ≤ lastTick - period.ticks ↔ Fits (next.ticks + period.ticks)) := by
+  have a := next.fits
+  have b := period.fits
+  unfold Fits firstTick lastTick at *
+  omega
+
+/-- A sum exactly at Time_Last is representable for every positive span.
+The selected runtime reserve makes that sum unavailable to the worker.
+At the actual cutoff equality arms a final delay. -/
+theorem positive_endpoints (period : Span) (positive : 0 < period.ticks) :
+    (∃ n, timeLast.minus period = some n ∧ n.plus period = some timeLast ∧
+      advance n period = some .exhausted) ∧
+    (∃ n, cutoff.minus period = some n ∧ n.plus period = some cutoff ∧
+      advance n period = some (.arm cutoff)) := by
+  have upper := (positive_last timeLast period positive).1
+  have lower := (positive_span cutoff _ positive).1
+  let physical : Time := ⟨_, upper⟩
+  let guarded : Time := ⟨_, lower⟩
+  have high : timeLast.ticks = physical.ticks + period.ticks := by
+    dsimp only [timeLast, physical]
+    omega
+  have safe : cutoff.ticks = guarded.ticks + period.ticks := by
+    dsimp only [cutoff, guarded]
+    omega
+  refine ⟨⟨physical, Time.exact.mpr rfl, Time.exact.mpr high, ?_⟩,
+    ⟨guarded, Time.exact.mpr rfl, Time.exact.mpr safe, ?_⟩⟩
+  · rw [advance_exact]
+    exact ⟨lower, by change horizon < physical.ticks + period.ticks; rw [← high]; decide⟩
+  · exact (advance_exact ..).mpr ⟨lower, safe, Int.le_refl _⟩
+
 theorem no_fault (next : Time) (period : Span) (positive : 0 < period.ticks) :
     ∃ u, advance next period = some u := by
   obtain ⟨threshold, sum⟩ := positive_span next period positive
