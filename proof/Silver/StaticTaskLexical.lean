@@ -1,6 +1,7 @@
 module
 
 public import Silver.StaticTaskNativeSource
+public import Silver.ScalarLiteralSourceBridge
 public import Silver.NamesEquations
 public import Silver.NamedExpressions
 public import Silver.PackageBindingsSourceBridge
@@ -233,19 +234,145 @@ theorem mark_eq (c : Library) {text} (valid : Names.ValidText text) (pos : Nat) 
       fun h => inside ⟨h.1, h.2.1⟩
     rw [ite_eq_right inside, ite_eq_right reject]
 
+/-- The decimal predicate filters the existing scalar scanner. It never
+calls it on a failed cursor, outside the original unit, or on a sign. -/
+def decimal (c : Library) (read : Source → Nat → ScalarLiteral.Result) (text : Source)
+    (position : Nat) : ScalarLiteral.Result :=
+  let first := skip.eval c text position
+  if ¬ (1 ≤ first ∧ first ≤ text.length ∧ 49 ≤ Cursor.byteAt text first ∧
+        Cursor.byteAt text first ≤ 57) then ScalarLiteral.invalid else
+  let number := read text first
+  if number.after = 0 ∨ first + 10 < number.after ∨
+      ¬ (1 ≤ number.value ∧ number.value ≤ 2147483647) ∨
+      (List.range' first (number.after - first)).any (fun i =>
+        decide (¬ Guarded.digit (Cursor.byteAt text i)))
+  then ScalarLiteral.invalid else number
+
+theorem decimal_eq (c : Library) (calls : ScalarLiteral.Native.Calls)
+    (source : ScalarLiteral.SourceBridge.InterpretedSource calls) (read : Source → Nat → ScalarLiteral.Result)
+    (verified : ScalarLiteral.SourceBridge.ExecutableRefinement calls read)
+    {text : Source} (valid : Names.ValidText text) (pos : Nat) :
+    decimal c read text pos = Reader.decimal text pos := by
+  dsimp only [decimal, Reader.decimal]
+  rw [next_eq c valid]
+  split
+  · rfl
+  · rename_i h
+    have first := Decidable.byContradiction h
+    rw [ScalarLiteral.SourceBridge.executable_correspondence calls source read verified text valid _
+      (Nat.le_succ_of_le first.2.1)]
+
+def compound (c : Library) (text : Source) (position : Nat) (lead : Char) : Nat :=
+  let p := skip.eval c text position
+  if 1 ≤ p ∧ p ≤ text.length - 1 then
+    if Cursor.byteAt text p = lead.toNat ∧ Cursor.byteAt text (p + 1) = 61 then p + 2 else 0
+  else 0
+
+theorem pair_eq (c : Library) {text} (valid : Names.ValidText text) (pos : Nat) (lead : Char) :
+    compound c text pos lead = Reader.pair text pos lead := by
+  dsimp only [compound, Reader.pair]
+  rw [next_eq c valid]
+  generalize Reader.next text pos = p
+  by_cases live : 1 ≤ p ∧ p < text.length
+  · have left : p - 1 < text.length := by omega
+    have inner : p ≤ text.length - 1 := by omega
+    simp only [live.1, live.2, inner, true_and, ↓reduceIte, Cursor.byteAt, List.getD,
+      Nat.add_sub_cancel, List.getElem?_eq_getElem left, List.getElem?_eq_getElem live.2,
+      Option.some.injEq, Option.getD_some]
+  · have stop : ¬ (1 ≤ p ∧ p ≤ text.length - 1) := by omega
+    have fail : ¬ (1 ≤ p ∧ p < text.length ∧ text[p-1]? = some lead.toNat ∧ text[p]? = some 61) :=
+      fun h => live ⟨h.1, h.2.1⟩
+    rw [ite_eq_right stop, ite_eq_right fail]
+
+def qualifier (c : Library) (text : Source) (pos : Nat) : Nat :=
+  word.eval c text (mark.eval c text (word.eval c text pos "ada") '.') "real_time"
+
+theorem qualifier_eq (c : Library) {text} (valid : Names.ValidText text) (pos : Nat) :
+    qualifier c text pos = Reader.realTime text pos := by
+  unfold qualifier Reader.realTime
+  rw [word_eq c valid _ "real_time" (by decide), mark_eq c valid, word_eq c valid _ "ada" (by decide)]
+
+def taskContext (c : Library) (text : Source) (start : Nat) : Nat :=
+  let after := mark.eval c text (qualifier c text (word.eval c text start "with")) ';'
+  if start + 1 ≤ after ∧ after ≤ text.length + 1 then after else start
+
+theorem taskContext_eq (c : Library) {text} (valid : Names.ValidText text) (start : Nat) :
+    taskContext c text start = Reader.taskContext text start := by
+  unfold taskContext Reader.taskContext Reader.withClock
+  rw [mark_eq c valid, qualifier_eq c valid, word_eq c valid start "with" (by decide)]
+
+def unhidden (c : Library) (text : Source) (name : NameSpan) : Bool :=
+  c.packages.validName (metadataText text) name &&
+    !testName c text name "ada" && !testName c text name "period" && !testName c text name "next"
+
+theorem unhidden_eq (c : Library) {text} (valid : Names.ValidText text) (name : NameSpan) :
+    unhidden c text name = Reader.unhidden text name := by
+  unfold unhidden Reader.unhidden
+  rw [c.valid]
+  by_cases live : validName (metadataText text) name = true
+  · simp only [validName, metadataText, Bool.and_eq_true, decide_eq_true_eq] at live
+    have span : Span text name := live.1.2.2.2
+    rw [testName_eq c valid span "ada" (by decide), testName_eq c valid span "period" (by decide),
+        testName_eq c valid span "next" (by decide)]
+  · simp only [Bool.eq_false_iff.mpr live, Bool.false_and]
+
 def take (c : Library) (text : Source) (pos : Nat) : Token → Nat
   | .keyword s => word.eval c text pos s
   | .mark ch => mark.eval c text pos ch
+  | .pair lead => compound c text pos lead
+  | .next => skip.eval c text pos
+  | .realTime => qualifier c text pos
 
 def TokenDomain : Token → Prop
   | .keyword s => Names.ValidWord s
-  | .mark _ => True
+  | .mark _ | .pair _ | .next | .realTime => True
 
 theorem take_eq (c : Library) {text} (valid : Names.ValidText text) (pos : Nat) (t : Token)
     (legal : TokenDomain t) : take c text pos t = Token.take text pos t := by
   cases t with
   | keyword s => exact word_eq c valid pos s legal
   | mark ch => exact mark_eq c valid pos ch
+  | pair lead => exact pair_eq c valid pos lead
+  | next => exact next_eq c valid pos
+  | realTime => exact qualifier_eq c valid pos
+
+private def legal : Token → Bool
+  | .keyword s => decide (Names.ValidWord s)
+  | _ => true
+
+private theorem scan_eq (c : Library) {text} (valid : Names.ValidText text)
+    (steps : List Token) (checked : steps.all legal = true) (pos : Nat) :
+    steps.foldl (take c text) pos = scan text pos steps := by
+  induction steps generalizing pos with
+  | nil => rfl
+  | cons t ts ih =>
+    simp only [List.all_cons, Bool.and_eq_true] at checked
+    have token : TokenDomain t := by
+      cases t with
+      | keyword s =>
+        change Names.ValidWord s
+        exact of_decide_eq_true checked.1
+      | _ => trivial
+    rw [List.foldl_cons, take_eq c valid pos t token]
+    exact ih checked.2 _
+
+/-- The word bound is discharged for every actual assignment and every
+nested call in the periodic and ordinary worker paths. The cursor supplied
+by any earlier assignment may be zero or past the source. -/
+def operands (d : Declaration) (l : Loop) (t : Plan) : List (List Token) :=
+  [[d.declareTask], [d.punctuation], [d.footer], l.head, l.closeGuard, [l.selector],
+    l.stop, l.repeatEnd, l.finish, [l.closing], [.keyword "is"], t.ordinary] ++
+  t.period ++ [t.milliseconds, t.interval, t.periodArgument] ++
+  t.threshold ++ [t.marginMinus, t.seconds, t.reserve, t.reserveArgument, t.periodMinus] ++
+  t.subtraction ++ [t.addition] ++ t.update ++ [t.waitEnd]
+
+theorem production_scans (c : Library) {text} (valid : Names.ValidText text) (pos : Nat) :
+    ∀ steps ∈ operands declaration loop plan,
+      steps.foldl (take c text) pos = scan text pos steps := by
+  have checked : (operands declaration loop plan).all (fun steps => steps.all legal) = true :=
+    by decide
+  intro steps member
+  exact scan_eq c valid steps (List.all_eq_true.mp checked steps member) pos
 
 /-- Share the actual syntax operands of the declaration and completion
 footers. The semicolon must itself succeed before Next can reach EOF. -/
@@ -345,33 +472,35 @@ theorem zero (c : Library) (text : Source) (expected : String) (ch : Char) (owne
 /-- The return before the worker loop covers every empty and mismatched
 prefix, including a malformed supplied declaration list. -/
 inductive Reject
-  | noDeclarations | incomplete | extraRoutine | extraState
+  | noDeclarations | incomplete | extraRoutine | extraState | timed
 
-def Reject.eval (ds : List NameSpan) (info : Metadata) : Reject → Bool
+def Reject.eval (text : Source) (ds : List NameSpan) (info : Metadata) (periodic : Bool) : Reject → Bool
   | .noDeclarations => ds.isEmpty
   | .incomplete => info.completed != info.protectedRoutineCount
   | .extraRoutine => info.routines.length != info.protectedRoutineCount
   | .extraState => info.states.length != info.protectedStateCount
+  | .timed => periodic && Reader.restricted text info ds
 
 def Reject.render : Reject → List String
   | .noDeclarations => expectedTokens "Declared.Count = 0"
   | .incomplete => expectedTokens "Info.Completed /= Info.Protected_Routine_Count"
   | .extraRoutine => expectedTokens "Info.Routine_Count /= Info.Protected_Routine_Count"
   | .extraState => expectedTokens "Info.State_Count /= Info.Protected_State_Count"
+  | .timed => periodicGuard
 
-def failures : List Reject := [.noDeclarations, .incomplete, .extraRoutine, .extraState]
+def failures : List Reject := [.noDeclarations, .incomplete, .extraRoutine, .extraState, .timed]
 
-def read (text : Source) (start : Nat) (info : Metadata) (ds : List NameSpan) : List Reader.Worker :=
-  if failures.any (Reject.eval ds info) then []
-  else (loop.run text info ds start).getD []
+def read (text : Source) (start : Nat) (info : Metadata) (ds : List NameSpan) (periodic : Bool) : List Reader.Worker :=
+  if failures.any (Reject.eval text ds info periodic) then []
+  else (loop.run periodic text info ds start).getD []
 
-theorem read_eq (text : Source) (start : Nat) (info : Metadata) (ds : List NameSpan) :
-    read text start info ds = Reader.completions text start info ds := by
+theorem read_eq (text : Source) (start : Nat) (info : Metadata) (ds : List NameSpan) (periodic : Bool) :
+    read text start info ds periodic = Reader.completions text start info ds periodic := by
   simp only [read, failures, List.any_cons, List.any_nil, Bool.or_false, Reject.eval,
     Bool.or_assoc, run_eq, Reader.completions]
 
 def renderCompletions : List String :=
-  expectedTokens "Result : Topology; P : Literal_Position := Start; Item : Worker; begin if" ++
+  expectedTokens "Result : Topology; P : Literal_Position := Start; Item : Worker; Head : Worker_Prefix; begin if" ++
   ((failures.map Reject.render).intersperse ["or", "else"]).flatten ++
   expectedTokens "then return Empty; end if; for I in 1 .. Declared.Count loop" ++
   expectedTokens "pragma Loop_Invariant (for all J in 1 .. I - 1 =>" ++
@@ -426,14 +555,15 @@ def nameContract : List String :=
   expectedTokens "Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then First < After" ++
   expectedTokens "and then After <= Text'Last + 1 and then Word'First = 1 and then Word'Length in 1 .. Max_Source_Length"
 
-/-- Only the task package, the common lexical specification and the
-existing metadata helper checks are needed. The task package check
+/-- Include the original scalar-literal contract alongside the common
+lexical specification and the metadata helper checks. The task package check
 also fixes every header, default, declaration-loop test and named return. -/
 structure Checked : Prop where
   taskSpec : Silver.Source.lex Silver.Source.staticTasksSpec = some (specification 2)
   taskBody : Silver.Source.lex Silver.Source.staticTasksBody = some (implementation 2 declaration lookup loop)
   lexical : Silver.Source.lex Silver.Source.outputLexicalSpec = some Silver.Source.outputLexicalSpecTokens
   packages : PackageBindings.SourceBridge.CheckedSource
+  scalar : ScalarLiteral.SourceBridge.CheckedSource
   trivia : procedureHeader "skip_trivia" ";" Silver.Source.outputLexicalSpecTokens = some skipContract
   matching : procedureHeader "match_identifier" ";" Silver.Source.outputLexicalSpecTokens = some matchContract
   nameHeader : functionHeader "name_is" ";" Silver.Source.outputLexicalSpecTokens = some nameContract
@@ -446,6 +576,13 @@ structure Checked : Prop where
   footer : ordinaryFunction "footer" Silver.Source.staticTasksBodyTokens = some (renderFooter declaration)
   permitted : expressionDeclaration "allowed" Silver.Source.staticTasksBodyTokens =
     some (renderAllowed, expectedTokens "with Global => null")
+  realTime : ordinaryFunction "real_time" Silver.Source.staticTasksBodyTokens = some realTimeBody
+  taskContext : ordinaryFunction "task_context" Silver.Source.staticTasksBodyTokens = some taskContextBody
+  delimiters : ordinaryFunction "pair" Silver.Source.staticTasksBodyTokens = some pairBody
+  decimal : ordinaryFunction "decimal" Silver.Source.staticTasksBodyTokens = some decimalBody
+  unhidden : expressionDeclaration "unhidden" Silver.Source.staticTasksBodyTokens =
+    some (unhiddenBody, expectedTokens "with Global => null")
+  periodic : ordinaryFunction "read_prefix" Silver.Source.staticTasksBodyTokens = some plan.render
   completions : ordinaryFunction "completions" Silver.Source.staticTasksBodyTokens = some renderCompletions
 
 theorem checked : Checked where
@@ -453,6 +590,7 @@ theorem checked : Checked where
   taskBody := implementation_checked
   lexical := Silver.Source.outputLexicalSpecTokens_correct
   packages := PackageBindings.SourceBridge.checked_source
+  scalar := ScalarLiteral.SourceBridge.checked_source
   trivia := by decide +kernel
   matching := by decide +kernel
   nameHeader := by decide +kernel
@@ -463,6 +601,12 @@ theorem checked : Checked where
   punctuation := by decide +kernel
   footer := by decide +kernel
   permitted := by decide +kernel
+  realTime := by decide +kernel
+  taskContext := by decide +kernel
+  delimiters := by decide +kernel
+  decimal := by decide +kernel
+  unhidden := by decide +kernel
+  periodic := by decide +kernel
   completions := by decide +kernel
 
 /-- Neither membership nor successful matching is an input. Position
@@ -478,9 +622,21 @@ theorem correspondence (c : Library) :
       (∀ ch, mark.eval c text pos ch = Reader.mark text pos ch) ∧
       (∀ owner, close declaration c text pos owner = Reader.footer text pos owner) ∧
       (∀ info, declarations c text pos info = Reader.declarations text pos info) ∧
-      ∀ info ds, read text pos info ds = Reader.completions text pos info ds :=
+      taskContext c text pos = Reader.taskContext text pos ∧
+      (∀ lead, compound c text pos lead = Reader.pair text pos lead) ∧
+      (∀ name, unhidden c text name = Reader.unhidden text name) ∧
+      (∀ calls, ScalarLiteral.SourceBridge.InterpretedSource calls → ∀ runtime,
+        ScalarLiteral.SourceBridge.ExecutableRefinement calls runtime →
+        decimal c runtime text pos = Reader.decimal text pos) ∧
+      (∀ steps ∈ operands declaration loop plan,
+        steps.foldl (take c text) pos = scan text pos steps) ∧
+      (∀ periodic, plan.eval text pos periodic = Reader.readPrefix text pos periodic) ∧
+      ∀ info ds periodic, read text pos info ds periodic = Reader.completions text pos info ds periodic :=
   ⟨checked, allowed_eq c, fun _ valid pos =>
     ⟨next_eq c valid pos, identifier_eq c valid pos, word_eq c valid pos, mark_eq c valid pos,
-      footer_eq c valid pos, declarations_eq c valid pos, read_eq _ pos⟩⟩
+      footer_eq c valid pos, declarations_eq c valid pos, taskContext_eq c valid pos,
+      pair_eq c valid pos, unhidden_eq c valid, fun calls source runtime verified =>
+        decimal_eq c calls source runtime verified valid pos, production_scans c valid pos,
+      plan_eq _ pos, read_eq _ pos⟩⟩
 
 end Silver.Packages.ProtectedObjects.StaticTasks.Native.Lexical
