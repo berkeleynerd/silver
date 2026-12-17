@@ -148,10 +148,43 @@ The [independent checker](../scripts/check_evidence.py) also examines
 the producer's Why work orders and SARIF. Test observations supplement
 the source and discharge arguments.
 
+The [worker witness scan](../proof/Silver/PeriodicWitness.lean) reads
+one decoded proof list. It checks each of the two declaration rules
+and five arithmetic slots exactly once. The [driver](../proof/Silver/StaticTaskProjection.lean)
+derives both columns from that list. A second witness for one slot
+cannot supply a missing witness for another, even if the total is seven.
+The same scan with timing disabled retains the ordinary worker checks
+and excludes worker range rows from Main and untimed packages.
+
 ## Scope beyond this example
 
 The [Rosetta assessment](../rosetta/assessment-periodic-workers-20261217.md)
-revisits eleven tasks. A periodic protected action cannot also signal an
-entry caller in this form. Events still needs those roles and manual reset
-in one program. There is no promotion or stage change. Combined Ravenscar
-assurance remains with [#421](https://github.com/berkeleynerd/silver/issues/421).
+revisits eleven tasks. No task advances a stage. These limits explain
+what is still missing.
+
+* **Time operations and placement.** A fixed positive literal gives one
+  exact span throughout the recurrence. Variable periods, other time
+  constructors, conversions, comparisons and arithmetic need their own
+  bounds and proof obligations. A fresh clock sample on every iteration
+  would change the catch-up rule. One-shot waits have no repeated release
+  to establish. All stay outside this worker form. Keeping the clock and
+  wait in the worker preserves the finite, clock-independent contracts of
+  Main and package routines. A delay inside a protected action could
+  block while holding the lock.
+* **Composition.** A second worker, an entry or another protected action
+  changes the caller, queue and interference analysis.
+  [#421](https://github.com/berkeleynerd/silver/issues/421) covers a bounded
+  mailbox with periodic release, entry communication, capacity and
+  output ownership. **Events** needs a timed signal, a waiting caller
+  and manual reset in one program. A timer alone supplies none of the
+  reset protocol. The current worker has no output, avoiding concurrent
+  writers. It uses the default priority and ceiling. Author-selected
+  priorities would need a separate ceiling analysis under the
+  [integrated profile](ravenscar-tasking-plan.md#concrete-drivers-and-boundaries).
+* **Other waits and scheduling.** Relative delay changes the reference
+  time and lies outside Ravenscar. [#422](https://github.com/berkeleynerd/silver/issues/422)
+  will assess relative waits, richer barriers and additional queued
+  callers after integrated Ravenscar delivery. That assessment grants no
+  language support. Fair dispatch, bounded lateness and meeting deadlines
+  would require progress and schedulability assumptions beyond the
+  [clock contract](trusted-boundary.md#clock-and-absolute-waits).

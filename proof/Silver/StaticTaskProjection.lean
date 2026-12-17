@@ -7,6 +7,7 @@ public import Silver.ProtectedToolNative
 public import Silver.StaticTaskGraphSource
 public import Silver.PeriodicAliGroups
 public import Silver.PeriodicReferences
+public import Silver.PeriodicWitness
 
 @[expose] public section
 noncomputable section
@@ -37,12 +38,18 @@ structure Projection where
   tooLong : Bool
   flow : List Diagnostic
   entries : List Entry
-  rows : List Row
-  /-- Remaining fields of the same decoded arrays, split by worker
-  Range_Check rule and external target. These retain their claim key. -/
-  timed : Timed.Records
+  /-- One decoded worker proof array, in its original order. -/
+  proofRows : List Timed.Witnesses.Item
+  externalDeclarations : List Timed.Declaration
+  externalReferences : List Timed.Edge
   /-- Original decoded reference lists for the periodic worker. -/
   mixed : Predicate → List Timed.Mixed.Item
+
+def Projection.rows (p : Projection) : List Row :=
+  Timed.Witnesses.declarations p.proofRows
+
+def Projection.timed (p : Projection) : Timed.Records :=
+  ⟨Timed.Witnesses.ranges p.proofRows, p.externalDeclarations, p.externalReferences⟩
 
 open Timed.Mixed in
 /-- Relate the ordinary and external columns to the same two input lists.
@@ -360,6 +367,23 @@ theorem assessed_periodic (ok : ReportsMatch o.responses unit ws) {w : Reader.Wo
   have accepted := (Dispatch.visit_iff domain).mp refs
   rw [one] at accepted
   exact accepted
+
+/-- The worker declaration and timed-range checks operate on projections
+of a single observed array. Recover all seven exact native scans without
+an assumption that its rows were grouped or individually successful. -/
+theorem assessed_witnesses (ok : ReportsMatch o.responses unit ws) {w : Reader.Worker}
+    (single : ws = [w]) (positive : w.timing.periodMS ≠ 0)
+    (one : unit.analysis.packageInfo.protectedRoutineCount = 1) :
+    let p := o.report (packageReportPath unit) (Gate.packageInput unit ws)
+    Timed.Witnesses.run w p.proofRows = true := by
+  subst ws
+  obtain ⟨census, _⟩ := assessed_periodic ok rfl positive one
+  have good := ok.1
+  simp only [Observation.responses, Gate.Flags.usable, Projection.flags, Projection.column,
+    Dispatch.diagnosticField, Dispatch.claimField, Dispatch.workerField, Bool.and_eq_true] at good
+  have seen := good.2.1.2
+  rw [Gate.package_input] at seen census ⊢
+  exact (Timed.Witnesses.run_iff positive _).mpr ⟨seen, census.valid, census.witnesses⟩
 
 /-- Use the actual flags, independent of successful producer issuance,
 to check both original arrays at the observed package path. -/

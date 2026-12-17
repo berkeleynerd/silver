@@ -436,7 +436,10 @@ permission and completeness checks agree in both directions with checking
 the action projection and all fifteen claim-specific time references.
 The [periodic delivery theorem](../proof/Silver/PeriodicDelivery.lean)
 derives both scans from the flags at the same package path and ties the
-range rows to the generated checks for that worker. The untimed delivery
+range rows to the generated checks for that worker. The
+[seven scans](../proof/Silver/PeriodicWitness.lean) operate on one ordered
+list and agree with checking each projection, including when declarations
+and ranges interleave or a slot is duplicated. The untimed delivery
 theorem requires a zero period.
 The timing argument depends on faithful lowering and successful external
 services. The prover cannot establish the behavior of a Linux timer.

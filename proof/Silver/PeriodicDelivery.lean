@@ -40,6 +40,7 @@ structure ClockDelivery (host : Host) (a : Inventory ctx sources)
       (∃ w after, a.TimedSource active w after ∧ Inventory.UnitSites sources w ∧
         let report := o.report (packageReportPath unit) (Gate.packageInput unit a.original.workers)
         report.Split ∧ report.scanned w ∧
+        Timed.Witnesses.run w report.proofRows = true ∧
         Timed.Census report.timed w.timing ∧
         Accepted true a.original.workers 1 (warned report.flow) report.entries ∧
         (report.timed.ranges.map Timed.RangeRow.position).Perm
@@ -80,6 +81,7 @@ theorem clock_delivered {tools : Tools a.original.workers.length Artifact} {issu
   obtain ⟨census, claims⟩ := assessed_periodic matched source.rows positive one
   have split := e.packageReport.split rfl w (by rw [Gate.package_input]; exact source.rows) positive
   have scanned := assessed_mixed matched source.rows positive source.target one split
+  have witnesses := assessed_witnesses matched source.rows positive one
   have aligned := (Timed.original_sites census).trans
     (verified.ranges.map (fun (site : Periodic.RangeSite) => site.position w.timing)).symm
   have publication := task_requests_iff ran stable a.original.workers o.responses o.libraries
@@ -88,7 +90,7 @@ theorem clock_delivered {tools : Tools a.original.workers.length Artifact} {issu
     execution, output, p, g, v, l, b, o, ran, covered, parsed, generated, proved, libraries, built,
     total, observed, matched, e.runtime, verified,
     ⟨w, after, source, source.toPeriodicSource.unit_sites, split, scanned,
-      census, claims, aligned⟩, ?_, publication.mpr ⟨matched, e.runtime⟩⟩
+      witnesses, census, claims, aligned⟩, ?_, publication.mpr ⟨matched, e.runtime⟩⟩
   intro i
   refine ⟨inventory_target host admitted i, ?_, fun rule => assessed_worker matched i rule⟩
   intro k
