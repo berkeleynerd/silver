@@ -75,10 +75,10 @@ theorem completion_prefix (d : Declared ctx sources) {outer saved inner}
   rw [d.specified] at spec
   let step := PackageReaders.completion (.packed sources .packageBody) (bodyLength d.valid.1)
     ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary
-  have domain := unitReaders_entry_domain ctx.booleans.condition step bodySize d.spec.exports
+  have domain := BodyContext.domain ctx.booleans.condition step bodySize d.spec.exports
     ⟨spec.2.typed, guard⟩ d.spec.info spec.1 started
   have native := entry.domain bodySize domain.frame domain.metadata
-  have cursor := unit_start_positions (reader := ctx.booleans.condition) (completion := step) started
+  have cursor := BodyContext.positions (reader := ctx.booleans.condition) (completion := step) started
   rw [d.units] at cursor
   have separate : (sources.prefix .packageSpecification).length < outer.globals.position := by
     rw [sources.prefix_length d.valid .packageSpecification]

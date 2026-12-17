@@ -97,10 +97,30 @@ theorem Declared.units (d : Declared ctx sources) : d.spec.info.units = sources.
   rw [← d.specified]
   exact (Specification.read_post ctx.booleans.condition _ d.first.exports d.first.info).1.trans same
 
+/-- The incoming cursor satisfies Task_Context's precondition. The same
+Header value supplies both Package_Word and the periodic discriminator. -/
+theorem header (valid : sources.Valid) :
+    let start := (sources.units .packageBody).first
+    let text := sources.prefix .packageBody
+    let h := Reader.taskContext text start
+    BodyContext.context text start = {after := h} ∧ Reader.selected sources = (h != start) := by
+  have span := sources.span_bounds valid .packageBody
+  have inside : 1 ≤ (sources.units .packageBody).first ∧
+      (sources.units .packageBody).first ≤ (sources.prefix .packageBody).length + 1 := by
+    rw [sources.prefix_length valid]
+    omega
+  simp only [BodyContext.context, inside, ↓reduceIte, Reader.selected, and_self]
+
+/-- Task_Context never installs an input/output context. This is the
+constant False assigned by Inspect_Tasks at the shared startUnit update. -/
+theorem no_context_io (text : Source) (start : Nat) :
+    let clauses := BodyContext.context text start
+    (clauses.ioWith || clauses.argumentsWith) = false := rfl
+
 /-- Start is the original source offset. The shared body-entry helper
 uses Info.Units, whose preservation follows from the preceding commands. -/
 def bodyEntry (text : Source) (start : Nat) (frame : ParserState) (info : Metadata) : UnitStep :=
-  let clauses := Names.readContext text start 0 0
+  let clauses := BodyContext.context text start
   let first := skipAt text (packageWord text (packageWord text clauses.after "package") "body")
   let last := nameAfter text first
   if !sameName (metadataText text) ⟨first, last⟩ ⟨info.nameFirst, info.nameAfter⟩ then .returned ⟨info, false⟩
@@ -115,15 +135,15 @@ def bodyEntry (text : Source) (start : Nat) (frame : ParserState) (info : Metada
     if frame.position = 0 then .returned ⟨info, false⟩ else .continued ⟨frame, info, .objects⟩
 
 def Declared.calls (d : Declared ctx sources) :=
-  PackageReaders.unitCalls (.packed sources .packageBody) (bodyLength d.valid.1)
-    ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary
+  BodyContext.calls (PackageReaders.unitCalls (.packed sources .packageBody) (bodyLength d.valid.1)
+    ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary)
 
 private theorem entry_at (reader : BooleanElaboration.Native.Reader)
     (completion : Source → ParserState → Metadata → CompletionResult)
     (text : Source) (exports : ParserState) (info : Metadata) :
     bodyEntry text (info.units .packageBody).first exports info =
-      startUnit (unitReaders reader completion) text exports info := by
-  dsimp only [bodyEntry, startUnit, unitReaders]
+      startUnit (BodyContext.calls (unitReaders reader completion)) text exports info := by
+  dsimp only [bodyEntry, startUnit, BodyContext.calls, unitReaders]
 
 theorem Declared.entry_eq (d : Declared ctx sources) :
     bodyEntry (sources.prefix .packageBody) (sources.units .packageBody).first d.spec.exports d.spec.info =
@@ -147,6 +167,7 @@ structure Completed (ctx : CurrentTools.Context) (sources : Bundle) where
 
 def Completed.workers (p : Completed ctx sources) :=
   Reader.completions (sources.prefix .packageBody) p.result.globals.position p.result.info p.d.names
+    (Reader.selected sources)
 
 def Completed.complete (p : Completed ctx sources) :=
   completeMetadata (metadataText (sources.pool.take sources.used)) p.result.info
@@ -213,10 +234,8 @@ def declareWorkers (ok : PLift sources.Valid) (k : Declared ctx sources → Answ
 def completeWorkers (d : Declared ctx sources) (k : Completed ctx sources → Answer ctx sources) :
     Answer ctx sources :=
   let impl := sources.prefix .packageBody
-  let start := (sources.units .packageBody).first
   let reader := ctx.booleans.condition
   if valid : ApplicationPackageFrames.stateValid impl d.spec.exports then
-    if (Names.readContext impl start).after != start then none else
     match started : startUnit d.calls impl d.spec.exports d.spec.info with
     | .returned _ => none
     | .continued outer =>

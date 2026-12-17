@@ -101,9 +101,7 @@ def runWith (calls : Calls ctx sources) (represented : sources.Representable) : 
       if named : names = [] then none else
       let d : Declared ctx sources := ⟨ok.down, first, spec.val, entered, spec.property, present, named⟩
       let impl := sources.prefix .packageBody
-      let start := (sources.units .packageBody).first
       if guard : ApplicationPackageFrames.stateValid impl d.spec.exports then
-        if (Names.readContext impl start).after != start then none else
         match started : startUnit d.calls impl d.spec.exports d.spec.info with
         | .returned _ => none
         | .continued outer =>
