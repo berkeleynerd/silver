@@ -3,7 +3,7 @@ module
 public import Silver.StaticTaskInspectChecks
 public import Silver.StaticTaskMain
 public import Silver.ApplicationAdmissionBudget
-public import Silver.StaticTaskNativeSource
+public import Silver.PeriodicSourceBounds
 public import Silver.StaticTaskAccepted
 
 @[expose] public section
@@ -32,15 +32,16 @@ theorem spec_entry (reader : BooleanElaboration.Native.Reader) (text : Source) (
 
 /-- Include the guards around the actual worker loop, including the branch
 where a supplied declaration array has zero active rows. -/
-def readWorkers (text : Source) (start : Nat) (info : Metadata) (ds : List NameSpan) :
+def readWorkers (text : Source) (start : Nat) (info : Metadata) (ds : List NameSpan) (periodic : Bool) :
     List Reader.Worker :=
   if ds.isEmpty || info.completed != info.protectedRoutineCount ||
       info.routines.length != info.protectedRoutineCount ||
-      info.states.length != info.protectedStateCount then []
-  else (StaticTasks.Native.loop.run text info ds start).getD []
+      info.states.length != info.protectedStateCount ||
+      (periodic && Reader.restricted text info ds) then []
+  else (StaticTasks.Native.loop.run periodic text info ds start).getD []
 
-theorem read_workers (text : Source) (start : Nat) (info : Metadata) (ds : List NameSpan) :
-    readWorkers text start info ds = Reader.completions text start info ds := by
+theorem read_workers (text : Source) (start : Nat) (info : Metadata) (ds : List NameSpan) (periodic : Bool) :
+    readWorkers text start info ds periodic = Reader.completions text start info ds periodic := by
   unfold readWorkers Reader.completions
   rw [StaticTasks.Native.run_eq]
 
@@ -55,18 +56,28 @@ theorem correspondence (ctx : Context) (sources : Bundle) (bounded : sources.Rep
     Silver.Source.lex Silver.Source.staticTasksSpec = some (StaticTasks.Native.specification 2) ∧
     Silver.Source.lex Silver.Source.staticTasksBody = some (StaticTasks.Native.implementation 2
       StaticTasks.Native.declaration StaticTasks.Native.lookup StaticTasks.Native.loop) ∧
+    (∀ text start,
+      let clauses := BodyContext.context text start
+      (clauses.ioWith || clauses.argumentsWith) = false) ∧
+    (sources.Valid →
+      let start := (sources.units .packageBody).first
+      let text := sources.prefix .packageBody
+      let h := Reader.taskContext text start
+      BodyContext.context text start = {after := h} ∧ Reader.selected sources = (h != start)) ∧
     (∀ d : Declared ctx sources,
       StaticTasks.Native.declaration.eval (sources.prefix .packageSpecification) d.spec.exports.position d.spec.info =
         d.names ∧
       bodyEntry (sources.prefix .packageBody) (sources.units .packageBody).first d.spec.exports d.spec.info =
         ApplicationPackageBodies.startUnit d.calls (sources.prefix .packageBody) d.spec.exports d.spec.info) ∧
     (∀ p : Completed ctx sources, readWorkers (sources.prefix .packageBody)
-      p.result.globals.position p.result.info p.d.names = p.workers) ∧
+      p.result.globals.position p.result.info p.d.names (Reader.selected sources) = p.workers) ∧
+    (∀ a : Inventory ctx sources, run ctx sources bounded = some a → a.periodMS ≠ 0 →
+      ∃ w after, a.PeriodicSource w after ∧ Inventory.UnitSites sources w) ∧
     run ctx sources bounded = inspect ctx sources bounded :=
   ⟨Silver.Source.outputSpecTokens_correct, Silver.Source.outputBodyTokens_correct, actual,
     StaticTasks.Native.specification_checked, StaticTasks.Native.implementation_checked,
-    fun d => ⟨StaticTasks.Native.declared_eq .., d.entry_eq⟩, fun _ => read_workers ..,
-    run_eq ..⟩
+    no_context_io, header, fun d => ⟨StaticTasks.Native.declared_eq .., d.entry_eq⟩, fun _ => read_workers ..,
+    fun a _ => a.periodic_sites, run_eq ..⟩
 
 /-- Review #543 F3. No ordinary wrapper, getter or output prefix can
 execute here. All active operation rows belong to this singleton and every
