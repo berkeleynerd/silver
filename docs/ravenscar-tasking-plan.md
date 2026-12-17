@@ -172,28 +172,19 @@ completed #419 and its five increments on 2026-12-16.
 
 ## Periodic worker delivery
 
-[Issue #420](https://github.com/berkeleynerd/silver/issues/420) builds on
-the static worker and protected procedure. Start with a periodic worker
-that advances an absolute deadline from a clock sample and signals a
-protected object. The delay must occur outside the lock. Inspect the
-actual `Ada.Real_Time` contracts, target representation, wait code,
-tool diagnostics and evidence for original units under the same
-configuration used to build them. Select only the operations needed.
-
-Specify behavior for late releases and the last representable deadline.
-Use executable checks to handle the finite time range. Account for the
-runtime's own arithmetic and the possibility of preemption between a
-check and a wait. State clock, scheduling and failure assumptions explicitly.
-Show that every admitted period and clock value is safe, including the
-case where there is no room for another release. Preserve the safety
-and effect guarantees of every existing form.
-
-The [five increments](../roadmap.md#near-term-feature-queue) share a
-Linux validation and independent review. Exercise a periodic sample and
-the boundary and refusal cases, and reassess timed Rosetta tasks such
-as Events against their actual interfaces. Timing observations cannot
-establish fairness or a deadline guarantee. Relative delay remains with
-the Jorvik reassessment.
+[Issue #420](https://github.com/berkeleynerd/silver/issues/420) adds the
+[periodic worker](periodic-workers.md) to the static task family. The
+[original sample](../samples/periodic_worker/protected_example.adb)
+uses `Ada.Real_Time.Clock` during activation and an absolute wait before
+each protected call. Its guard reserves the pinned Linux runtime's
+183-day lookahead. At exhaustion it repeatedly fails the guard.
+The [language rules](../language.md#periodic-worker-and-absolute-delay),
+[service qualifications](trusted-boundary.md#clock-and-absolute-waits)
+and [evidence](evidence/periodic-workers-586-20261217/README.md) cover
+late wakeups, finite arithmetic and failure outcomes. The [five
+increments](../roadmap.md#near-term-feature-queue) keep clock support
+separate from combined Ravenscar assurance in #421. Relative delay
+remains outside this language.
 
 ## Concrete drivers and boundaries
 
@@ -203,12 +194,10 @@ a consumer. The harness observes the silent process for a bounded time
 and stops it externally. That observation cannot tell us whether the
 consumer has received a value.
 
-A periodic release requires the planned clock and absolute delay work in
-[#420](https://github.com/berkeleynerd/silver/issues/420).
-The [Rosetta reassessment](../rosetta/assessment-protected-entries-20261216.md)
-records why **Events** still needs a timed signal. The entry increment adds
-`protected-entry-barriers` and no complete Rosetta task. Broader tasking,
-clock and delay support remain outside this increment.
+The [periodic sample](../samples/periodic_worker/) has no waiting peer.
+The [Rosetta reassessment](../rosetta/assessment-periodic-workers-20261217.md)
+records why **Events** still needs the timed signal, waiting caller and
+manual reset together. No general tasking or clock interface is admitted.
 
 At each increment, assess and deliver the relevant Rosetta samples its new forms
 unlock, as requested by the owner. For packages, assess module/interface and

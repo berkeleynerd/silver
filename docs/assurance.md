@@ -311,7 +311,7 @@ The [source argument](../proof/Silver/StaticTaskSourceSafety.lean) gives
 each worker a resolved, parameterless action and gives every action the
 protected state invariant for all component values in its declared domain.
 No getter, wrapper, output prefix, copy-back destination or unprotected
-mutable state is in the worker form. This discharges the exclusion case
+mutable shared state is in the worker form. This discharges the exclusion case
 of [#543 F3](ravenscar-tasking-plan.md#getter-observations-across-task-switches).
 An immediate call sees the acquired state. A [queued entry](protected-entries.md)
 runs on the state left by the signalling procedure under the same lock.
@@ -341,8 +341,8 @@ a bound on waiting is needed for safety.
 The [obligation inventory](../proof/Silver/StaticTaskToolDomain.lean)
 counts each worker's activation, effects, call, acquisition, ceiling and
 nontermination obligations separately. These are semantic obligations.
-Only the ceiling and nontermination pair must appear as per-worker VC
-records. [Validity and bounded discharge](../proof/Silver/StaticTaskToolSafety.lean)
+In the untimed form only the ceiling and nontermination pair must appear as
+per-worker VC records. [Validity and bounded discharge](../proof/Silver/StaticTaskToolSafety.lean)
 apply to the initializer and action checks as well. The
 [pipeline](../proof/Silver/StaticTaskToolPipeline.lean) uses the actual
 protected job and derives finite proof completion under the
@@ -404,6 +404,34 @@ nor success of publication I/O.
 source obligations, retained checks and permitted eliminations. The
 [bounded observer](../tests/test_static_task_execution.py) checks the
 original inputs and output streams and then explicitly stops the application.
+
+### Periodic worker
+
+The [periodic variant](periodic-workers.md) has one worker, a protected
+procedure and no entry. The [task reader](../proof/Silver/PeriodicReader.lean)
+records the actual literal, two constructor dots, both minus signs and
+the plus sign. [Source selection](../proof/Silver/PeriodicSource.lean)
+derives this variant from the original completion. The
+[site bounds](../proof/Silver/PeriodicSourceBounds.lean) identify each
+byte in the source pool and in the standalone body, in strict order.
+An untimed worker has zero period metadata. It cannot supply timed evidence.
+
+[Time arithmetic](../proof/Silver/PeriodicTime.lean) covers finite signed
+time values, exact spans, both guard outcomes and the last safe increment.
+The [execution proof](../proof/Silver/PeriodicPipeline.lean) covers
+finite prefixes including stalls, catch-up, exclusion and permanent
+exhaustion. A supplied abstract schedule can use signed clock values.
+Physical Linux executions refine that model under the [clock
+contract](trusted-boundary.md#clock-and-absolute-waits). The reverse
+simulation concerns abstract choices only.
+
+The [policy](../proof/Silver/PeriodicPolicy.lean) and [physical call
+records](../proof/Silver/PeriodicAliSource.lean) extend the worker's
+two checks with five distinct range rows, the five external entities
+and the clock effects. The [driver projection](../proof/Silver/StaticTaskProjection.lean)
+connects these records to the accepted source and both ALI phases.
+The timing argument depends on faithful lowering and successful external
+services. The prover cannot establish the behavior of a Linux timer.
 
 ## Small nonrecursive scalar functions
 

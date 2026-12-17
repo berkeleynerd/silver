@@ -1188,7 +1188,9 @@ this scope.
 This alternative uses the same three original files, package naming rules
 and shared 4,096-byte and 63-operator limits. The specification and body
 use the task alternatives together. The specification starts with `package`
-and the body starts with `package body`. Main has exactly one `with` clause
+and the untimed body starts with `package body`. The
+[periodic alternative](#periodic-worker-and-absolute-delay) changes
+the body context and the one worker body together. Main has exactly one `with` clause
 naming that package, the required pragma, and one `null;` statement.
 
 ```text
@@ -1217,7 +1219,7 @@ match their declarations in order, including the closing identifiers. Task
 names follow the ordinary identifier rules, differ from the package and
 protected object names and from one another, and exclude `Integer`,
 `Boolean`, `True` and `False`. All name matching and exclusions ignore
-ASCII case. Each task body has one unlabelled, unconditional loop containing
+ASCII case. Each untimed task body has one unlabelled, unconditional loop containing
 the direct call shown, without actual arguments or parentheses. Both
 workers may use the same procedure in a one-operation object.
 Each declared operation has at least
@@ -1233,7 +1235,7 @@ order and repeat each declaration's kind and name. In `entry_completion`,
 declarations and statements of a parameterless protected procedure. An action may declare fresh initialized scalar locals
 and execute null statements, scalar assignments and scalar conditionals.
 Every action is checked over the full declared cell domains, including
-states established by its peer. Only private cells carry application
+states established by its peer. Only private cells carry shared application
 state across calls. The closed grammar excludes ordinary package exports
 and routines, package-body state, getters, task entries and task types.
 It also excludes an ordinary procedure acquiring an output-prefix result
@@ -1283,6 +1285,55 @@ intermediate update. If the barrier remains false, release the lock with
 the call still queued. A call can remain queued indefinitely. The queue
 has room for one caller and carries no argument values.
 [Mailbox and service rules](docs/protected-entries.md)
+
+##### Periodic worker and absolute delay
+
+The specification declares one parameterless protected procedure, no
+entry and one task. Keep the same protected operation rules and null Main.
+In this alternative alone, the package body has the single context clause
+`with Ada.Real_Time;` before `package body`. Replace its `task_body` by
+the following sequence, where `T`, `Gate` and `Signal` stand for the
+declared worker, object and procedure. The two occurrences of `T` must
+match. The package, object and worker names also exclude `Ada`, `Period`
+and `Next` to prevent hiding.
+
+```ada
+task body T is
+   use type Ada.Real_Time.Time;
+   Period : constant Ada.Real_Time.Time_Span := Ada.Real_Time.Milliseconds (100);
+   Next : Ada.Real_Time.Time := Ada.Real_Time.Clock;
+begin
+   loop
+      if Next <= Ada.Real_Time.Time_Last - Ada.Real_Time.Seconds (15811200) - Period then
+         Next := Next + Period;
+         delay until Next;
+         Gate.Signal;
+      end if;
+   end loop;
+end T;
+```
+
+Replace `100` with any decimal numeral from `1` through `2147483647`
+without leading zeros or separators. The local names, qualified names,
+operators, order and numeral `15811200` are fixed. The usual ASCII case
+and trivia rules apply. Keep each `:=` and `<=` contiguous. The two
+subtractions and addition count toward the shared operator limit. No
+other use of the clock package, time types or delay is admitted.
+
+The worker samples the clock once during activation. Each successful guard
+advances the previous deadline by one period and waits for that absolute
+time **outside** the protected action. An already due deadline needs no
+further passage of time. Late workers retain every intervening deadline
+in the sequence, processing one per iteration as execution permits. There
+is no deadline, fairness or bounded-lateness guarantee.
+
+On Linux x86-64 the last usable target is `Time_Last` less 15,811,200
+seconds. Equality in the guard permits the last increment. On a false
+guard, the worker permanently repeats the test without updating, waiting,
+calling or producing output. This can consume a CPU. The fixed margin
+accounts for GNAT's own wait arithmetic. The [clock and service
+contract](docs/periodic-workers.md) specifies the time base, service
+failures and platform assumptions.
 
 ### Named scalar argument associations
 
@@ -2156,6 +2207,7 @@ The catalogue uses these construct identifiers:
 | `library_level_protected_objects` | One library-level protected object with initialized private Integer or Boolean components and nonblocking scalar operations. In the finite form, Main calls directly or through ordinary package procedures. |
 | `static_protected_task_loops` | One or two single tasks declared in the package specification, each repeatedly calling one parameterless protected operation in a closed package form with null Main. |
 | `protected_entry_barriers` | One procedure and one entry guarded by a private Boolean cell, each called by its own worker. |
+| `periodic_protected_worker` | One worker advances a guarded absolute deadline and delays before its one protected procedure call. |
 | `scalar_procedure`, `scalar_procedure_call` | Zero-/input-only or writable-mode procedures with closed local object frames, read-only named Integer-array inputs, leading scalar output initialization, earlier-only positional/named/mixed calls and nonaliasing range-checked copy-back. |
 | `procedure_runtime_effects` | Existing output expressions, validity queries and returning rejection in ordinary local/package procedure statements, composed through calls with fresh invalid-output and guaranteed-rejection summaries. |
 | `named_boolean_constant`, `named_boolean_variable`, `boolean_assignment`, `boolean_expression`, `boolean_comparison` | Initialized scalar Boolean objects, snapshot copies, assignment, logical expressions and Boolean equality/inequality under the visibility, evaluation and xor restrictions above; stored flags retain no scalar or String/input facts. |
@@ -2275,6 +2327,11 @@ nontermination. This holds even when two workers call the same action.
 The null Main has no ceiling check. For an entry the package report owns
 the entry action. Both ALI phases must identify the unique caller, the
 entry, its queue and the matching direct and locking calls.
+A periodic worker also owns five proved range checks at the selectors
+of `Milliseconds` and `Seconds`, the two subtractions and the addition.
+The [periodic report inventory](docs/periodic-workers.md#verification)
+distinguishes the five external dependencies from application declarations
+and accounts for the implicit clock read at the wait.
 Successful `SUBPROGRAM_TERMINATION`
 flow records establish the reported subprogram termination checks.
 Local dependencies may name only the identified subprograms' effect and
@@ -2400,6 +2457,8 @@ persistent observation. The [static task counter](samples/static_task_counter/ma
 has two workers calling guarded counter updates. The
 [mailbox](samples/static_task_mailbox/protected_example.adb) uses an
 entry to wait for the producer's signal. The
+[periodic worker](samples/periodic_worker/protected_example.adb) waits
+for successive 100 ms targets before toggling its private flag. The
 [checkpoint synchronization sample](samples/rosetta_checkpoint_synchronization/main.adb)
 uses the same protected object to coordinate two workers' successive steps.
 Existing null, literal, named, command-line,

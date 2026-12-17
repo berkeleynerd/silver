@@ -39,14 +39,18 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Selected on 2026-12-17 — real-time clock and absolute delay
+**In review on 2026-12-17 — real-time clock and absolute delay
 [#420](https://github.com/berkeleynerd/silver/issues/420).** The
 [owner selected](docs/session-memory.md#2026-12-17--implement-periodic-workers-with-absolute-delays)
-periodic workers after #419 merged. This is planned support. The
-[delivery plan](docs/ravenscar-tasking-plan.md#periodic-worker-delivery)
-uses the existing static task and protected action. Clock limits, the
-wait implementation and the evidence produced by the pinned tools must
-be checked before fixing the grammar.
+periodic workers after #419 merged. The [periodic worker](docs/periodic-workers.md)
+uses one static task and one protected procedure. The worker advances
+the previous absolute deadline, waits outside the lock and stops issuing
+releases when another increment would exceed the qualified Linux horizon.
+The [sample](samples/periodic_worker/) uses a 100 ms period.
+The [Rosetta assessment](rosetta/assessment-periodic-workers-20261217.md)
+tracks `periodic-protected-worker` in [#592](https://github.com/berkeleynerd/silver/issues/592).
+No complete task or stage changes. Events needs timing and an entry in
+the same application.
 
 | Order | Required result | Issue |
 | --- | --- | --- |
@@ -309,7 +313,7 @@ its [bounded plan](docs/ravenscar-tasking-plan.md) records scope, dependencies,
 assurance questions and completion criteria. The package increment is complete
 as recorded below. The completed #444 and #445 batches preceded #417. The
 near-term queue records the merged #417, #418 and #419 increments.
-#420 is selected for delivery. #421 began with feasibility and
+#420 is under review. #421 began with feasibility and
 remains open for integrated assurance.
 
 **Complete on Linux, 2026-11-30 (PR #424):** the
