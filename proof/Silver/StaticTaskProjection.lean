@@ -6,6 +6,7 @@ public import Silver.StaticTaskWidths
 public import Silver.ProtectedToolNative
 public import Silver.StaticTaskGraphSource
 public import Silver.PeriodicAliGroups
+public import Silver.PeriodicReferences
 
 @[expose] public section
 noncomputable section
@@ -40,6 +41,39 @@ structure Projection where
   /-- Remaining fields of the same decoded arrays, split by worker
   Range_Check rule and external target. These retain their claim key. -/
   timed : Timed.Records
+  /-- Original decoded reference lists for the periodic worker. -/
+  mixed : Predicate → List Timed.Mixed.Item
+
+open Timed.Mixed in
+/-- Relate the ordinary and external columns to the same two input lists.
+This says nothing about whether either scan succeeds. The claim keys are
+retained even if the external column is reordered. -/
+structure Projection.Split (p : Projection) : Prop where
+  origin : ∀ k, entry k (p.mixed k) ∈ p.entries
+  external : (combined (p.mixed .effects) (p.mixed .aorte)).Perm p.timed.references
+
+def Projection.scanned (p : Projection) (w : Reader.Worker) : Prop :=
+  Timed.Mixed.run w .effects (p.mixed .effects) = true ∧
+    Timed.Mixed.run w .aorte (p.mixed .aorte) = true
+
+open Timed.Mixed in
+/-- The reference part of the projected flag checks can be replaced in
+either direction by scans of the original lists. No successful flag,
+claim census or permitted order is assumed here. -/
+theorem Projection.scanned_iff {p : Projection} {w : Reader.Worker}
+    (split : p.Split) (positive : w.timing.periodMS ≠ 0) (sole : w.target = 1) :
+    p.scanned w ↔
+      (∀ k, (actions (p.mixed k)).Perm (assumptions [w] (worker k))) ∧
+      p.timed.references.Perm Timed.requiredEdges := by
+  rw [scanned, both_iff positive sole]
+  constructor
+  · rintro ⟨eff, rte, refs⟩
+    refine ⟨?_, split.external.symm.trans refs⟩
+    intro k
+    cases k
+    · exact eff
+    · exact rte
+  · exact fun h => ⟨h.1 .effects, h.1 .aorte, split.external.trans h.2⟩
 
 def Projection.column (p : Projection) : (f : Dispatch.Field) → f.value
   | .flow => p.flow
@@ -82,6 +116,8 @@ structure Printed (p : Projection) (input : Gate.ReportInput) (owns : Bool) : Pr
   bounded : p.tooLong = false
   advisories : ∀ d ∈ p.flow, inScope owns input.unit.analysis.packageInfo.protectedRoutineCount d = true
   timing : Timed.Printed p.timed (Timed.active owns input.workers)
+  split : owns = true → ∀ w : Reader.Worker, input.workers = [w] →
+    w.timing.periodMS ≠ 0 → p.Split
   valid : ∀ row ∈ p.rows, row.valid input.workers = true
   main : owns = false → p.rows = []
   pairs : owns = true → ∀ i : Fin input.workers.length, ∀ rule,
@@ -324,5 +360,21 @@ theorem assessed_periodic (ok : ReportsMatch o.responses unit ws) {w : Reader.Wo
   have accepted := (Dispatch.visit_iff domain).mp refs
   rw [one] at accepted
   exact accepted
+
+/-- Use the actual flags, independent of successful producer issuance,
+to check both original arrays at the observed package path. -/
+theorem assessed_mixed (ok : ReportsMatch o.responses unit ws) {w : Reader.Worker}
+    (single : ws = [w]) (positive : w.timing.periodMS ≠ 0) (sole : w.target = 1)
+    (one : unit.analysis.packageInfo.protectedRoutineCount = 1) :
+    let p := o.report (packageReportPath unit) (Gate.packageInput unit ws)
+    p.Split → p.scanned w := by
+  intro p split
+  obtain ⟨census, claims⟩ := assessed_periodic ok single positive one
+  apply (Projection.scanned_iff split positive sole).mpr
+  refine ⟨?_, census.references⟩
+  intro k
+  have checked := claims.edges _ (split.origin k)
+  rw [single] at checked
+  exact checked
 
 end Silver.Packages.ProtectedObjects.StaticTasks.Tool.Driver
