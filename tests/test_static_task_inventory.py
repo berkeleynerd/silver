@@ -216,7 +216,7 @@ end Probe;
             period = int(body.split("Milliseconds (")[1].split(")")[0])
             sites = [original.rindex(".", 0, original.index("Milliseconds")),
                      original.index("-", original.index("Time_Last")),
-                     original.index(".Seconds"), original.index("- Period"), original.index("+ Period")]
+                     original.index(".Seconds"), original.index("- Period"), original.index("+", original.index("then", original.index("Time_Last")))]
             with self.subTest(case=case):
                 result = self.observe(sources)
                 self.assertEqual(result[0], "TASKS 1")

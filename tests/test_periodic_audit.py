@@ -58,6 +58,6 @@ class PeriodicAudit(unittest.TestCase):
                          (b"__clock___program_fun", b"__other___program_fun")):
             with self.subTest(old=old):
                 self.assertIn(old, original)
-                path.write_bytes(original.replace(old, new, 1))
+                path.write_bytes(original.replace(old, new))
                 with self.assertRaises(EvidenceError):
                     self.audit()
