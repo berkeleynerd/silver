@@ -138,8 +138,12 @@ The [application policy](../src/silver_library_reports.adb) checks raw
 reports and the [ALI reader](../src/silver_static_task_evidence.adb)
 checks both byte streams. The Lean [projection](../proof/Silver/StaticTaskProjection.lean)
 operates on the same decoded claims, sites and predicate references,
-after name resolution. Correspondence requires faithful decoding and
-separation of action and clock references with their original claim keys.
+after name resolution. Faithful decoding preserves the original reference
+lists and their claim keys. The [mixed-list proof](../proof/Silver/PeriodicReferences.lean)
+allows action and clock targets in any order. Splitting a list preserves
+multiplicities, so an omitted action or a duplicate time operation still
+fails the check. [Delivery](../proof/Silver/PeriodicDelivery.lean)
+uses these results for the particular package report issued for the job.
 The [independent checker](../scripts/check_evidence.py) also examines
 the producer's Why work orders and SARIF. Test observations supplement
 the source and discharge arguments.

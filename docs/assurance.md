@@ -430,6 +430,14 @@ records](../proof/Silver/PeriodicAliSource.lean) extend the worker's
 two checks with five distinct range rows, the five external entities
 and the clock effects. The [driver projection](../proof/Silver/StaticTaskProjection.lean)
 connects these records to the accepted source and both ALI phases.
+For each worker claim the [reference scan](../proof/Silver/PeriodicReferences.lean)
+starts with the original mixed list. It proves that the duplicate,
+permission and completeness checks agree in both directions with checking
+the action projection and all fifteen claim-specific time references.
+The [periodic delivery theorem](../proof/Silver/PeriodicDelivery.lean)
+derives both scans from the flags at the same package path and ties the
+range rows to the generated checks for that worker. The untimed delivery
+theorem requires a zero period.
 The timing argument depends on faithful lowering and successful external
 services. The prover cannot establish the behavior of a Linux timer.
 
