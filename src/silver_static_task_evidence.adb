@@ -100,10 +100,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
      (not Item.Long and then Item.Data (1 .. Item.Last) = Value)
      with Global => null;
 
-   --  Five permanent fields suffice for the direct and locking graph.
-   --  Reuse the sixth for each subsequent word of EK_GLOBALS. Capture
-   --  the entity kind and the unique ENTRY_CALLS suffix without a limit
-   --  on the width or number of intermediate fields.
+   --  The longest selected periodic record has 39 fields. The counter
+   --  saturates one past that length. Feed every field after the first
+   --  five to the entry scanner, even after saturation.
    type Tail_Step is (Need_Kind, Find_Calls, Need_Count, Need_Target,
                       Need_Suspends, Need_Zero, Need_Accesses, Need_Last, Done, Invalid);
    type Globals_Tail is record
@@ -111,7 +110,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
       Entity, Target : Word;
       One : Boolean := False;
    end record;
-   type Word_Array is array (1 .. 6) of Word;
+   type Word_Array is array (1 .. 40) of Word;
    type Line is record
       Fields : Word_Array;
       Count : Natural range 0 .. Word_Array'Last := 0;
@@ -191,6 +190,10 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
    type Worker_Set is array (Tasks.Worker_Index) of Boolean;
    type Entry_Item is (Queue, Unit_Globals, Procedure_Globals, Entry_Globals, First_Worker, Second_Worker);
    type Entry_Set is array (Entry_Item) of Boolean;
+   type Periodic_Item is
+     (Unit_Proof, Action_Proof, Worker_Instance, Worker_Calls, Worker_Proof, Worker_Lock,
+      Worker_Effects, Remote_States, Initialized_States, Volatiles, Synchronized_Objects);
+   type Periodic_Set is array (Periodic_Item) of Boolean;
    type Parser is record
       Good : Boolean := True;
       Part : Section := Need_Body;
@@ -200,6 +203,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
       Actions : Packages.Routine_Set := Packages.Empty_Routine_Set;
       Instances, Calls, Locks : Worker_Set := (others => False);
       Seen : Entry_Set := (others => False);
+      Timing : Periodic_Set := (others => False);
    end record;
 
    --  U identifies each physical unit. The selected D record supplies
@@ -262,7 +266,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
       if Item = Queue then
          return Row.Count = 4 and then Matches (F (2), "EK_MAX_QUEUE_LENGTH")
            and then Matches (F (3), Entry_Name) and then Matches (F (4), "0");
-      elsif Row.Count /= 6 or else not Matches (F (2), "EK_GLOBALS")
+      elsif Row.Count < 6 or else not Matches (F (2), "EK_GLOBALS")
         or else not Matches (F (4), "local") or else not Matches (F (5), "FALSE")
         or else Row.Tail.Step /= Done
       then
@@ -290,6 +294,185 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
          end;
       end if;
    end Entry_Match;
+
+   function Periodic (Workers : Tasks.Topology) return Boolean is
+     (Workers.Count = 1 and then Workers.Items (1).Timing.Period_MS > 0)
+     with Global => null;
+
+   function Timing_Required (Item : Periodic_Item; Main : Boolean) return Boolean is
+     (not Main or else Item = Unit_Proof)
+     with Global => null;
+
+   --  GNAT emits sets of callees, inputs and synchronized objects. Check
+   --  each expected member and the exact cardinality without relying on
+   --  the order of iteration over a set.
+   function Timing_Match
+     (Item : Periodic_Item; Row : Line; Main : Boolean; Source, Unit_Name : String;
+      Info : Packages.Metadata; Workers : Tasks.Topology) return Boolean
+     with Global => null, Pre => Bounded (Unit_Name)
+   is
+      F : Word_Array renames Row.Fields;
+      Object_Name : constant String := Unit_Name & "__" & Spelling (Source, Info.Protected_Object);
+      Action_Name : constant String := Object_Name & "T__" & Spelling (Source, Info.Routines (1).Spec_Name);
+      Worker_Name : constant String := Unit_Name & "__" & Spelling (Source, Workers.Items (1).Declaration);
+   begin
+      case Item is
+         when Unit_Proof =>
+            return Row.Count = 4
+              and then Matches (F (2), "EK_PROOF_DEPENDENCIES")
+              and then Matches (F (3), (if Main then "main" else Unit_Name))
+              and then Matches (F (4), "0");
+         when Action_Proof =>
+            return Row.Count = 4
+              and then Matches (F (2), "EK_PROOF_DEPENDENCIES")
+              and then Matches (F (3), Action_Name)
+              and then Matches (F (4), "0");
+         when Worker_Instance =>
+            return Row.Count = 5
+              and then Matches (F (2), "EK_TASK_INSTANCE")
+              and then Matches (F (3), Worker_Name & "TK")
+              and then Matches (F (4), Worker_Name)
+              and then Matches (F (5), "1");
+         when Worker_Calls =>
+            return Row.Count = 10
+              and then Matches (F (2), "EK_DIRECT_CALLS")
+              and then Matches (F (3), Worker_Name & "TK")
+              and then Matches (F (4), "6")
+              and then (for some J in 5 .. 10 => Matches (F (J), Action_Name))
+              and then (for some J in 5 .. 10 => Matches (F (J), "ada___ada__real_time__clock"))
+              and then (for some J in 5 .. 10 => Matches (F (J), "ada___ada__real_time__Oadd"))
+              and then (for some J in 5 .. 10 => Matches (F (J), "ada___ada__real_time__Osubtract"))
+              and then (for some J in 5 .. 10 => Matches (F (J), "ada___ada__real_time__milliseconds"))
+              and then (for some J in 5 .. 10 => Matches (F (J), "ada___ada__real_time__seconds"));
+         when Worker_Proof =>
+            return Row.Count = 5
+              and then Matches (F (2), "EK_PROOF_DEPENDENCIES")
+              and then Matches (F (3), Worker_Name & "TK")
+              and then Matches (F (4), "1")
+              and then Matches (F (5), "ada___ada__real_time__milliseconds");
+         when Worker_Lock =>
+            return Row.Count = 5
+              and then Matches (F (2), "EK_LOCKING_CALL")
+              and then Matches (F (3), Worker_Name & "TK")
+              and then Matches (F (4), Object_Name)
+              and then Matches (F (5), Action_Name);
+         when Worker_Effects =>
+            return Row.Count = 39
+              and then Matches (F (2), "EK_GLOBALS")
+              and then Matches (F (3), Worker_Name & "TK")
+              and then Matches (F (4), "local")
+              and then Matches (F (5), "FALSE")
+              and then Matches (F (6), "E_TASK_TYPE")
+              and then Matches (F (7), "ORIGIN_FLOW")
+              and then Matches (F (8), "1")
+              and then Matches (F (9), Unit_Name)
+              and then Matches (F (10), "proper_proof_in")
+              and then Matches (F (11), "0")
+              and then Matches (F (12), "proper_input")
+              and then Matches (F (13), "2")
+              and then (for some J in 14 .. 15 => Matches (F (J), Object_Name))
+              and then (for some J in 14 .. 15 => Matches (F (J), "ada___ada__real_time__clock_time"))
+              and then Matches (F (16), "proper_output")
+              and then Matches (F (17), "1")
+              and then Matches (F (18), Object_Name)
+              and then Matches (F (19), "refined_proof_in")
+              and then Matches (F (20), "0")
+              and then Matches (F (21), "refined_input")
+              and then Matches (F (22), "2")
+              and then (for some J in 23 .. 24 => Matches (F (J), Object_Name))
+              and then (for some J in 23 .. 24 => Matches (F (J), "ada___ada__real_time__clock_time"))
+              and then Matches (F (25), "refined_output")
+              and then Matches (F (26), "1")
+              and then Matches (F (27), Object_Name)
+              and then Matches (F (28), "calls_proof")
+              and then Matches (F (29), "0")
+              and then Matches (F (30), "calls")
+              and then Matches (F (31), "0")
+              and then Matches (F (32), "calls_conditional")
+              and then Matches (F (33), "0")
+              and then Matches (F (34), "ENTRY_CALLS")
+              and then Matches (F (35), "0")
+              and then Matches (F (36), "SUSPENDS_ON")
+              and then Matches (F (37), "0")
+              and then Matches (F (38), "UNSYNCH_ACCESSES")
+              and then Matches (F (39), "0");
+         when Remote_States =>
+            return Row.Count = 4
+              and then Matches (F (2), "EK_REMOTE_STATES")
+              and then Matches (F (3), "1")
+              and then Matches (F (4), "ada___ada__real_time__clock_time");
+         when Initialized_States =>
+            return Row.Count = 4
+              and then Matches (F (2), "EK_PREDEF_INIT_ENTITIES")
+              and then Matches (F (3), "1")
+              and then Matches (F (4), "ada___ada__real_time__clock_time");
+         when Volatiles =>
+            return Row.Count = 14
+              and then Matches (F (2), "EK_VOLATILES")
+              and then Matches (F (3), "AR")
+              and then Matches (F (4), "2")
+              and then (for some J in 5 .. 6 => Matches (F (J), Object_Name))
+              and then (for some J in 5 .. 6 => Matches (F (J), "ada___ada__real_time__clock_time"))
+              and then Matches (F (7), "AW")
+              and then Matches (F (8), "2")
+              and then (for some J in 9 .. 10 => Matches (F (J), Object_Name))
+              and then (for some J in 9 .. 10 => Matches (F (J), "ada___ada__real_time__clock_time"))
+              and then Matches (F (11), "ER")
+              and then Matches (F (12), "0")
+              and then Matches (F (13), "EW")
+              and then Matches (F (14), "0");
+         when Synchronized_Objects =>
+            return Row.Count = 6
+              and then Matches (F (2), "EK_SYNCHRONIZED")
+              and then Matches (F (3), "3")
+              and then (for some J in 4 .. 6 => Matches (F (J), Object_Name))
+              and then (for some J in 4 .. 6 => Matches (F (J), Worker_Name))
+              and then (for some J in 4 .. 6 => Matches (F (J), "ada___ada__real_time__clock_time"));
+      end case;
+   end Timing_Match;
+
+   function In_Order (Item : Periodic_Item; Seen : Periodic_Set) return Boolean is
+     (case Item is
+         when Worker_Calls => Seen (Worker_Instance),
+         when Worker_Proof => Seen (Worker_Calls),
+         when Worker_Lock => Seen (Worker_Proof),
+         when Worker_Effects => Seen (Worker_Lock),
+         when others => True)
+     with Global => null;
+
+   procedure Check_Timing
+     (State : in out Parser; Row : Line; Main : Boolean; Source, Unit_Name : String;
+      Info : Packages.Metadata; Workers : Tasks.Topology)
+     with Global => null, Pre => Bounded (Unit_Name)
+   is
+      F : Word_Array renames Row.Fields;
+   begin
+      if Row.Count >= 2 and then Matches (F (1), "GG") and then
+        (Matches (F (2), "EK_TASK_INSTANCE")
+         or else (Matches (F (2), "EK_DIRECT_CALLS") and then Row.Count /= 4)
+         or else Matches (F (2), "EK_PROOF_DEPENDENCIES")
+         or else Matches (F (2), "EK_LOCKING_CALL")
+         or else (Matches (F (2), "EK_GLOBALS") and then
+           ((Row.Count >= 6 and then Matches (F (6), "E_TASK_TYPE"))
+            or else (Row.Count >= 3 and then Matches (F (3),
+              Unit_Name & "__" & Spelling (Source, Workers.Items (1).Declaration) & "TK"))))
+         or else Matches (F (2), "EK_REMOTE_STATES")
+         or else Matches (F (2), "EK_PREDEF_INIT_ENTITIES")
+         or else Matches (F (2), "EK_VOLATILES")
+         or else Matches (F (2), "EK_SYNCHRONIZED"))
+      then
+         for Item in Periodic_Item loop
+            if Timing_Required (Item, Main)
+              and then Timing_Match (Item, Row, Main, Source, Unit_Name, Info, Workers)
+            then
+               State.Good := not State.Timing (Item) and then In_Order (Item, State.Timing);
+               State.Timing (Item) := True;
+               return;
+            end if;
+         end loop;
+         State.Good := False;
+      end if;
+   end Check_Timing;
 
    type Worker_Row is (Instance, Direct, Locking);
 
@@ -347,6 +530,13 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
             State.Good := False;
             return;
          end if;
+         --  Check_Timing has already checked the periodic worker, the
+         --  protected target and all five runtime callees on this row.
+         if Periodic (Workers) then
+            State.Good := not Main and then not State.Calls (1);
+            State.Calls (1) := True;
+            return;
+         end if;
          Kind := Direct;
       elsif Matches (F (2), "EK_TASK_INSTANCE") then
          Kind := Instance;
@@ -392,6 +582,8 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
    function Covered
      (State : Parser; Main, Has_Entry : Boolean; Info : Packages.Metadata; Workers : Tasks.Topology) return Boolean is
      (State.Part = Finished and then State.Root and then State.Singleton = (not Main)
+      and then (not Periodic (Workers) or else
+        (for all Item in Periodic_Item => State.Timing (Item) = Timing_Required (Item, Main)))
       and then (for all Item in Entry_Item => State.Seen (Item) = Required (Item, Main, Has_Entry))
       and then (for all R in Packages.Routine_Index =>
         State.Actions (R) = (not Main and then R <= Info.Protected_Routine_Count))
@@ -436,18 +628,23 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
          end if;
          if State.Good then
             if EOF or else C in ' ' | ASCII.HT | ASCII.CR | ASCII.LF then
-               if Row.In_Word and then Row.Count = 6 then Tail_Word (Row.Tail, Row.Fields (6)); end if;
+               if Row.In_Word and then Row.Count >= 6 then Tail_Word (Row.Tail, Row.Fields (Row.Count)); end if;
                Row.In_Word := False;
             else
                Append (Row, C);
             end if;
          end if;
          if State.Good and then (EOF or else C = ASCII.LF) and then Row.Count > 0 then
-            case State.Part is
-               when Need_Body .. Need_Version => Header_Row (State, Row, Main, Stem, Unit_Name);
-               when Graph => Graph_Row (State, Row, Main, Has_Entry, Source, Unit_Name, Info, Workers);
-               when Finished => State.Good := False;
-            end case;
+            if Periodic (Workers) then
+               Check_Timing (State, Row, Main, Source, Unit_Name, Info, Workers);
+            end if;
+            if State.Good then
+               case State.Part is
+                  when Need_Body .. Need_Version => Header_Row (State, Row, Main, Stem, Unit_Name);
+                  when Graph => Graph_Row (State, Row, Main, Has_Entry, Source, Unit_Name, Info, Workers);
+                  when Finished => State.Good := False;
+               end case;
+            end if;
             Row.Count := 0;
             Row.Absolute_Dependency := False;
             Row.Tail.Step := Need_Kind;
