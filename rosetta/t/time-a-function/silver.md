@@ -1,6 +1,6 @@
 # Time a function
 
-**Excluded from Silver: clock.** This task can be included in Silver. The program calls a bounded procedure directly (no access-to-subprogram value is needed), reads a CPU-time or monotonic clock before and after the call, and prints the difference. That needs a clock library operation that Silver has not admitted yet, but it breaks no fixed Oracle rule.
+**Excluded from Silver: clock.** Timing a call needs a reading before and after the call, an elapsed-time calculation and output. The task prefers process CPU time when available. The periodic worker takes one initial monotonic reading and keeps its deadline private.
 
 ## Language surface recorded by this assessment
 
@@ -11,4 +11,6 @@ Integers, loops, subprograms and string operations.
 - **clock** (not allowed): The program reads a timer before and after the call, ideally the process's CPU time (as Ada.Execution_Time provides) or a monotonic clock, and works out the elapsed time.
 - **console output** (allowed): It prints the measured time.
 
-Assessed on 2026-10-15 against page revision 415064 of the [task](https://rosettacode.org/wiki/Time_a_function) by claude-opus-5-5 at high effort; confidence high. The inclusion policy is in `rosetta/coverage.json`.
+Initially assessed on 2026-10-15 against page revision 415064 of the [task](https://rosettacode.org/wiki/Time_a_function) by claude-opus-5-5 at high effort; current confidence high. The inclusion policy is in `rosetta/coverage.json`.
+
+Revised on 2026-12-17 by Codex through targeted source review; see the [review record](../../assessment-periodic-workers-20261217.md#timed-task-assessments).
