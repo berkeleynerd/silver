@@ -4564,6 +4564,33 @@
       }
     },
     {
+      "source": "periodic_worker/main.adb",
+      "capabilities": [
+        "main_procedure",
+        "spark_mode_on",
+        "null_statement",
+        "bounded_library_packages",
+        "library_level_protected_objects",
+        "static_protected_task_loops",
+        "periodic_protected_worker",
+        "named_boolean_variable",
+        "boolean_assignment",
+        "boolean_expression",
+        "statement_sequence"
+      ],
+      "specification": "../language.md#periodic-worker-and-absolute-delay",
+      "application_package": {
+        "name": "Protected_Example",
+        "specification": "periodic_worker/protected_example.ads",
+        "body": "periodic_worker/protected_example.adb"
+      },
+      "persistent_observation": {
+        "workers": 1,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
       "source": "static_task_mailbox/main.adb",
       "capabilities": [
         "main_procedure",

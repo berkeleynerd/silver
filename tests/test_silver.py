@@ -167,6 +167,24 @@ class SilverIntegrationTests(unittest.TestCase):
         self.assertTrue(tasks["each_operation_has_worker"])
         self.assertFalse(tasks["normal_partition_termination"])
         self.assertEqual(tasks["second_operation_alternative"], "protected_entry_barriers")
+        self.assertEqual(tasks["worker_body_alternative"], "periodic_protected_worker")
+        periodic = constructs[tasks["worker_body_alternative"]]["conditions"]
+        self.assertEqual((periodic["worker_count"], periodic["procedure_count"], periodic["entry_count"]),
+                         (1, 1, 0))
+        self.assertEqual(periodic["runtime_margin_seconds"], 15811200)
+        self.assertEqual((periodic["period_ms"]["min"], periodic["period_ms"]["max"]), (1, 2147483647))
+        self.assertFalse(periodic["deadline_guarantee"])
+        self.assertFalse(periodic["fairness_guarantee"])
+        worker = catalogue[periodic["worker_body_tokens"]]
+        context = catalogue[periodic["body_context_tokens"]]
+        tokens = {"<same_task_name>": "producer", "<period_ms>": "100",
+                  "<protected_object_name>": "gate", "<operation_name>": "signal"}
+        example = (ROOT / "samples/periodic_worker/protected_example.adb").read_text().lower()
+        self.assertEqual(context, ["with", "ada", ".", "real_time", ";"])
+        self.assertTrue(example.startswith("with ada.real_time;"))
+        actual = re.findall(r"[a-z_]+|[0-9]+|:=|<=|\S",
+                            example[example.index("task body"):example.index("end protected_example;")])
+        self.assertEqual(actual, [tokens.get(token, token) for token in worker])
         entry = constructs[tasks["second_operation_alternative"]]["conditions"]
         self.assertEqual(entry["package_form"], "static_protected_task_loops")
         self.assertEqual(entry["operation_order"], ["procedure", "entry"])
