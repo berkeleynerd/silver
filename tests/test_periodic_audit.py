@@ -64,7 +64,8 @@ class PeriodicAudit(unittest.TestCase):
         self.load()
         path = self.reports / "protected_example__producerTK.gnat-json"
         original = path.read_bytes()
-        for old, new in ((b"VC_RANGE_CHECK", b"VC_OVERFLOW_CHECK"),
+        for old, new in ((b"GP_Check:0:", b"GP_Check:01:"),
+                         (b"VC_RANGE_CHECK", b"VC_OVERFLOW_CHECK"),
                          (b"protected_example.adb:12:65", b"protected_example.adb:12:64"),
                          (b"__clock___program_fun", b"__other___program_fun")):
             with self.subTest(old=old):

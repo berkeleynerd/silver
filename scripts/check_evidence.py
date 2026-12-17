@@ -1268,7 +1268,7 @@ def why_check(node, *, action_span=None, time_lines=None):
         return None
     checks = [tag for tag in labels if isinstance(tag, str) and tag.startswith("GP_Check:")]
     require(len(checks) == 1, "static tasks: ambiguous Why check label")
-    match = re.fullmatch(r"GP_Check:([0-9]+):(VC_[A-Z_]+):([^:]+):([1-9][0-9]*):([1-9][0-9]*)",
+    match = re.fullmatch(r"GP_Check:(0|[1-9][0-9]*):(VC_[A-Z_]+):([^:]+):([1-9][0-9]*):([1-9][0-9]*)",
                          checks[0])
     require(match is not None, "static tasks: malformed Why check label")
     check_id, rule, file, line, column = match.groups()
