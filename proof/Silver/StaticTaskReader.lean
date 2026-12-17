@@ -7,6 +7,17 @@ public import Silver.ApplicationPackageNames
 namespace Silver.Packages.ProtectedObjects.StaticTasks.Reader
 open PackageBindings ApplicationPackageNames
 
+/-- Periodic_Sites retains the source positions used by the producer,
+including the dots of the selected constructors. Zero is the ordinary loop. -/
+structure Timing where
+  periodMS : Nat := 0
+  milliseconds : Nat := 0
+  marginMinus : Nat := 0
+  seconds : Nat := 0
+  periodMinus : Nat := 0
+  addition : Nat := 0
+  deriving DecidableEq, Repr
+
 /-- Offsets in the original package prefixes. The declaration identifies
 the producer entity. The operation occurrence belongs to its task body. -/
 structure Worker where
@@ -16,6 +27,7 @@ structure Worker where
   objectName : NameSpan
   operationName : NameSpan
   target : Nat
+  timing : Timing := {}
   deriving DecidableEq, Repr
 
 def next (text : Source) (pos : Nat) : Nat :=
@@ -110,7 +122,7 @@ def checkBody (text : Source) (info : Metadata) (decl name receiver operation cl
       let target := resolve text operation info
       if target = 0 then none else
       if sameName (metadataText text) closing decl then
-        some (⟨decl, name, closing, receiver, operation, target⟩, after)
+        some (⟨decl, name, closing, receiver, operation, target, {}⟩, after)
       else none
     else none
   else none
