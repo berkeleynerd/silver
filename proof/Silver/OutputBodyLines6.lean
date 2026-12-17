@@ -3633,12 +3633,6 @@ def outputBodyTokens_line_a62b7dfe00d491726b462c356133a0c9d33e6d9eaa4e25f9b108e3
   correct := by decide +kernel
   noNewline := by decide +kernel
 
-def outputBodyTokens_line_a63e0dfbbf0c53610362c92ed2468d3331bb4b5684b4145ff90d813deee5a31b : LineCertificate where
-  text := "           Package_Word (Impl, Package_Word (Impl, Clauses.After, \"package\"), \"body\"));"
-  tokens := ["package_word", "(", "impl", ",", "package_word", "(", "impl", ",", "clauses", ".", "after", ",", "\"package\"", ")", ",", "\"body\"", ")", ")", ";"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
 def outputBodyTokens_line_a64d6cdfc6f0b3bd504412576e3af2e3e4efa15a8d8f6812caa98a4a43d148b5 : LineCertificate where
   text := "               exit when not With_Clause and then not Use_Clause;"
   tokens := ["exit", "when", "not", "with_clause", "and", "then", "not", "use_clause", ";"]

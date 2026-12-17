@@ -207,7 +207,7 @@ package body Silver_Static_Tasks with SPARK_Mode => On is
       P := Pair (Text, Word (Text, Mark (Text, Real_Time (Text, P), '.'), "time_span"), ':');
       Result.Timing.Milliseconds := Next (Text, Real_Time (Text, P));
       P := Word (Text, Mark (Text, Result.Timing.Milliseconds, '.'), "milliseconds");
-      Number := Decimal (Text, Mark (Text, P, '('));
+      Number := Decimal (Text, Mark (Text, P, Character'Val (40)));
       Result.Timing.Period_MS := Natural (Number.Value);
       P := Mark (Text, Mark (Text, Number.After, ')'), ';');
       P := Real_Time (Text, Mark (Text, Word (Text, P, "next"), ':'));
@@ -219,7 +219,7 @@ package body Silver_Static_Tasks with SPARK_Mode => On is
       Result.Timing.Margin_Minus := Next (Text, P);
       Result.Timing.Seconds := Next (Text, Real_Time (Text, Mark (Text, Result.Timing.Margin_Minus, '-')));
       P := Word (Text, Mark (Text, Result.Timing.Seconds, '.'), "seconds");
-      Number := Decimal (Text, Mark (Text, P, '('));
+      Number := Decimal (Text, Mark (Text, P, Character'Val (40)));
       if Number.Value /= 15_811_200 then return (others => <>); end if;
       Result.Timing.Period_Minus := Next (Text, Mark (Text, Number.After, ')'));
       P := Word (Text, Mark (Text, Result.Timing.Period_Minus, '-'), "period");

@@ -2073,6 +2073,12 @@ def outputBodyTokens_line_5a604e57d56c5aab1ec65c1dbfbda5959bb2446d7d1ddc096c703a
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_5a618093771fa0dda0de6df7d57702ee2e7e773808e88756b9b0ca57dbf15801 : LineCertificate where
+  text := "         Info.IO_Loaded := False;"
+  tokens := ["info", ".", "io_loaded", ":=", "false", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_5a68169da1843ed7195b99f033a357c81ac293bb924bb068e0452ef2df489cc2 : LineCertificate where
   text := "         (State.Array_Names.Names with delta Count => State.Array_Names.Names.Count + 1,"
   tokens := ["(", "state", ".", "array_names", ".", "names", "with", "delta", "count", "=>", "state", ".", "array_names", ".", "names", ".", "count", "+", "1", ","]
@@ -2436,6 +2442,12 @@ def outputBodyTokens_line_6a290d3e866ce29ce11b40af2457c5b83ccdb1d655b3c48b0c8b5e
 def outputBodyTokens_line_6a4a4b83ff9330bc0efc3f99fb7e18e5eaeec29217b4ef275d9cd5fc9ccce2dd : LineCertificate where
   text := "      return Flag /= 0 and then Context.Boolean_Names.Items (Flag).First = Name.First"
   tokens := ["return", "flag", "/=", "0", "and", "then", "context", ".", "boolean_names", ".", "items", "(", "flag", ")", ".", "first", "=", "name", ".", "first"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_6a4ecaccb04c223bcf3b296db405da0703375bc086d786a8f8d2b400b3a91e47 : LineCertificate where
+  text := "         Header : constant Cursor := Silver_Static_Tasks.Task_Context (Impl, Start);"
+  tokens := ["header", ":", "constant", "cursor", ":=", "silver_static_tasks", ".", "task_context", "(", "impl", ",", "start", ")", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

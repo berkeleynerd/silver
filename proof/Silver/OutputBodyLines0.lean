@@ -1359,12 +1359,6 @@ def outputBodyTokens_line_38917f9957551df71f6d1b5e83e92ff46fa203466e1ef81ebccce3
   correct := by decide +kernel
   noNewline := by decide +kernel
 
-def outputBodyTokens_line_38936f1d1c3186c6ca46f48a07402a1c343730119e8177940f738de6852ddf62 : LineCertificate where
-  text := "         Clauses : constant Names.Context_Result := Names.Read_Context (Impl, Start);"
-  tokens := ["clauses", ":", "constant", "names", ".", "context_result", ":=", "names", ".", "read_context", "(", "impl", ",", "start", ")", ";"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
 def outputBodyTokens_line_38aa5ba47c56bdff7cfd8c56eedef5da3e4d68099aeedff239d0c54e9cb46b32 : LineCertificate where
   text := "   use type Functions.Scalar_Kind;"
   tokens := ["use", "type", "functions", ".", "scalar_kind", ";"]
