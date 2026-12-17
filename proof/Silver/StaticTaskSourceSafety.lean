@@ -1,6 +1,7 @@
 module
 
 public import Silver.StaticTaskQueueSchedules
+public import Silver.StaticTaskBoundContext
 public import Silver.ProtectedCurrentActions
 public import Silver.ProtectedLockGraph
 public import Silver.PackageBindingsCompletionFacts
@@ -36,8 +37,8 @@ structure OriginalPrefix (ctx : CurrentTools.Context) (sources : Bundle) where
   present : spec.exports.position ≠ 0
   noExports : spec.info.exports = []
   bodyState : ApplicationPackageFrames.stateValid (sources.prefix .packageBody) spec.exports = true
-  started : startUnit (PackageReaders.unitCalls (.packed sources .packageBody) (bodyLength valid.1)
-    ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary)
+  started : startUnit (BodyContext.calls (PackageReaders.unitCalls (.packed sources .packageBody) (bodyLength valid.1)
+    ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary))
     (sources.prefix .packageBody) spec.exports spec.info = .continued outer
   read : BodyFrame.readBody (Completion.step (MainPhysical.expression (.packed sources .packageBody))
     (PackageReaders.completionCalls (.packed sources .packageBody) (bodyLength valid.1)
@@ -136,7 +137,7 @@ private theorem outer_domain (r : OriginalPrefix ctx sources) :
     (specification_prefix_valid sources r.valid .packageSpecification)
     r.first.exports r.first_typed.2 r.first.info r.first_typed.1
   rw [r.declared] at spec
-  exact unitReaders_entry_domain ctx.booleans.condition
+  exact BodyContext.domain ctx.booleans.condition
     (PackageReaders.completion (.packed sources .packageBody) (bodyLength r.valid.1)
       ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary)
     (specification_prefix_valid sources r.valid .packageBody) r.spec.exports
@@ -159,7 +160,7 @@ private theorem positions (r : OriginalPrefix ctx sources) :
   have units : r.spec.info.units = sources.units := by
     rw [← r.declared]
     exact (Specification.read_post ..).1.trans r.first_fields.1
-  have cursor := unit_start_positions (reader := ctx.booleans.condition)
+  have cursor := BodyContext.positions (reader := ctx.booleans.condition)
     (completion := PackageReaders.completion (.packed sources .packageBody) (bodyLength r.valid.1)
       ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary) r.started
   rw [units] at cursor

@@ -93,6 +93,7 @@ def OriginalPrefix.names (r : OriginalPrefix ctx sources) :=
 
 def OriginalPrefix.workers (r : OriginalPrefix ctx sources) :=
   Reader.completions (sources.prefix .packageBody) r.completed.globals.position r.completed.info r.names
+    (Reader.selected sources)
 
 def OriginalPrefix.mainName (r : OriginalPrefix ctx sources) :=
   taskMain (sources.pool.take sources.used) (sources.units .mainBody).first
@@ -139,7 +140,6 @@ def inspect (ctx : CurrentTools.Context) (sources : Bundle) (bounded : sources.R
     let _ ← chargeUnits (ctx.callbacks sources bounded) sources originalKinds maxConcatenations
     let specText := sources.prefix .packageSpecification
     let impl := sources.prefix .packageBody
-    let start := (sources.units .packageBody).first
     let reader := ctx.booleans.condition
     match entered : specificationStart (modelSpecificationCalls reader) specText
         {units := sources.units} with
@@ -151,9 +151,8 @@ def inspect (ctx : CurrentTools.Context) (sources : Bundle) (bounded : sources.R
       let ds := Reader.declarations specText spec.exports.position spec.info
       if declared : ds = [] then none else
       if bodyState : ApplicationPackageFrames.stateValid impl spec.exports then
-        if (Names.readContext impl start).after != start then none else
-        let calls := PackageReaders.unitCalls (.packed sources .packageBody) (bodyLength bounded)
-          reader ctx.imports.cells ctx.imports.ordinary
+        let calls := BodyContext.calls (PackageReaders.unitCalls (.packed sources .packageBody) (bodyLength bounded)
+          reader ctx.imports.cells ctx.imports.ordinary)
         match started : startUnit calls impl spec.exports spec.info with
         | .returned _ => none
         | .continued outer =>
