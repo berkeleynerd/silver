@@ -11,10 +11,18 @@ package Silver_Static_Tasks with SPARK_Mode => On is
 
    subtype Worker_Count is Natural range 0 .. 2;
    subtype Worker_Index is Worker_Count range 1 .. 2;
+   --  Zero denotes the ordinary loop. For a periodic worker the five
+   --  proof sites are original offsets of the two selector dots, the two
+   --  subtractions in the guard and the addition in the update.
+   type Periodic_Sites is record
+      Period_MS : Natural := 0;
+      Milliseconds, Margin_Minus, Seconds, Period_Minus, Addition : Literal_Position := 0;
+   end record;
    type Worker is record
       Declaration, Completion, Closing : Packages.Name_Span := Packages.No_Name;
       Object_Name, Operation_Name : Packages.Name_Span := Packages.No_Name;
       Target : Packages.Routine_Count_Type := 0;
+      Timing : Periodic_Sites;
    end record;
    type Worker_Array is array (Worker_Index) of Worker;
    type Topology is record
@@ -22,6 +30,14 @@ package Silver_Static_Tasks with SPARK_Mode => On is
       Items : Worker_Array := (others => (others => <>));
    end record;
    Empty : constant Topology := (others => <>);
+
+   --  The only optional context is the complete Ada.Real_Time clause.
+   --  At the returned cursor Inspect_Tasks requires package body.
+   function Task_Context (Text : String; Start : Cursor) return Cursor
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length
+         and then Start <= Text'Last + 1,
+       Post => Task_Context'Result in Start .. Text'Last + 1;
 
    --  Each reader consumes the enclosing package footer and all remaining
    --  trivia. An invalid or partial list never supplies any workers.
@@ -36,7 +52,7 @@ package Silver_Static_Tasks with SPARK_Mode => On is
 
    function Completions
      (Text : String; Start : Literal_Position; Info : Packages.Metadata;
-      Declared : Topology) return Topology
+      Declared : Topology; Periodic : Boolean := False) return Topology
      with Global => null,
        Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length,
        Post => (if Completions'Result.Count = 0 then Completions'Result = Empty

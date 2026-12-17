@@ -1,3 +1,5 @@
+with Silver_Scalar_Literals;
+
 package body Silver_Static_Tasks with SPARK_Mode => On is
    use type Packages.Name_Span;
    use type Packages.Routine_Kind;
@@ -123,17 +125,129 @@ package body Silver_Static_Tasks with SPARK_Mode => On is
       return 0;
    end Resolve;
 
+   function Real_Time (Text : String; Position : Literal_Position) return Literal_Position
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length
+   is
+   begin
+      return Word (Text, Mark (Text, Word (Text, Position, "ada"), '.'), "real_time");
+   end Real_Time;
+
+   function Task_Context (Text : String; Start : Cursor) return Cursor is
+      After : constant Literal_Position := Mark (Text, Real_Time (Text, Word (Text, Start, "with")), ';');
+   begin
+      return (if After in Start + 1 .. Text'Last + 1 then After else Start);
+   end Task_Context;
+
+   --  Both compound delimiters must be contiguous, even though trivia can
+   --  separate any two complete tokens.
+   function Pair (Text : String; Position : Literal_Position; Lead : Character)
+      return Literal_Position
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length
+   is
+      P : constant Literal_Position := Next (Text, Position);
+   begin
+      return (if P in 1 .. Text'Last - 1 and then Text (P) = Lead and then Text (P + 1) = '='
+              then P + 2 else 0);
+   end Pair;
+
+   function Unhidden (Text : String; Name : Span) return Boolean is
+     (Packages.Valid_Name (Text, Name)
+      and then not Name_Is (Text, Name.First, Name.After, "ada")
+      and then not Name_Is (Text, Name.First, Name.After, "period")
+      and then not Name_Is (Text, Name.First, Name.After, "next"))
+     with Global => null;
+
+   --  Both unit constructors take an Integer literal. Restrict the spelling
+   --  to a positive decimal numeral while retaining the whole positive range.
+   function Decimal (Text : String; Position : Literal_Position)
+      return Silver_Scalar_Literals.Literal_Result
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length,
+       Post => Decimal'Result.Value in 0 .. 2_147_483_647
+   is
+      First : constant Literal_Position := Next (Text, Position);
+      Number : Silver_Scalar_Literals.Literal_Result;
+   begin
+      if First not in Text'Range or else Text (First) not in '1' .. '9' then
+         return Silver_Scalar_Literals.Invalid;
+      end if;
+      Number := Silver_Scalar_Literals.Read_Integer (Text, First);
+      if Number.After = 0 or else Number.After > First + 10
+        or else Number.Value not in 1 .. 2_147_483_647
+        or else (for some I in First .. Number.After - 1 => Text (I) not in '0' .. '9')
+      then return Silver_Scalar_Literals.Invalid; end if;
+      return Number;
+   end Decimal;
+
+   type Worker_Prefix is record
+      After : Literal_Position := 0;
+      Timing : Periodic_Sites;
+   end record;
+
+   --  The next token after this prefix is the sole protected receiver.
+   --  The guard reserves the runtime margin before testing the increment.
+   function Read_Prefix (Text : String; Position : Literal_Position; Periodic : Boolean)
+      return Worker_Prefix
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length
+   is
+      Result : Worker_Prefix;
+      P : Literal_Position := Word (Text, Position, "is");
+      Number : Silver_Scalar_Literals.Literal_Result;
+   begin
+      if not Periodic then
+         Result.After := Word (Text, Word (Text, P, "begin"), "loop");
+         return Result;
+      end if;
+      P := Real_Time (Text, Word (Text, Word (Text, P, "use"), "type"));
+      P := Mark (Text, Word (Text, Mark (Text, P, '.'), "time"), ';');
+      P := Word (Text, Mark (Text, Word (Text, P, "period"), ':'), "constant");
+      P := Pair (Text, Word (Text, Mark (Text, Real_Time (Text, P), '.'), "time_span"), ':');
+      Result.Timing.Milliseconds := Next (Text, Real_Time (Text, P));
+      P := Word (Text, Mark (Text, Result.Timing.Milliseconds, '.'), "milliseconds");
+      Number := Decimal (Text, Mark (Text, P, '('));
+      Result.Timing.Period_MS := Natural (Number.Value);
+      P := Mark (Text, Mark (Text, Number.After, ')'), ';');
+      P := Real_Time (Text, Mark (Text, Word (Text, P, "next"), ':'));
+      P := Pair (Text, Word (Text, Mark (Text, P, '.'), "time"), ':');
+      P := Mark (Text, Word (Text, Mark (Text, Real_Time (Text, P), '.'), "clock"), ';');
+      P := Word (Text, Word (Text, P, "begin"), "loop");
+      P := Pair (Text, Word (Text, Word (Text, P, "if"), "next"), '<');
+      P := Word (Text, Mark (Text, Real_Time (Text, P), '.'), "time_last");
+      Result.Timing.Margin_Minus := Next (Text, P);
+      Result.Timing.Seconds := Next (Text, Real_Time (Text, Mark (Text, Result.Timing.Margin_Minus, '-')));
+      P := Word (Text, Mark (Text, Result.Timing.Seconds, '.'), "seconds");
+      Number := Decimal (Text, Mark (Text, P, '('));
+      if Number.Value /= 15_811_200 then return (others => <>); end if;
+      Result.Timing.Period_Minus := Next (Text, Mark (Text, Number.After, ')'));
+      P := Word (Text, Mark (Text, Result.Timing.Period_Minus, '-'), "period");
+      P := Pair (Text, Word (Text, Word (Text, P, "then"), "next"), ':');
+      Result.Timing.Addition := Next (Text, Word (Text, P, "next"));
+      P := Mark (Text, Word (Text, Mark (Text, Result.Timing.Addition, '+'), "period"), ';');
+      P := Word (Text, Word (Text, P, "delay"), "until");
+      Result.After := Mark (Text, Word (Text, P, "next"), ';');
+      return Result;
+   end Read_Prefix;
+
    function Completions
      (Text : String; Start : Literal_Position; Info : Packages.Metadata;
-      Declared : Topology) return Topology
+      Declared : Topology; Periodic : Boolean := False) return Topology
    is
       Result : Topology;
       P : Literal_Position := Start;
       Item : Worker;
+      Head : Worker_Prefix;
    begin
       if Declared.Count = 0 or else Info.Completed /= Info.Protected_Routine_Count
         or else Info.Routine_Count /= Info.Protected_Routine_Count
         or else Info.State_Count /= Info.Protected_State_Count
+        or else (Periodic and then
+          (Declared.Count /= 1 or else Info.Protected_Routine_Count /= 1
+           or else not Unhidden (Text, (Info.Name_First, Info.Name_After))
+           or else not Unhidden (Text, Info.Protected_Object)
+           or else not Unhidden (Text, Declared.Items (1).Declaration)))
       then return Empty; end if;
       for I in 1 .. Declared.Count loop
          pragma Loop_Invariant (for all J in 1 .. I - 1 =>
@@ -142,13 +256,17 @@ package body Silver_Static_Tasks with SPARK_Mode => On is
          P := Word (Text, Word (Text, P, "task"), "body");
          Item.Completion := Identifier (Text, P);
          if not Packages.Same_Name (Text, Item.Completion, Item.Declaration) then return Empty; end if;
-         P := Word (Text, Word (Text, Word (Text, Item.Completion.After, "is"), "begin"), "loop");
-         Item.Object_Name := Identifier (Text, P);
+         Head := Read_Prefix (Text, Item.Completion.After, Periodic);
+         Item.Timing := Head.Timing;
+         Item.Object_Name := Identifier (Text, Head.After);
          if not Packages.Same_Name (Text, Item.Object_Name, Info.Protected_Object) then return Empty; end if;
          Item.Operation_Name := Identifier (Text, Mark (Text, Item.Object_Name.After, '.'));
          Item.Target := Resolve (Text, Item.Operation_Name, Info);
          if Item.Target = 0 then return Empty; end if;
          P := Word (Text, Mark (Text, Item.Operation_Name.After, ';'), "end");
+         if Periodic then
+            P := Word (Text, Mark (Text, Word (Text, P, "if"), ';'), "end");
+         end if;
          P := Mark (Text, Word (Text, P, "loop"), ';');
          Item.Closing := Identifier (Text, Word (Text, P, "end"));
          if not Packages.Same_Name (Text, Item.Closing, Item.Declaration) then return Empty; end if;
