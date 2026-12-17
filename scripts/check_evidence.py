@@ -1219,15 +1219,18 @@ def static_task_ali(report_dir: Path, inventory: dict) -> str:
                 "static tasks: missing or malformed original specification dependency")
         spec_checksums.add(specs[0][3])
         if periodic:
+            (worker, action), = targets.items()
             if unit == package:
-                (worker, action), = targets.items()
                 periodic_ali(proof_rows, inventory, worker, action)
-                proof_rows = [row for row in proof_rows if row[2:3] != (worker,)]
+                # Only the periodic direct-call row replaces an ordinary
+                # graph obligation. A worker cannot own an object or queue.
+                proof_rows = [row for row in proof_rows if row[1:3] != ("EK_DIRECT_CALLS", worker)]
             else:
                 require([row for row in proof_rows if row[1] in {
                     "EK_TASK_INSTANCE", "EK_LOCKING_CALL", "EK_PROOF_DEPENDENCIES",
                     "EK_REMOTE_STATES", "EK_PREDEF_INIT_ENTITIES", "EK_VOLATILES", "EK_SYNCHRONIZED"
-                } or (row[1] == "EK_GLOBALS" and row[5:6] == ("E_TASK_TYPE",))]
+                } or (row[1] == "EK_GLOBALS"
+                      and (row[2:3] == (worker,) or row[5:6] == ("E_TASK_TYPE",)))]
                         == [("GG", "EK_PROOF_DEPENDENCIES", "main", "0")],
                         "static tasks: inconsistent periodic Main ALI")
         actual = Counter(row[1:] for row in proof_rows if row[1] in kinds)
