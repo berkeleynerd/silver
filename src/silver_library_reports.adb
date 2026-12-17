@@ -81,6 +81,12 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    Atom_Silver_Arguments_Input_Is_Valid : constant String := "Silver_Arguments.Input_Is_Valid";
    Atom_Silver_Arguments_Is_Message : constant String := "Silver_Arguments.Is_Message";
    Atom_Silver_Arguments_Reject : constant String := "Silver_Arguments.Reject";
+   Atom_Time_Add : constant String := "Ada.Real_Time.\""+\""";
+   Atom_Time_Subtract : constant String := "Ada.Real_Time.\""-\""";
+   Atom_Time_Clock : constant String := "Ada.Real_Time.Clock";
+   Atom_Time_Milliseconds : constant String := "Ada.Real_Time.Milliseconds";
+   Atom_Time_Seconds : constant String := "Ada.Real_Time.Seconds";
+   Atom_Time_Range : constant String := "range check proved";
    Atom_Silver_IO : constant String := "Silver_IO";
    Atom_Silver_IO_Put_Line : constant String := "Silver_IO.Put_Line";
    Atom_Silver_IO_Put : constant String := "Silver_IO.Put";
@@ -1038,7 +1044,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
 
    --  Every local function has its own identity; coverage and uniqueness
    --  retain the distinction between used and unused declarations.
-   subtype Entity_Kind is Natural range 0 .. 20 + Function_Bindings.Max_Functions +
+   subtype Entity_Kind is Natural range 0 .. 25 + Function_Bindings.Max_Functions +
      Procedure_Bindings.Max_Procedures + Packages.Max_Routines;
    Unknown : constant Entity_Kind := 0;
    IO_Package : constant Entity_Kind := 1;
@@ -1058,8 +1064,19 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    Argument : constant Entity_Kind := 15;
    Runtime_Exit_Status : constant Entity_Kind := 16;
    Main_Entity : constant Entity_Kind := 17;
-   Protected_Entity : constant Entity_Kind := Entity_Kind'Last - 2;
-   subtype Worker_Entity is Entity_Kind range Protected_Entity + 1 .. Entity_Kind'Last;
+   Protected_Entity : constant Entity_Kind := Entity_Kind'Last - 7;
+   subtype Worker_Entity is Entity_Kind range Protected_Entity + 1 .. Protected_Entity + 2;
+   --  These are dependency identities, never application claim owners.
+   subtype Time_Entity is Entity_Kind range Worker_Entity'Last + 1 .. Entity_Kind'Last;
+   Time_Add : constant Time_Entity := Time_Entity'First + 0;
+   Time_Subtract : constant Time_Entity := Time_Entity'First + 1;
+   Time_Clock : constant Time_Entity := Time_Entity'First + 2;
+   Time_Milliseconds : constant Time_Entity := Time_Entity'First + 3;
+   Time_Seconds : constant Time_Entity := Time_Entity'First + 4;
+
+   function Periodic (Context : Application_Context) return Boolean is
+     (Application_Metadata.Owns_Package (Context) and then Context.Workers.Count = 1
+      and then Context.Workers.Items (1).Timing.Period_MS /= 0);
 
    --  Keep the function IDs stable and put procedures in a disjoint block.
    Procedure_Entity_Base : constant Entity_Kind := Main_Entity + Function_Bindings.Max_Functions;
@@ -1205,7 +1222,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
              when Application_Claim => Task_Owner (Name) /= Task_Reports.Other,
              when Application_Assumption | Application_Effects_Assumption =>
                (Scope.Origin /= Application_Effects_Assumption or else Is_Effects)
-               and then Task_Reports.Direct_Target (Task_Owner (Scope.Owner), Task_Owner (Name), Context),
+               and then (Task_Reports.Direct_Target (Task_Owner (Scope.Owner), Task_Owner (Name), Context)
+                         or else (Periodic (Context) and then Scope.Owner = Protected_Entity + 1
+                                  and then Name in Time_Entity)),
              when Library_Reference => False)
       else Name /= Unknown
       and then (Scope.Origin /= Application_Claim or else Name = Protected_Entity
@@ -1235,7 +1254,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         when Runtime_Package | Argument_Count | Argument | Runtime_Exit_Status => Atom_silver_runtime_ads,
         when Main_Entity .. Imported_Entity_Base =>
           Application_Metadata.Declaration_File (Source, Context),
-        when Imported_Entity_Base + 1 .. Entity_Kind'Last =>
+        when Time_Entity => "a-reatim.ads",
+        when Imported_Entity_Base + 1 .. Worker_Entity'Last =>
           Application_Metadata.Package_File (Source, Context),
         when Unknown => Atom_Empty);
 
@@ -1305,8 +1325,18 @@ package body Silver_Library_Reports with SPARK_Mode => On is
               Unit : constant Application_Metadata.Units.Unit_Kind :=
                 (if Application_Metadata.Owns_Package (Context) or else Is_Imported_Routine (Name, Context)
                  then Application_Metadata.Units.Package_Specification else Application_Metadata.Units.Main_Body);
-      begin Expected = 0 or else Application_Metadata.Position_At
-        (Source, Context.Source_Units (Unit), Line, Column) = Expected);
+      begin
+         (if Name in Time_Entity then
+            Periodic (Context) and then Column = 13 and then Line =
+              (case Name is
+                 when Time_Add => 73,
+                 when Time_Subtract => 77,
+                 when Time_Clock => 69,
+                 when Time_Milliseconds => 127,
+                 when Time_Seconds => 130,
+                 when others => 0)
+          else Expected = 0 or else Application_Metadata.Position_At
+            (Source, Context.Source_Units (Unit), Line, Column) = Expected));
 
    function Location_Policy (Text : String; Entity : Span; Name : Entity_Kind; Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean
      with Ghost => Static, Global => null,
@@ -1580,6 +1610,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
           elsif Application_Metadata.Owns_Package (Context) and then Context.Workers.Count = 2
             and then Case_String_Equal (Text, Name, Task_Reports.Worker_Name (Source, Context, 2))
           then Protected_Entity + 2
+          elsif String_Equal (Text, Name, Atom_Time_Add) then Time_Add
+          elsif String_Equal (Text, Name, Atom_Time_Subtract) then Time_Subtract
+          elsif String_Equal (Text, Name, Atom_Time_Clock) then Time_Clock
+          elsif String_Equal (Text, Name, Atom_Time_Milliseconds) then Time_Milliseconds
+          elsif String_Equal (Text, Name, Atom_Time_Seconds) then Time_Seconds
           elsif String_Equal (Text, Name, Atom_Silver_IO) then IO_Package
           elsif String_Equal (Text, Name, Atom_Silver_IO_Put_Line) then Put_Line
           elsif String_Equal (Text, Name, Atom_Silver_IO_Put) then Put
@@ -1620,6 +1655,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       elsif Application_Metadata.Owns_Package (Context) and then Context.Workers.Count = 2
         and then Case_String_Equal (Text, Name, Task_Reports.Worker_Name (Source, Context, 2))
       then Result := Protected_Entity + 2;
+      elsif String_Equal (Text, Name, Atom_Time_Add) then Result := Time_Add;
+      elsif String_Equal (Text, Name, Atom_Time_Subtract) then Result := Time_Subtract;
+      elsif String_Equal (Text, Name, Atom_Time_Clock) then Result := Time_Clock;
+      elsif String_Equal (Text, Name, Atom_Time_Milliseconds) then Result := Time_Milliseconds;
+      elsif String_Equal (Text, Name, Atom_Time_Seconds) then Result := Time_Seconds;
       elsif String_Equal (Text, Name, Atom_Silver_IO) then Result := IO_Package;
       elsif String_Equal (Text, Name, Atom_Silver_IO_Put_Line) then Result := Put_Line;
       elsif String_Equal (Text, Name, Atom_Silver_IO_Put) then Result := Put;
@@ -2040,7 +2080,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
             (Source, Functions.Parameters (I).First, Functions.Parameters (I).After, False)))));
 
    subtype List_Kind is Natural range
-     0 .. 17 + Function_Bindings.Max_Functions + Procedure_Bindings.Max_Formals;
+     0 .. 20 + Function_Bindings.Max_Functions + Procedure_Bindings.Max_Formals;
    Checks : constant List_Kind := 0;
    Main_Checks : constant List_Kind := 1;
    Binding_Diagnostics : constant List_Kind := 2;
@@ -2054,23 +2094,45 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    Argument_Postconditions : constant List_Kind := 10;
    subtype Termination_Witness is List_Kind range 11 .. 10 + Function_Bindings.Max_Functions;
    Initialization_Witness_Base : constant List_Kind := Termination_Witness'Last;
-   Ceiling_Witness : constant List_Kind := List_Kind'Last - 6;
+   Ceiling_Witness : constant List_Kind := List_Kind'Last - 9;
    subtype Initialization_Witness is List_Kind range Initialization_Witness_Base + 1 .. Ceiling_Witness - 1;
-   subtype Worker_Witness is List_Kind range Ceiling_Witness + 1 .. Ceiling_Witness + 4;
+   subtype Worker_Witness is List_Kind range Ceiling_Witness + 1 .. Ceiling_Witness + 7;
    subtype Exact_Witness is List_Kind range Termination_Witness'First .. Worker_Witness'Last;
    First_Action_Clean : constant List_Kind := List_Kind'Last - 1;
    Second_Action_Clean : constant List_Kind := List_Kind'Last;
 
-   function Worker_Witness_Count (Context : Application_Context) return Natural is
-     (if Application_Metadata.Owns_Package (Context) then 2 * Context.Workers.Count else 0)
-     with Post => Worker_Witness_Count'Result <= 4;
+   --  Periodic workers have two declaration checks and five distinct
+   --  body sites. Use the original selector dots and arithmetic operators.
+   function Time_Slot
+     (Source : String; Context : Application_Context; Line, Column : Coordinate) return Natural is
+     (declare
+        T : constant Task_Reports.Tasks.Periodic_Sites := Context.Workers.Items (1).Timing;
+        Site : constant Natural := Application_Metadata.Position_At
+          (Source, Context.Source_Units (Application_Metadata.Units.Package_Body), Line, Column);
+      begin
+        (if Site = 0 then 0
+         elsif Site = T.Milliseconds then 3
+         elsif Site = T.Margin_Minus then 4
+         elsif Site = T.Seconds then 5
+         elsif Site = T.Period_Minus then 6
+         elsif Site = T.Addition then 7
+         else 0));
 
-   --  Odd ordinals require a ceiling proof, even ordinals a nontermination
-   --  proof for the same task. Main_Checks validates each complete record.
+   function Worker_Witness_Count (Context : Application_Context) return Natural is
+     (if Periodic (Context) then 7
+      elsif Application_Metadata.Owns_Package (Context) then 2 * Context.Workers.Count else 0)
+     with Post => Worker_Witness_Count'Result <= 7;
+
+   --  Main_Checks validates both coordinates, owner, rule and status.
+   --  The list scan separately requires exactly one witness per slot.
    function Worker_Proof
-     (Kind : Worker_Witness; Name : Entity_Kind; Ceiling, Nontermination : Boolean) return Boolean is
-     (Name = Protected_Entity + (Kind - Ceiling_Witness + 1) / 2
-      and then (if (Kind - Ceiling_Witness) mod 2 = 1 then Ceiling else Nontermination));
+     (Kind : Worker_Witness; Name : Entity_Kind; Ceiling, Nontermination : Boolean;
+      Line, Column : Coordinate; Source : String; Context : Application_Context) return Boolean is
+     (if Periodic (Context) and then Kind > Ceiling_Witness + 2 then
+        Name = Protected_Entity + 1 and then not Ceiling and then not Nontermination
+        and then Time_Slot (Source, Context, Line, Column) = Kind - Ceiling_Witness
+      else Kind <= Ceiling_Witness + 4 and then Name = Protected_Entity + (Kind - Ceiling_Witness + 1) / 2
+        and then (if (Kind - Ceiling_Witness) mod 2 = 1 then Ceiling else Nontermination));
 
    subtype Main_Diagnostics is List_Kind range Binding_Diagnostics .. Selected_Diagnostics;
 
@@ -2286,7 +2348,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
 
    function Application_Check_Site
      (Rule : Application_Check_Kind; Owner : Entity_Kind; At_Body, At_Spec, Exact_Ceiling,
-      Exact_Nontermination, Status_Unknown, Check_At_Body, Check_At_Spec : Boolean;
+      Exact_Nontermination, Exact_Range, Status_Unknown, Check_At_Body, Check_At_Spec : Boolean;
       Line, Column, Check_Line, Check_Column : Coordinate; Source : String; Functions : Function_Metadata;
       Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
      (if Rule = Unknown_Check then False
@@ -2296,9 +2358,12 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       then False
       elsif Owner in Worker_Entity then
         Application_Metadata.Owns_Package (Context) and then Owner <= Protected_Entity + Context.Workers.Count
-        and then At_Spec and then Declaration_Site (Owner, Line, Column, Source, Functions, Procedures, Context)
-        and then ((Rule = Ceiling_Check and then Exact_Ceiling)
-                  or else (Rule = Task_Termination_Check and then Exact_Nontermination))
+        and then (if Rule = Range_Check then
+                    Periodic (Context) and then At_Body and then Exact_Range
+                    and then Time_Slot (Source, Context, Line, Column) /= 0
+                  else At_Spec and then Declaration_Site (Owner, Line, Column, Source, Functions, Procedures, Context)
+                    and then ((Rule = Ceiling_Check and then Exact_Ceiling)
+                              or else (Rule = Task_Termination_Check and then Exact_Nontermination)))
       elsif Rule = Task_Termination_Check then False
       elsif Rule = Ceiling_Check then
         Context.Enabled and then Context.Scope = Application_Metadata.Main_Report
@@ -2362,7 +2427,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
           (Kind, Entity_Name_Spec (Text, Referenced_Entity_Spec
              (Text, Entities, Field_Spec (Text, Item, JSON_entity)), Source, Functions, Procedures, Context),
            String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_VC_Ceiling),
-           String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_VC_Task_Termination))
+           String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_VC_Task_Termination),
+           Coordinate_Value (Text, Field_Spec (Text, Item, JSON_line)),
+           Coordinate_Value (Text, Field_Spec (Text, Item, JSON_col)), Source, Context)
       elsif Kind = Ceiling_Witness then
         String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_VC_Ceiling)
       elsif Kind in Termination_Witness then
@@ -2466,6 +2533,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
                 Case_String_Equal (Text, Field_Spec (Text, Field_Spec (Text, Item, JSON_message), JSON_text),
                   Ceiling_Message (Source, Context), Exact_Prefix => Ceiling_Message_Prefix'Length),
                 String_Equal (Text, Field_Spec (Text, Field_Spec (Text, Item, JSON_message), JSON_text), Atom_Nontermination),
+                String_Equal (Text, Field_Spec (Text, Field_Spec (Text, Item, JSON_message), JSON_text), Atom_Time_Range),
                 String_Equal (Text, Field_Spec (Text, Field_Spec (Text, Item, JSON_unproved_status), JSON_status), Atom_unknown),
                 String_Equal (Text, Field_Spec (Text, Item, JSON_check_file), Application_Metadata.Implementation_File (Source, Context)),
                 String_Equal (Text, Field_Spec (Text, Item, JSON_check_file), Application_Metadata.Declaration_File (Source, Context)),
@@ -2521,7 +2589,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
            (Kind, Entity_Name (Text, Referenced_Entity
              (Text, Entities, Field (Text, Item, JSON_entity)), Source, Functions, Procedures, Context),
             String_Equal (Text, Field (Text, Item, JSON_rule), Atom_VC_Ceiling),
-            String_Equal (Text, Field (Text, Item, JSON_rule), Atom_VC_Task_Termination));
+            String_Equal (Text, Field (Text, Item, JSON_rule), Atom_VC_Task_Termination),
+           Coordinate_Value (Text, Field (Text, Item, JSON_line)),
+           Coordinate_Value (Text, Field (Text, Item, JSON_col)), Source, Context);
       end if;
       if Kind = Ceiling_Witness then
          return String_Equal (Text, Field (Text, Item, JSON_rule), Atom_VC_Ceiling);
@@ -2625,6 +2695,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
                 Case_String_Equal (Text, Field (Text, Field (Text, Item, JSON_message), JSON_text),
                   Ceiling_Message (Source, Context), Exact_Prefix => Ceiling_Message_Prefix'Length),
                 String_Equal (Text, Field (Text, Field (Text, Item, JSON_message), JSON_text), Atom_Nontermination),
+                String_Equal (Text, Field (Text, Field (Text, Item, JSON_message), JSON_text), Atom_Time_Range),
                 String_Equal (Text, Field (Text, Field (Text, Item, JSON_unproved_status), JSON_status), Atom_unknown),
                 String_Equal (Text, Field (Text, Item, JSON_check_file), Application_Metadata.Implementation_File (Source, Context)),
                 String_Equal (Text, Field (Text, Item, JSON_check_file), Application_Metadata.Declaration_File (Source, Context)),
@@ -2685,12 +2756,19 @@ package body Silver_Library_Reports with SPARK_Mode => On is
      (Seen : Assumption_Sets; Target : Entity_Kind; Token : Assumption_Kind) return Assumption_Sets is
      (Seen with delta Target => (Seen (Target) with delta Token => True));
 
-   function Complete_Assumptions (Seen : Assumption_Sets; Origin : Reference_Origin) return Boolean is
-     (for all Target in Entity_Kind =>
+   --  On the periodic route the only nonempty reference lists are
+   --  those of the worker. Require every runtime operation and the
+   --  sole action in both lists, including the complete predicate pairs.
+   function Complete_Assumptions
+     (Seen : Assumption_Sets; Origin : Reference_Origin; Context : Application_Context) return Boolean is
+     ((not Periodic (Context) or else Seen = No_Assumptions or else
+         (Seen (Procedure_Entity_Base + 1) (Effects_Token)
+          and then (for all T in Time_Entity => Seen (T) (Effects_Token))))
+      and then (for all Target in Entity_Kind =>
         Seen (Target) = No_Predicates or else
         Seen (Target) = (Effects_Token => True,
                          AoRTE_Token => Origin = Application_Assumption,
-                         Post_Token => Origin = Application_Assumption and then Has_Runtime_Postcondition (Target)));
+                         Post_Token => Origin = Application_Assumption and then Has_Runtime_Postcondition (Target))));
 
    function Assumption_Sets_From
      (Text : String; Items, Entities : Span; Position : Offset;
@@ -2710,7 +2788,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       begin
         (case M.State is
            when Broken => False,
-           when Finished => Complete_Assumptions (Seen, Origin),
+           when Finished => Complete_Assumptions (Seen, Origin, Context),
            when Present =>
              (declare Target : constant Entity_Kind :=
                         Reference_Target_Spec (Text, Entities, M.Value, Source, Functions, Procedures, Context);
@@ -2745,7 +2823,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
          M := Read_Item (Text, Items, P);
          case M.State is
             when Broken => return False;
-            when Finished => return Complete_Assumptions (Seen, Origin);
+            when Finished => return Complete_Assumptions (Seen, Origin, Context);
             when Present =>
                declare
                   Target : constant Entity_Kind :=
@@ -3065,7 +3143,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         Seen = (Name = Main_Entity or else
           (Application_Metadata.Owns_Package (Context) and then
             (Name = Protected_Entity or else Is_Local_Procedure (Name, Procedures)
-             or else Name in Protected_Entity + 1 .. Protected_Entity + Context.Workers.Count)))
+             or else Name in Protected_Entity + 1 .. Protected_Entity + Context.Workers.Count
+             or else (not Coverage and then Periodic (Context) and then Name in Time_Entity))))
       elsif Kind in Application_Audit and then Name in Worker_Entity then not Seen
       elsif Kind in Application_Audit and then Name = Protected_Entity then
         Seen = (Application_Metadata.Owns_Package (Context) and then Context.Protected_Object /= Packages.No_Name)
@@ -3653,6 +3732,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
           elsif Application_Metadata.Owns_Package (Context) and then Context.Workers.Count = 2
             and then Raw_Case_String_Equal (Text, Name, Task_Reports.Worker_Name (Source, Context, 2))
           then Protected_Entity + 2
+          elsif Raw_String_Equal (Text, Name, Atom_Time_Add) then Time_Add
+          elsif Raw_String_Equal (Text, Name, Atom_Time_Subtract) then Time_Subtract
+          elsif Raw_String_Equal (Text, Name, Atom_Time_Clock) then Time_Clock
+          elsif Raw_String_Equal (Text, Name, Atom_Time_Milliseconds) then Time_Milliseconds
+          elsif Raw_String_Equal (Text, Name, Atom_Time_Seconds) then Time_Seconds
           elsif Raw_String_Equal (Text, Name, Atom_Silver_IO) then IO_Package
           elsif Raw_String_Equal (Text, Name, Atom_Silver_IO_Put_Line) then Put_Line
           elsif Raw_String_Equal (Text, Name, Atom_Silver_IO_Put) then Put
@@ -3932,7 +4016,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
           (Kind, Raw_Entity_Name (Text, Raw_Referenced_Entity
              (Text, Entities, Raw_Field (Text, Item, JSON_entity)), Source, Functions, Procedures, Context),
            Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_rule), Atom_VC_Ceiling),
-           Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_rule), Atom_VC_Task_Termination))
+           Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_rule), Atom_VC_Task_Termination),
+           Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_line)),
+           Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_col)), Source, Context)
       elsif Kind = Ceiling_Witness then
         Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_rule), Atom_VC_Ceiling)
       elsif Kind in Termination_Witness then
@@ -4036,6 +4122,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
                 Raw_Case_String_Equal (Text, Raw_Field (Text, Raw_Field (Text, Item, JSON_message), JSON_text),
                   Ceiling_Message (Source, Context), Exact_Prefix => Ceiling_Message_Prefix'Length),
                 Raw_String_Equal (Text, Raw_Field (Text, Raw_Field (Text, Item, JSON_message), JSON_text), Atom_Nontermination),
+                Raw_String_Equal (Text, Raw_Field (Text, Raw_Field (Text, Item, JSON_message), JSON_text), Atom_Time_Range),
                 Raw_String_Equal (Text, Raw_Field (Text, Raw_Field (Text, Item, JSON_unproved_status), JSON_status), Atom_unknown),
                 Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_check_file), Application_Metadata.Implementation_File (Source, Context)),
                 Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_check_file), Application_Metadata.Declaration_File (Source, Context)),
@@ -4074,7 +4161,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       begin
         (case M.State is
            when Raw_Scan.Broken => False,
-           when Raw_Scan.Finished => Complete_Assumptions (Seen, Origin),
+           when Raw_Scan.Finished => Complete_Assumptions (Seen, Origin, Context),
            when Raw_Scan.Present =>
              (declare Target : constant Entity_Kind :=
                         Raw_Reference_Target (Text, Entities, M.Value, Source, Functions, Procedures, Context);
@@ -5384,6 +5471,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
           elsif Application_Metadata.Owns_Package (Context) and then Context.Workers.Count = 2
             and then Raw_Case_String_Equal (Raw, Name, Task_Reports.Worker_Name (Source, Context, 2))
           then Protected_Entity + 2
+          elsif Raw_String_Equal (Raw, Name, Atom_Time_Add) then Time_Add
+          elsif Raw_String_Equal (Raw, Name, Atom_Time_Subtract) then Time_Subtract
+          elsif Raw_String_Equal (Raw, Name, Atom_Time_Clock) then Time_Clock
+          elsif Raw_String_Equal (Raw, Name, Atom_Time_Milliseconds) then Time_Milliseconds
+          elsif Raw_String_Equal (Raw, Name, Atom_Time_Seconds) then Time_Seconds
           elsif Raw_String_Equal (Raw, Name, Atom_Silver_IO) then IO_Package
           elsif Raw_String_Equal (Raw, Name, Atom_Silver_IO_Put_Line) then Put_Line
           elsif Raw_String_Equal (Raw, Name, Atom_Silver_IO_Put) then Put
@@ -5413,6 +5505,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Mixed_Imported_Name (Raw, Name, Text, Other, Source, Context, Context.Routine_Count);
       Mixed_Function_Name (Raw, Name, Text, Other, Source, Functions, Functions.Count, Context => Context);
       Mixed_Procedure_Name (Raw, Name, Text, Other, Source, Procedures, Procedures.Count, Context => Context);
+      Mixed_String_Congruence (Raw, Name, Text, Other, Atom_Time_Add);
+      Mixed_String_Congruence (Raw, Name, Text, Other, Atom_Time_Subtract);
+      Mixed_String_Congruence (Raw, Name, Text, Other, Atom_Time_Clock);
+      Mixed_String_Congruence (Raw, Name, Text, Other, Atom_Time_Milliseconds);
+      Mixed_String_Congruence (Raw, Name, Text, Other, Atom_Time_Seconds);
       Mixed_String_Congruence (Raw, Name, Text, Other, Atom_Silver_IO);
       Mixed_String_Congruence (Raw, Name, Text, Other, Atom_Silver_IO_Put_Line);
       Mixed_String_Congruence (Raw, Name, Text, Other, Atom_Silver_IO_Put);
@@ -5744,6 +5841,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Mixed_String_Congruence
         (Raw, Raw_Field (Raw, Raw_Field (Raw, L, JSON_message), JSON_text),
          Text, Field_Spec (Text, Field_Spec (Text, R, JSON_message), JSON_text), Atom_Nontermination);
+      Mixed_String_Congruence
+        (Raw, Raw_Field (Raw, Raw_Field (Raw, L, JSON_message), JSON_text),
+         Text, Field_Spec (Text, Field_Spec (Text, R, JSON_message), JSON_text), Atom_Time_Range);
       Mixed_String_Congruence (Raw, Raw_Field (Raw, L, JSON_rule), Text, Field_Spec (Text, R, JSON_rule), Atom_VC_Ceiling);
       Mixed_Case_String_Equal
         (Raw, Raw_Field (Raw, Raw_Field (Raw, L, JSON_message), JSON_text),
