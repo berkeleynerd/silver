@@ -3369,12 +3369,6 @@ def outputBodyTokens_line_9231fcdb8452721d5f8f3edd2d7dcdc7f6a59aa0d86c06192b411d
   correct := by decide +kernel
   noNewline := by decide +kernel
 
-def outputBodyTokens_line_923989765307f2e00567f4419e43991e8f354f805168e03cd9aaa1f0af8b1e53 : LineCertificate where
-  text := "            pragma Loop_Invariant (Static =>"
-  tokens := ["pragma", "loop_invariant", "(", "static", "=>"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
 def outputBodyTokens_line_924c9ebda1e77f9d2ff194e8da657e0be42acceeb5a8e1dbd69e11bccc497aec : LineCertificate where
   text := "       Subprogram_Variant => (Decreases => (Text'Last + 1) - Scan.Position, Decreases => 4);"
   tokens := ["subprogram_variant", "=>", "(", "decreases", "=>", "(", "text", "'", "last", "+", "1", ")", "-", "scan", ".", "position", ",", "decreases", "=>", "4", ")", ";"]

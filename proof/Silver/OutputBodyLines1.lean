@@ -69,6 +69,12 @@ def outputBodyTokens_line_01472c1e42327f1fdeb796383238bd97664935bbab6ed5f4235258
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_01480a6388377ffe18d055f1718bdbaaf52a5e9600c800748b628763cbc80ef7 : LineCertificate where
+  text := "              Scan_Suffix (Text, Form, Next_Token + 1, Scan) = Form_Result (Source, Form));"
+  tokens := ["scan_suffix", "(", "text", ",", "form", ",", "next_token", "+", "1", ",", "scan", ")", "=", "form_result", "(", "source", ",", "form", ")", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_014fbaa38449ec35b76ef30b0e4127ab692c351a9f3dd98d6ee30ee4a8ccf23a : LineCertificate where
   text := "               if Next.Position = 0 then Exports := Invalid_State; return; end if;"
   tokens := ["if", "next", ".", "position", "=", "0", "then", "exports", ":=", "invalid_state", ";", "return", ";", "end", "if", ";"]

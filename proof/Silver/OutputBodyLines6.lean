@@ -4707,12 +4707,6 @@ def outputBodyTokens_line_d6a54d877d3a50d809439b3056ac6bca538424c356e17bb36c2252
   correct := by decide +kernel
   noNewline := by decide +kernel
 
-def outputBodyTokens_line_d6ae252918d895e0bfea164a6ea4c25a432b4171080c246ce38a32b0a7072e28 : LineCertificate where
-  text := "              = Form_Result (Source, Form));"
-  tokens := ["=", "form_result", "(", "source", ",", "form", ")", ")", ";"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
 def outputBodyTokens_line_d6bad4103be746cdf1d5869ddd46dd0315cd697c513e1a1c3e0eec07eb01a288 : LineCertificate where
   text := "            pragma Assert (Static => (if Next.Position = 0 then Tail = Invalid_Expression"
   tokens := ["pragma", "assert", "(", "static", "=>", "(", "if", "next", ".", "position", "=", "0", "then", "tail", "=", "invalid_expression"]
