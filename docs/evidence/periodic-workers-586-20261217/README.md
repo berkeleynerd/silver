@@ -2,6 +2,9 @@
 
 2026-12-17 · [Capability](../../periodic-workers.md) · [Language](../../../language.md#periodic-worker-and-absolute-delay) · [Capacity](capacity.md)
 
+The [delivery record](delivery/README.md) covers the implementation revision,
+complete audits, regression coverage and independent review.
+
 ## Original programs and tool results
 
 The [record index](records.json) identifies each input and report blob by

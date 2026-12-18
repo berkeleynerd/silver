@@ -1,0 +1,130 @@
+{
+  "case": "guarded",
+  "compiler": "bdbc7e10c90ffb89f5ea3e44808fe68f4ffdb32eed75ae1bdd70185719b6b8ff",
+  "workspace": "program-vetEGp",
+  "sha256": {
+    "samples/periodic_worker/main.adb": "33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba",
+    "samples/periodic_worker/protected_example.ads": "e72672fb5f6ae0ab51afff84f601d9016007d8f3ffa442a29ec6f21a606bd27d",
+    "samples/periodic_worker/protected_example.adb": "f928080664f49d88eb0114e9f6e9b066199a75699ddeb2e801e96f29689f9654",
+    "ravenscar.adc": "f4676f87dcc8db927c62a6d9671d4d197224dcf0d61892cfa36c4cc37bbb6f2b",
+    "program.gpr": "0c6af98ad551a7e5c37da12e2389abe20facc21269f8a7a3da78de1680129ba8",
+    "obj/protected_example~1.o": "efa29c270ded252623b29c9f03f68257aeafbb76c4af671929961aa0468cf84b",
+    "obj/b__main~1.ads": "e9bf3fed6a54c8a2f09a4a45cf567e69ae77af2cc1991a2d6df3be88f057ebba",
+    "bin/main": "4b9cac183a699ff58ece54eb05b37e968ad21132e88718b3a628d759ab702f30",
+    "obj/gnatprove/main~1.spark": "b4de7ac6f0e96859a8e5ab3a69ff3a728b799a779f53fb809534521abcc464c9",
+    "obj/gnatprove/silver_arguments.spark": "5492ee6381f3c3e3b235ac5dfa0808dd33229740f95dc96d176f1f637e4cc44c",
+    "obj/gnatprove/silver_io.spark": "4e240891a6d27cb9cb01d8c4193b122958a54d590e8a70a1bded5c7d0b92496d",
+    "obj/gnatprove/protected_example~1.spark": "ae4ce9cde57def8aa0fe1af532f37f4b1b0d7053334f3890974e3d14e47bffe5",
+    "obj/gnatprove/silver_output_libc.spark": "d4fe2583eb0c5bec23ae8381a1b4043bd8aedd176cc5c3ecd93ce5e5c1a04b3c",
+    "obj/gnatprove/silver_runtime.spark": "130ecd5fbc4280cdd40349bda4dc45a5c104ae4cc7db7849e64193f9d6e17a8d",
+    "obj/gnatprove/silver_runtime.ali": "fd4bcd7b6019e58ae94ff65a2f768c4452264d821ed31ad645e5d5d00067955a",
+    "obj/gnatprove/silver_output_libc.ali": "ac43f0ea95f7820c0bf3ebbc990b16ca409670504c012487aeeaea99db3adeae",
+    "obj/gnatprove/protected_example~1.ali": "f971864664f31e4808bcb09c9fbe08d23ad043b5af4695b46584924c86ce1e56",
+    "obj/gnatprove/silver_io.ali": "344a99dc6e3d62993dddc191b9a533486a39cd9a426254f52ea8617dafad14f2",
+    "obj/gnatprove/silver_arguments.ali": "959918ab0fe02c9a8afae3e49a079c06d68f8e6a807c9fd3c8a498217151b79b",
+    "obj/gnatprove/main~1.ali": "188e204c51949c50c24276b669b50213092250ddf719e7ac1a5c1f986b40d103",
+    "obj/gnatprove/phase1/silver_runtime.ali": "fd4bcd7b6019e58ae94ff65a2f768c4452264d821ed31ad645e5d5d00067955a",
+    "obj/gnatprove/phase1/silver_output_libc.ali": "ac43f0ea95f7820c0bf3ebbc990b16ca409670504c012487aeeaea99db3adeae",
+    "obj/gnatprove/phase1/protected_example~1.ali": "f971864664f31e4808bcb09c9fbe08d23ad043b5af4695b46584924c86ce1e56",
+    "obj/gnatprove/phase1/silver_io.ali": "344a99dc6e3d62993dddc191b9a533486a39cd9a426254f52ea8617dafad14f2",
+    "obj/gnatprove/phase1/silver_arguments.ali": "959918ab0fe02c9a8afae3e49a079c06d68f8e6a807c9fd3c8a498217151b79b",
+    "obj/gnatprove/phase1/main~1.ali": "188e204c51949c50c24276b669b50213092250ddf719e7ac1a5c1f986b40d103"
+  },
+  "imports": [
+    "                 U _Unwind_Resume",
+    "                 U __gnat_personality_v0",
+    "                 U ada__real_time__Oadd",
+    "                 U ada__real_time__Osubtract",
+    "                 U ada__real_time__clock",
+    "                 U ada__real_time__delays__delay_until",
+    "                 U ada__real_time__milliseconds",
+    "                 U ada__real_time__seconds",
+    "                 U system__tasking__ada_task_control_blockIP",
+    "                 U system__tasking__protected_objects__initialize_protection",
+    "                 U system__tasking__protected_objects__lock",
+    "                 U system__tasking__protected_objects__protectionIP",
+    "                 U system__tasking__protected_objects__unlock",
+    "                 U system__tasking__restricted__stages__complete_restricted_activation",
+    "                 U system__tasking__restricted__stages__complete_restricted_task",
+    "                 U system__tasking__restricted__stages__create_restricted_task_sequential"
+  ],
+  "observed": {
+    "sha256": "4b9cac183a699ff58ece54eb05b37e968ad21132e88718b3a628d759ab702f30",
+    "samples": 595,
+    "initial": [
+      1.731955,
+      1.754438,
+      0
+    ],
+    "last": [
+      1249.525554,
+      1249.538799,
+      0
+    ],
+    "exit": -15,
+    "edges_ms": [
+      [
+        99.559479,
+        101.645174,
+        1
+      ],
+      [
+        200.987631,
+        203.058455,
+        0
+      ],
+      [
+        300.813243,
+        302.904646,
+        1
+      ],
+      [
+        400.363444,
+        402.445059,
+        0
+      ],
+      [
+        499.73781,
+        501.842053,
+        1
+      ],
+      [
+        599.996902,
+        602.093352,
+        0
+      ],
+      [
+        700.282646,
+        702.361273,
+        1
+      ],
+      [
+        799.610953,
+        801.677773,
+        0
+      ],
+      [
+        901.30354,
+        903.439746,
+        1
+      ],
+      [
+        999.879741,
+        1001.982505,
+        0
+      ],
+      [
+        1100.048656,
+        1102.147755,
+        1
+      ],
+      [
+        1200.830756,
+        1202.938255,
+        0
+      ]
+    ],
+    "stdout": "",
+    "stderr": ""
+  }
+}

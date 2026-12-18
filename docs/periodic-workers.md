@@ -156,6 +156,32 @@ cannot supply a missing witness for another, even if the total is seven.
 The same scan with timing disabled retains the ordinary worker checks
 and excludes worker range rows from Main and untimed packages.
 
+## Review and validation
+
+The [Linux delivery record](evidence/periodic-workers-586-20261217/delivery/README.md)
+binds the complete compiler proof, source audit and regression results
+to [`62116a8ac0`](https://github.com/berkeleynerd/silver/tree/62116a8ac03357dec7e356ad843c451a5a9565a6).
+The [timing review](evidence/periodic-workers-586-20261217/timing-review.md)
+requested explicit assumptions, service failures and a distinction
+between abstract signed times and Linux observations. The
+[service contract](trusted-boundary.md#clock-and-absolute-waits)
+and [compiled sample evidence](evidence/periodic-workers-586-20261217/README.md)
+now cover those points. The latter distinguishes the unmodified process
+from the controlled histories.
+
+| Finding | Disposition |
+| --- | --- |
+| [#594](https://github.com/berkeleynerd/silver/issues/594) | The [reference proof](../proof/Silver/PeriodicReferences.lean) at `ee0d15e065` and driver change at `5fe1d2ea7a` establish the split from the two original combined lists. [Independent review](evidence/periodic-workers-586-20261217/delivery/mixed-review.md) confirmed the repair. |
+| [#595](https://github.com/berkeleynerd/silver/issues/595) | `0a97538c14` rejects noncanonical numeric Why identifiers. The [mutation test](../tests/test_periodic_audit.py) covers a leading zero that would alias another check. |
+| [#596](https://github.com/berkeleynerd/silver/issues/596) | `493712dde1` removes only the designated worker's direct-call row from the general package census. Unexpected worker queue, object and Main global rows remain visible to the auditor. [Both ALI phases](../tests/test_static_task_evidence.py) are exercised. |
+| [#597](https://github.com/berkeleynerd/silver/issues/597) | `bdf6c785b0` proves the two declaration and five arithmetic scans over one list. `e29c5d2de1` derives the projections at delivery. The [implementation reviewer](evidence/periodic-workers-586-20261217/delivery/implementation-review.md) confirmed the repair and the scope limits below. |
+| [#598](https://github.com/berkeleynerd/silver/issues/598) | `62116a8ac0` makes the remaining scan equality explicit after each token. The [independent review](evidence/periodic-workers-586-20261217/delivery/repair-review.md) checked the unchanged result contract, regenerated source representation and focused proof. The [check comparison](evidence/periodic-workers-586-20261217/delivery/read-form-reconciliation.json) accounts for the original timeout and every affected check. |
+
+The [report review](evidence/periodic-workers-586-20261217/policy-review.md)
+and [regression review](evidence/periodic-workers-586-20261217/delivery/regression-review.md)
+distinguish the genuine producer output from the altered inputs that
+exposed the two independent checker defects.
+
 ## Scope beyond this example
 
 The [Rosetta assessment](../rosetta/assessment-periodic-workers-20261217.md)
