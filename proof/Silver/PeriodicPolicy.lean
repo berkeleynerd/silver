@@ -13,25 +13,49 @@ and corresponding references are accounted for here. Entity resolution,
 SPARK coverage, file decoding and the raw/string relation remain the
 common SPARK checks. The projection makes no assumption about row order. -/
 
-def active : Bool → List Reader.Worker → Option Reader.Timing
-  | true, [w] => if w.timing.periodMS = 0 then none else some w.timing
+/-- The declaration determines the owner of the five sites. A peer
+may precede the procedure caller. -/
+inductive Ordinal
+  | first
+  | second
+  deriving DecidableEq
+
+def Ordinal.number : Ordinal → Nat
+  | .first => 1
+  | .second => 2
+
+structure Binding where
+  owner : Ordinal
+  timing : Reader.Timing
+
+def active : Bool → List Reader.Worker → Option Binding
+  | true, [w] => if w.timing.periodMS = 0 then none else some ⟨.first, w.timing⟩
+  | true, [u, v] =>
+    if u.timing.periodMS ≠ 0 then some ⟨.first, u.timing⟩
+    else if v.timing.periodMS = 0 then none else some ⟨.second, v.timing⟩
   | _, _ => none
 
-/-- Time_Slot, with the two declaration slots reserved. Invalid or
-ambiguous offsets cannot supply all five witnesses. -/
+/-- Original procedure caller and its actual timing sites. -/
+structure Producer (ws : List Reader.Worker) (b : Binding) : Prop where
+  selected : active true ws = some b
+  target : (ws[b.owner.number - 1]?).map Reader.Worker.target = some 1
+  count : ws.length = 1 ∨ ws.length = 2
+
+/-- Time_Slot is relative to the end of all declaration pairs.
+Ambiguous offsets cannot supply all five witnesses. -/
 def slot (t : Reader.Timing) (pos : Nat) : Nat :=
   if pos = 0 then 0
-  else if pos = t.milliseconds then 3
-  else if pos = t.marginMinus then 4
-  else if pos = t.seconds then 5
-  else if pos = t.periodMinus then 6
-  else if pos = t.addition then 7
+  else if pos = t.milliseconds then 1
+  else if pos = t.marginMinus then 2
+  else if pos = t.seconds then 3
+  else if pos = t.periodMinus then 4
+  else if pos = t.addition then 5
   else 0
 
 def positions (t : Reader.Timing) :=
   [t.milliseconds, t.marginMinus, t.seconds, t.periodMinus, t.addition]
 
-def slots := [3, 4, 5, 6, 7]
+def slots := [1, 2, 3, 4, 5]
 
 theorem slots_distinct : slots.Nodup := by decide
 
@@ -46,9 +70,9 @@ structure RangeRow where
   exactMessage : Bool
   originalStatus : Bool
 
-def RangeRow.valid (t : Reader.Timing) (r : RangeRow) : Bool :=
-  decide (r.owner = 1) && r.atBody && r.checkAtBody && decide (r.checkPosition = r.position) &&
-    r.proved && r.unsuppressed && r.exactMessage && r.originalStatus && decide (slot t r.position ≠ 0)
+def RangeRow.valid (t : Binding) (r : RangeRow) : Bool :=
+  decide (r.owner = t.owner.number) && r.atBody && r.checkAtBody && decide (r.checkPosition = r.position) &&
+    r.proved && r.unsuppressed && r.exactMessage && r.originalStatus && decide (slot t.timing r.position ≠ 0)
 
 inductive Operation | add | subtract | clock | milliseconds | seconds
   deriving DecidableEq, Repr
@@ -81,18 +105,18 @@ structure Edge where
   role : Predicate
   deriving DecidableEq
 
-def edge (p : Predicate) (op : Operation) (role : Predicate) : Edge :=
-  ⟨⟨.worker 1, p⟩, op, role⟩
+def edge (o : Ordinal) (p : Predicate) (op : Operation) (role : Predicate) : Edge :=
+  ⟨⟨.worker o.number, p⟩, op, role⟩
 
-def requiredEdges : List Edge :=
+def requiredEdges (o : Ordinal) : List Edge :=
   operations.flatMap fun op =>
-    [edge .effects op .effects, edge .aorte op .effects, edge .aorte op .aorte]
+    [edge o .effects op .effects, edge o .aorte op .effects, edge o .aorte op .aorte]
 
-def Edge.permitted (e : Edge) : Bool :=
-  decide (e.claim.owner = .worker 1) &&
+def Edge.permitted (o : Ordinal) (e : Edge) : Bool :=
+  decide (e.claim.owner = .worker o.number) &&
     (decide (e.claim.role = .aorte) || decide (e.role = .effects))
 
-theorem allowed (e : Edge) : e.permitted = true ↔ e ∈ requiredEdges := by
+theorem allowed (o : Ordinal) (e : Edge) : e.permitted o = true ↔ e ∈ requiredEdges o := by
   rcases e with ⟨⟨owner, p⟩, op, role⟩
   cases p <;> cases role <;> cases op <;>
     simp [Edge.permitted, requiredEdges, edge, operations]
@@ -102,7 +126,7 @@ structure Records where
   declarations : List Declaration
   references : List Edge
 
-/-- The set of required cells is fixed by the single-worker route.
+/-- The timed caller determines the required cells.
 Requiring a cell once and rejecting all other keys handles both
 missing rows and substitutions with the same total count. -/
 def table {α : Type} [DecidableEq α] (required actual : List α) : Bool :=
@@ -119,24 +143,24 @@ theorem table_exact {α : Type} [DecidableEq α] {required actual : List α}
   · intro perm
     exact ⟨⟨perm.symm.nodup unique, fun _ => perm.mem_iff.mp⟩, fun _ => perm.mem_iff.mpr⟩
 
-def Records.check (rs : Records) : Option Reader.Timing → Bool
+def Records.check (rs : Records) : Option Binding → Bool
   | none => rs.ranges.isEmpty && rs.declarations.isEmpty && rs.references.isEmpty
   | some t =>
     rs.ranges.all (RangeRow.valid t) &&
-    table slots (rs.ranges.map (fun r => slot t r.position)) &&
+    table slots (rs.ranges.map (fun r => slot t.timing r.position)) &&
     table (operations.map declaration) rs.declarations &&
-    rs.references.all Edge.permitted && table requiredEdges rs.references
+    rs.references.all (Edge.permitted t.owner) && table (requiredEdges t.owner) rs.references
 
-structure Census (rs : Records) (t : Reader.Timing) : Prop where
+structure Census (rs : Records) (t : Binding) : Prop where
   valid : ∀ row ∈ rs.ranges, row.valid t = true
-  witnesses : (rs.ranges.map (fun row => slot t row.position)).Perm slots
+  witnesses : (rs.ranges.map (fun row => slot t.timing row.position)).Perm slots
   external : rs.declarations.Perm (operations.map declaration)
-  references : rs.references.Perm requiredEdges
+  references : rs.references.Perm (requiredEdges t.owner)
 
-theorem check_iff (rs : Records) (t : Reader.Timing) :
+theorem check_iff (rs : Records) (t : Binding) :
     rs.check (some t) = true ↔ Census rs t := by
   have decl : (operations.map declaration).Nodup := by decide
-  have edges : requiredEdges.Nodup := by decide
+  have edges : (requiredEdges t.owner).Nodup := by cases t.owner <;> decide
   simp only [Records.check, Bool.and_eq_true, List.all_eq_true, allowed,
     table_exact slots_distinct, table_exact decl, table_exact edges]
   constructor
@@ -145,41 +169,41 @@ theorem check_iff (rs : Records) (t : Reader.Timing) :
   · intro h
     exact ⟨⟨⟨⟨h.valid, h.witnesses⟩, h.external⟩, fun _ => h.references.mem_iff.mp⟩, h.references⟩
 
-def Printed (rs : Records) : Option Reader.Timing → Prop
+def Printed (rs : Records) : Option Binding → Prop
   | none => rs.ranges = [] ∧ rs.declarations = [] ∧ rs.references = []
   | some t => Census rs t
 
-theorem accepts (rs : Records) (timing : Option Reader.Timing) :
+theorem accepts (rs : Records) (timing : Option Binding) :
     rs.check timing = true ↔ Printed rs timing := by
   cases timing with
   | none => simp [Records.check, Printed, and_assoc]
   | some t => exact check_iff rs t
 
 private def position (t : Reader.Timing) : Nat → Nat
-  | 3 => t.milliseconds
-  | 4 => t.marginMinus
-  | 5 => t.seconds
-  | 6 => t.periodMinus
-  | 7 => t.addition
+  | 1 => t.milliseconds
+  | 2 => t.marginMinus
+  | 3 => t.seconds
+  | 4 => t.periodMinus
+  | 5 => t.addition
   | _ => 0
 
-theorem original_sites {rs : Records} {t : Reader.Timing} (h : Census rs t) :
-    (rs.ranges.map RangeRow.position).Perm (positions t) := by
+theorem original_sites {rs : Records} {t : Binding} (h : Census rs t) :
+    (rs.ranges.map RangeRow.position).Perm (positions t.timing) := by
   have inv : rs.ranges.map RangeRow.position =
-      (rs.ranges.map (fun r => slot t r.position)).map (position t) := by
+      (rs.ranges.map (fun r => slot t.timing r.position)).map (position t.timing) := by
     rw [List.map_map]
     apply List.map_congr_left
     intro row present
-    have good : slot t row.position ≠ 0 :=
+    have good : slot t.timing row.position ≠ 0 :=
       of_decide_eq_true (Bool.and_eq_true_iff.mp (h.valid row present)).2
     simp only [Function.comp_apply]
     unfold slot at good ⊢
     repeat' first | split | solve | simp_all [position]
   rw [inv]
-  exact h.witnesses.map (position t)
+  exact h.witnesses.map (position t.timing)
 
-theorem discharge {rs : Records} {t : Reader.Timing} (h : Census rs t) :
+theorem discharge {rs : Records} {t : Binding} (h : Census rs t) :
     rs.ranges.length = 5 ∧ rs.declarations.length = 5 ∧ rs.references.length = 15 := by
-  exact ⟨by simpa [slots] using h.witnesses.length_eq, h.external.length_eq, h.references.length_eq⟩
+  exact ⟨by simpa [slots] using h.witnesses.length_eq, h.external.length_eq, by simpa [requiredEdges, operations] using h.references.length_eq⟩
 
 end Silver.Packages.ProtectedObjects.StaticTasks.Policy.Timed
