@@ -188,7 +188,7 @@ private theorem body_order {periodic text p info d w q}
   · have live := Nat.ne_of_gt obj.1
     rw [owner] at live ⊢
     rw [opened]
-    exact ((prefix_step text _ periodic).trans (identifier_step text _).1 live).2
+    exact ((prefix_step text _ _).trans (identifier_step text _).1 live).2
   · have live := Nat.ne_of_gt op.1
     rw [action] at live ⊢
     rw [owner]
@@ -197,7 +197,7 @@ private theorem body_order {periodic text p info d w q}
     rw [closed] at live ⊢
     rw [action]
     exact (((((((punctuation text _ ';').trans (keyword text _ "end")).trans
-      (guard_step text _ periodic)).trans (keyword text _ "loop")).trans (punctuation text _ ';')).trans
+      (guard_step text _ _)).trans (keyword text _ "loop")).trans (punctuation text _ ';')).trans
       (keyword text _ "end")).trans (identifier_step text _).1 live).2
   · rw [cursor, closed]
     exact punctuation text _ ';'
