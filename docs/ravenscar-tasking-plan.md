@@ -59,7 +59,7 @@ The supported fragment is bounded by the forms below.
 | 4 | [#419 — Protected entries and barriers](https://github.com/berkeleynerd/silver/issues/419) | One procedure and one entry on the singleton. A private Boolean guards the entry. One worker per operation, null Main and direct calls bound the queue to one. |
 | 5 | [#420 — Clock and absolute delay](https://github.com/berkeleynerd/silver/issues/420) | Selected real-time clock, Time/Time_Span arithmetic and `delay until` for periodic workers. Cover full-domain time arithmetic and horizon exhaustion with executable behavior and explicit environmental assumptions. |
 | Integration across 1–5 | [#421 — Ravenscar profile and complete assurance](https://github.com/berkeleynerd/silver/issues/421) | Establish the pinned profile/runtime recipe at the start, before protected/task code needs it; close the combined delivery with complete current-input native/Lean/source assurance, regression coverage and independent review. |
-| Immediately afterward | [#422 — Reassess Jorvik](https://github.com/berkeleynerd/silver/issues/422) | Use delivered Ravenscar experience and real examples to decide whether richer barriers, additional entries/waiters or relative delay justify the next increment. This selects an assessment, not automatic Jorvik implementation. |
+| Immediately afterward | [#422 — Reassess Jorvik](https://github.com/berkeleynerd/silver/issues/422) | The [assessment](jorvik-reassessment.md) recommends keeping the restrictions and considering a worker that calls a user function between two protected operations. Implementation awaits owner selection. |
 
 The real-time branch serves periodic behavior; basic event-driven synchronization
 does not depend on clock support. The ordering remains the owner's near-term
@@ -214,9 +214,11 @@ and nested protected calls stay outside this fragment.
 The [delivery sequence](../roadmap.md#near-term-feature-queue) ties both
 orders to the source reader, proof and build reports and integrated
 checks. The [merge of PR #610](periodic-workers.md#mailbox-merge-and-additional-review)
-completed #421. The [Jorvik reassessment](https://github.com/berkeleynerd/silver/issues/422)
-will use the measured costs and the needs of
-[two-user chat and a multiplayer MUD](../roadmap.md#playable-multiplayer-mud).
+completed #421. The [Jorvik reassessment](jorvik-reassessment.md) compares
+the measured costs with the needs of [two-user chat and a multiplayer MUD](../roadmap.md#playable-multiplayer-mud).
+The [worker experiment](evidence/worker-computation-422-20261218/README.md)
+checks profile feasibility. Silver still permits only parameterless
+protected calls in the worker loop.
 
 ## Concrete drivers and boundaries
 

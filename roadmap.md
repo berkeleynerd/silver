@@ -26,11 +26,12 @@ cover both worker orders. A caller can remain queued after the last release. The
 [service rules](docs/periodic-workers.md#waiting-consumer) give no
 fairness, delivery or deadline guarantee. Two-user chat still needs
 external input, output and independent sessions.
-With the [mailbox merged](docs/periodic-workers.md#mailbox-merge-and-additional-review),
-[#422](https://github.com/berkeleynerd/silver/issues/422) will assess
-whether two fixed session slots and a single owner for world updates
-need wider concurrency support. The owner can then decide whether any
-relaxation justifies its proof and runtime costs.
+The first worker gap is moving a value out of the mailbox and processing
+it. A [Linux Ada/SPARK probe](docs/evidence/worker-computation-422-20261218/README.md)
+proved and linked under the same profile. Silver rejects that program.
+The [#422 assessment](docs/jorvik-reassessment.md) recommends retaining
+the restrictions. The owner can decide whether to add a static worker
+that receives an integer, calls a user function and publishes the result.
 
 **How we'll recognize progress.** These are proposed demonstrations for
 choosing future work. Their implementation and exact bounds remain open.
@@ -96,12 +97,19 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Next — [Jorvik reassessment #422](https://github.com/berkeleynerd/silver/issues/422).**
-Compare the delivered mailbox with the needs of [two-user chat and a
-playable MUD](#playable-multiplayer-mud). Assess additional protected
-entries, more queued callers, richer barriers and relative delays.
-Identify the smallest useful change or explain why the current
-restrictions should stay. Keep interactive I/O and capacity gaps separate.
+**Next research — [compositional verification #601](https://github.com/berkeleynerd/silver/issues/601).**
+Assess which proofs can be reused when a session handler or world rule
+changes, and which checks always cover the entire application.
+[Authorized capacity research](docs/session-memory.md#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research)
+may measure chat and MUD sources and probe larger inputs under resource
+guards. The production limit remains 4,096 bytes.
+
+**Assessed on 2026-12-18 — [Jorvik #422](https://github.com/berkeleynerd/silver/issues/422).**
+The [worker comparison](docs/jorvik-reassessment.md) recommends scalar
+data transfer and a user function outside the lock before additional
+entries, more waiting callers, richer barriers or relative delays.
+The [owner selected research](docs/session-memory.md#2026-12-18--assess-computation-inside-static-workers).
+Any implementation needs a separate decision.
 
 **Merged on 2026-12-18 — integrated Ravenscar mailbox
 [#421](https://github.com/berkeleynerd/silver/issues/421).** The
@@ -123,12 +131,6 @@ reset. [PR #610](https://github.com/berkeleynerd/silver/pull/610)
 | 3 | Prove timing, queue and service safety over every finite prefix through exhaustion | [#604](https://github.com/berkeleynerd/silver/issues/604) |
 | 4 | Connect both workers, both operations and all timing sites to actual proof and build evidence | [#605](https://github.com/berkeleynerd/silver/issues/605) |
 | 5 | Deliver the sample, assess Rosetta, validate the composition and obtain independent review | [#606](https://github.com/berkeleynerd/silver/issues/606) |
-
-[Compositional verification #601](https://github.com/berkeleynerd/silver/issues/601)
-follows the Jorvik assessment.
-Early capacity research may measure chat and MUD sources and probe
-larger inputs under resource guards. The production limit remains
-4,096 bytes. Further language changes require an owner decision.
 
 **Merged on 2026-12-18 — real-time clock and absolute delay
 [#420](https://github.com/berkeleynerd/silver/issues/420).** The
@@ -445,7 +447,7 @@ For [#584](https://github.com/berkeleynerd/silver/issues/584), the
 uses Jorvik with seven additional restrictions and Sequential elaboration
 to enforce those requirements throughout proof, build and binding.
 The Oracle's sole permitted pragma in application source is unchanged.
-The wider Jorvik feature assessment remains with #422.
+The [#422 assessment](docs/jorvik-reassessment.md) recommends keeping this configuration.
 The [runtime qualification](docs/evidence/integrated-mailbox-602-20261218/runtime.md)
 records the pinned toolchain and its assumptions.
 The admitted forms fix the resource, shared-state, caller and queue bounds
@@ -466,11 +468,10 @@ compositions. General records, enumerations, generics, heap allocation and
 general `while` loops are not prerequisites. Complete applicable assurance and
 independent review remain necessary before any new fragment is supported.
 
-Immediately after Ravenscar delivery, the next planning item is
-[Jorvik reassessment #422](https://github.com/berkeleynerd/silver/issues/422),
-using delivered evidence and cost to assess multiple protected entries, additional
-queued callers, richer barriers and relative delays. The authorized assessment
-creates no implementation milestone and admits no additional Jorvik forms.
+After Ravenscar delivery, [Jorvik reassessment #422](docs/jorvik-reassessment.md)
+compared worker computation with four possible profile relaxations.
+The assessment creates no implementation milestone and admits no additional
+Jorvik forms.
 Existing Rosetta candidates remain inputs to later choices; this dated owner
 priority supersedes waiting for the whole natural surface before tasking.
 Deferred #381/#382 and #398 remain outside this queue; PR #385 stays held and

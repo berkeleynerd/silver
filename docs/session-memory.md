@@ -1,5 +1,19 @@
 # Session memory
 
+## 2026-12-18 — Assess computation inside static workers
+
+After asking whether tasks can execute functions, the owner replied
+**“Agreed. Please make it so and then begin the next unit of work.”**
+Include general-purpose worker computation in the
+[Jorvik reassessment](jorvik-reassessment.md) for
+[#422](https://github.com/berkeleynerd/silver/issues/422).
+Compare receiving, processing and publishing a command under the
+current restrictions with relaxing the profile. This extends the
+[research brief](#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research).
+It leaves implementation, production bounds and the Oracle unchanged.
+[Compositional verification](https://github.com/berkeleynerd/silver/issues/601)
+follows this assessment.
+
 ## 2026-12-18 — Merge the periodic mailbox
 
 After the [additional Carbon High review](periodic-workers.md#mailbox-merge-and-additional-review),

@@ -1,0 +1,82 @@
+    6599:	mov    -0x70(%rbp),%rax
+    659d:	mov    (%rax),%rax
+    65a0:	mov    -0x28(%rbp),%rdx
+    65a4:	mov    0x4(%rdx),%edx
+    65a7:	mov    %edx,(%rax)
+    65a9:	mov    -0x28(%rbp),%rax
+    65ad:	movb   $0x0,(%rax)
+    65b0:	mov    -0x18(%rbp),%rax
+    65b4:	add    $0x10,%rax
+    65b8:	mov    %rax,%rdi
+    65bb:	call   d150 <system__tasking__protected_objects__operations__complete_entry_body>
+
+00000000000066ec <protected_example__gate__claimP>:
+    66ec:	push   %rbp
+    66ed:	mov    %rsp,%rbp
+    66f0:	push   %r12
+    66f2:	push   %rbx
+    66f3:	sub    $0x20,%rsp
+    66f7:	mov    %rdi,-0x28(%rbp)
+    66fb:	mov    %esi,-0x2c(%rbp)
+    66fe:	lea    0x10(%rbp),%rax
+    6702:	mov    %rax,-0x18(%rbp)
+    6706:	mov    -0x28(%rbp),%rax
+    670a:	mov    %rax,-0x20(%rbp)
+    670e:	mov    -0x20(%rbp),%rax
+    6712:	add    $0x10,%rax
+    6716:	mov    %rax,%rdi
+    6719:	call   cf60 <system__tasking__protected_objects__entries__lock_entries>
+    671e:	mov    -0x20(%rbp),%rax
+    6722:	mov    -0x2c(%rbp),%edx
+    6725:	mov    %edx,%esi
+    6727:	mov    %rax,%rdi
+    672a:	call   664c <protected_example__gate__claimN>
+    672f:	mov    $0x1,%r12d
+    6735:	lea    -0x20(%rbp),%rax
+    6739:	mov    %rax,%r10
+    673c:	call   66cc <protected_example__gate__claimP__B13b__B15b___unlock.2>
+
+0000000000006834 <protected_example__workerTKB>:
+    6834:	push   %rbp
+    6835:	mov    %rsp,%rbp
+    6838:	push   %r12
+    683a:	push   %rbx
+    683b:	sub    $0x40,%rsp
+    683f:	mov    %rdi,-0x48(%rbp)
+    6843:	mov    %esi,-0x4c(%rbp)
+    6846:	lea    0x10(%rbp),%rax
+    684a:	mov    %rax,-0x20(%rbp)
+    684e:	call   9900 <system__tasking__restricted__stages__complete_restricted_activation>
+    6853:	lea    -0x24(%rbp),%rax
+    6857:	mov    %rax,-0x30(%rbp)
+    685b:	lea    -0x40(%rbp),%rax
+    685f:	mov    %rax,%rdi
+    6862:	call   d120 <system__tasking__protected_objects__operations__communication_blockIP>
+    6867:	lea    -0x30(%rbp),%rax
+    686b:	lea    -0x40(%rbp),%rdx
+    686f:	lea    0x5627a(%rip),%rdi        # 5caf0 <protected_example__gate+0x10>
+    6876:	mov    %rdx,%r8
+    6879:	mov    $0x0,%ecx
+    687e:	mov    %rax,%rdx
+    6881:	mov    $0x1,%esi
+    6886:	call   d890 <system__tasking__protected_objects__operations__protected_entry_call>
+    688b:	mov    -0x30(%rbp),%rax
+    688f:	test   %rax,%rax
+    6892:	jne    68a8 <protected_example__workerTKB+0x74>
+    6894:	lea    0x35475(%rip),%rax        # 3bd10 <ada_main__local_interrupt_states+0x2d>
+    689b:	mov    $0x30,%esi
+    68a0:	mov    %rax,%rdi
+    68a3:	call   12988 <__gnat_rcheck_CE_Access_Check>
+    68a8:	mov    -0x30(%rbp),%rax
+    68ac:	mov    (%rax),%eax
+    68ae:	mov    %eax,-0x14(%rbp)
+    68b1:	mov    -0x14(%rbp),%eax
+    68b4:	mov    %eax,%edi
+    68b6:	call   677a <protected_example__decode>
+    68bb:	mov    %eax,-0x18(%rbp)
+    68be:	mov    -0x18(%rbp),%eax
+    68c1:	lea    0x56218(%rip),%rdx        # 5cae0 <protected_example__gate>
+    68c8:	mov    %eax,%esi
+    68ca:	mov    %rdx,%rdi
+    68cd:	call   66ec <protected_example__gate__claimP>
+    68d2:	jmp    6853 <protected_example__workerTKB+0x1f>
