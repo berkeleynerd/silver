@@ -1,0 +1,43 @@
+{
+  "compiler_sha256": "31c112356906b62405a79faba9f73b90565f5d05d7f6b704171bdf533b694dcf",
+  "base": {
+    "exit": 0,
+    "stdout": "Accepted: silver.\n",
+    "stderr": "",
+    "input_sha256": {
+      "main.adb": "ddad3ee7d79e2f7d8bc0f6e5bd894373fc611027bff064127868572f61f9816f",
+      "p.ads": "fe6987e79f30117f83b8c5786b6f6511db975dc69c1a1ffaed13b61c9d51759d",
+      "p.adb": "2423d6012a4ed421ddf868dba7dac3c7120f0cbbab0ccd54fe6137618f785e01"
+    }
+  },
+  "private": {
+    "exit": 0,
+    "stdout": "Accepted: silver.\n",
+    "stderr": "",
+    "input_sha256": {
+      "main.adb": "ddad3ee7d79e2f7d8bc0f6e5bd894373fc611027bff064127868572f61f9816f",
+      "p.ads": "fe6987e79f30117f83b8c5786b6f6511db975dc69c1a1ffaed13b61c9d51759d",
+      "p.adb": "bd5a0adafc7c52de9fd4728307ca38a86a6237676138e17f22eaee77534d2602"
+    }
+  },
+  "transitive": {
+    "exit": 2,
+    "stdout": "Rejected: application sources are outside the Silver catalogue.\n",
+    "stderr": "",
+    "input_sha256": {
+      "main.adb": "ddad3ee7d79e2f7d8bc0f6e5bd894373fc611027bff064127868572f61f9816f",
+      "p.ads": "fe6987e79f30117f83b8c5786b6f6511db975dc69c1a1ffaed13b61c9d51759d",
+      "p.adb": "21085204e3dfda2e5947fcc62011058e52d5fecbc8d91154b1b1d070277a5138"
+    }
+  },
+  "guarded": {
+    "exit": 0,
+    "stdout": "Accepted: silver.\n",
+    "stderr": "",
+    "input_sha256": {
+      "main.adb": "ddad3ee7d79e2f7d8bc0f6e5bd894373fc611027bff064127868572f61f9816f",
+      "p.ads": "fe6987e79f30117f83b8c5786b6f6511db975dc69c1a1ffaed13b61c9d51759d",
+      "p.adb": "42f36cde3d58ad1b124c87c54949c25e7d48343ecefdc555aad22e3f21acb0cf"
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "host": "linux-x86_64",
+  "options": [
+    "--subdirs=explore/measure",
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=continue",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--steps=100000",
+    "--timeout=0",
+    "--memlimit=1000",
+    "--no-loop-unrolling",
+    "--no-inlining",
+    "--debug-save-vcs",
+    "-v",
+    "-j1"
+  ],
+  "runs": {
+    "matrix": {
+      "id": "20261218T213833-3fc7bc8bd37c",
+      "seconds": 161.01702664,
+      "worker_count": 1,
+      "affinity": [
+        4
+      ],
+      "start": "2026-12-18T21:38:43.101241+00:00",
+      "finish": "2026-12-18T21:41:24.118203+00:00",
+      "outcome": "success",
+      "journal_sha256": "721a6ca3ff64d1bb82d8c5acbe88787ab19133c8fe703f200849ac270c67e254",
+      "log_sha256": "78ab518b77205088c648134e1a4e760ef603054a8334694b1717cb759bc3e6f7",
+      "labels": [
+        "6-1-base",
+        "16-1-base",
+        "16-2-base",
+        "40-1-base",
+        "40-1-unchanged",
+        "40-1-edit",
+        "40-1-fresh",
+        "40-4-base",
+        "40-8-base",
+        "40-8-unchanged",
+        "40-8-edit",
+        "40-8-fresh",
+        "40-8p-base",
+        "80-8-base",
+        "80-1-base",
+        "168-8-base",
+        "168-1-base"
+      ]
+    },
+    "controls": {
+      "id": "20261218T214204-14cb5c593553",
+      "seconds": 93.565100674,
+      "worker_count": 1,
+      "affinity": [
+        4
+      ],
+      "start": "2026-12-18T21:42:14.103620+00:00",
+      "finish": "2026-12-18T21:43:47.668552+00:00",
+      "outcome": "success",
+      "journal_sha256": "983213b90aa21883d952c9896bc7374cba2c82610923147b884d952f90bc058a",
+      "log_sha256": "aa58a7a1a87ed0fcaa4ace1e65b624d7fc93ee8076b4baaa6f2a4b3e3dc4647e",
+      "labels": [
+        "21-1-base",
+        "42-2-base",
+        "84-4-base",
+        "168-8p-base",
+        "168-4-base",
+        "168-4p-base"
+      ]
+    }
+  },
+  "tool_sha256": {
+    "alr": "2e2b8de009b793ad2aed10096e162649bbcc5b0711e3c21785ebe8a1261c5d64",
+    "alt-ergo": "b21825912f28802662caee0005e4ea761a5087ce8c21f4dae510ae21bcc34189",
+    "cvc5": "eb2f46a6bc5fb8a3c81b3387fecb0e68ef5ed1a0c0c5908557254ceb8091b232",
+    "gcc": "238f4adafcb1425c84da6519068fdfcf33e57e406fc793e2958a9238789900de",
+    "gnat2why": "343682de485bb151e1817615acebab5b185504efdf2b082f1647cd41a14241f1",
+    "gnatls": "cdd3e2c74ca7d1f1e395d25523c3e233b206a880e4064e822f8015044d1715e2",
+    "gnatprove": "544e6da2eedc24ce87d9200d44f61e8e789726466e81e68bf8935489d7f5323e",
+    "gnatwhy3": "7c8c302f65a98e66159f6514045f4c2634aab5c556eea0a7d6fd1f39dc35a368",
+    "gprbuild": "aff9fde5ca766d5497da9dec185cb8b96878206a0d02512aa5685e1e56d0a4d3",
+    "python": "81d98c05d0d5ac32bc02a56e9354e7826556f94fbb2df9d399083ef38dbd1068",
+    "why3server": "143e182d167d3e290c974770d0b84b5f59cf70bf331de5208a36bd650b386a80",
+    "z3": "44c00197fc576e02775a493dad255a20bb41fa5b4c47378a5f9d090cbc1a25c5"
+  },
+  "prepared_sha256": {
+    "cases.py": "3cb440d648277effd5ed885a5628b911e4bf56d1ff9b0ee6fd49be66cf3e8717",
+    "measure.py": "050ef641c4875dd7319c82785291f7083c9b851e2b82698f097180f814c9b68d",
+    "gnatprove": "544e6da2eedc24ce87d9200d44f61e8e789726466e81e68bf8935489d7f5323e",
+    "alire.toml": "5f5e5e459ad972ce7d5f2db631f5140ae6820971ca8927bc07a306981a9570fd",
+    "alr": "2e2b8de009b793ad2aed10096e162649bbcc5b0711e3c21785ebe8a1261c5d64",
+    "bootstrap.py": "415b31960868345b9e81cba9e9ef4cc84c25b9904e707328eefa31d46e9ab3da",
+    "bootstrap_lean.py": "ae72d6967ebf458c4ccfccfd53d6a59da08767901f29e1ba1917dc2ad5623dff",
+    "check_evidence.py": "617c7a79d30626fff3ada063e510a3d0776dcc9b543ec9ceadaca5c62e0ef7ea",
+    "check_lean.py": "58fef394bca6327a1384b9bdd137bd1319991d68912a160dd60dd2851eb5ff98",
+    "dev.py": "e7a59f6da2d081c7bea559a06c50166e39d736817ba8ca0d448a5d03f78618a0",
+    "focused_proof.py": "550c24021ef118536d2fbc915958475e8e565e8028891d2d880b60c101ece7b0",
+    "platforms.py": "e7059a44a8eb19e6041718d2bf87cd69a2bb4747f4b95bd4e454317a925eac7d",
+    "proof_provenance.py": "2f54e3bf2fc860036f3deca5590967b6ead1be750ba565d22b67b35ce7663d6b",
+    "run_history.py": "f89f41ebc5869a755dc283847767197ba4a56a0064c6d7f0a8e25bb0c5adf0fb",
+    "run_macos.py": "f1c9d053d627208af92a9fda2a4e257314889afaa1eb37e64c63eb5ac845ceb1",
+    "python3.14": "81d98c05d0d5ac32bc02a56e9354e7826556f94fbb2df9d399083ef38dbd1068"
+  },
+  "archive_sha256": "b202c309c078fcc8195f7191496ebef52e1038cb11331187a8dc6a05c49a7bd8"
+}
