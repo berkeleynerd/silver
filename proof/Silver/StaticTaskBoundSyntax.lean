@@ -1,6 +1,7 @@
 module
 
 public import Silver.StaticTaskGraph
+public import Silver.ScalarWorkerPolicySites
 public meta import Silver.ProtectedToolLiterals
 
 @[expose] public section
@@ -16,6 +17,7 @@ def Graph.WorkerName.field : Graph.WorkerName → List Char
 def Graph.WorkerName.render (name : Graph.WorkerName) := driver_chars% "Item." ++ name.field
 
 namespace Bounds
+open ScalarWorkers.Report (Recipe recipe)
 
 inductive Side | evidence | report
 
@@ -149,6 +151,23 @@ def evidence : Evidence :=
     .count (.equal .routines .protectedRoutines), .count (.within .routines .workers),
     .main, .workers, .covered]⟩
 
+def scalarBounds (r : Recipe) : List Char :=
+  driver_chars% r###"if Info.Protected_Routine_Count = "### ++ (toString r.actions).toList ++
+  driver_chars% r###" then
+        Packages.Complete_Metadata (Source, Info) and then Packages.Has_Main_Declaration (Source, Info)
+        and then Info.Export_Count = 0 and then Info.Parameter_Count = "### ++ (toString r.formals).toList ++
+  driver_chars% r###"
+        and then Info.State_Count > 0 and then Workers.Count = "### ++ (toString r.tasks).toList ++
+  driver_chars% r###"
+        and then Info.Routines ("### ++ (toString r.helper).toList ++
+  driver_chars% r###").May_Read = Packages.Empty_State_Set
+        and then Info.Routines ("### ++ (toString r.helper).toList ++
+  driver_chars% r###").May_Write = Packages.Empty_State_Set
+        and then Silver_Static_Task_Reports.Valid
+          (Source, (Metadata.For_Package (Info) with delta Workers => Workers),
+           Metadata.Owned_Functions (Info), Metadata.Owned_Procedures (Info))
+      else "###
+
 def Evidence.render (p : Evidence) : List Char :=
   driver_chars% r###"   function Bound_Worker
      (Source : String; Info : Packages.Metadata; Item : Tasks.Worker) return Boolean is
@@ -158,7 +177,7 @@ def Evidence.render (p : Evidence) : List Char :=
 
    function Bound_Inventory
      (Source : String; Info : Packages.Metadata; Workers : Tasks.Topology) return Boolean is
-     ("### ++ join workerLine Bound.render p.inventory ++
+     ("### ++ scalarBounds recipe ++ join workerLine Bound.render p.inventory ++
   driver_chars% r###")
      with Global => null;"###
 
@@ -237,6 +256,99 @@ def report : Report :=
       .distinct (.graph .declaration) (.graph .declaration)],
     .rows [.procedure, .unlocked, .quiet, .isolated, .targeted, .owned [.first, .after, .count, .effects]]]⟩
 
+/-- The scalar tests precede the case split in the source. Common checks
+retain their relative order in both branches. -/
+def scalarViews (r : Recipe) : List Char :=
+  driver_chars% r###"   --  Both owned views preserve the package's one shared formal pool.
+   --  Main owns no part of this pool.
+   function Valid_Scalar_Views
+     (Source : String; Item : Context; Functions : Metadata.Functions.Metadata;
+      Procedures : Metadata.Procedures.Metadata) return Boolean is
+     (if not Metadata.Owns_Package (Item) then
+        Functions.Count = 0 and then Functions.Parameter_Count = 0
+        and then Procedures.Count = 0 and then Procedures.Parameter_Count = 0
+      else
+        Functions.Count = 1 and then Functions.Parameter_Count = "### ++ (toString r.formals).toList ++
+  driver_chars% r###"
+        and then Procedures.Count = "### ++ (toString r.actions).toList ++
+  driver_chars% r###" and then Procedures.Parameter_Count = "### ++ (toString r.formals).toList ++
+  driver_chars% r###"
+        and then Functions.Items (1).First = Item.Routines ("### ++ (toString r.helper).toList ++
+  driver_chars% r###").Name.First
+        and then Functions.Items (1).After = Item.Routines ("### ++ (toString r.helper).toList ++
+  driver_chars% r###").Name.After
+        and then Functions.Items (1).Count = 1 and then Functions.Items (1).Formal_First = "### ++ (toString r.argument).toList ++
+  driver_chars% r###"
+        and then Functions.Items (1).Result_Kind = Metadata.Functions.Integer_Kind
+        and then Functions.Items (1).Result_Bounds = Silver_Scalars.Full
+        and then (for all I in 1 .. "### ++ (toString r.actions).toList ++
+  driver_chars% r###" =>
+          Procedures.Items (I).First = Item.Routines (I).Name.First
+          and then Procedures.Items (I).After = Item.Routines (I).Name.After
+          and then Procedures.Items (I).Count = (if I = 1 then 0 else 1)
+          and then Procedures.Items (I).Formal_First = I - 1
+          and then Procedures.Items (I).Effects.Direct_Uses = Silver_Names.No_Operations
+          and then Procedures.Parameters (I).Mode =
+            (if I = "### ++ (toString r.output).toList ++
+  driver_chars% r###" then Metadata.Procedures.Output else Metadata.Procedures.Input)
+          and then Procedures.Parameters (I).Kind = Metadata.Functions.Integer_Kind
+          and then Procedures.Parameters (I).Bounds = Silver_Scalars.Full
+          and then Procedures.Parameters (I).Type_Id = 0
+          and then Procedures.Parameters (I).First = Functions.Parameters (I).First
+          and then Procedures.Parameters (I).After = Functions.Parameters (I).After
+          and then Functions.Parameters (I).Kind = Metadata.Functions.Integer_Kind
+          and then Functions.Parameters (I).Bounds = Silver_Scalars.Full
+          and then Functions.Parameters (I).Type_Id = 0
+          and then Item.Routines (I + 1).Name.After <= Procedures.Parameters (I).First
+          and then Packages.Valid_Name
+            (Source, (Procedures.Parameters (I).First, Procedures.Parameters (I).After))
+          and then Procedures.Parameters (I).After <=
+            (case I is
+               when 1 => Item.Routines ("### ++ (toString r.publish).toList ++
+  driver_chars% r###").Name.First,
+               when 2 => Item.Protected_Spec_End.First,
+               when others => Item.Workers.Items (1).Declaration.First)))
+     with Global => null;
+
+   function Valid_Scalar
+     (Source : String; Item : Context; Functions : Metadata.Functions.Metadata;
+      Procedures : Metadata.Procedures.Metadata) return Boolean is
+     (Item.Workers.Count = "### ++ (toString r.tasks).toList ++
+  driver_chars% r###" and then Item.Routine_Count = "### ++ (toString r.routines).toList ++
+  driver_chars% r###"
+      and then Item.Workers.Items (1).Target /= Item.Workers.Items (2).Target
+      and then Item.Routines ("### ++ (toString r.helper).toList ++
+  driver_chars% r###").Kind = Packages.Function_Routine
+      and then Packages.In_Unit (Item.Routines ("### ++ (toString r.helper).toList ++
+  driver_chars% r###").Body_Range, Item.Source_Units (Units.Package_Body))
+      and then Item.Routines ("### ++ (toString r.helper).toList ++
+  driver_chars% r###").Name.After <= Item.Workers.Items (1).Declaration.First
+      and then Item.Routines ("### ++ (toString r.helper).toList ++
+  driver_chars% r###").Body_Range.After <= Item.Workers.Items (1).Completion.First
+      and then (for all I in 1 .. "### ++ (toString r.actions).toList ++
+  driver_chars% r###" =>
+        Item.Routines (I).Kind = Packages.Procedure_Routine
+        and then Item.Routines (I).Has_Explicit_Output = (I = "### ++ (toString r.take).toList ++
+  driver_chars% r###"))
+      and then (for all I in 1 .. "### ++ (toString r.routines).toList ++
+  driver_chars% r###" =>
+        not Item.Routines (I).Acquires_Protected
+        and then not Item.Routines (I).May_Output
+        and then Item.Routines (I).Direct_Callees = Packages.Empty_Routine_Set)
+      and then (for all I in Tasks.Worker_Index =>
+        Valid_Sites (Source, Item, Item.Workers.Items (I)))
+      and then Valid_Scalar_Views (Source, Item, Functions, Procedures))
+     with Global => null;
+
+"###
+
+def Valid.shared : Valid → Bool
+  | .count (.within ..) | .count (.equal .protectedRoutines _) | .functions | .parameters
+  | .procedures | .rows _ => false
+  | _ => true
+
+def reportLine := driver_chars% "\n         and then "
+
 def Report.render (p : Report) : List Char :=
   driver_chars% r###"   function Valid_Worker
      (Source : String; Item : Context; W : Tasks.Worker) return Boolean is
@@ -244,11 +356,30 @@ def Report.render (p : Report) : List Char :=
   driver_chars% r###")
      with Global => null;
 
-   function Valid
+"### ++ ScalarWorkers.Report.Native.renderSites ++ ['\n', '\n'] ++ scalarViews recipe ++
+  driver_chars% r###"   function Valid
      (Source : String; Item : Context; Functions : Metadata.Functions.Metadata;
       Procedures : Metadata.Procedures.Metadata) return Boolean is
      ("### ++ p.bypass.render .report ++ driver_chars% " = 0 or else\n        (" ++
-    join (driver_chars% "\n         and then ") Valid.render p.active ++ driver_chars% "));"
+    join reportLine Valid.render (p.active.filter Valid.shared) ++ reportLine ++
+    driver_chars% "(if Scalar (Item) then Valid_Scalar (Source, Item, Functions, Procedures)\n         else " ++
+    join reportLine Valid.render ((p.active.filter fun v => !v.shared).dropLast) ++ reportLine ++
+    driver_chars% r###"(for all I in 1 .. Item.Workers.Count =>
+           Item.Workers.Items (I).Scalar = Tasks.Scalar_Sites'(others => <>))"### ++ reportLine ++
+    join reportLine Valid.render (p.active.reverse.take 1) ++ driver_chars% ")));"
+
+/-- The ordinary interpreter's list is the permutation of the common
+tests followed by the legacy procedure-only tests. -/
+theorem split_valid (ok : Valid → Prop) :
+    (∀ v ∈ report.active, ok v) ↔
+      (∀ v ∈ report.active.filter Valid.shared, ok v) ∧
+      (∀ v ∈ (report.active.filter fun v => !v.shared).dropLast, ok v) ∧
+      (∀ v ∈ report.active.reverse.take 1, ok v) := by
+  have tail : (report.active.filter fun v => !v.shared).dropLast ++
+      report.active.reverse.take 1 = report.active.filter fun v => !v.shared := rfl
+  rw [← List.forall_mem_append, tail]
+  simp only [List.mem_filter]
+  grind
 
 end Bounds
 end Silver.Packages.ProtectedObjects.StaticTasks
