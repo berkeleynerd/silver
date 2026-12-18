@@ -27,6 +27,16 @@ The [authorized research sequence](#2026-12-18--integrate-the-periodic-mailbox-a
 starts with the Jorvik reassessment in [#422](https://github.com/berkeleynerd/silver/issues/422).
 Any wider language support requires a separate owner decision.
 
+## 2026-12-18 — Assess compositional verification
+
+After the [Jorvik assessment in PR #612](https://github.com/berkeleynerd/silver/pull/612),
+the owner said **“Proceed.”** to the next [authorized research item](#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research),
+[#601](https://github.com/berkeleynerd/silver/issues/601).
+The [assessment](research/compositional-verification.md) compares the
+cost and assurance implications of smaller functions, package boundaries
+and incremental proof for chat and game rules. The scope leaves production
+limits, implementation, feature selection and merging unchanged.
+
 ## 2026-12-18 — Integrate the periodic mailbox and authorize follow-up research
 
 The owner replied **“Authorized. Please proceed.”** to the proposed

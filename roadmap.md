@@ -66,6 +66,13 @@ If a limit binds, retain the example and measurement for the
 Runnable demonstrations complement the [required assurance](development.md)
 for every admitted program and composition.
 
+The [#601 assessment](docs/research/compositional-verification.md)
+found that smaller ordinary functions reduced proof time on the largest
+[chat and pickup examples](docs/evidence/composition-601-20261218/README.md).
+Those Ada/SPARK examples exceed current Silver support. Keep fresh
+whole-application verification. A rule change can preserve arithmetic
+safety while changing which player receives a message.
+
 At each [delivery handoff](docs/planning.md#delivery-batches), update
 **Where we are** with the latest runnable evidence, the first remaining
 obstacle and the next owner decision. Explain any change of direction.
@@ -96,6 +103,13 @@ preserves this response and uses its complete validation, with only the three
 affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
+> **2026-12-18 update.** The “Next” entries below record the original
+> research order. Both assessments are now available for review.
+> [#422](https://github.com/berkeleynerd/silver/pull/612) recommends
+> a static worker that receives a value, calls a function outside the
+> lock and publishes a result. The [#601 study](docs/research/compositional-verification.md)
+> finds no need to wait for proof caching. The owner decides whether
+> to select that worker change.
 
 **Next research — [compositional verification #601](https://github.com/berkeleynerd/silver/issues/601).**
 Assess which proofs can be reused when a session handler or world rule
@@ -1271,6 +1285,14 @@ strict/extended assurance-mode packages. Complete feature-local report accountin
 remains part of division's assurance within the existing bounds.
 
 ### Unbounded programs
+
+**Research assessed on 2026-12-18.** The [compositional verification
+study](docs/research/compositional-verification.md#where-size-still-matters)
+identifies source and value bounds that must be separated before raising
+the 4,096-byte limit. The smallest proposed comparison uses Main and
+two independent packages within today's aggregate budgets, a subset
+of [#457](https://github.com/berkeleynerd/silver/issues/457).
+Implementation and further scaling remain open decisions.
 
 **Capacity derivation deferred 2026-10-24; language development resumes.** The
 owner approved deferring the full #119 derivation after an
