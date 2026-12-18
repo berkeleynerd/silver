@@ -13,6 +13,11 @@ their original deadlines. At the guard limit the worker can consume
 CPU indefinitely without another wait or signal. The assurance claim
 excludes deadlines, dispatch guarantees and fairness.
 
+The [independent closing review](final-review.md) on December 18
+found no remaining blocker for this scope. It matched the evidence at
+[`1fac4d0948`](https://github.com/berkeleynerd/silver/commit/1fac4d09483dd5c2b40a86ef9f360b926140c45d)
+to the implementation above. The owner retains the merge decision.
+
 ## Coverage of #420
 
 | Issue | Evidence |
@@ -176,3 +181,7 @@ were unavailable for independent verification.
 | `clock_run_inventory` | `gpt-6.2-sol` | Extra High | 43,804 | 24,435 | 0.91 | Journal selection and reservation checks |
 | `clock_form_diagnosis` | `gpt-6.3-astra` | Max | 600 | 19,209 | 3.88 | Read_Form timeout and proposed equality |
 | `clock_repair_review` | `gpt-6.3-astra` | Max | 371 | 13,542 | 2.16 | Independent review of #598 and its source certificates |
+| `clock_final_review` | `gpt-6.3-astra` | Max | ≥384 | 3,642 | 1.31 | Independent verification of the final Linux evidence and remaining scope |
+
+The closing review lasted at least 384 seconds. Its usage figures are partial,
+through 02:10:54 UTC on December 18.
