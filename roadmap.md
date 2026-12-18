@@ -103,27 +103,22 @@ preserves this response and uses its complete validation, with only the three
 affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
-> **2026-12-18 update.** The “Next” entries below record the original
-> research order. Both assessments are now available for review.
-> [#422](https://github.com/berkeleynerd/silver/pull/612) recommends
-> a static worker that receives a value, calls a function outside the
-> lock and publishes a result. The [#601 study](docs/research/compositional-verification.md)
-> finds no need to wait for proof caching. The owner decides whether
-> to select that worker change.
 
-**Next research — [compositional verification #601](https://github.com/berkeleynerd/silver/issues/601).**
-Assess which proofs can be reused when a session handler or world rule
-changes, and which checks always cover the entire application.
-[Authorized capacity research](docs/session-memory.md#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research)
-may measure chat and MUD sources and probe larger inputs under resource
-guards. The production limit remains 4,096 bytes.
+**Next owner decision.** A static worker could receive a scalar, call
+a user function outside the lock and publish the result. This would
+let a worker process a command under the current scheduling restrictions.
+The [research merges](docs/session-memory.md#2026-12-18--merge-the-worker-and-verification-assessments)
+leave implementation open.
 
-**Assessed on 2026-12-18 — [Jorvik #422](https://github.com/berkeleynerd/silver/issues/422).**
-The [worker comparison](docs/jorvik-reassessment.md) recommends scalar
-data transfer and a user function outside the lock before additional
-entries, more waiting callers, richer barriers or relative delays.
-The [owner selected research](docs/session-memory.md#2026-12-18--assess-computation-inside-static-workers).
-Any implementation needs a separate decision.
+**Completed on 2026-12-18 — [Jorvik #422](https://github.com/berkeleynerd/silver/issues/422)
+and [compositional verification #601](https://github.com/berkeleynerd/silver/issues/601).**
+The [worker assessment](docs/jorvik-reassessment.md) recommends retaining
+the current restrictions. The [verification study](docs/research/compositional-verification.md)
+recommends smaller ordinary functions and fresh whole-application checks.
+The worker proposal can proceed independently of proof caching or a
+higher source limit. [Authorized capacity research](docs/session-memory.md#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research)
+keeps its resource guards and the 4,096-byte production limit remains
+in place.
 
 **Merged on 2026-12-18 — integrated Ravenscar mailbox
 [#421](https://github.com/berkeleynerd/silver/issues/421).** The
