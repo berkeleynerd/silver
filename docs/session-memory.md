@@ -1,5 +1,18 @@
 # Session memory
 
+## 2026-12-18 — Merge the periodic mailbox
+
+After the [additional Carbon High review](periodic-workers.md#mailbox-merge-and-additional-review),
+the owner instructed **“Merge and then present the next unit of work.”**
+[PR #610](https://github.com/berkeleynerd/silver/pull/610) merged into
+`main` at [`934f312f0c`](https://github.com/berkeleynerd/silver/commit/934f312f0cf7e172a73083df5eed24676c6deb0c)
+with the exact tree of reviewed head `5fc6b414fb`. This completes
+[#421](https://github.com/berkeleynerd/silver/issues/421) and
+[Ravenscar foundations](https://github.com/berkeleynerd/silver/milestone/28).
+The [authorized research sequence](#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research)
+starts with the Jorvik reassessment in [#422](https://github.com/berkeleynerd/silver/issues/422).
+Any wider language support requires a separate owner decision.
+
 ## 2026-12-18 — Integrate the periodic mailbox and authorize follow-up research
 
 The owner replied **“Authorized. Please proceed.”** to the proposed

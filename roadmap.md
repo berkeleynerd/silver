@@ -26,9 +26,11 @@ cover both worker orders. A caller can remain queued after the last release. The
 [service rules](docs/periodic-workers.md#waiting-consumer) give no
 fairness, delivery or deadline guarantee. Two-user chat still needs
 external input, output and independent sessions.
-After the owner merges the mailbox, [#422](https://github.com/berkeleynerd/silver/issues/422)
-reassesses Jorvik against observed proof costs and concrete needs.
-The [Ravenscar sequence](#ravenscar-priority--2026-11-22) remains in effect.
+With the [mailbox merged](docs/periodic-workers.md#mailbox-merge-and-additional-review),
+[#422](https://github.com/berkeleynerd/silver/issues/422) will assess
+whether two fixed session slots and a single owner for world updates
+need wider concurrency support. The owner can then decide whether any
+relaxation justifies its proof and runtime costs.
 
 **How we'll recognize progress.** These are proposed demonstrations for
 choosing future work. Their implementation and exact bounds remain open.
@@ -94,7 +96,14 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Selected on 2026-12-18 — integrated Ravenscar mailbox
+**Next — [Jorvik reassessment #422](https://github.com/berkeleynerd/silver/issues/422).**
+Compare the delivered mailbox with the needs of [two-user chat and a
+playable MUD](#playable-multiplayer-mud). Assess additional protected
+entries, more queued callers, richer barriers and relative delays.
+Identify the smallest useful change or explain why the current
+restrictions should stay. Keep interactive I/O and capacity gaps separate.
+
+**Merged on 2026-12-18 — integrated Ravenscar mailbox
 [#421](https://github.com/berkeleynerd/silver/issues/421).** The
 [owner selected](docs/session-memory.md#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research)
 the [combined driver](docs/ravenscar-tasking-plan.md#integrated-mailbox-delivery)
@@ -104,7 +113,8 @@ object with a waiting consumer. Both task orders are supported. The
 covers both orders. The
 [Rosetta assessment](rosetta/assessment-periodic-mailbox-20261218.md)
 retains the existing stages. **Events** also requires independent manual
-reset. The owner retains the feature merge decision.
+reset. [PR #610](https://github.com/berkeleynerd/silver/pull/610)
+[completed the milestone](docs/session-memory.md#2026-12-18--merge-the-periodic-mailbox).
 
 | Order | Required result | Issue |
 | --- | --- | --- |
@@ -114,8 +124,8 @@ reset. The owner retains the feature merge decision.
 | 4 | Connect both workers, both operations and all timing sites to actual proof and build evidence | [#605](https://github.com/berkeleynerd/silver/issues/605) |
 | 5 | Deliver the sample, assess Rosetta, validate the composition and obtain independent review | [#606](https://github.com/berkeleynerd/silver/issues/606) |
 
-The next assessments are [Jorvik](https://github.com/berkeleynerd/silver/issues/422)
-and then [compositional verification](https://github.com/berkeleynerd/silver/issues/601).
+[Compositional verification #601](https://github.com/berkeleynerd/silver/issues/601)
+follows the Jorvik assessment.
 Early capacity research may measure chat and MUD sources and probe
 larger inputs under resource guards. The production limit remains
 4,096 bytes. Further language changes require an owner decision.
@@ -395,8 +405,7 @@ The selected language delivery sequence is
 its [bounded plan](docs/ravenscar-tasking-plan.md) records scope, dependencies,
 assurance questions and completion criteria. The package increment is complete
 as recorded below. The completed #444 and #445 batches preceded #417. The
-near-term queue records the merged #417 through #420 increments.
-#421 began with feasibility and remains open for integrated assurance.
+near-term queue records the merged #417 through #421 increments.
 
 **Complete on Linux, 2026-11-30 (PR #424):** the
 [repaired checkpoint](docs/bounded-library-packages.md#external-review-validation--2026-11-30)
@@ -426,7 +435,8 @@ authorized by this delivery.
 | Cross-cutting; final delivery | Compiler-owned profile configuration, runtime feasibility and integrated tasking assurance | [#421](https://github.com/berkeleynerd/silver/issues/421) |
 
 The initial #421 configuration and runtime feasibility check preceded
-the protected object proofs. Integrated assurance remains open. The pinned
+the protected object proofs. The [integrated delivery](docs/evidence/integrated-mailbox-602-20261218/delivery/README.md)
+completed the Linux assurance work. The pinned
 [SPARK concurrency guide](references/spark/16.1/docs/ug/en/source/concurrency.rst)
 permits `pragma Profile (Ravenscar)` and
 `pragma Partition_Elaboration_Policy (Sequential)` in a configuration file.
@@ -436,11 +446,11 @@ uses Jorvik with seven additional restrictions and Sequential elaboration
 to enforce those requirements throughout proof, build and binding.
 The Oracle's sole permitted pragma in application source is unchanged.
 The wider Jorvik feature assessment remains with #422.
-Confirm the pinned toolchain/runtime recipe and its documented assumptions;
-this plan requires no Oracle amendment or hidden replacement of author source.
+The [runtime qualification](docs/evidence/integrated-mailbox-602-20261218/runtime.md)
+records the pinned toolchain and its assumptions.
 The admitted forms fix the resource, shared-state, caller and queue bounds
 described above. The [periodic worker](docs/periodic-workers.md#where-releases-end)
-stops issuing releases at clock exhaustion. Integration must cover a consumer
+stops issuing releases at clock exhaustion. Integration covers a consumer
 that can remain queued after the last release, along with the combined
 priority, resource and runtime assumptions. Records, task arrays and a
 general-purpose library system remain outside this scope.
@@ -1691,7 +1701,7 @@ implementation work. The owner's
 [Ravenscar priority of 2026-11-22](#ravenscar-priority--2026-11-22) supersedes the
 former plan to wait until the natural surface was filled out before reassessing
 parallelism. Bounded packages, protected state, static tasks, entries and absolute
-delay have merged. Integrated assurance precedes the Jorvik reassessment.
+delay have merged. The integrated mailbox completes the Ravenscar sequence.
 General records, enumerations, generics, heap allocation and
 general `while` loops are not prerequisites for this fragment. The pinned SPARK
 guide permits Ravenscar and sequential-elaboration pragmas in compiler-owned

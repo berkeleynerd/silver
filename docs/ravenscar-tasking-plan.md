@@ -43,12 +43,11 @@ progression before considering concurrency. That planning selection alone did
 not authorize implementation or an Oracle amendment.
 
 The named-array review response and validation are complete in merged PR #412.
-[Milestone 28](https://github.com/berkeleynerd/silver/milestone/28) remains active.
-Library packages, protected objects, static tasks, protected entries and
-periodic workers (#416–#420) have merged. Integrated assurance (#421)
-remains open.
-The milestone describes one small useful Ravenscar-compatible fragment, not all
-Ada tasking, every profile-permitted construct or a new task scheduler/runtime.
+[Milestone 28](https://github.com/berkeleynerd/silver/milestone/28) closed
+on 2026-12-18. Library packages, protected objects, static tasks,
+protected entries and periodic workers (#416–#420) culminated in the
+[integrated mailbox](#integrated-mailbox-delivery) and its assurance (#421).
+The supported fragment is bounded by the forms below.
 
 ## Ordered increments and completion boundaries
 
@@ -214,8 +213,10 @@ and nested protected calls stay outside this fragment.
 
 The [delivery sequence](../roadmap.md#near-term-feature-queue) ties both
 orders to the source reader, proof and build reports and integrated
-checks. The [Jorvik reassessment](https://github.com/berkeleynerd/silver/issues/422)
-follows the owner's merge decision.
+checks. The [merge of PR #610](periodic-workers.md#mailbox-merge-and-additional-review)
+completed #421. The [Jorvik reassessment](https://github.com/berkeleynerd/silver/issues/422)
+will use the measured costs and the needs of
+[two-user chat and a multiplayer MUD](../roadmap.md#playable-multiplayer-mud).
 
 ## Concrete drivers and boundaries
 
@@ -315,8 +316,9 @@ instead. These examples complement the safety proof over all schedules.
 The initial #421 feasibility check covered the pinned runtime and
 configuration on Linux. The [periodic worker evidence](periodic-workers.md#verification)
 identifies the clock obligations and report entities for one worker.
-Integrated assurance must also account for the entry caller and the
-effects of both workers in the same application. Existing GNAT and OS
+The [integrated proof review](evidence/integrated-mailbox-602-20261218/delivery/independent-correspondence-review.md)
+accounts for the entry caller and the effects of both workers in the
+same application. Existing GNAT and OS
 runtime components retain their documented trusted status. Any new
 Silver-owned wrappers must be SPARK with complete native verification.
 
