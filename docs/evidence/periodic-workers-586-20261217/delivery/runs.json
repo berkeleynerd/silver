@@ -1,0 +1,5174 @@
+[
+  {
+    "run_id": "20261217T004624-e92b72effbae",
+    "task": "#586",
+    "kind": "build",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 4,
+        "automatic": 4,
+        "requested": 4
+      }
+    },
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-17T00:46:34.167434+00:00",
+    "input_fingerprint": "7a0e1dc07ecc9e5c900176eddce3a54502bea332ef3480862d4e8703321cd9ac",
+    "mode": "build",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T00:46:52.785796+00:00",
+    "seconds": 18.618,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T004720-b07b91b0aeff",
+    "task": "#586",
+    "kind": "tool-gnatprove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 4,
+        "automatic": 4,
+        "requested": 4
+      }
+    },
+    "scope": [
+      "mode:all",
+      "project:probes/cases/recheck-production-io/probe.gpr"
+    ],
+    "started": "2026-12-17T00:47:33.341967+00:00",
+    "input_fingerprint": "3c5eb25c8433fb73bad1a9528e9fd40af5908362c4e9fbce11fa6e3949e5c413",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation; periodic producer alongside source and semantics work",
+    "gnatprove_options": [
+      "--subdirs=explore/application",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000"
+    ],
+    "tool_arguments": [
+      "clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+      "-P",
+      "probes/cases/recheck-production-io/probe.gpr",
+      "--subdirs=explore/application",
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=continue",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000",
+      "--no-loop-unrolling",
+      "--no-inlining",
+      "-v"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T00:47:53.938049+00:00",
+    "seconds": 20.596,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T004754-4c1d9c5be4d1",
+    "task": "#586",
+    "kind": "tool-gnatprove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 4,
+        "automatic": 4,
+        "requested": 4
+      }
+    },
+    "scope": [
+      "mode:all",
+      "project:probes/cases/clock-production-io/probe.gpr"
+    ],
+    "started": "2026-12-17T00:48:04.074645+00:00",
+    "input_fingerprint": "432d44e21f248ecb0d69a5bf0c69b60af9794eea36be46ef25a6396266713b99",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation; periodic producer alongside source and semantics work",
+    "gnatprove_options": [
+      "--subdirs=explore/application",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000"
+    ],
+    "tool_arguments": [
+      "clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+      "-P",
+      "probes/cases/clock-production-io/probe.gpr",
+      "--subdirs=explore/application",
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=continue",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000",
+      "--no-loop-unrolling",
+      "--no-inlining",
+      "-v"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T00:48:26.524827+00:00",
+    "seconds": 22.45,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T004826-cb9e70cac6c6",
+    "task": "#586",
+    "kind": "tool-gnatprove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 4,
+        "automatic": 4,
+        "requested": 4
+      }
+    },
+    "scope": [
+      "mode:all",
+      "project:probes/cases/guarded-production-io/probe.gpr"
+    ],
+    "started": "2026-12-17T00:48:36.094679+00:00",
+    "input_fingerprint": "fd7903d3c91e8baffeed8b4174bb76ef36adfeaf644b57f3fa98a488e9c5dff9",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation; periodic producer alongside source and semantics work",
+    "gnatprove_options": [
+      "--subdirs=explore/application",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000"
+    ],
+    "tool_arguments": [
+      "clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+      "-P",
+      "probes/cases/guarded-production-io/probe.gpr",
+      "--subdirs=explore/application",
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=continue",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000",
+      "--no-loop-unrolling",
+      "--no-inlining",
+      "-v"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T00:48:58.290366+00:00",
+    "seconds": 22.196,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T004858-c0886a922c37",
+    "task": "#586",
+    "kind": "tool-gnatprove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 4,
+        "automatic": 4,
+        "requested": 4
+      }
+    },
+    "scope": [
+      "mode:all",
+      "project:probes/cases/park-production-io/probe.gpr"
+    ],
+    "started": "2026-12-17T00:49:07.958880+00:00",
+    "input_fingerprint": "8d95446b1c69888cff58dc96c891b96980aa5a249158e330be2f42113fa5567d",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation; periodic producer alongside source and semantics work",
+    "gnatprove_options": [
+      "--subdirs=explore/application",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000"
+    ],
+    "tool_arguments": [
+      "clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+      "-P",
+      "probes/cases/park-production-io/probe.gpr",
+      "--subdirs=explore/application",
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=continue",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000",
+      "--no-loop-unrolling",
+      "--no-inlining",
+      "-v"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T00:49:25.307945+00:00",
+    "seconds": 17.349,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T004925-6d6f71b2a2bc",
+    "task": "#586",
+    "kind": "tool-gnatprove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 4,
+        "automatic": 4,
+        "requested": 4
+      }
+    },
+    "scope": [
+      "mode:all",
+      "project:probes/cases/maximum-production-io/probe.gpr"
+    ],
+    "started": "2026-12-17T00:49:34.848378+00:00",
+    "input_fingerprint": "92136620c5fb2e79f04b14e9e7dba7e15baff29bc876064359c4a0c007d667f6",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation; periodic producer alongside source and semantics work",
+    "gnatprove_options": [
+      "--subdirs=explore/application",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000"
+    ],
+    "tool_arguments": [
+      "clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+      "-P",
+      "probes/cases/maximum-production-io/probe.gpr",
+      "--subdirs=explore/application",
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=continue",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000",
+      "--no-loop-unrolling",
+      "--no-inlining",
+      "-v"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T00:49:51.932436+00:00",
+    "seconds": 17.084,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T004952-4ca0ac0a0275",
+    "task": "#586",
+    "kind": "tool-gnatprove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 4,
+        "automatic": 4,
+        "requested": 4
+      }
+    },
+    "scope": [
+      "mode:all",
+      "project:probes/cases/minimum-production-io/probe.gpr"
+    ],
+    "started": "2026-12-17T00:50:01.557123+00:00",
+    "input_fingerprint": "12e4faa2925a85c09dee3c5e9b131d6c6689fa3a1806b3df55eae02e80f6766e",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation; periodic producer alongside source and semantics work",
+    "gnatprove_options": [
+      "--subdirs=explore/application",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000"
+    ],
+    "tool_arguments": [
+      "clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+      "-P",
+      "probes/cases/minimum-production-io/probe.gpr",
+      "--subdirs=explore/application",
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=continue",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000",
+      "--no-loop-unrolling",
+      "--no-inlining",
+      "-v"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T00:50:18.529012+00:00",
+    "seconds": 16.972,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T005018-40bdcf436000",
+    "task": "#586",
+    "kind": "tool-gnatprove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 4,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 4,
+        "automatic": 4,
+        "requested": 4
+      }
+    },
+    "scope": [
+      "mode:all",
+      "project:probes/cases/unguarded-production-io/probe.gpr"
+    ],
+    "started": "2026-12-17T00:50:28.058689+00:00",
+    "input_fingerprint": "0fe18ce2e63a7d7f73b07499370e01d3f41cf41e75c2d8d2ae83c3ba07345e21",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation; periodic producer alongside source and semantics work",
+    "gnatprove_options": [
+      "--subdirs=explore/application",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000"
+    ],
+    "tool_arguments": [
+      "clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+      "-P",
+      "probes/cases/unguarded-production-io/probe.gpr",
+      "--subdirs=explore/application",
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=continue",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000",
+      "--no-loop-unrolling",
+      "--no-inlining",
+      "-v"
+    ],
+    "status": "failure",
+    "finished": "2026-12-17T00:50:53.926173+00:00",
+    "seconds": 25.868,
+    "returncode": 1,
+    "error": "CalledProcessError: Command '['clock-420/.tools/linux-x86_64/alr/bin/alr', '-s', 'clock-420/.tools/linux-x86_64/alire/settings', '-C', 'clock-420/.silver/linux-x86_64/toolchain', '-n', '--no-tty', 'exec', '--', 'clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove', '-P', 'probes/cases/unguarded-production-io/probe.gpr', '--subdirs=explore/application', '-U', '--mode=all', '--report=all', '--warnings=continue', '--checks-as-errors=on', '--level=2', '--prover=cvc5,z3,altergo', '--steps=100000', '--timeout=0', '--memlimit=1000', '--no-loop-unrolling', '--no-inlining', '-v', '-j4']' returned non-zero exit status 1.",
+    "failure_keys": [
+      "protected_example.adb:16:26:VC_RANGE_CHECK"
+    ],
+    "failure_identities": {
+      "Protected_Example.Producer:VC_RANGE_CHECK": [
+        "protected_example.adb:16:26:VC_RANGE_CHECK"
+      ]
+    },
+    "retained_report_count": 8
+  },
+  {
+    "run_id": "20261217T005104-e3658e1fadb5",
+    "task": "#586",
+    "kind": "tool-gprbuild",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "mode:all",
+      "project:probes/cases/guarded-production-io/probe.gpr"
+    ],
+    "started": "2026-12-17T00:51:14.481158+00:00",
+    "input_fingerprint": "6e1df4fdf7e2c2b64d981df62443de5abe104329aa9fb9be84055ded36c53276",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation; periodic producer alongside source and semantics work",
+    "tool_arguments": [
+      "gprbuild",
+      "-P",
+      "probes/cases/guarded-production-io/probe.gpr",
+      "--subdirs=native",
+      "-p",
+      "-v",
+      "-cargs:Ada",
+      "-gnatdM",
+      "-gargs"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T00:51:25.438879+00:00",
+    "seconds": 10.958,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T005126-bd110f4a2117",
+    "task": "#586",
+    "kind": "tool-gnatprove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "mode:all",
+      "project:probes/cases/guarded-min-production-io/probe.gpr"
+    ],
+    "started": "2026-12-17T00:51:35.809218+00:00",
+    "input_fingerprint": "2dcc98d77884711026dff62848ca24a23296d01980d6a1aecd5f948ff8707eac",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation; periodic producer alongside source and semantics work",
+    "gnatprove_options": [
+      "--subdirs=explore/application",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000"
+    ],
+    "tool_arguments": [
+      "clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+      "-P",
+      "probes/cases/guarded-min-production-io/probe.gpr",
+      "--subdirs=explore/application",
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=continue",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000",
+      "--no-loop-unrolling",
+      "--no-inlining",
+      "-v"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T00:51:54.290964+00:00",
+    "seconds": 18.482,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T005154-80818a8d9dba",
+    "task": "#586",
+    "kind": "tool-gnatprove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "mode:all",
+      "project:probes/cases/guarded-max-production-io/probe.gpr"
+    ],
+    "started": "2026-12-17T00:52:03.941277+00:00",
+    "input_fingerprint": "d242bc514fbd88d36ac8745552283cf18141f8341021d3cb777be94a404750c3",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation; periodic producer alongside source and semantics work",
+    "gnatprove_options": [
+      "--subdirs=explore/application",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000"
+    ],
+    "tool_arguments": [
+      "clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+      "-P",
+      "probes/cases/guarded-max-production-io/probe.gpr",
+      "--subdirs=explore/application",
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=continue",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000",
+      "--no-loop-unrolling",
+      "--no-inlining",
+      "-v"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T00:52:33.893012+00:00",
+    "seconds": 29.952,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T005203-711df44d5f66",
+    "task": "#588",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.PeriodicTime"
+    ],
+    "started": "2026-12-17T00:52:13.227723+00:00",
+    "input_fingerprint": "db01e192c071a2bdee03958be730402fdadfd518b77edb157197affdf90fc3e9",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with producer and source proof",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "failure",
+    "finished": "2026-12-17T00:52:33.558388+00:00",
+    "seconds": 20.331,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicTime.lean:157:41:This simp argument is unused:",
+      "lean:build:Silver/PeriodicTime.lean:158:55:This simp argument is unused:",
+      "lean:build:Silver/PeriodicTime.lean:160:22:Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "lean:build:Silver/PeriodicTime.lean:160:22:`dif_pos` has been deprecated: Use `dite_eq_left` instead",
+      "lean:build:Silver/PeriodicTime.lean:167:22:Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+      "lean:build:Silver/PeriodicTime.lean:167:22:`dif_neg` has been deprecated: Use `dite_eq_right` instead",
+      "lean:build:Silver/PeriodicTime.lean:228:12:omega could not prove the goal:",
+      "lean:build:Silver/PeriodicTime.lean:36:11:unsolved goals",
+      "lean:build:Silver/PeriodicTime.lean:42:11:unsolved goals",
+      "lean:build:Silver/PeriodicTime.lean:46:70:unsolved goals",
+      "lean:build:Silver/PeriodicTime.lean:50:70:unsolved goals"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T005234-9b5729d139ef",
+    "task": "#586",
+    "kind": "tool-gnatprove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "mode:all",
+      "project:probes/cases/guarded-late-production-io/probe.gpr"
+    ],
+    "started": "2026-12-17T00:52:43.594584+00:00",
+    "input_fingerprint": "be0384ce337626409b566a9d02899eeecdd3916f0c740eaa4c227315be6b4a38",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation; periodic producer alongside source and semantics work",
+    "gnatprove_options": [
+      "--subdirs=explore/application",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000"
+    ],
+    "tool_arguments": [
+      "clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+      "-P",
+      "probes/cases/guarded-late-production-io/probe.gpr",
+      "--subdirs=explore/application",
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=continue",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000",
+      "--no-loop-unrolling",
+      "--no-inlining",
+      "-v"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T00:53:09.857443+00:00",
+    "seconds": 26.262,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T005259-64bd9c7f09af",
+    "task": "#588",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.PeriodicTime"
+    ],
+    "started": "2026-12-17T00:53:09.609377+00:00",
+    "input_fingerprint": "59349a39d319ce1ab3c79d9e9d0822716a03da1489b960837f28c98f1210c3ba",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with producer and source proof",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "failure",
+    "finished": "2026-12-17T00:53:33.186719+00:00",
+    "seconds": 23.577,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicTime.lean:170:33:This simp argument is unused:",
+      "lean:build:Silver/PeriodicTime.lean:170:40:This simp argument is unused:",
+      "lean:build:Silver/PeriodicTime.lean:237:32:Unknown identifier `min_eq_right`",
+      "lean:build:Silver/PeriodicTime.lean:239:55:Unknown identifier `min_le_right`",
+      "lean:build:Silver/PeriodicTime.lean:40:39:`dsimp` made no progress",
+      "lean:build:Silver/PeriodicTime.lean:48:39:`dsimp` made no progress"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T005311-77cd223bceea",
+    "task": "#586",
+    "kind": "tool-gnatprove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "mode:all",
+      "project:probes/cases/guarded-other-production-io/probe.gpr"
+    ],
+    "started": "2026-12-17T00:53:20.769427+00:00",
+    "input_fingerprint": "6d759abf4a8e267b2be4ca642e3ea3a1d646d0ce5da715b6f7c6b44239717b0b",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation; periodic producer alongside source and semantics work",
+    "gnatprove_options": [
+      "--subdirs=explore/application",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000"
+    ],
+    "tool_arguments": [
+      "clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+      "-P",
+      "probes/cases/guarded-other-production-io/probe.gpr",
+      "--subdirs=explore/application",
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=continue",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000",
+      "--no-loop-unrolling",
+      "--no-inlining",
+      "-v"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T00:54:06.464421+00:00",
+    "seconds": 45.695,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T005354-c32224e02f1e",
+    "task": "#588",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.PeriodicTime"
+    ],
+    "started": "2026-12-17T00:54:03.894703+00:00",
+    "input_fingerprint": "25e05108ff8558b57896b47981ab7797ac582c45d05fd90ce3f0af63797f3c90",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with producer and source proof",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "success",
+    "finished": "2026-12-17T00:54:45.159107+00:00",
+    "seconds": 41.264,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T005406-0e305945a5d6",
+    "task": "#586",
+    "kind": "tool-gnatprove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "mode:all",
+      "project:probes/cases/guarded-null-production-io/probe.gpr"
+    ],
+    "started": "2026-12-17T00:54:16.330794+00:00",
+    "input_fingerprint": "33b7e142e5f52a9c16c6fd0d352d7779a6e0dcd500289b038fead1d014b648a4",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation; periodic producer alongside source and semantics work",
+    "gnatprove_options": [
+      "--subdirs=explore/application",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000"
+    ],
+    "tool_arguments": [
+      "clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+      "-P",
+      "probes/cases/guarded-null-production-io/probe.gpr",
+      "--subdirs=explore/application",
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=continue",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000",
+      "--no-loop-unrolling",
+      "--no-inlining",
+      "-v"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T00:54:35.193755+00:00",
+    "seconds": 18.863,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T005435-7dfec2f566dd",
+    "task": "#586",
+    "kind": "tool-gnatprove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "mode:all",
+      "project:probes/cases/guarded-write-production-io/probe.gpr"
+    ],
+    "started": "2026-12-17T00:54:45.149846+00:00",
+    "input_fingerprint": "51fde18ff942418aecd5bf55f409af65800e732ddcfd1a41e1a0b06e3cd79b12",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation; periodic producer alongside source and semantics work",
+    "gnatprove_options": [
+      "--subdirs=explore/application",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000"
+    ],
+    "tool_arguments": [
+      "clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+      "-P",
+      "probes/cases/guarded-write-production-io/probe.gpr",
+      "--subdirs=explore/application",
+      "-U",
+      "--mode=all",
+      "--report=all",
+      "--warnings=continue",
+      "--checks-as-errors=on",
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--steps=100000",
+      "--timeout=0",
+      "--memlimit=1000",
+      "--no-loop-unrolling",
+      "--no-inlining",
+      "-v"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T00:55:03.441268+00:00",
+    "seconds": 18.291,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T005504-80e45a6e8605",
+    "task": "#587",
+    "kind": "build",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-17T00:55:14.449814+00:00",
+    "input_fingerprint": "7dacf3bbc5b091b3941eacf27663ce4a7212cf3fb8db19fb025effd26097ea5e",
+    "mode": "build",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T00:55:29.501897+00:00",
+    "seconds": 15.052,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T005529-96dbb7938d31",
+    "task": "#587",
+    "kind": "prove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "compiler",
+      "silver_static_tasks"
+    ],
+    "started": "2026-12-17T00:55:39.291423+00:00",
+    "input_fingerprint": "a094f877a4297aa551197d067a9858b61775373ddc874fddb64d3d94ed73b9ab",
+    "mode": "prove",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with the reader, semantics and ALI proofs",
+    "gnatprove_options": [
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60",
+      "--memlimit=4000",
+      "--subdirs=focused/68de436393e706d3"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T00:58:11.751570+00:00",
+    "seconds": 152.46,
+    "returncode": 0,
+    "focused_report": {
+      "entity_count": 16,
+      "flow_checks": 41,
+      "proof_checks": 165
+    }
+  },
+  {
+    "run_id": "20261217T005543-2487b4f5c5e1",
+    "task": "#588",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.PeriodicPrefix"
+    ],
+    "started": "2026-12-17T00:55:59.313369+00:00",
+    "input_fingerprint": "bce5af19652bd8e69d79f6a3bd495bb24c4473d6b3a38081a73e60efdb81045d",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with producer and source proof",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "success",
+    "finished": "2026-12-17T00:56:38.504002+00:00",
+    "seconds": 39.19,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T005543-3051b7a1c2d6",
+    "task": "#587",
+    "kind": "lean",
+    "checkout": "clock-reader-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.StaticTaskBoundContext",
+      "Silver.StaticTaskBoundMetadata",
+      "Silver.StaticTaskInspectNative",
+      "Silver.StaticTaskInventory",
+      "Silver.StaticTaskPhysicalUnit",
+      "Silver.StaticTaskReader",
+      "Silver.StaticTaskSourceSafety"
+    ],
+    "started": "2026-12-17T00:56:10.326817+00:00",
+    "input_fingerprint": "dfc58e2caba1edd34138fb8039ece4b4ccaae26c176d6bf0263565426b3859e8",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with semantics and producer work",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "success",
+    "finished": "2026-12-17T02:11:27.139576+00:00",
+    "seconds": 4516.712,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T005730-696a98df9661",
+    "task": "#588",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.PeriodicHistory"
+    ],
+    "started": "2026-12-17T00:57:40.318192+00:00",
+    "input_fingerprint": "e08b4acc38eff266ab8b6bb51b863d0cd8629ca4ce139a81f54923852f176414",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with producer and source proof",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "failure",
+    "finished": "2026-12-17T00:58:31.783508+00:00",
+    "seconds": 51.465,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicHistory.lean:175:13:Type mismatch: After simplification, term",
+      "lean:build:Silver/PeriodicHistory.lean:96:30:This simp argument is unused:"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T005812-630f1bf2564f",
+    "task": "#587",
+    "kind": "prove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:11807"
+    ],
+    "started": "2026-12-17T00:58:21.165714+00:00",
+    "input_fingerprint": "e0cde0ac64ccab50adb122d5a839ca047a263787ff509d9f1164b9f2ab2cf6fa",
+    "mode": "prove",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with the reader, semantics and ALI proofs",
+    "gnatprove_options": [
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60",
+      "--memlimit=4000",
+      "--subdirs=focused/68de436393e706d3"
+    ],
+    "status": "failure",
+    "finished": "2026-12-17T01:04:29.822451+00:00",
+    "seconds": 368.658,
+    "returncode": null,
+    "error": "EvidenceError: no fully analyzed entity at the requested focused selection",
+    "retained_report_count": 87
+  },
+  {
+    "run_id": "20261217T005905-537c06876e67",
+    "task": "#588",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.PeriodicHistory"
+    ],
+    "started": "2026-12-17T00:59:15.974456+00:00",
+    "input_fingerprint": "b9f47db084dad2e969f5b4e93ec99580cd0c0d4bcc1750098e06621447d371e5",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with producer and source proof",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "failure",
+    "finished": "2026-12-17T00:59:29.717038+00:00",
+    "seconds": 13.743,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicHistory.lean:258:8:unsolved goals"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T005945-8235171680c5",
+    "task": "#589",
+    "kind": "lean",
+    "checkout": "clock-ali-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.PeriodicAli",
+      "Silver.StaticTaskAliBytes",
+      "Silver.StaticTaskAliRows"
+    ],
+    "started": "2026-12-17T00:59:56.025309+00:00",
+    "input_fingerprint": "41fc2000055828df24fadd7c385f520ac3a95218bb755492a06e37edcf31785c",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared across periodic worker worktrees",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:00:00.114453+00:00",
+    "seconds": 4.089,
+    "returncode": 1,
+    "error": "CalledProcessError: Command '['python3', 'clock-ali-420/proof/generate_source_certificate.py', '--source', 'silver_static_tasks.adb', '--output', 'clock-ali-420/.silver/linux-x86_64/proof/Silver/StaticTasksBodyCertificate.lean.pending']' returned non-zero exit status 1."
+  },
+  {
+    "run_id": "20261217T010030-23b22214f3ea",
+    "task": "#588",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.PeriodicHistory",
+      "Silver.PeriodicSafety"
+    ],
+    "started": "2026-12-17T01:00:39.759632+00:00",
+    "input_fingerprint": "77f708aae0f19aa268174ffa26640dc1b9aa6348973a8c40418d1cd5beeebbbc",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with producer and source proof",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:01:20.618169+00:00",
+    "seconds": 40.859,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicSafety.lean:174:30:Expected type must not contain free variables",
+      "lean:build:Silver/PeriodicSafety.lean:58:42:unsolved goals"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T010036-3b0263e108e8",
+    "task": "#589",
+    "kind": "lean",
+    "checkout": "clock-ali-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.PeriodicAli",
+      "Silver.StaticTaskAliBytes",
+      "Silver.StaticTaskAliRows"
+    ],
+    "started": "2026-12-17T01:00:49.098025+00:00",
+    "input_fingerprint": "71dfe1f3cab3d2f960222dd3d656718518f48cb1ad3d3e5e9a0a86c8f96ee25a",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared across periodic worker worktrees",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:01:53.768964+00:00",
+    "seconds": 64.671,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicAli.lean:176:17:Type mismatch: After simplification, term",
+      "lean:build:Silver/PeriodicAli.lean:177:9:unsolved goals",
+      "lean:build:Silver/PeriodicAli.lean:180:6:Expected type must not contain free variables",
+      "lean:build:Silver/PeriodicAli.lean:181:6:Type mismatch: After simplification, term",
+      "lean:build:Silver/PeriodicAli.lean:182:12:Type mismatch: After simplification, term",
+      "lean:build:Silver/PeriodicAli.lean:183:14:Type mismatch: After simplification, term",
+      "lean:build:Silver/PeriodicAli.lean:184:14:Type mismatch: After simplification, term",
+      "lean:build:Silver/PeriodicAli.lean:185:12:Type mismatch: After simplification, term",
+      "lean:build:Silver/PeriodicAli.lean:186:17:Type mismatch: After simplification, term",
+      "lean:build:Silver/PeriodicAli.lean:201:27:Type mismatch: After simplification, term"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T010208-aa45dbfb6286",
+    "task": "#589",
+    "kind": "lean",
+    "checkout": "clock-ali-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.PeriodicAliScan",
+      "Silver.StaticTaskAliBytes"
+    ],
+    "started": "2026-12-17T01:02:19.459741+00:00",
+    "input_fingerprint": "97e0c723c6d1337874bac895796e5c02f96b2503975a5b76808f1aa98e92dae1",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared across periodic worker worktrees",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:02:51.687902+00:00",
+    "seconds": 32.228,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicAliScan.lean:155:70:Application type mismatch: The argument",
+      "lean:build:Silver/PeriodicAliScan.lean:203:66:Invalid `⟨...⟩` notation: The expected type of this term could not be determined",
+      "lean:build:Silver/PeriodicAliScan.lean:204:4:Type mismatch"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T010234-e21e5202ac13",
+    "task": "#588",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.PeriodicHistory",
+      "Silver.PeriodicObligations",
+      "Silver.PeriodicSafety"
+    ],
+    "started": "2026-12-17T01:02:49.330206+00:00",
+    "input_fingerprint": "5d2f2d3b1207281538a08f94f976c1712b54b7269cf9c2a5e5b49bb33ff2fde4",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with producer and source proof",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:03:13.795738+00:00",
+    "seconds": 24.466,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicObligations.lean:61:25:Expected type must not contain free variables",
+      "lean:build:Silver/PeriodicObligations.lean:62:29:Expected type must not contain free variables"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T010402-a1da6408247c",
+    "task": "#589",
+    "kind": "lean",
+    "checkout": "clock-ali-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.PeriodicAliSource",
+      "Silver.StaticTaskAliBytes",
+      "Silver.StaticTaskAliRows",
+      "Silver.StaticTaskWidths"
+    ],
+    "started": "2026-12-17T01:04:13.555567+00:00",
+    "input_fingerprint": "0cb233ffe208366aecdf38f8d12cda3d95f96e02fe4a3cbf5d1e25fe66596ac6",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared across periodic worker worktrees",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:07:38.748228+00:00",
+    "seconds": 205.193,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicAliScan.lean:271:8:Unknown constant `List.map_eq_self.mpr`",
+      "lean:build:Silver/PeriodicAliScan.lean:272:8:No goals to be solved",
+      "lean:build:Silver/StaticTaskNativeSource.lean:197:2:Tactic `decide` proved that the proposition",
+      "lean:build:Silver/StaticTaskNativeSource.lean:202:2:Tactic `decide` proved that the proposition"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T010438-884e755cc5c3",
+    "task": "#588",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicHistory",
+      "Silver.PeriodicObligations",
+      "Silver.PeriodicRuntime",
+      "Silver.PeriodicSafety"
+    ],
+    "started": "2026-12-17T01:04:49.173837+00:00",
+    "input_fingerprint": "d14c32f899d3e0ee713f2949ab9871012421815e2d59f224918dfce36db62eeb",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with producer, ALI, reader and certificate proofs",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:05:43.246695+00:00",
+    "seconds": 54.073,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicObligations.lean:62:11:Application type mismatch: The argument",
+      "lean:build:Silver/PeriodicObligations.lean:62:26:Invalid `⟨...⟩` notation: The expected type of this term could not be determined"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T010455-c97cf80b4355",
+    "task": "#587",
+    "kind": "prove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.ads:168"
+    ],
+    "started": "2026-12-17T01:05:05.247139+00:00",
+    "input_fingerprint": "03814e4537a5b1bae7ad19273efaf8d029a4156b1c60d88e54f3afe4295658d5",
+    "mode": "prove",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with the reader, semantics and ALI proofs",
+    "gnatprove_options": [
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60",
+      "--memlimit=4000",
+      "--subdirs=focused/68de436393e706d3"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T01:06:38.112260+00:00",
+    "seconds": 92.871,
+    "returncode": 0,
+    "focused_report": {
+      "entity_count": 1,
+      "flow_checks": 6,
+      "proof_checks": 34
+    }
+  },
+  {
+    "run_id": "20261217T010551-af69ef87b79f",
+    "task": "#587",
+    "kind": "lean",
+    "checkout": "clock-reader-check-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 12288,
+        "automatic": null,
+        "requested": 12288
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicSourcePositions",
+      "Silver.StaticTaskBound",
+      "Silver.StaticTaskBoundWorker",
+      "Silver.StaticTaskInspectNative",
+      "Silver.StaticTaskLexical",
+      "Silver.StaticTaskNative",
+      "Silver.StaticTaskNativeSource",
+      "Silver.StaticTaskPhysicalCalls"
+    ],
+    "started": "2026-12-17T01:06:03.676063+00:00",
+    "input_fingerprint": "521d2b64c2a469cae8dfd416ab738bd6c6cf271061173915ca45dcdec7cfd0f5",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with semantics, certificates and producer work",
+    "lean": {
+      "clean": false,
+      "memory_mb": 12288,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:17:24.183174+00:00",
+    "seconds": 680.507,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicSourcePositions.lean:110:21:Unknown identifier `not_not`",
+      "lean:build:Silver/PeriodicSourcePositions.lean:112:12:Application type mismatch: The argument",
+      "lean:build:Silver/PeriodicSourcePositions.lean:127:62:Unknown identifier `Compose.Expressions.model_skip_valid`",
+      "lean:build:Silver/PeriodicSourcePositions.lean:139:76:Application type mismatch: The argument",
+      "lean:build:Silver/PeriodicSourcePositions.lean:140:51:Application type mismatch: The argument",
+      "lean:build:Silver/PeriodicSourcePositions.lean:142:58:Application type mismatch: The argument",
+      "lean:build:Silver/PeriodicSourcePositions.lean:168:28:(deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached",
+      "lean:build:Silver/PeriodicSourcePositions.lean:210:0:(deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached",
+      "lean:build:Silver/PeriodicSourcePositions.lean:216:27:(deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached",
+      "lean:build:Silver/PeriodicSourcePositions.lean:224:48:(deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached",
+      "lean:build:Silver/PeriodicSourcePositions.lean:225:2:(deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached",
+      "lean:build:Silver/PeriodicSourcePositions.lean:43:20:Unknown identifier `Compose.Expressions.model_name_advances`",
+      "lean:build:Silver/PeriodicSourcePositions.lean:67:80:Invalid field `take`: The environment does not contain `Silver.Token.take`, so it is not possible to project the field `take` from an expression",
+      "lean:build:Silver/PeriodicSourcePositions.lean:68:2:Alternative `beginKeyword` has not been provided",
+      "lean:build:Silver/PeriodicSourcePositions.lean:68:2:Alternative `endKeyword` has not been provided",
+      "lean:build:Silver/PeriodicSourcePositions.lean:68:2:Alternative `isKeyword` has not been provided",
+      "lean:build:Silver/PeriodicSourcePositions.lean:68:2:Alternative `leftParenthesis` has not been provided",
+      "lean:build:Silver/PeriodicSourcePositions.lean:68:2:Alternative `mainName` has not been provided",
+      "lean:build:Silver/PeriodicSourcePositions.lean:68:2:Alternative `nullKeyword` has not been provided",
+      "lean:build:Silver/PeriodicSourcePositions.lean:68:2:Alternative `onName` has not been provided",
+      "lean:build:Silver/PeriodicSourcePositions.lean:68:2:Alternative `pragmaKeyword` has not been provided",
+      "lean:build:Silver/PeriodicSourcePositions.lean:68:2:Alternative `procedureKeyword` has not been provided",
+      "lean:build:Silver/PeriodicSourcePositions.lean:68:2:Alternative `rightParenthesis` has not been provided",
+      "lean:build:Silver/PeriodicSourcePositions.lean:68:2:Alternative `semicolon` has not been provided",
+      "lean:build:Silver/PeriodicSourcePositions.lean:68:2:Alternative `sparkModeName` has not been provided",
+      "lean:build:Silver/PeriodicSourcePositions.lean:69:2:Invalid alternative name `keyword`: Expected `procedureKeyword`, `mainName`, `isKeyword`, `pragmaKeyword`, `sparkModeName`, `onName`, `beginKeyword`, `nullKeyword`, `endKeyword`, `leftParenthesis`, `rightParenthesis`, or `semicolon`",
+      "lean:build:Silver/PeriodicSourcePositions.lean:70:2:Invalid alternative name `mark`: Expected `procedureKeyword`, `mainName`, `isKeyword`, `pragmaKeyword`, `sparkModeName`, `onName`, `beginKeyword`, `nullKeyword`, `endKeyword`, `leftParenthesis`, `rightParenthesis`, or `semicolon`",
+      "lean:build:Silver/PeriodicSourcePositions.lean:71:2:Invalid alternative name `pair`: Expected `procedureKeyword`, `mainName`, `isKeyword`, `pragmaKeyword`, `sparkModeName`, `onName`, `beginKeyword`, `nullKeyword`, `endKeyword`, `leftParenthesis`, `rightParenthesis`, or `semicolon`",
+      "lean:build:Silver/PeriodicSourcePositions.lean:72:2:Invalid alternative name `next`: Expected `procedureKeyword`, `mainName`, `isKeyword`, `pragmaKeyword`, `sparkModeName`, `onName`, `beginKeyword`, `nullKeyword`, `endKeyword`, `leftParenthesis`, `rightParenthesis`, or `semicolon`",
+      "lean:build:Silver/PeriodicSourcePositions.lean:73:2:Invalid alternative name `realTime`: Expected `procedureKeyword`, `mainName`, `isKeyword`, `pragmaKeyword`, `sparkModeName`, `onName`, `beginKeyword`, `nullKeyword`, `endKeyword`, `leftParenthesis`, `rightParenthesis`, or `semicolon`",
+      "lean:build:Silver/PeriodicSourcePositions.lean:76:90:Application type mismatch: The argument"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T010621-c3d9dd8a3c9c",
+    "task": "#588",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicHistory",
+      "Silver.PeriodicObligations",
+      "Silver.PeriodicPipeline",
+      "Silver.PeriodicPrefix",
+      "Silver.PeriodicRuntime",
+      "Silver.PeriodicSafety",
+      "Silver.PeriodicTime"
+    ],
+    "started": "2026-12-17T01:06:32.718230+00:00",
+    "input_fingerprint": "b063edd8323c371a28c54cff9c6dbd346fc765d0e49d6f9279521acbc8050305",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with producer, ALI, reader and certificate proofs",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:07:01.237990+00:00",
+    "seconds": 28.52,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicObligations.lean:62:42:Expected type must not contain free variables"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T010638-0888003c70ce",
+    "task": "#589",
+    "kind": "build",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-17T01:06:48.715421+00:00",
+    "input_fingerprint": "685fc166426a586282f5610dd425487420969a5da74df4bc4e3ce5f9b920fe7c",
+    "mode": "build",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T01:07:02.329971+00:00",
+    "seconds": 13.614,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T010702-af3f12605c6c",
+    "task": "#589",
+    "kind": "prove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "compiler",
+      "silver_static_task_evidence"
+    ],
+    "started": "2026-12-17T01:07:12.063790+00:00",
+    "input_fingerprint": "33dd7d0b76a1d197c597c19fb07a9dbc0c4fbf2cb11d96f53939188c81aefcfb",
+    "mode": "prove",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with the reader, semantics and ALI proofs",
+    "gnatprove_options": [
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60",
+      "--memlimit=4000",
+      "--subdirs=focused/68de436393e706d3"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T01:09:03.857683+00:00",
+    "seconds": 111.799,
+    "returncode": 0,
+    "focused_report": {
+      "entity_count": 22,
+      "flow_checks": 55,
+      "proof_checks": 101
+    }
+  },
+  {
+    "run_id": "20261217T010754-825ddd5f8b79",
+    "task": "#588",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicHistory",
+      "Silver.PeriodicObligations",
+      "Silver.PeriodicPipeline",
+      "Silver.PeriodicPrefix",
+      "Silver.PeriodicRuntime",
+      "Silver.PeriodicSafety",
+      "Silver.PeriodicTime"
+    ],
+    "started": "2026-12-17T01:08:05.425104+00:00",
+    "input_fingerprint": "0ae158f0b083b26f07ee11b9bc1d9855c1ff7ba83d4fae0d812d8f2d966e4548",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with producer, ALI, reader and certificate proofs",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "success",
+    "finished": "2026-12-17T01:09:08.446254+00:00",
+    "seconds": 63.02,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T010840-6e61a6e51106",
+    "task": "#589",
+    "kind": "lean",
+    "checkout": "clock-ali-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.StaticTaskGraphSource"
+    ],
+    "started": "2026-12-17T01:08:53.425326+00:00",
+    "input_fingerprint": "0f0d7f2fbc1b176195196873f7693deb33b703586751b4ae6000d0f4819bc1bb",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared across periodic worker worktrees",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:10:27.763825+00:00",
+    "seconds": 94.338,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/StaticTaskAliNative.lean:221:6:Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T010908-539105bb71cb",
+    "task": "#589",
+    "kind": "prove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "compiler",
+      "silver_library_reports"
+    ],
+    "started": "2026-12-17T01:09:22.211521+00:00",
+    "input_fingerprint": "0225328485b76053120483b81254b81843a1b50edaee057b44a9cb8fb19fb1ba",
+    "mode": "prove",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with the reader, semantics and ALI proofs",
+    "gnatprove_options": [
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60",
+      "--memlimit=4000",
+      "--subdirs=focused/68de436393e706d3"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T04:02:09.830931+00:00",
+    "seconds": 10367.422,
+    "returncode": 0,
+    "focused_report": {
+      "entity_count": 328,
+      "flow_checks": 444,
+      "proof_checks": 4204
+    }
+  },
+  {
+    "run_id": "20261217T011034-4ecdd8f2a82b",
+    "task": "#589",
+    "kind": "build",
+    "checkout": "clock-check-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-17T01:10:45.239472+00:00",
+    "input_fingerprint": "5cb72fd7b7db72f1f9a5c5d6ca73f75f49b0779315d7e30c3dd67682d964d396",
+    "mode": "build",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T01:11:20.765730+00:00",
+    "seconds": 35.522,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T011107-e824e94a0676",
+    "task": "#589",
+    "kind": "lean",
+    "checkout": "clock-ali-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.StaticTaskGraphSource"
+    ],
+    "started": "2026-12-17T01:11:18.191426+00:00",
+    "input_fingerprint": "7d767aa263c61623d8179db459f11d49667638019df71b77e85c66fa91a59fec",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared across periodic worker worktrees",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:12:45.292369+00:00",
+    "seconds": 87.101,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/StaticTaskAliNative.lean:118:33:Tactic `rfl` failed: The left-hand side",
+      "lean:build:Silver/StaticTaskAliNative.lean:75:12:Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T011121-731bb04dcaad",
+    "task": "#589",
+    "kind": "test",
+    "checkout": "clock-check-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "-k",
+      "periodic",
+      "-k",
+      "Periodic"
+    ],
+    "started": "2026-12-17T01:11:33.526353+00:00",
+    "input_fingerprint": "8be761416d3be753a8e928efb09e7af1b151995fed713492a0368fdd7127504d",
+    "mode": "test",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "failure",
+    "finished": "2026-12-17T01:11:53.677470+00:00",
+    "seconds": 20.151,
+    "returncode": 1,
+    "error": "CalledProcessError: Command '['python3', '-m', 'unittest', 'discover', '-s', 'tests', '-v', '-k', 'periodic', '-k', 'Periodic']' returned non-zero exit status 1."
+  },
+  {
+    "run_id": "20261217T011220-1116b3af4e07",
+    "task": "#589",
+    "kind": "test",
+    "checkout": "clock-check-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "-k",
+      "periodic",
+      "-k",
+      "Periodic"
+    ],
+    "started": "2026-12-17T01:12:31.792749+00:00",
+    "input_fingerprint": "dc3f6c4c5dbb6eda509ebaf2286d6dd02ed6a8a05fe4e1cd50fdfb8acd5446a1",
+    "mode": "test",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T01:12:51.833377+00:00",
+    "seconds": 20.041,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T011252-939c917f3c4b",
+    "task": "#589",
+    "kind": "lean",
+    "checkout": "clock-ali-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.StaticTaskGraphSource"
+    ],
+    "started": "2026-12-17T01:13:03.635190+00:00",
+    "input_fingerprint": "c28473618b61a949211277854b0e9fe4b7507ef0e2cbce84adeb584053e8abcd",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared across periodic worker worktrees",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "success",
+    "finished": "2026-12-17T01:14:55.512955+00:00",
+    "seconds": 111.876,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T011253-87682288349a",
+    "task": "#589",
+    "kind": "lean",
+    "checkout": "clock-stage-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicPolicy"
+    ],
+    "started": "2026-12-17T01:13:15.013353+00:00",
+    "input_fingerprint": "137001e17bad834c228c433a36c43f9e97e709b25d6dbfce6c55ded53db37e0e",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with reader, compiler and ALI checks",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "success",
+    "finished": "2026-12-17T01:14:11.672973+00:00",
+    "seconds": 56.66,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T011441-1fb42a25a5f3",
+    "task": "#589",
+    "kind": "lean",
+    "checkout": "clock-stage-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicPolicy",
+      "Silver.StaticTaskPolicySource"
+    ],
+    "started": "2026-12-17T01:14:55.503524+00:00",
+    "input_fingerprint": "df430411690067b4f6f3f12b83bc6e1a7456fe850ffb35781d10a5704f37776c",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with reader, compiler and ALI checks",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "success",
+    "finished": "2026-12-17T01:16:17.140205+00:00",
+    "seconds": 81.636,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T011548-0f4d5c7008c2",
+    "task": "#589",
+    "kind": "lean",
+    "checkout": "clock-ali-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.PeriodicAliGroups",
+      "Silver.StaticTaskGraphSource"
+    ],
+    "started": "2026-12-17T01:16:01.157828+00:00",
+    "input_fingerprint": "ab7a150451f4cacdb5818c407726da89d87dee620472f55aed07c17ba55bb57a",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared across periodic worker worktrees",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:16:28.599948+00:00",
+    "seconds": 27.442,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicAliGroups.lean:19:2:No applicable symmetry lemma found for"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T011640-9e20800114ea",
+    "task": "#589",
+    "kind": "lean",
+    "checkout": "clock-ali-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.PeriodicAliGroups",
+      "Silver.StaticTaskGraphSource"
+    ],
+    "started": "2026-12-17T01:16:52.340223+00:00",
+    "input_fingerprint": "12c71012e6c2afbb24bd9791376bf97048284413e55439dc9d7805942390a06a",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared across periodic worker worktrees",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "success",
+    "finished": "2026-12-17T01:18:39.371877+00:00",
+    "seconds": 107.031,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T011658-8c74f402a62a",
+    "task": "#590",
+    "kind": "test",
+    "checkout": "clock-check-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "-p",
+      "test_static_task_execution.py",
+      "-k",
+      "periodic"
+    ],
+    "started": "2026-12-17T01:17:10.034761+00:00",
+    "input_fingerprint": "17b67d569f2832733b21f7f92753937fd879811aa6b016b7a7048e303f4de85e",
+    "mode": "test",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T01:19:19.123897+00:00",
+    "seconds": 129.089,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T011736-4e951a02707f",
+    "task": "#587",
+    "kind": "lean",
+    "checkout": "clock-reader-check-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 12288,
+        "automatic": null,
+        "requested": 12288
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicSource",
+      "Silver.PeriodicSourcePositions",
+      "Silver.StaticTaskBound",
+      "Silver.StaticTaskBoundWorker"
+    ],
+    "started": "2026-12-17T01:17:52.123703+00:00",
+    "input_fingerprint": "7319afb36756e1a7f036a460628e7488235457cbeba4036821e87f9800ca68ab",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with semantics, certificates and producer work",
+    "lean": {
+      "clean": false,
+      "memory_mb": 12288,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:19:21.296656+00:00",
+    "seconds": 89.172,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicSourcePositions.lean:183:9:Application type mismatch: The argument",
+      "lean:build:Silver/PeriodicSourcePositions.lean:184:4:(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached",
+      "lean:build:Silver/PeriodicSourcePositions.lean:236:0:(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached",
+      "lean:build:Silver/PeriodicSourcePositions.lean:285:48:(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached",
+      "lean:build:Silver/PeriodicSourcePositions.lean:286:2:(deterministic) timeout at `whnf`, maximum number of heartbeats (250000) has been reached"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T011940-d26c659240ed",
+    "task": "#590",
+    "kind": "build",
+    "checkout": "clock-check-420",
+    "host": "linux-x86_64",
+    "workers": 3,
+    "cpu_affinity": [
+      2,
+      3,
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 3,
+        "automatic": 3,
+        "requested": 3
+      }
+    },
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-17T01:19:56.051272+00:00",
+    "input_fingerprint": "37a71930317a81e024f86a6182f35deb37b576fd42648a52afef706b54395438",
+    "mode": "build",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T01:20:09.528994+00:00",
+    "seconds": 13.478,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T012009-16a2b60689fb",
+    "task": "#590",
+    "kind": "prove",
+    "checkout": "clock-check-420",
+    "host": "linux-x86_64",
+    "workers": 3,
+    "cpu_affinity": [
+      2,
+      3,
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 3,
+        "automatic": 3,
+        "requested": 3
+      }
+    },
+    "scope": [
+      "compiler",
+      "silver_catalogue"
+    ],
+    "started": "2026-12-17T01:20:18.748466+00:00",
+    "input_fingerprint": "64adcb5cd7aeaac16e037cea36bf38e894763ba21f7e33b41a64c524d041415b",
+    "mode": "prove",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with producer and reader proofs",
+    "gnatprove_options": [
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60",
+      "--memlimit=4000",
+      "--subdirs=focused/68de436393e706d3"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T01:21:59.156174+00:00",
+    "seconds": 100.357,
+    "returncode": 0,
+    "focused_report": {
+      "entity_count": 8,
+      "flow_checks": 6,
+      "proof_checks": 27
+    }
+  },
+  {
+    "run_id": "20261217T012034-9be83e982542",
+    "task": "#587",
+    "kind": "lean",
+    "checkout": "clock-reader-check-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 12288,
+        "automatic": null,
+        "requested": 12288
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicSource",
+      "Silver.PeriodicSourcePositions",
+      "Silver.StaticTaskBound",
+      "Silver.StaticTaskBoundWorker"
+    ],
+    "started": "2026-12-17T01:20:47.717845+00:00",
+    "input_fingerprint": "a0be3caf7c29fc8d3647e762f6075a34c69240befcf3cc54d5a72c72f8eada56",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with semantics, certificates and producer work",
+    "lean": {
+      "clean": false,
+      "memory_mb": 12288,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:21:16.729417+00:00",
+    "seconds": 28.961,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicSource.lean:132:45:Invalid field `trans`: The environment does not contain `Nat.le.trans`, so it is not possible to project the field `trans` from an expression",
+      "lean:build:Silver/PeriodicSource.lean:74:75:Application type mismatch: The argument"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T012135-f6796c8226ab",
+    "task": "#587",
+    "kind": "lean",
+    "checkout": "clock-reader-check-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 12288,
+        "automatic": null,
+        "requested": 12288
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicSource",
+      "Silver.PeriodicSourcePositions",
+      "Silver.StaticTaskBound",
+      "Silver.StaticTaskBoundWorker",
+      "Silver.StaticTaskPhysicalCalls"
+    ],
+    "started": "2026-12-17T01:21:45.767490+00:00",
+    "input_fingerprint": "dae0b8a691128c8e3fb518b55222a6cd4bb50ebe964a38b9e17d35e1f114e9d7",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with semantics, certificates and producer work",
+    "lean": {
+      "clean": false,
+      "memory_mb": 12288,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:22:23.035984+00:00",
+    "seconds": 37.268,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/StaticTaskInspectNative.lean:139:89:unsolved goals"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T012159-e7cf47d340be",
+    "task": "#590",
+    "kind": "test",
+    "checkout": "clock-check-420",
+    "host": "linux-x86_64",
+    "workers": 3,
+    "cpu_affinity": [
+      2,
+      3,
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 3,
+        "automatic": 3,
+        "requested": 3
+      }
+    },
+    "scope": [
+      "-p",
+      "test_silver.py",
+      "-k",
+      "catalogue"
+    ],
+    "started": "2026-12-17T01:22:09.522196+00:00",
+    "input_fingerprint": "7b4a1ebb7c6c121450b7382650c357e83a5be508dc1193af5df2ed7a8eab04f8",
+    "mode": "test",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T01:22:21.256153+00:00",
+    "seconds": 11.734,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T012242-acc4a4ef3d66",
+    "task": "#587",
+    "kind": "lean",
+    "checkout": "clock-reader-check-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 12288,
+        "automatic": null,
+        "requested": 12288
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicReader",
+      "Silver.PeriodicSource",
+      "Silver.PeriodicSourcePositions",
+      "Silver.StaticTaskBound",
+      "Silver.StaticTaskBoundContext",
+      "Silver.StaticTaskBoundMetadata",
+      "Silver.StaticTaskBoundWorker",
+      "Silver.StaticTaskInspectNative",
+      "Silver.StaticTaskInventory",
+      "Silver.StaticTaskLexical",
+      "Silver.StaticTaskNative",
+      "Silver.StaticTaskNativeSource",
+      "Silver.StaticTaskPhysicalCalls",
+      "Silver.StaticTaskPhysicalUnit",
+      "Silver.StaticTaskReader",
+      "Silver.StaticTaskSourceSafety",
+      "Silver.StaticTaskTraversal"
+    ],
+    "started": "2026-12-17T01:22:52.124492+00:00",
+    "input_fingerprint": "652e29d5b955d2f7ac42c31bb40ee3cbf18845f5b98aefc2d3629b53126bdca3",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with semantics, certificates and producer work",
+    "lean": {
+      "clean": false,
+      "memory_mb": 12288,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:24:45.205023+00:00",
+    "seconds": 113.08,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/StaticTaskInspectNative.lean:139:89:unsolved goals",
+      "lean:build:Silver/StaticTaskLexical.lean:352:27:failed to synthesize instance of type class"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T012347-4177bfb06ec7",
+    "task": "#589",
+    "kind": "lean",
+    "checkout": "clock-ali-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.PeriodicAliGroups",
+      "Silver.PeriodicPolicy",
+      "Silver.PeriodicSource",
+      "Silver.StaticTaskGraphSource",
+      "Silver.StaticTaskPolicySource",
+      "Silver.StaticTaskProjection",
+      "Silver.StaticTaskWidths"
+    ],
+    "started": "2026-12-17T01:23:57.744572+00:00",
+    "input_fingerprint": "c1c4d451faccde325b1a2887087d7d6608a78af8a27f02d6a2ef46ddf8c64715",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with reader and compiler checks",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:27:50.122656+00:00",
+    "seconds": 232.378,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/StaticTaskProjection.lean:236:53:unsolved goals",
+      "lean:build:Silver/StaticTaskProjection.lean:237:18:Ambiguous term",
+      "lean:build:Silver/StaticTaskProjection.lean:237:27:This simp argument is unused:"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T012524-e4ee09cb2695",
+    "task": "#587",
+    "kind": "lean",
+    "checkout": "clock-reader-check-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicReader",
+      "Silver.PeriodicSource",
+      "Silver.PeriodicSourcePositions",
+      "Silver.StaticTaskBound",
+      "Silver.StaticTaskBoundContext",
+      "Silver.StaticTaskBoundMetadata",
+      "Silver.StaticTaskBoundWorker",
+      "Silver.StaticTaskInspectNative",
+      "Silver.StaticTaskInspectSource",
+      "Silver.StaticTaskInventory",
+      "Silver.StaticTaskLexical",
+      "Silver.StaticTaskNative",
+      "Silver.StaticTaskNativeSource",
+      "Silver.StaticTaskPhysical",
+      "Silver.StaticTaskPhysicalCalls",
+      "Silver.StaticTaskPhysicalUnit",
+      "Silver.StaticTaskReader",
+      "Silver.StaticTaskSourceSafety",
+      "Silver.StaticTaskTraversal"
+    ],
+    "started": "2026-12-17T01:25:35.897765+00:00",
+    "input_fingerprint": "341e488b4cc87930c29216a883d754ab2527bc97efd580cd85a6a706cffe1383",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with semantics, certificates and producer work",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:29:26.508306+00:00",
+    "seconds": 230.611,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/StaticTaskInspectNative.lean:140:72:(deterministic) timeout at `whnf`, maximum number of heartbeats (2000000) has been reached"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T012739-f7b385f30556",
+    "task": "#588",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicAccepted",
+      "Silver.PeriodicTime"
+    ],
+    "started": "2026-12-17T01:27:49.997279+00:00",
+    "input_fingerprint": "da439eb3a6f25450edd276ec73176eea1648db30e7d15bd5a38eb77f01d9b08c",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with native and reader checks",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:34:52.620399+00:00",
+    "seconds": 422.623,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicAccepted.lean:59:67:Invalid field `trans`: The environment does not contain `Nat.le.trans`, so it is not possible to project the field `trans` from an expression",
+      "lean:build:Silver/PeriodicAccepted.lean:61:63:Invalid field `trans`: The environment does not contain `Nat.le.trans`, so it is not possible to project the field `trans` from an expression",
+      "lean:build:Silver/PeriodicAccepted.lean:76:51:unsolved goals"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T012806-1b8abeda3789",
+    "task": "#589",
+    "kind": "lean",
+    "checkout": "clock-ali-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      2
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicAliGroups",
+      "Silver.PeriodicPolicy",
+      "Silver.PeriodicSource",
+      "Silver.StaticTaskGraphSource",
+      "Silver.StaticTaskPolicySource",
+      "Silver.StaticTaskProjection",
+      "Silver.StaticTaskWidths"
+    ],
+    "started": "2026-12-17T01:28:20.315181+00:00",
+    "input_fingerprint": "132b9fdfa9f8f8a6d3020550e5387b718a8fe1bfb37a4bd8d73d239bcee0b3cb",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with reader and compiler checks",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "success",
+    "finished": "2026-12-17T01:29:23.587403+00:00",
+    "seconds": 63.272,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T012842-2713030110b4",
+    "task": "#586-product",
+    "kind": "tool-python3",
+    "checkout": "clock-check-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "mode:all",
+      "compiler"
+    ],
+    "started": "2026-12-17T01:28:52.749177+00:00",
+    "input_fingerprint": "8a2a8a6247e11e2c6eb814b8c82c58ff963e37547740b3208f5b54fecf3b0bc8",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "tool_arguments": [
+      "python3",
+      "-B",
+      "product.py"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T01:29:20.522190+00:00",
+    "seconds": 27.791,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T013025-0442c496fef7",
+    "task": "#587",
+    "kind": "lean",
+    "checkout": "clock-reader-check-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicReader",
+      "Silver.PeriodicSource",
+      "Silver.PeriodicSourceBounds",
+      "Silver.PeriodicSourcePositions",
+      "Silver.StaticTaskBound",
+      "Silver.StaticTaskBoundContext",
+      "Silver.StaticTaskBoundMetadata",
+      "Silver.StaticTaskBoundWorker",
+      "Silver.StaticTaskInspectNative",
+      "Silver.StaticTaskInspectSource",
+      "Silver.StaticTaskInventory",
+      "Silver.StaticTaskLexical",
+      "Silver.StaticTaskNative",
+      "Silver.StaticTaskNativeSource",
+      "Silver.StaticTaskPhysical",
+      "Silver.StaticTaskPhysicalCalls",
+      "Silver.StaticTaskPhysicalUnit",
+      "Silver.StaticTaskReader",
+      "Silver.StaticTaskSourceSafety",
+      "Silver.StaticTaskTraversal"
+    ],
+    "started": "2026-12-17T01:30:34.349157+00:00",
+    "input_fingerprint": "f8548765066edc16f969f03be9d3565e7c1ce5ccedf4184778b49731ccf65b0b",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with semantics, certificates and producer work",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "success",
+    "finished": "2026-12-17T01:35:45.933797+00:00",
+    "seconds": 311.584,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T013055-cb486d92c916",
+    "task": "#589-layout",
+    "kind": "tool-python3",
+    "checkout": "clock-check-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "mode:all",
+      "compiler"
+    ],
+    "started": "2026-12-17T01:31:05.845192+00:00",
+    "input_fingerprint": "633f83e5e799b68ae2a41734fde5cd777b76eefa77f5c9cb3cee746686b00841",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "tool_arguments": [
+      "python3",
+      "-B",
+      "split.py"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T01:31:27.853276+00:00",
+    "seconds": 22.015,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T013214-63149f4e3712",
+    "task": "#590-regression",
+    "kind": "build",
+    "checkout": "clock-check-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-17T01:32:25.143630+00:00",
+    "input_fingerprint": "5b3889600c5aff83406ff83db2f705bd2dbaf3559b3adb422ec8b235d3e9079f",
+    "mode": "build",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T01:32:39.579027+00:00",
+    "seconds": 14.435,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T013239-05d4e37823aa",
+    "task": "#589",
+    "kind": "test",
+    "checkout": "clock-check-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "-p",
+      "test_periodic_audit.py"
+    ],
+    "started": "2026-12-17T01:32:50.737643+00:00",
+    "input_fingerprint": "5940b34ca4b7ea34e3c268fbc54a630c6f6c864e7b3faefe403681785d70bc6d",
+    "mode": "test",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T01:33:12.430497+00:00",
+    "seconds": 21.693,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T013318-62b256d1b69e",
+    "task": "#586-product2",
+    "kind": "tool-python3",
+    "checkout": "clock-check-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "mode:all",
+      "compiler"
+    ],
+    "started": "2026-12-17T01:33:28.911631+00:00",
+    "input_fingerprint": "f3641fdb53465dd3dbdea51325a7349d48a0edbba0bc909c0399c79b6e99eed3",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "tool_arguments": [
+      "python3",
+      "-B",
+      "product2.py"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T01:33:56.463042+00:00",
+    "seconds": 27.58,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T013357-fbe9e75abf58",
+    "task": "#590-regression",
+    "kind": "test",
+    "checkout": "clock-check-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "all-tests"
+    ],
+    "started": "2026-12-17T01:34:08.239258+00:00",
+    "input_fingerprint": "437687e6292e6059660bc86cb8658b72cc0a37f381cba91c076659ce4d7c3d96",
+    "mode": "test",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T05:23:20.995237+00:00",
+    "seconds": 13752.553,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T013530-103bb1bc67e2",
+    "task": "#588",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicAccepted",
+      "Silver.PeriodicTime"
+    ],
+    "started": "2026-12-17T01:35:40.938930+00:00",
+    "input_fingerprint": "8154d9a32f9ab01124d5bf3d639729cf27c4d34fc4dc90233730aa3bafc338f0",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with native and reader checks",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "success",
+    "finished": "2026-12-17T01:37:21.896801+00:00",
+    "seconds": 100.957,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T013652-0bc734e583a8",
+    "task": "#586-boundaries",
+    "kind": "tool-bash",
+    "checkout": "clock-ali-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "mode:all",
+      "compiler"
+    ],
+    "started": "2026-12-17T01:37:02.885656+00:00",
+    "input_fingerprint": "17970f18390c2c071479ddd682bfdb7bc4fc8fe40c6c84eb1a909c5b0e7dc8ef",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "tool_arguments": [
+      "bash",
+      "controls/check.sh",
+      "clock-check-420/.silver/linux-x86_64/program-2gznuI/bin/main"
+    ],
+    "status": "failure",
+    "finished": "2026-12-17T01:37:03.498889+00:00",
+    "seconds": 0.614,
+    "returncode": null,
+    "error": "RuntimeError: native toolchain is not set up; run python3 scripts/bootstrap.py"
+  },
+  {
+    "run_id": "20261217T013757-cad515a111f0",
+    "task": "#586-boundaries",
+    "kind": "tool-bash",
+    "checkout": "primary-checkout",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "mode:all",
+      "compiler"
+    ],
+    "started": "2026-12-17T01:38:07.821824+00:00",
+    "input_fingerprint": "686e1b55ba74f3ad0095ce56ff1162c2c9d259ce0d6f5f3bc9f0ca346be6c267",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "tool_arguments": [
+      "bash",
+      "controls/check.sh",
+      "clock-check-420/.silver/linux-x86_64/program-2gznuI/bin/main"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T01:38:32.227291+00:00",
+    "seconds": 24.406,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T013806-f592cdcd306a",
+    "task": "#588",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.StaticTaskDelivery"
+    ],
+    "started": "2026-12-17T01:38:18.086732+00:00",
+    "input_fingerprint": "755665b95deda68aaa26db2fb80ad15913d0b0c804eb938d8c329479b18ad777",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with native and reader checks",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:44:22.189135+00:00",
+    "seconds": 364.102,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/StaticTaskInspectNative.lean:157:71:Application type mismatch: The argument",
+      "lean:build:Silver/StaticTaskInspectNative.lean:235:27:Type mismatch",
+      "lean:build:Silver/StaticTaskInspectNative.lean:236:30:Application type mismatch: The argument",
+      "lean:build:Silver/StaticTaskInspectNative.lean:247:28:Application type mismatch: The argument",
+      "lean:build:Silver/StaticTaskInspectNative.lean:292:44:This simp argument is unused:",
+      "lean:build:Silver/StaticTaskInspectNative.lean:292:56:This simp argument is unused:",
+      "lean:build:Silver/StaticTaskInspectNative.lean:294:4:Tactic `split` failed: Could not split an `if` or `match` expression in the goal",
+      "lean:build:Silver/StaticTaskInspectNative.lean:309:98:Tactic `rfl` failed: The left-hand side",
+      "lean:build:Silver/StaticTaskLexical.lean:237:2:Missing cases:",
+      "lean:build:Silver/StaticTaskLexical.lean:241:2:Missing cases:",
+      "lean:build:Silver/StaticTaskLexical.lean:246:2:Alternative `next` has not been provided",
+      "lean:build:Silver/StaticTaskLexical.lean:246:2:Alternative `pair` has not been provided",
+      "lean:build:Silver/StaticTaskLexical.lean:246:2:Alternative `realTime` has not been provided",
+      "lean:build:Silver/StaticTaskLexical.lean:366:17:Application type mismatch: The argument",
+      "lean:build:Silver/StaticTaskLexical.lean:369:30:Type mismatch",
+      "lean:build:Silver/StaticTaskLexical.lean:370:13:declaration uses `sorry`",
+      "lean:build:Silver/StaticTaskLexical.lean:466:20:Tactic `decide` proved that the proposition",
+      "lean:build:Silver/StaticTaskLexical.lean:481:41:Type mismatch"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T014026-b0807e088c88",
+    "task": "#589",
+    "kind": "lean",
+    "checkout": "clock-ali-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicDelivery",
+      "Silver.PeriodicSourceBounds",
+      "Silver.ProtectedToolDriver",
+      "Silver.StaticTaskDelivery",
+      "Silver.StaticTaskProjection"
+    ],
+    "started": "2026-12-17T01:40:37.608932+00:00",
+    "input_fingerprint": "12eb3a0804270cdeebcd438f14bb370e6f3880dc363d6c2603f0ff7da39bd4b7",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with reader and compiler checks",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:49:29.207427+00:00",
+    "seconds": 531.598,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicDelivery.lean:67:99:unsolved goals",
+      "lean:build:Silver/PeriodicDelivery.lean:81:4:Application type mismatch: The argument"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T014448-ce8d2cc57d5d",
+    "task": "#588",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.StaticTaskDelivery"
+    ],
+    "started": "2026-12-17T01:44:59.060990+00:00",
+    "input_fingerprint": "58eb8c46558599080f26b0093e97c6d5ae9639a8613d6b871cb5e04001c07ba3",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with native and reader checks",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "success",
+    "finished": "2026-12-17T01:51:03.677926+00:00",
+    "seconds": 364.617,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T014938-8ceb4f622d61",
+    "task": "#589",
+    "kind": "lean",
+    "checkout": "clock-ali-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicDelivery",
+      "Silver.PeriodicSourceBounds",
+      "Silver.ProtectedToolDriver",
+      "Silver.StaticTaskDelivery",
+      "Silver.StaticTaskProjection"
+    ],
+    "started": "2026-12-17T01:49:48.322975+00:00",
+    "input_fingerprint": "dd674effbe8e5c8dd9c3f3ba6ead1ea98f64fc36a0d7fd5ed4dd130bf7a5a396",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with reader and compiler checks",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "success",
+    "finished": "2026-12-17T01:50:30.253884+00:00",
+    "seconds": 41.931,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T015155-e60c8d9c735a",
+    "task": "#594",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicReferences"
+    ],
+    "started": "2026-12-17T01:52:04.707552+00:00",
+    "input_fingerprint": "50d4ba2be1920da41b191b47589a12cd647eef539befaed6a397624470af4c8e",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with native and reader checks",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "failure",
+    "finished": "2026-12-17T01:52:20.840237+00:00",
+    "seconds": 16.133,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicReferences.lean:103:18:unsolved goals",
+      "lean:build:Silver/PeriodicReferences.lean:103:27:declaration uses `sorry`",
+      "lean:build:Silver/PeriodicReferences.lean:103:42:This simp argument is unused:",
+      "lean:build:Silver/PeriodicReferences.lean:132:54:Type mismatch",
+      "lean:build:Silver/PeriodicReferences.lean:153:91:unsolved goals",
+      "lean:build:Silver/PeriodicReferences.lean:154:16:failed to synthesize instance of type class",
+      "lean:build:Silver/PeriodicReferences.lean:158:13:failed to synthesize instance of type class",
+      "lean:build:Silver/PeriodicReferences.lean:160:13:failed to synthesize instance of type class",
+      "lean:build:Silver/PeriodicReferences.lean:162:13:declaration uses `sorry`",
+      "lean:build:Silver/PeriodicReferences.lean:162:18:This simp argument is unused:",
+      "lean:build:Silver/PeriodicReferences.lean:162:23:This simp argument is unused:",
+      "lean:build:Silver/PeriodicReferences.lean:162:28:This simp argument is unused:",
+      "lean:build:Silver/PeriodicReferences.lean:162:36:This simp argument is unused:",
+      "lean:build:Silver/PeriodicReferences.lean:251:70:Expected type must not contain free variables",
+      "lean:build:Silver/PeriodicReferences.lean:80:16:Application type mismatch: The argument",
+      "lean:build:Silver/PeriodicReferences.lean:83:11:failed to synthesize instance of type class",
+      "lean:build:Silver/PeriodicReferences.lean:83:47:failed to synthesize instance of type class",
+      "lean:build:Silver/PeriodicReferences.lean:84:11:failed to synthesize instance of type class"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T015234-f19b6ae6688d",
+    "task": "#594",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicReferences"
+    ],
+    "started": "2026-12-17T01:52:44.671056+00:00",
+    "input_fingerprint": "25d7fdcbfde705d5f7280a7383188cfced08638f8d942bdf20eb147698e1a89f",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with native and reader checks",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "success",
+    "finished": "2026-12-17T01:53:09.818130+00:00",
+    "seconds": 25.147,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T015422-e858974a1999",
+    "task": "#590",
+    "kind": "build",
+    "checkout": "affected-tree",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-17T01:54:36.566382+00:00",
+    "input_fingerprint": "eefde1283f63d181a9fcd63947945633feea13394f260b7e9a18621e04a7e2dc",
+    "mode": "build",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T01:54:58.514010+00:00",
+    "seconds": 21.947,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T015500-e9bc2607b0c5",
+    "task": "#590-regression-affected",
+    "kind": "test",
+    "checkout": "affected-tree",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "-k",
+      "test_periodic_audit.",
+      "-k",
+      "test_static_task_audit.",
+      "-k",
+      "test_static_task_evidence.",
+      "-k",
+      "test_static_task_execution.",
+      "-k",
+      "test_samples.SupportedSampleTests.test_manifest_protected_samples"
+    ],
+    "started": "2026-12-17T01:55:09.749564+00:00",
+    "input_fingerprint": "23afb94a562734814a0cfced60c12edf8ca0382f2f79f19bc54b142d46389760",
+    "mode": "test",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T02:02:19.084128+00:00",
+    "seconds": 429.335,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T015541-1a3f92d230c6",
+    "task": "#589",
+    "kind": "lean",
+    "checkout": "clock-ali-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicDelivery"
+    ],
+    "started": "2026-12-17T01:55:51.773685+00:00",
+    "input_fingerprint": "6ab784b8bd79b374be2facdbf8e2f5e173b15ca241df2b094cbae96e3bde8a25",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with reader and compiler checks",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "success",
+    "finished": "2026-12-17T01:57:02.801353+00:00",
+    "seconds": 71.027,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T020309-de2091918965",
+    "task": "#586-replay",
+    "kind": "tool-sh",
+    "checkout": "affected-tree",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "mode:all",
+      "compiler"
+    ],
+    "started": "2026-12-17T02:03:20.286648+00:00",
+    "input_fingerprint": "9c6f7188da9803034fdf04bdae4b44aad8eb67764c65c9270cc515e5bed74c77",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "tool_arguments": [
+      "sh",
+      "affected-tree/docs/evidence/periodic-workers-586-20261217/check.sh",
+      "replay420/main"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T02:03:33.612450+00:00",
+    "seconds": 13.326,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T020411-42f6f03cdc00",
+    "task": "#586-fixture",
+    "kind": "tool-bash",
+    "checkout": "affected-tree",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "mode:all",
+      "compiler"
+    ],
+    "started": "2026-12-17T02:04:22.311082+00:00",
+    "input_fingerprint": "b3a642387a45bc216724bfc7fb3078d81e496f3784f4761c29c00bcb4877c9fd",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "tool_arguments": [
+      "bash",
+      "replay-diff.sh",
+      "affected-tree/docs/evidence/periodic-workers-586-20261217",
+      "coordination"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T02:04:33.694340+00:00",
+    "seconds": 11.383,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T020618-092b2ccdd80c",
+    "task": "#590-regression-lean",
+    "kind": "test",
+    "checkout": "affected-tree",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      6,
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "-k",
+      "test_lean_modules.",
+      "-k",
+      "test_lean_evidence.LeanNative",
+      "-k",
+      "test_lean_source.",
+      "-k",
+      "test_platforms."
+    ],
+    "started": "2026-12-17T02:06:28.941431+00:00",
+    "input_fingerprint": "e8f05d7cb0d665ca18fa69d1dcde9aecdf30f8f8be167c8d473c29de3ef0bb05",
+    "mode": "test",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T02:20:39.733295+00:00",
+    "seconds": 850.742,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T021215-f2612164140a",
+    "task": "#587",
+    "kind": "lean",
+    "checkout": "clock-reader-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      4,
+      5
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      },
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "Silver.OutputBodyCertificate",
+      "Silver.OutputBodyLines0",
+      "Silver.OutputBodyLines1",
+      "Silver.OutputBodyLines2",
+      "Silver.OutputBodyLines3",
+      "Silver.OutputBodyLines4",
+      "Silver.OutputBodyLines5",
+      "Silver.OutputBodyLines6",
+      "Silver.OutputBodyLines7",
+      "Silver.OutputProfileBodySource",
+      "Silver.OutputSourceBridge",
+      "Silver.PeriodicReader",
+      "Silver.PeriodicSource",
+      "Silver.PeriodicSourceBounds",
+      "Silver.PeriodicSourcePositions",
+      "Silver.ReviewedOutputShape",
+      "Silver.StaticTaskBound",
+      "Silver.StaticTaskBoundContext",
+      "Silver.StaticTaskBoundMetadata",
+      "Silver.StaticTaskBoundWorker",
+      "Silver.StaticTaskInspectChecks",
+      "Silver.StaticTaskInspectNative",
+      "Silver.StaticTaskInspectSource",
+      "Silver.StaticTaskInventory",
+      "Silver.StaticTaskLexical",
+      "Silver.StaticTaskNative",
+      "Silver.StaticTaskNativeSource",
+      "Silver.StaticTaskPhysicalCalls",
+      "Silver.StaticTaskPhysicalUnit",
+      "Silver.StaticTaskReader",
+      "Silver.StaticTaskSourceSafety",
+      "Silver.StaticTaskTraversal",
+      "Silver.StaticTasksBodyCertificate",
+      "Silver.StaticTasksBodySource",
+      "Silver.StaticTasksSpecCertificate",
+      "Silver.StaticTasksSpecSource"
+    ],
+    "started": "2026-12-17T02:12:26.907632+00:00",
+    "input_fingerprint": "fc37e3e619f8f8973f92ca595ffc25212b7df29ccdc070e1b493de198737164c",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with semantics and producer work",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 2,
+      "workers": 2
+    },
+    "status": "success",
+    "finished": "2026-12-17T02:22:18.261737+00:00",
+    "seconds": 591.354,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T022101-443049722c4a",
+    "task": "#597",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicWitness"
+    ],
+    "started": "2026-12-17T02:21:13.762033+00:00",
+    "input_fingerprint": "9f12b55a0d03586300c3eff83e6ef52fdcca98bbd61f978ddfe147b35aea17e9",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with regression and proof",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "failure",
+    "finished": "2026-12-17T02:22:16.210325+00:00",
+    "seconds": 62.448,
+    "returncode": 1,
+    "failure_keys": [
+      "lean:build:Silver/PeriodicWitness.lean:114:96:unsolved goals",
+      "lean:build:Silver/PeriodicWitness.lean:134:23:Invalid field `trans`: The environment does not contain `Nat.le.trans`, so it is not possible to project the field `trans` from an expression",
+      "lean:build:Silver/PeriodicWitness.lean:137:34:Invalid field `trans`: The environment does not contain `Nat.le.trans`, so it is not possible to project the field `trans` from an expression",
+      "lean:build:Silver/PeriodicWitness.lean:170:14:unsolved goals",
+      "lean:build:Silver/PeriodicWitness.lean:64:61:This simp argument is unused:"
+    ],
+    "retained_report_count": 1
+  },
+  {
+    "run_id": "20261217T022254-6bd0b9405719",
+    "task": "#597",
+    "kind": "lean",
+    "checkout": "clock-semantics-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicWitness"
+    ],
+    "started": "2026-12-17T02:23:05.478824+00:00",
+    "input_fingerprint": "cf35d5808848b811a5d57c6011b28926e303fa37081ce54233074989fc10b119",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with regression and proof",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "success",
+    "finished": "2026-12-17T02:23:31.147944+00:00",
+    "seconds": 25.669,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T022411-18aa807f5082",
+    "task": "#589",
+    "kind": "lean",
+    "checkout": "clock-ali-420",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      },
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "Silver.PeriodicDelivery",
+      "Silver.PeriodicWitness",
+      "Silver.StaticTaskProjection"
+    ],
+    "started": "2026-12-17T02:24:22.441346+00:00",
+    "input_fingerprint": "0c25d40c869aea3d2319b71b4bab78084185fa369dafb2ea78293849b7e2a04e",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with reader and compiler checks",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 1,
+      "workers": 1
+    },
+    "status": "success",
+    "finished": "2026-12-17T02:25:13.318914+00:00",
+    "seconds": 50.877,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T022532-f521f9bd26f7",
+    "task": "#590",
+    "kind": "lean",
+    "checkout": "clock-stage-420",
+    "host": "linux-x86_64",
+    "workers": 3,
+    "cpu_affinity": [
+      4,
+      5,
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 3,
+        "automatic": 3,
+        "requested": 3
+      },
+      "workers": {
+        "actual": 3,
+        "automatic": 3,
+        "requested": 3
+      }
+    },
+    "scope": [
+      "Silver.OutputBodyCertificate",
+      "Silver.OutputBodyLines0",
+      "Silver.OutputBodyLines1",
+      "Silver.OutputBodyLines2",
+      "Silver.OutputBodyLines4",
+      "Silver.OutputBodyLines5",
+      "Silver.OutputBodyLines6",
+      "Silver.PeriodicAccepted",
+      "Silver.PeriodicAli",
+      "Silver.PeriodicAliGroups",
+      "Silver.PeriodicAliScan",
+      "Silver.PeriodicAliSource",
+      "Silver.PeriodicDelivery",
+      "Silver.PeriodicHistory",
+      "Silver.PeriodicObligations",
+      "Silver.PeriodicPipeline",
+      "Silver.PeriodicPolicy",
+      "Silver.PeriodicPrefix",
+      "Silver.PeriodicReader",
+      "Silver.PeriodicReferences",
+      "Silver.PeriodicRuntime",
+      "Silver.PeriodicSafety",
+      "Silver.PeriodicSource",
+      "Silver.PeriodicSourceBounds",
+      "Silver.PeriodicSourcePositions",
+      "Silver.PeriodicTime",
+      "Silver.PeriodicWitness",
+      "Silver.ProtectedToolDriver",
+      "Silver.ReviewedOutputShape",
+      "Silver.StaticTaskAli",
+      "Silver.StaticTaskAliBytes",
+      "Silver.StaticTaskAliCensus",
+      "Silver.StaticTaskAliNative",
+      "Silver.StaticTaskAliProgram",
+      "Silver.StaticTaskAliRows",
+      "Silver.StaticTaskBound",
+      "Silver.StaticTaskBoundContext",
+      "Silver.StaticTaskBoundMetadata",
+      "Silver.StaticTaskBoundWorker",
+      "Silver.StaticTaskDelivery",
+      "Silver.StaticTaskGraph",
+      "Silver.StaticTaskGraphSource",
+      "Silver.StaticTaskInspectChecks",
+      "Silver.StaticTaskInspectNative",
+      "Silver.StaticTaskInspectSource",
+      "Silver.StaticTaskInventory",
+      "Silver.StaticTaskLexical",
+      "Silver.StaticTaskNative",
+      "Silver.StaticTaskNativeSource",
+      "Silver.StaticTaskPhysical",
+      "Silver.StaticTaskPhysicalCalls",
+      "Silver.StaticTaskPhysicalUnit",
+      "Silver.StaticTaskPolicySource",
+      "Silver.StaticTaskProjection",
+      "Silver.StaticTaskReader",
+      "Silver.StaticTaskReferences",
+      "Silver.StaticTaskSourceSafety",
+      "Silver.StaticTaskTraversal",
+      "Silver.StaticTaskWidths",
+      "Silver.StaticTasksBodyCertificate",
+      "Silver.StaticTasksSpecCertificate"
+    ],
+    "started": "2026-12-17T02:25:42.651262+00:00",
+    "input_fingerprint": "982d3b31fda850e429cb4f4c6fd6be1a19b75c2e96e6d8f846dbd9a12e6ab745",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with native validation",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": false,
+      "replay": false,
+      "threads": 3,
+      "workers": 3
+    },
+    "status": "success",
+    "finished": "2026-12-17T05:10:16.399324+00:00",
+    "seconds": 9873.595,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T022658-e5749e29a32b",
+    "task": "#597-regression",
+    "kind": "test",
+    "checkout": "affected-tree",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "-k",
+      "test_lean_source.",
+      "-k",
+      "test_platforms."
+    ],
+    "started": "2026-12-17T02:27:14.419745+00:00",
+    "input_fingerprint": "85e79d499f7cccb8dba825450095331519de3dc8a37961ffc22099fbf84dd33f",
+    "mode": "test",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T02:34:11.334983+00:00",
+    "seconds": 416.915,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T040303-c54563ed2de5",
+    "task": "#590",
+    "kind": "build",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-17T04:03:13.973947+00:00",
+    "input_fingerprint": "e0d1aa3275279c346ed6dde8471eeb5b8c8a661e3080e8b72b3b6a74fdcce3b2",
+    "mode": "build",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T04:03:28.522192+00:00",
+    "seconds": 14.548,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T040553-3100db0517df",
+    "task": "#589",
+    "kind": "prove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 3,
+    "cpu_affinity": [
+      0,
+      1,
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 3,
+        "automatic": 3,
+        "requested": 3
+      }
+    },
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-17T04:06:03.861432+00:00",
+    "input_fingerprint": "6c91a03bb86fe103e65b6ae4b85285726876a0c1f01923782651cfb421f710bc",
+    "mode": "full",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with the periodic proofs and regression",
+    "gnatprove_options": [
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60",
+      "--memlimit=4000"
+    ],
+    "status": "failure",
+    "finished": "2026-12-17T16:49:30.100514+00:00",
+    "seconds": 45805.488,
+    "returncode": 1,
+    "error": "CalledProcessError: Command '['clock-420/.tools/linux-x86_64/alr/bin/alr', '-s', 'clock-420/.tools/linux-x86_64/alire/settings', '-C', 'clock-420/.silver/linux-x86_64/toolchain', '-n', '--no-tty', 'exec', '--', 'gnatprove', '-P', '../../../silver.gpr', '-U', '--mode=all', '--report=all', '--warnings=error', '--checks-as-errors=on', '--level=2', '--prover=cvc5,z3,altergo', '--timeout=60', '--memlimit=4000', '-j', '3', '--memcached-server=file:clock-420/.silver/linux-x86_64/proof-cache/gnatprove/policy-68de436393e706d31c083c3f2376e7757854f5584e2ecdc964af0547cbd3d6de/ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329', '-f', '-XSILVER_HOST=linux-x86_64']' returned non-zero exit status 1.",
+    "failure_keys": [
+      "silver_output_profile.adb:9699:27:VC_POSTCONDITION"
+    ],
+    "failure_identities": {
+      "Silver_Output_Profile.Read_Form:VC_POSTCONDITION": [
+        "silver_output_profile.adb:9699:27:VC_POSTCONDITION"
+      ]
+    },
+    "retained_report_count": 87
+  },
+  {
+    "run_id": "20261217T051133-211ac2ebf61b",
+    "task": "#590",
+    "kind": "lean",
+    "checkout": "clock-stage-420",
+    "host": "linux-x86_64",
+    "workers": 3,
+    "cpu_affinity": [
+      4,
+      5,
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 3,
+        "automatic": 3,
+        "requested": 3
+      },
+      "workers": {
+        "actual": 3,
+        "automatic": 3,
+        "requested": 3
+      }
+    },
+    "scope": "complete",
+    "started": "2026-12-17T05:11:44.141210+00:00",
+    "input_fingerprint": "8362ae904f4f4ff00e71cbdc42c8ca4b411c475b8a96e43f6f1bfbf3b1a787c3",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with native validation",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": true,
+      "replay": false,
+      "threads": 3,
+      "workers": 3
+    },
+    "status": "success",
+    "finished": "2026-12-17T05:13:47.689868+00:00",
+    "seconds": 123.549,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T150158-35413e71d3dd",
+    "task": "#589",
+    "kind": "prove",
+    "checkout": "affected-tree",
+    "host": "linux-x86_64",
+    "workers": 4,
+    "cpu_affinity": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 4,
+        "automatic": 4,
+        "requested": 4
+      }
+    },
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:9697"
+    ],
+    "started": "2026-12-17T15:02:08.705764+00:00",
+    "input_fingerprint": "95ba20729bddef0dcf6f39f611b8423b2ab9dde36ffcb95dd0b1961458eab9d3",
+    "mode": "prove",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with the full native run",
+    "gnatprove_options": [
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60",
+      "--memlimit=4000",
+      "--subdirs=focused/68de436393e706d3"
+    ],
+    "status": "failure",
+    "finished": "2026-12-17T15:12:25.608335+00:00",
+    "seconds": 616.902,
+    "returncode": 1,
+    "error": "CalledProcessError: Command '['affected-tree/.tools/linux-x86_64/alr/bin/alr', '-s', 'affected-tree/.tools/linux-x86_64/alire/settings', '-C', 'affected-tree/.silver/linux-x86_64/toolchain', '-n', '--no-tty', 'exec', '--', 'gnatprove', '-P', '../../../silver.gpr', '-U', '--mode=all', '--report=all', '--warnings=error', '--checks-as-errors=on', '--level=2', '--prover=cvc5,z3,altergo', '--timeout=60', '--memlimit=4000', '--limit-subp=silver_output_profile.adb:9697', '-j', '4', '--memcached-server=file:affected-tree/.silver/linux-x86_64/compiler/obj/focused/68de436393e706d3/cache/ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329', '-f', '--subdirs=focused/68de436393e706d3', '-XSILVER_HOST=linux-x86_64']' returned non-zero exit status 1.",
+    "failure_keys": [
+      "silver_output_profile.adb:9699:27:VC_POSTCONDITION"
+    ],
+    "failure_identities": {
+      "Silver_Output_Profile.Read_Form:VC_POSTCONDITION": [
+        "silver_output_profile.adb:9699:27:VC_POSTCONDITION"
+      ]
+    },
+    "retained_report_count": 87
+  },
+  {
+    "run_id": "20261217T151247-7d616e46d16d",
+    "task": "#598",
+    "kind": "prove",
+    "checkout": "repair-tree",
+    "host": "linux-x86_64",
+    "workers": 5,
+    "cpu_affinity": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 5,
+        "automatic": 5,
+        "requested": 5
+      }
+    },
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.adb:9697"
+    ],
+    "started": "2026-12-17T15:13:01.200429+00:00",
+    "input_fingerprint": "18c4971d7bc9221d8e806b647f9671c8b6f5ca64e4e95fa43dc351839f5f4a05",
+    "mode": "prove",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with the full native run",
+    "gnatprove_options": [
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60",
+      "--memlimit=4000",
+      "--subdirs=focused/68de436393e706d3"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T15:19:54.573474+00:00",
+    "seconds": 413.373,
+    "returncode": 0,
+    "focused_report": {
+      "entity_count": 1,
+      "flow_checks": 2,
+      "proof_checks": 18
+    }
+  },
+  {
+    "run_id": "20261217T152329-f655ca33f519",
+    "task": "#598",
+    "kind": "lean",
+    "checkout": "clock-stage-420",
+    "host": "linux-x86_64",
+    "workers": 3,
+    "cpu_affinity": [
+      4,
+      5,
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 3,
+        "automatic": 3,
+        "requested": 3
+      },
+      "workers": {
+        "actual": 3,
+        "automatic": 3,
+        "requested": 3
+      }
+    },
+    "scope": [
+      "Silver.OutputBodyCertificate",
+      "Silver.OutputBodyLines0",
+      "Silver.OutputBodyLines1",
+      "Silver.OutputBodyLines2",
+      "Silver.OutputBodyLines4",
+      "Silver.OutputBodyLines5",
+      "Silver.OutputBodyLines6",
+      "Silver.OutputSourceBridge",
+      "Silver.PeriodicAccepted",
+      "Silver.PeriodicAli",
+      "Silver.PeriodicAliGroups",
+      "Silver.PeriodicAliScan",
+      "Silver.PeriodicAliSource",
+      "Silver.PeriodicDelivery",
+      "Silver.PeriodicHistory",
+      "Silver.PeriodicObligations",
+      "Silver.PeriodicPipeline",
+      "Silver.PeriodicPolicy",
+      "Silver.PeriodicPrefix",
+      "Silver.PeriodicReader",
+      "Silver.PeriodicReferences",
+      "Silver.PeriodicRuntime",
+      "Silver.PeriodicSafety",
+      "Silver.PeriodicSource",
+      "Silver.PeriodicSourceBounds",
+      "Silver.PeriodicSourcePositions",
+      "Silver.PeriodicTime",
+      "Silver.PeriodicWitness",
+      "Silver.ProcedureDirectUsesSourceChecks",
+      "Silver.ProcedureMetadataSourceChecks",
+      "Silver.ProtectedToolDriver",
+      "Silver.ReviewedOutputShape",
+      "Silver.ScalarInitializerSingleSourceChecks",
+      "Silver.StaticTaskAli",
+      "Silver.StaticTaskAliBytes",
+      "Silver.StaticTaskAliCensus",
+      "Silver.StaticTaskAliNative",
+      "Silver.StaticTaskAliProgram",
+      "Silver.StaticTaskAliRows",
+      "Silver.StaticTaskBound",
+      "Silver.StaticTaskBoundContext",
+      "Silver.StaticTaskBoundMetadata",
+      "Silver.StaticTaskBoundWorker",
+      "Silver.StaticTaskDelivery",
+      "Silver.StaticTaskGraph",
+      "Silver.StaticTaskGraphSource",
+      "Silver.StaticTaskInspectChecks",
+      "Silver.StaticTaskInspectNative",
+      "Silver.StaticTaskInspectSource",
+      "Silver.StaticTaskInventory",
+      "Silver.StaticTaskLexical",
+      "Silver.StaticTaskNative",
+      "Silver.StaticTaskNativeSource",
+      "Silver.StaticTaskPhysical",
+      "Silver.StaticTaskPhysicalCalls",
+      "Silver.StaticTaskPhysicalUnit",
+      "Silver.StaticTaskPolicySource",
+      "Silver.StaticTaskProjection",
+      "Silver.StaticTaskReader",
+      "Silver.StaticTaskReferences",
+      "Silver.StaticTaskSourceSafety",
+      "Silver.StaticTaskTraversal",
+      "Silver.StaticTaskWidths",
+      "Silver.StaticTasksBodyCertificate",
+      "Silver.StaticTasksSpecCertificate"
+    ],
+    "started": "2026-12-17T15:23:39.566594+00:00",
+    "input_fingerprint": "5f4be75b1482f7b9bff4b2b614611b304834f049743a058f665384e2a7d1d486",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with native validation",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": true,
+      "replay": false,
+      "threads": 3,
+      "workers": 3
+    },
+    "status": "success",
+    "finished": "2026-12-17T19:06:21.602741+00:00",
+    "seconds": 13361.822,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T152342-a02d8981eba7",
+    "task": "#598",
+    "kind": "build",
+    "checkout": "repair-tree",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-17T15:23:51.620528+00:00",
+    "input_fingerprint": "40af695bf1c81807f1bbe62190712cfa3e6d0dd2a59a9987f1ad0e79141c03c6",
+    "mode": "build",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T15:24:09.365935+00:00",
+    "seconds": 17.745,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T152410-5f333e8f7c0e",
+    "task": "#598",
+    "kind": "prove",
+    "checkout": "repair-tree",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "compiler",
+      "--limit-subp=silver_output_profile.ads:168"
+    ],
+    "started": "2026-12-17T15:24:21.363526+00:00",
+    "input_fingerprint": "d33d8e4071c4c208071e1172a188a592a51c72d011ef978c802d8a22c2748d37",
+    "mode": "prove",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with Lean and full native verification",
+    "gnatprove_options": [
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60",
+      "--memlimit=4000",
+      "--subdirs=focused/68de436393e706d3"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T15:31:39.591110+00:00",
+    "seconds": 438.233,
+    "returncode": 0,
+    "focused_report": {
+      "entity_count": 1,
+      "flow_checks": 6,
+      "proof_checks": 34
+    }
+  },
+  {
+    "run_id": "20261217T153141-6744587e3a67",
+    "task": "#598-product598",
+    "kind": "tool-python3",
+    "checkout": "repair-tree",
+    "host": "linux-x86_64",
+    "workers": 1,
+    "cpu_affinity": [
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 1,
+        "automatic": 1,
+        "requested": 1
+      }
+    },
+    "scope": [
+      "mode:all",
+      "compiler"
+    ],
+    "started": "2026-12-17T15:31:51.805331+00:00",
+    "input_fingerprint": "9a827dd07366b62f73821f8a92db7b2f528dc107d355fa3b6e1373a7d23b7f3b",
+    "mode": "tool",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "tool_arguments": [
+      "python3",
+      "-B",
+      "product598.py"
+    ],
+    "status": "success",
+    "finished": "2026-12-17T15:32:16.080078+00:00",
+    "seconds": 24.286,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T153217-13dd4380b57e",
+    "task": "#598-regression",
+    "kind": "test",
+    "checkout": "repair-tree",
+    "host": "linux-x86_64",
+    "workers": 2,
+    "cpu_affinity": [
+      2,
+      3
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 2,
+        "automatic": 2,
+        "requested": 2
+      }
+    },
+    "scope": [
+      "all-tests"
+    ],
+    "started": "2026-12-17T15:32:28.271775+00:00",
+    "input_fingerprint": "79039f88a6fd9de2bb5648aa59ccbecdc08c0179d1d0400341048069a054eefd",
+    "mode": "test",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T19:13:54.623960+00:00",
+    "seconds": 13286.139,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T164959-2df2e32057f9",
+    "task": "#598-native",
+    "kind": "build",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 3,
+    "cpu_affinity": [
+      0,
+      1,
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 3,
+        "automatic": 3,
+        "requested": 3
+      }
+    },
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-17T16:50:30.207280+00:00",
+    "input_fingerprint": "7de3621f7b082a1462851780fec26021d6e615ddd33d1fdb5794fa155e592aae",
+    "mode": "build",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "status": "success",
+    "finished": "2026-12-17T16:50:46.338834+00:00",
+    "seconds": 16.132,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T165059-41f14b852193",
+    "task": "#598",
+    "kind": "prove",
+    "checkout": "clock-420",
+    "host": "linux-x86_64",
+    "workers": 3,
+    "cpu_affinity": [
+      0,
+      1,
+      7
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "workers": {
+        "actual": 3,
+        "automatic": 3,
+        "requested": 3
+      }
+    },
+    "scope": [
+      "compiler"
+    ],
+    "started": "2026-12-17T16:51:10.417492+00:00",
+    "input_fingerprint": "1478c9bc8b61d726652f1a92457e618c51a4387476272fce8ffbffa5053917cf",
+    "mode": "full",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with remaining periodic worker validation",
+    "gnatprove_options": [
+      "--level=2",
+      "--prover=cvc5,z3,altergo",
+      "--timeout=60",
+      "--memlimit=4000"
+    ],
+    "status": "success",
+    "finished": "2026-12-18T02:06:34.686578+00:00",
+    "seconds": 33323.715,
+    "returncode": null
+  },
+  {
+    "run_id": "20261217T190734-a7f5c20fc497",
+    "task": "#598",
+    "kind": "lean",
+    "checkout": "clock-stage-420",
+    "host": "linux-x86_64",
+    "workers": 3,
+    "cpu_affinity": [
+      4,
+      5,
+      6
+    ],
+    "available_cpus": 8,
+    "allocation": {
+      "memory_mb": {
+        "actual": 24576,
+        "automatic": null,
+        "requested": 24576
+      },
+      "threads": {
+        "actual": 3,
+        "automatic": 3,
+        "requested": 3
+      },
+      "workers": {
+        "actual": 3,
+        "automatic": 3,
+        "requested": 3
+      }
+    },
+    "scope": "complete",
+    "started": "2026-12-17T19:07:44.719037+00:00",
+    "input_fingerprint": "b35357614948f4e48c2e83ffaf67bc7735b8f57436d249587a6458a586f197dd",
+    "cpu_limit_reason": "host's eight-CPU allocation",
+    "resource_reason": "host's eight-CPU allocation shared with native validation",
+    "lean": {
+      "clean": false,
+      "memory_mb": 24576,
+      "provenance": true,
+      "replay": false,
+      "threads": 3,
+      "workers": 3
+    },
+    "status": "success",
+    "finished": "2026-12-17T19:09:51.130364+00:00",
+    "seconds": 126.411,
+    "returncode": null
+  }
+]

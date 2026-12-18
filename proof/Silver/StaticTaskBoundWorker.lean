@@ -2,6 +2,7 @@ module
 
 public import Silver.StaticTaskTraversal
 public import Silver.ProcedureNameIdentity
+public import Silver.PeriodicSourcePositions
 
 @[expose] public section
 noncomputable section
@@ -107,52 +108,6 @@ private theorem full {kind : ApplicationUnits.UnitKind} {a b} (valid : sources.V
   have names := (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp same).1)
   exact (full_name valid names.1 names.2).trans same
 
-/-- Propagate a lower bound only on the live continuation. A failed
-separator returns zero and cannot restart the next task at byte one. -/
-private def Advance (p q : Nat) : Prop := q ≠ 0 → p ≠ 0 ∧ p ≤ q
-
-private theorem Advance.trans {p q r} (left : Advance p q) (right : Advance q r) :
-    Advance p r := by
-  intro h
-  obtain ⟨hq, qr⟩ := right h
-  exact ⟨(left hq).1, Nat.le_trans (left hq).2 qr⟩
-
-private theorem skip (text : Source) (p : Nat) : Advance p (Reader.next text p) := by
-  intro present
-  dsimp only [Reader.next, Compose.skipAt] at present ⊢
-  split at present
-  · rename_i bounded
-    rw [ite_eq_left bounded]
-    split at present
-    · contradiction
-    · rename_i positive
-      rw [ite_eq_right positive]
-      exact ⟨positive, (Cursor.triviaPosition_bounds text p (Nat.pos_of_ne_zero positive) bounded).1⟩
-  · contradiction
-
-private theorem identifier_step (text : Source) (p : Nat) :
-    Advance p (identifier text p).first ∧ Advance p (identifier text p).after := by
-  dsimp only [identifier]
-  split
-  · exact ⟨fun no => False.elim (no rfl), fun no => False.elim (no rfl)⟩
-  · rename_i live
-    have entered := Compose.Expressions.model_name_advances text _ live
-    exact ⟨skip text p, (skip text p).trans (fun _ =>
-      ⟨Nat.ne_of_gt entered.1, Nat.le_of_lt entered.2⟩)⟩
-
-private theorem keyword (text : Source) (p : Nat) (s : String) : Advance p (word text p s) := by
-  dsimp only [word]
-  split
-  · exact (identifier_step text p).2
-  · exact fun no => False.elim (no rfl)
-
-private theorem punctuation (text : Source) (p : Nat) (c : Char) : Advance p (mark text p c) := by
-  dsimp only [mark]
-  split
-  · rename_i yes
-    exact (skip text p).trans (fun _ => ⟨Nat.ne_of_gt yes.1, Nat.le_succ _⟩)
-  · exact fun no => False.elim (no rfl)
-
 private theorem declared_from (text : Source) (p : Nat) :
     Advance p (identifier text (word text p "task")).first :=
   (keyword text p "task").trans (identifier_step text _).1
@@ -216,20 +171,8 @@ structure Inside (text : Source) (info : Metadata) (w : Worker) : Prop where
   called : w.objectName.after ≤ w.operationName.first
   closed : w.operationName.after ≤ w.closing.first
 
-private theorem checked_fields {text info decl name obj op closing p w q}
-    (ok : checkBody text info decl name obj op closing p = some (w,q)) :
-    w.completion = name ∧ w.objectName = obj ∧ w.operationName = op ∧ w.closing = closing ∧ q = p := by
-  unfold checkBody at ok
-  dsimp only at ok
-  split at ok <;> try contradiction
-  split at ok <;> try contradiction
-  split at ok <;> try contradiction
-  split at ok <;> try contradiction
-  cases ok
-  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
-
-private theorem body_order {text p info d w q}
-    (parsed : readBody text p info d = some (w,q)) :
+private theorem body_order {periodic text p info d w q}
+    (parsed : readBody periodic text p info d = some (w,q)) :
     Advance p w.completion.first ∧ Inside text info w ∧ Advance w.closing.after q := by
   have h := readBody_sound parsed
   have target := h.1
@@ -238,15 +181,14 @@ private theorem body_order {text p info d w q}
   have ending := span (first_name h.2.2.2)
   have bound : Reader.Bound text info w.declaration w := by rw [h.2.1]; exact h
   unfold readBody at parsed
-  obtain ⟨opened, owner, action, closed, cursor⟩ := checked_fields parsed
+  obtain ⟨opened, owner, action, closed, _, cursor⟩ := checked_fields parsed
   refine ⟨?_, ⟨bound, ?_, ?_, ?_⟩, ?_⟩
   · rw [opened]
     exact ((keyword text p "task").trans (keyword text _ "body")).trans (identifier_step text _).1
   · have live := Nat.ne_of_gt obj.1
     rw [owner] at live ⊢
     rw [opened]
-    exact ((((keyword text _ "is").trans (keyword text _ "begin")).trans
-      (keyword text _ "loop")).trans (identifier_step text _).1 live).2
+    exact ((prefix_step text _ periodic).trans (identifier_step text _).1 live).2
   · have live := Nat.ne_of_gt op.1
     rw [action] at live ⊢
     rw [owner]
@@ -254,14 +196,14 @@ private theorem body_order {text p info d w q}
   · have live := Nat.ne_of_gt ending.1
     rw [closed] at live ⊢
     rw [action]
-    exact ((((((punctuation text _ ';').trans (keyword text _ "end")).trans
-      (keyword text _ "loop")).trans (punctuation text _ ';')).trans (keyword text _ "end")).trans
-      (identifier_step text _).1 live).2
+    exact (((((((punctuation text _ ';').trans (keyword text _ "end")).trans
+      (guard_step text _ periodic)).trans (keyword text _ "loop")).trans (punctuation text _ ';')).trans
+      (keyword text _ "end")).trans (identifier_step text _).1 live).2
   · rw [cursor, closed]
     exact punctuation text _ ';'
 
-private theorem sequence {text info p ds ws}
-    (read : StaticTasks.Native.Traversal text info p ds ws) :
+private theorem sequence {periodic text info p ds ws}
+    (read : StaticTasks.Native.Traversal periodic text info p ds ws) :
     (∀ w ∈ ws, p ≠ 0 ∧ p ≤ w.completion.first ∧ Inside text info w) ∧
       ws.Pairwise (fun u v => u.closing.after ≤ v.completion.first) := by
   induction read with
@@ -302,7 +244,7 @@ theorem spec_units (r : OriginalPrefix ctx sources) : r.spec.info.units = source
 
 private theorem body_start (r : OriginalPrefix ctx sources) :
     (sources.units .packageBody).first ≤ r.completed.globals.position := by
-  have start := ActionSource.unit_start_positions (reader := ctx.booleans.condition)
+  have start := BodyContext.positions (reader := ctx.booleans.condition)
     (completion := PackageReaders.completion (.packed sources .packageBody) (bodyLength r.valid.1)
       ctx.booleans.condition ctx.imports.cells ctx.imports.ordinary) r.started
   rw [spec_units r] at start

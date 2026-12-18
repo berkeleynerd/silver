@@ -48,9 +48,12 @@ operations. One agent per task read the task and its solution and recorded:
 - its approach and estimated size.
 
 A task is a candidate when it has no conflicts and needs only the effects the
-`policy` in `coverage.json` allows: by default console output, command-line
-arguments, exit status, standard input and named files. Constructs listed in the
-policy's `excluded_constructs` also exclude a task. Candidates whose outlook is
+`policy` in `coverage.json` allows. Console output, command-line arguments,
+exit status, standard input and named files are allowed by default. The
+`conditional_effects` policy allows clock and delay only for assessments whose
+uses of those effects fit the exact `periodic-protected-worker` form in
+`assess.js`. Constructs listed in `excluded_constructs` also exclude a task.
+Candidates whose outlook is
 likely or plausible are ordered in `progression.md`, starting from today's
 Silver: each step takes the sample whose new constructs the most remaining
 samples need, on average, then the one needing the fewest new constructs,

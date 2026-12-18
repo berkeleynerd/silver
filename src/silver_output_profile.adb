@@ -9709,11 +9709,11 @@ is
          if not Within_Work_Budget (Text) then return Invalid_Scan; end if;
          while Next_Token <= Tokens (Form)'Last loop
             pragma Loop_Invariant (Scan.State.Position > 0 and then Valid_State (Text, Scan.State));
-            pragma Loop_Invariant (Static =>
-              Scan_Suffix (Text, Form, Next_Token, Scan)
-              = Form_Result (Source, Form));
+            pragma Loop_Invariant (Static => Scan_Suffix (Text, Form, Next_Token, Scan) = Form_Result (Source, Form));
             pragma Loop_Variant (Increases => Next_Token);
             Scan := Scan_Step (Text, Form, Tokens (Form) (Next_Token), Scan);
+            pragma Assert (Static =>
+              Scan_Suffix (Text, Form, Next_Token + 1, Scan) = Form_Result (Source, Form));
             if Scan.State.Position = 0 then return Invalid_Scan; end if;
             Next_Token := Next_Token + 1;
          end loop;
@@ -11839,17 +11839,17 @@ is
       declare
          Impl : constant String := Units.Prefix (Sources, Units.Package_Body);
          Start : constant Cursor := Sources.Units (Units.Package_Body).First;
-         Clauses : constant Names.Context_Result := Names.Read_Context (Impl, Start);
+         Header : constant Cursor := Silver_Static_Tasks.Task_Context (Impl, Start);
          First : constant Literal_Position := Skip_At (Impl,
-           Package_Word (Impl, Package_Word (Impl, Clauses.After, "package"), "body"));
+           Package_Word (Impl, Package_Word (Impl, Header, "package"), "body"));
          Last : constant Literal_Position := Name_After (Impl, First);
       begin
-         if not Valid_State (Impl, Frame) or else Clauses.After /= Start
+         if not Valid_State (Impl, Frame)
            or else not Packages.Same_Name (Impl, (First, Last), (Info.Name_First, Info.Name_After))
          then
             return No_Tasks;
          end if;
-         Info.IO_Loaded := Clauses.IO_With or Clauses.Arguments_With;
+         Info.IO_Loaded := False;
          Info.Body_Name_First := First;
          Info.Body_Name_After := Last;
          Frame.Context_First := Start;
@@ -11857,7 +11857,7 @@ is
          if Frame.Position = 0 or else not Valid_State (Impl, Frame) then return No_Tasks; end if;
          Protected_Body_At (Impl, Frame, Info);
          if Frame.Position = 0 then return No_Tasks; end if;
-         Workers := Silver_Static_Tasks.Completions (Impl, Frame.Position, Info, Declared);
+         Workers := Silver_Static_Tasks.Completions (Impl, Frame.Position, Info, Declared, Header /= Start);
          if Workers.Count = 0 then return No_Tasks; end if;
       end;
       --  Every admitted operation has a source caller. No unused, ordinary

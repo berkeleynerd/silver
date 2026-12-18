@@ -21,6 +21,11 @@ The [mailbox](../samples/static_task_mailbox/protected_example.adb)
 illustrates the entry variant with one procedure and one protected entry.
 See [entry admission and service](protected-entries.md) for this extension.
 
+The [periodic worker](periodic-workers.md) is a separate one-worker
+alternative. Its body imports `Ada.Real_Time`, retains an absolute deadline
+and guards both the wait and the call. The one-call loop, absence of task
+locals and unconditional acquisition rules below describe the untimed form.
+
 ## Original units
 
 The following procedure-only schematic uses `P` for the package, `N` for the singleton and

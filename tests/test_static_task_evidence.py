@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import unittest
 
+from tests import periodic_fixtures
 from scripts.check_evidence import EvidenceError, static_task_ali, static_task_inventory
 from scripts.platforms import alire_command, native_layout, tool_environment
 from tests.test_static_task_inventory import ENTRY, PAIR, SHARED, SINGLE, Sources
@@ -116,6 +117,40 @@ end Probe;
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(result.stdout.splitlines(), [str(expected).upper()])
+
+    def test_periodic_effects_and_phase_identity(self):
+        for case in periodic_fixtures.ACCEPTED:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temp:
+                paths, reports = periodic_fixtures.replay(case, Path(temp))
+                main, spec, body = (p.read_text(encoding="ascii") for p in paths)
+                self.check(reports, True, Sources(spec, body, main), paths[1].stem)
+        with tempfile.TemporaryDirectory() as temp:
+            paths, reports = periodic_fixtures.replay("guarded", Path(temp))
+            main, spec, body = (p.read_text(encoding="ascii") for p in paths)
+            for label, raw in periodic_fixtures.invalid_ali():
+                with self.subTest(label=label):
+                    for folder in (reports, reports / "phase1"):
+                        (folder / "protected_example~1.ali").write_bytes(raw)
+                    self.check(reports, False, Sources(spec, body, main))
+
+    def test_periodic_unexpected_worker_rows(self):
+        # A familiar owner cannot make a row disappear from either census.
+        for unit, extra in (
+            ("protected_example", f"GG EK_MAX_QUEUE_LENGTH {P}TK 0"),
+            ("protected_example", f"GG EK_PROTECTED_INSTANCE {P}TK DEFAULT_PRIO"),
+            ("main", f"GG EK_GLOBALS {P}TK local FALSE E_PROCEDURE"),
+        ):
+            with self.subTest(row=extra), tempfile.TemporaryDirectory() as temp:
+                paths, reports = periodic_fixtures.replay("guarded", Path(temp))
+                main, spec, body = (path.read_text(encoding="ascii") for path in paths)
+                for folder in (reports, reports / "phase1"):
+                    path = folder / (unit + "~1.ali")
+                    raw = path.read_bytes()
+                    self.assertEqual(raw.count(END.encode()), 1)
+                    path.write_bytes(raw.replace(END.encode(), (extra + "\n" + END).encode()))
+                self.check(reports, False, Sources(spec, body, main))
+                with self.assertRaises(EvidenceError):
+                    static_task_ali(reports, static_task_inventory(paths))
 
     def test_original_topologies_and_case_folding(self):
         self.check(self.reports(), True)

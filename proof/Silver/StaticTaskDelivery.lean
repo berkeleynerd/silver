@@ -6,6 +6,7 @@ public import Silver.StaticTaskGraphSource
 public import Silver.StaticTaskTraversal
 public import Silver.StaticTaskPhysical
 public import Silver.StaticTaskLexical
+public import Silver.PeriodicAccepted
 
 @[expose] public section
 noncomputable section
@@ -31,12 +32,16 @@ structure Producer (host : Host) (a : Inventory ctx sources)
   faithful : ∀ output v o, issued (a.reading.job host) output v o →
     Nonempty (Evidence o (a.reading.job host) a.original.workers)
 
-/-- All source sites, worker proofs and report observations refer to this
-particular run. The trace ends at the request to publish. -/
+/-- Ordinary task delivery requires the original reader's untimed mode.
+Lower-level execution results are conditional on a supplied tool contract.
+For a clock context the corresponding source theorem uses Periodic.Contract
+and Periodic.Execution, including delays and exhausted-loop stutters.
+The trace here ends at the request to publish. -/
 structure Delivery (host : Host) (a : Inventory ctx sources)
     (tools : Tools a.original.workers.length Artifact)
     (issued : Job → Generated a.original.workers.length → Nat → Observation → Prop)
     (workspace : Workspace) (artifact : Artifact) (steps : Nat) : Prop where
+  untimed : a.periodMS = 0
   prepared : PreparedTask host a (a.reading.job host)
   execution : Execution host tools a.reading artifact steps
   invocation :
@@ -59,6 +64,7 @@ structure Delivery (host : Host) (a : Inventory ctx sources)
 theorem delivered {tools : Tools a.original.workers.length Artifact} {issued}
     (declined : (ctx.answer sources bounded).accepted = false)
     (admitted : inspect ctx sources bounded = some a)
+    (untimed : a.periodMS = 0)
     (contract : Contract host tools a.reading)
     (stable : Stable (a.reading.job host) workspace)
     (producer : Producer host a tools issued) :
@@ -75,7 +81,7 @@ theorem delivered {tools : Tools a.original.workers.length Artifact} {issued}
   have matched := report_match admitted e
   have publication := task_requests_iff ran stable a.original.workers o.responses o.libraries
   refine ⟨fun cmd => (task_dispatch declined admitted host cmd).1,
-    (task_dispatch declined admitted host .compile).2, artifact, steps, prepared_task host a,
+    (task_dispatch declined admitted host .compile).2, artifact, steps, untimed, prepared_task host a,
     execution, output, p, g, v, l, b, o, ran, covered, parsed, generated, proved, libraries, built,
     total, observed, matched, e.runtime, ?_, publication.mpr ⟨matched, e.runtime⟩⟩
   intro i
@@ -97,6 +103,7 @@ theorem physical_delivered {lib : SourceLibraries} {ambient : ApplicationNative.
     {tools : Tools a.original.workers.length Artifact} {issued}
     (declined : (InspectNative.Physical.finite lib ambient storage backing sources bounded).accepted = false)
     (admitted : InspectNative.Physical.run lib ambient storage backing sources bounded = some a)
+    (untimed : a.periodMS = 0)
     (contract : Contract host tools a.reading)
     (stable : Stable (a.reading.job host) workspace)
     (producer : Producer host a tools issued) :
@@ -105,7 +112,7 @@ theorem physical_delivered {lib : SourceLibraries} {ambient : ApplicationNative.
       if cmd = .check then .checked else .compile (a.reading.job host) a.original.workers (cmd == .run)) ∧
     ∃ artifact steps, Delivery host a tools issued workspace artifact steps := by
   obtain ⟨first, second⟩ := InspectNative.Physical.selected_reading declined admitted
-  obtain ⟨selected, _, result⟩ := delivered first second contract stable producer
+  obtain ⟨selected, _, result⟩ := delivered first second untimed contract stable producer
   exact ⟨InspectNative.Physical.direct a backing, InspectNative.exclusion a, selected, result⟩
 
 end Silver.Packages.ProtectedObjects.StaticTasks.Tool.Driver

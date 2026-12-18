@@ -18,6 +18,11 @@ import re
 import sys
 import tempfile
 
+if __package__:
+    from .refresh import allowed_effects
+else:
+    from refresh import allowed_effects
+
 HERE = Path(__file__).resolve().parent
 TEMPLATE = HERE / "assess.js"
 COVERAGE = HERE / "coverage.json"
@@ -65,8 +70,9 @@ def tier(title: str, description: str) -> str:
 
 
 def candidate(entry: dict, policy: dict) -> bool:
+    effects = allowed_effects(entry, policy)
     return (not entry["conflicts"]
-            and all(effect["effect"] in policy["allowed_effects"] for effect in entry["effects"]))
+            and all(effect["effect"] in effects for effect in entry["effects"]))
 
 
 def needs_assessment(task: dict, entry: dict | None, policy: dict) -> bool:

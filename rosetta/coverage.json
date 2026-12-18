@@ -8,6 +8,10 @@
    "stdin",
    "files"
   ],
+  "conditional_effects": {
+   "clock": "periodic-protected-worker",
+   "delay": "periodic-protected-worker"
+  },
   "excluded_constructs": [
    "local-exceptions"
   ]
@@ -36,7 +40,8 @@
   "procedure-runtime-effects",
   "library-level-protected-objects",
   "static-protected-task-loops",
-  "protected-entry-barriers"
+  "protected-entry-barriers",
+  "periodic-protected-worker"
  ],
  "tasks": {
   "100 doors": {
@@ -1707,15 +1712,15 @@
     "subprograms",
     "packages"
    ],
-   "summary": "The integrator must keep updating while clients set the input or read the result. The assessed design needs concurrent client access, clock and delay effects, and bounds on the floating-point integration steps and accumulator.",
+   "summary": "The integrator needs successive time measurements and concurrent client calls to set its input and query its result. The single periodic worker can schedule a protected update. The task also needs the trapezoid integration step and a separate timed test that changes the input and reads the numeric result.",
    "confidence": "medium",
    "review": {
-    "date": "2026-12-15",
-    "record": "assessment-static-tasks-20261215.md#review-of-the-remaining-tasking-candidates",
+    "date": "2026-12-17",
+    "record": "assessment-periodic-workers-20261217.md#timed-task-assessments",
     "model": "gpt-6.2-sol",
     "effort": "xhigh",
     "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
-    "method": "Compared the captured task requirements and the assessed design with the bounded static protected task grammar."
+    "method": "Compared the captured requirements and existing assessment with the original periodic worker units and admitted grammar."
    }
   },
   "Add a variable to a class instance at runtime": {
@@ -13457,15 +13462,15 @@
    ],
    "size": 45,
    "approach": "Use three library-level workers, one per word, with bounded pseudo-random delays and checked absolute wake times. Each reports its word to a protected buffer and then waits. Main prints the words in arrival order.",
-   "summary": "The three lines must appear in random order using real concurrency. The proposed three workers and Main's synchronized reporting exceed the fixed task form, and clock and delay remain outside the current effect policy.",
+   "summary": "The three lines must appear in random order using real concurrency. The design uses three independently timed workers, value-dependent waits and a consumer that prints the arrival order. The periodic worker form supplies one fixed cadence and a single protected procedure.",
    "confidence": "medium",
    "review": {
-    "date": "2026-12-15",
-    "record": "assessment-static-tasks-20261215.md#review-of-the-remaining-tasking-candidates",
+    "date": "2026-12-17",
+    "record": "assessment-periodic-workers-20261217.md#timed-task-assessments",
     "model": "gpt-6.2-sol",
     "effort": "xhigh",
     "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
-    "method": "Compared the captured task requirements and the assessed design with the bounded static protected task grammar."
+    "method": "Compared the captured requirements and existing assessment with the original periodic worker units and admitted grammar."
    }
   },
   "Conditional structures": {
@@ -19178,8 +19183,16 @@
     "characters",
     "string-operations"
    ],
-   "summary": "The task can be met by a text-art clock (a second hand drawn on a character grid) redrawn each second from the system clock with a delay, which needs only console output, clock and delay effects. Nothing in the requirements conflicts with the Oracle rules; the SDL window in the existing solution is not required.",
-   "confidence": "high"
+   "summary": "The clock face needs visible redraws, synchronization with the current system clock and waiting between successive redraws. The periodic worker supplies a fixed cadence for a private protected action. It has no access to the civil-time phase or display needed by this task.",
+   "confidence": "high",
+   "review": {
+    "date": "2026-12-17",
+    "record": "assessment-periodic-workers-20261217.md#timed-task-assessments",
+    "model": "gpt-6.2-sol",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured requirements and existing assessment with the original periodic worker units and admitted grammar."
+   }
   },
   "Draw a cuboid": {
    "revision": 415030,
@@ -21725,26 +21738,20 @@
     {
      "effect": "delay",
      "explanation": "The program must wait 1 second before signaling the event."
-    },
-    {
-     "effect": "console-output",
-     "explanation": "Prints messages showing the task waiting for the event and then receiving it."
     }
    ],
    "features": [
-    "tasking",
-    "records",
-    "packages"
+    "tasking"
    ],
-   "summary": "A worker can wait on a private Boolean and the entry body can leave the flag set. The task also requires a one-second delay before the signal. Silver has no such delay in a worker.",
+   "summary": "The manual-reset event must stay signaled until an explicit reset. Its demonstration needs a one-second wait followed by a signal to a waiting peer. The periodic worker can delay a protected signal, while the Boolean entry package can wait on one. The task requires both in the same program, with an explicit reset operation.",
    "confidence": "high",
    "review": {
-    "date": "2026-12-16",
-    "record": "assessment-protected-entries-20261216.md",
-    "model": "Codex",
-    "effort": "unverified",
-    "setting_evidence": "Integration lead review. Runtime model version and effort unavailable for independent verification.",
-    "method": "Compared the captured task and existing assessment with the single entry, fixed worker roles and permitted effects."
+    "date": "2026-12-17",
+    "record": "assessment-periodic-workers-20261217.md#timed-task-assessments",
+    "model": "gpt-6.2-sol",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured requirements and existing assessment with the original periodic worker units and admitted grammar."
    }
   },
   "Evolutionary algorithm": {
@@ -41387,15 +41394,15 @@
     "subprograms",
     "packages"
    ],
-   "summary": "The counting semaphore must let a worker acquire, report, delay two seconds and release. The single entry has one possible caller and each worker can call only one operation. Worker output and delay remain unavailable.",
+   "summary": "The counting semaphore exposes its count and must let each participant acquire, report, wait two seconds and release. The periodic worker has one protected operation and no output. The single-entry form also has one possible waiting caller.",
    "confidence": "medium",
    "review": {
-    "date": "2026-12-16",
-    "record": "assessment-protected-entries-20261216.md",
-    "model": "Codex",
-    "effort": "unverified",
-    "setting_evidence": "Integration lead review. Runtime model version and effort unavailable for independent verification.",
-    "method": "Compared the captured task and existing assessment with the single entry, fixed worker roles and permitted effects."
+    "date": "2026-12-17",
+    "record": "assessment-periodic-workers-20261217.md#timed-task-assessments",
+    "model": "gpt-6.2-sol",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured requirements and existing assessment with the original periodic worker units and admitted grammar."
    }
   },
   "Metronome": {
@@ -41422,10 +41429,6 @@
     {
      "effect": "arguments",
      "explanation": "Tempo and beat pattern must be configurable, taken from command-line arguments."
-    },
-    {
-     "effect": "sound",
-     "explanation": "The task calls for audible high and low beats, for example by terminal bell or an external player; a visual-only version is allowed but sound is the primary requirement."
     }
    ],
    "features": [
@@ -41435,8 +41438,16 @@
     "string-operations",
     "arrays"
    ],
-   "summary": "A metronome needs a configurable tempo and beat pattern, a timed loop with delays, a text visual indicator and optionally sound; none of this breaks an Oracle rule. It needs the delay, clock, sound, arguments and console-output effects, with validated bounded tempo and pattern input.",
-   "confidence": "medium"
+   "summary": "The tempo and beat pattern must be configurable, with observable high and low beats. The task permits a visual-only metronome. The fixed literal period and private protected action do not supply configurable timing or a beat display.",
+   "confidence": "medium",
+   "review": {
+    "date": "2026-12-17",
+    "record": "assessment-periodic-workers-20261217.md#timed-task-assessments",
+    "model": "gpt-6.2-sol",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured requirements and existing assessment with the original periodic worker units and admitted grammar."
+   }
   },
   "Mian-Chowla sequence": {
    "revision": 413177,
@@ -44393,8 +44404,16 @@
     "subprograms",
     "string-operations"
    ],
-   "summary": "The task is to ring a ship's bell pattern at half-hour boundaries in GMT. A solution needs the clock, a delay to wait for the next boundary, and text output, and the task explicitly allows written notices instead of a real bell. Nothing in it breaks a fixed Oracle rule.",
-   "confidence": "high"
+   "summary": "The bell rings a half-hour pattern aligned with GMT or local civil time. A written notice is permitted. Along with a fixed cadence, the task needs the civil-time phase and an output operation.",
+   "confidence": "high",
+   "review": {
+    "date": "2026-12-17",
+    "record": "assessment-periodic-workers-20261217.md#timed-task-assessments",
+    "model": "gpt-6.2-sol",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured requirements and existing assessment with the original periodic worker units and admitted grammar."
+   }
   },
   "Negative base numbers": {
    "revision": 412023,
@@ -63840,8 +63859,16 @@
    "features": [
     "integers"
    ],
-   "summary": "The task reads a sleep duration, prints \\\"Sleeping...\\\", delays, then prints \\\"Awake!\\\". It needs only integer parsing with input validation plus stdin, console-output and delay effects, so it breaks no fixed Oracle rule.",
-   "confidence": "high"
+   "summary": "Main must read the duration, print before and after a single wait of that length, and exit. The periodic worker uses a literal period and null Main, with no application I/O.",
+   "confidence": "high",
+   "review": {
+    "date": "2026-12-17",
+    "record": "assessment-periodic-workers-20261217.md#timed-task-assessments",
+    "model": "gpt-6.2-sol",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured requirements and existing assessment with the original periodic worker units and admitted grammar."
+   }
   },
   "Sleeping Beauty problem": {
    "revision": 413029,
@@ -66590,8 +66617,16 @@
     "subprograms",
     "string-operations"
    ],
-   "summary": "Sleep sort starts one task per command-line integer, and each task delays in proportion to its value before printing it. This needs tasking, delay, arguments and console output. Bounded argument counts, validated integer parsing and a bounded value range fit Silver's rules, and nothing in the task breaks a fixed Oracle rule.",
-   "confidence": "medium"
+   "summary": "The assessed design uses a worker and value-dependent sleep for each input integer, then prints the integers in their observed order. The periodic worker admits one fixed-period task with a private protected action. It supplies no argument-driven delay, per-item workers or result collection.",
+   "confidence": "medium",
+   "review": {
+    "date": "2026-12-17",
+    "record": "assessment-periodic-workers-20261217.md#timed-task-assessments",
+    "model": "gpt-6.2-sol",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured requirements and existing assessment with the original periodic worker units and admitted grammar."
+   }
   },
   "Sorting algorithms/Stooge sort": {
    "revision": 414507,
@@ -71159,8 +71194,16 @@
     "records",
     "packages"
    ],
-   "summary": "The task only asks the program to read the system clock and print the time with its units noted. That breaks no Oracle rule; Silver just needs an admitted clock library operation (such as Ada.Calendar.Clock with a formatting function) with a specified contract.",
-   "confidence": "high"
+   "summary": "The task must print the current system time in stated units. The only admitted clock read is the periodic worker’s initial deadline. The form supplies no conversion or path to output a time value.",
+   "confidence": "high",
+   "review": {
+    "date": "2026-12-17",
+    "record": "assessment-periodic-workers-20261217.md#timed-task-assessments",
+    "model": "gpt-6.2-sol",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured requirements and existing assessment with the original periodic worker units and admitted grammar."
+   }
   },
   "Szymański's algorithm": {
    "revision": 414540,
@@ -72943,8 +72986,16 @@
     "subprograms",
     "string-operations"
    ],
-   "summary": "This task can be included in Silver. The program calls a bounded procedure directly (no access-to-subprogram value is needed), reads a CPU-time or monotonic clock before and after the call, and prints the difference. That needs a clock library operation that Silver has not admitted yet, but it breaks no fixed Oracle rule.",
-   "confidence": "high"
+   "summary": "Timing a call needs a reading before and after the call, an elapsed-time calculation and output. The task prefers process CPU time when available. The periodic worker takes one initial monotonic reading and keeps its deadline private.",
+   "confidence": "high",
+   "review": {
+    "date": "2026-12-17",
+    "record": "assessment-periodic-workers-20261217.md#timed-task-assessments",
+    "model": "gpt-6.2-sol",
+    "effort": "xhigh",
+    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
+    "method": "Compared the captured requirements and existing assessment with the original periodic worker units and admitted grammar."
+   }
   },
   "Time conventions and conversions": {
    "revision": 372085,

@@ -147,12 +147,6 @@ def outputBodyTokens_line_04d3d8282a551b9a34f519002e76978c21a2214a8ab618a648bb62
   correct := by decide +kernel
   noNewline := by decide +kernel
 
-def outputBodyTokens_line_04d631425e0b287947bb3bdf38c2fdb929d74a3598a2d398d74416ee4e405c5c : LineCertificate where
-  text := "         if not Valid_State (Impl, Frame) or else Clauses.After /= Start"
-  tokens := ["if", "not", "valid_state", "(", "impl", ",", "frame", ")", "or", "else", "clauses", ".", "after", "/=", "start"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
 def outputBodyTokens_line_04d69d38d96cb4186f0d235ed2862d7e36718d9ea27af4869a04ebadd4896a89 : LineCertificate where
   text := "   type Function_Catalog (Formal_Count : Functions.Formal_Count) is record"
   tokens := ["type", "function_catalog", "(", "formal_count", ":", "functions", ".", "formal_count", ")", "is", "record"]
@@ -864,12 +858,6 @@ def outputBodyTokens_line_2c18a42c82022c4e4c0c7e96e67a46710f1557d11f558234a72674
 def outputBodyTokens_line_2c196d8432b1af24c839b28cdfa0f8f176f607459950b50ba5476d6bda58e6ba : LineCertificate where
   text := "         pragma Loop_Invariant (Result.Count = Context.Scalar_Names.Count);"
   tokens := ["pragma", "loop_invariant", "(", "result", ".", "count", "=", "context", ".", "scalar_names", ".", "count", ")", ";"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
-def outputBodyTokens_line_2c1fb1ab61e8315f51c7c014d14074bbb1f5dbe0213feb77f7bdc0e9f8639091 : LineCertificate where
-  text := "         Info.IO_Loaded := Clauses.IO_With or Clauses.Arguments_With;"
-  tokens := ["info", ".", "io_loaded", ":=", "clauses", ".", "io_with", "or", "clauses", ".", "arguments_with", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

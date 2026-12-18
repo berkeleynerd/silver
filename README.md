@@ -48,11 +48,16 @@ captures getter results in scalar assignments.
 [Delivery record](docs/protected-objects.md#delivery-assurance-and-validation)
 
 A second package form runs [one or two persistent workers](docs/static-tasks.md).
-Each worker makes one protected call per loop. Their Main returns, but
+Each worker has one protected call site. Their Main returns, but
 the partition stays active. Use `silver compile` to obtain the executable
 and run it under an external observer that can stop it.
 In the mailbox variant, one worker calls a procedure and the other calls
 an entry that waits on a private Boolean flag.
+The [periodic worker](samples/periodic_worker/) uses one clock sample
+and absolute waits before calling a protected procedure. Its
+[guard](docs/periodic-workers.md) stops releases near the end of the
+clock range. Timing depends on the operating system and scheduler.
+
 [Mailbox](samples/static_task_mailbox/) ·
 [Entry rules](docs/protected-entries.md) ·
 [Bounded counter](samples/static_task_counter/) ·

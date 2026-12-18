@@ -379,6 +379,10 @@ USES = {"stdin": "standard input", "files": "files", "arguments": "arguments", "
 # The question each construct's admission must answer: the decidable rule under which every program
 # using it proves automatically.
 ADMISSION = {
+    "periodic-protected-worker": "How do one initial clock read, a positive constant millisecond period and "
+                                 "guarded deadline advances preserve finite-prefix safety and establish the "
+                                 "original-source obligations for each absolute wait and protected call, "
+                                 "including late releases and exhaustion?",
     "protected-entry-barriers": "How does one statically determined caller wait on a private Boolean "
                                 "component, with a one-place queue and service on the updated protected "
                                 "state before release, while preserving safety even if the barrier never opens?",
@@ -509,11 +513,20 @@ def listed(names: list[str]) -> str:
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
 
 
+def allowed_effects(assessed: dict, policy: dict) -> set[str]:
+    surface = assessed.get("surface", [])
+    return set(policy["allowed_effects"]) | {
+        effect for effect, construct in policy.get("conditional_effects", {}).items()
+        if construct in surface
+    }
+
+
 def reasons(assessed: dict, policy: dict) -> list[str]:
     """Return why a task is excluded from Silver under the policy; an empty list means it is a candidate."""
     found = [conflict["kind"] for conflict in assessed["conflicts"]]
+    effects = allowed_effects(assessed, policy)
     found += [effect["effect"] for effect in assessed["effects"]
-              if effect["effect"] not in policy["allowed_effects"]]
+              if effect["effect"] not in effects]
     excluded = set(policy.get("excluded_features", [])) | set(policy.get("excluded_constructs", []))
     found += [name for name in assessed.get("features", []) + assessed.get("surface", []) if name in excluded]
     return list(dict.fromkeys(LABELS.get(item, construct(item)) for item in found))
@@ -608,8 +621,9 @@ def assessment(task: dict, assessed: dict, policy: dict) -> str:
         lines += [f"- **{LABELS[c['kind']]}**: {c['explanation']}" for c in assessed["conflicts"]] + [""]
     if assessed["effects"]:
         lines += ["## External effects", ""]
+        effects = allowed_effects(assessed, policy)
         for effect in assessed["effects"]:
-            allowed = "allowed" if effect["effect"] in policy["allowed_effects"] else "not allowed"
+            allowed = "allowed" if effect["effect"] in effects else "not allowed"
             lines.append(f"- **{LABELS[effect['effect']]}** ({allowed}): {effect['explanation']}")
         lines.append("")
     how = f"{assessed['model']} at {assessed['effort']} effort"

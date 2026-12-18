@@ -106,11 +106,19 @@ structure Direct (lib : SourceLibraries) (ambient : ApplicationNative.Locals)
   declaration : Declaration lib storage backing ambient sources a.original.first a.original.spec
   names : StaticTasks.Native.declaration.eval (lib.units.unitPrefix sources .packageSpecification).bytes
     a.original.spec.exports.position a.original.spec.info = a.original.names
+  header :
+    let start := (sources.units .packageBody).first
+    let text := (lib.units.unitPrefix sources .packageBody).bytes
+    let h := Reader.taskContext text start
+    BodyContext.context text start = {after := h} ∧ Reader.selected sources = (h != start)
   body : BodyFrame.Native.implementation.eval (physicalStep lib backing sources a.original.valid.1)
     (lib.units.unitPrefix sources .packageBody).bytes a.original.outer.globals a.original.outer.info =
       a.original.completed
-  workers : readWorkers (lib.units.unitPrefix sources .packageBody).bytes
-    a.original.completed.globals.position a.original.completed.info a.original.names = a.original.workers
+  workers :
+    let start := (sources.units .packageBody).first
+    let text := (lib.units.unitPrefix sources .packageBody).bytes
+    readWorkers text a.original.completed.globals.position a.original.completed.info a.original.names
+      (Reader.taskContext text start != start) = a.original.workers
 
 theorem direct (a : Inventory (lib.context ambient storage) sources) (backing : ObjectStorage) :
     Direct lib ambient storage backing a := by
@@ -121,8 +129,9 @@ theorem direct (a : Inventory (lib.context ambient storage) sources) (backing : 
     congrArg ApplicationUnits.Native.SourceValue.bytes
       (ApplicationUnits.interpreted_prefix lib.units lib.unitSource sources r.valid kind)
   refine ⟨(declaration_iff lib storage backing ambient r.valid r.entered r.spec).mpr r.declared.symm,
-    ?_, ?_, ?_⟩
+    ?_, ?_, ?_, ?_⟩
   · rw [original] <;> exact StaticTasks.Native.declared_eq ..
+  · rw [original] <;> exact InspectNative.header r.valid
   · rw [original]
     exact (physical_body lib ambient storage backing d r.bodyState r.started).trans r.read
   · rw [original] <;> exact read_workers ..

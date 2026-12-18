@@ -1,0 +1,222 @@
+module
+
+public import Silver.PeriodicTime
+public import Silver.StaticTaskQueue
+
+@[expose] public section
+
+/-! The periodic alternative refines exactly one ordinary procedural
+worker. Preserve the original task step relation for the protected call,
+Main and activation. Timing steps extend the ready phase outside the lock. -/
+namespace Silver.Packages.ProtectedObjects.StaticTasks.Periodic
+open ScalarProcedures (World)
+
+variable {n : Nat}
+
+structure Worker (n : Nat) where
+  owner : Fin n
+  sole : ∀ i, i = owner
+  period : Period
+
+/-- The previous deadline is a history witness, never another source
+variable. Only Next, the constant Period and finite control persist. -/
+inductive Register
+  | fresh
+  | current (next : Time)
+  | delaying (prior next : Time)
+  deriving DecidableEq, Repr
+
+structure State (n : Nat) where
+  core : StaticTasks.State n
+  reg : Register
+
+def initial (p : Program n) : State n := ⟨p.initial, .fresh⟩
+
+/-- A worker selection supplies the time base at the selected step.
+Only activation's Clock and the implicit time input to delay inspect it.
+There is no source-level read of Clock after each wake. -/
+inductive Pick
+  | environment
+  | worker (now : Time)
+  deriving DecidableEq, Repr
+
+inductive Event
+  | environment
+  | clock (origin : Time)
+  | arm (prior deadline : Time)
+  | wait (deadline : Time)
+  | submit (deadline observed : Time)
+  | acquire
+  | release (deadline : Time) (result : Observation)
+  | exhausted (next : Time)
+
+/-- Remove pure time steps. Submission follows expiration, never the
+mere assignment of Next. -/
+def Event.selection (w : Worker n) : Event → Option (Choice n)
+  | .environment => some .environment
+  | .clock _ | .submit .. | .acquire | .release .. => some (.worker w.owner)
+  | .arm .. | .wait _ | .exhausted _ => none
+
+def Event.visit (w : Worker n) : Event → Option (Visit n)
+  | .release _ result => some ⟨w.owner, result⟩
+  | _ => none
+
+def Event.clockInput : Event → Bool
+  | .clock _ | .wait _ | .submit .. => true
+  | _ => false
+
+structure Invariant (w : Worker n) (p : Program n) (s : State n) : Prop where
+  core : Safe p s.core
+  control : match s.reg with
+    | .fresh => s.core.phase w.owner = .dormant
+    | .current _ => s.core.phase w.owner ≠ .dormant
+    | .delaying prior next =>
+      s.core.phase w.owner = .ready ∧ advance prior w.period.span = some (.arm next)
+
+/-- Operational rules have no safety premise. In particular a failed
+arithmetic operation cannot be mistaken for the no-op exhaustion branch. -/
+inductive Step (w : Worker n) (p : Program n) (world : World) (s : State n) :
+    Pick → Event → State n → Prop
+  | environment {t} (step : StaticTasks.Step p world s.core .environment none t) :
+      Step w p world s .environment .environment ⟨t, s.reg⟩
+  | start {now} (dormant : s.core.phase w.owner = .dormant) :
+      Step w p world s (.worker now) (.clock now)
+        ⟨s.core.update w.owner .ready s.core.store, .current now⟩
+  | arm {now prior deadline} (ready : s.core.phase w.owner = .ready)
+      (head : s.reg = .current prior)
+      (ran : advance prior w.period.span = some (.arm deadline)) :
+      Step w p world s (.worker now) (.arm prior deadline)
+        ⟨s.core, .delaying prior deadline⟩
+  | exhausted {now prior} (ready : s.core.phase w.owner = .ready)
+      (head : s.reg = .current prior)
+      (ran : advance prior w.period.span = some .exhausted) :
+      Step w p world s (.worker now) (.exhausted prior) s
+  | wait {now prior deadline} (ready : s.core.phase w.owner = .ready)
+      (pending : s.reg = .delaying prior deadline) (early : now.ticks < deadline.ticks) :
+      Step w p world s (.worker now) (.wait deadline) s
+  | submit {now prior deadline} (ready : s.core.phase w.owner = .ready)
+      (pending : s.reg = .delaying prior deadline) (due : deadline.ticks ≤ now.ticks) :
+      Step w p world s (.worker now) (.submit deadline now)
+        ⟨s.core.update w.owner .waiting s.core.store, .current deadline⟩
+  | acquire {now} (pending : s.core.phase w.owner = .waiting) (free : s.core.Free) :
+      Step w p world s (.worker now) .acquire
+        ⟨s.core.update w.owner .holding s.core.store, s.reg⟩
+  | release {now deadline result} (held : s.core.phase w.owner = .holding)
+      (called : s.reg = .current deadline)
+      (action : StaticTasks.Step p world s.core (.worker w.owner) (some ⟨w.owner, result⟩)
+        (s.core.update w.owner .ready result.store)) :
+      Step w p world s (.worker now) (.release deadline result)
+        ⟨s.core.update w.owner .ready result.store, .current deadline⟩
+
+variable {w : Worker n} {p : Program n} {world : World}
+  {s t : State n} {pick : Pick} {event : Event}
+
+theorem initial_safe (w : Worker n) (checked : p.Checked) :
+    Invariant w p (initial p) := ⟨checked.initial, rfl⟩
+
+theorem Step.erase (step : Step w p world s pick event t) :
+    match event.selection w with
+    | none => t.core = s.core ∧ event.visit w = none
+    | some choice => StaticTasks.Step p world s.core choice (event.visit w) t.core := by
+  cases step with
+  | environment step => exact step
+  | start dormant => exact StaticTasks.Step.activate dormant
+  | arm | wait | exhausted => exact ⟨rfl, rfl⟩
+  | submit ready => exact StaticTasks.Step.submit ready
+  | acquire pending free => exact StaticTasks.Step.acquire pending free
+  | release _ _ action => exact action
+
+theorem Step.safe (step : Step w p world s pick event t)
+    (checked : p.Checked) (permitted : world.Fits) (before : Invariant w p s) :
+    Invariant w p t := by
+  constructor
+  · have projection := step.erase
+    cases erased : event.selection w with
+    | none =>
+      rw [erased] at projection
+      rw [projection.1]
+      exact before.core
+    | some choice =>
+      rw [erased] at projection
+      exact (StaticTasks.Step.safe projection checked permitted before.core).1
+  · have prior := before.control
+    cases step with
+    | environment action =>
+      cases action <;> exact prior
+    | start | submit | release =>
+      simp [StaticTasks.State.update]
+    | arm ready _ ran => exact ⟨ready, ran⟩
+    | exhausted | wait => exact prior
+    | acquire pending _ =>
+      cases current : s.reg <;> simp [current, pending, StaticTasks.State.update] at prior ⊢
+
+/-- A singleton has no concurrent contender. Waiting for its delay does
+not own the protected object, even if no task is scheduled again. -/
+theorem Worker.free (w : Worker n) {s : StaticTasks.State n}
+    (unlocked : ¬(s.phase w.owner).Owns) : s.Free := by
+  intro i
+  rw [w.sole i]
+  exact unlocked
+
+theorem Step.outside (step : Step w p world s pick event t) (input : event.clockInput = true) :
+    s.core.Free ∧ t.core.Free ∧ t.core.store = s.core.store ∧ event.visit w = none := by
+  cases step with
+  | start phase | wait phase | submit phase =>
+    refine ⟨w.free ?_, w.free ?_, rfl, rfl⟩ <;>
+      simp [StaticTasks.State.update, phase, Phase.Owns]
+  | _ => contradiction
+
+theorem Invariant.current (before : Invariant w p s)
+    (calling : s.core.phase w.owner = .waiting ∨ s.core.phase w.owner = .holding) :
+    ∃ next, s.reg = .current next := by
+  have valid := before.control
+  cases registered : s.reg with
+  | current => exact ⟨_, rfl⟩
+  | fresh | delaying =>
+    rcases calling with h | h <;> simp [registered, h] at valid
+
+/-- Every selection has a successor. A held action executes to a result on
+the incoming frame. There is no fallback wait for a failed dispatch. -/
+theorem exists_step (checked : p.Checked) (ordinary : p.barrier = none)
+    (permitted : world.Fits) (before : Invariant w p s) (choice : Pick) :
+    ∃ event t, Step w p world s choice event t := by
+  cases choice with
+  | environment =>
+    by_cases enabled : s.core.MainEnabled
+    · exact ⟨_, _, .environment (.main enabled)⟩
+    · exact ⟨_, _, .environment (.await enabled)⟩
+  | worker now =>
+    have none := before.core.procedures ordinary
+    cases phase : s.core.phase w.owner with
+    | dormant => exact ⟨_, _, .start phase⟩
+    | ready =>
+      cases registered : s.reg with
+      | fresh =>
+        have valid := before.control
+        simp [registered, phase] at valid
+      | current prior =>
+        obtain ⟨u, ran⟩ := no_fault prior _ w.period.bounds.1
+        cases u with
+        | arm => exact ⟨_, _, .arm phase registered ran⟩
+        | exhausted => exact ⟨_, _, .exhausted phase registered ran⟩
+      | delaying prior deadline =>
+        by_cases due : deadline.ticks ≤ now.ticks
+        · exact ⟨_, _, .submit phase registered due⟩
+        · exact ⟨_, _, .wait phase registered (by omega)⟩
+    | waiting =>
+      exact ⟨_, _, .acquire phase (w.free (by simp [Phase.Owns, phase]))⟩
+    | holding =>
+      obtain ⟨next, called⟩ := before.current (.inr phase)
+      obtain ⟨result, action⟩ :=
+        execute_action checked.valid permitted checked.actions before.core.fits (checked.typed w.owner)
+      obtain ⟨_, found, _, ran, _⟩ := action.performed
+      have opened : p.Open w.owner s.core.store := by simp [Program.Open, ordinary]
+      have clear : ¬s.core.Due p result.store := by
+        rintro ⟨i, queued, _⟩
+        exact (none i).1 queued
+      exact ⟨_, _, .release phase called
+        (.release (result := result) phase opened found ran clear)⟩
+    | queued => exact ((none w.owner).1 phase).elim
+    | servicing => exact ((none w.owner).2 phase).elim
+
+end Silver.Packages.ProtectedObjects.StaticTasks.Periodic

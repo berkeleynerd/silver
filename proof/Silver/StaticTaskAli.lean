@@ -1,6 +1,7 @@
 module
 
 public import Silver.StaticTaskAliCensus
+public import Silver.PeriodicAliScan
 public import Silver.ProtectedAliHeader
 
 @[expose] public section
@@ -102,11 +103,13 @@ def read (unit : Job) (workers : List Reader.Worker) (m : Bool)
   let (beginning, following) ← splitHeader unit lines
   let (h, extra) ← Ali.readHeader unit m beginning
   unless extra.isEmpty && headerValid m h do return ← none
-  let graph := nonblank following
+  let timing := Periodic.context unit workers m
+  unless Periodic.audit timing lines do return ← none
+  let graph := nonblank (following.map (Periodic.project timing))
   unless graph.getLast? == some Ali.endMarker && graph.dropLast.all graphLine do return ← none
   unless verifyGraph (forJob unit workers) m unit.analysis.packageInfo.protectedRoutineCount
       workers.length graph.dropLast do return ← none
-  unless Entries.audit (Entries.context unit workers m) graph.dropLast do return ← none
+  unless Entries.audit (Entries.context unit workers m) (nonblank following).dropLast do return ← none
   return h
 
 def compare (one two : Header) : Bool :=
@@ -226,11 +229,43 @@ private theorem graph_end (body trailing : List Line) (blank : ∀ row ∈ trail
   rw [List.filter_append, List.filter_cons, empty]
   rfl
 
+open PackageBindings in
+/-- The name supplied to Header_Row and the prefix of every expanded
+graph owner use the same original package identifier as the project. -/
+theorem library_spelling (capacity : Ali.Capacities unit) :
+    (forJob unit workers).libraryName.toList = Ali.unitName unit := by
+  have valid := completeMetadata_valid capacity.complete
+  simp only [validMetadata, Bool.and_eq_true, and_assoc] at valid
+  change (String.ofList (Ali.spelling unit
+    ⟨unit.analysis.packageInfo.nameFirst, unit.analysis.packageInfo.nameAfter⟩)).toList = _
+  rw [String.toList_ofList, Ali.spelling, ite_eq_left valid.2.1, Ali.unitName,
+    Driver.packageName, String.toList_ofList]
+
 structure Widths (unit : Job) (workers : List Reader.Worker) : Prop where
   both : unit.analysis.packageInfo.protectedRoutineCount ≤ workers.length
+  target : 0 < workers.length → 0 < unit.analysis.packageInfo.protectedRoutineCount
   entries : ∀ m, Entries.Capacity (Entries.context unit workers m)
   rows : ∀ m key, active m unit.analysis.packageInfo.protectedRoutineCount workers.length key = true →
     fits (physical (forJob unit workers) m key) = true
+
+theorem Widths.timing (w : Widths unit workers) (flag : Bool) :
+    Periodic.Capacity (Periodic.context unit workers flag) := by
+  intro enabled
+  have count : workers.length = 1 := of_decide_eq_true (Bool.and_eq_true_iff.mp enabled).1
+  have worker := w.rows false (.worker .instanceRow 1) (by simp [active, count])
+  have root := w.rows false .root rfl
+  have obj := w.rows false .singleton rfl
+  have op := w.rows false (.action 1) (by
+    have existsAction := w.target (by omega)
+    simp [active]
+    omega)
+  have field {values : List String} (ok : fits values = true) {v : String} (mem : v ∈ values) :
+      v.length ≤ Ali.maxWord := of_decide_eq_true (List.all_eq_true.mp ok _ mem)
+  exact ⟨field root (.tail _ (.tail _ (.head _))),
+    field op (.tail _ (.tail _ (.head _))),
+    field worker (.tail _ (.tail _ (.tail _ (.head _)))),
+    field worker (.tail _ (.tail _ (.head _))),
+    field obj (.tail _ (.tail _ (.head _)))⟩
 
 private theorem written_fits {ns m a n s keys}
     (written : Emitted m a n s keys)
@@ -260,7 +295,10 @@ structure Printed (unit : Job) (workers : List Reader.Worker) (m : Bool)
   layout : Ali.Layout final
     (header ++ Ali.versionRow doc.release :: (body ++ Ali.endMarker :: trailing))
   headers : Ali.Decorated (Ali.HeaderNote unit) (Ali.headerRows unit m doc) header
-  rows : Ali.Decorated GraphNote (keys.map (printedLine (forJob unit workers) m)) body
+  rows : Ali.Decorated GraphNote (keys.map (printedLine (forJob unit workers) m))
+    (body.map (Periodic.project (Periodic.context unit workers m)))
+  timing : Periodic.Census (Periodic.context unit workers m)
+    (header ++ Ali.versionRow doc.release :: (body ++ Ali.endMarker :: trailing))
   entries : Entries.Census (Entries.context unit workers m) body
   blank : ∀ row ∈ trailing, row = []
   version : Ali.Compatible doc.release
@@ -295,8 +333,11 @@ theorem read_printed {doc} (producer : Printed unit workers m final phase doc)
   have entries : Entries.audit (Entries.context unit workers m) (nonblank producer.body) = true := by
     rw [Entries.audit, nonblank, Entries.filter_blank]
     exact entry_audit producer widths unique
-  simp [read, ← producer.paired, producer.layout.lex, bytes, chars, sections,
-    graph_end producer.body producer.trailing producer.blank, header, headerValid, success, entries]
+  have timing := Periodic.audit_complete (widths.timing m) (Periodic.distinct _ _ _) producer.timing
+  have blank := Periodic.project_blank (Periodic.context unit workers m) producer.blank
+  simp [read, ← producer.paired, producer.layout.lex, bytes, chars, sections, timing,
+    Periodic.project_marker, blank, graph_end _ producer.trailing producer.blank,
+    header, headerValid, success, entries]
   exact List.all_eq_true.mp gg
 
 theorem matched {one two} (a : Printed unit workers true files.main files.mainPhaseOne one)

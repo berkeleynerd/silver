@@ -1,7 +1,7 @@
 module
 
 public import Silver.StaticTaskBoundSyntax
-public import Silver.StaticTaskDispatch
+public import Silver.PeriodicPolicy
 public import Silver.TaskReportsSpecSource
 public import Silver.TaskReportsBodySource
 public import Silver.ApplicationPolicyBodySource
@@ -23,25 +23,45 @@ def Rule.render : Rule → List Char
   | .nontermination => driver_chars% "Nontermination"
 
 def Witness.render (w : Witness) : List Char :=
-  driver_chars% r###"   function Worker_Witness_Count (Context : Application_Context) return Natural is
-     (if Application_Metadata.Owns_Package (Context) then "### ++ (toString w.stride).toList ++
-  driver_chars% r###" * Context.Workers.Count else 0)
-     with Post => Worker_Witness_Count'Result <= 4;
+  driver_chars% r###"   function Time_Slot
+     (Source : String; Context : Application_Context; Line, Column : Coordinate) return Natural is
+     (declare
+        T : constant Task_Reports.Tasks.Periodic_Sites := Context.Workers.Items (1).Timing;
+        Site : constant Natural := Application_Metadata.Position_At
+          (Source, Context.Source_Units (Application_Metadata.Units.Package_Body), Line, Column);
+      begin
+        (if Site = 0 then 0
+         elsif Site = T.Milliseconds then 3
+         elsif Site = T.Margin_Minus then 4
+         elsif Site = T.Seconds then 5
+         elsif Site = T.Period_Minus then 6
+         elsif Site = T.Addition then 7
+         else 0));
 
-   --  Odd ordinals require a ceiling proof, even ordinals a nontermination
-   --  proof for the same task. Main_Checks validates each complete record.
+   function Worker_Witness_Count (Context : Application_Context) return Natural is
+     (if Periodic (Context) then 7
+      elsif Application_Metadata.Owns_Package (Context) then "### ++ (toString w.stride).toList ++
+  driver_chars% r###" * Context.Workers.Count else 0)
+     with Post => Worker_Witness_Count'Result <= 7;
+
+   --  Main_Checks validates both coordinates, owner, rule and status.
+   --  The list scan separately requires exactly one witness per slot.
    function Worker_Proof
-     (Kind : Worker_Witness; Name : Entity_Kind; Ceiling, Nontermination : Boolean) return Boolean is
-     (Name = Protected_Entity + (Kind - Ceiling_Witness + 1) / "### ++ (toString w.stride).toList ++
+     (Kind : Worker_Witness; Name : Entity_Kind; Ceiling, Nontermination : Boolean;
+      Line, Column : Coordinate; Source : String; Context : Application_Context) return Boolean is
+     (if Periodic (Context) and then Kind > Ceiling_Witness + 2 then
+        Name = Protected_Entity + 1 and then not Ceiling and then not Nontermination
+        and then Time_Slot (Source, Context, Line, Column) = Kind - Ceiling_Witness
+      else Kind <= Ceiling_Witness + 4 and then Name = Protected_Entity + (Kind - Ceiling_Witness + 1) / "### ++ (toString w.stride).toList ++
   driver_chars% r###"
-      and then (if (Kind - Ceiling_Witness) mod "### ++ (toString w.stride).toList ++
+        and then (if (Kind - Ceiling_Witness) mod "### ++ (toString w.stride).toList ++
   driver_chars% r###" = 1 then "### ++ w.odd.render ++ driver_chars% " else " ++ w.even.render ++
   driver_chars% r###"));"###
 
 def siteCode : List Char :=
   driver_chars% r###"   function Application_Check_Site
      (Rule : Application_Check_Kind; Owner : Entity_Kind; At_Body, At_Spec, Exact_Ceiling,
-      Exact_Nontermination, Status_Unknown, Check_At_Body, Check_At_Spec : Boolean;
+      Exact_Nontermination, Exact_Range, Status_Unknown, Check_At_Body, Check_At_Spec : Boolean;
       Line, Column, Check_Line, Check_Column : Coordinate; Source : String; Functions : Function_Metadata;
       Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
      (if Rule = Unknown_Check then False
@@ -51,9 +71,12 @@ def siteCode : List Char :=
       then False
       elsif Owner in Worker_Entity then
         Application_Metadata.Owns_Package (Context) and then Owner <= Protected_Entity + Context.Workers.Count
-        and then At_Spec and then Declaration_Site (Owner, Line, Column, Source, Functions, Procedures, Context)
-        and then ((Rule = Ceiling_Check and then Exact_Ceiling)
-                  or else (Rule = Task_Termination_Check and then Exact_Nontermination))
+        and then (if Rule = Range_Check then
+                    Periodic (Context) and then At_Body and then Exact_Range
+                    and then Time_Slot (Source, Context, Line, Column) /= 0
+                  else At_Spec and then Declaration_Site (Owner, Line, Column, Source, Functions, Procedures, Context)
+                    and then ((Rule = Ceiling_Check and then Exact_Ceiling)
+                              or else (Rule = Task_Termination_Check and then Exact_Nontermination)))
       elsif Rule = Task_Termination_Check then False"###
 
 def recordCode : List Char :=
@@ -62,7 +85,9 @@ def recordCode : List Char :=
            (Kind, Entity_Name (Text, Referenced_Entity
              (Text, Entities, Field (Text, Item, JSON_entity)), Source, Functions, Procedures, Context),
             String_Equal (Text, Field (Text, Item, JSON_rule), Atom_VC_Ceiling),
-            String_Equal (Text, Field (Text, Item, JSON_rule), Atom_VC_Task_Termination));"###
+            String_Equal (Text, Field (Text, Item, JSON_rule), Atom_VC_Task_Termination),
+           Coordinate_Value (Text, Field (Text, Item, JSON_line)),
+           Coordinate_Value (Text, Field (Text, Item, JSON_col)), Source, Context);"###
 
 def exactCode : List Char :=
   driver_chars% r###"            when Finished =>
@@ -131,7 +156,7 @@ def linkCode : List Char :=
 
 def kindCode : List Char :=
   driver_chars% r###"   subtype List_Kind is Natural range
-     0 .. 17 + Function_Bindings.Max_Functions + Procedure_Bindings.Max_Formals;
+     0 .. 20 + Function_Bindings.Max_Functions + Procedure_Bindings.Max_Formals;
    Checks : constant List_Kind := 0;
    Main_Checks : constant List_Kind := 1;
    Binding_Diagnostics : constant List_Kind := 2;
@@ -145,9 +170,9 @@ def kindCode : List Char :=
    Argument_Postconditions : constant List_Kind := 10;
    subtype Termination_Witness is List_Kind range 11 .. 10 + Function_Bindings.Max_Functions;
    Initialization_Witness_Base : constant List_Kind := Termination_Witness'Last;
-   Ceiling_Witness : constant List_Kind := List_Kind'Last - 6;
+   Ceiling_Witness : constant List_Kind := List_Kind'Last - 9;
    subtype Initialization_Witness is List_Kind range Initialization_Witness_Base + 1 .. Ceiling_Witness - 1;
-   subtype Worker_Witness is List_Kind range Ceiling_Witness + 1 .. Ceiling_Witness + 4;
+   subtype Worker_Witness is List_Kind range Ceiling_Witness + 1 .. Ceiling_Witness + 7;
    subtype Exact_Witness is List_Kind range Termination_Witness'First .. Worker_Witness'Last;
    First_Action_Clean : constant List_Kind := List_Kind'Last - 1;
    Second_Action_Clean : constant List_Kind := List_Kind'Last;"###
@@ -168,7 +193,9 @@ def rowCode : List Char :=
           (Kind, Entity_Name_Spec (Text, Referenced_Entity_Spec
              (Text, Entities, Field_Spec (Text, Item, JSON_entity)), Source, Functions, Procedures, Context),
            String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_VC_Ceiling),
-           String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_VC_Task_Termination))"###
+           String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_VC_Task_Termination),
+           Coordinate_Value (Text, Field_Spec (Text, Item, JSON_line)),
+           Coordinate_Value (Text, Field_Spec (Text, Item, JSON_col)), Source, Context)"###
 
 def listCode : List Char :=
   driver_chars% r###"   function List_From
@@ -285,145 +312,268 @@ def fieldCode : List Char :=
 
 end Dispatch
 
-/-- The task arms of the string policy are checked together. Intervening
-characters are witnesses for the rest of the unit. The full equality
-checks order and every boundary without reducing a repeated drop/take
-over the complete source for each arm. -/
-private theorem join (s0 s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 s17 s18 : List Char) :
+def timeAtoms : List Char :=
+  driver_chars% r###"   Atom_Time_Add : constant String := "Ada.Real_Time.\""+\""";
+   Atom_Time_Subtract : constant String := "Ada.Real_Time.\""-\""";
+   Atom_Time_Clock : constant String := "Ada.Real_Time.Clock";
+   Atom_Time_Milliseconds : constant String := "Ada.Real_Time.Milliseconds";
+   Atom_Time_Seconds : constant String := "Ada.Real_Time.Seconds";
+   Atom_Time_Range : constant String := "range check proved";"###
+
+def timeDomains : List Char :=
+  driver_chars% r###"   Protected_Entity : constant Entity_Kind := Entity_Kind'Last - 7;
+   subtype Worker_Entity is Entity_Kind range Protected_Entity + 1 .. Protected_Entity + 2;
+   --  These are dependency identities, never application claim owners.
+   subtype Time_Entity is Entity_Kind range Worker_Entity'Last + 1 .. Entity_Kind'Last;
+   Time_Add : constant Time_Entity := Time_Entity'First + 0;
+   Time_Subtract : constant Time_Entity := Time_Entity'First + 1;
+   Time_Clock : constant Time_Entity := Time_Entity'First + 2;
+   Time_Milliseconds : constant Time_Entity := Time_Entity'First + 3;
+   Time_Seconds : constant Time_Entity := Time_Entity'First + 4;
+
+   function Periodic (Context : Application_Context) return Boolean is
+     (Application_Metadata.Owns_Package (Context) and then Context.Workers.Count = 1
+      and then Context.Workers.Items (1).Timing.Period_MS /= 0);"###
+
+def timeFiles : List Char :=
+  driver_chars% r###"   function Entity_File (Name : Entity_Kind; Source : String; Context : Application_Context) return String is
+     (case Name is
+        when IO_Package | Put_Line | Put => Atom_silver_io_ads,
+        when Libc_Package | Put_Byte | Flush | Set_Exit_Status => Atom_silver_output_libc_ads,
+        when Arguments_Package | Input_Is_Valid | First_Or_Default | Reject => Atom_silver_arguments_ads,
+        when Is_Message => Atom_silver_arguments_adb,
+        when Runtime_Package | Argument_Count | Argument | Runtime_Exit_Status => Atom_silver_runtime_ads,
+        when Main_Entity .. Imported_Entity_Base =>
+          Application_Metadata.Declaration_File (Source, Context),
+        when Time_Entity => "a-reatim.ads",
+        when Imported_Entity_Base + 1 .. Worker_Entity'Last =>
+          Application_Metadata.Package_File (Source, Context),
+        when Unknown => Atom_Empty);"###
+
+def timeSites : List Char :=
+  driver_chars% r###"   function Declaration_Site
+     (Name : Entity_Kind; Line, Column : Coordinate; Source : String; Functions : Function_Metadata;
+      Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
+     (declare Expected : constant Natural := Declaration_Position (Name, Functions, Procedures, Context);
+              Unit : constant Application_Metadata.Units.Unit_Kind :=
+                (if Application_Metadata.Owns_Package (Context) or else Is_Imported_Routine (Name, Context)
+                 then Application_Metadata.Units.Package_Specification else Application_Metadata.Units.Main_Body);
+      begin
+         (if Name in Time_Entity then
+            Periodic (Context) and then Column = 13 and then Line =
+              (case Name is
+                 when Time_Add => "### ++ (toString Timed.Operation.add.line).toList ++
+  driver_chars% r###",
+                 when Time_Subtract => "### ++ (toString Timed.Operation.subtract.line).toList ++
+  driver_chars% r###",
+                 when Time_Clock => "### ++ (toString Timed.Operation.clock.line).toList ++
+  driver_chars% r###",
+                 when Time_Milliseconds => "### ++ (toString Timed.Operation.milliseconds.line).toList ++
+  driver_chars% r###",
+                 when Time_Seconds => "### ++ (toString Timed.Operation.seconds.line).toList ++
+  driver_chars% r###",
+                 when others => 0)
+          else Expected = 0 or else Application_Metadata.Position_At
+            (Source, Context.Source_Units (Unit), Line, Column) = Expected));"###
+
+def timeNames : List Char :=
+  driver_chars% r###"          elsif String_Equal (Text, Name, Atom_Time_Add) then Time_Add
+          elsif String_Equal (Text, Name, Atom_Time_Subtract) then Time_Subtract
+          elsif String_Equal (Text, Name, Atom_Time_Clock) then Time_Clock
+          elsif String_Equal (Text, Name, Atom_Time_Milliseconds) then Time_Milliseconds
+          elsif String_Equal (Text, Name, Atom_Time_Seconds) then Time_Seconds"###
+
+def timeCoverage : List Char :=
+  driver_chars% r###"   function Entity_Presence
+     (Name : Entity_Kind; Seen : Boolean; Kind : Audit_Kind; Coverage : Boolean;
+      Functions : Function_Metadata; Procedures : Procedure_Metadata;
+      Context : Application_Context) return Boolean is
+     (if Kind in Application_Audit and then Context.Workers.Count > 0 then
+        Seen = (Name = Main_Entity or else
+          (Application_Metadata.Owns_Package (Context) and then
+            (Name = Protected_Entity or else Is_Local_Procedure (Name, Procedures)
+             or else Name in Protected_Entity + 1 .. Protected_Entity + Context.Workers.Count
+             or else (not Coverage and then Periodic (Context) and then Name in Time_Entity))))"###
+
+/-- Check the shared task policy, including the physical clock declaration
+and range sites. Witnesses fill only the intervening portions of the source. -/
+private theorem join (s0 s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 s17 s18 s19 s20 s21 s22 s23 s24 : List Char) :
     String.ofList (s0 ++
-      (Dispatch.ownerCode ++
+      (timeAtoms ++
       (s1 ++
-      (Dispatch.linkCode ++
+      (timeDomains ++
       (s2 ++
-      (referenceScopeCode ++
+      (Dispatch.ownerCode ++
       (s3 ++
-      (referencePolicyCode ++
+      (Dispatch.linkCode ++
       (s4 ++
-      (Dispatch.kindCode ++
+      (referenceScopeCode ++
       (s5 ++
-      (witness.render ++
+      (timeFiles ++
       (s6 ++
-      (siteCode ++
+      (timeSites ++
       (s7 ++
-      (Dispatch.rowCode ++
+      (timeNames ++
       (s8 ++
-      (recordCode ++
+      (referencePolicyCode ++
       (s9 ++
-      (assumptionSetsCode ++
+      (Dispatch.kindCode ++
       (s10 ++
-      (assumptionSetsFromCode ++
+      (witness.render ++
       (s11 ++
-      (Dispatch.listCode ++
+      (siteCode ++
       (s12 ++
-      (referenceListCode ++
+      (Dispatch.rowCode ++
       (s13 ++
-      (exactCode ++
+      (recordCode ++
       (s14 ++
-      (Dispatch.effectsCode ++
+      (assumptionSetsCode ++
       (s15 ++
-      (Dispatch.nextCode ++
+      (assumptionSetsFromCode ++
       (s16 ++
-      (Dispatch.entryCode ++
+      (Dispatch.listCode ++
       (s17 ++
+      (referenceListCode ++
+      (s18 ++
+      (exactCode ++
+      (s19 ++
+      (Dispatch.effectsCode ++
+      (s20 ++
+      (Dispatch.nextCode ++
+      (s21 ++
+      (Dispatch.entryCode ++
+      (s22 ++
+      (timeCoverage ++
+      (s23 ++
       (Dispatch.fieldCode ++
-      (s18))))))))))))))))))))))))))))))))))))) =
+      (s24))))))))))))))))))))))))))))))))))))))))))))))))) =
     String.ofList s0 ++
-    (String.ofList Dispatch.ownerCode ++
+    (String.ofList timeAtoms ++
     (String.ofList s1 ++
-    (String.ofList Dispatch.linkCode ++
+    (String.ofList timeDomains ++
     (String.ofList s2 ++
-    (String.ofList referenceScopeCode ++
+    (String.ofList Dispatch.ownerCode ++
     (String.ofList s3 ++
-    (String.ofList referencePolicyCode ++
+    (String.ofList Dispatch.linkCode ++
     (String.ofList s4 ++
-    (String.ofList Dispatch.kindCode ++
+    (String.ofList referenceScopeCode ++
     (String.ofList s5 ++
-    (String.ofList witness.render ++
+    (String.ofList timeFiles ++
     (String.ofList s6 ++
-    (String.ofList siteCode ++
+    (String.ofList timeSites ++
     (String.ofList s7 ++
-    (String.ofList Dispatch.rowCode ++
+    (String.ofList timeNames ++
     (String.ofList s8 ++
-    (String.ofList recordCode ++
+    (String.ofList referencePolicyCode ++
     (String.ofList s9 ++
-    (String.ofList assumptionSetsCode ++
+    (String.ofList Dispatch.kindCode ++
     (String.ofList s10 ++
-    (String.ofList assumptionSetsFromCode ++
+    (String.ofList witness.render ++
     (String.ofList s11 ++
-    (String.ofList Dispatch.listCode ++
+    (String.ofList siteCode ++
     (String.ofList s12 ++
-    (String.ofList referenceListCode ++
+    (String.ofList Dispatch.rowCode ++
     (String.ofList s13 ++
-    (String.ofList exactCode ++
+    (String.ofList recordCode ++
     (String.ofList s14 ++
-    (String.ofList Dispatch.effectsCode ++
+    (String.ofList assumptionSetsCode ++
     (String.ofList s15 ++
-    (String.ofList Dispatch.nextCode ++
+    (String.ofList assumptionSetsFromCode ++
     (String.ofList s16 ++
-    (String.ofList Dispatch.entryCode ++
+    (String.ofList Dispatch.listCode ++
     (String.ofList s17 ++
+    (String.ofList referenceListCode ++
+    (String.ofList s18 ++
+    (String.ofList exactCode ++
+    (String.ofList s19 ++
+    (String.ofList Dispatch.effectsCode ++
+    (String.ofList s20 ++
+    (String.ofList Dispatch.nextCode ++
+    (String.ofList s21 ++
+    (String.ofList Dispatch.entryCode ++
+    (String.ofList s22 ++
+    (String.ofList timeCoverage ++
+    (String.ofList s23 ++
     (String.ofList Dispatch.fieldCode ++
-    (String.ofList s18)))))))))))))))))))))))))))))))))))) := by
+    (String.ofList s24)))))))))))))))))))))))))))))))))))))))))))))))) := by
   simp only [String.ofList_append]
 
 theorem shared_exact : Silver.Source.applicationPolicyBody =
-    policy_text% 0 51528 ++
+    policy_text% 0 5267 ++
+    (String.ofList timeAtoms ++
+    (policy_text% 5666 51336 ++
+    (String.ofList timeDomains ++
+    (policy_text% 52202 52639 ++
     (String.ofList Dispatch.ownerCode ++
-    (policy_text% 52023 56787 ++
+    (policy_text% 53134 57898 ++
     (String.ofList Dispatch.linkCode ++
-    (policy_text% 58016 58018 ++
+    (policy_text% 59127 59129 ++
     (String.ofList referenceScopeCode ++
-    (policy_text% 60013 91133 ++
+    (policy_text% 61287 62739 ++
+    (String.ofList timeFiles ++
+    (policy_text% 63619 66782 ++
+    (String.ofList timeSites ++
+    (policy_text% 67938 84008 ++
+    (String.ofList timeNames ++
+    (policy_text% 84402 93679 ++
     (String.ofList referencePolicyCode ++
-    (policy_text% 91980 111706 ++
+    (policy_text% 94526 114252 ++
     (String.ofList Dispatch.kindCode ++
-    (policy_text% 113003 113005 ++
+    (policy_text% 115549 115697 ++
     (String.ofList witness.render ++
-    (policy_text% 113666 128554 ++
+    (policy_text% 117413 132301 ++
     (String.ofList siteCode ++
-    (policy_text% 129723 133096 ++
+    (policy_text% 133712 137085 ++
     (String.ofList Dispatch.rowCode ++
-    (policy_text% 134269 146361 ++
+    (policy_text% 138418 150633 ++
     (String.ofList recordCode ++
-    (policy_text% 146758 157233 ++
+    (policy_text% 151180 161768 ++
     (String.ofList assumptionSetsCode ++
-    (policy_text% 158802 159384 ++
+    (policy_text% 163796 164378 ++
     (String.ofList assumptionSetsFromCode ++
-    (policy_text% 160642 163403 ++
+    (policy_text% 165645 168415 ++
     (String.ofList Dispatch.listCode ++
-    (policy_text% 165142 165526 ++
+    (policy_text% 170154 170538 ++
     (String.ofList referenceListCode ++
-    (policy_text% 166459 168246 ++
+    (policy_text% 171471 173258 ++
     (String.ofList exactCode ++
-    (policy_text% 168834 169387 ++
+    (policy_text% 173846 174399 ++
     (String.ofList Dispatch.effectsCode ++
-    (policy_text% 170153 171761 ++
+    (policy_text% 175165 176773 ++
     (String.ofList Dispatch.nextCode ++
-    (policy_text% 173504 173921 ++
+    (policy_text% 178516 178933 ++
     (String.ofList Dispatch.entryCode ++
-    (policy_text% 174492 197435 ++
+    (policy_text% 179504 185371 ++
+    (String.ofList timeCoverage ++
+    (policy_text% 186059 202540 ++
     (String.ofList Dispatch.fieldCode ++
-    (policy_text% 199413 432176)))))))))))))))))))))))))))))))))))) := by
+    (policy_text% 204518 438986)))))))))))))))))))))))))))))))))))))))))))))))) := by
   kernel_exact (join
-    (policy_chars% 0 51528)
-    (policy_chars% 52023 56787)
-    (policy_chars% 58016 58018)
-    (policy_chars% 60013 91133)
-    (policy_chars% 91980 111706)
-    (policy_chars% 113003 113005)
-    (policy_chars% 113666 128554)
-    (policy_chars% 129723 133096)
-    (policy_chars% 134269 146361)
-    (policy_chars% 146758 157233)
-    (policy_chars% 158802 159384)
-    (policy_chars% 160642 163403)
-    (policy_chars% 165142 165526)
-    (policy_chars% 166459 168246)
-    (policy_chars% 168834 169387)
-    (policy_chars% 170153 171761)
-    (policy_chars% 173504 173921)
-    (policy_chars% 174492 197435)
-    (policy_chars% 199413 432176))
+    (policy_chars% 0 5267)
+    (policy_chars% 5666 51336)
+    (policy_chars% 52202 52639)
+    (policy_chars% 53134 57898)
+    (policy_chars% 59127 59129)
+    (policy_chars% 61287 62739)
+    (policy_chars% 63619 66782)
+    (policy_chars% 67938 84008)
+    (policy_chars% 84402 93679)
+    (policy_chars% 94526 114252)
+    (policy_chars% 115549 115697)
+    (policy_chars% 117413 132301)
+    (policy_chars% 133712 137085)
+    (policy_chars% 138418 150633)
+    (policy_chars% 151180 161768)
+    (policy_chars% 163796 164378)
+    (policy_chars% 165645 168415)
+    (policy_chars% 170154 170538)
+    (policy_chars% 171471 173258)
+    (policy_chars% 173846 174399)
+    (policy_chars% 175165 176773)
+    (policy_chars% 178516 178933)
+    (policy_chars% 179504 185371)
+    (policy_chars% 186059 202540)
+    (policy_chars% 204518 438986))
 
 inductive Slot | worker | action
 

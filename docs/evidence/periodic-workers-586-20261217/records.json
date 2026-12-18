@@ -1,0 +1,638 @@
+{
+  "guarded-late": {
+    "inputs": {
+      "probe.gpr": "93db467ee561be0f1d39e697f87d2fd925e227067e3cdde3e6859dd21655a70e",
+      "ravenscar.adc": "f4676f87dcc8db927c62a6d9671d4d197224dcf0d61892cfa36c4cc37bbb6f2b",
+      "main.adb": "33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba",
+      "protected_example.adb": "cc581293ada24cf8e4ba8b4590f848184bb1f464c1b2c628d6f7b285e024b12e",
+      "protected_example.ads": "e72672fb5f6ae0ab51afff84f601d9016007d8f3ffa442a29ec6f21a606bd27d",
+      "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    },
+    "proof": {
+      "run": "20261217T005234-9b5729d139ef",
+      "status": "success",
+      "journal": "8254102cd3218f1bfc892ea361c7080e2acf6e4e78186d2c260b5aa31cba7ca4",
+      "command": [
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+        "-P",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/clock-coordination-420/probes/cases/guarded-late-production-io/probe.gpr",
+        "--subdirs=explore/application",
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=continue",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--steps=100000",
+        "--timeout=0",
+        "--memlimit=1000",
+        "--no-loop-unrolling",
+        "--no-inlining",
+        "-v"
+      ]
+    },
+    "reports": {
+      "gnatprove.out": "ed94e5824d58a6914455648b5ed439abe21776adaa82aa14d3db89645d88c1e9",
+      "gnatprove.sarif": "952d2c0f5e2af74ca91a7fd5f173be7786c92e45a50aa1892b2a92b8612f5c9a",
+      "main~1.ali": "0b91678ecbd602319e4ed2a10dd532852e545245ec8cd2b2ff437bf942ee1cff",
+      "main~1.spark": "5ecb358725ac599c629efef3bb9636849463f83ea56e003fcf2798ed01cefeea",
+      "protected_example__producerTK.gnat-json": "f797636a3386cb9c79eb3336e5ab46d9c34f294d3bc9f87775d96e5fe2b34805",
+      "protected_example~1.ali": "e7ae08e086c76cfe4884fcd4dd962fd1d82aca3c8f2cbf6a21f4198066138c12",
+      "protected_example~1.spark": "1a0ba532b86097797638a2da20de227b823f137676a46ea845b48a1abfe875dc",
+      "silver_arguments.spark": "d9c9037ee57fee5185edc4ea27d09ba2d50faa4850f89dccf0d682fc4452b2db",
+      "silver_io.spark": "ec8783070c1057c6486649cecef67a52d3c90dd3158edfd39e1c0a7a7ebf497e",
+      "silver_output_libc.spark": "c74369514c95bed319420be8fc9d06e1b057ee7460b790f29d1cd42d6f367856",
+      "silver_runtime.spark": "07fdf7ad6e5f76fc94830afa074335a21131c271e83e6d2dc4713ac84d4f2775",
+      "phase1/main~1.ali": "0b91678ecbd602319e4ed2a10dd532852e545245ec8cd2b2ff437bf942ee1cff",
+      "phase1/protected_example~1.ali": "e7ae08e086c76cfe4884fcd4dd962fd1d82aca3c8f2cbf6a21f4198066138c12"
+    },
+    "summary": {
+      "units": 6,
+      "entities": 21,
+      "flow_checks": 19,
+      "proof_checks": 54,
+      "limitation_notes": 0,
+      "imported_entities": 6,
+      "trusted_math_notes": 0,
+      "vendor_spec_entities": 0,
+      "array_initialization_advisories": 0,
+      "operator_reassociation_advisories": 0,
+      "assignment_advisories": 0,
+      "image_advisories": 0,
+      "termination_checks": 0,
+      "initialization_checks": 0
+    }
+  },
+  "guarded-max": {
+    "inputs": {
+      "probe.gpr": "93db467ee561be0f1d39e697f87d2fd925e227067e3cdde3e6859dd21655a70e",
+      "ravenscar.adc": "f4676f87dcc8db927c62a6d9671d4d197224dcf0d61892cfa36c4cc37bbb6f2b",
+      "main.adb": "33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba",
+      "protected_example.adb": "7c1686a62926b12165a40a8be4e2b89dc70a7af5855c1f488652e5134c5e1047",
+      "protected_example.ads": "e72672fb5f6ae0ab51afff84f601d9016007d8f3ffa442a29ec6f21a606bd27d",
+      "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    },
+    "proof": {
+      "run": "20261217T005154-80818a8d9dba",
+      "status": "success",
+      "journal": "b26c9cef34772e57c55fce417eb46e1bb2fe81ded0681830c1dae98c84700bcb",
+      "command": [
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+        "-P",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/clock-coordination-420/probes/cases/guarded-max-production-io/probe.gpr",
+        "--subdirs=explore/application",
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=continue",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--steps=100000",
+        "--timeout=0",
+        "--memlimit=1000",
+        "--no-loop-unrolling",
+        "--no-inlining",
+        "-v"
+      ]
+    },
+    "reports": {
+      "gnatprove.out": "74bcffc7a1c9ad5a529808f427bd3de7ebd883be05e032fe7d90ad8cf083660f",
+      "gnatprove.sarif": "0f72c5dfb98871f3b65c2c4a1d07aebc848740a8fbe07be0b5859d00706347f5",
+      "main~1.ali": "d1a7a303f7e87413060ff18523c5c8056e283eb7880dbb2981984e1ad2f8000a",
+      "main~1.spark": "c56763675e2f4e7234b5032be812efe193aabfc967357155aa908f0ea4724d64",
+      "protected_example__producerTK.gnat-json": "7d4c06bc086f648e1f6261a63750b7c0257041313d1aefe6e4f2b0faebf33b12",
+      "protected_example~1.ali": "677d15ec185e3f287fa6a16c0c777853ade2a38d7ca3d4cf5e8eb6942a4fc888",
+      "protected_example~1.spark": "f3670637571b3de393cbe9f1114c047c5e56046fc66ad41224d2cac606449f6a",
+      "silver_arguments.spark": "dc963543ef70ec1d40401bb755c2d3c4e52cb9b6c9506ca324553cb56c60c345",
+      "silver_io.spark": "ce65ecea00d24dd6c7d760ecbece845c2b8aea24f00c325c3faf73e10e129341",
+      "silver_output_libc.spark": "b1f833a7c8c42482b1fcc907915aed41e9e4f123fedef116cb145324438a52f5",
+      "silver_runtime.spark": "02f4e6a7e9c489df17331b3f9bbf934d2b11bff12ff30aff446a5d4f631239ad",
+      "phase1/main~1.ali": "d1a7a303f7e87413060ff18523c5c8056e283eb7880dbb2981984e1ad2f8000a",
+      "phase1/protected_example~1.ali": "677d15ec185e3f287fa6a16c0c777853ade2a38d7ca3d4cf5e8eb6942a4fc888"
+    },
+    "summary": {
+      "units": 6,
+      "entities": 21,
+      "flow_checks": 19,
+      "proof_checks": 54,
+      "limitation_notes": 0,
+      "imported_entities": 6,
+      "trusted_math_notes": 0,
+      "vendor_spec_entities": 0,
+      "array_initialization_advisories": 0,
+      "operator_reassociation_advisories": 0,
+      "assignment_advisories": 0,
+      "image_advisories": 0,
+      "termination_checks": 0,
+      "initialization_checks": 0
+    }
+  },
+  "guarded-min": {
+    "inputs": {
+      "probe.gpr": "93db467ee561be0f1d39e697f87d2fd925e227067e3cdde3e6859dd21655a70e",
+      "ravenscar.adc": "f4676f87dcc8db927c62a6d9671d4d197224dcf0d61892cfa36c4cc37bbb6f2b",
+      "main.adb": "33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba",
+      "protected_example.adb": "022d45acb4286945a07c89b99f86e1a66a6c5faaefa21b63a0102d60f24b7309",
+      "protected_example.ads": "e72672fb5f6ae0ab51afff84f601d9016007d8f3ffa442a29ec6f21a606bd27d",
+      "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    },
+    "proof": {
+      "run": "20261217T005126-bd110f4a2117",
+      "status": "success",
+      "journal": "2c71b9a8dfae4ebe822bbc5323cd133b0f9cd9ae3b22fe7530fa6ccc82ba8f65",
+      "command": [
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+        "-P",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/clock-coordination-420/probes/cases/guarded-min-production-io/probe.gpr",
+        "--subdirs=explore/application",
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=continue",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--steps=100000",
+        "--timeout=0",
+        "--memlimit=1000",
+        "--no-loop-unrolling",
+        "--no-inlining",
+        "-v"
+      ]
+    },
+    "reports": {
+      "gnatprove.out": "41b78bbae067bf6fffe7809b3c9c80c237bbd6a4b28a64e81e6efa38446243d7",
+      "gnatprove.sarif": "5f9a4ffd690fbdf453855160b6ba273d6cf02296678b1e4f01bd5db8f6288065",
+      "main~1.ali": "2491f1d79b517de4c3fc42f3713fea913d7e6ac567467ce9fbb694f4522acff8",
+      "main~1.spark": "c770c275046b0df134b59122a7eeb262ae4e4b2ab3504193a31b331381e06705",
+      "protected_example__producerTK.gnat-json": "c141e26bd3127354c953b22587fddf2b2488703ab2f6492e28b898c00ade43cb",
+      "protected_example~1.ali": "87b9d25b5a376f5792899d3e8c63c0663fb30d10a3b870d8f805f1c416d9cf14",
+      "protected_example~1.spark": "5fa587f39feb0ae395f7b1c49f9ff13d0fdaa44f21872140bee43be81ed2066d",
+      "silver_arguments.spark": "9c5e982d2c2ecfcab9441da0efc290f5db47d237ada032df2c6f45bc4e4b9878",
+      "silver_io.spark": "ab87719054d72382422817f6b45b4b069cda613a62b92e6d84f6513a1292e2b7",
+      "silver_output_libc.spark": "1e1042ddff4fce16e6e8f2082fe558f2e50906b031c513c2e6b07ebbd62505ea",
+      "silver_runtime.spark": "751f43a05040ee817801e5cdc434e969f96da4bc8ffb08f126d40486a7b624f2",
+      "phase1/main~1.ali": "2491f1d79b517de4c3fc42f3713fea913d7e6ac567467ce9fbb694f4522acff8",
+      "phase1/protected_example~1.ali": "87b9d25b5a376f5792899d3e8c63c0663fb30d10a3b870d8f805f1c416d9cf14"
+    },
+    "summary": {
+      "units": 6,
+      "entities": 21,
+      "flow_checks": 19,
+      "proof_checks": 54,
+      "limitation_notes": 0,
+      "imported_entities": 6,
+      "trusted_math_notes": 0,
+      "vendor_spec_entities": 0,
+      "array_initialization_advisories": 0,
+      "operator_reassociation_advisories": 0,
+      "assignment_advisories": 0,
+      "image_advisories": 0,
+      "termination_checks": 0,
+      "initialization_checks": 0
+    }
+  },
+  "guarded-null": {
+    "inputs": {
+      "probe.gpr": "93db467ee561be0f1d39e697f87d2fd925e227067e3cdde3e6859dd21655a70e",
+      "ravenscar.adc": "f4676f87dcc8db927c62a6d9671d4d197224dcf0d61892cfa36c4cc37bbb6f2b",
+      "main.adb": "33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba",
+      "protected_example.adb": "92109218771093f3c2b828712d7047e0fc59400d09064ce004b32ef7de014e34",
+      "protected_example.ads": "e72672fb5f6ae0ab51afff84f601d9016007d8f3ffa442a29ec6f21a606bd27d",
+      "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    },
+    "proof": {
+      "run": "20261217T005406-0e305945a5d6",
+      "status": "success",
+      "journal": "d6e1d3e8554851e87a76e4963d523225c34544bd367d42c2c4cbc8f4b253c8d5",
+      "command": [
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+        "-P",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/clock-coordination-420/probes/cases/guarded-null-production-io/probe.gpr",
+        "--subdirs=explore/application",
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=continue",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--steps=100000",
+        "--timeout=0",
+        "--memlimit=1000",
+        "--no-loop-unrolling",
+        "--no-inlining",
+        "-v"
+      ]
+    },
+    "reports": {
+      "gnatprove.out": "e3d15a893c94dd38a0099885d1b54c624894c8a1ebe837e5d426f23316ab916a",
+      "gnatprove.sarif": "bc8939f59f8bbac22d2f397d220a2797c64e0e9d791cfae7211a0f1b68f79242",
+      "main~1.ali": "c5953859c35808edc947d425cf4a38316705a529e780545537d5104861a5728a",
+      "main~1.spark": "7fd333d10646bfa629df0afcb39d263da566d2a265e4e944cc6e42b2d650fa3f",
+      "protected_example__producerTK.gnat-json": "cce918422aafc288d3f9860be042afd3344b38e607fddafc3cb0c9e1145f9f60",
+      "protected_example~1.ali": "71a716973a2d8c6dc43e75019a0d5ff4536deba9a92f98741572fdcb66051609",
+      "protected_example~1.spark": "f3dd5ee85c1e43f224f1f22ca10b6e00166c5bb1ce512d5a29cd18b7b407a37c",
+      "silver_arguments.spark": "06c7b2ad8b5f1b727cdd441879aac09ac9f794e7e24d2c878714d6bbc57b948c",
+      "silver_io.spark": "0b252eee025d27382404d3f44f34b5de52ff6c12f2579e20c47e31dc4bea291f",
+      "silver_output_libc.spark": "6204898cf089e0b90f96783b91f38f0d5adb5adbc9e11b5f27917a0648a8c296",
+      "silver_runtime.spark": "170c1ab9d913a8dcba78f013f32663fa0aa33ae3d81346caac365bd25fa36991",
+      "phase1/main~1.ali": "c5953859c35808edc947d425cf4a38316705a529e780545537d5104861a5728a",
+      "phase1/protected_example~1.ali": "71a716973a2d8c6dc43e75019a0d5ff4536deba9a92f98741572fdcb66051609"
+    },
+    "summary": {
+      "units": 6,
+      "entities": 21,
+      "flow_checks": 19,
+      "proof_checks": 54,
+      "limitation_notes": 0,
+      "imported_entities": 6,
+      "trusted_math_notes": 0,
+      "vendor_spec_entities": 0,
+      "array_initialization_advisories": 0,
+      "operator_reassociation_advisories": 0,
+      "assignment_advisories": 0,
+      "image_advisories": 0,
+      "termination_checks": 0,
+      "initialization_checks": 0
+    }
+  },
+  "guarded-other": {
+    "inputs": {
+      "probe.gpr": "2a081d500f3ab72b4027b67dfb5eb1a1600e7a7ec773060dd6f059e772936d04",
+      "ravenscar.adc": "f4676f87dcc8db927c62a6d9671d4d197224dcf0d61892cfa36c4cc37bbb6f2b",
+      "main.adb": "076750b5afd39391c337a1a82ec22e5affe7ca966d1a1a6b12a0eca9d4e6ac28",
+      "synchronous_counter.adb": "90a01d4936742c9ac8b9b337321993665bc07b1e2f4e5267a1028383b5375e03",
+      "synchronous_counter.ads": "30e1b99827b57af8f12d98733e9d44b1834cdbf1f2d0a03132a09450e69330e5",
+      "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    },
+    "proof": {
+      "run": "20261217T005311-77cd223bceea",
+      "status": "success",
+      "journal": "0bcd4bc48316a6d9c78e37b5799a64dac9d8741e35f66253802aea8e871b3917",
+      "command": [
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+        "-P",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/clock-coordination-420/probes/cases/guarded-other-production-io/probe.gpr",
+        "--subdirs=explore/application",
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=continue",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--steps=100000",
+        "--timeout=0",
+        "--memlimit=1000",
+        "--no-loop-unrolling",
+        "--no-inlining",
+        "-v"
+      ]
+    },
+    "reports": {
+      "gnatprove.out": "fea6bbda50de37fa868568a65a7ba2a54ca8e09f2ea1463ee4f29f5a5f043a08",
+      "gnatprove.sarif": "8036c5f206bdf19afe2cf98372bd6f45d56503f6e4232381f1cceaa2f4eadc62",
+      "main~1.ali": "e85e029749dbb95de5b19bbfd23b4d8083d4a928f40de80d112261ed2e187f28",
+      "main~1.spark": "a8b424e1631a79ca3629502b065b17c9e021451a1f692fe96ecce91e5f1dc076",
+      "silver_arguments.spark": "ae49fe551f29399b36a4dc5ac2208cfa2dbe815571a9f2a0829dafa2334bf4ad",
+      "silver_io.spark": "53077694c7895dd00eefbedeec619b67f3ca167ba709404517f0ee57bc8a42e5",
+      "silver_output_libc.spark": "35656f53f4518b7ef4ce9e336d99d246cac58247865f5c4c624cf555b469fa74",
+      "silver_runtime.spark": "cd2a78b80774ef1dcb5b5962507b80d366378e3785454fe230d88f2bdb3cf686",
+      "synchronous_counter__alarmTK.gnat-json": "6b4d2960107e6d05376c249020ee8a43bf43b35b83f3a88d14a236c51447d44e",
+      "synchronous_counter~1.ali": "e6c35e30b87150e6018bcc9fafb001cf0498fb8f0acf71ae206856d0958f2f94",
+      "synchronous_counter~1.spark": "fc76977bfeda21ddbfa0daef60f1892007a4b9ac8ecd8f228c79e5a18a461b1f",
+      "phase1/main~1.ali": "e85e029749dbb95de5b19bbfd23b4d8083d4a928f40de80d112261ed2e187f28",
+      "phase1/synchronous_counter~1.ali": "e6c35e30b87150e6018bcc9fafb001cf0498fb8f0acf71ae206856d0958f2f94"
+    },
+    "summary": {
+      "units": 6,
+      "entities": 21,
+      "flow_checks": 19,
+      "proof_checks": 54,
+      "limitation_notes": 0,
+      "imported_entities": 6,
+      "trusted_math_notes": 0,
+      "vendor_spec_entities": 0,
+      "array_initialization_advisories": 0,
+      "operator_reassociation_advisories": 0,
+      "assignment_advisories": 0,
+      "image_advisories": 0,
+      "termination_checks": 0,
+      "initialization_checks": 0
+    }
+  },
+  "guarded": {
+    "inputs": {
+      "probe.gpr": "93db467ee561be0f1d39e697f87d2fd925e227067e3cdde3e6859dd21655a70e",
+      "ravenscar.adc": "f4676f87dcc8db927c62a6d9671d4d197224dcf0d61892cfa36c4cc37bbb6f2b",
+      "main.adb": "33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba",
+      "protected_example.adb": "f928080664f49d88eb0114e9f6e9b066199a75699ddeb2e801e96f29689f9654",
+      "protected_example.ads": "e72672fb5f6ae0ab51afff84f601d9016007d8f3ffa442a29ec6f21a606bd27d",
+      "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    },
+    "proof": {
+      "run": "20261217T004826-cb9e70cac6c6",
+      "status": "success",
+      "journal": "aea1a820b0174dde42f3735ca70b0e0a66479c6419bd77075830aa58a682db78",
+      "command": [
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+        "-P",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/clock-coordination-420/probes/cases/guarded-production-io/probe.gpr",
+        "--subdirs=explore/application",
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=continue",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--steps=100000",
+        "--timeout=0",
+        "--memlimit=1000",
+        "--no-loop-unrolling",
+        "--no-inlining",
+        "-v"
+      ]
+    },
+    "build": {
+      "run": "20261217T005104-e3658e1fadb5",
+      "status": "success",
+      "journal": "0e6ac2b1d94a61f934a8aa30fd0d6b8fdcfcc11524f0186ea1fd0d8410baba90",
+      "command": [
+        "gprbuild",
+        "-P",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/clock-coordination-420/probes/cases/guarded-production-io/probe.gpr",
+        "--subdirs=native",
+        "-p",
+        "-v",
+        "-cargs:Ada",
+        "-gnatdM",
+        "-gargs"
+      ]
+    },
+    "reports": {
+      "gnatprove.out": "495f901bddbd61557b96084c4aa491f167fbeeb9202dfe29798a2626cbfc87c6",
+      "gnatprove.sarif": "87726570478a521d8b10950d9e04fe55ec1048e7d6102191b3d6e2c87d7b12b2",
+      "main~1.ali": "b8453a4c7e689a53298457b006b381d851f8b632d87028e84bd8ca7ca99202e9",
+      "main~1.spark": "74e549c5253d259de2f31b160ed7a47f6d564ca360a6b95fbae869f873bf1ddc",
+      "protected_example__producerTK.gnat-json": "705ec15867db0e9185f99f0de231caa3506487e24f41ba5981821554f1f83b0c",
+      "protected_example~1.ali": "609413b4a6fd454b71435b6a9e0ca2d6ec1b688fd19a75ecc0215a713e10faf6",
+      "protected_example~1.spark": "4820b3c3d3a0897c19a292fe76c7f7aa31834480f51486fd53792648bdba6db4",
+      "silver_arguments.spark": "dbf498f15995dbf09e458d5411adc3d43d3183f21b5d5d46476cbae36f5f34ef",
+      "silver_io.spark": "f0d2e804cdcab148764a8d534b030306f334b0c6b11cda009e92b38a3cf7ffc7",
+      "silver_output_libc.spark": "078bb1c2d7098f9cfeeae84aa001da058b514b3e3ea343b515dbbb5a35a0ed36",
+      "silver_runtime.spark": "398cc31fb38dff615ce8f1d6e6491b1713555e370d6f5761cb9a344a02344193",
+      "phase1/main~1.ali": "b8453a4c7e689a53298457b006b381d851f8b632d87028e84bd8ca7ca99202e9",
+      "phase1/protected_example~1.ali": "609413b4a6fd454b71435b6a9e0ca2d6ec1b688fd19a75ecc0215a713e10faf6"
+    },
+    "summary": {
+      "units": 6,
+      "entities": 21,
+      "flow_checks": 19,
+      "proof_checks": 54,
+      "limitation_notes": 0,
+      "imported_entities": 6,
+      "trusted_math_notes": 0,
+      "vendor_spec_entities": 0,
+      "array_initialization_advisories": 0,
+      "operator_reassociation_advisories": 0,
+      "assignment_advisories": 0,
+      "image_advisories": 0,
+      "termination_checks": 0,
+      "initialization_checks": 0
+    },
+    "observation": {
+      "sha256": "1f1db6fee36b5102380a1ff894d4a44509bf008ff605c471e3d7eb81b66830dc",
+      "samples": 597,
+      "initial": [
+        1.701984,
+        1.722559,
+        0
+      ],
+      "last": [
+        1249.978362,
+        1249.987859,
+        0
+      ],
+      "exit": -15,
+      "edges_ms": [
+        [
+          105.219996,
+          107.300589,
+          1
+        ],
+        [
+          204.571045,
+          206.661426,
+          0
+        ],
+        [
+          301.687416,
+          303.756829,
+          1
+        ],
+        [
+          404.927961,
+          407.001083,
+          0
+        ],
+        [
+          502.951023,
+          505.027434,
+          1
+        ],
+        [
+          607.628885,
+          609.71351,
+          0
+        ],
+        [
+          700.630698,
+          702.702622,
+          1
+        ],
+        [
+          801.904236,
+          803.976632,
+          0
+        ],
+        [
+          908.776132,
+          910.858756,
+          1
+        ],
+        [
+          1007.638812,
+          1009.745182,
+          0
+        ],
+        [
+          1104.936635,
+          1107.019321,
+          1
+        ],
+        [
+          1208.509832,
+          1210.588112,
+          0
+        ]
+      ],
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "guarded-write": {
+    "inputs": {
+      "probe.gpr": "93db467ee561be0f1d39e697f87d2fd925e227067e3cdde3e6859dd21655a70e",
+      "ravenscar.adc": "f4676f87dcc8db927c62a6d9671d4d197224dcf0d61892cfa36c4cc37bbb6f2b",
+      "main.adb": "33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba",
+      "protected_example.adb": "aaf47bb7ba3e5bb5c30c8f5a33c382924d2eee8081f4b19a5e9d00b29c98d88c",
+      "protected_example.ads": "e72672fb5f6ae0ab51afff84f601d9016007d8f3ffa442a29ec6f21a606bd27d",
+      "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    },
+    "proof": {
+      "run": "20261217T005435-7dfec2f566dd",
+      "status": "success",
+      "journal": "eaae7f1ca17c36a0ead4a6e0805d81536b3b189228184e14f1be829f8d02132d",
+      "command": [
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+        "-P",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/clock-coordination-420/probes/cases/guarded-write-production-io/probe.gpr",
+        "--subdirs=explore/application",
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=continue",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--steps=100000",
+        "--timeout=0",
+        "--memlimit=1000",
+        "--no-loop-unrolling",
+        "--no-inlining",
+        "-v"
+      ]
+    },
+    "reports": {
+      "gnatprove.out": "459670be3a13f19ba24a46428bed5f5531a593ec7267c332239ee2d75a3323b1",
+      "gnatprove.sarif": "60c7d702375c61f38375415c9095d79f6b543e143da0314d8f4ed3249264e05e",
+      "main~1.ali": "c505b5cf3cdfd1126404f487421c555bab0fbc1c3f5fb260d02d3c2de32a68d0",
+      "main~1.spark": "f7c835e3bf34adb894fe5b901811511670734e70406a82547cc04a98777516e2",
+      "protected_example__producerTK.gnat-json": "d8226e206d9dfe62bd3e07abb6e605dd797439789bca360d7cb13d1169b1930a",
+      "protected_example~1.ali": "9f08db8da6a3403d257443f0565083639e0037fbd4879a0ea4ca47a1d1b57148",
+      "protected_example~1.spark": "e1dbc05d65ed6df2ed26e785c636ff601e9478f5d9341de92ad95af0b06beab4",
+      "silver_arguments.spark": "791ac6923a0c33465a8b105e3c76bd5f7536b3c906d7f0279c31e3a5679fc692",
+      "silver_io.spark": "fa07c0286ced53e75de1c8d0c2166d17fe240355016ad6335c27136ca4f2d628",
+      "silver_output_libc.spark": "5f9681f603db148490e492b20ba37bb6aca02cb81df5dd502fd05ba52ae4007f",
+      "silver_runtime.spark": "f612cb1e57f15edbf8044dc355867ce0225e99cc5115ca5b31be2c8f7fb278c6",
+      "phase1/main~1.ali": "c505b5cf3cdfd1126404f487421c555bab0fbc1c3f5fb260d02d3c2de32a68d0",
+      "phase1/protected_example~1.ali": "9f08db8da6a3403d257443f0565083639e0037fbd4879a0ea4ca47a1d1b57148"
+    },
+    "summary": {
+      "units": 6,
+      "entities": 21,
+      "flow_checks": 19,
+      "proof_checks": 54,
+      "limitation_notes": 0,
+      "imported_entities": 6,
+      "trusted_math_notes": 0,
+      "vendor_spec_entities": 0,
+      "array_initialization_advisories": 0,
+      "operator_reassociation_advisories": 0,
+      "assignment_advisories": 0,
+      "image_advisories": 0,
+      "termination_checks": 0,
+      "initialization_checks": 0
+    }
+  },
+  "unguarded": {
+    "inputs": {
+      "probe.gpr": "93db467ee561be0f1d39e697f87d2fd925e227067e3cdde3e6859dd21655a70e",
+      "ravenscar.adc": "f4676f87dcc8db927c62a6d9671d4d197224dcf0d61892cfa36c4cc37bbb6f2b",
+      "main.adb": "33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba",
+      "protected_example.adb": "9ca62938ef31db185f6b27516ddd3fe3eb15818fc4e481d25350bab85344593b",
+      "protected_example.ads": "e72672fb5f6ae0ab51afff84f601d9016007d8f3ffa442a29ec6f21a606bd27d",
+      "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+      "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+      "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+      "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+      "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+      "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+    },
+    "proof": {
+      "run": "20261217T005018-40bdcf436000",
+      "status": "failure",
+      "journal": "f97004aac3ed55ffe18201bc2e1432eeebee5a7c5eb0ffa1db68035b1e2a4b20",
+      "command": [
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/clock-420/.silver/linux-x86_64/image-tools/bin/gnatprove",
+        "-P",
+        "/home/canto/src/github.com/berkeleynerd/silver/tmp/clock-coordination-420/probes/cases/unguarded-production-io/probe.gpr",
+        "--subdirs=explore/application",
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=continue",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--steps=100000",
+        "--timeout=0",
+        "--memlimit=1000",
+        "--no-loop-unrolling",
+        "--no-inlining",
+        "-v"
+      ]
+    },
+    "unproved": [
+      {
+        "rule": "VC_RANGE_CHECK",
+        "file": "protected_example.adb",
+        "line": 16,
+        "col": 26,
+        "severity": "medium",
+        "message": {
+          "text": "range check might fail"
+        }
+      }
+    ]
+  }
+}

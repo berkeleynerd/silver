@@ -395,11 +395,13 @@ def Program.renderScope (p : Program) : List Char :=
                (Scope.Origin /= "### ++
   p.restricted.render ++
   driver_chars% r###" or else Is_Effects)
-               and then Task_Reports.Direct_Target (Task_Owner ("### ++
+               and then (Task_Reports.Direct_Target (Task_Owner ("### ++
   p.caller.render ++
   driver_chars% r###"), Task_Owner ("### ++
   p.callee.render ++
-  driver_chars% r###"), Context),
+  driver_chars% r###"), Context)
+                         or else (Periodic (Context) and then Scope.Owner = Protected_Entity + 1
+                                  and then Name in Time_Entity)),
              when "### ++
   Origin.library.render ++
   driver_chars% r###" => False)"###
@@ -459,8 +461,15 @@ def Program.renderSets (p : Program) : List Char :=
      (Seen : Assumption_Sets; Target : Entity_Kind; Token : Assumption_Kind) return Assumption_Sets is
      (Seen with delta Target => (Seen (Target) with delta Token => True));
 
-   function Complete_Assumptions (Seen : Assumption_Sets; Origin : Reference_Origin) return Boolean is
-     (for all Target in Entity_Kind =>
+   --  On the periodic route the only nonempty reference lists are
+   --  those of the worker. Require every runtime operation and the
+   --  sole action in both lists, including the complete predicate pairs.
+   function Complete_Assumptions
+     (Seen : Assumption_Sets; Origin : Reference_Origin; Context : Application_Context) return Boolean is
+     ((not Periodic (Context) or else Seen = No_Assumptions or else
+         (Seen (Procedure_Entity_Base + 1) (Effects_Token)
+          and then (for all T in Time_Entity => Seen (T) (Effects_Token))))
+      and then (for all Target in Entity_Kind =>
         Seen (Target) = No_Predicates or else
         Seen (Target) = ("### ++
   Token.effects.column ++
@@ -476,7 +485,7 @@ def Program.renderSets (p : Program) : List Char :=
   Token.post.column ++
   driver_chars% r###" => "### ++
   (p.required .post).render ++
-  driver_chars% r###"));"###
+  driver_chars% r###")));"###
 
 def Program.renderSetsFrom (p : Program) : List Char :=
   driver_chars% r###"   function Assumption_Sets_From
@@ -487,7 +496,7 @@ def Program.renderSetsFrom (p : Program) : List Char :=
       begin
         (case M.State is
            when Broken => False,
-           when Finished => Complete_Assumptions (Seen, Origin),
+           when Finished => Complete_Assumptions (Seen, Origin, Context),
            when Present =>
              (declare Target : constant Entity_Kind :=
                         Reference_Target_Spec (Text, Entities, M.Value, Source, Functions, Procedures, Context);

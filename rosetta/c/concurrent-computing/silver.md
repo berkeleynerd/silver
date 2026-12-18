@@ -1,6 +1,6 @@
 # Concurrent computing
 
-**Excluded from Silver: clock, delay.** The three lines must appear in random order using real concurrency. The proposed three workers and Main's synchronized reporting exceed the fixed task form, and clock and delay remain outside the current effect policy.
+**Excluded from Silver: clock, delay.** The three lines must appear in random order using real concurrency. The design uses three independently timed workers, value-dependent waits and a consumer that prints the arrival order. The periodic worker form supplies one fixed cadence and a single protected procedure.
 
 ## Approach
 
@@ -24,4 +24,4 @@ Integers, integer division, ranged subtypes, packages and tasking.
 
 Initially assessed on 2026-10-15 against page revision 415542 of the [task](https://rosettacode.org/wiki/Concurrent_computing) by claude-opus-5-5 at high effort; current confidence medium. The inclusion policy is in `rosetta/coverage.json`.
 
-Revised on 2026-12-15 by Codex through targeted source review; see the [review record](../../assessment-static-tasks-20261215.md#review-of-the-remaining-tasking-candidates).
+Revised on 2026-12-17 by Codex through targeted source review; see the [review record](../../assessment-periodic-workers-20261217.md#timed-task-assessments).

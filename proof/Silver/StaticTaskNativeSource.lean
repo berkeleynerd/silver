@@ -9,6 +9,7 @@ import all Init.Data.Repr
 
 namespace Silver.Packages.ProtectedObjects.StaticTasks.Native
 open PackageBindings Reader ApplicationPackageNames
+open Silver.SourceBridge (expectedTokens)
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 10000000
@@ -53,14 +54,21 @@ def specification (limit : Nat) : List String :=
     "subtype", "worker_index", "is", "worker_count", "range"] ++
   ["1", "..", toString limit, ";"] ++
   [
+    "type", "periodic_sites", "is", "record", "period_ms", ":", "natural", ":=", "0", ";",
+    "milliseconds", ",", "margin_minus", ",", "seconds", ",", "period_minus", ",", "addition", ":",
+    "literal_position", ":=", "0", ";", "end", "record", ";",
     "type", "worker", "is", "record", "declaration", ",", "completion", ",", "closing", ":", "packages", ".",
     "name_span", ":=", "packages", ".", "no_name", ";", "object_name", ",", "operation_name", ":", "packages", ".",
     "name_span", ":=", "packages", ".", "no_name", ";", "target", ":", "packages", ".", "routine_count_type", ":=",
-    "0", ";", "end", "record", ";", "type", "worker_array", "is", "array", "(", "worker_index", ")",
+    "0", ";", "timing", ":", "periodic_sites", ";", "end", "record", ";", "type", "worker_array", "is", "array", "(", "worker_index", ")",
     "of", "worker", ";", "type", "topology", "is", "record", "count", ":", "worker_count", ":=", "0",
     ";", "items", ":", "worker_array", ":=", "(", "others", "=>", "(", "others", "=>", "<",
     ">", ")", ")", ";", "end", "record", ";", "empty", ":", "constant", "topology", ":=",
-    "(", "others", "=>", "<", ">", ")", ";", "function", "declarations", "(", "text", ":",
+    "(", "others", "=>", "<", ">", ")", ";"] ++
+  expectedTokens "function Task_Context (Text : String; Start : Cursor) return Cursor with Global => null," ++
+  expectedTokens "Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length" ++
+  expectedTokens "and then Start <= Text'Last + 1, Post => Task_Context'Result in Start .. Text'Last + 1;" ++
+  ["function", "declarations", "(", "text", ":",
     "string", ";", "start", ":", "literal_position", ";", "info", ":", "packages", ".", "metadata", ")",
     "return", "topology", "with", "global", "=>", "null", ",", "pre", "=>", "text", "'", "first",
     "=", "1", "and", "then", "text", "'", "length", "in", "1", "..", "packages", ".",
@@ -70,7 +78,7 @@ def specification (limit : Nat) : List String :=
     "(", "text", ",", "declarations", "'", "result", ".", "items", "(", "i", ")", ".",
     "declaration", ")", ")", ")", ";", "function", "completions", "(", "text", ":", "string", ";",
     "start", ":", "literal_position", ";", "info", ":", "packages", ".", "metadata", ";", "declared", ":",
-    "topology", ")", "return", "topology", "with", "global", "=>", "null", ",", "pre", "=>", "text",
+    "topology", ";", "periodic", ":", "boolean", ":=", "false", ")", "return", "topology", "with", "global", "=>", "null", ",", "pre", "=>", "text",
     "'", "first", "=", "1", "and", "then", "text", "'", "length", "in", "1", "..",
     "packages", ".", "max_source_length", ",", "post", "=>", "(", "if", "completions", "'", "result", ".",
     "count", "=", "0", "then", "completions", "'", "result", "=", "empty", "else", "completions", "'",
@@ -79,9 +87,63 @@ def specification (limit : Nat) : List String :=
     "result", ".", "items", "(", "i", ")", ".", "target", "in", "1", "..", "info",
     ".", "protected_routine_count", ")", ")", ";", "end", "silver_static_tasks", ";"]
 
+def periodicGuard : List String :=
+  expectedTokens "(Periodic and then (Declared.Count /= 1 or else Info.Protected_Routine_Count /= 1" ++
+  expectedTokens "or else not Unhidden (Text, (Info.Name_First, Info.Name_After))" ++
+  expectedTokens "or else not Unhidden (Text, Info.Protected_Object)" ++
+  expectedTokens "or else not Unhidden (Text, Declared.Items (1).Declaration)))"
+
+def commonPre : List String :=
+  expectedTokens "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length"
+
+def realTimeBody : List String :=
+  expectedTokens "begin return" ++ render "Position" [.keyword "ada", .mark '.', .keyword "real_time"] ++
+  expectedTokens "; end Real_Time;"
+
+def taskContextBody : List String :=
+  expectedTokens "After : constant Literal_Position :=" ++ render "Start" [.keyword "with", .realTime, .mark ';'] ++
+  expectedTokens "; begin return (if After in Start + 1 .. Text'Last + 1 then After else Start); end Task_Context;"
+
+def pairBody : List String :=
+  expectedTokens "P : constant Literal_Position := Next (Text, Position); begin" ++
+  expectedTokens "return (if P in 1 .. Text'Last - 1 and then Text (P) = Lead and then Text (P + 1) = '='" ++
+  expectedTokens "then P + 2 else 0); end Pair;"
+
+def unhiddenBody : List String :=
+  expectedTokens "Packages.Valid_Name (Text, Name)" ++
+  expectedTokens "and then not Name_Is (Text, Name.First, Name.After, \"ada\")" ++
+  expectedTokens "and then not Name_Is (Text, Name.First, Name.After, \"period\")" ++
+  expectedTokens "and then not Name_Is (Text, Name.First, Name.After, \"next\")"
+
+def decimalBody : List String :=
+  expectedTokens "First : constant Literal_Position := Next (Text, Position);" ++
+  expectedTokens "Number : Silver_Scalar_Literals.Literal_Result; begin" ++
+  expectedTokens "if First not in Text'Range or else Text (First) not in '1' .. '9' then" ++
+  expectedTokens "return Silver_Scalar_Literals.Invalid; end if;" ++
+  expectedTokens "Number := Silver_Scalar_Literals.Read_Integer (Text, First);" ++
+  expectedTokens "if Number.After = 0 or else Number.After > First + 10" ++
+  expectedTokens "or else Number.Value not in 1 .. 2_147_483_647" ++
+  expectedTokens "or else (for some I in First .. Number.After - 1 => Text (I) not in '0' .. '9')" ++
+  expectedTokens "then return Silver_Scalar_Literals.Invalid; end if; return Number; end Decimal;"
+
+def helpers : List String :=
+  expectedTokens "function Real_Time (Text : String; Position : Literal_Position) return Literal_Position" ++
+  commonPre ++ ["is"] ++ realTimeBody ++
+  expectedTokens "function Task_Context (Text : String; Start : Cursor) return Cursor is" ++ taskContextBody ++
+  expectedTokens "function Pair (Text : String; Position : Literal_Position; Lead : Character) return Literal_Position" ++
+  commonPre ++ ["is"] ++ pairBody ++
+  expectedTokens "function Unhidden (Text : String; Name : Span) return Boolean is (" ++ unhiddenBody ++
+  expectedTokens ") with Global => null;" ++
+  expectedTokens "function Decimal (Text : String; Position : Literal_Position) return Silver_Scalar_Literals.Literal_Result" ++
+  commonPre ++ expectedTokens ", Post => Decimal'Result.Value in 0 .. 2_147_483_647 is" ++ decimalBody ++
+  expectedTokens "type Worker_Prefix is record After : Literal_Position := 0; Timing : Periodic_Sites; end record;" ++
+  expectedTokens "function Read_Prefix (Text : String; Position : Literal_Position; Periodic : Boolean)" ++
+  expectedTokens "return Worker_Prefix" ++ commonPre ++ ["is"] ++ plan.render
+
 def implementation (limit : Nat) (syntaxTree : Declaration) (query : Lookup)
     (iteration : Loop) : List String :=
   [
+    "with", "silver_scalar_literals", ";",
     "package", "body", "silver_static_tasks", "with", "spark_mode", "=>", "on", "is", "use", "type", "packages", ".",
     "name_span", ";", "use", "type", "packages", ".", "routine_kind", ";", "subtype", "span", "is", "packages",
     ".", "name_span", ";", "function", "next", "(", "text", ":", "string", ";", "position", ":",
@@ -172,14 +234,16 @@ def implementation (limit : Nat) (syntaxTree : Declaration) (query : Lookup)
     "global", "=>", "null", ",", "pre", "=>", "text", "'", "first", "=", "1", "and",
     "then", "text", "'", "length", "in", "1", "..", "packages", ".", "max_source_length", ",", "post",
     "=>", "resolve", "'", "result", "<=", "info", ".", "protected_routine_count", "is"] ++
-  query.render ++
+  query.render ++ helpers ++
   [
     "function", "completions", "(", "text", ":", "string", ";", "start", ":", "literal_position", ";", "info",
-    ":", "packages", ".", "metadata", ";", "declared", ":", "topology", ")", "return", "topology", "is",
+    ":", "packages", ".", "metadata", ";", "declared", ":", "topology", ";",
+    "periodic", ":", "boolean", ":=", "false", ")", "return", "topology", "is",
     "result", ":", "topology", ";", "p", ":", "literal_position", ":=", "start", ";", "item", ":",
-    "worker", ";", "begin", "if", "declared", ".", "count", "=", "0", "or", "else", "info",
+    "worker", ";", "head", ":", "worker_prefix", ";", "begin", "if", "declared", ".", "count", "=", "0", "or", "else", "info",
     ".", "completed", "/=", "info", ".", "protected_routine_count", "or", "else", "info", ".", "routine_count", "/=",
     "info", ".", "protected_routine_count", "or", "else", "info", ".", "state_count", "/=", "info", ".", "protected_state_count",
+    "or", "else"] ++ periodicGuard ++ [
     "then", "return", "empty", ";", "end", "if", ";", "for", "i", "in", "1", "..",
     "declared", ".", "count", "loop", "pragma", "loop_invariant", "(", "for", "all", "j", "in", "1",
     "..", "i", "-", "1", "=>", "result", ".", "items", "(", "j", ")", ".",
@@ -201,8 +265,8 @@ theorem implementation_checked :
   rw [Silver.Source.staticTasksBodyTokens_correct]
   decide +kernel
 
-theorem accepted {text info start ds workers}
-    (execution : loop.run text info ds start = some workers) :
+theorem accepted {periodic text info start ds workers}
+    (execution : loop.run periodic text info ds start = some workers) :
     workers.map Worker.declaration = ds ∧ ∀ w ∈ workers, Target text info w := by
   rw [run_eq] at execution
   exact bodies_sound execution

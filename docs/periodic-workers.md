@@ -1,0 +1,216 @@
+# Periodic worker with absolute waits
+
+[Language](../language.md#periodic-worker-and-absolute-delay) ·
+[Sample](../samples/periodic_worker/protected_example.adb) ·
+[Linux evidence](evidence/periodic-workers-586-20261217/README.md) ·
+[Capacity](evidence/periodic-workers-586-20261217/capacity.md) ·
+[Issue #420](https://github.com/berkeleynerd/silver/issues/420)
+
+The sample toggles a private Boolean after each 100 ms target. The worker
+samples `Clock` during activation. If that sample is at 40 ms, the first
+three targets are at 140, 240 and 340 ms. A worker first scheduled again
+at 315 ms can handle the first two without waiting for time to advance.
+It still requests 340 ms next. Resetting the deadline to the wake time
+would change that sequence. There is no application output.
+
+Use `silver check samples/periodic_worker/main.adb` to check membership
+and `silver compile samples/periodic_worker/main.adb` to verify and build.
+Observe the resulting executable for a bounded time and stop it externally.
+Main returns after activation. The partition remains active under the
+[static task assumptions](trusted-boundary.md#static-task-boundary).
+
+## Admission and composition
+
+The [reader](../src/silver_static_tasks.adb) selects the timing syntax by
+the single `with Ada.Real_Time;` on the body. The declaration is an
+ordinary library-level single task. There is exactly one protected
+procedure, one caller and one call site. The protected action has the
+existing private scalar state, local, assignment and branch rules. It
+has no path to a delay, entry or second lock. There is no clock access
+in Main, the protected object, the finite package or the untimed loops.
+
+The closed syntax fixes the overloads, shadowing rules and guard needed
+to justify the wait. The two task-local objects are the constant
+`Period` and variable `Next`. Positive decimal milliseconds fit the
+full positive GNAT `Integer` range. The fixed seconds literal reserves
+the implementation's lookahead. All three original units, including
+comments, fit the existing 4,096 bytes and 63 operators. These scope
+choices bound the state and proof work. Ada permits other programs.
+
+The [source correspondence](assurance.md#periodic-worker) checks the
+body context, declarations, completion and end names and the positions
+of all five time expressions. The finite inspection retains precedence.
+The protected action is checked on its full declared state domain at
+each acquisition. A wait never holds the protected object. When a
+delay completes, dispatch and acquisition may still take arbitrarily
+long. The worker can have one deadline or one call outstanding.
+History indices in the proof require no application counter or buffer.
+
+## Where releases end
+
+GNAT 16.1 on Linux x86-64 represents both types in integer nanoseconds.
+Write `L = −2^63`, `U = 2^63 − 1`, `D = 15811200 × 10^9` and
+`H = U − D = 9207560836854775807`. For a period of `m` milliseconds,
+`p = m × 10^6` is positive and at most 2,147,483,647,000,000 ns,
+strictly below D. The [arithmetic proof](../proof/Silver/PeriodicTime.lean)
+accounts for the constructor intermediates and the full signed domains.
+
+For every positive representable span p, `H − p ≥ −D ≥ L`. The
+comparison is safe even at either end of the time range. On success,
+`L ≤ Next < Next + p ≤ H`. Equality at `H − p` reaches H.
+At `H − p + 1` or above, the addition is never evaluated. The state
+then stays fixed forever. There are no more waits or calls. The loop
+can consume a CPU and starve other work. There is no fairness guarantee.
+The corresponding arithmetic at `U − p` is safe as well, but the
+runtime needs the extra margin explained below.
+
+For initial sample s, target k is `s + k × p` for positive k.
+At most `max(0, floor((H − s) / p))` targets can be issued.
+This difference and count are mathematical integers. The executable
+never subtracts an arbitrary signed starting time from the horizon.
+[Prefix safety](../proof/Silver/PeriodicSafety.lean) and the
+[history argument](../proof/Silver/PeriodicHistory.lean) cover all finite
+prefixes, including indefinite stalls. They do not imply that any
+particular target is reached.
+
+## Clock and wait contract
+
+An internal delay sample c can be much later than the author guard.
+The pinned runtime requests the signed minimum of the target and an
+unchecked machine addition of D to c. Let n be the preceding deadline
+or the initial sample. Monotonicity and the previous expiration imply
+`n ≤ c`. If the target is still in the future, `c < n + p ≤ H`,
+so the addition fits, and `n + p ≤ c + D`. The runtime uses the exact
+requested target. If `c > H`, every possible request is already due.
+The linked binary wraps its internal sum in that case, and the signed
+minimum still takes the already-due path. The unchecked wrap is a fact
+about this specific runtime binary. Author arithmetic is checked.
+
+A guard using only `Time_Last − Period` could request a future time at
+`c = H + 1`. The internal sum would wrap to L and the wait could
+return too early. The 183-day reserve prevents that failure. GNAT
+retries a zero or interrupted timed wait with the same absolute target.
+The service must honor expiration on the same monotonic clock. A due
+request can return immediately. Neither path guarantees a dispatch time.
+
+See the [trusted boundary](trusted-boundary.md#clock-and-absolute-waits)
+for initialization, clock conversion, lock and service premises. Service
+failures can prevent activation, corrupt a reading, cause an early
+return, block forever or terminate execution. There is no guaranteed
+application error notification. Such a failure cannot count as a
+successful wait or release. No proof of timing quality or fault recovery
+is claimed.
+
+## Verification
+
+The pinned producer and build receive the same original source snapshots,
+runtime files and compiler-owned [configuration](protected-objects-report-capacity.md#producer-and-audit).
+No author annotation or replacement program is required. In addition to
+ordinary initialization and protected action obligations, the package owns
+the following evidence.
+
+| Evidence | Requirement |
+| --- | --- |
+| Worker declaration | One ceiling witness and one proof that the task body cannot end |
+| Five time sites | Proved range checks at both constructor selectors, both distinct minus signs and the plus sign, with matching original and check locations |
+| External declarations | The five selected `a-reatim.ads` identities, separate from covered application entities |
+| Effects and runtime safety | The worker depends on the protected action and all five operations. Its effects list has six references and its runtime-safety list has both predicates for all six |
+| Both ALI phases | Exact source identities, one worker instance, six direct callees including the protected action, one locking edge and the clock and object effects |
+
+The comparison is intrinsic. The implicit delay reads synchronized
+`Clock_Time`, as does `Clock`. Only the protected object is a shared
+output. The delay contributes no direct author subprogram call and no
+separate range row for the already typed `Next`. The null Main has no
+ceiling witness. A worker's nontermination is compatible with completion
+of each protected action and of verification itself.
+
+The [obligation model](../proof/Silver/PeriodicObligations.lean)
+accounts for the new clock, flow, range and finite control obligations.
+The [pipeline](../proof/Silver/PeriodicPipeline.lean) uses the external
+contract for faithful generation, bounded proving on the verified
+workload, fixed libraries, build completion and initial state and step
+correspondence. The signed abstract schedules quantify possible
+machine choices. Physical observations use normalized nonnegative Linux
+clock values. An arbitrary signed schedule need not be physically
+realizable.
+
+The [application policy](../src/silver_library_reports.adb) checks raw
+reports and the [ALI reader](../src/silver_static_task_evidence.adb)
+checks both byte streams. The Lean [projection](../proof/Silver/StaticTaskProjection.lean)
+operates on the same decoded claims, sites and predicate references,
+after name resolution. Faithful decoding preserves the original reference
+lists and their claim keys. The [mixed-list proof](../proof/Silver/PeriodicReferences.lean)
+allows action and clock targets in any order. Splitting a list preserves
+multiplicities, so an omitted action or a duplicate time operation still
+fails the check. [Delivery](../proof/Silver/PeriodicDelivery.lean)
+uses these results for the particular package report issued for the job.
+The [independent checker](../scripts/check_evidence.py) also examines
+the producer's Why work orders and SARIF. Test observations supplement
+the source and discharge arguments.
+
+The [worker witness scan](../proof/Silver/PeriodicWitness.lean) reads
+one decoded proof list. It checks each of the two declaration rules
+and five arithmetic slots exactly once. The [driver](../proof/Silver/StaticTaskProjection.lean)
+derives both columns from that list. A second witness for one slot
+cannot supply a missing witness for another, even if the total is seven.
+The same scan with timing disabled retains the ordinary worker checks
+and excludes worker range rows from Main and untimed packages.
+
+## Review and validation
+
+The [Linux delivery record](evidence/periodic-workers-586-20261217/delivery/README.md)
+binds the complete compiler proof, source audit and regression results
+to [`62116a8ac0`](https://github.com/berkeleynerd/silver/tree/62116a8ac03357dec7e356ad843c451a5a9565a6).
+The [timing review](evidence/periodic-workers-586-20261217/timing-review.md)
+requested explicit assumptions, service failures and a distinction
+between abstract signed times and Linux observations. The
+[service contract](trusted-boundary.md#clock-and-absolute-waits)
+and [compiled sample evidence](evidence/periodic-workers-586-20261217/README.md)
+now cover those points. The latter distinguishes the unmodified process
+from the controlled histories.
+
+| Finding | Disposition |
+| --- | --- |
+| [#594](https://github.com/berkeleynerd/silver/issues/594) | The [reference proof](../proof/Silver/PeriodicReferences.lean) at `ee0d15e065` and driver change at `5fe1d2ea7a` establish the split from the two original combined lists. [Independent review](evidence/periodic-workers-586-20261217/delivery/mixed-review.md) confirmed the repair. |
+| [#595](https://github.com/berkeleynerd/silver/issues/595) | `0a97538c14` rejects noncanonical numeric Why identifiers. The [mutation test](../tests/test_periodic_audit.py) covers a leading zero that would alias another check. |
+| [#596](https://github.com/berkeleynerd/silver/issues/596) | `493712dde1` removes only the designated worker's direct-call row from the general package census. Unexpected worker queue, object and Main global rows remain visible to the auditor. [Both ALI phases](../tests/test_static_task_evidence.py) are exercised. |
+| [#597](https://github.com/berkeleynerd/silver/issues/597) | `bdf6c785b0` proves the two declaration and five arithmetic scans over one list. `e29c5d2de1` derives the projections at delivery. The [implementation reviewer](evidence/periodic-workers-586-20261217/delivery/implementation-review.md) confirmed the repair and the scope limits below. |
+| [#598](https://github.com/berkeleynerd/silver/issues/598) | `62116a8ac0` makes the remaining scan equality explicit after each token. The [independent review](evidence/periodic-workers-586-20261217/delivery/repair-review.md) checked the unchanged result contract, regenerated source representation and focused proof. The [check comparison](evidence/periodic-workers-586-20261217/delivery/read-form-reconciliation.json) accounts for the original timeout and every affected check. |
+
+The [report review](evidence/periodic-workers-586-20261217/policy-review.md)
+and [regression review](evidence/periodic-workers-586-20261217/delivery/regression-review.md)
+distinguish the genuine producer output from the altered inputs that
+exposed the two independent checker defects.
+
+## Scope beyond this example
+
+The [Rosetta assessment](../rosetta/assessment-periodic-workers-20261217.md)
+revisits eleven tasks. No task advances a stage. These limits explain
+what is still missing.
+
+* **Time operations and placement.** A fixed positive literal gives one
+  exact span throughout the recurrence. Variable periods, other time
+  constructors, conversions, comparisons and arithmetic need their own
+  bounds and proof obligations. A fresh clock sample on every iteration
+  would change the catch-up rule. One-shot waits have no repeated release
+  to establish. All stay outside this worker form. Keeping the clock and
+  wait in the worker preserves the finite, clock-independent contracts of
+  Main and package routines. A delay inside a protected action could
+  block while holding the lock.
+* **Composition.** A second worker, an entry or another protected action
+  changes the caller, queue and interference analysis.
+  [#421](https://github.com/berkeleynerd/silver/issues/421) covers a bounded
+  mailbox with periodic release, entry communication, capacity and
+  output ownership. **Events** needs a timed signal, a waiting caller
+  and manual reset in one program. A timer alone supplies none of the
+  reset protocol. The current worker has no output, avoiding concurrent
+  writers. It uses the default priority and ceiling. Author-selected
+  priorities would need a separate ceiling analysis under the
+  [integrated profile](ravenscar-tasking-plan.md#concrete-drivers-and-boundaries).
+* **Other waits and scheduling.** Relative delay changes the reference
+  time and lies outside Ravenscar. [#422](https://github.com/berkeleynerd/silver/issues/422)
+  will assess relative waits, richer barriers and additional queued
+  callers after integrated Ravenscar delivery. That assessment grants no
+  language support. Fair dispatch, bounded lateness and meeting deadlines
+  would require progress and schedulability assumptions beyond the
+  [clock contract](trusted-boundary.md#clock-and-absolute-waits).

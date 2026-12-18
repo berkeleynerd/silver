@@ -39,7 +39,7 @@ def entryMatch : Fragment (Env → Item → Line → Tail → Bool) :=
     driver_chars% r###")
            and then Matches (F (3), Entry_Name) and then Matches (F (4), "### ++ quote zero ++
     driver_chars% r###");
-      elsif Row.Count /= 6 or else not Matches (F (2), "### ++ quote globalsTag ++
+      elsif Row.Count < 6 or else not Matches (F (2), "### ++ quote globalsTag ++
     driver_chars% r###")
         or else not Matches (F (4), "### ++ quote localTag ++
     driver_chars% r###") or else not Matches (F (5), "### ++ quote flag ++ driver_chars% r###")

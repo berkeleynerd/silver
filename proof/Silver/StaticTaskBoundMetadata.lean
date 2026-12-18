@@ -358,8 +358,7 @@ theorem uses (r : OriginalPrefix ctx sources) : r.completed.info.directUses = {}
   (body r).1.uses.trans ((start r.started).2.trans (specification r).1.uses)
 
 theorem loaded (r : OriginalPrefix ctx sources) :
-    let clauses := Names.readContext (sources.prefix .packageBody) (r.spec.info.units .packageBody).first
-    r.completed.info.ioLoaded = (clauses.ioWith || clauses.argumentsWith) :=
+    r.completed.info.ioLoaded = false :=
   (body r).1.loaded.trans (startUnit_context r.started).2
 
 theorem effects (r : OriginalPrefix ctx sources) {id : Nat}

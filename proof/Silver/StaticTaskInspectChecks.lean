@@ -75,17 +75,17 @@ def Command.render : {i j : Phase} → Command i j → List String
   | _, _, .completeWorkers =>
     expectedTokens "declare Impl : constant String := Units.Prefix (Sources, Units.Package_Body);" ++
     expectedTokens "Start : constant Cursor := Sources.Units (Units.Package_Body).First;" ++
-    expectedTokens "Clauses : constant Names.Context_Result := Names.Read_Context (Impl, Start);" ++
+    expectedTokens "Header : constant Cursor := Silver_Static_Tasks.Task_Context (Impl, Start);" ++
     expectedTokens "First : constant Literal_Position := Skip_At (Impl," ++
-    expectedTokens "Package_Word (Impl, Package_Word (Impl, Clauses.After, \"package\"), \"body\"));" ++
+    expectedTokens "Package_Word (Impl, Package_Word (Impl, Header, \"package\"), \"body\"));" ++
     expectedTokens "Last : constant Literal_Position := Name_After (Impl, First); begin" ++
-    reject (expectedTokens "not Valid_State (Impl, Frame) or else Clauses.After /= Start" ++
+    reject (expectedTokens "not Valid_State (Impl, Frame)" ++
       expectedTokens "or else not Packages.Same_Name (Impl, (First, Last), (Info.Name_First, Info.Name_After))") ++
-    expectedTokens "Info.IO_Loaded := Clauses.IO_With or Clauses.Arguments_With;" ++
+    expectedTokens "Info.IO_Loaded := False;" ++
     expectedTokens "Info.Body_Name_First := First; Info.Body_Name_After := Last; Frame.Context_First := Start;" ++
     expectedTokens "Frame.Position := Spark_Pragma_After (Impl, Take_Token (Impl, Last, Is_Keyword));" ++
     frameGuard "impl" ++ expectedTokens "Protected_Body_At (Impl, Frame, Info);" ++ requireFrame ++
-    expectedTokens "Workers := Silver_Static_Tasks.Completions (Impl, Frame.Position, Info, Declared);"
+    expectedTokens "Workers := Silver_Static_Tasks.Completions (Impl, Frame.Position, Info, Declared, Header /= Start);"
   | _, _, .finish =>
     requireRows "workers" ++ ["end", ";"] ++
     expectedTokens "for I in 1 .. Info.Protected_Routine_Count loop" ++

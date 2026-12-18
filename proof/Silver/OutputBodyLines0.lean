@@ -1359,12 +1359,6 @@ def outputBodyTokens_line_38917f9957551df71f6d1b5e83e92ff46fa203466e1ef81ebccce3
   correct := by decide +kernel
   noNewline := by decide +kernel
 
-def outputBodyTokens_line_38936f1d1c3186c6ca46f48a07402a1c343730119e8177940f738de6852ddf62 : LineCertificate where
-  text := "         Clauses : constant Names.Context_Result := Names.Read_Context (Impl, Start);"
-  tokens := ["clauses", ":", "constant", "names", ".", "context_result", ":=", "names", ".", "read_context", "(", "impl", ",", "start", ")", ";"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
 def outputBodyTokens_line_38aa5ba47c56bdff7cfd8c56eedef5da3e4d68099aeedff239d0c54e9cb46b32 : LineCertificate where
   text := "   use type Functions.Scalar_Kind;"
   tokens := ["use", "type", "functions", ".", "scalar_kind", ";"]
@@ -2184,12 +2178,6 @@ def outputBodyTokens_line_601390bb86152033ec0d8ec158bdb65abde9c88dde701b2bb2ab38
 def outputBodyTokens_line_601be4b9b1c4a56497a13c60bb2c8d382ef7f21468a61b591afbe400b000bcde : LineCertificate where
   text := "           or else not Array_Bindings.Contains (Context.Array_Names.Items (Target), Subscript.Bounds)"
   tokens := ["or", "else", "not", "array_bindings", ".", "contains", "(", "context", ".", "array_names", ".", "items", "(", "target", ")", ",", "subscript", ".", "bounds", ")"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
-def outputBodyTokens_line_60351074f1b81649254f852294b0940f7fc2c5defe7527bfdfd59eb2e22204fe : LineCertificate where
-  text := "              Scan_Suffix (Text, Form, Next_Token, Scan)"
-  tokens := ["scan_suffix", "(", "text", ",", "form", ",", "next_token", ",", "scan", ")"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 
@@ -3750,6 +3738,12 @@ def outputBodyTokens_line_a0b623d97bfbfbc4fe977d7361b4fae6e40ffd34d7c5d545b70594
 def outputBodyTokens_line_a0c7ef00ff27cd3fc015a282c2c35a6e20cb448b4e4a56081bdb602b9a2c346f : LineCertificate where
   text := "           or else Reads_Flow_Bounds (Context.Scalar_Names.Items (Bare_Target'Result),"
   tokens := ["or", "else", "reads_flow_bounds", "(", "context", ".", "scalar_names", ".", "items", "(", "bare_target", "'", "result", ")", ","]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_a0c8f5fad699648ef4eabaf6e3f0f263bfa2b061a2fc37fe28da37606115a846 : LineCertificate where
+  text := "            pragma Loop_Invariant (Static => Scan_Suffix (Text, Form, Next_Token, Scan) = Form_Result (Source, Form));"
+  tokens := ["pragma", "loop_invariant", "(", "static", "=>", "scan_suffix", "(", "text", ",", "form", ",", "next_token", ",", "scan", ")", "=", "form_result", "(", "source", ",", "form", ")", ")", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

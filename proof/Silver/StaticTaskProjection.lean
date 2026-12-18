@@ -5,6 +5,9 @@ public import Silver.StaticTaskBoundSource
 public import Silver.StaticTaskWidths
 public import Silver.ProtectedToolNative
 public import Silver.StaticTaskGraphSource
+public import Silver.PeriodicAliGroups
+public import Silver.PeriodicReferences
+public import Silver.PeriodicWitness
 
 @[expose] public section
 noncomputable section
@@ -35,7 +38,49 @@ structure Projection where
   tooLong : Bool
   flow : List Diagnostic
   entries : List Entry
-  rows : List Row
+  /-- One decoded worker proof array, in its original order. -/
+  proofRows : List Timed.Witnesses.Item
+  externalDeclarations : List Timed.Declaration
+  externalReferences : List Timed.Edge
+  /-- Original decoded reference lists for the periodic worker. -/
+  mixed : Predicate → List Timed.Mixed.Item
+
+def Projection.rows (p : Projection) : List Row :=
+  Timed.Witnesses.declarations p.proofRows
+
+def Projection.timed (p : Projection) : Timed.Records :=
+  ⟨Timed.Witnesses.ranges p.proofRows, p.externalDeclarations, p.externalReferences⟩
+
+open Timed.Mixed in
+/-- Relate the ordinary and external columns to the same two input lists.
+This says nothing about whether either scan succeeds. The claim keys are
+retained even if the external column is reordered. -/
+structure Projection.Split (p : Projection) : Prop where
+  origin : ∀ k, entry k (p.mixed k) ∈ p.entries
+  external : (combined (p.mixed .effects) (p.mixed .aorte)).Perm p.timed.references
+
+def Projection.scanned (p : Projection) (w : Reader.Worker) : Prop :=
+  Timed.Mixed.run w .effects (p.mixed .effects) = true ∧
+    Timed.Mixed.run w .aorte (p.mixed .aorte) = true
+
+open Timed.Mixed in
+/-- The reference part of the projected flag checks can be replaced in
+either direction by scans of the original lists. No successful flag,
+claim census or permitted order is assumed here. -/
+theorem Projection.scanned_iff {p : Projection} {w : Reader.Worker}
+    (split : p.Split) (positive : w.timing.periodMS ≠ 0) (sole : w.target = 1) :
+    p.scanned w ↔
+      (∀ k, (actions (p.mixed k)).Perm (assumptions [w] (worker k))) ∧
+      p.timed.references.Perm Timed.requiredEdges := by
+  rw [scanned, both_iff positive sole]
+  constructor
+  · rintro ⟨eff, rte, refs⟩
+    refine ⟨?_, split.external.symm.trans refs⟩
+    intro k
+    cases k
+    · exact eff
+    · exact rte
+  · exact fun h => ⟨h.1 .effects, h.1 .aorte, split.external.trans h.2⟩
 
 def Projection.column (p : Projection) : (f : Dispatch.Field) → f.value
   | .flow => p.flow
@@ -48,6 +93,7 @@ def Projection.claims (p : Projection) (owns : Bool) (input : Gate.ReportInput) 
 def Projection.flags (p : Projection) (owns : Bool) (input : Gate.ReportInput) : Gate.Flags :=
   ⟨p.readable, p.tooLong, decide (Bounds.report.run input) &&
     (p.column Dispatch.diagnosticField).all (inScope owns input.unit.analysis.packageInfo.protectedRoutineCount) &&
+    p.timed.check (Timed.active owns input.workers) &&
     checks owns input.workers (p.column Dispatch.workerField) &&
     Dispatch.visit owns input.workers input.unit.analysis.packageInfo.protectedRoutineCount
       (p.column Dispatch.diagnosticField) (p.column Dispatch.claimField) []⟩
@@ -76,6 +122,9 @@ structure Printed (p : Projection) (input : Gate.ReportInput) (owns : Bool) : Pr
   io : p.readable = true
   bounded : p.tooLong = false
   advisories : ∀ d ∈ p.flow, inScope owns input.unit.analysis.packageInfo.protectedRoutineCount d = true
+  timing : Timed.Printed p.timed (Timed.active owns input.workers)
+  split : owns = true → ∀ w : Reader.Worker, input.workers = [w] →
+    w.timing.periodMS ≠ 0 → p.Split
   valid : ∀ row ∈ p.rows, row.valid input.workers = true
   main : owns = false → p.rows = []
   pairs : owns = true → ∀ i : Fin input.workers.length, ∀ rule,
@@ -95,11 +144,12 @@ theorem Printed.usable {p q owns} (faithful : Printed p q owns) (context : Valid
     | false => rw [faithful.main rfl]; rfl
     | true => exact Policy.complete faithful.valid (faithful.pairs rfl)
   have verified := (Dispatch.visit_iff domain).mpr seen
+  have timing := (Timed.accepts _ _).mpr faithful.timing
   have flow := List.all_eq_true.mpr faithful.advisories
   have checksPassed := (Bounds.report_iff q).mpr context
   simp only [Gate.Flags.usable, Projection.flags, Projection.column,
     Dispatch.diagnosticField, Dispatch.claimField, Dispatch.workerField, faithful.io, faithful.bounded, decide_eq_true checksPassed,
-    flow, selected, verified, Bool.not_false, Bool.and_self]
+    flow, timing, selected, verified, Bool.not_false, Bool.and_self]
 
 /-- Source- and job-specific producer assumptions. In particular the
 phase streams need not be assumed to pass a Silver assessment. -/
@@ -202,6 +252,34 @@ theorem ali_entry_caller {b : Barrier} {rows mainRows : List CurrentTools.Protec
   simp only [target] at selected
   exact selected
 
+/- The original periodic worker supplies the timed selector. A successful
+gate identifies every required physical row in the two pairs of ALI files,
+including all six direct callees, in arbitrary order within that group. -/
+open Graph Graph.Periodic in
+theorem ali_periodic_caller {rows mainRows : List CurrentTools.Protected.Ali.Line}
+    {files : Files} {w : Reader.Worker}
+    (single : a.original.workers = [w]) (active : w.timing.periodMS ≠ 0)
+    (accepted : ReportsMatch o.responses (a.reading.job host) a.original.workers)
+    (observed : openFiles (Gate.taskCall.inputs (a.reading.job host) a.original.workers) o.lookup =
+      some files)
+    (mainPhysical : CurrentTools.Protected.Ali.Layout files.main mainRows)
+    (physical : CurrentTools.Protected.Ali.Layout files.packageFinal rows) :
+    let env := Graph.Periodic.context (a.reading.job host) a.original.workers
+    files.main = files.mainPhaseOne ∧ files.packageFinal = files.packagePhaseOne ∧
+    Census (env true) mainRows ∧ Census (env false) rows ∧
+    ∃ row ∈ rows, Shape (env false) .calls row ∧
+      (row.drop 4).Perm (callees.map (Value.bytes (env false))) := by
+  have passed := accepted.2.1
+  dsimp only [Observation.responses] at passed
+  rw [observed] at passed
+  have widths := Graph.widths (job_capacity host a) a.bound_worker
+    (a.bound.routines ▸ a.bound.bounded)
+  obtain ⟨⟨m, mainAudit⟩, paired, census⟩ :=
+    Graph.accepted_periodic passed widths mainPhysical physical
+  have on : enabled.run a.original.workers = true := by
+    simp [single, Graph.Periodic.enabled, Nat.pos_of_ne_zero active]
+  exact ⟨m, paired, mainAudit, census, direct_calls census on⟩
+
 /-- Name lengths, pre-file inventory validation and the layout of both
 report inputs follow from inspection. GNAT supplies no such success bits. -/
 theorem report_match (admitted : inspect ctx sources bounded = some a)
@@ -264,5 +342,63 @@ theorem assessed_worker (ok : ReportsMatch o.responses unit ws) (i : Fin ws.leng
   have seen := good.2.1.2
   rw [Gate.package_input] at seen ⊢
   exact witnessed seen i rule
+
+/-- Necessary conditions of the actual package gate, independent of
+faithful producer issuance. The ordinary and timed columns come from
+one observation at one package path. -/
+theorem assessed_periodic (ok : ReportsMatch o.responses unit ws) {w : Reader.Worker}
+    (single : ws = [w]) (active : w.timing.periodMS ≠ 0)
+    (one : unit.analysis.packageInfo.protectedRoutineCount = 1) :
+    let p := o.report (packageReportPath unit) (Gate.packageInput unit ws)
+    Timed.Census p.timed w.timing ∧
+      Accepted true ws 1 (warned p.flow) p.entries := by
+  have good := ok.1
+  simp only [Observation.responses, Gate.Flags.usable, Projection.flags, Projection.column,
+    Dispatch.diagnosticField, Dispatch.claimField, Dispatch.workerField, Bool.and_eq_true] at good
+  have timing := good.2.1.1.2
+  have refs := good.2.2
+  rw [Gate.package_input] at timing refs ⊢
+  have enabled : Timed.active true ws = some w.timing := by simp [single, Timed.active, active]
+  change Timed.Records.check _ (Timed.active true ws) = true at timing
+  rw [enabled] at timing
+  have domain : Counts unit.analysis.packageInfo.protectedRoutineCount ws.length := by
+    simp [Counts, single, one]
+  refine ⟨(Timed.check_iff _ _).mp timing, ?_⟩
+  have accepted := (Dispatch.visit_iff domain).mp refs
+  rw [one] at accepted
+  exact accepted
+
+/-- The worker declaration and timed-range checks operate on projections
+of a single observed array. Recover all seven exact native scans without
+an assumption that its rows were grouped or individually successful. -/
+theorem assessed_witnesses (ok : ReportsMatch o.responses unit ws) {w : Reader.Worker}
+    (single : ws = [w]) (positive : w.timing.periodMS ≠ 0)
+    (one : unit.analysis.packageInfo.protectedRoutineCount = 1) :
+    let p := o.report (packageReportPath unit) (Gate.packageInput unit ws)
+    Timed.Witnesses.run w p.proofRows = true := by
+  subst ws
+  obtain ⟨census, _⟩ := assessed_periodic ok rfl positive one
+  have good := ok.1
+  simp only [Observation.responses, Gate.Flags.usable, Projection.flags, Projection.column,
+    Dispatch.diagnosticField, Dispatch.claimField, Dispatch.workerField, Bool.and_eq_true] at good
+  have seen := good.2.1.2
+  rw [Gate.package_input] at seen census ⊢
+  exact (Timed.Witnesses.run_iff positive _).mpr ⟨seen, census.valid, census.witnesses⟩
+
+/-- Use the actual flags, independent of successful producer issuance,
+to check both original arrays at the observed package path. -/
+theorem assessed_mixed (ok : ReportsMatch o.responses unit ws) {w : Reader.Worker}
+    (single : ws = [w]) (positive : w.timing.periodMS ≠ 0) (sole : w.target = 1)
+    (one : unit.analysis.packageInfo.protectedRoutineCount = 1) :
+    let p := o.report (packageReportPath unit) (Gate.packageInput unit ws)
+    p.Split → p.scanned w := by
+  intro p split
+  obtain ⟨census, claims⟩ := assessed_periodic ok single positive one
+  apply (Projection.scanned_iff split positive sole).mpr
+  refine ⟨?_, census.references⟩
+  intro k
+  have checked := claims.edges _ (split.origin k)
+  rw [single] at checked
+  exact checked
 
 end Silver.Packages.ProtectedObjects.StaticTasks.Tool.Driver

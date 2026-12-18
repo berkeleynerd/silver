@@ -233,7 +233,7 @@ def Distinct (ns : Names) (m : Bool) (a n : Nat) : Prop :=
 
 variable {ns : Names} {m : Bool} {a n : Nat}
 
-private theorem choose (distinct : Distinct ns m a n) {k}
+theorem choose (distinct : Distinct ns m a n) {k}
     (valid : active m a n k = true) :
     resolve ns m a n (physical ns m k) = some k := by
   unfold resolve

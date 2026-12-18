@@ -229,19 +229,13 @@ private theorem routine_count : 1 ≤ a.original.finalInfo.protectedRoutineCount
   rw [← a.bound.routines]
   exact ⟨a.bound.positive, a.bound.bounded⟩
 
-private theorem no_io {bounded : sources.Representable} (admitted : inspect ctx sources bounded = some a) :
-    a.original.finalInfo.ioLoaded = false := by
-  have empty := BodyContext.empty (Nat.ne_of_gt (sources.span_bounds a.original.valid .packageBody).1)
-    (BodyContext.guard admitted)
-  have entry := BoundMetadata.loaded a.original
-  dsimp only at entry
-  rw [WorkerSpans.spec_units, empty] at entry
-  exact entry
+private theorem no_io : a.original.finalInfo.ioLoaded = false :=
+  BoundMetadata.loaded a.original
 
 /-- These are the actual arguments of Read_Package_Proof. The absence of
 an I/O context comes from a successful Inspect_Tasks control path. -/
 theorem package_valid (host : Host) {bounded : sources.Representable}
-    (admitted : inspect ctx sources bounded = some a) :
+    (_admitted : inspect ctx sources bounded = some a) :
     ValidReport (Gate.packageInput (a.reading.job host) a.original.workers) := by
   rw [Gate.package_input]
   have b := a.bound
@@ -256,7 +250,7 @@ theorem package_valid (host : Host) {bounded : sources.Representable}
   have count : (ownedProcedures a.original.finalInfo).items.length = a.original.finalInfo.routines.length :=
     (congrArg List.length a.procedure_rows).trans (List.length_map procedureView)
   exact .inr ⟨rfl, (BoundMetadata.declared a.original).2, a.routine_count.1, a.routine_count.2,
-    b.routines.symm, b.states.symm, b.unlocked, b.callees, rfl, a.no_io admitted, BoundMetadata.uses a.original,
+    b.routines.symm, b.states.symm, b.unlocked, b.callees, rfl, a.no_io, BoundMetadata.uses a.original,
     rfl, noFunctions, noFunctionParameters, noProcedureParameters, count, a.report_worker,
     WorkerSpans.pair a, a.routine true (ownedProcedures a.original.finalInfo) (fun _ => rfl)⟩
 

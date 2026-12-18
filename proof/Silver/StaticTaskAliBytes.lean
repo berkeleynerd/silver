@@ -16,7 +16,7 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 650000
 
 /-- The mathematical words witness the bytes supplied to Append. The
-active word is reset at a separator. The sixth slot is reused, while
+active word is reset at a separator. The final slot is reused, while
 the live tail fields retain exactly the effect of prior completed words
 after the first five. The invariants also hold on overflowing fields. -/
 structure Stream (α : Type) where
@@ -46,10 +46,10 @@ def resetSource : Bytes :=
 def fields (s : Stream α) : Line :=
   if s.item = [] then s.done else s.done ++ [s.item]
 
-def count (row : Line) := min row.length 6
+def count (row : Line) := min row.length 40
 
 theorem count_enter (row : Line) (w : Bytes) :
-    count (row ++ [w]) = if count row < 6 then count row + 1 else count row := by
+    count (row ++ [w]) = if count row < 40 then count row + 1 else count row := by
   split <;> simp only [count, List.length_append, List.length_singleton] at * <;> omega
 
 def latch : Fragment (Stream α → Char → Bool) :=
@@ -100,15 +100,15 @@ theorem append_pending (d : α) (done : Line) (item : Bytes) (path : Bool) (c : 
   simp only [append, pending, Why.Native.append_eq, Ali.Native.capture_append]
 
 def closeTail : Fragment (Stream α → Entries.Tail) :=
-  ⟨driver_chars% "if Row.In_Word and then Row.Count = 6 then Tail_Word (Row.Tail, Row.Fields (6)); end if;",
-   fun s => if s.item ≠ [] ∧ count (fields s) = 6 then Entries.tailWord.run s.tail s.stored else s.tail⟩
+  ⟨driver_chars% "if Row.In_Word and then Row.Count >= 6 then Tail_Word (Row.Tail, Row.Fields (Row.Count)); end if;",
+   fun s => if s.item ≠ [] ∧ 6 ≤ count (fields s) then Entries.tailWord.run s.tail s.stored else s.tail⟩
 
 /-- This transition runs on spaces, tabs, CR, LF and simultaneous EOF.
 There is no extra update for an empty word or repeated separators. -/
 theorem close_tail (s : Stream α) : closeTail.run s = Entries.progress (fields s) := by
   by_cases empty : s.item = []
   · simp [closeTail, fields, empty, s.completed]
-  · have test : count (fields s) = 6 ↔ 5 ≤ s.done.length := by
+  · have test : 6 ≤ count (fields s) ↔ 5 ≤ s.done.length := by
       simp only [count, fields, empty, ↓reduceIte, List.length_append, List.length_singleton]
       omega
     by_cases full : 5 ≤ s.done.length

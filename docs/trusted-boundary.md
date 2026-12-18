@@ -490,6 +490,33 @@ This qualification is specific to the linked runtime and libc. Recheck
 it when either changes. The worker test does not exercise an early return
 from the master wait.
 
+### Clock and absolute waits
+
+The [periodic worker](periodic-workers.md) additionally relies on the
+pinned GNAT 16.1 Linux x86-64 implementation of `Ada.Real_Time`, including
+its non-SPARK body, and the matching GNATprove time model. Assume successful
+elaboration, task activation, clock resolution and clock reads. Linux
+must provide normalized, nonnegative, nondecreasing `CLOCK_MONOTONIC`
+values representable as signed 64-bit integer nanoseconds. The worker's
+condition variable and the absolute wait use this same time base.
+Initialization, lock, unlock, relock, yield and timeout services must work.
+There must be no premature timeout, abort, cancellation or interposition.
+The separate environment wait assumptions above still apply.
+
+The [runtime qualification](evidence/periodic-workers-586-20261217/README.md)
+depends on the selected binary's unchecked addition of its 183-day
+lookahead, signed minimum and past-target comparison. If the internal
+sample is too late for the addition to fit, every admitted request is
+already due. This argument depends on that instruction sequence. A
+change in runtime, representation, clock selection, libc or compiler
+options requires reassessment. Clock failure can give an unusable value.
+A failed service may block indefinitely, wake early, raise an exception
+or terminate a worker or partition. GNAT need not report each failure to
+the application. None establishes a successful requested wait or release.
+The language admits no recovery code or timing promise.
+
+### Static task tool contract
+
 The [external tool contract](../proof/Silver/StaticTaskToolPipeline.lean)
 requires successful parsing of the original job, faithful obligation
 generation, legitimate elimination of any absent scalar checks, completion
@@ -503,7 +530,8 @@ The pinned producer assigns an identity to each declared task, including
 separate owners on a shared target. It records the direct protected call,
 locking edge and instance for each such identity. In the supported ALI
 layout each worker's direct-call row precedes its locking row. A worker's
-two proof records have distinct rules at its declaration. The relationship
+two declaration checks have distinct rules. Periodic range checks instead
+identify their original body operators. The relationship
 between these records and the program depends on the producer's faithful
 generation and file format. The [ALI reader](../src/silver_static_task_evidence.adb)
 compares both phases of each unit byte for byte, including the specification

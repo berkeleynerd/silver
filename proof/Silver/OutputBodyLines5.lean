@@ -3501,12 +3501,6 @@ def outputBodyTokens_line_9d14d5cfb727a5823344fcf1d01fb7b173d49c73a1facff175da96
   correct := by decide +kernel
   noNewline := by decide +kernel
 
-def outputBodyTokens_line_9d17e2349800bcbc593bb28472b68c4cd260f526e816ac57056cc42c298df26c : LineCertificate where
-  text := "         Workers := Silver_Static_Tasks.Completions (Impl, Frame.Position, Info, Declared);"
-  tokens := ["workers", ":=", "silver_static_tasks", ".", "completions", "(", "impl", ",", "frame", ".", "position", ",", "info", ",", "declared", ")", ";"]
-  correct := by decide +kernel
-  noNewline := by decide +kernel
-
 def outputBodyTokens_line_9d2b94a2215b793807cd5574173a43ddf9065037b93c6569c715d3543a008b72 : LineCertificate where
   text := "         elsif Lookup_Name (Text, State.Names, First, After) /= 0"
   tokens := ["elsif", "lookup_name", "(", "text", ",", "state", ".", "names", ",", "first", ",", "after", ")", "/=", "0"]
@@ -4458,6 +4452,12 @@ def outputBodyTokens_line_c52caa7abc7f7f7787a4a3c72b8a5739016cfb54761fea620ef5e7
 def outputBodyTokens_line_c53319dec3249fade10366abf542b42733e12e78076a7aec54d90678734214d5 : LineCertificate where
   text := "      Array_Id : Array_Bindings.Binding_Count;"
   tokens := ["array_id", ":", "array_bindings", ".", "binding_count", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_c53538dab6d464d49701cd6c6f79dea0c6e7b895d71cad37290fbb43c091af0c : LineCertificate where
+  text := "           Package_Word (Impl, Package_Word (Impl, Header, \"package\"), \"body\"));"
+  tokens := ["package_word", "(", "impl", ",", "package_word", "(", "impl", ",", "header", ",", "\"package\"", ")", ",", "\"body\"", ")", ")", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

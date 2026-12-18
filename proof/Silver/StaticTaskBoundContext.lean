@@ -1,104 +1,162 @@
 module
 
-public import Silver.StaticTaskInventory
+public import Silver.PeriodicReader
+public import Silver.ApplicationPackageUnitEntryDomains
+public import Silver.ProtectedActionEntrySources
 
 @[expose] public section
 noncomputable section
 
-namespace Silver.Packages.ProtectedObjects.StaticTasks
-open ScalarFunctions.Initializers.MainPhysical.Application
+namespace Silver.Packages.ProtectedObjects.StaticTasks.BodyContext
+open Compose Compose.Expressions PackageBindings ApplicationPackageNames ApplicationPackageBodies
+open ApplicationPackageDeclarations ApplicationPackageObjectRows
 
-namespace BodyContext
+/-- Override only the context callback. The normal package reader and
+protected readers use the original text, offsets, and package bindings.
+Outside Task_Context's Cursor precondition the total model returns zero. -/
+def context (text : Source) (start : Nat) : Names.Context :=
+  {after := if 1 ≤ start ∧ start ≤ text.length + 1 then Reader.taskContext text start else 0}
 
-private theorem later (text : Source) (state : Names.State) (first last : Nat)
-    (present : (Names.contextTail text state first last).after ≠ 0) :
-    state.context.after ≤ (Names.contextTail text state first last).after := by
-  rw [Names.contextTail] at present ⊢
-  split at present
-  · rename_i bounded
-    rw [dite_eq_left bounded]
-    split at present
-    · exact False.elim (present rfl)
-    · rename_i nonzero
-      rw [ite_eq_right nonzero]
-      split at present
-      · rename_i complete
-        rw [ite_eq_left complete]
-        exact Nat.le_refl _
-      · rename_i active
-        rw [ite_eq_right active]
-        dsimp only at present ⊢
-        split at present
-        · exact False.elim (present rfl)
-        · rename_i live
-          rw [ite_eq_right live]
-          exact Nat.le_trans ((Names.contextStep_progress text state first last bounded).2.resolve_left live).1
-            (later text _ first last present)
-  · exact False.elim (present rfl)
-termination_by 2 * (text.length + 1 - state.context.after) + (if state.complete then 0 else 1)
-decreasing_by
-  have progress := Names.contextStep_progress text state first last (by assumption)
-  rcases progress.2 with zero | ⟨monotone, complete | advancing⟩
-  all_goals cases finished : (Names.contextStep text state first last).complete <;> simp_all +zetaDelta <;> omega
+def calls (base : UnitCalls) : UnitCalls := {base with readContext := context}
 
-private theorem consumed {text : Source} {start : Nat} (positive : start ≠ 0)
-    (bounded : start ≤ text.length + 1) {word : String} (nonempty : 0 < word.toList.length)
-    (read : Names.take text start word true ≠ 0) (mode : Names.Mode) :
-    (Names.contextTail text {context := {after := Names.take text start word true}, mode} 0 0).after ≠ start := by
-  intro same
-  have advance := ((Names.take_progress text start word true bounded nonempty).resolve_left read).1
-  have live := later text {context := {after := Names.take text start word true}, mode} 0 0
-    (fun zero => positive (same.symm.trans zero))
-  rw [same] at live
-  exact Nat.not_le.mpr advance live
+theorem context_bounds {text start} (present : (context text start).after ≠ 0) :
+    start ≤ (context text start).after ∧ (context text start).after ≤ text.length + 1 := by
+  dsimp only [context] at present ⊢
+  split
+  · dsimp only [Reader.taskContext]
+    split <;> omega
+  · simp_all
 
-/-- With and use both need a successful keyword. Neither can leave the
-cursor unchanged at the original package body start. -/
-theorem empty {text : Source} {start : Nat} (positive : start ≠ 0)
-    (same : (Names.readContext text start).after = start) :
-    Names.readContext text start = {after := start} := by
-  have bounded := Names.readContext_bound text start 0 0
-  rw [same] at bounded
-  have first : Names.contextStep text {context := {after := start}} 0 0 =
-      if Names.take text start "with" true ≠ 0 then
-        {context := {after := Names.take text start "with" true}, mode := .withName}
-      else if Names.take text start "use" true ≠ 0 then
-        {context := {after := Names.take text start "use" true}, mode := .useName}
-      else {context := {after := start}, complete := true} := by
-    simp [Names.contextStep, positive]
-  unfold Names.readContext at same ⊢
-  rw [Names.contextTail] at same ⊢
-  simp +instances only [Names.initialState, bounded, ↓reduceDIte, positive, Bool.false_eq_true, ↓reduceIte,
-    first] at same ⊢
-  by_cases withClause : Names.take text start "with" true = 0
-  · simp +instances only [withClause, ne_eq, not_true_eq_false, ↓reduceIte] at same ⊢
-    by_cases useClause : Names.take text start "use" true = 0
-    · simp +instances only [useClause, not_true_eq_false, ↓reduceIte, positive]
-      rw [Names.contextTail]
-      simp [bounded, positive]
-    · simp +instances only [useClause, not_false_eq_true, ↓reduceIte] at same
-      exact False.elim (consumed positive bounded (by decide) useClause .useName same)
-  · simp +instances only [withClause, ne_eq, not_false_eq_true, ↓reduceIte] at same
-    exact False.elim (consumed positive bounded (by decide) withClause .withName same)
+/-- Successful original header readers retain a positive incoming cursor
+and advance within the same source. This is independent of body semantics. -/
+private structure CursorStep (text : Source) (start stop : Nat) : Prop where
+  incoming : stop ≠ 0 → start ≠ 0
+  advances : stop ≠ 0 → start ≤ text.length + 1 → start < stop ∧ stop ≤ text.length + 1
 
-/-- Inspect_Tasks has a guard before the body header that is stronger
-than the general package reader's contract. Recover it from the actual
-return equation, so a stand-alone prefix cannot claim this property. -/
-theorem guard {ctx : CurrentTools.Context} {sources : ApplicationUnits.Bundle}
-    {a : Inventory ctx sources} {bounded : sources.Representable}
-    (admitted : inspect ctx sources bounded = some a) :
-    (Names.readContext (sources.prefix .packageBody) (sources.units .packageBody).first).after =
-      (sources.units .packageBody).first := by
-  apply Classical.byContradiction
-  intro changed
-  have reject := bne_iff_ne.mpr changed
-  have stopped : inspect ctx sources bounded = none := by
-    cases charged : ApplicationAdmission.chargeUnits (ctx.callbacks sources bounded)
-        sources ApplicationAdmission.originalKinds Compose.maxConcatenations <;>
-      simp only [inspect, charged, reject, ↓reduceIte, Option.bind_eq_bind] <;>
-      repeat' first | rfl | split
-  rw [stopped] at admitted
-  contradiction
+private theorem CursorStep.follow {text start middle stop}
+    (first : CursorStep text start middle) (next : CursorStep text middle stop) :
+    CursorStep text start stop := by
+  refine ⟨fun present => first.incoming (next.incoming present), ?_⟩
+  intro present bounded
+  have before := first.advances (next.incoming present) bounded
+  have after := next.advances present before.2
+  exact ⟨Nat.lt_trans before.1 after.1, after.2⟩
 
-end BodyContext
-end Silver.Packages.ProtectedObjects.StaticTasks
+private theorem fixed_step (text : Source) (position : Nat) (spelling : String) (word : Bool)
+    (nonempty : 0 < spelling.toList.length) : CursorStep text position (fixedAfter text position spelling word) :=
+  ⟨fixedAfter_nonzero, fun present _ => fixed_window nonempty present⟩
+
+private theorem name_step (text : Source) (position : Nat) :
+    CursorStep text position (nameAfter text (skipAt text position)) := by
+  constructor
+  · intro present zero
+    have live := (model_name_advances text _ present).1
+    simp [zero, skipAt] at live
+  · intro present bounded
+    have named := model_name_advances text _ present
+    exact ⟨Nat.lt_of_le_of_lt (skipAt_advances text position bounded (Nat.ne_of_gt named.1)) named.2,
+      model_name_valid text _⟩
+
+private theorem word_step (text : Source) (position : Nat) (word : String) :
+    CursorStep text position (packageWord text position word) := by
+  dsimp only [packageWord]
+  split
+  · exact name_step text position
+  · exact ⟨fun absent => False.elim (absent rfl), fun absent => False.elim (absent rfl)⟩
+
+private theorem pragma_step (text : Source) (position : Nat) :
+    CursorStep text position (sparkPragmaAfter text position) :=
+  (((((fixed_step text position "pragma" true (by decide)).follow
+    (fixed_step text _ "spark_mode" true (by decide))).follow
+    (fixed_step text _ "(" false (by decide))).follow
+    (fixed_step text _ "on" true (by decide))).follow
+    (fixed_step text _ ")" false (by decide))).follow
+    (fixed_step text _ ";" false (by decide))
+
+private def bodyCursor (text : Source) (info : Metadata) : Nat :=
+  sparkPragmaAfter text (tokenAfter text (nameAfter text (skipAt text
+    (packageWord text (packageWord text (context text (info.units .packageBody).first).after
+      "package") "body"))) (.word "is"))
+
+private theorem body_cursor_step (text : Source) (info : Metadata) :
+    CursorStep text (context text (info.units .packageBody).first).after (bodyCursor text info) :=
+  ((((word_step text _ "package").follow (word_step text _ "body")).follow
+    (name_step text _)).follow (fixed_step text _ "is" true (by decide))).follow (pragma_step text _)
+
+private theorem unit_start_position {calls : UnitCalls} {text : Source} {exports : ParserState}
+    {info : Metadata} {state : UnitState}
+    (entered : startUnit calls text exports info = .continued state) :
+    state.globals.position = calls.sparkPragmaAfter text (calls.takeToken text
+      (calls.nameAfter text (calls.skipAt text (calls.packageWord text
+        (calls.packageWord text (calls.readContext text (info.units .packageBody).first).after
+          "package") "body"))) (.word "is")) ∧ state.globals.position ≠ 0 := by
+  dsimp only [startUnit] at entered
+  split at entered
+  · contradiction
+  · split at entered
+    · contradiction
+    · rename_i present
+      cases entered
+      exact ⟨rfl, present⟩
+
+/-- Both the plain and periodic routes install the physical body start,
+while the protected declaration always follows the entire header. -/
+theorem positions {reader : BooleanElaboration.Native.Reader}
+    {completion : Source → ParserState → Metadata → CompletionResult}
+    {text : Source} {exports : ParserState} {info : Metadata} {state : UnitState}
+    (entered : startUnit (calls (unitReaders reader completion)) text exports info = .continued state) :
+    (info.units .packageBody).first < state.globals.position ∧ state.globals.position ≤ text.length + 1 := by
+  have position : state.globals.position = bodyCursor text info ∧ state.globals.position ≠ 0 := by
+    simpa only [calls, unitReaders, bodyCursor] using unit_start_position entered
+  have live : bodyCursor text info ≠ 0 := position.1 ▸ position.2
+  have path := body_cursor_step text info
+  have contextLive := path.incoming live
+  have contextBefore := context_bounds contextLive
+  have moved := path.advances live contextBefore.2
+  rw [position.1]
+  exact ⟨Nat.lt_of_le_of_lt contextBefore.1 moved.1, moved.2⟩
+
+set_option backward.dsimp.instances true
+attribute [local irreducible] context packageWord sparkPragmaAfter tokenAfter PackageBindings.sameName
+
+/-- Use the original context cursor in the installed reader frame. No
+assumption about an already accepted task or successful footer is used. -/
+theorem domain (reader : BooleanElaboration.Native.Reader)
+    (completion : Source → ParserState → Metadata → CompletionResult)
+    {text : Source} (valid : ValidText text) (exports : ParserState) (framed : ReaderFrame text exports)
+    (info : Metadata) (typed : info.Typed) {state : UnitState}
+    (entered : startUnit (calls (unitReaders reader completion)) text exports info = .continued state) :
+    UnitDomain text state := by
+  have cursor := positions entered
+  have bounded := Nat.le_trans (Nat.le_of_lt cursor.1) cursor.2
+  have positive := (typed.2.2.1 .packageBody).1
+  dsimp +instances only [startUnit, calls, unitReaders] at entered
+  split at entered
+  · contradiction
+  · split at entered
+    · contradiction
+    · cases entered
+      refine ⟨⟨⟨positive, framed.typed.capacity, framed.typed.namesCount, framed.typed.names,
+        framed.typed.scalarCount, framed.typed.scalars, framed.typed.subtypeCount, framed.typed.subtypes,
+        framed.typed.booleanCount, framed.typed.firstParameter, framed.typed.firstProcedureParameter⟩, ?_⟩,
+        typed.1, ?_, typed.2.2⟩
+      · have original := framed.valid
+        simp only [ApplicationPackageFrames.stateValid, Bool.and_eq_true, decide_eq_true_eq, and_assoc] at original ⊢
+        exact ⟨cursor.2, bounded, original.2.2⟩
+      · have word (position : Nat) (word : String) : ValidCursor text (packageWord text position word) := by
+          change packageWord text position word ≤ text.length + 1
+          unfold ApplicationPackageNames.packageWord
+          dsimp +instances only
+          split
+          · exact model_name_valid text _
+          · exact Nat.zero_le _
+        let clauses := context text (info.units .packageBody).first
+        let bodyEnd := packageWord text (packageWord text clauses.after "package") "body"
+        have first := model_skip_valid text bodyEnd (word _ "body")
+        have last := model_name_valid text (skipAt text bodyEnd)
+        unfold NameSpan.Typed
+        change _ ≤ maxSourceLength + 1 ∧ _ ≤ maxSourceLength + 1
+        exact ⟨Nat.le_trans first (Nat.add_le_add_right valid.2 1),
+          Nat.le_trans last (Nat.add_le_add_right valid.2 1)⟩
+
+end Silver.Packages.ProtectedObjects.StaticTasks.BodyContext

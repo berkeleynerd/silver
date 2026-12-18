@@ -69,6 +69,12 @@ def outputBodyTokens_line_01472c1e42327f1fdeb796383238bd97664935bbab6ed5f4235258
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_01480a6388377ffe18d055f1718bdbaaf52a5e9600c800748b628763cbc80ef7 : LineCertificate where
+  text := "              Scan_Suffix (Text, Form, Next_Token + 1, Scan) = Form_Result (Source, Form));"
+  tokens := ["scan_suffix", "(", "text", ",", "form", ",", "next_token", "+", "1", ",", "scan", ")", "=", "form_result", "(", "source", ",", "form", ")", ")", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_014fbaa38449ec35b76ef30b0e4127ab692c351a9f3dd98d6ee30ee4a8ccf23a : LineCertificate where
   text := "               if Next.Position = 0 then Exports := Invalid_State; return; end if;"
   tokens := ["if", "next", ".", "position", "=", "0", "then", "exports", ":=", "invalid_state", ";", "return", ";", "end", "if", ";"]
@@ -1137,6 +1143,12 @@ def outputBodyTokens_line_3133cb26b30f83e0fd95c9633264c47a501bc4f4d0b2c36d26ce1c
   correct := by decide +kernel
   noNewline := by decide +kernel
 
+def outputBodyTokens_line_31464613eabd4be9d6ff35f43d0d5a756a51fb2c14d29899bd1533907010b978 : LineCertificate where
+  text := "         if not Valid_State (Impl, Frame)"
+  tokens := ["if", "not", "valid_state", "(", "impl", ",", "frame", ")"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
 def outputBodyTokens_line_314a919559b920e942d6af323ff800de5150636e047e438f385e215cd3854134 : LineCertificate where
   text := "                   (Text, Context, Position, Operator.After, Facts, Left_Scalar, Right_Scalar, Operator.Operator))"
   tokens := ["(", "text", ",", "context", ",", "position", ",", "operator", ".", "after", ",", "facts", ",", "left_scalar", ",", "right_scalar", ",", "operator", ".", "operator", ")", ")"]
@@ -1572,6 +1584,12 @@ def outputBodyTokens_line_41a1b0e72555e43c364156ec3e6d6ce06a36e359c421f6ce401601
 def outputBodyTokens_line_41abe0df69a75dcab60f678f9e0fa6ac28844b735446806f1006c14066c28ff0 : LineCertificate where
   text := "     (Text : String; Read_Frame, Frame : Parser_State; Index : Procedure_Parameter_Cursor;"
   tokens := ["(", "text", ":", "string", ";", "read_frame", ",", "frame", ":", "parser_state", ";", "index", ":", "procedure_parameter_cursor", ";"]
+  correct := by decide +kernel
+  noNewline := by decide +kernel
+
+def outputBodyTokens_line_41bc3bbffba17f85cea8f91d59f2d79ef90b05986de34464f2c24f85b554f6e7 : LineCertificate where
+  text := "         Workers := Silver_Static_Tasks.Completions (Impl, Frame.Position, Info, Declared, Header /= Start);"
+  tokens := ["workers", ":=", "silver_static_tasks", ".", "completions", "(", "impl", ",", "frame", ".", "position", ",", "info", ",", "declared", ",", "header", "/=", "start", ")", ";"]
   correct := by decide +kernel
   noNewline := by decide +kernel
 

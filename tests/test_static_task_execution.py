@@ -14,6 +14,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from scripts.check_evidence import audit_reports, static_task_inventory
+from tests import periodic_fixtures
 from tests.entry_fixtures import original
 from tests.test_silver import HOST, PROTECTED_CONFIGURATION, ROOT, invoke
 
@@ -78,6 +79,39 @@ class StaticTaskExecutionTests(unittest.TestCase):
         for case, workers in (("single-production-io", 1), ("shared-production-io", 2)):
             with self.subTest(case=case):
                 self.check_application(CASES / case / "src", workers)
+
+    def test_periodic_workers(self) -> None:
+        # Compare the production driver with the original indexed probes.
+        # The minimum and maximum periods must both build and stay alive.
+        for case in periodic_fixtures.ACCEPTED:
+            with self.subTest(case=case), TemporaryDirectory() as directory:
+                root = Path(directory)
+                inputs = periodic_fixtures.originals(case)
+                for name, data in inputs.items():
+                    (root / name).write_bytes(data)
+                spec, = (name for name in inputs if name.endswith(".ads"))
+                self.check_application(root, 1, package=Path(spec).stem, timeout=240)
+
+    def test_periodic_rejections_precede_producer(self) -> None:
+        originals = periodic_fixtures.originals()
+        for old, new in ((b"(100)", b"(0)"), (b"15811200", b"15811199"),
+                         (b"delay until Next;", b"delay 0.1;"),
+                         (b"Pending := not Pending;", b"delay until Ada.Real_Time.Clock;"),
+                         (b"if Next <=", b"if Next >=")):
+            with self.subTest(new=new), TemporaryDirectory() as directory:
+                root = Path(directory)
+                changed = {key: data.replace(old, new) for key, data in originals.items()}
+                self.assertNotEqual(changed, originals)
+                for name, data in changed.items():
+                    (root / name).write_bytes(data)
+                before = set(HOST.artifacts.glob("program-*"))
+                for command in ("check", "compile"):
+                    result = invoke(command, root / "main.adb")
+                    self.assertEqual(result.returncode, 2, result.stdout)
+                    self.assertNotIn("Executable:", result.stdout)
+                    self.assertEqual(set(HOST.artifacts.glob("program-*")), before)
+                    for name, data in changed.items():
+                        self.assertEqual((root / name).read_bytes(), data)
 
     def test_entry_workers_and_barriers(self) -> None:
         # Exercise a closed queue, an initially open barrier, a reversed

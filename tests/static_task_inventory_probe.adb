@@ -69,6 +69,12 @@ procedure Static_Task_Inventory_Probe is
             Put (Item.Object_Name);
             Put (Item.Operation_Name);
             Ada.Text_IO.Put_Line (Item.Target'Image);
+            if Item.Timing.Period_MS /= 0 then
+               Ada.Text_IO.Put_Line
+                 ("PERIOD" & Item.Timing.Period_MS'Image & Item.Timing.Milliseconds'Image
+                  & Item.Timing.Margin_Minus'Image & Item.Timing.Seconds'Image
+                  & Item.Timing.Period_Minus'Image & Item.Timing.Addition'Image);
+            end if;
          end;
       end loop;
    end Show_Inventory;
