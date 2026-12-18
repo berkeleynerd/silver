@@ -79,22 +79,24 @@ phase of the projection. The only other ready successor submits a call. -/
 def successors : Phase → List Phase
   | .dormant => [.ready]
   | .ready => [.ready, .waiting]
-  | .waiting => [.holding]
-  | .holding => [.ready]
-  | .queued | .servicing => []
+  | .waiting => [.waiting, .holding]
+  | .holding => [.ready, .servicing]
+  | .servicing => [.ready]
+  | .queued => []
 
 def closedLoop : Bool :=
-  [Phase.ready, .waiting, .holding].all fun phase =>
+  [Phase.ready, .waiting, .holding, .servicing].all fun phase =>
     !(successors phase).isEmpty && (successors phase).all fun next =>
-      decide (next ∈ [Phase.ready, .waiting, .holding])
+      decide (next ∈ [Phase.ready, .waiting, .holding, .servicing])
 
 theorem worker_step {w : Worker n} {p : Program n} {world s now event t}
-    (step : Step w p world s (.worker now) event t) :
+    (step : Step w p world s (.worker w.owner now) event t) :
     t.core.phase w.owner ∈ successors (s.core.phase w.owner) := by
   cases step with
   | start phase | arm phase | wait phase | exhausted phase | submit phase
-  | acquire phase | release phase =>
+  | contend phase | acquire phase | release phase | retain phase | service phase =>
     simp [StaticTasks.State.update, phase, successors]
+  | peer other => exact (other rfl).elim
 
 variable (a : Reading r n)
 
@@ -103,11 +105,13 @@ call in the underlying action table is not a promise of a call on the
 fourth selection of the timed task. -/
 def Reading.WorkerValid : Tool.WorkerCheck → Prop
   | .activation =>
-    n = 1 ∧ ∀ world now, Step a.worker a.program world (initial a.program) (.worker now)
+    0 < n ∧ n ≤ 2 ∧
+    ∀ world now, Step a.worker a.program world (initial a.program) (.worker a.worker.owner now)
       (.clock now) ⟨a.program.initial.update a.worker.owner .ready a.program.initial.store, .current now⟩
   | .call =>
     (∀ caller id, Tool.Reaches a.base caller id ↔
-       caller = .worker a.worker.owner ∧ id = 1) ∧
+       (caller = .worker a.worker.owner ∧ id = 1) ∨
+       (∃ i, i ≠ a.worker.owner ∧ caller = .worker i ∧ id = 2)) ∧
     ∀ world s pick deadline observed t,
       Step a.worker a.program world s pick (.submit deadline observed) t →
       deadline.ticks ≤ observed.ticks ∧ t.core.phase a.worker.owner = .waiting ∧
@@ -122,12 +126,14 @@ def Reading.WorkerValid : Tool.WorkerCheck → Prop
       s.core.Free ∧ s.core.phase a.worker.owner = .waiting ∧ t.core.phase a.worker.owner = .holding
   | .ceiling =>
     (97 : Nat) ≤ 97 ∧ (48 : Nat) ≤ 97 ∧
-    ∀ world s pick t, Step a.worker a.program world s pick .acquire t →
+    (∀ world s pick t, Step a.worker a.program world s pick .acquire t →
       OriginalPrefix.workerPriority s.core a.worker.owner ≤ 97 ∧
-      OriginalPrefix.workerPriority t.core a.worker.owner = 97
+      OriginalPrefix.workerPriority t.core a.worker.owner = 97) ∧
+    ∀ s : StaticTasks.State n, s.phase a.worker.owner = .servicing →
+      OriginalPrefix.workerPriority s a.worker.owner = 97
   | .nontermination =>
     closedLoop = true ∧
-    (∀ world s now e t, Step a.worker a.program world s (.worker now) e t →
+    (∀ world s now e t, Step a.worker a.program world s (.worker a.worker.owner now) e t →
       t.core.phase a.worker.owner ∈ successors (s.core.phase a.worker.owner)) ∧
     (∀ world s choices events t, Prefix a.worker a.program world s choices events t →
       s.core.phase a.worker.owner ≠ .dormant → t.core.phase a.worker.owner ≠ .dormant) ∧
@@ -136,7 +142,7 @@ def Reading.WorkerValid : Tool.WorkerCheck → Prop
 
 theorem Reading.worker_valid (kind : Tool.WorkerCheck) : a.WorkerValid kind := by
   cases kind with
-  | activation => exact ⟨a.singleton, fun _ _ => .start rfl⟩
+  | activation => exact ⟨a.base.safe.checked.nonempty, a.base.bounded, fun _ _ => .start rfl⟩
   | call =>
     refine ⟨fun _ _ => a.edges, ?_⟩
     intro world s pick deadline observed t step
@@ -149,7 +155,7 @@ theorem Reading.worker_valid (kind : Tool.WorkerCheck) : a.WorkerValid kind := b
     cases step with
     | acquire pending free => exact ⟨free, pending, by simp [StaticTasks.State.update]⟩
   | ceiling =>
-    refine ⟨Nat.le_refl _, Locking.linux_priority, ?_⟩
+    refine ⟨Nat.le_refl _, Locking.linux_priority, ?_, (Tool.worker_safe a.base a.worker.owner .ceiling).2.2.2⟩
     intro world s pick t step
     cases step with
     | acquire pending => simp [OriginalPrefix.workerPriority, pending, StaticTasks.State.update]
@@ -158,17 +164,31 @@ theorem Reading.worker_valid (kind : Tool.WorkerCheck) : a.WorkerValid kind := b
       fun _ _ _ _ _ trace => (trace.erase.persistent a.worker.owner).1,
       fun _ permitted _ => exists_step a.base.safe.checked a.ordinary permitted⟩
 
+/-- Every untimed step remains possible on its own selection, including
+when the producer is asleep, contending, servicing, or exhausted. -/
+def Reading.PeerValid (i : Fin n) : Prop :=
+  a.base.target i = 2 ∧ a.program.Entry i ∧
+    ∀ world (s : State n) now visit t,
+      StaticTasks.Step a.program world s.core (.worker i) visit t →
+      Step a.worker a.program world s (.worker i now) (.peer i visit) ⟨t, s.reg⟩
+
 def Reading.Valid (duty : Tool.Duty n) : Prop :=
+  duty.Valid a.base ∧
   match duty with
-  | .worker i site kind => i = a.worker.owner ∧ site = a.base.site i ∧ a.WorkerValid kind
-  | _ => duty.Valid a.base
+  | .worker i _ kind =>
+    (i = a.worker.owner → a.WorkerValid kind) ∧
+    (i ≠ a.worker.owner → a.PeerValid i)
+  | _ => True
 
 theorem Reading.semantic {duty : Tool.Duty n} (required : Tool.Required a.base duty) :
     a.Valid duty := by
-  have underlying := Tool.semantic required
+  refine ⟨Tool.semantic required, ?_⟩
   cases required with
-  | worker i kind => exact ⟨a.worker.sole i, rfl, a.worker_valid kind⟩
-  | _ => exact underlying
+  | worker i kind =>
+    refine ⟨fun _ => a.worker_valid kind, ?_⟩
+    intro other
+    exact ⟨(a.peer other).1, (a.peer other).2, fun _ _ _ _ _ => Step.peer other⟩
+  | _ => exact True.intro
 
 /-- The delay expression reads the task's assigned Next. Its implicit
 clock input and the volatile Clock read have no application write effect.
@@ -177,7 +197,8 @@ or after a timeout at the requested instant. -/
 structure Reading.TimeFlow (a : Reading r n) : Prop where
   inputs : Global.clockTime ∈ a.inputs ∧ Global.clockTime ∉ a.writes
   outside : ∀ world s pick e t, Step a.worker a.program world s pick e t →
-    e.clockInput = true → s.core.Free ∧ t.core.Free ∧ t.core.store = s.core.store ∧
+    e.clockInput = true → ¬(s.core.phase a.worker.owner).Owns ∧
+      ¬(t.core.phase a.worker.owner).Owns ∧ t.core.store = s.core.store ∧
       e.visit a.worker = none
   initialized : ∀ world s pick e t, Step a.worker a.program world s pick e t →
     (∃ d, e = .wait d ∨ ∃ now, e = .submit d now) →
@@ -201,8 +222,11 @@ theorem Reading.flow : a.TimeFlow := by
 /-- Flow and timed loop closure complement the retained range checks. The
 original-procedure checks, including initialization, are a separate prefix. -/
 def Reading.clockWork (sites : List RangeSite) : List Semantics.Obligation :=
-  [⟨.initialization, decide (n = 1 ∧ PositiveMS a.period.ms)⟩,
-   ⟨.dataFlow, decide (a.base.barrier = none ∧ a.period.span.ticks ≤ margin ∧
+  [⟨.initialization, decide (PositiveMS a.period.ms ∧
+       ((n = 1 ∧ r.completed.info.protectedRoutineCount = 1 ∧ a.base.barrier = none) ∨
+        (n = 2 ∧ r.completed.info.protectedRoutineCount = 2 ∧ a.base.barrier.isSome)))⟩,
+   ⟨.dataFlow, decide (a.base.target a.owner = 1 ∧
+     (∀ i, i ≠ a.owner → a.base.target i = 2) ∧ a.period.span.ticks ≤ margin ∧
      Global.clockTime ∈ a.inputs ∧ Global.clockTime ∉ a.writes)⟩,
    ⟨.runTimeSafety, closedLoop⟩] ++
     sites.map fun site => ⟨.runTimeSafety, site.condition a.period⟩
@@ -218,8 +242,13 @@ theorem Reading.discharge {prior : List Semantics.Obligation}
   rcases List.mem_append.mp clock with flow | ranges
   · simp only [List.mem_cons, List.not_mem_nil, or_false] at flow
     rcases flow with rfl | rfl | rfl
-    · exact decide_eq_true ⟨a.singleton, a.period.valid⟩
-    · exact decide_eq_true ⟨a.ordinary, a.period.bounds.2, a.flow.inputs⟩
+    · apply decide_eq_true
+      refine ⟨a.period.valid, ?_⟩
+      rcases a.topology with one | ⟨two, count, b, present⟩
+      · exact .inl one
+      · exact .inr ⟨two, count, by simp [present]⟩
+    · exact decide_eq_true ⟨a.producer, fun _ other => (a.peer other).1,
+        a.period.bounds.2, a.flow.inputs⟩
     · rfl
   · obtain ⟨site, _, rfl⟩ := List.mem_map.mp ranges
     exact (arithmetic a.period site).1
