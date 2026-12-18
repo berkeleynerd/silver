@@ -11839,6 +11839,7 @@ is
       Cell : Packages.State_Id;
    begin
       if Info.Completed /= 4 or else Formal.Body_Type_Name.After not in Text'Range
+        or else Entry_At (Text, Compute.Body_First)
         or else Compute.Body_Result_Name.After not in Text'Range
         or else Take_Token (Text, Take_Token (Text, Compute.Body_Result_Name.After, Is_Keyword),
                             Left_Parenthesis) /= 0
