@@ -30,7 +30,7 @@ def Item.hasRule (rule : Rule) : Item → Bool
 
 /-- Application_Check_Site on decoded worker rows. The declaration
 and range checks include both reported and checked locations. -/
-def site (owns : Bool) (ws : List Reader.Worker) (timing : Option Reader.Timing) : Item → Bool
+def site (owns : Bool) (ws : List Reader.Worker) (timing : Option Binding) : Item → Bool
   | .declaration r => owns && r.valid ws
   | .range r => timing.any (fun t => r.valid t)
 
@@ -41,12 +41,12 @@ def declarationMatch (j : Nat) (x : Item) : Bool :=
 
 /-- Worker_Proof receives the two rule comparisons separately. Its time
 branch tests the owner and both exclusions before looking up Time_Slot. -/
-def workerProof (timing : Option Reader.Timing) (j : Nat) : Item → Bool :=
+def workerProof (base : Nat) (timing : Option Binding) (j : Nat) : Item → Bool :=
   match timing with
   | some t =>
-    if j > 2 then fun x =>
-      decide (x.owner = 1) && !x.hasRule .ceiling && !x.hasRule .nontermination &&
-        decide (slot t x.position = j)
+    if j > base then fun x =>
+      decide (x.owner = t.owner.number) && !x.hasRule .ceiling && !x.hasRule .nontermination &&
+        decide (slot t.timing x.position = j - base)
     else declarationMatch j
   | none => declarationMatch j
 
@@ -65,11 +65,10 @@ theorem exact_once (p : Item → Bool) (xs : List Item) (found : Bool) :
 
 def runFor (owns : Bool) (ws : List Reader.Worker) (xs : List Item) : Bool :=
   let timing := active owns ws
-  let count := if timing.isSome then 7 else witness.count owns ws
+  let base := witness.count owns ws
+  let count := base + (if timing.isSome then 5 else 0)
   xs.all (site owns ws timing) &&
-    (Graph.slots count).all fun j => scan (workerProof timing j) xs false
-
-def run (w : Reader.Worker) (xs : List Item) := runFor true [w] xs
+    (Graph.slots count).all fun j => scan (workerProof base timing j) xs false
 
 def Item.declaration? : Item → Option Row
   | .declaration r => some r
@@ -93,7 +92,7 @@ theorem reconstruct (xs : List Item) :
     | declaration r => exact ih.cons (.declaration r)
     | range r => exact (ih.cons (.range r)).trans List.perm_middle.symm
 
-private theorem sites (owns : Bool) (ws : List Reader.Worker) (timing : Option Reader.Timing)
+private theorem sites (owns : Bool) (ws : List Reader.Worker) (timing : Option Binding)
     (xs : List Item) :
     xs.all (site owns ws timing) = true ↔
       ((owns || (declarations xs).isEmpty) && (declarations xs).all (Row.valid ws)) = true ∧
@@ -120,19 +119,19 @@ private theorem declaration_scan (j : Nat) (bound : j ≤ 4) (xs : List Item) :
     exact fun _ => decide_eq_true_iff
   rw [exact_once, Policy.exact_once, count, List.countP_eq_length_filter]
 
-private theorem declaration_scans (timing : Option Reader.Timing) (xs : List Item) (n : Nat)
-    (small : n ≤ 4) (ordinary : timing ≠ none → n ≤ 2) :
-    (Graph.slots n).all (fun j => scan (workerProof timing j) xs false) =
+private theorem declaration_scans (timing : Option Binding) (xs : List Item) (n : Nat)
+    (small : n ≤ 4) :
+    (Graph.slots n).all (fun j => scan (workerProof n timing j) xs false) =
       (Graph.slots n).all (fun j => Policy.exact (witness.matches j) (declarations xs) false) := by
   apply Bool.eq_iff_iff.mpr
   rw [List.all_eq_true, List.all_eq_true]
   refine forall_congr' fun j => forall_congr' fun member => ?_
   have bound := (Graph.slot.mp member).2
-  have rule : workerProof timing j = declarationMatch j := by
+  have rule : workerProof n timing j = declarationMatch j := by
     cases timing with
     | none => rfl
     | some t =>
-      have skip : ¬ j > 2 := Nat.not_lt.mpr (Nat.le_trans bound (ordinary (by simp)))
+      have skip : ¬ j > n := Nat.not_lt.mpr bound
       simp [workerProof, skip]
   rw [rule]
   exact declaration_scan j (Nat.le_trans bound small) xs
@@ -145,23 +144,24 @@ theorem untimed_iff {owns : Bool} {ws : List Reader.Worker}
       checks owns ws (declarations xs) = true ∧ ranges xs = [] := by
   have small : witness.count owns ws ≤ 4 := by
     cases owns <;> simp [Witness.count, witness] <;> omega
-  have empty : (ranges xs).all (fun r => (none : Option Reader.Timing).any
+  have empty : (ranges xs).all (fun r => (none : Option Binding).any
       (fun t => r.valid t)) = true ↔ ranges xs = [] := by
     cases ranges xs <;> simp
   unfold runFor
   rw [ordinary]
   change (xs.all (site owns ws none) &&
-    (Graph.slots (witness.count owns ws)).all (fun j => scan (workerProof none j) xs false)) = true ↔ _
-  rw [Bool.and_eq_true, sites, empty, declaration_scans none xs _ small (by simp)]
+    (Graph.slots (witness.count owns ws)).all (fun j => scan (workerProof (witness.count owns ws) none j) xs false)) = true ↔ _
+  rw [Bool.and_eq_true, sites, empty, declaration_scans none xs _ small]
   simp only [checks, Bool.and_eq_true]
   exact and_right_comm
 
-private theorem time_scan {t : Reader.Timing} {xs : List Item} {j : Nat}
-    (after : 2 < j) (valid : ∀ r ∈ ranges xs, r.valid t = true) :
-    scan (workerProof (some t) j) xs false = true ↔
-      ((ranges xs).map (fun r => slot t r.position)).count j = 1 := by
-  have count : xs.countP (workerProof (some t) j) =
-      ((ranges xs).map (fun r => slot t r.position)).count j := by
+private theorem time_scan {t : Binding} (base : Nat) {xs : List Item} {j : Nat}
+    (positive : 0 < j) (valid : ∀ r ∈ ranges xs, r.valid t = true) :
+    scan (workerProof base (some t) (base + j)) xs false = true ↔
+      ((ranges xs).map (fun r => slot t.timing r.position)).count j = 1 := by
+  have after : base + j > base := by omega
+  have count : xs.countP (workerProof base (some t) (base + j)) =
+      ((ranges xs).map (fun r => slot t.timing r.position)).count j := by
     rw [List.count_eq_countP, List.countP_map, ranges, List.countP_filterMap]
     apply List.countP_congr
     intro x member
@@ -172,7 +172,6 @@ private theorem time_scan {t : Reader.Timing} {xs : List Item} {j : Nat}
       have checked := valid r (List.mem_filterMap.mpr ⟨.range r, member, rfl⟩)
       simp only [RangeRow.valid, Bool.and_eq_true, decide_eq_true_eq, and_assoc] at checked
       simp [workerProof, after, Item.owner, checked.1, Item.hasRule, Item.position, Item.range?]
-      exact decide_eq_true_iff
   simp only [exact_once, count, Bool.false_eq_true, ↓reduceIte, Nat.add_zero]
 
 private theorem supported (t : Reader.Timing) (p : Nat) :
@@ -181,16 +180,16 @@ private theorem supported (t : Reader.Timing) (p : Nat) :
   repeat' first | split | decide
 
 /-- Main_Checks excludes zero, so there is no extra bucket outside
-3 through 7. Each in-range multiplicity is tested on the original list. -/
-private theorem time_scans {t : Reader.Timing} {xs : List Item}
+1 through 5. Each in-range multiplicity is tested on the original list. -/
+private theorem time_scans {t : Binding} (base : Nat) {xs : List Item}
     (valid : ∀ r ∈ ranges xs, r.valid t = true) :
-    slots.all (fun j => scan (workerProof (some t) j) xs false) = true ↔
-      ((ranges xs).map (fun r => slot t r.position)).Perm slots := by
-  let actual := (ranges xs).map (fun r => slot t r.position)
+    slots.all (fun j => scan (workerProof base (some t) (base + j)) xs false) = true ↔
+      ((ranges xs).map (fun r => slot t.timing r.position)).Perm slots := by
+  let actual := (ranges xs).map (fun r => slot t.timing r.position)
   have each (j : Nat) (member : j ∈ slots) :
-      scan (workerProof (some t) j) xs false = true ↔ actual.count j = slots.count j := by
-    have after : 2 < j := by simp [slots] at member; omega
-    rw [time_scan after valid, List.nodup_iff_count_of_mem.mp slots_distinct _ member]
+      scan (workerProof base (some t) (base + j)) xs false = true ↔ actual.count j = slots.count j := by
+    have after : 0 < j := by simp [slots] at member; omega
+    rw [time_scan base after valid, List.nodup_iff_count_of_mem.mp slots_distinct _ member]
   rw [List.all_eq_true, List.perm_iff_count]
   constructor
   · intro checked j
@@ -200,39 +199,42 @@ private theorem time_scans {t : Reader.Timing} {xs : List Item}
         intro present
         obtain ⟨r, h, rfl⟩ := List.mem_map.mp present
         have nz := of_decide_eq_true (Bool.and_eq_true_iff.mp (valid r h)).2
-        exact member ((List.mem_cons.mp (supported t r.position)).resolve_left nz)
+        exact member ((List.mem_cons.mp (supported t.timing r.position)).resolve_left nz)
       exact (List.count_eq_zero_of_not_mem missing).trans (List.count_eq_zero_of_not_mem member).symm
   · exact fun counts j member => (each j member).mpr (counts j)
 
 /-- No ordering or success premise is imposed on the input. Even a
 declaration whose numeric offset coincides with a time site contributes
 only to its own declaration pass. -/
-theorem run_iff {w : Reader.Worker} (positive : w.timing.periodMS ≠ 0) (xs : List Item) :
-    run w xs = true ↔
-      checks true [w] (declarations xs) = true ∧
-      (∀ row ∈ ranges xs, row.valid w.timing = true) ∧
-      ((ranges xs).map (fun row => slot w.timing row.position)).Perm slots := by
-  have periodic : active true [w] = some w.timing := by simp [active, positive]
-  have seven : Graph.slots 7 = Graph.slots 2 ++ slots := rfl
-  unfold run runFor
-  rw [periodic]
-  change (xs.all (site true [w] (some w.timing)) &&
-    (Graph.slots 7).all (fun j => scan (workerProof (some w.timing) j) xs false)) = true ↔ _
-  rw [seven, List.all_append, declaration_scans (some w.timing) xs 2 (by decide) (by intro; decide),
-    Bool.and_eq_true, sites]
-  simp only [checks, Bool.and_eq_true, List.all_eq_true, Option.any_some]
+theorem run_iff {ws : List Reader.Worker} {b : Binding} (role : Producer ws b) (xs : List Item) :
+    runFor true ws xs = true ↔
+      checks true ws (declarations xs) = true ∧
+      (∀ row ∈ ranges xs, row.valid b = true) ∧
+      ((ranges xs).map (fun row => slot b.timing row.position)).Perm slots := by
+  let base := witness.count true ws
+  have arity : base = 2 ∨ base = 4 := by
+    rcases role.count with h | h <;> simp [base, Witness.count, witness, h]
+  have split : Graph.slots (base + 5) =
+      Graph.slots base ++ slots.map (base + ·) := by
+    rcases arity with h | h <;> rw [h] <;> rfl
+  unfold runFor
+  rw [role.selected]
+  change (xs.all (site true ws (some b)) &&
+    (Graph.slots (base + 5)).all (fun j => scan (workerProof base (some b) j) xs false)) = true ↔ _
+  rw [split, List.all_append, declaration_scans (some b) xs base (by omega),
+    List.all_map, Bool.and_eq_true, sites]
+  simp only [checks, Bool.and_eq_true, List.all_eq_true, Option.any_some, Function.comp_apply]
   constructor
   · rintro ⟨⟨decl, valid⟩, pair, timed⟩
-    exact ⟨⟨decl, pair⟩, valid, (time_scans valid).mp (List.all_eq_true.mpr timed)⟩
+    exact ⟨⟨decl, pair⟩, valid, (time_scans base valid).mp (List.all_eq_true.mpr timed)⟩
   · rintro ⟨⟨decl, pair⟩, valid, timed⟩
-    exact ⟨⟨decl, valid⟩, pair, List.all_eq_true.mp ((time_scans valid).mpr timed)⟩
+    exact ⟨⟨decl, valid⟩, pair, List.all_eq_true.mp ((time_scans base valid).mpr timed)⟩
 
-/-- Exactly the declaration and range columns of the decoded driver. -/
-theorem decoded_iff {w : Reader.Worker} (positive : w.timing.periodMS ≠ 0) (xs : List Item) :
-    run w xs = true ↔
-      checks true [w] (declarations xs) = true ∧
-      (ranges xs).all (RangeRow.valid w.timing) = true ∧
-      table slots ((ranges xs).map (fun row => slot w.timing row.position)) = true := by
-  rw [run_iff positive, List.all_eq_true, table_exact slots_distinct]
+theorem decoded_iff {ws : List Reader.Worker} {b : Binding} (role : Producer ws b) (xs : List Item) :
+    runFor true ws xs = true ↔
+      checks true ws (declarations xs) = true ∧
+      (ranges xs).all (RangeRow.valid b) = true ∧
+      table slots ((ranges xs).map (fun row => slot b.timing row.position)) = true := by
+  rw [run_iff role, List.all_eq_true, table_exact slots_distinct]
 
 end Silver.Packages.ProtectedObjects.StaticTasks.Policy.Timed.Witnesses
