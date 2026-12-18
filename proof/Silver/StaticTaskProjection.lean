@@ -8,6 +8,7 @@ public import Silver.StaticTaskGraphSource
 public import Silver.PeriodicAliGroups
 public import Silver.PeriodicReferences
 public import Silver.PeriodicWitness
+public import Silver.PeriodicSource
 
 @[expose] public section
 noncomputable section
@@ -55,24 +56,24 @@ open Timed.Mixed in
 /-- Relate the ordinary and external columns to the same two input lists.
 This says nothing about whether either scan succeeds. The claim keys are
 retained even if the external column is reordered. -/
-structure Projection.Split (p : Projection) : Prop where
-  origin : ∀ k, entry k (p.mixed k) ∈ p.entries
-  external : (combined (p.mixed .effects) (p.mixed .aorte)).Perm p.timed.references
+structure Projection.Split (p : Projection) (owner : Timed.Ordinal) : Prop where
+  origin : ∀ k, entry owner k (p.mixed k) ∈ p.entries
+  external : (combined owner (p.mixed .effects) (p.mixed .aorte)).Perm p.timed.references
 
-def Projection.scanned (p : Projection) (w : Reader.Worker) : Prop :=
-  Timed.Mixed.run w .effects (p.mixed .effects) = true ∧
-    Timed.Mixed.run w .aorte (p.mixed .aorte) = true
+def Projection.scanned (p : Projection) (ws : Gate.Workers) (b : Timed.Binding) : Prop :=
+  Timed.Mixed.run ws b .effects (p.mixed .effects) = true ∧
+    Timed.Mixed.run ws b .aorte (p.mixed .aorte) = true
 
 open Timed.Mixed in
 /-- The reference part of the projected flag checks can be replaced in
 either direction by scans of the original lists. No successful flag,
 claim census or permitted order is assumed here. -/
-theorem Projection.scanned_iff {p : Projection} {w : Reader.Worker}
-    (split : p.Split) (positive : w.timing.periodMS ≠ 0) (sole : w.target = 1) :
-    p.scanned w ↔
-      (∀ k, (actions (p.mixed k)).Perm (assumptions [w] (worker k))) ∧
-      p.timed.references.Perm Timed.requiredEdges := by
-  rw [scanned, both_iff positive sole]
+theorem Projection.scanned_iff {p : Projection} {ws : Gate.Workers} {b : Timed.Binding}
+    (split : p.Split b.owner) (role : Timed.Producer ws b) :
+    p.scanned ws b ↔
+      (∀ k, (actions (p.mixed k)).Perm (assumptions ws (worker b.owner k))) ∧
+      p.timed.references.Perm (Timed.requiredEdges b.owner) := by
+  rw [scanned, both_iff role]
   constructor
   · rintro ⟨eff, rte, refs⟩
     refine ⟨?_, split.external.symm.trans refs⟩
@@ -123,8 +124,7 @@ structure Printed (p : Projection) (input : Gate.ReportInput) (owns : Bool) : Pr
   bounded : p.tooLong = false
   advisories : ∀ d ∈ p.flow, inScope owns input.unit.analysis.packageInfo.protectedRoutineCount d = true
   timing : Timed.Printed p.timed (Timed.active owns input.workers)
-  split : owns = true → ∀ w : Reader.Worker, input.workers = [w] →
-    w.timing.periodMS ≠ 0 → p.Split
+  split : owns = true → ∀ b, Timed.active true input.workers = some b → p.Split b.owner
   valid : ∀ row ∈ p.rows, row.valid input.workers = true
   main : owns = false → p.rows = []
   pairs : owns = true → ∀ i : Fin input.workers.length, ∀ rule,
@@ -197,6 +197,49 @@ theorem ali_barrier (host : Host) (a : Inventory ctx sources) :
   simp only [Graph.Entries.declared, decide_eq_true_eq]
   exact a.barrier_iff.symm
 
+/-- The physical entry and the ordered clock worker are recovered from
+the reader. Producer faithfulness need not assume either alignment. -/
+theorem clock_roles (host : Host) (a : Inventory ctx sources) (active : a.periodMS ≠ 0) :
+    Graph.Periodic.enabled.run a.original.workers = true ∧
+    Graph.Periodic.producer.run a.original.workers = (a.owner active).val + 1 ∧
+    Graph.Periodic.aligned.run a.original.workers
+      (Graph.Entries.declared (a.reading.job host)) = true := by
+  refine Graph.Periodic.roles (a.owner active) ?_ active (a.owner_target active) (a.peer_target active)
+  rw [ali_barrier]
+  rcases (a.periodic active).2 with ⟨one, _, no⟩ | ⟨two, _, b, yes⟩
+  · exact .inl ⟨one, by simp [no]⟩
+  · exact .inr ⟨two, by simp [yes]⟩
+
+theorem clock_alignment (host : Host) (a : Inventory ctx sources) :
+    Graph.Periodic.Aligned (a.reading.job host) a.original.workers := by
+  intro enabled
+  by_cases active : a.periodMS ≠ 0
+  · exact (clock_roles host a active).2.2
+  have direct : Reader.selected sources = false := by
+    simpa using mt a.periodic_iff.mpr active
+  have off := Graph.Periodic.ordinary (ws := a.original.workers)
+    (fun w h => by rw [a.ordinary_timing direct w h])
+  exact (Bool.false_ne_true (off.symm.trans enabled)).elim
+
+/-- The five sites and the procedure target come from the same row in
+the original inventory. The observer cannot choose a different owner. -/
+theorem timed_binding {w : Reader.Worker} {after : Nat} (source : a.PeriodicSource w after) :
+    ∃ owner, Timed.Producer a.original.workers ⟨owner, w.timing⟩ ∧
+      owner.number = a.timingSlot.val + 1 := by
+  have positive : w.timing.periodMS ≠ 0 := by rw [source.duration]; exact Nat.ne_of_gt source.positive.1
+  have eq : a.timingSlot.val = Reader.timedIndex a.original.workers := rfl
+  rw [eq]
+  rcases source.rows with ⟨h, _⟩ | ⟨c, b, h | h, _, ordinary, _⟩
+  · refine ⟨.first, ?_, ?_⟩ <;> rw [h]
+    · constructor <;> simp [Timed.active, Timed.Ordinal.number, positive, source.target]
+    · simp [Timed.Ordinal.number, Reader.timedIndex]
+  · refine ⟨.first, ?_, ?_⟩ <;> rw [h]
+    · constructor <;> simp [Timed.active, Timed.Ordinal.number, positive, source.target]
+    · simp [Timed.Ordinal.number, Reader.timedIndex, positive]
+  · refine ⟨.second, ?_, ?_⟩ <;> rw [h]
+    · constructor <;> simp [Timed.active, Timed.Ordinal.number, positive, source.target, ordinary]
+    · simp [Timed.Ordinal.number, Reader.timedIndex, positive, ordinary]
+
 open Graph Graph.Entries in
 /-- With arbitrary tokenized bytes at the four actual paths, a successful
 assessment must identify the one caller that can reach the entry in the
@@ -257,8 +300,7 @@ gate identifies every required physical row in the two pairs of ALI files,
 including all six direct callees, in arbitrary order within that group. -/
 open Graph Graph.Periodic in
 theorem ali_periodic_caller {rows mainRows : List CurrentTools.Protected.Ali.Line}
-    {files : Files} {w : Reader.Worker}
-    (single : a.original.workers = [w]) (active : w.timing.periodMS ≠ 0)
+    {files : Files} (active : a.periodMS ≠ 0)
     (accepted : ReportsMatch o.responses (a.reading.job host) a.original.workers)
     (observed : openFiles (Gate.taskCall.inputs (a.reading.job host) a.original.workers) o.lookup =
       some files)
@@ -276,9 +318,35 @@ theorem ali_periodic_caller {rows mainRows : List CurrentTools.Protected.Ali.Lin
     (a.bound.routines ▸ a.bound.bounded)
   obtain ⟨⟨m, mainAudit⟩, paired, census⟩ :=
     Graph.accepted_periodic passed widths mainPhysical physical
-  have on : enabled.run a.original.workers = true := by
-    simp [single, Graph.Periodic.enabled, Nat.pos_of_ne_zero active]
+  have on := (clock_roles host a active).1
   exact ⟨m, paired, mainAudit, census, direct_calls census on⟩
+
+open Graph Graph.Periodic in
+/-- The physical mailbox contains the exact synchronization set for
+the original two workers, protected object and clock. Only the same
+distinct-name premise already used for the general ALI gate is needed. -/
+theorem ali_mailbox {rows mainRows : List CurrentTools.Protected.Ali.Line}
+    {files : Files} {b : Barrier} (active : a.periodMS ≠ 0) (present : a.barrier = some b)
+    (accepted : ReportsMatch o.responses (a.reading.job host) a.original.workers)
+    (observed : openFiles (Gate.taskCall.inputs (a.reading.job host) a.original.workers) o.lookup =
+      some files)
+    (mainPhysical : CurrentTools.Protected.Ali.Layout files.main mainRows)
+    (physical : CurrentTools.Protected.Ali.Layout files.packageFinal rows)
+    (distinct : Identified (a.reading.job host) a.original.workers false) :
+    let env := Graph.Periodic.context (a.reading.job host) a.original.workers false
+    files.packageFinal = files.packagePhaseOne ∧
+    (∀ k ∈ mailboxSlots, ∃ row ∈ rows, Shape env k row) ∧
+    ∃ row ∈ rows, Shape env .mailboxSync row ∧
+      (row.drop 3).Perm (mailboxObjects.map (Value.bytes env)) := by
+  obtain ⟨_, paired, _, census, _⟩ :=
+    ali_periodic_caller active accepted observed mainPhysical physical
+  have on := (clock_roles host a active).1
+  have entry : Graph.Entries.declared (a.reading.job host) = true := by
+    simp [ali_barrier, present]
+  have capacity := job_capacity host a
+  have widths := Graph.widths capacity a.bound_worker (a.bound.routines ▸ a.bound.bounded)
+  exact ⟨paired, mailbox_rows census on entry, mailbox_synchronization census on entry
+    capacity widths distinct a.bound_worker (WorkerSpans.not_object a)⟩
 
 /-- Name lengths, pre-file inventory validation and the layout of both
 report inputs follow from inspection. GNAT supplies no such success bits. -/
@@ -297,9 +365,9 @@ theorem report_match (admitted : inspect ctx sources bounded = some a)
   have widths := Graph.widths capacity a.bound_worker (a.bound.routines ▸ a.bound.bounded)
   dsimp only [Observation.responses]
   rw [decide_eq_true bound, Graph.calls_at_paths _ _ _ _ _ e.observed e.paths
-    e.mainLayout e.packageLayout capacity widths e.distinct]
+    e.mainLayout e.packageLayout capacity widths e.distinct (clock_alignment host a)]
   exact Graph.matched e.mainLayout e.packageLayout capacity
-    widths e.distinct e.checksum e.release
+    widths e.distinct (clock_alignment host a) e.checksum e.release
 
 /-- The active task rows select the physical pair of indices used by
 Direct_Target. In particular a second worker may also use action one. -/
@@ -346,59 +414,49 @@ theorem assessed_worker (ok : ReportsMatch o.responses unit ws) (i : Fin ws.leng
 /-- Necessary conditions of the actual package gate, independent of
 faithful producer issuance. The ordinary and timed columns come from
 one observation at one package path. -/
-theorem assessed_periodic (ok : ReportsMatch o.responses unit ws) {w : Reader.Worker}
-    (single : ws = [w]) (active : w.timing.periodMS ≠ 0)
-    (one : unit.analysis.packageInfo.protectedRoutineCount = 1) :
+theorem assessed_periodic (ok : ReportsMatch o.responses unit ws) {b : Timed.Binding}
+    (role : Timed.Producer ws b)
+    (domain : Counts unit.analysis.packageInfo.protectedRoutineCount ws.length) :
     let p := o.report (packageReportPath unit) (Gate.packageInput unit ws)
-    Timed.Census p.timed w.timing ∧
-      Accepted true ws 1 (warned p.flow) p.entries := by
+    Timed.Census p.timed b ∧
+      Accepted true ws unit.analysis.packageInfo.protectedRoutineCount (warned p.flow) p.entries := by
   have good := ok.1
   simp only [Observation.responses, Gate.Flags.usable, Projection.flags, Projection.column,
     Dispatch.diagnosticField, Dispatch.claimField, Dispatch.workerField, Bool.and_eq_true] at good
   have timing := good.2.1.1.2
   have refs := good.2.2
   rw [Gate.package_input] at timing refs ⊢
-  have enabled : Timed.active true ws = some w.timing := by simp [single, Timed.active, active]
   change Timed.Records.check _ (Timed.active true ws) = true at timing
-  rw [enabled] at timing
-  have domain : Counts unit.analysis.packageInfo.protectedRoutineCount ws.length := by
-    simp [Counts, single, one]
-  refine ⟨(Timed.check_iff _ _).mp timing, ?_⟩
-  have accepted := (Dispatch.visit_iff domain).mp refs
-  rw [one] at accepted
-  exact accepted
+  rw [role.selected] at timing
+  exact ⟨(Timed.check_iff _ _).mp timing, (Dispatch.visit_iff domain).mp refs⟩
 
-/-- The worker declaration and timed-range checks operate on projections
-of a single observed array. Recover all seven exact native scans without
-an assumption that its rows were grouped or individually successful. -/
-theorem assessed_witnesses (ok : ReportsMatch o.responses unit ws) {w : Reader.Worker}
-    (single : ws = [w]) (positive : w.timing.periodMS ≠ 0)
-    (one : unit.analysis.packageInfo.protectedRoutineCount = 1) :
+/-- Recover the seven or nine exact scans from a single decoded array,
+without assuming successful or grouped rows. -/
+theorem assessed_witnesses (ok : ReportsMatch o.responses unit ws) {b : Timed.Binding}
+    (role : Timed.Producer ws b)
+    (domain : Counts unit.analysis.packageInfo.protectedRoutineCount ws.length) :
     let p := o.report (packageReportPath unit) (Gate.packageInput unit ws)
-    Timed.Witnesses.run w p.proofRows = true := by
-  subst ws
-  obtain ⟨census, _⟩ := assessed_periodic ok rfl positive one
+    Timed.Witnesses.runFor true ws p.proofRows = true := by
+  obtain ⟨census, _⟩ := assessed_periodic ok role domain
   have good := ok.1
   simp only [Observation.responses, Gate.Flags.usable, Projection.flags, Projection.column,
     Dispatch.diagnosticField, Dispatch.claimField, Dispatch.workerField, Bool.and_eq_true] at good
   have seen := good.2.1.2
   rw [Gate.package_input] at seen census ⊢
-  exact (Timed.Witnesses.run_iff positive _).mpr ⟨seen, census.valid, census.witnesses⟩
+  exact (Timed.Witnesses.run_iff role _).mpr ⟨seen, census.valid, census.witnesses⟩
 
 /-- Use the actual flags, independent of successful producer issuance,
 to check both original arrays at the observed package path. -/
-theorem assessed_mixed (ok : ReportsMatch o.responses unit ws) {w : Reader.Worker}
-    (single : ws = [w]) (positive : w.timing.periodMS ≠ 0) (sole : w.target = 1)
-    (one : unit.analysis.packageInfo.protectedRoutineCount = 1) :
+theorem assessed_mixed (ok : ReportsMatch o.responses unit ws) {b : Timed.Binding}
+    (role : Timed.Producer ws b)
+    (domain : Counts unit.analysis.packageInfo.protectedRoutineCount ws.length) :
     let p := o.report (packageReportPath unit) (Gate.packageInput unit ws)
-    p.Split → p.scanned w := by
+    p.Split b.owner → p.scanned ws b := by
   intro p split
-  obtain ⟨census, claims⟩ := assessed_periodic ok single positive one
-  apply (Projection.scanned_iff split positive sole).mpr
+  obtain ⟨census, claims⟩ := assessed_periodic ok role domain
+  apply (Projection.scanned_iff split role).mpr
   refine ⟨?_, census.references⟩
   intro k
-  have checked := claims.edges _ (split.origin k)
-  rw [single] at checked
-  exact checked
+  exact claims.edges _ (split.origin k)
 
 end Silver.Packages.ProtectedObjects.StaticTasks.Tool.Driver
