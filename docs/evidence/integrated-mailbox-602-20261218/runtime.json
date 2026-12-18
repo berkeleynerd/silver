@@ -1,0 +1,285 @@
+{
+  "scope": "Linux x86-64 direct GNATprove and GPRbuild probes for issue 602, 2026-12-18",
+  "records_sha256": "f5f6e52f0c1bbd61d5e7cf8b40a84bb7e7d5193afa5e9784a09c9a6405a44b72",
+  "runtime_sha256": {
+    "libgnarl.a": "0b277da8075d68deaa17bd4c52928b83c9d12653b171993db06801a751e26f37",
+    "libgnat.a": "0ad4faf3482b659765f96e1cc6fc3dcb13c7206b6f366d565a5d3d04a78a756d",
+    "libc.so.6": "75c7cfd5d3cbc68681e4729d938adf61c2f671f52af21fc391cd722bb18d9dee",
+    "s-oscons.ads": "7b306c352094393fefd8337fc28100874077561b600a86a159d1fc5a123fac15",
+    "ada__model.mlw": "bb27b8013711690d9ee00e32aa6b37a66294a10b2b55ecdf0626b3a049577657"
+  },
+  "tools": {
+    "alr": {
+      "sha256": "2e2b8de009b793ad2aed10096e162649bbcc5b0711e3c21785ebe8a1261c5d64",
+      "version": "alr 2.1.1"
+    },
+    "alt-ergo": {
+      "sha256": "b21825912f28802662caee0005e4ea761a5087ce8c21f4dae510ae21bcc34189",
+      "version": "Alt-Ergo version 2.6.1"
+    },
+    "cvc5": {
+      "sha256": "eb2f46a6bc5fb8a3c81b3387fecb0e68ef5ed1a0c0c5908557254ceb8091b232",
+      "version": "This is cvc5 version 1.3.2 [git 86cecd8 on branch HEAD]"
+    },
+    "gcc": {
+      "sha256": "238f4adafcb1425c84da6519068fdfcf33e57e406fc793e2958a9238789900de",
+      "version": "gcc (GNAT-FSF-builds) 16.1.0"
+    },
+    "gnat2why": {
+      "sha256": "343682de485bb151e1817615acebab5b185504efdf2b082f1647cd41a14241f1",
+      "version": null
+    },
+    "gnatls": {
+      "sha256": "cdd3e2c74ca7d1f1e395d25523c3e233b206a880e4064e822f8015044d1715e2",
+      "version": "GNATLS 16.1.0"
+    },
+    "gnatprove": {
+      "sha256": "544e6da2eedc24ce87d9200d44f61e8e789726466e81e68bf8935489d7f5323e",
+      "version": "FSF 16.1.0"
+    },
+    "gnatwhy3": {
+      "sha256": "7c8c302f65a98e66159f6514045f4c2634aab5c556eea0a7d6fd1f39dc35a368",
+      "version": null
+    },
+    "gprbuild": {
+      "sha256": "aff9fde5ca766d5497da9dec185cb8b96878206a0d02512aa5685e1e56d0a4d3",
+      "version": "GPRBUILD 26.0.0 (2026-04-15) (x86_64-pc-linux-gnu)"
+    },
+    "python": {
+      "sha256": "81d98c05d0d5ac32bc02a56e9354e7826556f94fbb2df9d399083ef38dbd1068",
+      "version": "3.14.8 (main, Oct  2 2026, 02:30:18) [GCC 14.2.0]"
+    },
+    "why3server": {
+      "sha256": "143e182d167d3e290c974770d0b84b5f59cf70bf331de5208a36bd650b386a80",
+      "version": null
+    },
+    "z3": {
+      "sha256": "44c00197fc576e02775a493dad255a20bb41fa5b4c47378a5f9d090cbc1a25c5",
+      "version": "Z3 version 4.15.4 - 64 bit"
+    }
+  },
+  "orders": {
+    "producer": {
+      "build": {
+        "run": "20261218T123317-92ca3cbccf0c",
+        "cpu_affinity": [
+          0
+        ],
+        "native_tool_seconds": 0.656681174,
+        "managed_seconds": 27.276901891
+      },
+      "proof": {
+        "run": "20261218T123222-c2880dc08e15",
+        "cpu_affinity": [
+          0
+        ],
+        "native_tool_seconds": 8.281476981,
+        "managed_seconds": 45.460786069
+      },
+      "reports": {
+        "main~1.spark": {
+          "raw_bytes": 1019,
+          "projected_bytes": 1019,
+          "depth": 5,
+          "flow": 0,
+          "proof": 0
+        },
+        "protected_example~1.spark": {
+          "raw_bytes": 19342,
+          "projected_bytes": 16587,
+          "depth": 7,
+          "flow": 0,
+          "proof": 10
+        },
+        "silver_arguments.spark": {
+          "raw_bytes": 25452,
+          "projected_bytes": 19212,
+          "depth": 7,
+          "flow": 7,
+          "proof": 11
+        },
+        "silver_io.spark": {
+          "raw_bytes": 56624,
+          "projected_bytes": 33567,
+          "depth": 7,
+          "flow": 12,
+          "proof": 36
+        },
+        "silver_output_libc.spark": {
+          "raw_bytes": 1715,
+          "projected_bytes": 1715,
+          "depth": 5,
+          "flow": 0,
+          "proof": 0
+        },
+        "silver_runtime.spark": {
+          "raw_bytes": 1692,
+          "projected_bytes": 1692,
+          "depth": 5,
+          "flow": 0,
+          "proof": 0
+        }
+      },
+      "observations": 20,
+      "products_sha256": {
+        "out/bin/native/main": "1f464f950b782195d73e3d2c0e0292f28f0fef1f4b099abf5f765590484f6b80",
+        "out/obj/native/b__main~1.ads": "1393c91c375d02f4a87c68e1374f0c1680d0227eb4fb607130462490483470d8",
+        "out/obj/native/b__main~1.adb": "40651a27f11b94e3a454b290c5504fc6015dd1a1c51bc76a1afd7f229487650f",
+        "out/obj/native/protected_example~1.o": "d0e84465fcc5ee49015ed12ec9ca36b76fcd18112ed5a31a11cdebde5581edf9",
+        "out/obj/native/protected_example~1.ali": "305b19982890441c232405dc7cce61fe13f0afbd986a7d8dea21394c280b7ed1",
+        "out/obj/native/main~1.ali": "818496432cf92b3bd0528c7756617c687430d83dff96db7cbf3a6c928f2784cd",
+        "out/obj/explore/application/gnatprove/data_representation/protected_example.ads.json": "08623e8d4abfedf695f819578e9d2cdabdb596283b7bfb255ea38a2c0faa1549"
+      },
+      "elf_symbol_bytes": {
+        "ada_main__sec_default_sized_stacks": 30960,
+        "protected_example__gate": 216,
+        "protected_example__gateTA": 16,
+        "protected_example__gateMN": 24,
+        "protected_example__producer": 3504,
+        "protected_example__consumer": 3504,
+        "ada__real_time__tick": 8
+      }
+    },
+    "consumer": {
+      "build": {
+        "run": "20261218T123158-e03faed781bc",
+        "cpu_affinity": [
+          1
+        ],
+        "native_tool_seconds": 0.553096286,
+        "managed_seconds": 13.217939584
+      },
+      "proof": {
+        "run": "20261218T123052-4776bf3a580c",
+        "cpu_affinity": [
+          1
+        ],
+        "native_tool_seconds": 8.283474331,
+        "managed_seconds": 54.584202765
+      },
+      "reports": {
+        "main~1.spark": {
+          "raw_bytes": 1019,
+          "projected_bytes": 1019,
+          "depth": 5,
+          "flow": 0,
+          "proof": 0
+        },
+        "protected_example~1.spark": {
+          "raw_bytes": 19342,
+          "projected_bytes": 16587,
+          "depth": 7,
+          "flow": 0,
+          "proof": 10
+        },
+        "silver_arguments.spark": {
+          "raw_bytes": 25452,
+          "projected_bytes": 19212,
+          "depth": 7,
+          "flow": 7,
+          "proof": 11
+        },
+        "silver_io.spark": {
+          "raw_bytes": 56624,
+          "projected_bytes": 33567,
+          "depth": 7,
+          "flow": 12,
+          "proof": 36
+        },
+        "silver_output_libc.spark": {
+          "raw_bytes": 1715,
+          "projected_bytes": 1715,
+          "depth": 5,
+          "flow": 0,
+          "proof": 0
+        },
+        "silver_runtime.spark": {
+          "raw_bytes": 1692,
+          "projected_bytes": 1692,
+          "depth": 5,
+          "flow": 0,
+          "proof": 0
+        }
+      },
+      "observations": 20,
+      "products_sha256": {
+        "out/bin/native/main": "0ccb920a16f7d059e5507c78d436fd35500e13c2d5ffc4b1601262b6f7f15452",
+        "out/obj/native/b__main~1.ads": "bf189982f9eb01f54ea725742e0ad6ab25eee01f7c5ebd58c27f1b6173160ed4",
+        "out/obj/native/b__main~1.adb": "21ce09127e08c5edf27d7112fc86bf4b48f85c578f232abc941b5dcda7499ab1",
+        "out/obj/native/protected_example~1.o": "dbea25a357f2e03d1034de2dbcf673bb34507d742bec6a8a6373836be75501f6",
+        "out/obj/native/protected_example~1.ali": "15b247a31d1521e52b183aedf66c0c1f21ce5dd82d100d87cf1bece93d2da7cd",
+        "out/obj/native/main~1.ali": "26feda2f7bf0905841b451e35903dc72135f08b3f6cf645cd4a92480d659de13",
+        "out/obj/explore/application/gnatprove/data_representation/protected_example.ads.json": "3b5ecdf0e0c7f4c9ac446870590dcea4a8168cbc3ad281c3e53a4d55530b765e"
+      },
+      "elf_symbol_bytes": {
+        "ada_main__sec_default_sized_stacks": 30960,
+        "protected_example__gate": 216,
+        "protected_example__gateTA": 16,
+        "protected_example__gateMN": 24,
+        "protected_example__producer": 3504,
+        "protected_example__consumer": 3504,
+        "ada__real_time__tick": 8
+      }
+    }
+  },
+  "reference_sha256": {
+    "references/gnat/16.1/gcc/ada/libgnarl/a-reatim.ads": "aba7a8e3b1c02e0e9fb04c31a1c756cac47782bba3f79d9ad01d70abc80b103b",
+    "references/gnat/16.1/gcc/ada/libgnarl/a-reatim.adb": "43b0398d864457199041a514ac895f7afe432b0f7bde80f9328d636cd61c8da1",
+    "references/gnat/16.1/gcc/ada/libgnarl/a-retide.adb": "1522d08448de409b84bd0cd8ffcd8ff25f5ca35c6a89447d6ef096a646dcf53e",
+    "references/gnat/16.1/gcc/ada/libgnarl/s-tarest.adb": "717dd75f0d2221d936416157046d850acc39f330c816d77222bdca525561e8a1",
+    "references/gnat/16.1/gcc/ada/libgnarl/s-tpopmo.adb": "d441fb28bfd8cf88ec21e92e3db3b3866764cf92c4125ed87b082a15b6eed2d1",
+    "references/gnat/16.1/gcc/ada/libgnarl/s-taprop__linux.adb": "169121ca162329decae9986c22ddcca7620df7374a44e7b1c371ff58d77e8d0b",
+    "references/gnat/16.1/gcc/ada/libgnarl/s-tpoben.adb": "fc23fc95b2e2b65472a1d1a8eaf034df4dd366dc9bc3880ea1afa2e32392b931",
+    "references/gnat/16.1/gcc/ada/libgnarl/s-tpoben.ads": "274d948e58aa2ed639b51221a3ed20901e0ed1416d3157d2d5e3d9ffe9b4b6e6",
+    "references/gnat/16.1/gcc/ada/libgnarl/s-tpobop.adb": "fa87ddadf56cc43b944193f863eaedb3da3312208dd297030538e92b47fe4258",
+    "references/gnat/16.1/gcc/ada/libgnarl/s-tpobop.ads": "f294e591bbe8022fefa02f1bfc44e32383f482e3a43808388bb68a664997a7b7",
+    "references/gnat/16.1/gcc/ada/libgnarl/s-taenca.adb": "e1c6e13ae6ae8f07501c6c87dbeb4af8dc5acafa36a1c43557fa7deefea7651a",
+    "references/gnat/16.1/gcc/ada/libgnarl/s-tasque.adb": "bf9585b3b2f08961a50390cd76cef7839288facd392a3b51d1dbd6e3a048bd87",
+    "references/gnat/16.1/gcc/ada/libgnarl/s-tasini.adb": "b4280afd37d9d778c77421f129554af1fb0ca44d429d568cf4760b5163355f85",
+    "references/gnat/16.1/gcc/ada/libgnarl/s-taskin.ads": "f183af89bd8e54052d4aed93b745a37ff2eac66ea18f144ce43d665aa619d77b",
+    "references/gnat/16.1/gcc/ada/libgnarl/s-taskin.adb": "91e0ccba4ba06f4849bdc8b50ea61a2fbcd867f4aac2d0c0547ba97618fb27d1",
+    "references/gnat/16.1/gcc/ada/libgnarl/s-osinte__linux.ads": "0442be5ac8442a4893220711adcac8fbf1f66e1f33e07126bd4947798b52699b",
+    "references/gnat/16.1/gcc/ada/libgnarl/s-tasuti.adb": "c54f7ee0f9b32d2263e71bb47fb9b03e98ebaa168b729ca8d172975a3e8760af",
+    "references/gnat/16.1/gcc/ada/libgnat/s-parame.ads": "69309e996793d5dfeab1a207beae3658b41d7979f099b1c248823adb7e898ac9",
+    "references/gnat/16.1/gcc/ada/libgnat/s-parame.adb": "31d5b2642116d3f0b29c2d670fbb47615806989ad956844225c42818482ffa9e",
+    "references/gnat/16.1/gcc/ada/libgnat/s-osprim.ads": "759ce9ade5cbfbe203046116ad1e462b0bcf1527703b633055815a50cbac3635",
+    "references/gnat/16.1/gcc/ada/libgnat/s-c_time.adb": "0ac4fbbeb3b9b9a3293ab4d1566d747981d7d6954cbb48034d150879ca65cb56",
+    "references/gnat/16.1/gcc/ada/libgnat/s-stalib.adb": "66414f4968774b9ee18a1d44b2712dd19aa26f1c13bd49d49137c7940c1bf14f",
+    "references/gnat/16.1/gcc/ada/libgnat/system-linux-x86.ads": "545339a0b49ad059358dcfcc69d47d04dfb3e5acb245cb39a1d590b13d693c95"
+  },
+  "package_imports": [
+    "_Unwind_Resume",
+    "__gnat_all_others_value",
+    "__gnat_begin_handler_v1",
+    "__gnat_end_handler_v1",
+    "__gnat_others_value",
+    "__gnat_personality_v0",
+    "__gnat_rcheck_CE_Overflow_Check",
+    "__gnat_rcheck_CE_Range_Check",
+    "__gnat_rcheck_PE_Finalize_Raised_Exception",
+    "__gnat_reraise_zcx",
+    "ada__real_time__Oadd",
+    "ada__real_time__Osubtract",
+    "ada__real_time__clock",
+    "ada__real_time__delays__delay_until",
+    "ada__real_time__milliseconds",
+    "ada__real_time__seconds",
+    "system__finalization_primitives__attach_object_to_node",
+    "system__finalization_primitives__finalize_object",
+    "system__finalization_primitives__master_nodeIP",
+    "system__soft_links__get_gnat_exception",
+    "system__tasking__ada_task_control_blockIP",
+    "system__tasking__protected_objects__entries__finalize__2",
+    "system__tasking__protected_objects__entries__initialize_protection_entries",
+    "system__tasking__protected_objects__entries__lock_entries",
+    "system__tasking__protected_objects__entries__protection_entriesIP",
+    "system__tasking__protected_objects__operations__communication_blockIP",
+    "system__tasking__protected_objects__operations__complete_entry_body",
+    "system__tasking__protected_objects__operations__exceptional_complete_entry_body",
+    "system__tasking__protected_objects__operations__protected_entry_call",
+    "system__tasking__protected_objects__operations__service_entries",
+    "system__tasking__restricted__stages__complete_restricted_activation",
+    "system__tasking__restricted__stages__complete_restricted_task",
+    "system__tasking__restricted__stages__create_restricted_task_sequential"
+  ]
+}
