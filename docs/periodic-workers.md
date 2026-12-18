@@ -196,6 +196,34 @@ prevent cross-operation Why identifier collisions and connect the consumer's
 original claim lists to the verified job. The [linked program review](evidence/integrated-mailbox-602-20261218/delivery/independent-runtime-review.md)
 covers both task orders and the limits of the silent observation.
 
+### Mailbox merge and additional review
+
+[PR #610](https://github.com/berkeleynerd/silver/pull/610)
+[merged on December 18](https://github.com/berkeleynerd/silver/commit/934f312f0cf7e172a73083df5eed24676c6deb0c)
+with the exact tree of reviewed head `5fc6b414fb`. At the owner's request,
+Gemini 4 Carbon (High) reviewed the runtime paths, proofs and retained
+products for both declaration orders. It found no blocker. Antigravity
+confirmed the model selection. High effort was requested. The static
+review took 638 seconds and reported 1,231,706 total tokens. Cost and
+a separate backend revision were unavailable.
+
+The lead checked the linked instructions, source positions and claim
+lists against both retained products. Two optional suggestions remain
+outside this delivery.
+
+* The [independent audit](../scripts/check_evidence.py) checks Why IDs
+  across work orders. The [native driver](../src/silver.adb) checks SPARK
+  reports and both ALI phases under the [tool contract](trusted-boundary.md#static-task-tool-contract).
+  Adding a native Why reader would duplicate the ID check.
+* The [advisory policies](static-tasks.md#additional-reviews-of-the-published-head)
+  differ on location checks for operator reassociation. Neither package
+  report contained this warning. Advisories cannot discharge proofs.
+
+For each order the independent audit accepted the original evidence and
+rejected four altered copies. The changes reused the entry's Why ID,
+assigned a clock reference to the consumer, placed a warning in the
+worker, or replaced a required timing proof with an action warning.
+
 ### Standalone periodic worker
 
 [PR #593](https://github.com/berkeleynerd/silver/pull/593)
