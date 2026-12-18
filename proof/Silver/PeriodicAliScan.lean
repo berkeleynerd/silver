@@ -14,6 +14,7 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 900000
 
 def taskOwner (e : Env) := Value.task.bytes e
+def peerOwner (e : Env) := Value.peerTask.bytes e
 
 /-- An altered task-kind token cannot hide a second record for the same
 worker. A changed owner cannot hide another record of task kind either. -/
@@ -24,7 +25,8 @@ def relevant (e : Env) (row : Line) : Bool :=
       (kind == Kind.instanceRow.tag.toList ||
        (kind == Kind.direct.tag.toList && decide (row.length ≠ 4)) ||
        kind == proofTag.toList || kind == Kind.locking.tag.toList ||
-       (kind == Entries.globalsTag && (row[5]? == some Entries.taskKind || row[2]? == some (taskOwner e))) ||
+       (kind == Entries.globalsTag && (row[5]? == some Entries.taskKind ||
+          (row[2]? == some (taskOwner e) || (e.has && row[2]? == some (peerOwner e))))) ||
        kind == remoteTag.toList || kind == initTag.toList || kind == volatileTag.toList ||
        kind == syncTag.toList)
   | _ => false
@@ -36,7 +38,8 @@ def selected (e : Env) (row : Line) : Bool :=
       (Entries.field kind Kind.instanceRow.tag.toList ||
        (Entries.field kind Kind.direct.tag.toList && decide (min row.length 40 ≠ 4)) ||
        Entries.field kind proofTag.toList || Entries.field kind Kind.locking.tag.toList ||
-       (Entries.field kind Entries.globalsTag && (atWord row 5 Entries.taskKind || atWord row 2 (taskOwner e))) ||
+       (Entries.field kind Entries.globalsTag && (atWord row 5 Entries.taskKind ||
+          (atWord row 2 (taskOwner e) || (e.has && atWord row 2 (peerOwner e))))) ||
        Entries.field kind remoteTag.toList || Entries.field kind initTag.toList ||
        Entries.field kind volatileTag.toList || Entries.field kind syncTag.toList)
   | _ => false
@@ -51,10 +54,17 @@ theorem selected_eq {e : Env} (cap : Capacity e) (row : Line) :
     by_cases active : e.timed = true
     · have small : (taskOwner e).length ≤ Ali.maxWord := by
         simpa only [taskOwner, Value.bytes, String.length_toList] using (cap active).task
+      have peer : ∀ r, (e.has = true ∧ atWord r 2 (peerOwner e) = true) ↔
+          (e.has = true ∧ r[2]? = some (peerOwner e)) := by
+        intro r
+        apply and_congr_right
+        intro has
+        exact atWord_exact _ _ _ (by
+          simpa only [peerOwner, Value.bytes, String.length_toList] using (cap active).peerTask has)
       have count : ∀ n, min n 40 ≠ 4 ↔ n ≠ 4 := by intro n; omega
       apply Bool.eq_iff_iff.mpr
       simp only [selected, relevant, Bool.and_eq_true, Bool.or_eq_true, Entries.field, beq_iff_eq,
-        decide_eq_true_eq, count, atWord_exact _ _ Entries.taskKind (by decide), atWord_exact _ _ _ small,
+        decide_eq_true_eq, count, peer, atWord_exact _ _ Entries.taskKind (by decide), atWord_exact _ _ _ small,
         Entries.literal_match (value := graphTag.toList) (by decide),
         Entries.literal_match (value := Kind.instanceRow.tag.toList) (by decide),
         Entries.literal_match (value := Kind.direct.tag.toList) (by decide),
@@ -67,26 +77,53 @@ theorem selected_eq {e : Env} (cap : Capacity e) (row : Line) :
         Entries.literal_match (value := syncTag.toList) (by decide)]
     · simp [selected, relevant, Bool.eq_false_iff.mpr active]
 
-/-- Only the unit's and the action's empty proof-dependency sets share
-both tag and arity. The qualified action has a strictly longer name. -/
+/-- These pairs are the only ambiguous tags and field counts. Distinguish
+the four empty proof sets by their owners, and both instances and locks
+by the same two task names as the common graph. -/
+private def overlaps : List (Item × Item) :=
+  [(.root, .action), (.root, .entryProof), (.root, .consumerProof),
+   (.action, .entryProof), (.action, .consumerProof), (.entryProof, .consumerProof),
+   (.instanceRow, .consumerInstance), (.lock, .consumerLock)]
+
 private theorem same_slot (i j : Item) (tag : i.tag = j.tag) (arity : i.arity = j.arity) :
-    i = j ∨ (i = .root ∧ j = .action) ∨ (i = .action ∧ j = .root) := by
+    i = j ∨ (i, j) ∈ overlaps ∨ (j, i) ∈ overlaps := by
   have casesChecked : slots.all (fun a => slots.all (fun b =>
       decide (a.tag = b.tag → a.arity = b.arity →
-        a = b ∨ (a = .root ∧ b = .action) ∨ (a = .action ∧ b = .root)))) = true := by decide
+        a = b ∨ (a, b) ∈ overlaps ∨ (b, a) ∈ overlaps))) = true := by decide
   exact of_decide_eq_true (List.all_eq_true.mp
     (List.all_eq_true.mp casesChecked i (member i)) j (member j)) tag arity
 
-def Distinct (e : Env) := e.main = false → e.ns.libraryName ≠ e.ns.action 1
+def Distinct (e : Env) : Prop :=
+  e.main = false →
+    Value.root.bytes e ≠ Value.action.bytes e ∧
+      (e.has = true →
+        Value.root.bytes e ≠ Value.entryAction.bytes e ∧
+        Value.root.bytes e ≠ Value.peerTask.bytes e ∧
+        Value.action.bytes e ≠ Value.entryAction.bytes e ∧
+        Value.action.bytes e ≠ Value.peerTask.bytes e ∧
+        Value.entryAction.bytes e ≠ Value.peerTask.bytes e ∧
+        Value.task.bytes e ≠ Value.peerTask.bytes e)
 
-theorem distinct (u : Job) (ws : List Reader.Worker) (m : Bool) : Distinct (context u ws m) := by
-  intro _ same
-  have sizes := congrArg String.length same
-  change (forJob u ws).libraryName.length = ((forJob u ws).libraryName ++ separator ++
-    String.ofList (Ali.spelling u u.analysis.packageInfo.protectedObject) ++ actionSuffix ++
-    String.ofList (Ali.spelling u (u.analysis.packageInfo.routineAt 1).specName)).length at sizes
-  simp only [String.length_append, show separator.length = 2 by rfl] at sizes
-  omega
+private theorem disjoint {e : Env} {i j : Item} (uniq : Distinct e)
+    (pair : (i, j) ∈ overlaps) (need : required.run e j = true) :
+    i.third.bytes e ≠ j.third.bytes e := by
+  have notRoot : j ≠ .root := by
+    intro eq
+    subst j
+    simp [overlaps] at pair
+  have lib : e.main = false := by
+    cases h : e.main
+    · rfl
+    · simp [required, h, notRoot] at need
+  have names := uniq lib
+  simp only [overlaps, List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at pair
+  rcases pair with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ |
+    ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+  · exact names.1
+  all_goals
+    have has : e.has = true := by simpa [required, lib, mailboxSlots] using need
+    obtain ⟨rootEntry, rootPeer, actions, actionPeer, entryPeer, tasks⟩ := names.2 has
+    first | exact rootEntry | exact rootPeer | exact actions | exact actionPeer | exact entryPeer | exact tasks
 
 theorem single {e : Env} {i j : Item} {row : Line} (uniq : Distinct e)
     (a : required.run e i = true) (b : required.run e j = true)
@@ -94,14 +131,10 @@ theorem single {e : Env} {i j : Item} {row : Line} (uniq : Distinct e)
   have equal := Option.some.inj (x.2.1.symm.trans y.2.1)
   have same : i.tag = j.tag := by simpa using congrArg String.ofList equal
   have name := Option.some.inj (x.2.2.1.symm.trans y.2.2.1)
-  rcases same_slot i j same (x.1.symm.trans y.1) with done | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+  rcases same_slot i j same (x.1.symm.trans y.1) with done | fwd | rev
   · exact done
-  · have no : e.main = false := by simpa [required] using b
-    exact False.elim (uniq no (by
-      simpa [Item.third, Value.bytes, no] using congrArg String.ofList name))
-  · have no : e.main = false := by simpa [required] using a
-    exact False.elim (uniq no (by
-      simpa [Item.third, Value.bytes, no] using congrArg String.ofList name.symm))
+  · exact False.elim (disjoint uniq fwd b name)
+  · exact False.elim (disjoint uniq rev a name.symm)
 
 abbrev Seen := List Item
 
@@ -117,9 +150,11 @@ def find (e : Env) (row : Line) : Option Item :=
   slots.find? fun k => required.run e k && test e k row
 
 def advance (e : Env) (s : Seen) (row : Line) : Option Seen :=
-  if selected e row then do
-    let k ← find e row
-    if k ∉ s ∧ ordered s k then some (k :: s) else none
+  if selected e row then
+    if e.aligned then do
+      let k ← find e row
+      if k ∉ s ∧ ordered s k then some (k :: s) else none
+    else none
   else some s
 
 def covered (e : Env) (s : Seen) : Bool :=
@@ -155,14 +190,14 @@ theorem find_exact (room : Room e) (found : find e row = some k) :
   unfold find at found
   have ok := List.find?_some found
   obtain ⟨needed, actual⟩ := Bool.and_eq_true_iff.mp ok
-  exact ⟨needed, (test_exact room k row).mp actual⟩
+  exact ⟨needed, (test_exact room k row needed).mp actual⟩
 
 theorem recognize (room : Room e) (uniq : Distinct e) (needed : required.run e k = true)
     (printed : Shape e k row) : find e row = some k := by
   cases found : find e row with
   | none =>
     have absent := List.find?_eq_none.mp found k (member k)
-    have present := (test_exact room k row).mpr printed
+    have present := (test_exact room k row needed).mpr printed
     simp [needed, present] at absent
   | some j =>
     obtain ⟨used, matched⟩ := find_exact room found
@@ -181,6 +216,7 @@ theorem scan_sound (cap : Capacity e) (ok : rows.foldlM (advance e) s = some t) 
     rw [advance, selected_eq cap] at step
     split at step
     · rename_i used
+      split at step <;> try contradiction
       obtain ⟨k, found, output⟩ := Option.bind_eq_some_iff.mp step
       obtain ⟨need, shape⟩ := find_exact (cap (active used)) found
       split at output
@@ -192,7 +228,8 @@ theorem scan_sound (cap : Capacity e) (ok : rows.foldlM (advance e) s = some t) 
       cases Option.some.inj step
       exact .skip (Bool.eq_false_iff.mpr unused) (ih rest)
 
-theorem scan_complete (cap : Capacity e) (uniq : Distinct e) (written : Layout e s rows t) :
+theorem scan_complete (cap : Capacity e) (uniq : Distinct e)
+    (roles : e.timed = true → e.aligned = true) (written : Layout e s rows t) :
     rows.foldlM (advance e) s = some t := by
   induction written with
   | done => rfl
@@ -201,7 +238,7 @@ theorem scan_complete (cap : Capacity e) (uniq : Distinct e) (written : Layout e
     exact ih
   | keep used needed shape fresh prior _ ih =>
     rw [List.foldlM_cons, advance, selected_eq cap, used, ite_eq_left rfl,
-      recognize (cap (active used)) uniq needed shape]
+      roles (active used), ite_eq_left rfl, recognize (cap (active used)) uniq needed shape]
     simp only [Option.bind_eq_bind, Option.bind_some]
     rw [ite_eq_left ⟨fresh, (ordered_eq _ _).mpr prior⟩]
     exact ih
@@ -223,10 +260,11 @@ theorem audit_sound (cap : Capacity e) (ok : audit e rows = true) : Census e row
     exact ⟨seen, scan_sound cap h, (coverage_exact e seen).mp ok⟩
   · contradiction
 
-theorem audit_complete (cap : Capacity e) (uniq : Distinct e) (written : Census e rows) :
+theorem audit_complete (cap : Capacity e) (uniq : Distinct e)
+    (roles : e.timed = true → e.aligned = true) (written : Census e rows) :
     audit e rows = true := by
   obtain ⟨seen, layout, full⟩ := written
-  rw [audit, scan_complete cap uniq layout]
+  rw [audit, scan_complete cap uniq roles layout]
   exact (coverage_exact e seen).mpr full
 
 theorem Layout.occurrence (layout : Layout e s rows t) (inside : k ∈ t) :
@@ -252,7 +290,7 @@ theorem present (record : Census e rows) (timed : e.timed = true) (need : requir
 def isCall (e : Env) (row : Line) : Bool :=
   match row with
   | tag :: kind :: _ =>
-    tag == graphTag.toList && kind == Kind.direct.tag.toList && decide (row.length ≠ 4) && e.timed
+    tag == graphTag.toList && kind == Kind.direct.tag.toList && decide (row.length = 10) && e.timed
   | _ => false
 
 theorem timed_call (invoked : isCall e row = true) : e.timed = true := by
@@ -264,7 +302,7 @@ theorem timed_call (invoked : isCall e row = true) : e.timed = true := by
 physical row, including all runtime operands, is consumed by the
 separate periodic census on the same stream. -/
 def project (e : Env) (row : Line) : Line :=
-  if isCall e row then (physical e.ns e.main (.worker .direct 1)).map String.toList else row
+  if isCall e row then (physical e.ns e.main (.worker .direct e.producer)).map String.toList else row
 
 theorem project_header (e : Env) (tag : Bytes) (other : tag ≠ graphTag.toList) (rest : Line) :
     project e (tag :: rest) = tag :: rest := by

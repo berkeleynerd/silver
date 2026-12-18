@@ -144,14 +144,18 @@ structure Input where
   workers : Nat
   hasEntry : Bool
   timed : Bool
+  producer : Nat
+  aligned : Bool
 
 def Input.entries (e : Input) : Entries.Env := ⟨e.main, e.hasEntry, e.ns⟩
 
-def Input.timing (e : Input) : Periodic.Env := ⟨e.main, e.timed, e.ns⟩
+def Input.timing (e : Input) : Periodic.Env :=
+  ⟨e.main, e.timed, e.hasEntry, e.producer, e.aligned, e.ns⟩
 
 def original (u : Job) (ws : List Reader.Worker) (m : Bool) : Input :=
   ⟨m, Ali.stem u, Ali.unitName u, forJob u ws, u.analysis.packageInfo.protectedRoutineCount,
-   ws.length, Entries.declared u, Periodic.enabled.run ws⟩
+   ws.length, Entries.declared u, Periodic.enabled.run ws, Periodic.producer.run ws,
+   Periodic.aligned.run ws (Entries.declared u)⟩
 
 inductive Need | body | spec | dependency | version
   deriving DecidableEq

@@ -85,6 +85,43 @@ theorem direct_calls {u : Job} {ws : List Reader.Worker} {rows : List Line}
     decide
   simpa only [List.take_of_length_le width] using group shape fields (different_calls u ws)
 
+/-- Successful matching covers all the extra rows of the integrated
+mailbox on the original stream, independent of worker declaration order. -/
+theorem mailbox_rows {u : Job} {ws : List Reader.Worker} {rows : List Line}
+    (evidence : Census (context u ws false) rows) (timed : enabled.run ws = true)
+    (entry : Entries.declared u = true) :
+    ∀ k ∈ mailboxSlots, ∃ row ∈ rows, Shape (context u ws false) k row := by
+  intro k mem
+  have extra : k ≠ .synchronized := by
+    intro eq
+    subst k
+    exact (by decide : Item.synchronized ∉ mailboxSlots) mem
+  have requiredHere : required.run (context u ws false) k = true := by
+    simp [required, context, extra, entry, mem]
+  obtain ⟨row, inside, _, shape⟩ := present evidence timed requiredHere
+  exact ⟨row, inside, shape⟩
+
+/-- All four names are tested across the entire synchronization set.
+Under the distinct source and runtime names, no duplicate or replacement
+can occupy a position, regardless of the producer's iteration order. -/
+theorem mailbox_permutation {u : Job} {ws : List Reader.Worker} {rows : List Line}
+    (evidence : Census (context u ws false) rows) (timed : enabled.run ws = true)
+    (entry : Entries.declared u = true)
+    (distinct : (mailboxObjects.map (Value.bytes (context u ws false))).Nodup) :
+    ∃ row ∈ rows, Shape (context u ws false) .mailboxSync row ∧
+      (row.drop 3).Perm (mailboxObjects.map (Value.bytes (context u ws false))) := by
+  obtain ⟨row, inside, shape⟩ := mailbox_rows evidence timed entry .mailboxSync (by decide)
+  refine ⟨row, inside, shape, ?_⟩
+  have fields : ∀ v ∈ mailboxObjects, Column.mk 3 mailboxObjects.length v ∈ Item.mailboxSync.columns := by
+    intro v member
+    change Column.mk 3 mailboxObjects.length v ∈
+      ((mailboxObjects.map fun w => Column.mk 3 mailboxObjects.length w) ++ [])
+    exact List.mem_append_left _ (List.mem_map.mpr ⟨v, member, rfl⟩)
+  have width : (row.drop 3).length ≤ mailboxObjects.length := by
+    rw [List.length_drop, shape.1]
+    decide
+  simpa only [List.take_of_length_le width] using group shape fields distinct
+
 theorem Layout.unique {e : Env} {s t : Seen} {rows : List Line}
     (physical : Layout e s rows t) (initial : s.Nodup) : t.Nodup := by
   induction physical with

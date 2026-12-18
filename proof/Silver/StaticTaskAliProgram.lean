@@ -285,15 +285,15 @@ theorem calls (unit : Job) (workers : List Reader.Worker) (files : Files)
     (a : Printed unit workers true files.main files.mainPhaseOne one)
     (b : Printed unit workers false files.packageFinal files.packagePhaseOne two)
     (capacity : Ali.Capacities unit) (widths : Widths unit workers)
-    (unique : ∀ flag, Identified unit workers flag) :
+    (unique : ∀ flag, Identified unit workers flag) (aligned : Periodic.Aligned unit workers) :
     program.execute (Driver.Gate.taskCall.inputs unit workers) true validPath (some files) =
       assess unit workers files := by
   let q := Driver.Gate.taskCall.inputs unit workers
   have main : program.one.invoke q files = read unit workers true files.main files.mainPhaseOne :=
-    Native.refines a capacity widths (unique true) (stem := q.stem) rfl
+    Native.refines a capacity widths (unique true) aligned (stem := q.stem) rfl
   have library : program.two.invoke q files =
       read unit workers false files.packageFinal files.packagePhaseOne :=
-    Native.refines b capacity widths (unique false) (stem := q.stem) rfl
+    Native.refines b capacity widths (unique false) aligned (stem := q.stem) rfl
   have passed : program.enabled q validPath = true := enabled paths capacity
   change program.execute q true validPath (some files) = _
   simp only [Program.execute, passed, Bool.not_true, Bool.false_eq_true, ↓reduceIte, main, library, assess]
@@ -308,7 +308,7 @@ theorem calls_at_paths (unit : Job) (workers : List Reader.Worker) (files : File
     (a : Printed unit workers true files.main files.mainPhaseOne one)
     (b : Printed unit workers false files.packageFinal files.packagePhaseOne two)
     (capacity : Ali.Capacities unit) (widths : Widths unit workers)
-    (unique : ∀ flag, Identified unit workers flag) :
+    (unique : ∀ flag, Identified unit workers flag) (aligned : Periodic.Aligned unit workers) :
     let input := Driver.Gate.taskCall.inputs unit workers
     program.execute input true validPath (openFiles input lookup) = assess unit workers files := by
   dsimp only
@@ -316,6 +316,6 @@ theorem calls_at_paths (unit : Job) (workers : List Reader.Worker) (files : File
     rw [openFiles, stable .main, stable .mainPhase, stable .library, stable .libraryPhase]
     rfl
   rw [readAll]
-  exact calls unit workers files validPath paths a b capacity widths unique
+  exact calls unit workers files validPath paths a b capacity widths unique aligned
 
 end Silver.Packages.ProtectedObjects.StaticTasks.Graph
