@@ -1297,9 +1297,8 @@ is timed. The entry caller retains the ordinary `task_body` above.
 Keep the same protected operation rules, shared bounds and null Main.
 
 In this alternative alone, the package body has the single context clause
-`with Ada.Real_Time;` before `package body`. Replace the procedure caller's
-`task_body` by
-the following sequence, where `T`, `Gate` and `Signal` stand for the
+`with Ada.Real_Time;` before `package body`. Replace the procedure
+caller's `task_body` by the following sequence, where `T`, `Gate` and `Signal` stand for the
 declared worker, object and procedure. The two occurrences of `T` must
 match. The package, object and all worker names also exclude `Ada`, `Period`
 and `Next` to prevent hiding.
@@ -2221,7 +2220,7 @@ The catalogue uses these construct identifiers:
 | `library_level_protected_objects` | One library-level protected object with initialized private Integer or Boolean components and nonblocking scalar operations. In the finite form, Main calls directly or through ordinary package procedures. |
 | `static_protected_task_loops` | One or two single tasks declared in the package specification, each repeatedly calling one parameterless protected operation in a closed package form with null Main. |
 | `protected_entry_barriers` | One procedure and one entry guarded by a private Boolean cell, each called by its own worker. |
-| `periodic_protected_worker` | One worker advances a guarded absolute deadline and delays before its one protected procedure call. |
+| `periodic_protected_worker` | One worker advances a guarded absolute deadline and delays before its protected procedure call. An optional untimed peer calls the entry. |
 | `scalar_procedure`, `scalar_procedure_call` | Zero-/input-only or writable-mode procedures with closed local object frames, read-only named Integer-array inputs, leading scalar output initialization, earlier-only positional/named/mixed calls and nonaliasing range-checked copy-back. |
 | `procedure_runtime_effects` | Existing output expressions, validity queries and returning rejection in ordinary local/package procedure statements, composed through calls with fresh invalid-output and guaranteed-rejection summaries. |
 | `named_boolean_constant`, `named_boolean_variable`, `boolean_assignment`, `boolean_expression`, `boolean_comparison` | Initialized scalar Boolean objects, snapshot copies, assignment, logical expressions and Boolean equality/inequality under the visibility, evaluation and xor restrictions above; stored flags retain no scalar or String/input facts. |

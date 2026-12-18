@@ -23,8 +23,9 @@ Main returns after activation. The partition remains active under the
 
 The [reader](../src/silver_static_tasks.adb) selects the timing syntax by
 the single `with Ada.Real_Time;` on the body. The declaration is an
-ordinary library-level single task. There is exactly one protected
-procedure, one caller and one call site. The protected action has the
+ordinary library-level single task. Exactly one task calls the single
+protected procedure. If a second task is present it calls the protected
+entry. Each task has exactly one call site. The procedure has the
 existing private scalar state, local, assignment and branch rules. It
 has no path to a delay, entry or second lock. There is no clock access
 in Main, the protected object, the finite package or the untimed loops.
@@ -73,6 +74,33 @@ never subtracts an arbitrary signed starting time from the horizon.
 prefixes, including indefinite stalls. They do not imply that any
 particular target is reached.
 
+## Waiting consumer
+
+The [periodic mailbox](../samples/periodic_mailbox/protected_example.adb)
+uses the same deadline sequence as the standalone worker. Only the
+producer uses `Ada.Real_Time`. The consumer calls `Gate.Take` in a loop.
+Either task can be declared first. The bodies follow declaration order.
+The 1,388 source bytes include the specification, body and null Main.
+
+Suppose the consumer queues at the initially closed barrier. The producer
+waits outside the lock, then calls `Signal`. Once admitted, it stores 42
+and opens the barrier. Service can now run `Take` before the producer
+releases the lock. The entry sees 42, writes 41 and clears `Pending`.
+This visit belongs to the consumer even though the producer still holds
+the lock. Another schedule can leave the value pending across multiple
+releases. Those signals coalesce.
+
+If the guard fails, the producer issues no further calls. A consumer
+that has already queued at a closed barrier can stay there forever.
+The [execution proof](../proof/Silver/PeriodicMailbox.lean) also covers
+programs whose entry leaves the barrier open, allowing further visits.
+A bounded observation of the silent program cannot establish a delivery.
+
+The [Linux probes](evidence/integrated-mailbox-602-20261218/README.md)
+exercise both orders. The [Rosetta assessment](../rosetta/assessment-periodic-mailbox-20261218.md)
+explains why clearing the flag in `Take` does not supply an independently
+callable manual reset.
+
 ## Clock and wait contract
 
 An internal delay sample c can be much later than the author guard.
@@ -111,11 +139,11 @@ the following evidence.
 
 | Evidence | Requirement |
 | --- | --- |
-| Worker declaration | One ceiling witness and one proof that the task body cannot end |
+| Each worker declaration | One ceiling witness and one proof that its task body cannot end |
 | Five time sites | Proved range checks at both constructor selectors, both distinct minus signs and the plus sign, with matching original and check locations |
 | External declarations | The five selected `a-reatim.ads` identities, separate from covered application entities |
-| Effects and runtime safety | The worker depends on the protected action and all five operations. Its effects list has six references and its runtime-safety list has both predicates for all six |
-| Both ALI phases | Exact source identities, one worker instance, six direct callees including the protected action, one locking edge and the clock and object effects |
+| Effects and runtime safety | The producer depends on the protected procedure and all five clock operations. The consumer depends only on the entry. Each effects list has one reference per target and each runtime-safety list has both predicates per target. |
+| Both ALI phases | Each task has its own instance, direct calls, locking edge and effects. Six direct callees belong to the producer. With a peer, the entry, queue, sole consumer call and synchronization set must also match. |
 
 The comparison is intrinsic. The implicit delay reads synchronized
 `Clock_Time`, as does `Clock`. Only the protected object is a shared
@@ -149,10 +177,11 @@ the producer's Why work orders and SARIF. Test observations supplement
 the source and discharge arguments.
 
 The [worker witness scan](../proof/Silver/PeriodicWitness.lean) reads
-one decoded proof list. It checks each of the two declaration rules
-and five arithmetic slots exactly once. The [driver](../proof/Silver/StaticTaskProjection.lean)
+one decoded proof list. It checks each declaration rule exactly once
+per worker, then all five arithmetic slots for the producer. The [driver](../proof/Silver/StaticTaskProjection.lean)
 derives both columns from that list. A second witness for one slot
-cannot supply a missing witness for another, even if the total is seven.
+cannot supply a missing witness for another, even if the total is
+seven for one worker or nine for the pair.
 The same scan with timing disabled retains the ordinary worker checks
 and excludes worker range rows from Main and untimed packages.
 
@@ -211,7 +240,7 @@ Three suggestions required no change to this delivery.
   depends on the reviewed runtime.
 * The [ALI reader](../src/silver_static_task_evidence.adb) checks the worker's
   global effects and requires empty direct calls for the other owners.
-  The closed syntax excludes entries. Additional checks on non-worker
+  The #420 syntax excluded entries. Additional checks on non-worker
   global records would guard against inconsistent producer output.
   All 24 observed non-worker records reported zero entry calls,
   suspensions and unsynchronized accesses.
@@ -231,15 +260,12 @@ what is still missing.
   wait in the worker preserves the finite, clock-independent contracts of
   Main and package routines. A delay inside a protected action could
   block while holding the lock.
-* **Composition.** A second worker, an entry or another protected action
-  changes the caller, queue and interference analysis.
-  [#421](https://github.com/berkeleynerd/silver/issues/421) covers a bounded
-  mailbox with periodic release, entry communication, capacity and
-  output ownership. **Events** needs a timed signal, a waiting caller
-  and manual reset in one program. A timer alone supplies none of the
-  reset protocol. The current worker has no output, avoiding concurrent
-  writers. It uses the default priority and ceiling. Author-selected
-  priorities would need a separate ceiling analysis under the
+* **Composition.** The [periodic mailbox](#waiting-consumer) permits
+  a single waiting caller. Additional timed workers or locks would
+  require a wider interference analysis. **Events** still needs an
+  [independent manual reset](../rosetta/assessment-periodic-mailbox-20261218.md).
+  The workers share no output stream. Author-selected priorities would
+  require a separate ceiling analysis under the
   [integrated profile](ravenscar-tasking-plan.md#concrete-drivers-and-boundaries).
 * **Other waits and scheduling.** Relative delay changes the reference
   time and lies outside Ravenscar. [#422](https://github.com/berkeleynerd/silver/issues/422)

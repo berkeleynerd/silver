@@ -407,8 +407,8 @@ original inputs and output streams and then explicitly stops the application.
 
 ### Periodic worker
 
-The [periodic variant](periodic-workers.md) has one worker, a protected
-procedure and no entry. The [task reader](../proof/Silver/PeriodicReader.lean)
+The [periodic variant](periodic-workers.md) has one timed procedure caller.
+An optional second worker is the sole caller of a Boolean-guarded entry. The [task reader](../proof/Silver/PeriodicReader.lean)
 records the actual literal, two constructor dots, both minus signs and
 the plus sign. [Source selection](../proof/Silver/PeriodicSource.lean)
 derives this variant from the original completion. The
@@ -430,17 +430,31 @@ records](../proof/Silver/PeriodicAliSource.lean) extend the worker's
 two checks with five distinct range rows, the five external entities
 and the clock effects. The [driver projection](../proof/Silver/StaticTaskProjection.lean)
 connects these records to the accepted source and both ALI phases.
-For each worker claim the [reference scan](../proof/Silver/PeriodicReferences.lean)
+For each producer claim the [reference scan](../proof/Silver/PeriodicReferences.lean)
 starts with the original mixed list. It proves that the duplicate,
 permission and completeness checks agree in both directions with checking
 the action projection and all fifteen claim-specific time references.
 The [periodic delivery theorem](../proof/Silver/PeriodicDelivery.lean)
-derives both scans from the flags at the same package path and ties the
-range rows to the generated checks for that worker. The
-[seven scans](../proof/Silver/PeriodicWitness.lean) operate on one ordered
-list and agree with checking each projection, including when declarations
-and ranges interleave or a slot is duplicated. The untimed delivery
-theorem requires a zero period.
+ties the range rows to the generated checks for the original producer,
+including when that task is declared second. It also recovers the peer's
+two lists from the report at the same package path. The external census
+excludes any clock edge there. Only the entry's effects may appear in
+the effects list. The runtime safety list must have both entry predicates.
+The [witness scans](../proof/Silver/PeriodicWitness.lean) require two
+declaration checks per worker and five range checks for the producer.
+They operate on one ordered list and agree with checking each projection,
+including when declarations and ranges interleave or a slot is duplicated.
+The untimed delivery theorem requires a zero period.
+
+For the [mailbox](periodic-workers.md#waiting-consumer), the
+[ALI argument](../proof/Silver/StaticTaskWidths.lean) recovers both
+workers, the protected object and the clock state in the synchronization
+set. The [service proof](../proof/Silver/PeriodicMailbox.lean) distinguishes
+the task holding the lock from the caller of each serviced entry. It
+allows indefinite queuing after exhaustion. The [independent report
+audit](../scripts/check_evidence.py) checks the individual Why call sites
+and rejects check ID collisions across package work orders.
+
 The timing argument depends on faithful lowering and successful external
 services. The prover cannot establish the behavior of a Linux timer.
 

@@ -56,7 +56,10 @@ an entry that waits on a private Boolean flag.
 The [periodic worker](samples/periodic_worker/) uses one clock sample
 and absolute waits before calling a protected procedure. Its
 [guard](docs/periodic-workers.md) stops releases near the end of the
-clock range. Timing depends on the operating system and scheduler.
+clock range. The [periodic mailbox](samples/periodic_mailbox/) pairs that
+producer with a waiting consumer. Signals can coalesce. The consumer can
+remain queued forever after the last release. Timing depends on the
+operating system and scheduler.
 
 [Mailbox](samples/static_task_mailbox/) ·
 [Entry rules](docs/protected-entries.md) ·

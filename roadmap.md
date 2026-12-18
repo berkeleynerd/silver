@@ -19,12 +19,12 @@ is a playable text-based multi-user dungeon (MUD) written in Silver.
 **Two-user chat is an intermediate milestone.** When a bulletin board
 system (BBS) and the game need different capabilities, prioritize gameplay.
 
-**Where we are.** The [mailbox](samples/static_task_mailbox/) and
-[periodic worker](samples/periodic_worker/) run separately. Both are silent.
-The owner selected the remaining
-[#421 integration](https://github.com/berkeleynerd/silver/issues/421).
-It combines a periodic producer and a waiting consumer, including the case
-where the last release leaves the consumer waiting indefinitely.
+**Where we are.** The [periodic mailbox](samples/periodic_mailbox/) combines
+a periodic producer and a waiting consumer in one silent partition. Its
+one-place queue can remain occupied after the last release. The
+[service rules](docs/periodic-workers.md#waiting-consumer) give no
+fairness, delivery or deadline guarantee. Two-user chat still needs
+external input, output and independent sessions.
 Immediately afterward, [#422](https://github.com/berkeleynerd/silver/issues/422)
 reassesses Jorvik against observed proof costs and concrete needs.
 The [Ravenscar sequence](#ravenscar-priority--2026-11-22) remains in effect.
@@ -98,8 +98,10 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 [owner selected](docs/session-memory.md#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research)
 the [combined driver](docs/ravenscar-tasking-plan.md#integrated-mailbox-delivery)
 through independent review. A periodic producer shares one protected
-object with a waiting consumer. Current support still covers these forms
-separately. The owner retains the feature merge decision.
+object with a waiting consumer. Both task orders are supported. The
+[Rosetta assessment](rosetta/assessment-periodic-mailbox-20261218.md)
+retains the existing stages. **Events** also requires independent manual
+reset. The owner retains the feature merge decision.
 
 | Order | Required result | Issue |
 | --- | --- | --- |

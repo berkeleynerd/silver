@@ -116,7 +116,7 @@ the Singleton sample and Rosetta progression.
 All four sub-issues are complete. The [verified merge on `main`](https://github.com/berkeleynerd/silver/commit/85de4bb2f68364bb3b517197eda95da02041637d)
 delivered #417 on 2026-12-15. Tasks and
 activation belong to #418, waiting entries and queue bounds to #419, time and
-delay to #420, and integrated runtime and output ownership to #421. The mailbox
+delay to #420, and integrated runtime assurance to #421. The mailbox
 operations for #417 can be exercised by ordinary sequential callers.
 
 ## Static task delivery
@@ -194,34 +194,28 @@ completed #420 on 2026-12-18.
 
 ## Integrated mailbox delivery
 
-The [remaining #421 work](../roadmap.md#near-term-feature-queue) combines
-the [periodic producer](../samples/periodic_worker/) and the
-[waiting consumer](../samples/static_task_mailbox/) in one silent application.
-Keep the original three units, shared 4,096 bytes and 63 operators, null
-Main, one protected object, a procedure followed by a Boolean-guarded
-entry, and one caller per operation. Accept either worker order. Only
-the procedure caller has the fixed periodic body. Preserve both existing
-forms, all name exclusions, and the full declared scalar domains.
+The [#421 sample](../samples/periodic_mailbox/) combines the periodic
+producer and waiting consumer in one silent application. The three
+original units share 4,096 bytes and 63 operators. Main is null. One
+protected object has a procedure followed by a Boolean-guarded entry.
+Each operation has one caller. The declarations can be in either order.
+Only the procedure caller has the fixed periodic body. The separate
+worker forms and their scalar domains remain available.
 
-Check the pinned Linux configuration through proof, compilation and binding.
-Account for default priority and ceiling, activation, both task stacks,
-the one-place queue, clock state, application storage and report bounds.
-Keep output and nested calls outside this fragment. The producer waits
-outside the protected action. A queued consumer may be served on the
-producer's updated state before unlock. Attribute that service to the
-waiting caller. At clock exhaustion the producer issues no more calls.
-Cover possible consumer steps as well as a call left queued forever.
-Assume no scheduling fairness, deadline guarantee or eventual delivery.
+The [runtime qualification](evidence/integrated-mailbox-602-20261218/runtime.md)
+covers default priority and ceiling, sequential elaboration, activation,
+entry service and absolute waits. The [capacity record](evidence/integrated-mailbox-602-20261218/capacity.md)
+accounts for both stacks, one queued call, clock state, application
+storage and reports. The [execution proof](../proof/Silver/PeriodicMailbox.lean)
+allows the consumer to proceed on an open barrier or remain queued
+indefinitely after the final release. No scheduling fairness, deadline or
+eventual delivery is assumed. Explicit priorities, application output
+and nested protected calls stay outside this fragment.
 
-Check focused native contracts, source and execution proofs, and actual
-proof and build reports for both declaration orders. Exercise altered
-guards, wrong roles, displaced timing checks and missing task evidence.
-Reuse prior evidence only for matching inputs. After focused checks,
-run the [integrated validation](#feasibility-and-validation-plan) once
-on the combined inputs and resolve independent review findings. Reassess
-Rosetta **Events** against its manual reset and observable behavior.
-A silent bounded observation cannot demonstrate a delivery. Record the
-cost, limits and remaining needs for [#422](https://github.com/berkeleynerd/silver/issues/422).
+The [delivery sequence](../roadmap.md#near-term-feature-queue) ties both
+orders to the source reader, proof and build reports and integrated
+checks. The [Jorvik reassessment](https://github.com/berkeleynerd/silver/issues/422)
+follows the owner's merge decision.
 
 ## Concrete drivers and boundaries
 
@@ -232,9 +226,9 @@ and stops it externally. That observation cannot tell us whether the
 consumer has received a value.
 
 The [periodic sample](../samples/periodic_worker/) has no waiting peer.
-The [Rosetta reassessment](../rosetta/assessment-periodic-workers-20261217.md)
-records why **Events** still needs the timed signal, waiting caller and
-manual reset together. No general tasking or clock interface is admitted.
+The [combined sample](../samples/periodic_mailbox/) adds one. The
+[Rosetta reassessment](../rosetta/assessment-periodic-mailbox-20261218.md)
+finds that **Events** still needs manual reset independent of the entry. No general tasking or clock interface is admitted.
 
 At each increment, assess and deliver the relevant Rosetta samples its new forms
 unlock, as requested by the owner. For packages, assess module/interface and
@@ -246,10 +240,9 @@ The first fragment needs no general records, enumerations, generics, heap,
 dynamic task creation, task arrays, arbitrary `while` loops, task rendezvous,
 interrupt handling or multicore scheduling. The environment task in #417 uses the
 default priority, and the protected object uses the default ceiling. Author
-priority aspects are excluded. Any explicit priority policy for concurrent
-tasks belongs to the integrated assessment in #421. One target CPU is a reasonable
-initial restriction; it is separate from the development host's eight-CPU proof
-worker budget. All omissions need their scope purpose stated in the eventual
+priority aspects are excluded. The mailbox retains the
+default priority and ceiling. The development host's eight-CPU proof
+budget imposes no application scheduling guarantee. All omissions need their scope purpose stated in the eventual
 language rules, rather than being attributed to Ada when they are Silver choices.
 
 ## Oracle compatibility and proof work

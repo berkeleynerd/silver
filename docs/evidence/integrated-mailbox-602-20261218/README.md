@@ -1,5 +1,8 @@
 # Integrated mailbox on Linux x86-64
 
+[Runtime paths and assumptions](runtime.md) · [Capacity](capacity.md) ·
+[Source and execution](../../periodic-workers.md#waiting-consumer)
+
 These [#602](https://github.com/berkeleynerd/silver/issues/602) probes
 combine the protected action bodies, consumer and Main from the
 [mailbox](../../../samples/static_task_mailbox/) with the absolute delay
