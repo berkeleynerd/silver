@@ -39,7 +39,7 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**In review on 2026-12-17 — real-time clock and absolute delay
+**Merged on 2026-12-18 — real-time clock and absolute delay
 [#420](https://github.com/berkeleynerd/silver/issues/420).** The
 [owner selected](docs/session-memory.md#2026-12-17--implement-periodic-workers-with-absolute-delays)
 periodic workers after #419 merged. The [periodic worker](docs/periodic-workers.md)
@@ -60,7 +60,11 @@ the same application.
 | 4 | Establish automatic discharge and correspondence of the actual task, clock and delay evidence | [#589](https://github.com/berkeleynerd/silver/issues/589) |
 | 5 | Exercise periodic release and boundary cases, assess Rosetta, validate and independently review the whole delivery | [#590](https://github.com/berkeleynerd/silver/issues/590) |
 
-The remaining integrated Ravenscar assurance belongs to #421.
+[PR #593](https://github.com/berkeleynerd/silver/pull/593) completed all five
+increments under the [owner's merge decision](docs/session-memory.md#2026-12-18--merge-periodic-workers-and-absolute-delays).
+The only remaining work in milestone 28 is
+[#421](https://github.com/berkeleynerd/silver/issues/421). It combines
+periodic release and a waiting consumer in one bounded mailbox application.
 
 **Merged on 2026-12-16 — protected entries and Boolean barriers
 [#419](https://github.com/berkeleynerd/silver/issues/419).** The
@@ -312,9 +316,8 @@ The selected language delivery sequence is
 its [bounded plan](docs/ravenscar-tasking-plan.md) records scope, dependencies,
 assurance questions and completion criteria. The package increment is complete
 as recorded below. The completed #444 and #445 batches preceded #417. The
-near-term queue records the merged #417, #418 and #419 increments.
-#420 is under review. #421 began with feasibility and
-remains open for integrated assurance.
+near-term queue records the merged #417 through #420 increments.
+#421 began with feasibility and remains open for integrated assurance.
 
 **Complete on Linux, 2026-11-30 (PR #424):** the
 [repaired checkpoint](docs/bounded-library-packages.md#external-review-validation--2026-11-30)
@@ -357,10 +360,11 @@ The wider Jorvik feature assessment remains with #422.
 Confirm the pinned toolchain/runtime recipe and its documented assumptions;
 this plan requires no Oracle amendment or hidden replacement of author source.
 The admitted forms fix the resource, shared-state, caller and queue bounds
-described above. Remaining decisions include clock-domain exhaustion,
-any new priority or resource requirements and the runtime assumptions
-for timed work. Records, task arrays and a general-purpose library system
-remain outside this scope.
+described above. The [periodic worker](docs/periodic-workers.md#where-releases-end)
+stops issuing releases at clock exhaustion. Integration must cover a consumer
+that can remain queued after the last release, along with the combined
+priority, resource and runtime assumptions. Records, task arrays and a
+general-purpose library system remain outside this scope.
 
 Each increment must establish decidable admission, full-domain safety, complete
 automatic obligation discharge and correspondence to every actual author unit
