@@ -62,10 +62,17 @@ def unhidden (text : Source) (name : NameSpan) : Bool :=
     !Named.nameIs text name.first name.after ("period".toList.map Char.toNat) &&
     !Named.nameIs text name.first name.after ("next".toList.map Char.toNat)
 
+/-- Test for the second entry on the original body prefix, which also
+contains the specification. A live keyword must leave room for its name. -/
 def restricted (text : Source) (info : Metadata) (ds : List NameSpan) : Bool :=
-  ds.length != 1 || info.protectedRoutineCount != 1 ||
+  let after := word text (info.routineAt 2).specFirst "entry"
+  ds.length != info.protectedRoutineCount ||
+    (ds.length == 2 && !decide (1 ≤ after ∧ after ≤ text.length)) ||
     !unhidden text ⟨info.nameFirst, info.nameAfter⟩ || !unhidden text info.protectedObject ||
-    !unhidden text (ds.headD {})
+    ds.any fun d => !unhidden text d
+
+def usesTime (periodic : Bool) (text : Source) (position : Nat) : Bool :=
+  periodic && word text (word text position "is") "use" != 0
 
 def decimal (text : Source) (pos : Nat) : ScalarLiteral.Result :=
   let first := next text pos

@@ -4591,6 +4591,42 @@
       }
     },
     {
+      "source": "periodic_mailbox/main.adb",
+      "capabilities": [
+        "main_procedure",
+        "spark_mode_on",
+        "null_statement",
+        "bounded_library_packages",
+        "library_level_protected_objects",
+        "static_protected_task_loops",
+        "protected_entry_barriers",
+        "periodic_protected_worker",
+        "named_boolean_variable",
+        "boolean_assignment",
+        "boolean_expression",
+        "boolean_predicate",
+        "statement_sequence",
+        "named_integer_variable",
+        "scalar_integer_literal",
+        "integer_range_constraint",
+        "integer_assignment",
+        "integer_expression",
+        "integer_comparison",
+        "scalar_guard_refinement"
+      ],
+      "specification": "../language.md#periodic-worker-and-absolute-delay",
+      "application_package": {
+        "name": "Protected_Example",
+        "specification": "periodic_mailbox/protected_example.ads",
+        "body": "periodic_mailbox/protected_example.adb"
+      },
+      "persistent_observation": {
+        "workers": 2,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
       "source": "static_task_mailbox/main.adb",
       "capabilities": [
         "main_procedure",

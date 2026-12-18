@@ -348,8 +348,8 @@ def Token.column : Token → List Char
 
 def Need.render : Need → List Char
   | .always => driver_chars% "True"
-  | .atOrigin o => driver_chars% "Origin = " ++ o.render
-  | .runtimePost o => driver_chars% "Origin = " ++ o.render ++
+  | .atOrigin o => driver_chars% "Scope.Origin = " ++ o.render
+  | .runtimePost o => driver_chars% "Scope.Origin = " ++ o.render ++
     driver_chars% " and then Has_Runtime_Postcondition (Target)"
 
 def Program.renderScope (p : Program) : List Char :=
@@ -400,7 +400,7 @@ def Program.renderScope (p : Program) : List Char :=
   driver_chars% r###"), Task_Owner ("### ++
   p.callee.render ++
   driver_chars% r###"), Context)
-                         or else (Periodic (Context) and then Scope.Owner = Protected_Entity + 1
+                         or else (Time_Owner (Scope.Owner, Context)
                                   and then Name in Time_Entity)),
              when "### ++
   Origin.library.render ++
@@ -461,12 +461,12 @@ def Program.renderSets (p : Program) : List Char :=
      (Seen : Assumption_Sets; Target : Entity_Kind; Token : Assumption_Kind) return Assumption_Sets is
      (Seen with delta Target => (Seen (Target) with delta Token => True));
 
-   --  On the periodic route the only nonempty reference lists are
-   --  those of the worker. Require every runtime operation and the
-   --  sole action in both lists, including the complete predicate pairs.
+   --  Only the timed caller requires the five runtime operations.
+   --  Both callers must supply the complete predicate set for their
+   --  own action. Permitted_Reference checks every target and owner.
    function Complete_Assumptions
-     (Seen : Assumption_Sets; Origin : Reference_Origin; Context : Application_Context) return Boolean is
-     ((not Periodic (Context) or else Seen = No_Assumptions or else
+     (Seen : Assumption_Sets; Scope : Reference_Scope; Context : Application_Context) return Boolean is
+     ((not Time_Owner (Scope.Owner, Context) or else
          (Seen (Procedure_Entity_Base + 1) (Effects_Token)
           and then (for all T in Time_Entity => Seen (T) (Effects_Token))))
       and then (for all Target in Entity_Kind =>
@@ -491,12 +491,12 @@ def Program.renderSetsFrom (p : Program) : List Char :=
   driver_chars% r###"   function Assumption_Sets_From
      (Text : String; Items, Entities : Span; Position : Offset;
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
-      Origin : Reference_Origin; Seen : Assumption_Sets) return Boolean is
+      Scope : Reference_Scope; Seen : Assumption_Sets) return Boolean is
      (declare M : constant Member := Item_Spec (Text, Items, Position);
       begin
         (case M.State is
            when Broken => False,
-           when Finished => Complete_Assumptions (Seen, Origin, Context),
+           when Finished => Complete_Assumptions (Seen, Scope, Context),
            when Present =>
              (declare Target : constant Entity_Kind :=
                         Reference_Target_Spec (Text, Entities, M.Value, Source, Functions, Procedures, Context);
@@ -513,7 +513,7 @@ def Program.renderSetsFrom (p : Program) : List Char :=
                 and then "### else []) ++
   driver_chars% r###"Assumption_Sets_From
                   (Text, Items, Entities, M.Next, Source, Functions, Procedures, Context,
-                   Origin, Add_Assumption (Seen, Target, Token)))));"###
+                   Scope, Add_Assumption (Seen, Target, Token)))));"###
 
 def Test.render : Test → List Char
   | .workerPresent => driver_chars% r###"
@@ -521,7 +521,7 @@ def Test.render : Test → List Char
           Item_Spec (Text, Items, Items.First + 1).State = Present)"###
   | .sets => driver_chars% r###"
         and then (if Protected_Assumptions (Kind, Scope, Context) then Assumption_Sets_From
-          (Text, Items, Entities, Items.First + 1, Source, Functions, Procedures, Context, Scope.Origin, No_Assumptions))"###
+          (Text, Items, Entities, Items.First + 1, Source, Functions, Procedures, Context, Scope, No_Assumptions))"###
   | .everyReference => driver_chars% r###"
         and then List_Policy (List_From (Text, Items, Entities, Kind, Items.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope), Kind));"###
 

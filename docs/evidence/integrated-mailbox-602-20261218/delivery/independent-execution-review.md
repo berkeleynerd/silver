@@ -1,0 +1,31 @@
+# Independent review of periodic mailbox admission and execution
+
+**2026-12-18 UTC · Linux x86-64 · #421, #603 and #604**
+
+I found no blocker or required repair in the source, execution and discharge changes at `d34b71aa4ae70f0bbc3d3b76a5835f05bf783171` relative to `7f67ebc12e7cb839214ea8b3e1eb789238be0601`. This disposition covers the reviewed argument through the publication request. Complete validation and the separate native report and ALI reviews remain outside this review. The owner retains the merge decision.
+
+## From the original source to the workers
+
+I compared `Silver_Static_Tasks.Completions` and `Silver_Output_Profile.Inspect_Tasks` with the language, catalogue, checked source reconstruction, lexical operands and traversal. The body context selects the package mode. The probe for `is use` selects a prefix separately for each task. Acceptance requires its timing to agree with the resolved procedure target. The guard checks the second signature's entry introducer and every declaration's name. The remaining worker, protected-call and footer checks still run. Traversal retains the cursors on both sides of the timed task. A valid prefix alone cannot supply a complete inventory.
+
+In `PeriodicSource`, `periodic_iff`, `periodic` and `peer_target` use the original completion list, target coverage and parsed positive period. `package_word_extend` transports the entry token from the body prefix to the packed originals. The final entry check recovers both matching introducers and the private Boolean cell before locals. `TimedSource.declaration_order` identifies producer indices 0 and 1 in the two orders. `UnitSites` locates the five distinct source bytes within the body. The one-worker case has no barrier. An untimed context disables the probe on every row, preserves shared procedure targets and gives empty timing records. The finite route retains precedence.
+
+## Every finite schedule
+
+* `PeriodicPrefix` separates arm, wait, submission and acquisition. The producer may observe time while its peer holds the object. The submit rule requires expiration, and a busy lock permits contention. The peer retains its own ordinary steps. Erasure to the static task relation preserves each protected visit and its owner. `exists_step` constructs successors using full-domain arithmetic and checked actions, including when a step would otherwise require an unproved body result.
+* `PeriodicHistory` accounts separately for producer dispatch and return. On an opened queued barrier, `Step.opens_waiter` retains the producer's lock, poststore and outstanding call. `Prefix.pending_service` preserves them across arbitrary intervening choices. The next producer selection must service the consumer on that store. The visit belongs to the consumer. The producer cannot rearm during service. The worker ceiling duties use 48 outside ownership and 97 during holding or service, independently of Linux dispatch. Both worker declarations retain their own checks.
+* `Reading.result` applies the action history, effect, queue and phase invariants to arbitrary prefixes. One entry caller and its suspension bound the queue. The signed arithmetic permits equality at the final safe increment. Late wakeups keep the original deadline sequence. After exhaustion the producer repeats its guard. An unqueued consumer can still advance and an open barrier can allow repeated calls. `permanent_queue` preserves a queued consumer and the store over every continuation. With no peer the blocked-peer premise of `Prefix.stalled` is vacuous.
+
+## Discharge and assumptions
+
+`physical_clock_delivered` transports the physical fallback to the selected inventory. The same job supplies the source units, worker sites, generated workload, proof invocation, observation and artifact. `Reading.complete` and `verified` establish finite discharge and validity before the bounded external solver premise. The fixed library and build premises remain explicit. The proof derives timed prefix safety from initial and individual step correspondence. The ordinary progress theorem alone would be insufficient once waits and guard stutters are possible.
+
+The producer contract supplies authentic decoded records and the expected producer layout, including its printed census. The necessary witness and claim checks also follow from the assessed flags and the faithful split of the actual lists. These are conditional results. Physical reader interpretation and storage, truthful generation and elimination, bounded prover completion, distinct producer names, stable files, correct exclusion and runtime services retain their documented roles. Reverse simulation is over ordered abstract choices. Linux clock samples must satisfy the separate physical assumptions. There is no fairness, prompt service, hard deadline, or successful publication I/O conclusion.
+
+I checked the original three files and package SPARK report for each retained #602 probe against the recorded digests of the decompressed files. The producer-first originals match the sample. In both orders the task declarations and bodies agree, both declaration witness pairs point to their respective names, and all five range rows belong to the producer. The two original site lists in line and column notation are `22:65, 26:45, 26:60, 26:80, 27:26` and `28:65, 32:45, 32:60, 32:80, 33:26`. The producer's two claim lists have 6 and 12 references. The consumer's have 1 and 2, all to the entry. These probe observations supplement the universal argument.
+
+## Review record
+
+The selected reviewer was GPT-6.3 Astra at Max. Local turn metadata confirms `gpt-6.3-astra` and `max`. A separate backend revision and billing were unavailable. I used short read-only commands on guest CPU 7 and launched no native, Lean, test or build job. The lead reported a successful focused Linux `PeriodicDelivery` check and pending complete validation. The review thread had no live goal.
+
+Inspection spanned at least 226 seconds from 13:01:58.843 through 13:05:45.777 UTC. The local session counter at that checkpoint recorded 4,404,266 input tokens including 4,233,735 cached, and 7,720 output tokens. The total of 4,411,986 counts repeated context across calls. It excludes the final reporting steps.

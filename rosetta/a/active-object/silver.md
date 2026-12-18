@@ -1,6 +1,6 @@
 # Active object
 
-**Excluded from Silver: clock, delay.** The integrator needs successive time measurements and concurrent client calls to set its input and query its result. The single periodic worker can schedule a protected update. The task also needs the trapezoid integration step and a separate timed test that changes the input and reads the numeric result.
+**Excluded from Silver: clock, delay.** The timed mailbox combines a periodic protected procedure with one waiting entry caller. The integrator needs successive time measurements for trapezoid integration, concurrent clients that set its input and query its result, and a separate timed test of the numeric result.
 
 ## Language surface recorded by this assessment
 
@@ -14,4 +14,4 @@ Tasking, floating point, enumerations, records, loops, subprograms and packages.
 
 Initially assessed on 2026-10-15 against page revision 413970 of the [task](https://rosettacode.org/wiki/Active_object) by claude-opus-5-5 at high effort; current confidence medium. The inclusion policy is in `rosetta/coverage.json`.
 
-Revised on 2026-12-17 by Codex through targeted source review; see the [review record](../../assessment-periodic-workers-20261217.md#timed-task-assessments).
+Revised on 2026-12-18 by Codex through targeted source review; see the [review record](../../assessment-periodic-mailbox-20261218.md#other-tasking-assessments).

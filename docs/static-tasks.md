@@ -21,9 +21,10 @@ The [mailbox](../samples/static_task_mailbox/protected_example.adb)
 illustrates the entry variant with one procedure and one protected entry.
 See [entry admission and service](protected-entries.md) for this extension.
 
-The [periodic worker](periodic-workers.md) is a separate one-worker
-alternative. Its body imports `Ada.Real_Time`, retains an absolute deadline
-and guards both the wait and the call. The one-call loop, absence of task
+The [periodic worker](periodic-workers.md) can run alone or with
+one [waiting peer](periodic-workers.md#waiting-consumer). Its package
+body imports `Ada.Real_Time`. Only the procedure caller retains an
+absolute deadline and guards both the wait and the call. The one-call loop, absence of task
 locals and unconditional acquisition rules below describe the untimed form.
 
 ## Original units
@@ -121,11 +122,10 @@ both worker identities even when the target is shared.
   check the boundary for [#543 F3](protected-objects.md#response-to-review-543).
 * **Waiting and time.** Lock contention can delay a call. A [protected entry](protected-entries.md)
   may also wait indefinitely in a one-place queue.
-  Clock arithmetic and absolute delays require a clock-domain argument
-  in [#420](https://github.com/berkeleynerd/silver/issues/420).
-* **Environment.** The silent workers share no output stream. Output
-  ownership, explicit priorities and integrated runtime assurance belong
-  to [#421](https://github.com/berkeleynerd/silver/issues/421).
+  The [clock argument](periodic-workers.md) covers the timed caller.
+* **Environment.** The [integrated mailbox](../samples/periodic_mailbox/)
+  retains the default priorities and ceiling. The silent workers share
+  no output stream. Explicit priorities remain outside the language.
   [#422](https://github.com/berkeleynerd/silver/issues/422) tracks the
   later Jorvik reassessment. This delivery does not select those extensions.
 

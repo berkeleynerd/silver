@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from scripts.check_evidence import EvidenceError, audit_reports
-from tests import periodic_fixtures as fixtures
+from tests import mailbox_fixtures, periodic_fixtures as fixtures
 
 
 class PeriodicAudit(unittest.TestCase):
@@ -25,6 +25,41 @@ class PeriodicAudit(unittest.TestCase):
                              {"main", self.sources[1].stem, "silver_io", "silver_arguments",
                               "silver_output_libc", "silver_runtime"},
                              {"silver_output_libc", "silver_runtime"}, static_task_sources=self.sources)
+
+    def test_mailbox_reports(self):
+        for order in mailbox_fixtures.ORDERS:
+            path = self.root / order
+            path.mkdir()
+            self.sources, self.reports = mailbox_fixtures.replay(order, path)
+            self.assertEqual(self.audit(), mailbox_fixtures.RECORDS[order]["summary"])
+            for label, report in mailbox_fixtures.invalid_reports(order):
+                with self.subTest(order=order, label=label):
+                    (self.reports / "protected_example~1.spark").write_text(json.dumps(report))
+                    with self.assertRaises(EvidenceError):
+                        self.audit()
+
+    def test_mailbox_check_ids(self):
+        for order in mailbox_fixtures.ORDERS:
+            path = self.root / order
+            path.mkdir()
+            self.sources, self.reports = mailbox_fixtures.replay(order, path)
+            # In each package the entry check has ID zero. The two worker
+            # work orders then occupy disjoint blocks in declaration order.
+            ceiling, addition = (8, 1) if order == "producer" else (1, 3)
+            for name, original, alias in (("consumerTK", ceiling + 1, ceiling),
+                                          ("producerTK", addition, ceiling),
+                                          ("gateT__take", 0, ceiling)):
+                with self.subTest(order=order, name=name):
+                    work = self.reports / f"protected_example__{name}.gnat-json"
+                    data = work.read_bytes()
+                    old = f"GP_Check:{original}:".encode()
+                    self.assertEqual(data.count(old), 1)
+                    work.write_bytes(data.replace(old, f"GP_Check:{alias}:".encode()))
+                    try:
+                        with self.assertRaisesRegex(EvidenceError, "duplicate Why check ID"):
+                            self.audit()
+                    finally:
+                        work.write_bytes(data)
 
     def test_genuine_reports(self):
         for case in fixtures.ACCEPTED:

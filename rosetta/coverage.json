@@ -1712,15 +1712,12 @@
     "subprograms",
     "packages"
    ],
-   "summary": "The integrator needs successive time measurements and concurrent client calls to set its input and query its result. The single periodic worker can schedule a protected update. The task also needs the trapezoid integration step and a separate timed test that changes the input and reads the numeric result.",
+   "summary": "The timed mailbox combines a periodic protected procedure with one waiting entry caller. The integrator needs successive time measurements for trapezoid integration, concurrent clients that set its input and query its result, and a separate timed test of the numeric result.",
    "confidence": "medium",
    "review": {
-    "date": "2026-12-17",
-    "record": "assessment-periodic-workers-20261217.md#timed-task-assessments",
-    "model": "gpt-6.2-sol",
-    "effort": "xhigh",
-    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
-    "method": "Compared the captured requirements and existing assessment with the original periodic worker units and admitted grammar."
+    "date": "2026-12-18",
+    "record": "assessment-periodic-mailbox-20261218.md#other-tasking-assessments",
+    "method": "Compared the captured task and previous assessment with the combined grammar and original periodic mailbox units."
    }
   },
   "Add a variable to a class instance at runtime": {
@@ -21743,15 +21740,12 @@
    "features": [
     "tasking"
    ],
-   "summary": "The manual-reset event must stay signaled until an explicit reset. Its demonstration needs a one-second wait followed by a signal to a waiting peer. The periodic worker can delay a protected signal, while the Boolean entry package can wait on one. The task requires both in the same program, with an explicit reset operation.",
+   "summary": "The combined form can delay a signal to a waiting peer, and a nonclearing entry can leave the flag set. The task requires the event to stay signaled until an explicit reset. The 100 ms mailbox sample clears Pending on Take and the combined form has no independent Reset operation. A 1000 ms period can express the demonstration's delay but leaves the reset requirement unmet.",
    "confidence": "high",
    "review": {
-    "date": "2026-12-17",
-    "record": "assessment-periodic-workers-20261217.md#timed-task-assessments",
-    "model": "gpt-6.2-sol",
-    "effort": "xhigh",
-    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
-    "method": "Compared the captured requirements and existing assessment with the original periodic worker units and admitted grammar."
+    "date": "2026-12-18",
+    "record": "assessment-periodic-mailbox-20261218.md#events",
+    "method": "Compared the manual-reset event and one-second demonstration in captured revision 412774 with the combined grammar and original periodic mailbox units."
    }
   },
   "Evolutionary algorithm": {
@@ -41394,15 +41388,12 @@
     "subprograms",
     "packages"
    ],
-   "summary": "The counting semaphore exposes its count and must let each participant acquire, report, wait two seconds and release. The periodic worker has one protected operation and no output. The single-entry form also has one possible waiting caller.",
+   "summary": "The timed mailbox offers one waiting caller and one operation per worker. The counting semaphore must expose its count and let each participant acquire, report, wait two seconds while holding a permit, and release. The timed caller waits before its only protected call.",
    "confidence": "medium",
    "review": {
-    "date": "2026-12-17",
-    "record": "assessment-periodic-workers-20261217.md#timed-task-assessments",
-    "model": "gpt-6.2-sol",
-    "effort": "xhigh",
-    "setting_evidence": "Selected by the integration lead. Live runtime model and effort were not separately verified.",
-    "method": "Compared the captured requirements and existing assessment with the original periodic worker units and admitted grammar."
+    "date": "2026-12-18",
+    "record": "assessment-periodic-mailbox-20261218.md#other-tasking-assessments",
+    "method": "Compared the captured task and previous assessment with the combined grammar and original periodic mailbox units."
    }
   },
   "Metronome": {

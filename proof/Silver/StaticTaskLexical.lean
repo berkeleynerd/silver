@@ -360,8 +360,8 @@ private theorem scan_eq (c : Library) {text} (valid : Names.ValidText text)
 nested call in the periodic and ordinary worker paths. The cursor supplied
 by any earlier assignment may be zero or past the source. -/
 def operands (d : Declaration) (l : Loop) (t : Plan) : List (List Token) :=
-  [[d.declareTask], [d.punctuation], [d.footer], l.head, l.closeGuard, [l.selector],
-    l.stop, l.repeatEnd, l.finish, [l.closing], [.keyword "is"], t.ordinary] ++
+  [[d.declareTask], [d.punctuation], [d.footer], l.head, l.probe, l.closeGuard, [l.selector],
+    l.stop, l.repeatEnd, l.finish, [l.closing], [.keyword "is"], [.keyword "entry"], t.ordinary] ++
   t.period ++ [t.milliseconds, t.interval, t.periodArgument] ++
   t.threshold ++ [t.marginMinus, t.seconds, t.reserve, t.reserveArgument, t.periodMinus] ++
   t.subtraction ++ [t.addition] ++ t.update ++ [t.waitEnd]
@@ -500,7 +500,7 @@ theorem read_eq (text : Source) (start : Nat) (info : Metadata) (ds : List NameS
     Bool.or_assoc, run_eq, Reader.completions]
 
 def renderCompletions : List String :=
-  expectedTokens "Result : Topology; P : Literal_Position := Start; Item : Worker; Head : Worker_Prefix; begin if" ++
+  expectedTokens "Result : Topology; P : Literal_Position := Start; Item : Worker; Head : Worker_Prefix; Timed : Boolean; begin if" ++
   ((failures.map Reject.render).intersperse ["or", "else"]).flatten ++
   expectedTokens "then return Empty; end if; for I in 1 .. Declared.Count loop" ++
   expectedTokens "pragma Loop_Invariant (for all J in 1 .. I - 1 =>" ++

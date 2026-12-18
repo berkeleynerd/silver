@@ -251,8 +251,9 @@ structure Widths (unit : Job) (workers : List Reader.Worker) : Prop where
 theorem Widths.timing (w : Widths unit workers) (flag : Bool) :
     Periodic.Capacity (Periodic.context unit workers flag) := by
   intro enabled
-  have count : workers.length = 1 := of_decide_eq_true (Bool.and_eq_true_iff.mp enabled).1
-  have worker := w.rows false (.worker .instanceRow 1) (by simp [active, count])
+  have index := Periodic.producer_index (ws := workers) enabled
+  have worker := w.rows false (.worker .instanceRow (Periodic.producer.run workers))
+    (Bool.and_eq_true_iff.mpr ⟨rfl, decide_eq_true index⟩)
   have root := w.rows false .root rfl
   have obj := w.rows false .singleton rfl
   have op := w.rows false (.action 1) (by
@@ -261,11 +262,28 @@ theorem Widths.timing (w : Widths unit workers) (flag : Bool) :
     omega)
   have field {values : List String} (ok : fits values = true) {v : String} (mem : v ∈ values) :
       v.length ≤ Ali.maxWord := of_decide_eq_true (List.all_eq_true.mp ok _ mem)
-  exact ⟨field root (.tail _ (.tail _ (.head _))),
+  have peer (has : Entries.declared unit = true) :=
+    w.rows false (.worker .instanceRow (Periodic.consumer.run workers)) (by
+      have two := (of_decide_eq_true has).1
+      have le := w.both
+      refine Bool.and_eq_true_iff.mpr ⟨rfl, decide_eq_true ?_⟩
+      change 0 < Periodic.consumer.run workers ∧ Periodic.consumer.run workers ≤ workers.length
+      simp only [Periodic.consumer, Periodic.other]
+      split <;> omega)
+  refine ⟨field root (.tail _ (.tail _ (.head _))),
     field op (.tail _ (.tail _ (.head _))),
     field worker (.tail _ (.tail _ (.tail _ (.head _)))),
     field worker (.tail _ (.tail _ (.head _))),
-    field obj (.tail _ (.tail _ (.head _)))⟩
+    field obj (.tail _ (.tail _ (.head _))), ?_, ?_,
+    fun h => field (peer h) (.tail _ (.tail _ (.tail _ (.head _)))),
+    fun h => field (peer h) (.tail _ (.tail _ (.head _)))⟩
+  · intro has
+    change Entries.declared unit = true at has
+    have entry := w.rows false (.action 2) (by simp [active, (of_decide_eq_true has).1])
+    exact field entry (.tail _ (.tail _ (.head _)))
+  · intro has
+    rw [← String.length_toList]
+    exact w.entries false .queue (Bool.and_eq_true_iff.mpr ⟨has, rfl⟩)
 
 private theorem written_fits {ns m a n s keys}
     (written : Emitted m a n s keys)
@@ -308,6 +326,83 @@ structure Printed (unit : Job) (workers : List Reader.Worker) (m : Bool)
 def Identified (unit : Job) (workers : List Reader.Worker) (m : Bool) :=
   Distinct (forJob unit workers) m unit.analysis.packageInfo.protectedRoutineCount workers.length
 
+/-- Every original spelling is folded. Even outside the byte domain
+Char.ofNat either preserves the code point or produces the NUL character. -/
+private theorem spelling_no_K (u : Job) (span : PackageBindings.NameSpan) :
+    'K' ∉ Ali.spelling u span := by
+  rw [Ali.spelling]
+  split
+  · intro mem
+    obtain ⟨c, _, eq⟩ := List.mem_map.mp mem
+    have same := congrArg Char.toNat eq
+    rw [Char.ofNat] at same
+    split at same
+    · change lowercase c = 75 at same
+      unfold lowercase at same
+      split at same <;> omega
+    · change 0 = 75 at same
+      contradiction
+  · simp
+
+/-- Empty proof sets for the package, either action and the consumer
+cannot mask one another. The two task owners are distinguished by the
+common graph, and the capital K of the TK suffix is absent from actions. -/
+theorem distinct_timing (widths : Widths unit workers) (unique : Identified unit workers m) :
+    Periodic.Distinct (Periodic.context unit workers m) := by
+  intro main
+  change m = false at main
+  subst m
+  let ns := forJob unit workers
+  have rootAction (i : Nat) : ns.libraryName.toList ≠ (ns.action i).toList := by
+    intro same
+    have sizes := congrArg List.length same
+    change ns.libraryName.toList.length = (ns.libraryName ++ separator ++
+      String.ofList (Ali.spelling unit unit.analysis.packageInfo.protectedObject) ++ actionSuffix ++
+      String.ofList (Ali.spelling unit (unit.analysis.packageInfo.routineAt i).specName)).toList.length at sizes
+    simp only [String.length_toList, String.length_append, show separator.length = 2 by rfl] at sizes
+    omega
+  refine ⟨rootAction 1, ?_⟩
+  intro has
+  change Entries.declared unit = true at has
+  have count := (of_decide_eq_true has).1
+  have size := widths.both
+  have rootPeer (i : Nat) : ns.libraryName.toList ≠ (ns.worker i ++ taskSuffix).toList := by
+    intro same
+    have sizes := congrArg List.length same
+    change ns.libraryName.toList.length = (ns.libraryName ++ separator ++
+      String.ofList (Ali.spelling unit (WorkerName.declaration.atIndex workers i)) ++ taskSuffix).toList.length at sizes
+    simp only [String.length_toList, String.length_append, show separator.length = 2 by rfl] at sizes
+    omega
+  have actionPeer (i j : Nat) : (ns.action i).toList ≠ (ns.worker j ++ taskSuffix).toList := by
+    intro same
+    have impossible : 'K' ∉ (ns.action i).toList := by
+      simp only [ns, forJob, names, Function.comp_apply, String.toList_append, String.toList_ofList,
+        List.mem_append, spelling_no_K, show 'K' ∉ separator.toList by decide,
+        show 'K' ∉ actionSuffix.toList by decide, or_self, not_false_eq_true]
+    rw [same, String.toList_append] at impossible
+    exact impossible (List.mem_append_right _ (by decide : 'K' ∈ taskSuffix.toList))
+  refine ⟨rootAction 2, rootPeer _, ?_, actionPeer 1 _, actionPeer 2 _, ?_⟩
+  · intro same
+    change ((forJob unit workers).action 1).toList = ((forJob unit workers).action 2).toList at same
+    have names := congrArg String.ofList same
+    rw [String.ofList_toList, String.ofList_toList] at names
+    have clash := unique (.action 1) (.action 2) (by simp [active, count]) (by simp [active, count])
+      ⟨rfl, by simp [physical, names]⟩
+    contradiction
+  · have different : (ns.worker 1 ++ taskSuffix).toList ≠ (ns.worker 2 ++ taskSuffix).toList := by
+      intro same
+      have names := congrArg String.ofList same
+      rw [String.ofList_toList, String.ofList_toList] at names
+      have clash := unique (.worker .instanceRow 1) (.worker .instanceRow 2)
+        (by simp [active]; omega) (by simp [active]; omega)
+        ⟨rfl, by change (physical ns false _).take 3 = (physical ns false _).take 3; simp [physical, names]⟩
+      contradiction
+    simp only [Periodic.Value.bytes, Periodic.context, Periodic.Env.consumer, Periodic.other,
+      Periodic.producer]
+    split
+    · exact different
+    · exact Ne.symm different
+
 theorem distinct_entries (widths : Widths unit workers) (unique : Identified unit workers m) :
     Entries.Unique (Entries.context unit workers m) := by
   refine Entries.owner_unique ?_ unique
@@ -321,7 +416,8 @@ theorem entry_audit {doc} (producer : Printed unit workers m final phase doc)
   Entries.audit_complete (widths.entries m) (distinct_entries widths unique) producer.entries
 
 theorem read_printed {doc} (producer : Printed unit workers m final phase doc)
-    (capacity : Ali.Capacities unit) (widths : Widths unit workers) (unique : Identified unit workers m) :
+    (capacity : Ali.Capacities unit) (widths : Widths unit workers) (unique : Identified unit workers m)
+    (aligned : Periodic.Aligned unit workers) :
     read unit workers m final phase = some ⟨true, !m, true, doc.hash, doc.release⟩ := by
   have bytes := List.all_eq_true.mpr producer.layout.standard
   have chars := List.all_eq_true.mpr producer.layout.characters
@@ -333,7 +429,7 @@ theorem read_printed {doc} (producer : Printed unit workers m final phase doc)
   have entries : Entries.audit (Entries.context unit workers m) (nonblank producer.body) = true := by
     rw [Entries.audit, nonblank, Entries.filter_blank]
     exact entry_audit producer widths unique
-  have timing := Periodic.audit_complete (widths.timing m) (Periodic.distinct _ _ _) producer.timing
+  have timing := Periodic.audit_complete (widths.timing m) (distinct_timing widths unique) aligned producer.timing
   have blank := Periodic.project_blank (Periodic.context unit workers m) producer.blank
   simp [read, ← producer.paired, producer.layout.lex, bytes, chars, sections, timing,
     Periodic.project_marker, blank, graph_end _ producer.trailing producer.blank,
@@ -343,10 +439,11 @@ theorem read_printed {doc} (producer : Printed unit workers m final phase doc)
 theorem matched {one two} (a : Printed unit workers true files.main files.mainPhaseOne one)
     (b : Printed unit workers false files.packageFinal files.packagePhaseOne two)
     (capacity : Ali.Capacities unit) (widths : Widths unit workers)
-    (unique : ∀ flag, Identified unit workers flag)
+    (unique : ∀ flag, Identified unit workers flag) (aligned : Periodic.Aligned unit workers)
     (checksum : one.hash = two.hash) (release : one.release = two.release) :
     assess unit workers files = true := by
-  simp [assess, read_printed a capacity widths (unique true), read_printed b capacity widths (unique false),
+  simp [assess, read_printed a capacity widths (unique true) aligned,
+    read_printed b capacity widths (unique false) aligned,
     compare, checksum, release]
 
 theorem paired (accepted : read unit workers m final phase = some h) :

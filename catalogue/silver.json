@@ -174,9 +174,17 @@
       "ada_kind": "absolute_delay_statement",
       "conditions": {
         "package_form": "static_protected_task_loops",
-        "worker_count": 1,
+        "timed_worker_count": 1,
         "procedure_count": 1,
-        "entry_count": 0,
+        "timed_target": "procedure",
+        "optional_peer": {
+          "requires": "protected_entry_barriers",
+          "entry_count": 1,
+          "untimed_worker_count": 1,
+          "untimed_target": "entry",
+          "worker_order": "either",
+          "service_after_last_release_guaranteed": false
+        },
         "specification_context": [],
         "body_context_tokens": "periodic_context_tokens",
         "worker_body_tokens": "periodic_task_body_tokens",
@@ -196,7 +204,7 @@
         "update": "Clock once at activation. Advance by one period only when the next release fits below or at Time_Last less the runtime margin.",
         "wait": "absolute delay outside the protected action. A late worker processes one release per iteration without resetting the clock origin.",
         "exhaustion": "silent loop without further updates, waits or protected calls",
-        "worker_proofs": "one ceiling and one nontermination check at the declaration, then five range checks at the two constructor selectors, two subtractions and addition",
+        "worker_proofs": "one ceiling and one nontermination check per declaration, plus five range checks on the timed worker at the two constructor selectors, two subtractions and addition",
         "deadline_guarantee": false,
         "fairness_guarantee": false
       }

@@ -55,7 +55,7 @@ structure UnitSites (sources : ApplicationUnits.Bundle) (w : Worker) : Prop wher
   addition : OriginalByte sources w.timing.addition '+'
 
 theorem PeriodicSource.unit_sites (source : a.PeriodicSource w after) : UnitSites sources w := by
-  have bound := a.bound_worker w (by rw [source.rows]; simp)
+  have bound := a.bound_worker w source.member
   have left := bound.completion
   have right := bound.objectName
   rw [a.layout] at left right

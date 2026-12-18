@@ -7,6 +7,10 @@
 
 ## A one-place mailbox
 
+The [periodic mailbox](periodic-workers.md#waiting-consumer) uses the
+same protected operations with an absolute wait before each producer
+call. The following sample uses the untimed form.
+
 In the [specification](../samples/static_task_mailbox/protected_example.ads)
 `Gate` contains `Value` in `0 .. 100` and `Pending` initially false.
 `Producer` loops on `Gate.Signal`. `Consumer` loops on `Gate.Take`.

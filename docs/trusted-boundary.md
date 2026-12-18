@@ -515,6 +515,36 @@ or terminate a worker or partition. GNAT need not report each failure to
 the application. None establishes a successful requested wait or release.
 The language admits no recovery code or timing promise.
 
+### Periodic mailbox
+
+The [combined form](../language.md#periodic-worker-and-absolute-delay)
+uses both the entry and clock assumptions above. The
+[Linux probes](evidence/integrated-mailbox-602-20261218/runtime.md)
+checked both declaration orders. Sequential elaboration places the
+initialized object before activation. It does not order the first
+consumer call against the producer's clock sample. The producer waits
+on its own condition outside the object. The consumer can already be
+queued. Neither worker's wait or completion supplies a notification
+to the environment after activation.
+
+After expiration the producer may still wait for the lock. If the
+procedure opens the barrier for a queued caller, the runtime must
+use the updated state, run the entry under the same acquisition and
+publish completion for the consumer. Its wake can precede unlock.
+The [execution model](../proof/Silver/PeriodicMailbox.lean) groups
+service and release into one step. This relies on exclusion through
+the final rescan and unlock, including before the consumer can reuse
+its call record. The producer cannot arm a new delay during service.
+Both [worker stacks](evidence/integrated-mailbox-602-20261218/capacity.md#execution-storage)
+must accommodate the entry body.
+
+Exhaustion ends producer calls. An open barrier can still admit the
+consumer. A queued consumer can remain suspended forever. The
+[sample](../samples/periodic_mailbox/) can coalesce signals while one
+is pending. A completed wait establishes neither dispatch by a deadline
+nor receipt of a value. The application has no output or failure
+reporting channel. Process survival alone cannot establish service.
+
 ### Static task tool contract
 
 The [external tool contract](../proof/Silver/StaticTaskToolPipeline.lean)
@@ -530,10 +560,13 @@ The pinned producer assigns an identity to each declared task, including
 separate owners on a shared target. It records the direct protected call,
 locking edge and instance for each such identity. In the supported ALI
 layout each worker's direct-call row precedes its locking row. A worker's
-two declaration checks have distinct rules. Periodic range checks instead
-identify their original body operators. The relationship
-between these records and the program depends on the producer's faithful
-generation and file format. The [ALI reader](../src/silver_static_task_evidence.adb)
+two declaration checks have distinct rules. The five periodic range
+checks identify the original body sites of the timed caller. Only
+that caller has the five external time dependencies. With a waiting
+peer, only the peer's globals record carries the entry call. The
+relationship between these records and the program depends on
+the producer's faithful generation and file format.
+The [ALI reader](../src/silver_static_task_evidence.adb)
 compares both phases of each unit byte for byte, including the specification
 checksum and release agreement across the units. The [report policy](../src/silver_static_task_reports.ads)
 requires the per-worker claims and the selected action's dependencies.

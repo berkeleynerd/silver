@@ -19,6 +19,12 @@ structure Worker where
   timing : Timing := {}
   deriving DecidableEq, Repr
 
+/-- Zero-based worker index. The second row can own the clock only
+when the first is ordinary. Clock presence is tested separately. -/
+def timedIndex : List Worker → Nat
+  | [u, v] => if u.timing.periodMS = 0 ∧ v.timing.periodMS ≠ 0 then 1 else 0
+  | _ => 0
+
 def footer (text : Source) (pos : Nat) (unitName : NameSpan) : Bool :=
   let name := identifier text (word text pos "end")
   sameName (metadataText text) name unitName &&
@@ -88,11 +94,11 @@ theorem resolve_sound {text operation info target}
 in native order. The cursor after the last semicolon is checked by the
 next iteration or the unit footer. -/
 def checkBody (text : Source) (info : Metadata) (decl name receiver operation closing : NameSpan)
-    (timing : Timing) (after : Nat) : Option (Worker × Nat) :=
+    (periodic timed : Bool) (timing : Timing) (after : Nat) : Option (Worker × Nat) :=
   if sameName (metadataText text) name decl then
     if sameName (metadataText text) receiver info.protectedObject then
       let target := resolve text operation info
-      if target = 0 then none else
+      if target = 0 ∨ timed ≠ (periodic && target == 1) then none else
       if sameName (metadataText text) closing decl then
         some (⟨decl, name, closing, receiver, operation, target, timing⟩, after)
       else none
@@ -102,23 +108,26 @@ def checkBody (text : Source) (info : Metadata) (decl name receiver operation cl
 def readBody (periodic : Bool) (text : Source) (start : Nat) (info : Metadata) (decl : NameSpan) :
     Option (Worker × Nat) :=
   let name := identifier text (word text (word text start "task") "body")
-  let head := readPrefix text name.after periodic
+  let timed := usesTime periodic text name.after
+  let head := readPrefix text name.after timed
   let receiver := identifier text head.after
   let operation := identifier text (mark text receiver.after '.')
   let p := word text (mark text operation.after ';') "end"
-  let p := if periodic then word text (mark text (word text p "if") ';') "end" else p
+  let p := if timed then word text (mark text (word text p "if") ';') "end" else p
   let q := mark text (word text p "loop") ';'
   let closing := identifier text (word text q "end")
-  checkBody text info decl name receiver operation closing head.timing (mark text closing.after ';')
+  checkBody text info decl name receiver operation closing periodic timed head.timing
+    (mark text closing.after ';')
 
 def Bound (text : Source) (info : Metadata) (decl : NameSpan) (worker : Worker) : Prop :=
   Target text info worker ∧ worker.declaration = decl ∧
   sameName (metadataText text) worker.completion decl = true ∧
   sameName (metadataText text) worker.closing decl = true
 
-private theorem checkBody_sound {text info decl name receiver operation closing timing pos worker after}
-    (read : checkBody text info decl name receiver operation closing timing pos = some (worker, after)) :
-    Bound text info decl worker := by
+private theorem checkBody_sound {text info decl name receiver operation closing periodic timed timing pos worker after}
+    (read : checkBody text info decl name receiver operation closing periodic timed timing pos = some (worker, after)) :
+    Bound text info decl worker ∧ timed = (periodic && worker.target == 1) ∧
+      worker.completion = name := by
   unfold checkBody at read
   dsimp only at read
   split at read <;> try contradiction
@@ -130,14 +139,23 @@ private theorem checkBody_sound {text info decl name receiver operation closing 
   split at read <;> try contradiction
   rename_i closed
   cases read
-  obtain ⟨positive,bound,kind,arity,matched⟩ := resolve_sound rfl present
-  exact ⟨⟨positive,bound,kind,arity,matched,owner⟩, rfl, opened, closed⟩
+  obtain ⟨positive,bound,kind,arity,matched⟩ := resolve_sound rfl (not_or.mp present).1
+  exact ⟨⟨⟨positive,bound,kind,arity,matched,owner⟩, rfl, opened, closed⟩,
+    Decidable.byContradiction (not_or.mp present).2, rfl⟩
 
 theorem readBody_sound {periodic text start info decl worker after}
     (read : readBody periodic text start info decl = some (worker, after)) :
     Bound text info decl worker := by
   unfold readBody at read
-  exact checkBody_sound read
+  exact (checkBody_sound read).1
+
+theorem readBody_role {periodic text start info decl worker after}
+    (read : readBody periodic text start info decl = some (worker, after)) :
+    usesTime periodic text worker.completion.after = (periodic && worker.target == 1) := by
+  unfold readBody at read
+  have role := (checkBody_sound read).2
+  rw [role.2]
+  exact role.1
 
 def bodies (periodic : Bool) (text : Source) (info : Metadata) : List NameSpan → Nat → Option (List Worker)
   | [], pos =>

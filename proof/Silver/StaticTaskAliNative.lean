@@ -23,27 +23,28 @@ def headerCall : Fragment (Input → Need → Bytes → Line → Option Parser) 
 def graphCall : Fragment (Input → Bytes → Bytes → State → Line → Option Parser) :=
   ⟨driver_chars% "Graph_Row (State, Row, Main, Has_Entry, Source, Unit_Name, Info, Workers);", graphRow⟩
 
-/-- Graph_Row writes just the first call flag. A graph record is
-rejected in the header and after the end marker. -/
+/-- Graph_Row writes the producer's own flag for the ten-word row.
+The consumer's five-word row still follows the common worker scan.
+A graph record is rejected in the header and after the end marker. -/
 def periodicCall : Fragment (Input → Parser → Option Parser) :=
   ⟨driver_chars% r###"         --  Check_Timing has already checked the periodic worker, the
          --  protected target and all five runtime callees on this row.
-         if Periodic (Workers) then
-            State.Good := not Main and then not State.Calls (1);
-            State.Calls (1) := True;
+         if Periodic (Workers) and then Row.Count = 10 then
+            State.Good := not Main and then not State.Calls (Producer (Workers));
+            State.Calls (Producer (Workers)) := True;
             return;
          end if;"###,
     fun e state =>
       match state with
       | .graph hash release seen =>
-        if e.main || decide (Key.worker .direct 1 ∈ seen) then none else
-          some (.graph hash release (.worker .direct 1 :: seen))
+        if e.main || decide (Key.worker .direct e.producer ∈ seen) then none else
+          some (.graph hash release (.worker .direct e.producer :: seen))
       | _ => none⟩
 
 def common (e : Input) (state : Parser) (row : Line) : Option Parser :=
   if Periodic.isCall e.timing row then periodicCall.run e state else transition e state row
 
-/-- On every input row and initial state, the native write to Calls (1)
+/-- On every input row and initial state, the native producer flag write
 is precisely the transition for the projected protected edge. This proof
 uses the original inventory and its field widths, never the call result. -/
 theorem common_eq {u : Job} {ws : List Reader.Worker} {m : Bool}
@@ -55,27 +56,28 @@ theorem common_eq {u : Job} {ws : List Reader.Worker} {m : Bool}
   rw [common, Periodic.project]
   split
   · rename_i on
-    have count : ws.length = 1 := of_decide_eq_true (Bool.and_eq_true_iff.mp (Periodic.timed_call on)).1
+    have index := Periodic.producer_index (ws := ws) (Periodic.timed_call on)
     cases state with
     | header | finished => rfl
     | graph hash release seen =>
       change periodicCall.run e (.graph hash release seen) =
-        transition e (.graph hash release seen) (printedLine e.ns e.main (.worker .direct 1))
+        transition e (.graph hash release seen) (printedLine e.ns e.main (.worker .direct e.producer))
       rw [graph_selected]
-      have strings : (printedLine e.ns e.main (.worker .direct 1)).map String.ofList =
-          physical e.ns e.main (.worker .direct 1) := by
+      have strings : (printedLine e.ns e.main (.worker .direct e.producer)).map String.ofList =
+          physical e.ns e.main (.worker .direct e.producer) := by
         simp [printedLine, List.map_map, Function.comp_def]
       rw [strings]
       cases m
       · have activeCall : active false u.analysis.packageInfo.protectedRoutineCount ws.length
-            (.worker .direct 1) = true := by simp [active, count]
+            (.worker .direct e.producer) = true :=
+          Bool.and_eq_true_iff.mpr ⟨rfl, decide_eq_true index⟩
         have resolved : resolve e.ns e.main e.actions e.workers
-            (physical e.ns e.main (.worker .direct 1)) = some (.worker .direct 1) :=
+            (physical e.ns e.main (.worker .direct e.producer)) = some (.worker .direct e.producer) :=
           choose unique activeCall
-        have fit : fits (physical e.ns e.main (.worker .direct 1)) = true :=
+        have fit : fits (physical e.ns e.main (.worker .direct e.producer)) = true :=
           widths.rows false _ activeCall
         rw [register_exact e seen fit, consume, resolved]
-        by_cases duplicate : Key.worker .direct 1 ∈ seen <;>
+        by_cases duplicate : Key.worker .direct (Periodic.producer.run ws) ∈ seen <;>
           simp [enter, ordered, pattern, periodicCall, duplicate, e, original]
       · rfl
   · rfl
@@ -87,7 +89,7 @@ worker graph and the entry tail. A periodic direct call contributes its
 protected edge to the common bitset only after all six callees match. -/
 def dispatch : Fragment (Input → Step Combined) :=
   ⟨driver_chars% r###"if Periodic (Workers) then
-               Check_Timing (State, Row, Main, Source, Unit_Name, Info, Workers);
+               Check_Timing (State, Row, Main, Has_Entry, Source, Unit_Name, Info, Workers);
             end if;
             if State.Good then
                case State.Part is
@@ -205,7 +207,8 @@ def arguments (unit : Job) (workers : List Reader.Worker) (main : Bool) (stem : 
   let ns := names (String.ofList ∘ Ali.Native.spellingCode.run unit) unit.analysis.packageInfo workers
   ⟨main, stem.toList, ns.libraryName.toList, ns, unit.analysis.packageInfo.protectedRoutineCount,
     workers.length, Entries.usesEntry.run (text unit.sources) unit.analysis.packageInfo,
-    Periodic.enabled.run workers⟩
+    Periodic.enabled.run workers, Periodic.producer.run workers,
+    Periodic.aligned.run workers (Entries.usesEntry.run (text unit.sources) unit.analysis.packageInfo)⟩
 
 def readUnit (unit : Job) (workers : List Reader.Worker) (main : Bool) (stem : String)
     (final phase : Bytes) : Option Header :=
@@ -334,12 +337,13 @@ theorem extra_rows (printed : Printed u ws m final phase doc)
     exact blank printed.blank
 
 theorem readUnit_exact (printed : Printed u ws m final phase doc) (capacity : Ali.Capacities u)
-    (widths : Widths u ws) (unique : Identified u ws m) (actual : stem.toList = Ali.stem u) :
+    (widths : Widths u ws) (unique : Identified u ws m) (aligned : Periodic.Aligned u ws)
+    (actual : stem.toList = Ali.stem u) :
     readUnit u ws m stem final phase = some ⟨true, !m, true, doc.hash, doc.release⟩ := by
   obtain ⟨seen, rows, full⟩ := rows_run printed capacity widths unique
   obtain ⟨more, extras, checked⟩ := extra_rows printed widths unique
   obtain ⟨timing, layout, all⟩ := printed.timing
-  have timeRows := Periodic.scan_complete (widths.timing m) (Periodic.distinct _ _ _) layout
+  have timeRows := Periodic.scan_complete (widths.timing m) (distinct_timing widths unique) aligned layout
   have timeChecked : Periodic.coverage.run (original u ws m).timing timing = true :=
     (Periodic.coverage_exact _ _).mpr all
   have run := run_layout (d := (initial, [], [])) (e := (.finished doc.hash doc.release seen, more, timing))
@@ -405,7 +409,7 @@ theorem readUnit_records {rows : List Line} {h : Header} (physical : Ali.Layout 
   have source : e.entries = Entries.context u ws m := by
     simp only [e, Input.entries, arguments, native_names, Entries.uses_entry, Entries.context]
   have timing : e.timing = Periodic.context u ws m := by
-    simp only [e, Input.timing, arguments, native_names, Periodic.context]
+    simp only [e, Input.timing, arguments, native_names, Entries.uses_entry, Periodic.context]
   refine ⟨same, ?_, ?_⟩
   · rw [← source]
     apply Entries.audit_sound
@@ -429,9 +433,10 @@ theorem readUnit_periodic {rows : List Line} {h : Header} (physical : Ali.Layout
   ⟨records.1, Periodic.audit_sound (widths.timing m) records.2.2⟩
 
 theorem refines (printed : Printed u ws m final phase doc) (capacity : Ali.Capacities u)
-    (widths : Widths u ws) (unique : Identified u ws m) (actual : stem.toList = Ali.stem u) :
+    (widths : Widths u ws) (unique : Identified u ws m) (aligned : Periodic.Aligned u ws)
+    (actual : stem.toList = Ali.stem u) :
     readUnit u ws m stem final phase = read u ws m final phase :=
-  (readUnit_exact printed capacity widths unique actual).trans
-    (read_printed printed capacity widths unique).symm
+  (readUnit_exact printed capacity widths unique aligned actual).trans
+    (read_printed printed capacity widths unique aligned).symm
 
 end Silver.Packages.ProtectedObjects.StaticTasks.Graph.Native

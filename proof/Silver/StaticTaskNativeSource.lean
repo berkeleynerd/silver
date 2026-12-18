@@ -88,10 +88,12 @@ def specification (limit : Nat) : List String :=
     ".", "protected_routine_count", ")", ")", ";", "end", "silver_static_tasks", ";"]
 
 def periodicGuard : List String :=
-  expectedTokens "(Periodic and then (Declared.Count /= 1 or else Info.Protected_Routine_Count /= 1" ++
+  expectedTokens "(Periodic and then (Declared.Count /= Info.Protected_Routine_Count" ++
+  expectedTokens "or else (Declared.Count = 2 and then" ++
+  render "Info.Routines (2).Spec_First" [.keyword "entry"] ++ expectedTokens "not in Text'Range)" ++
   expectedTokens "or else not Unhidden (Text, (Info.Name_First, Info.Name_After))" ++
   expectedTokens "or else not Unhidden (Text, Info.Protected_Object)" ++
-  expectedTokens "or else not Unhidden (Text, Declared.Items (1).Declaration)))"
+  expectedTokens "or else (for some I in 1 .. Declared.Count => not Unhidden (Text, Declared.Items (I).Declaration))))"
 
 def commonPre : List String :=
   expectedTokens "with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length"
@@ -240,7 +242,7 @@ def implementation (limit : Nat) (syntaxTree : Declaration) (query : Lookup)
     ":", "packages", ".", "metadata", ";", "declared", ":", "topology", ";",
     "periodic", ":", "boolean", ":=", "false", ")", "return", "topology", "is",
     "result", ":", "topology", ";", "p", ":", "literal_position", ":=", "start", ";", "item", ":",
-    "worker", ";", "head", ":", "worker_prefix", ";", "begin", "if", "declared", ".", "count", "=", "0", "or", "else", "info",
+    "worker", ";", "head", ":", "worker_prefix", ";", "timed", ":", "boolean", ";", "begin", "if", "declared", ".", "count", "=", "0", "or", "else", "info",
     ".", "completed", "/=", "info", ".", "protected_routine_count", "or", "else", "info", ".", "routine_count", "/=",
     "info", ".", "protected_routine_count", "or", "else", "info", ".", "state_count", "/=", "info", ".", "protected_state_count",
     "or", "else"] ++ periodicGuard ++ [

@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import unittest
 
-from tests import periodic_fixtures
+from tests import mailbox_fixtures, periodic_fixtures
 from scripts.platforms import alire_command, native_layout, tool_environment
 
 
@@ -221,6 +221,29 @@ end Probe;
                 result = self.observe(sources)
                 self.assertEqual(result[0], "TASKS 1")
                 self.assertEqual(result[-1], row("PERIOD", period, *(site + 1 for site in sites)))
+
+    def test_periodic_mailbox_roles(self):
+        for order in mailbox_fixtures.ORDERS:
+            spec, body, main = mailbox_fixtures.units(order)
+            source = Sources(spec, body, main)
+            with self.subTest(order=order):
+                result = self.observe(source)
+                self.assertEqual(result[0], "TASKS 2")
+                self.assertEqual([r.split()[0] for r in result[-3:]],
+                                 ["WORKER", "PERIOD", "WORKER"] if order == "producer" else
+                                 ["WORKER", "WORKER", "PERIOD"])
+                self.assertEqual([r.split()[-1] for r in result if r.startswith("WORKER")],
+                                 ["1", "2"] if order == "producer" else ["2", "1"])
+                swapped = body.replace("Gate.Signal;", "Gate.Temp;").replace(
+                    "Gate.Take;", "Gate.Signal;").replace("Gate.Temp;", "Gate.Take;")
+                self.assert_rejected(Sources(spec, swapped, main))
+                for name in ("Ada", "Next", "Period"):
+                    self.assert_rejected(Sources(spec.replace("Consumer", name),
+                                                 body.replace("Consumer", name), main))
+                self.assert_rejected(source.change("body", "15811200", "15811199"))
+                self.assert_rejected(source.change("body", "Gate.Take;", "Gate.Signal;"))
+                self.assert_rejected(source.change("body", "delay until Next;", ""))
+                self.assert_rejected(source.change("body", "with Ada.Real_Time;", ""))
 
     def test_periodic_refusals(self):
         main, spec, body = (data.decode("ascii") for data in periodic_fixtures.originals().values())

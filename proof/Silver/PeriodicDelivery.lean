@@ -39,10 +39,16 @@ structure ClockDelivery (host : Host) (a : Inventory ctx sources)
       Periodic.Verified (a.timed active) output (machine.ranges unit output) ∧
       (∃ w after, a.TimedSource active w after ∧ Inventory.UnitSites sources w ∧
         let report := o.report (packageReportPath unit) (Gate.packageInput unit a.original.workers)
-        report.Split ∧ report.scanned w ∧
-        Timed.Witnesses.run w report.proofRows = true ∧
-        Timed.Census report.timed w.timing ∧
-        Accepted true a.original.workers 1 (warned report.flow) report.entries ∧
+        ∃ owner : Timed.Ordinal,
+        let binding : Timed.Binding := ⟨owner, w.timing⟩
+        Timed.Producer a.original.workers binding ∧
+        owner.number = a.timingSlot.val + 1 ∧
+        report.Split ∧ report.scanned a.original.workers binding ∧
+        report.peerScanned a.original.workers binding ∧
+        Timed.Witnesses.runFor true a.original.workers report.proofRows = true ∧
+        Timed.Census report.timed binding ∧
+        Accepted true a.original.workers unit.analysis.packageInfo.protectedRoutineCount
+          (warned report.flow) report.entries ∧
         (report.timed.ranges.map Timed.RangeRow.position).Perm
           ((machine.ranges unit output).map (fun site => site.position w.timing))) ∧
       (∀ i : Fin a.original.workers.length,
@@ -74,14 +80,19 @@ theorem clock_delivered {tools : Tools a.original.workers.length Artifact} {issu
   obtain ⟨o, observed⟩ := producer.produces output v proved
   obtain ⟨e⟩ := producer.faithful output v o observed
   have matched := report_match admitted e
-  have positive : w.timing.periodMS ≠ 0 := by rw [source.duration]; exact active
-  have one : (a.reading.job host).analysis.packageInfo.protectedRoutineCount = 1 := by
-    change a.original.finalInfo.protectedRoutineCount = 1
-    exact (a.periodic active).2.2.1
-  obtain ⟨census, claims⟩ := assessed_periodic matched source.rows positive one
-  have split := e.packageReport.split rfl w (by rw [Gate.package_input]; exact source.rows) positive
-  have scanned := assessed_mixed matched source.rows positive source.target one split
-  have witnesses := assessed_witnesses matched source.rows positive one
+  obtain ⟨owner, role, index⟩ := timed_binding source.toPeriodicSource
+  have domain : Counts (a.reading.job host).analysis.packageInfo.protectedRoutineCount
+      a.original.workers.length := by
+    change Counts a.original.finalInfo.protectedRoutineCount a.original.workers.length
+    rw [← a.bound.routines]
+    have count := a.count
+    exact ⟨a.bound.positive, a.bound.bounded, by omega⟩
+  obtain ⟨census, claims⟩ := assessed_periodic matched role domain
+  have split := e.packageReport.split rfl ⟨owner, w.timing⟩
+    (by rw [Gate.package_input]; exact role.selected)
+  have scanned := assessed_mixed matched role domain split
+  have peer := assessed_peer active index role census claims split
+  have witnesses := assessed_witnesses matched role domain
   have aligned := (Timed.original_sites census).trans
     (verified.ranges.map (fun (site : Periodic.RangeSite) => site.position w.timing)).symm
   have publication := task_requests_iff ran stable a.original.workers o.responses o.libraries
@@ -89,7 +100,7 @@ theorem clock_delivered {tools : Tools a.original.workers.length Artifact} {issu
     (task_dispatch declined admitted host .compile).2, artifact, steps, prepared_task host a,
     execution, output, p, g, v, l, b, o, ran, covered, parsed, generated, proved, libraries, built,
     total, observed, matched, e.runtime, verified,
-    ⟨w, after, source, source.toPeriodicSource.unit_sites, split, scanned,
+    ⟨w, after, source, source.toPeriodicSource.unit_sites, owner, role, index, split, scanned, peer,
       witnesses, census, claims, aligned⟩, ?_, publication.mpr ⟨matched, e.runtime⟩⟩
   intro i
   refine ⟨inventory_target host admitted i, ?_, fun rule => assessed_worker matched i rule⟩

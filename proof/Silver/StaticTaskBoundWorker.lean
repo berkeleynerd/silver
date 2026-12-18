@@ -188,7 +188,7 @@ private theorem body_order {periodic text p info d w q}
   · have live := Nat.ne_of_gt obj.1
     rw [owner] at live ⊢
     rw [opened]
-    exact ((prefix_step text _ periodic).trans (identifier_step text _).1 live).2
+    exact ((prefix_step text _ _).trans (identifier_step text _).1 live).2
   · have live := Nat.ne_of_gt op.1
     rw [action] at live ⊢
     rw [owner]
@@ -197,7 +197,7 @@ private theorem body_order {periodic text p info d w q}
     rw [closed] at live ⊢
     rw [action]
     exact (((((((punctuation text _ ';').trans (keyword text _ "end")).trans
-      (guard_step text _ periodic)).trans (keyword text _ "loop")).trans (punctuation text _ ';')).trans
+      (guard_step text _ _)).trans (keyword text _ "loop")).trans (punctuation text _ ';')).trans
       (keyword text _ "end")).trans (identifier_step text _).1 live).2
   · rw [cursor, closed]
     exact punctuation text _ ';'
@@ -267,6 +267,26 @@ include member in
 theorem name_member : w.declaration ∈ a.original.names := by
   rw [← a.order]
   exact List.mem_map.mpr ⟨w, member, rfl⟩
+
+private theorem object_allowed {text pos info}
+    (present : declarations text pos info ≠ []) :
+    validName (metadataText text) info.protectedObject = true := by
+  apply Bool.of_not_eq_false
+  intro absent
+  simp [declarations, chooseDeclarations, absent] at present
+
+include member in
+/-- The declaration guard on the specification excludes a worker sharing
+the object's name. Both spans retain that distinction on the packed source
+used for proof and synchronization evidence. -/
+theorem not_object :
+    sameName (metadataText (sources.pool.take sources.used)) w.declaration
+      a.original.finalInfo.protectedObject = false := by
+  have permitted := (declarations_shape a.declared).2.2.2.1 _ (name_member a w member)
+  simp only [allowed, Bool.and_eq_true, Bool.not_eq_true'] at permitted
+  change sameName _ _ a.original.completed.info.protectedObject = false
+  rw [a.original.owner, full_name a.original.valid permitted.1.1.1.1 (object_allowed a.declared)]
+  exact permitted.1.2
 
 include member in
 theorem order :

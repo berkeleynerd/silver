@@ -1,0 +1,40 @@
+# Independent review of periodic mailbox proof correspondence
+
+**2026-12-18 UTC · Linux x86-64 · #421, #605 and #606**
+
+I found no blocking mismatch or required repair in the composed proof at `d34b71aa4ae70f0bbc3d3b76a5835f05bf783171` relative to `7f67ebc12e7cb839214ea8b3e1eb789238be0601`. I traced both worker orders from the original declarations through the ALI and decoded application reports to the verified workload and the publication request. This disposition depends on the producer and physical reader premises below. Complete validation and the owner's merge decision remain separate.
+
+## Original declarations and job
+
+`InspectNative.Physical.comparison` and `selected_reading` use the same packed bundle and storage for the preceding finite analysis and the fallback inspection. In `PeriodicSource`, coverage of both actions and the checked second introducer force the peer to target the entry with empty timing. In `PeriodicAccepted`, `TimedSource.declaration_order` gives the following cases. I compared the ordinal choices with `src/silver_static_tasks.adb` lines 244–287, `src/silver_static_task_evidence.adb` lines 300–326 and `src/silver_library_reports.adb` lines 1079–1088.
+
+| Declaration order | Timed execution index | ALI producer and report owner | Entry caller |
+| --- | ---: | ---: | ---: |
+| Producer, consumer | 0 | 1 | 2 |
+| Consumer, producer | 1 | 2 | 1 |
+
+`clock_roles` and `timed_binding` derive the two one-based choices from the same inventory. `ali_barrier` uses the introducer in the original source. `BoundWorker` and `operation_eq_action` connect each selected operation spelling in the body to its declaration. `PreparedTask` fixes the three unit texts, libraries, job, project, proof and build commands. The `configurationText` in `ProtectedToolProject` agrees with `src/silver.adb` lines 222–230 on Jorvik, the seven restrictions and sequential elaboration.
+
+## The ALI files in the delivery argument
+
+`ClockDelivery.invocation` retains `issued unit output v o` and `ReportsMatch o.responses unit a.original.workers`. The physical row results are separate theorems applicable to that observation. Specifically, `Producer.faithful` at those same arguments supplies `Evidence`. Its four `observed` equations reduce `Graph.openFiles` to the same files as in `calls_at_paths`. The two `Printed.layout` fields supply the lexical layouts and `distinct false` supplies `Graph.Identified` for the package. These are precisely the additional file and identity inputs for `ali_entry_caller`, `ali_periodic_caller` and `ali_mailbox` in `StaticTaskProjection`. No second invocation or independently chosen worker list is needed.
+
+* For sufficiency, `report_match` uses source-derived widths and alignment, the printed layout, the file and path premises and checksum and release agreement. For necessity, `accepted_reads` and `readUnit_records` recover the two reads, phase equality and the entry and timing scans from successful assessment and lexical layout. That direction does not require the producer's printed census. The entry census preserves the single caller, the queue operand and the absence of entry calls from Main.
+* I compared `PeriodicAli`, `PeriodicAliSource`, `PeriodicAliScan`, the common graph and `StaticTaskAliNative` with the task evidence reader at lines 121–177, 259–298, 331–700 and 720–800. The same stream feeds the timing, common and entry scans. The timing scan requires a separate instance, calls, proof, lock and effects chain in that order per worker. Interleaving between workers is allowed. The producer's ten-field call row reaches its own common call bit only after all six operands match. The five-field peer call and both locks still use the common owner and target comparisons. The entry suffix scan continues beyond the 40-field counter saturation point.
+* The 39-field producer effects row tests both the protected object and clock state in columns 14–15 and again in 23–24. Only the object is an output. The 38-field peer row has just the object as input and output and the object-qualified entry in column 34. Both reject extra tail fields. These tests follow from the required shapes and `Periodic.present`. In `StaticTaskWidths`, `mailbox_objects` separates the object from the tasks using the original name guards, separates the tasks using graph identity and excludes the runtime clock spelling using the underscore rule. This also separates the two producer inputs. The fixed-width membership argument in `PeriodicAliGroups` gives exact permutations for the six callees and the four synchronization names.
+
+## Report and discharge
+
+I compared the selectors, slot arithmetic, exact witness scan and assumption tests in `StaticTaskPolicySource`, `PeriodicPolicy`, `PeriodicWitness` and `PeriodicReferences` with `src/silver_library_reports.adb` lines 1206–1237, 1317–1349, 2104–2145, 2359–2399, 2697–2722, 2766–2849 and 2913–2954. The source reconstructions pin the relevant SPARK text. The interpretation of the paired fragments, including the selector conditions, still requires review.
+
+* One decoded proof list supplies the declaration and range columns. The four declaration slots each test a particular owner and rule. The five remaining slots test the selected owner and the actual two dots, two minus signs and plus sign. `UnitSites` and `Timed.original_sites` connect the offsets to the body and `Verified.ranges` connects them to that generation's checks.
+* The earlier peer-list finding is resolved at this target. `Projection.Split` retains the ordinary projection at each observed claim and all external edges by actual worker and predicate. `assessed_mixed` requires six and twelve producer references. The successful census confines all fifteen time edges to that producer. `assessed_peer` uses this exclusion, `peer_target`, the accepted claims and `reconstruct` to recover both whole peer lists at the issued package path. They contain only entry Effects for the Effects claim and entry Effects plus AoRTE for the AoRTE claim. An advisory affects only the corresponding action's own Effects claim.
+* `OperationSafe` includes the installed protected body and its source check group for each action. `Coverage` indexes the scalar checks and allows only the stated external refinement and elimination premises. `Periodic.Verified` includes the required structural duties for each worker and the five range occurrences. The finite discharge result precedes the bounded solver premise. `task_requests_iff` uses the same generated output and artifact with stable originals and report inputs.
+
+## Scope and review record
+
+The producer supplies authentic, stable observations, faithful normalization including the split, printed censuses, distinct graph names and successful file services. The projection starts after decoding and entity resolution. The raw policy and Why and SARIF checks remain separate. The physical comparison takes the worker interpretation, execution equations, native contracts, outer readers and storage as parameters. A closed witness for those physical assumptions and the separate trace uniqueness question remain open under #542. The result ends at the request to publish. It gives no filesystem success, scheduling or receipt guarantee.
+
+Selected GPT-6.3 Astra Max. Local turn metadata confirms `gpt-6.3-astra` and `max`. Backend revision and billing were unavailable. I read the earlier execution, native and runtime reviews and performed short read-only inspections on guest CPU 2. I launched no test, build, proof or runtime job. The lead reported complete Lean and regression successes, five successful focused native selections and a pending complete native audit. I did not independently validate those runs.
+
+The review spanned at least 160 seconds from 16:24:54.846 to 16:27:35.059 UTC. At that checkpoint the local session counter reported 3,154,004 input tokens including 2,928,239 cached and 5,904 output tokens, 3,159,908 total counting repeated context. This excludes the final reporting steps.

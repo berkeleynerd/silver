@@ -26,11 +26,20 @@ def Item.label : Item → Bytes
   | .initialized => driver_chars% "Initialized_States"
   | .volatiles => driver_chars% "Volatiles"
   | .synchronized => driver_chars% "Synchronized_Objects"
+  | .entryProof => driver_chars% "Entry_Proof"
+  | .consumerInstance => driver_chars% "Consumer_Instance"
+  | .consumerCalls => driver_chars% "Consumer_Calls"
+  | .consumerProof => driver_chars% "Consumer_Proof"
+  | .consumerLock => driver_chars% "Consumer_Lock"
+  | .consumerEffects => driver_chars% "Consumer_Effects"
+  | .mailboxSync => driver_chars% "Mailbox_Sync"
 
 def declaration : Bytes :=
   driver_chars% "   type Periodic_Item is\n     (" ++
     List.intercalate (driver_chars% ", ") ((slots.take 6).map Item.label) ++
-    driver_chars% ",\n      " ++ List.intercalate (driver_chars% ", ") ((slots.drop 6).map Item.label) ++
+    driver_chars% ",\n      " ++ List.intercalate (driver_chars% ", ") (((slots.drop 6).take 5).map Item.label) ++
+    driver_chars% ",\n      " ++ List.intercalate (driver_chars% ", ") (((slots.drop 11).take 5).map Item.label) ++
+    driver_chars% ",\n      " ++ List.intercalate (driver_chars% ", ") ((slots.drop 16).map Item.label) ++
     driver_chars% ");\n   type Periodic_Set is array (Periodic_Item) of Boolean;"
 
 def Value.render : Value → Bytes
@@ -41,6 +50,10 @@ def Value.render : Value → Bytes
   | .worker => driver_chars% "Worker_Name"
   | .task => driver_chars% "Worker_Name & " ++ quote taskSuffix.toList
   | .singleton => driver_chars% "Object_Name"
+  | .entryAction => driver_chars% "Entry_Action"
+  | .entryName => driver_chars% "Entry_Name"
+  | .peer => driver_chars% "Peer_Name"
+  | .peerTask => driver_chars% "Peer_Name & " ++ quote taskSuffix.toList
 
 /-- All indices are zero-based internally. The actual reader compares
 one-based fields. The arity and index bounds are proved for every key. -/
@@ -77,7 +90,13 @@ def matcher : Fragment (Env → Item → Line → Bool) :=
       Action_Name : constant String := Object_Name & "### ++ quote actionSuffix.toList ++
     driver_chars% r###" & Spelling (Source, Info.Routines (1).Spec_Name);
       Worker_Name : constant String := Unit_Name & "### ++ quote separator.toList ++
-    driver_chars% r###" & Spelling (Source, Workers.Items (1).Declaration);
+    driver_chars% r###" & Spelling (Source, Workers.Items (Producer (Workers)).Declaration);
+      Peer_Name : constant String := Unit_Name & "### ++ quote separator.toList ++
+    driver_chars% r###" & Spelling (Source, Workers.Items (Consumer (Workers)).Declaration);
+      Entry_Action : constant String := Object_Name & "### ++ quote actionSuffix.toList ++
+    driver_chars% r###" & Spelling (Source, Info.Routines (2).Spec_Name);
+      Entry_Name : constant String := Object_Name & "### ++ quote separator.toList ++
+    driver_chars% r###" & Spelling (Source, Info.Routines (2).Spec_Name);
    begin
       case Item is
 "### ++ List.intercalate ['\n'] (slots.map Item.render) ++ driver_chars% r###"
@@ -95,7 +114,7 @@ def orderSource : Bytes :=
 
 def inspector : Fragment (Env → Seen → Line → Option Seen) :=
   ⟨driver_chars% r###"   procedure Check_Timing
-     (State : in out Parser; Row : Line; Main : Boolean; Source, Unit_Name : String;
+     (State : in out Parser; Row : Line; Main, Has_Entry : Boolean; Source, Unit_Name : String;
       Info : Packages.Metadata; Workers : Tasks.Topology)
      with Global => null, Pre => Bounded (Unit_Name)
    is
@@ -108,17 +127,22 @@ def inspector : Fragment (Env → Seen → Line → Option Seen) :=
          or else Matches (F (2), "### ++ quote Kind.locking.tag.toList ++ driver_chars% r###")
          or else (Matches (F (2), "### ++ quote Entries.globalsTag ++ driver_chars% r###") and then
            ((Row.Count >= 6 and then Matches (F (6), "### ++ quote Entries.taskKind ++ driver_chars% r###"))
-            or else (Row.Count >= 3 and then Matches (F (3),
-              Unit_Name & "### ++ quote separator.toList ++
-    driver_chars% " & Spelling (Source, Workers.Items (1).Declaration) & " ++ quote taskSuffix.toList ++
-    driver_chars% r###"))))
+            or else (Row.Count >= 3 and then
+              (Matches (F (3), Unit_Name & "### ++ quote separator.toList ++
+    driver_chars% " & Spelling (Source, Workers.Items (Producer (Workers)).Declaration) & " ++ quote taskSuffix.toList ++
+    driver_chars% r###")
+               or else (Has_Entry and then Matches (F (3),
+                 Unit_Name & "### ++ quote separator.toList ++
+    driver_chars% " & Spelling (Source, Workers.Items (Consumer (Workers)).Declaration) & " ++ quote taskSuffix.toList ++
+    driver_chars% r###"))))))
          or else Matches (F (2), "### ++ quote remoteTag.toList ++ driver_chars% r###")
          or else Matches (F (2), "### ++ quote initTag.toList ++ driver_chars% r###")
          or else Matches (F (2), "### ++ quote volatileTag.toList ++ driver_chars% r###")
          or else Matches (F (2), "### ++ quote syncTag.toList ++ driver_chars% r###"))
       then
+         if not Aligned (Workers, Has_Entry) then State.Good := False; return; end if;
          for Item in Periodic_Item loop
-            if Timing_Required (Item, Main)
+            if Timing_Required (Item, Main, Has_Entry)
               and then Timing_Match (Item, Row, Main, Source, Unit_Name, Info, Workers)
             then
                State.Good := not State.Timing (Item) and then In_Order (Item, State.Timing);
@@ -133,12 +157,18 @@ def inspector : Fragment (Env → Seen → Line → Option Seen) :=
 def source : Bytes := List.intercalate ['\n', '\n']
   [driver_chars% "   function Periodic (Workers : Tasks.Topology) return Boolean is\n     (" ++
      enabled.source ++ driver_chars% ")\n     with Global => null;",
-   driver_chars% "   function Timing_Required (Item : Periodic_Item; Main : Boolean) return Boolean is\n     (" ++
+   driver_chars% "   function Producer (Workers : Tasks.Topology) return Tasks.Worker_Index is\n     (" ++
+     producer.source ++ driver_chars% ")\n     with Global => null;",
+   driver_chars% "   function Consumer (Workers : Tasks.Topology) return Tasks.Worker_Index is\n     (" ++
+     consumer.source ++ driver_chars% ")\n     with Global => null;",
+   driver_chars% "   function Aligned (Workers : Tasks.Topology; Has_Entry : Boolean) return Boolean is\n     (" ++
+     aligned.source ++ driver_chars% ")\n     with Global => null;",
+   driver_chars% "   function Timing_Required (Item : Periodic_Item; Main, Has_Entry : Boolean) return Boolean is\n     (" ++
      required.source ++ driver_chars% ")\n     with Global => null;",
    matcher.source, orderSource, inspector.source]
 
 def coverage : Fragment (Env → Seen → Bool) :=
   ⟨driver_chars% r###"not Periodic (Workers) or else
-        (for all Item in Periodic_Item => State.Timing (Item) = Timing_Required (Item, Main))"###, covered⟩
+        (for all Item in Periodic_Item => State.Timing (Item) = Timing_Required (Item, Main, Has_Entry))"###, covered⟩
 
 end Silver.Packages.ProtectedObjects.StaticTasks.Graph.Periodic

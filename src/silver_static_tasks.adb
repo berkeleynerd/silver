@@ -239,15 +239,19 @@ package body Silver_Static_Tasks with SPARK_Mode => On is
       P : Literal_Position := Start;
       Item : Worker;
       Head : Worker_Prefix;
+      Timed : Boolean;
    begin
       if Declared.Count = 0 or else Info.Completed /= Info.Protected_Routine_Count
         or else Info.Routine_Count /= Info.Protected_Routine_Count
         or else Info.State_Count /= Info.Protected_State_Count
         or else (Periodic and then
-          (Declared.Count /= 1 or else Info.Protected_Routine_Count /= 1
+          (Declared.Count /= Info.Protected_Routine_Count
+           or else (Declared.Count = 2 and then
+             Word (Text, Info.Routines (2).Spec_First, "entry") not in Text'Range)
            or else not Unhidden (Text, (Info.Name_First, Info.Name_After))
            or else not Unhidden (Text, Info.Protected_Object)
-           or else not Unhidden (Text, Declared.Items (1).Declaration)))
+           or else (for some I in 1 .. Declared.Count =>
+             not Unhidden (Text, Declared.Items (I).Declaration))))
       then return Empty; end if;
       for I in 1 .. Declared.Count loop
          pragma Loop_Invariant (for all J in 1 .. I - 1 =>
@@ -256,15 +260,21 @@ package body Silver_Static_Tasks with SPARK_Mode => On is
          P := Word (Text, Word (Text, P, "task"), "body");
          Item.Completion := Identifier (Text, P);
          if not Packages.Same_Name (Text, Item.Completion, Item.Declaration) then return Empty; end if;
-         Head := Read_Prefix (Text, Item.Completion.After, Periodic);
+         --  The context applies to the whole unit, but only the procedure
+         --  caller has the declarations, guard and delay. Resolve the call
+         --  below before accepting this choice of prefix.
+         Timed := Periodic and then Word (Text, Word (Text, Item.Completion.After, "is"), "use") /= 0;
+         Head := Read_Prefix (Text, Item.Completion.After, Timed);
          Item.Timing := Head.Timing;
          Item.Object_Name := Identifier (Text, Head.After);
          if not Packages.Same_Name (Text, Item.Object_Name, Info.Protected_Object) then return Empty; end if;
          Item.Operation_Name := Identifier (Text, Mark (Text, Item.Object_Name.After, '.'));
          Item.Target := Resolve (Text, Item.Operation_Name, Info);
-         if Item.Target = 0 then return Empty; end if;
+         if Item.Target = 0 or else Timed /= (Periodic and then Item.Target = 1) then
+            return Empty;
+         end if;
          P := Word (Text, Mark (Text, Item.Operation_Name.After, ';'), "end");
-         if Periodic then
+         if Timed then
             P := Word (Text, Mark (Text, Word (Text, P, "if"), ';'), "end");
          end if;
          P := Mark (Text, Word (Text, P, "loop"), ';');

@@ -51,6 +51,111 @@ theorem keyword (text : Source) (p : Nat) (s : String) : Advance p (word text p 
   · exact (identifier_step text p).2
   · exact fun no => False.elim (no rfl)
 
+/- The worker reader sees the prefix ending at the package body.
+Valid_Task_Entries reads the full packed source. A keyword followed by
+a byte in the prefix has the same token boundary in both views. -/
+private theorem comment_extend {text rest : Source} (extra : Source)
+    (parsed : Comment text rest) (live : rest ≠ []) :
+    Comment (text ++ extra) (rest ++ extra) := by
+  induction parsed with
+  | eof => contradiction
+  | stop c tail line => exact .stop c _ line
+  | character c _ _ line _ ih => exact .character c _ _ line (ih live)
+
+private theorem trivia_extend {text rest : Source} (extra : Source)
+    (parsed : Trivia text rest) (live : 2 ≤ rest.length) :
+    Trivia (text ++ extra) (rest ++ extra) := by
+  induction parsed with
+  | eof => contradiction
+  | stop c tail space plain =>
+    cases tail with
+    | nil => contradiction
+    | cons d tail => exact .stop c _ space plain
+  | space c _ _ blank _ ih => exact .space c _ _ blank (ih live)
+  | comment _ tail _ comment trivia ih =>
+    have nonempty : tail ≠ [] := by
+      obtain ⟨span, eq⟩ := trivia_partition trivia
+      rw [eq]
+      intro empty
+      simp at empty
+      simp [empty.2] at live
+    exact .comment _ _ _ (comment_extend extra comment nonempty) (ih live)
+
+private theorem skip_extend {text : Source} {pos : Nat} (extra : Source)
+    (before : pos ≤ text.length + 1) (live : Compose.skipAt text pos < text.length) :
+    Compose.skipAt (text ++ extra) pos = Compose.skipAt text pos := by
+  by_cases zero : pos = 0
+  · simp [Compose.skipAt, zero]
+  simp only [Compose.skipAt, zero, ↓reduceIte, Cursor.triviaPosition, Cursor.endPosition] at live ⊢
+  have remaining : 2 ≤ (triviaEnd (Cursor.remaining text pos)).length := by omega
+  rw [show Cursor.remaining (text ++ extra) pos = Cursor.remaining text pos ++ extra from
+    List.drop_append_of_le_length (by omega), trivia_sound (trivia_extend extra
+      (trivia_complete (Cursor.remaining text pos)) remaining)]
+  simp only [List.length_append]
+  omega
+
+private theorem byte_extend {text : Source} {pos : Nat} (extra : Source)
+    (inside : 1 ≤ pos ∧ pos ≤ text.length) :
+    Cursor.byteAt (text ++ extra) pos = Cursor.byteAt text pos := by
+  simp only [Cursor.byteAt, List.getD_eq_getElem?_getD,
+    List.getElem?_append_left (by omega : pos - 1 < text.length)]
+
+private theorem tail_extend {text bytes : Source} {pos after : Nat} {previous : Bool} (extra : Source)
+    (parsed : Named.IdentifierTail text pos previous bytes after)
+    (start : 1 ≤ pos) (live : after ≤ text.length) :
+    Named.IdentifierTail (text ++ extra) pos previous bytes after := by
+  induction parsed with
+  | stop ending =>
+    exact .stop (Or.inr (by rw [byte_extend extra ⟨start, live⟩]; exact ending.resolve_left (by omega)))
+  | character bound char allowed _ ih =>
+    have same := byte_extend extra ⟨start, bound⟩
+    rw [← same]
+    exact .character (by rw [List.length_append]; omega)
+      (by rw [same]; exact char) (by rw [same]; exact allowed)
+      (by rw [same]; exact ih (by omega) live)
+
+private theorem identifier_extend {text bytes : Source} {pos after : Nat} (extra : Source)
+    (parsed : Named.IdentifierAt text pos bytes after)
+    (start : 1 ≤ pos) (live : after ≤ text.length) :
+    Named.IdentifierAt (text ++ extra) pos bytes after := by
+  cases parsed with
+  | identifier bound first rest =>
+    have same := byte_extend extra ⟨start, bound⟩
+    rw [← same]
+    exact .identifier (by rw [List.length_append]; omega) (by rw [same]; exact first)
+      (tail_extend extra rest (by omega) live)
+
+/-- The second introducer recognized by Completions is also recognized
+by the full application check, with the same original cursor and end. -/
+theorem package_word_extend {text : Source} {pos : Nat} {s : String} (extra : Source)
+    (live : 1 ≤ word text pos s ∧ word text pos s ≤ text.length) :
+    packageWord (text ++ extra) pos s = word text pos s := by
+  have positive := keyword _ _ _ (Nat.ne_of_gt live.1)
+  have before : pos ≤ text.length + 1 := by omega
+  simp only [word, identifier, Reader.next, before, ↓reduceIte] at live ⊢
+  by_cases failed : Compose.nameAfter text (Compose.skipAt text pos) = 0
+  · simp [failed] at live
+  simp only [failed, ↓reduceIte] at live ⊢
+  split at live
+  · rename_i named
+    rw [ite_eq_left named]
+    have head := Nat.pos_of_ne_zero named.1
+    have advanced := (Compose.Expressions.model_name_advances text _ failed).2
+    have endEq : Compose.nameAfter (text ++ extra) (Compose.skipAt text pos) =
+        Compose.nameAfter text (Compose.skipAt text pos) := by
+      simp only [Compose.nameAfter, named.1, ↓reduceIte] at failed live ⊢
+      obtain ⟨bytes, parsed⟩ := Named.identifierEnd_sound _ _ failed
+      exact Named.identifierEnd_complete (identifier_extend extra parsed head live.2)
+    dsimp only [packageWord]
+    rw [skip_extend extra before (Nat.lt_of_lt_of_le advanced live.2), endEq]
+    apply ite_eq_left
+    refine ⟨named.1, advanced, ?_⟩
+    simp only [Named.nameIs, Bool.and_eq_true, decide_eq_true_eq] at named ⊢
+    refine ⟨named.2.1, fun i => ?_⟩
+    rw [byte_extend extra (by omega)]
+    exact named.2.2 i
+  · omega
+
 theorem punctuation (text : Source) (p : Nat) (c : Char) : Advance p (mark text p c) := by
   dsimp only [mark]
   split
@@ -252,8 +357,8 @@ theorem captured {text p} (live : (readPrefix text p true).after ≠ 0) :
   accepted (at_capture text (word text p "is")) (readPrefix text p true)
     (by simp only [readPrefix, Bool.not_true, Bool.false_eq_true, ↓reduceIte]) live
 
-theorem checked_fields {text info decl name obj op closing timing p w q}
-    (ok : checkBody text info decl name obj op closing timing p = some (w,q)) :
+theorem checked_fields {text info decl name obj op closing periodic timed timing p w q}
+    (ok : checkBody text info decl name obj op closing periodic timed timing p = some (w,q)) :
     w.completion = name ∧ w.objectName = obj ∧ w.operationName = op ∧ w.closing = closing ∧
     w.timing = timing ∧ q = p := by
   unfold checkBody at ok
@@ -267,16 +372,17 @@ theorem checked_fields {text info decl name obj op closing timing p w q}
 
 theorem source_head {periodic text p info d w q}
     (parsed : readBody periodic text p info d = some (w,q)) :
-    let head := readPrefix text w.completion.after periodic
+    let head := readPrefix text w.completion.after (periodic && w.target == 1)
     head.after ≠ 0 ∧ w.timing = head.timing ∧ w.objectName = identifier text head.after ∧
       head.after ≤ w.objectName.first := by
+  have role := readBody_role parsed
   have owner := (readBody_sound parsed).1.2.2.2.2.2
   have valid := (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp owner).1).1
   have live := (of_decide_eq_true (Bool.and_eq_true_iff.mp valid).1).2.2.2.1
   unfold readBody at parsed
   obtain ⟨opened, obj, _, _, timing, _⟩ := checked_fields parsed
   dsimp only
-  rw [opened, obj, timing]
+  rw [← role, opened, obj, timing]
   rw [obj] at live
   have step := (identifier_step text _).1 (Nat.ne_of_gt live)
   exact ⟨step.1, rfl, rfl, step.2⟩

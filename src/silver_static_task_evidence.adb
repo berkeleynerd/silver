@@ -192,7 +192,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
    type Entry_Set is array (Entry_Item) of Boolean;
    type Periodic_Item is
      (Unit_Proof, Action_Proof, Worker_Instance, Worker_Calls, Worker_Proof, Worker_Lock,
-      Worker_Effects, Remote_States, Initialized_States, Volatiles, Synchronized_Objects);
+      Worker_Effects, Remote_States, Initialized_States, Volatiles, Synchronized_Objects,
+      Entry_Proof, Consumer_Instance, Consumer_Calls, Consumer_Proof, Consumer_Lock,
+      Consumer_Effects, Mailbox_Sync);
    type Periodic_Set is array (Periodic_Item) of Boolean;
    type Parser is record
       Good : Boolean := True;
@@ -296,11 +298,31 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
    end Entry_Match;
 
    function Periodic (Workers : Tasks.Topology) return Boolean is
-     (Workers.Count = 1 and then Workers.Items (1).Timing.Period_MS > 0)
+     ((Workers.Count >= 1 and then Workers.Items (1).Timing.Period_MS > 0)
+      or else (Workers.Count = 2 and then Workers.Items (2).Timing.Period_MS > 0))
      with Global => null;
 
-   function Timing_Required (Item : Periodic_Item; Main : Boolean) return Boolean is
-     (not Main or else Item = Unit_Proof)
+   function Producer (Workers : Tasks.Topology) return Tasks.Worker_Index is
+     (if Workers.Items (1).Timing.Period_MS > 0 then 1 else 2)
+     with Global => null;
+
+   function Consumer (Workers : Tasks.Topology) return Tasks.Worker_Index is
+     (if Producer (Workers) = 1 then 2 else 1)
+     with Global => null;
+
+   function Aligned (Workers : Tasks.Topology; Has_Entry : Boolean) return Boolean is
+     (Workers.Items (Producer (Workers)).Target = 1
+      and then (if Has_Entry then
+        Workers.Count = 2 and then Workers.Items (Consumer (Workers)).Target = 2
+        and then Workers.Items (Consumer (Workers)).Timing.Period_MS = 0
+        else Workers.Count = 1))
+     with Global => null;
+
+   function Timing_Required (Item : Periodic_Item; Main, Has_Entry : Boolean) return Boolean is
+     (if Main then Item = Unit_Proof
+      elsif Item = Synchronized_Objects then not Has_Entry
+      elsif Item in Entry_Proof .. Mailbox_Sync then Has_Entry
+      else True)
      with Global => null;
 
    --  GNAT emits sets of callees, inputs and synchronized objects. Check
@@ -314,7 +336,10 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
       F : Word_Array renames Row.Fields;
       Object_Name : constant String := Unit_Name & "__" & Spelling (Source, Info.Protected_Object);
       Action_Name : constant String := Object_Name & "T__" & Spelling (Source, Info.Routines (1).Spec_Name);
-      Worker_Name : constant String := Unit_Name & "__" & Spelling (Source, Workers.Items (1).Declaration);
+      Worker_Name : constant String := Unit_Name & "__" & Spelling (Source, Workers.Items (Producer (Workers)).Declaration);
+      Peer_Name : constant String := Unit_Name & "__" & Spelling (Source, Workers.Items (Consumer (Workers)).Declaration);
+      Entry_Action : constant String := Object_Name & "T__" & Spelling (Source, Info.Routines (2).Spec_Name);
+      Entry_Name : constant String := Object_Name & "__" & Spelling (Source, Info.Routines (2).Spec_Name);
    begin
       case Item is
          when Unit_Proof =>
@@ -428,6 +453,81 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
               and then (for some J in 4 .. 6 => Matches (F (J), Object_Name))
               and then (for some J in 4 .. 6 => Matches (F (J), Worker_Name))
               and then (for some J in 4 .. 6 => Matches (F (J), "ada___ada__real_time__clock_time"));
+         when Entry_Proof =>
+            return Row.Count = 4
+              and then Matches (F (2), "EK_PROOF_DEPENDENCIES")
+              and then Matches (F (3), Entry_Action)
+              and then Matches (F (4), "0");
+         when Consumer_Instance =>
+            return Row.Count = 5
+              and then Matches (F (2), "EK_TASK_INSTANCE")
+              and then Matches (F (3), Peer_Name & "TK")
+              and then Matches (F (4), Peer_Name)
+              and then Matches (F (5), "1");
+         when Consumer_Calls =>
+            return Row.Count = 5
+              and then Matches (F (2), "EK_DIRECT_CALLS")
+              and then Matches (F (3), Peer_Name & "TK")
+              and then Matches (F (4), "1")
+              and then Matches (F (5), Entry_Action);
+         when Consumer_Proof =>
+            return Row.Count = 4
+              and then Matches (F (2), "EK_PROOF_DEPENDENCIES")
+              and then Matches (F (3), Peer_Name & "TK")
+              and then Matches (F (4), "0");
+         when Consumer_Lock =>
+            return Row.Count = 5
+              and then Matches (F (2), "EK_LOCKING_CALL")
+              and then Matches (F (3), Peer_Name & "TK")
+              and then Matches (F (4), Object_Name)
+              and then Matches (F (5), Entry_Action);
+         when Consumer_Effects =>
+            return Row.Count = 38
+              and then Matches (F (2), "EK_GLOBALS")
+              and then Matches (F (3), Peer_Name & "TK")
+              and then Matches (F (4), "local")
+              and then Matches (F (5), "FALSE")
+              and then Matches (F (6), "E_TASK_TYPE")
+              and then Matches (F (7), "ORIGIN_FLOW")
+              and then Matches (F (8), "1")
+              and then Matches (F (9), Unit_Name)
+              and then Matches (F (10), "proper_proof_in")
+              and then Matches (F (11), "0")
+              and then Matches (F (12), "proper_input")
+              and then Matches (F (13), "1")
+              and then Matches (F (14), Object_Name)
+              and then Matches (F (15), "proper_output")
+              and then Matches (F (16), "1")
+              and then Matches (F (17), Object_Name)
+              and then Matches (F (18), "refined_proof_in")
+              and then Matches (F (19), "0")
+              and then Matches (F (20), "refined_input")
+              and then Matches (F (21), "1")
+              and then Matches (F (22), Object_Name)
+              and then Matches (F (23), "refined_output")
+              and then Matches (F (24), "1")
+              and then Matches (F (25), Object_Name)
+              and then Matches (F (26), "calls_proof")
+              and then Matches (F (27), "0")
+              and then Matches (F (28), "calls")
+              and then Matches (F (29), "0")
+              and then Matches (F (30), "calls_conditional")
+              and then Matches (F (31), "0")
+              and then Matches (F (32), "ENTRY_CALLS")
+              and then Matches (F (33), "1")
+              and then Matches (F (34), Entry_Name)
+              and then Matches (F (35), "SUSPENDS_ON")
+              and then Matches (F (36), "0")
+              and then Matches (F (37), "UNSYNCH_ACCESSES")
+              and then Matches (F (38), "0");
+         when Mailbox_Sync =>
+            return Row.Count = 7
+              and then Matches (F (2), "EK_SYNCHRONIZED")
+              and then Matches (F (3), "4")
+              and then (for some J in 4 .. 7 => Matches (F (J), Object_Name))
+              and then (for some J in 4 .. 7 => Matches (F (J), Worker_Name))
+              and then (for some J in 4 .. 7 => Matches (F (J), Peer_Name))
+              and then (for some J in 4 .. 7 => Matches (F (J), "ada___ada__real_time__clock_time"));
       end case;
    end Timing_Match;
 
@@ -437,11 +537,15 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
          when Worker_Proof => Seen (Worker_Calls),
          when Worker_Lock => Seen (Worker_Proof),
          when Worker_Effects => Seen (Worker_Lock),
+         when Consumer_Calls => Seen (Consumer_Instance),
+         when Consumer_Proof => Seen (Consumer_Calls),
+         when Consumer_Lock => Seen (Consumer_Proof),
+         when Consumer_Effects => Seen (Consumer_Lock),
          when others => True)
      with Global => null;
 
    procedure Check_Timing
-     (State : in out Parser; Row : Line; Main : Boolean; Source, Unit_Name : String;
+     (State : in out Parser; Row : Line; Main, Has_Entry : Boolean; Source, Unit_Name : String;
       Info : Packages.Metadata; Workers : Tasks.Topology)
      with Global => null, Pre => Bounded (Unit_Name)
    is
@@ -454,15 +558,18 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
          or else Matches (F (2), "EK_LOCKING_CALL")
          or else (Matches (F (2), "EK_GLOBALS") and then
            ((Row.Count >= 6 and then Matches (F (6), "E_TASK_TYPE"))
-            or else (Row.Count >= 3 and then Matches (F (3),
-              Unit_Name & "__" & Spelling (Source, Workers.Items (1).Declaration) & "TK"))))
+            or else (Row.Count >= 3 and then
+              (Matches (F (3), Unit_Name & "__" & Spelling (Source, Workers.Items (Producer (Workers)).Declaration) & "TK")
+               or else (Has_Entry and then Matches (F (3),
+                 Unit_Name & "__" & Spelling (Source, Workers.Items (Consumer (Workers)).Declaration) & "TK"))))))
          or else Matches (F (2), "EK_REMOTE_STATES")
          or else Matches (F (2), "EK_PREDEF_INIT_ENTITIES")
          or else Matches (F (2), "EK_VOLATILES")
          or else Matches (F (2), "EK_SYNCHRONIZED"))
       then
+         if not Aligned (Workers, Has_Entry) then State.Good := False; return; end if;
          for Item in Periodic_Item loop
-            if Timing_Required (Item, Main)
+            if Timing_Required (Item, Main, Has_Entry)
               and then Timing_Match (Item, Row, Main, Source, Unit_Name, Info, Workers)
             then
                State.Good := not State.Timing (Item) and then In_Order (Item, State.Timing);
@@ -532,9 +639,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
          end if;
          --  Check_Timing has already checked the periodic worker, the
          --  protected target and all five runtime callees on this row.
-         if Periodic (Workers) then
-            State.Good := not Main and then not State.Calls (1);
-            State.Calls (1) := True;
+         if Periodic (Workers) and then Row.Count = 10 then
+            State.Good := not Main and then not State.Calls (Producer (Workers));
+            State.Calls (Producer (Workers)) := True;
             return;
          end if;
          Kind := Direct;
@@ -583,7 +690,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
      (State : Parser; Main, Has_Entry : Boolean; Info : Packages.Metadata; Workers : Tasks.Topology) return Boolean is
      (State.Part = Finished and then State.Root and then State.Singleton = (not Main)
       and then (not Periodic (Workers) or else
-        (for all Item in Periodic_Item => State.Timing (Item) = Timing_Required (Item, Main)))
+        (for all Item in Periodic_Item => State.Timing (Item) = Timing_Required (Item, Main, Has_Entry)))
       and then (for all Item in Entry_Item => State.Seen (Item) = Required (Item, Main, Has_Entry))
       and then (for all R in Packages.Routine_Index =>
         State.Actions (R) = (not Main and then R <= Info.Protected_Routine_Count))
@@ -636,7 +743,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
          end if;
          if State.Good and then (EOF or else C = ASCII.LF) and then Row.Count > 0 then
             if Periodic (Workers) then
-               Check_Timing (State, Row, Main, Source, Unit_Name, Info, Workers);
+               Check_Timing (State, Row, Main, Has_Entry, Source, Unit_Name, Info, Workers);
             end if;
             if State.Good then
                case State.Part is

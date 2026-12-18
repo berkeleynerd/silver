@@ -1,0 +1,112 @@
+{
+  "reader-unit": {
+    ".silver/linux-x86_64/generated/silver_build.ads": [
+      "5726ab000ab8a22546e194ad9b61163ce55a7c9d490474f1aad96a7f05a9363d",
+      "d40f9edc426451c875d2b58afc26379a957dd9bdf3463b7213820451fe4f2661"
+    ],
+    ".silver/linux-x86_64/generated/silver_image_config.ads": [
+      "52ca125a3487dd9fb9733c15a8b8f2b34e1202d60573d29ea0984b83693f7566",
+      "3eea8f3d695dffdabcdf65454e01f3753bb63d56719bb9b7ab2a9fe0ab8d5a2d"
+    ],
+    ".tools/linux-x86_64/alire/settings/settings.toml": [
+      "e9f6e51ffe2467daaa813b17a1d3a3ee9c998b1760849220a5715063c3146fe3",
+      "307eb93c65fd0e24c315b9575809bd8dd94a88530d757f54dad7360cc9f73887"
+    ],
+    "scripts/check_evidence.py": [
+      "bbdaa250ad8e5e5db6c9f259a3748861406e3f5ca71715368f96a44232315771",
+      "617c7a79d30626fff3ada063e510a3d0776dcc9b543ec9ceadaca5c62e0ef7ea"
+    ],
+    "src/silver_catalogue.adb": [
+      "3f77ed7e42d8fed814eaeabcd835046023d232c68566baaa410bb22cb96784b0",
+      "217a55ca6c2d8c906c2f9c7bb43d9dc79873c404b1b069edb08505a5b41eaf85"
+    ],
+    "src/silver_library_reports.adb": [
+      "dc335accfc02f58b87e420f022ed4574d0f39b142afc8b1cc6218a1cee2474e8",
+      "170a307e9fce75ea84f568a08db7dd5a3a447572b0a7080baab75997b9db9486"
+    ],
+    "src/silver_static_task_evidence.adb": [
+      "95220268986861ba19b5b264d1a006ffcc7c8c6f98ac95331cac69175da1e617",
+      "4049341e4766df42412c9f39c3c063fe97a20519e8374033a96f115e74736ad5"
+    ]
+  },
+  "reader-inspect": {
+    ".silver/linux-x86_64/generated/silver_build.ads": [
+      "5726ab000ab8a22546e194ad9b61163ce55a7c9d490474f1aad96a7f05a9363d",
+      "d40f9edc426451c875d2b58afc26379a957dd9bdf3463b7213820451fe4f2661"
+    ],
+    ".silver/linux-x86_64/generated/silver_image_config.ads": [
+      "52ca125a3487dd9fb9733c15a8b8f2b34e1202d60573d29ea0984b83693f7566",
+      "3eea8f3d695dffdabcdf65454e01f3753bb63d56719bb9b7ab2a9fe0ab8d5a2d"
+    ],
+    ".tools/linux-x86_64/alire/settings/settings.toml": [
+      "e9f6e51ffe2467daaa813b17a1d3a3ee9c998b1760849220a5715063c3146fe3",
+      "307eb93c65fd0e24c315b9575809bd8dd94a88530d757f54dad7360cc9f73887"
+    ],
+    "scripts/check_evidence.py": [
+      "bbdaa250ad8e5e5db6c9f259a3748861406e3f5ca71715368f96a44232315771",
+      "617c7a79d30626fff3ada063e510a3d0776dcc9b543ec9ceadaca5c62e0ef7ea"
+    ],
+    "src/silver_catalogue.adb": [
+      "3f77ed7e42d8fed814eaeabcd835046023d232c68566baaa410bb22cb96784b0",
+      "217a55ca6c2d8c906c2f9c7bb43d9dc79873c404b1b069edb08505a5b41eaf85"
+    ],
+    "src/silver_library_reports.adb": [
+      "dc335accfc02f58b87e420f022ed4574d0f39b142afc8b1cc6218a1cee2474e8",
+      "170a307e9fce75ea84f568a08db7dd5a3a447572b0a7080baab75997b9db9486"
+    ],
+    "src/silver_static_task_evidence.adb": [
+      "95220268986861ba19b5b264d1a006ffcc7c8c6f98ac95331cac69175da1e617",
+      "4049341e4766df42412c9f39c3c063fe97a20519e8374033a96f115e74736ad5"
+    ]
+  },
+  "report-ali": {
+    ".silver/linux-x86_64/generated/silver_build.ads": [
+      "5726ab000ab8a22546e194ad9b61163ce55a7c9d490474f1aad96a7f05a9363d",
+      "d40f9edc426451c875d2b58afc26379a957dd9bdf3463b7213820451fe4f2661"
+    ],
+    ".silver/linux-x86_64/generated/silver_image_config.ads": [
+      "52ca125a3487dd9fb9733c15a8b8f2b34e1202d60573d29ea0984b83693f7566",
+      "3eea8f3d695dffdabcdf65454e01f3753bb63d56719bb9b7ab2a9fe0ab8d5a2d"
+    ],
+    ".tools/linux-x86_64/alire/settings/settings.toml": [
+      "e9f6e51ffe2467daaa813b17a1d3a3ee9c998b1760849220a5715063c3146fe3",
+      "307eb93c65fd0e24c315b9575809bd8dd94a88530d757f54dad7360cc9f73887"
+    ],
+    "scripts/check_evidence.py": [
+      "b479fe6ae81adbcaa2a24156fd5984aa82f24baccff1b7359e9e405aebffb44a",
+      "617c7a79d30626fff3ada063e510a3d0776dcc9b543ec9ceadaca5c62e0ef7ea"
+    ],
+    "src/silver_catalogue.adb": [
+      "3f77ed7e42d8fed814eaeabcd835046023d232c68566baaa410bb22cb96784b0",
+      "217a55ca6c2d8c906c2f9c7bb43d9dc79873c404b1b069edb08505a5b41eaf85"
+    ]
+  },
+  "report-library": {
+    ".silver/linux-x86_64/generated/silver_build.ads": [
+      "5726ab000ab8a22546e194ad9b61163ce55a7c9d490474f1aad96a7f05a9363d",
+      "d40f9edc426451c875d2b58afc26379a957dd9bdf3463b7213820451fe4f2661"
+    ],
+    ".silver/linux-x86_64/generated/silver_image_config.ads": [
+      "52ca125a3487dd9fb9733c15a8b8f2b34e1202d60573d29ea0984b83693f7566",
+      "3eea8f3d695dffdabcdf65454e01f3753bb63d56719bb9b7ab2a9fe0ab8d5a2d"
+    ],
+    ".tools/linux-x86_64/alire/settings/settings.toml": [
+      "e9f6e51ffe2467daaa813b17a1d3a3ee9c998b1760849220a5715063c3146fe3",
+      "307eb93c65fd0e24c315b9575809bd8dd94a88530d757f54dad7360cc9f73887"
+    ],
+    "scripts/check_evidence.py": [
+      "b479fe6ae81adbcaa2a24156fd5984aa82f24baccff1b7359e9e405aebffb44a",
+      "617c7a79d30626fff3ada063e510a3d0776dcc9b543ec9ceadaca5c62e0ef7ea"
+    ],
+    "src/silver_catalogue.adb": [
+      "3f77ed7e42d8fed814eaeabcd835046023d232c68566baaa410bb22cb96784b0",
+      "217a55ca6c2d8c906c2f9c7bb43d9dc79873c404b1b069edb08505a5b41eaf85"
+    ]
+  },
+  "sample-catalogue": {
+    "scripts/check_evidence.py": [
+      "b479fe6ae81adbcaa2a24156fd5984aa82f24baccff1b7359e9e405aebffb44a",
+      "617c7a79d30626fff3ada063e510a3d0776dcc9b543ec9ceadaca5c62e0ef7ea"
+    ]
+  }
+}
