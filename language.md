@@ -1190,7 +1190,7 @@ and shared 4,096-byte and 63-operator limits. The specification and body
 use the task alternatives together. The specification starts with `package`
 and the untimed body starts with `package body`. The
 [periodic alternative](#periodic-worker-and-absolute-delay) changes
-the body context and the one worker body together. Main has exactly one `with` clause
+the body context and one worker body together. Main has exactly one `with` clause
 naming that package, the required pragma, and one `null;` statement.
 
 ```text
@@ -1288,13 +1288,20 @@ has room for one caller and carries no argument values.
 
 ##### Periodic worker and absolute delay
 
-The specification declares one parameterless protected procedure, no
-entry and one task. Keep the same protected operation rules and null Main.
+The specification declares one parameterless protected procedure and
+its caller. It may also declare one protected entry after the procedure
+and one additional task calling that entry. Both tasks must then appear
+once, in either order, with their completions in the same order. The
+[entry rules](#protected-entry-barriers) apply. Only the procedure caller
+is timed. The entry caller retains the ordinary `task_body` above.
+Keep the same protected operation rules, shared bounds and null Main.
+
 In this alternative alone, the package body has the single context clause
-`with Ada.Real_Time;` before `package body`. Replace its `task_body` by
+`with Ada.Real_Time;` before `package body`. Replace the procedure caller's
+`task_body` by
 the following sequence, where `T`, `Gate` and `Signal` stand for the
 declared worker, object and procedure. The two occurrences of `T` must
-match. The package, object and worker names also exclude `Ada`, `Period`
+match. The package, object and all worker names also exclude `Ada`, `Period`
 and `Next` to prevent hiding.
 
 ```ada
@@ -1326,6 +1333,13 @@ time **outside** the protected action. An already due deadline needs no
 further passage of time. Late workers retain every intervening deadline
 in the sequence, processing one per iteration as execution permits. There
 is no deadline, fairness or bounded-lateness guarantee.
+
+With a waiting peer, the producer can contend for the lock after its
+delay. It cannot start its next iteration until the protected call
+and any resulting queued service finish. Service still belongs to the
+entry caller. Exhaustion stops further producer calls. The other worker
+may continue on an open barrier or remain queued forever. A signal can
+coalesce with one already pending in the [mailbox sample](samples/periodic_mailbox/).
 
 On Linux x86-64 the last usable target is `Time_Last` less 15,811,200
 seconds. Equality in the guard permits the last increment. On a false

@@ -169,8 +169,13 @@ class SilverIntegrationTests(unittest.TestCase):
         self.assertEqual(tasks["second_operation_alternative"], "protected_entry_barriers")
         self.assertEqual(tasks["worker_body_alternative"], "periodic_protected_worker")
         periodic = constructs[tasks["worker_body_alternative"]]["conditions"]
-        self.assertEqual((periodic["worker_count"], periodic["procedure_count"], periodic["entry_count"]),
-                         (1, 1, 0))
+        self.assertEqual((periodic["timed_worker_count"], periodic["procedure_count"],
+                          periodic["timed_target"]), (1, 1, "procedure"))
+        peer = periodic["optional_peer"]
+        self.assertEqual(peer["requires"], tasks["second_operation_alternative"])
+        self.assertEqual((peer["entry_count"], peer["untimed_worker_count"],
+                          peer["untimed_target"], peer["worker_order"]), (1, 1, "entry", "either"))
+        self.assertFalse(peer["service_after_last_release_guaranteed"])
         self.assertEqual(periodic["runtime_margin_seconds"], 15811200)
         self.assertEqual((periodic["period_ms"]["min"], periodic["period_ms"]["max"]), (1, 2147483647))
         self.assertFalse(periodic["deadline_guarantee"])

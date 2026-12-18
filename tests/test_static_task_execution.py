@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from scripts.check_evidence import audit_reports, static_task_inventory
-from tests import periodic_fixtures
+from tests import mailbox_fixtures, periodic_fixtures
 from tests.entry_fixtures import original
 from tests.test_silver import HOST, PROTECTED_CONFIGURATION, ROOT, invoke
 
@@ -91,6 +91,16 @@ class StaticTaskExecutionTests(unittest.TestCase):
                     (root / name).write_bytes(data)
                 spec, = (name for name in inputs if name.endswith(".ads"))
                 self.check_application(root, 1, package=Path(spec).stem, timeout=240)
+
+    def test_periodic_mailbox_consumer_first(self) -> None:
+        # The manifest exercises the opposite declaration order.
+        spec, body, main = mailbox_fixtures.units("consumer")
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for filename, text in (("main.adb", main), ("protected_example.ads", spec),
+                                   ("protected_example.adb", body)):
+                (root / filename).write_text(text, encoding="ascii")
+            self.check_application(root, 2, package="protected_example", timeout=240)
 
     def test_periodic_rejections_precede_producer(self) -> None:
         originals = periodic_fixtures.originals()

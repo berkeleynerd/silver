@@ -212,9 +212,17 @@ package body Silver_Catalogue with SPARK_Mode => On is
       Put_Line ("      ""ada_kind"": ""absolute_delay_statement"",");
       Put_Line ("      ""conditions"": {");
       Put_Line ("        ""package_form"": ""static_protected_task_loops"",");
-      Put_Line ("        ""worker_count"": 1,");
+      Put_Line ("        ""timed_worker_count"": 1,");
       Put_Line ("        ""procedure_count"": 1,");
-      Put_Line ("        ""entry_count"": 0,");
+      Put_Line ("        ""timed_target"": ""procedure"",");
+      Put_Line ("        ""optional_peer"": {");
+      Put_Line ("          ""requires"": ""protected_entry_barriers"",");
+      Put_Line ("          ""entry_count"": 1,");
+      Put_Line ("          ""untimed_worker_count"": 1,");
+      Put_Line ("          ""untimed_target"": ""entry"",");
+      Put_Line ("          ""worker_order"": ""either"",");
+      Put_Line ("          ""service_after_last_release_guaranteed"": false");
+      Put_Line ("        },");
       Put_Line ("        ""specification_context"": [],");
       Put_Line ("        ""body_context_tokens"": ""periodic_context_tokens"",");
       Put_Line ("        ""worker_body_tokens"": ""periodic_task_body_tokens"",");
@@ -234,7 +242,7 @@ package body Silver_Catalogue with SPARK_Mode => On is
       Put_Line ("        ""update"": ""Clock once at activation. Advance by one period only when the next release fits below or at Time_Last less the runtime margin."",");
       Put_Line ("        ""wait"": ""absolute delay outside the protected action. A late worker processes one release per iteration without resetting the clock origin."",");
       Put_Line ("        ""exhaustion"": ""silent loop without further updates, waits or protected calls"",");
-      Put_Line ("        ""worker_proofs"": ""one ceiling and one nontermination check at the declaration, then five range checks at the two constructor selectors, two subtractions and addition"",");
+      Put_Line ("        ""worker_proofs"": ""one ceiling and one nontermination check per declaration, plus five range checks on the timed worker at the two constructor selectors, two subtractions and addition"",");
       Put_Line ("        ""deadline_guarantee"": false,");
       Put_Line ("        ""fairness_guarantee"": false");
       Put_Line ("      }");
