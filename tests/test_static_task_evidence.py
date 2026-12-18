@@ -126,13 +126,16 @@ end Probe;
                 inventory = static_task_inventory(paths)
                 self.check(reports, True, sources)
                 static_task_ali(reports, inventory)
-                for label, raw in mailbox_fixtures.invalid_ali(order):
+                for valid, label, raw in mailbox_fixtures.ali_controls(order):
                     with self.subTest(order=order, label=label):
                         for folder in (reports, reports / "phase1"):
                             (folder / "protected_example~1.ali").write_bytes(raw)
-                        self.check(reports, False, sources)
-                        with self.assertRaises(EvidenceError):
+                        self.check(reports, valid, sources)
+                        if valid:
                             static_task_ali(reports, inventory)
+                        else:
+                            with self.assertRaises(EvidenceError):
+                                static_task_ali(reports, inventory)
 
     def test_periodic_effects_and_phase_identity(self):
         for case in periodic_fixtures.ACCEPTED:

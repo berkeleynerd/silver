@@ -74,21 +74,30 @@ def invalid_reports(order):
                 yield f"consumer clock {i}/{j}", data
 
 
-def invalid_ali(order):
+def ali_controls(order):
     rows = blob(RECORDS[order]["reports"][PACKAGE + ".ali"]).splitlines(keepends=True)
     for i, row in enumerate(rows):
         fields = row.split()
         if fields[:1] != [b"GG"] or len(fields) < 3:
             continue
-        if (fields[2] in (b"protected_example__producerTK", b"protected_example__consumerTK")
-                or fields[1] in (b"EK_SYNCHRONIZED", b"EK_MAX_QUEUE_LENGTH")):
-            yield f"missing {i}", b"".join(rows[:i] + rows[i+1:])
-            yield f"duplicate {i}", b"".join(rows[:i] + [row] + rows[i:])
+        worker = fields[2] in (b"protected_example__producerTK", b"protected_example__consumerTK")
+        # A flow scope mentions its worker but creates no instance, edge or effect.
+        # Keep both edits as positive controls for that distinction.
+        if worker or fields[1] in (b"EK_SYNCHRONIZED", b"EK_MAX_QUEUE_LENGTH"):
+            valid = fields[1] == b"EK_FLOW_SCOPE"
+            label = f"{fields[1].decode()} at {i}"
+            yield valid, f"missing {label}", b"".join(rows[:i] + rows[i+1:])
+            yield valid, f"duplicate {label}", b"".join(rows[:i] + [row] + rows[i:])
+            if worker and not valid:
+                alternate = (b"protected_example__consumerTK" if b"producer" in fields[2]
+                             else b"protected_example__producerTK")
+                wrong = row.replace(fields[2], alternate, 1)
+                yield False, f"reassign {label}", b"".join(rows[:i] + [wrong] + rows[i+1:])
         if fields[1] == b"EK_SYNCHRONIZED":
             wrong = row.replace(b"protected_example__consumer", b"protected_example__producer")
-            yield "wrong synchronized set", b"".join(rows[:i] + [wrong] + rows[i+1:])
+            yield False, "wrong synchronized set", b"".join(rows[:i] + [wrong] + rows[i+1:])
         if fields[1:3] == [b"EK_GLOBALS", b"protected_example__consumerTK"]:
             wrong = row.replace(b"proper_input 1 protected_example__gate ",
                                 b"proper_input 1 ada___ada__real_time__clock_time ")
             assert wrong != row
-            yield "consumer clock input", b"".join(rows[:i] + [wrong] + rows[i+1:])
+            yield False, "consumer clock input", b"".join(rows[:i] + [wrong] + rows[i+1:])
