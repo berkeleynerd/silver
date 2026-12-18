@@ -1,5 +1,27 @@
 # Session memory
 
+## 2026-12-18 — Integrate the periodic mailbox and authorize follow-up research
+
+The owner replied **“Authorized. Please proceed.”** to the proposed
+sequence and research scope, then requested that work resume after
+selective cleanup. Deliver [#421](https://github.com/berkeleynerd/silver/issues/421)
+through a validated, independently reviewed PR. The [plan](ravenscar-tasking-plan.md#integrated-mailbox-delivery)
+and [roadmap](../roadmap.md#near-term-feature-queue) specify the increments.
+The owner retains the feature merge decision.
+
+After Ravenscar delivery, reassess [Jorvik](https://github.com/berkeleynerd/silver/issues/422),
+then assess [compositional verification](https://github.com/berkeleynerd/silver/issues/601).
+The owner also authorized early capacity research for the
+[chat and MUD examples](../roadmap.md#playable-multiplayer-mud).
+Size representative sources, revisit which Lean arguments generalize,
+measure `gnatwhy3` scaling and try guarded 8, 16, 32 and 64 KiB workloads
+where resources permit. Check actual host headroom before each experiment.
+The proposed 96 GB budget does not establish available memory.
+
+Keep the eight-CPU allocation, Oracle and production bounds unchanged.
+This authorizes no Jorvik implementation, production work on #88–#94,
+expansion of #93 or restart of #119.
+
 ## 2026-12-18 — Prioritize a playable multiplayer MUD
 
 Asked which application should guide longer-term choices when a MUD and
