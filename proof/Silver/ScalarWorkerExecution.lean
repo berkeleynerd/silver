@@ -3,6 +3,7 @@ module
 public import Silver.StaticTaskPrefix
 public import Silver.ScalarFunctionComposition
 public import Silver.ScalarProcedureExecution
+public import Silver.PredicateChecks
 
 @[expose] public section
 
@@ -21,11 +22,55 @@ def takeSignature : ScalarProcedures.Signature := ⟨[⟨.output, integer⟩]⟩
 def publishSignature : ScalarProcedures.Signature := ⟨[⟨.input, integer⟩]⟩
 def computeSignature : ScalarFunctions.Signature := ⟨[integer], integer⟩
 
+/-- Private computation receives only the evaluated arguments. Preserve
+the original partial interpreter and the complete check inventory. The
+interface admits no caller state, implicit input, or successful I/O. -/
+structure Computation where
+  signature : ScalarFunctions.Signature
+  run : List Value → Option ScalarProcedures.Return
+  checks : List Predicate.Check
+
+structure Computation.Checked (f : Computation) : Prop where
+  total : ∀ args, ArgumentsFit f.signature.formals args →
+    ∃ value, f.run args = some ⟨[value], []⟩ ∧ f.signature.result.Contains value
+  fragment : ∀ check ∈ f.checks, check.InFragment
+
+theorem Computation.Checked.discharge {f : Computation} (checked : f.Checked) :
+    Semantics.discharge (f.checks.map Predicate.Check.toObligation) = true ∧
+    ∃ steps, steps ≤ f.checks.length + 1 ∧
+      Semantics.DischargeSteps (f.checks.map Predicate.Check.toObligation) true steps := by
+  have proved : Semantics.discharge (f.checks.map Predicate.Check.toObligation) = true := by
+    apply (Semantics.discharge_iff _).mpr
+    intro obligation member
+    obtain ⟨check, present, rfl⟩ := List.mem_map.mp member
+    exact Predicate.Check.fragment_discharge (checked.fragment check present)
+  obtain ⟨steps, limit, ran⟩ := Semantics.discharge_terminates (f.checks.map Predicate.Check.toObligation)
+  rw [proved] at ran
+  exact ⟨proved, steps, by simpa only [List.length_map] using limit, ran⟩
+
+/-- Standalone scalar definitions instantiate the same worker interface.
+The original package reader supplies its own source-checked instantiation. -/
+def Computation.ofDefinition (d : ScalarFunctions.Definition) : Computation :=
+  ⟨d.signature, fun args => (d.checkedExecute .empty args).map fun value =>
+    ⟨[value], (d.executeBody .empty args).effects⟩,
+    (d.obligations []).map Predicate.Check.path⟩
+
+theorem Computation.definition_checked {d : ScalarFunctions.Definition} (checked : d.Checked []) :
+    (ofDefinition d).Checked := by
+  constructor
+  · intro args typed
+    obtain ⟨fit, ran, silent, _⟩ :=
+      d.execution_sound ScalarFunctions.Environment.empty_valid checked args typed
+    exact ⟨d.execute .empty args, by simp only [ofDefinition, ran, silent, Option.map_some], fit⟩
+  · intro check member
+    obtain ⟨obligation, present, rfl⟩ := List.mem_map.mp member
+    exact List.all_eq_true.mp (d.obligations_discharge checked) obligation present
+
 structure Program where
   schema : StateSchema
   operations : List Body
   barrier : Nat
-  compute : ScalarFunctions.Definition
+  compute : Computation
   workerFirst : Bool
 
 structure Program.Checked (p : Program) : Prop where
@@ -36,7 +81,7 @@ structure Program.Checked (p : Program) : Prop where
   take : ∃ body, lookupRoutine p.operations 2 = some body ∧ body.signature = .procedure takeSignature
   publish : ∃ body, lookupRoutine p.operations 3 = some body ∧ body.signature = .procedure publishSignature
   signature : p.compute.signature = computeSignature
-  function : p.compute.Checked []
+  function : p.compute.Checked
 
 def Program.Open (p : Program) (store : Frame) : Prop := store.booleans p.barrier = true
 
@@ -165,29 +210,24 @@ theorem Program.Checked.delivered (checked : p.Checked) {x : Int}
 only argument is the value copied back by the caller, even if the protected
 frame has changed any number of times in the meantime. -/
 def Program.Evaluates (p : Program) (x y : Int) : Prop :=
-  p.compute.checkedExecute .empty [.integer x] = some (.integer y)
+  p.compute.run [.integer x] = some ⟨[.integer y], []⟩
 
 theorem Program.Checked.evaluation (checked : p.Checked) {x : Int} (input : Integer.InRange x) :
-    ∃ y, p.Evaluates x y ∧ Integer.InRange y ∧ p.compute.execute .empty [.integer x] = .integer y ∧
-      (p.compute.executeBody .empty [.integer x]).effects = [] := by
+    ∃ y, p.Evaluates x y ∧ Integer.InRange y := by
   have typed : ArgumentsFit p.compute.signature.formals [.integer x] := by
     rw [checked.signature]
     exact ⟨input, True.intro⟩
-  obtain ⟨out, ran, silent, _⟩ :=
-    p.compute.execution_sound ScalarFunctions.Environment.empty_valid checked.function _ typed
-  rw [checked.signature] at out
-  cases value : p.compute.execute .empty [.integer x] with
-  | integer y =>
-    rw [value] at out ran
-    exact ⟨y, ran, out, rfl, silent⟩
-  | _ => rw [value] at out; contradiction
+  obtain ⟨value, ran, fit⟩ := checked.function.total _ typed
+  rw [checked.signature] at fit
+  cases value with
+  | integer y => exact ⟨y, ran, fit⟩
+  | _ => contradiction
 
 theorem Program.Checked.evaluated (checked : p.Checked) {x y : Int} (input : Integer.InRange x)
-    (ran : p.Evaluates x y) : Integer.InRange y ∧ p.compute.execute .empty [.integer x] = .integer y ∧
-      (p.compute.executeBody .empty [.integer x]).effects = [] := by
-  obtain ⟨z, actual, fit, value, silent⟩ := checked.evaluation input
-  cases Value.integer.inj (Option.some.inj (actual.symm.trans ran))
-  exact ⟨fit, value, silent⟩
+    (ran : p.Evaluates x y) : Integer.InRange y := by
+  obtain ⟨z, actual, fit⟩ := checked.evaluation input
+  cases Option.some.inj (actual.symm.trans ran)
+  exact fit
 
 /-- Two uninitialized private Integer locals. They have distinct storage
 identities and are writable. A program position below determines when a read

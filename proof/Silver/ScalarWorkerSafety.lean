@@ -100,15 +100,15 @@ structure Safety (p : Program) : Prop where
     (∀ visit ∈ visits, p.schema.Fits visit.result.store ∧ visit.result.returned.events = []) ∧
     (final.queue p).length ≤ 1 ∧
     ∃ choice event next, choice ≠ .environment ∧ Step p world final choice event next ∧ next ≠ final
-  function : ∀ x, Integer.InRange x → ∃ y, p.Evaluates x y ∧ Integer.InRange y ∧
-    p.compute.execute .empty [.integer x] = .integer y ∧
-    (p.compute.executeBody .empty [.integer x]).effects = []
-  discharged : Predicate.discharged (p.compute.obligations []) = true
+  function : ∀ x, Integer.InRange x → ∃ y, p.Evaluates x y ∧ Integer.InRange y
+  discharged : Semantics.discharge (p.compute.checks.map Predicate.Check.toObligation) = true ∧
+    ∃ steps, steps ≤ p.compute.checks.length + 1 ∧
+      Semantics.DischargeSteps (p.compute.checks.map Predicate.Check.toObligation) true steps
 
 theorem Program.Checked.safety (checked : p.Checked) : Safety p := by
   refine ⟨checked, fun _ permitted => checked.run permitted checked.initial,
     fun _ permitted _ locals => checked.run permitted (checked.initialWith locals) _,
-    ?_, fun _ input => checked.evaluation input, p.compute.obligations_discharge checked.function⟩
+    ?_, fun _ input => checked.evaluation input, checked.function.discharge⟩
   intro world permitted schedule visits final run
   obtain ⟨safe, history, transfers⟩ := run.safe checked permitted checked.initial
   exact ⟨safe, history, transfers,

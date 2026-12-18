@@ -52,7 +52,7 @@ def decode : ScalarFunctions.Definition :=
         [.scalarAssign ⟨1, .literal 2, .full⟩] []]], .integer (.name 1)⟩
 
 def program (workerFirst : Bool) : Program :=
-  ⟨schema, [feedBody, takeBody, publishBody], 1, decode, workerFirst⟩
+  ⟨schema, [feedBody, takeBody, publishBody], 1, .ofDefinition decode, workerFirst⟩
 
 private theorem valid : schema.Valid := by
   refine ⟨by simp [schema, pending, code, owner], ?_⟩
@@ -189,7 +189,8 @@ theorem checked (workerFirst : Bool) : (program workerFirst).Checked := by
       exact take
     · cases Option.some.inj found
       exact publish
-  · change decode.Checked []
+  · apply Computation.definition_checked
+    change decode.Checked []
     refine ⟨⟨?_, True.intro, ?_, True.intro, by decide +kernel⟩,
       Option.isSome_iff_exists.mp (by decide +kernel)⟩
     · have validInteger : integer.Valid := ⟨by decide, by decide⟩
@@ -198,12 +199,19 @@ theorem checked (workerFirst : Bool) : (program workerFirst).Checked := by
     · simp [decode, Predicate.StatementsWellFormed, Predicate.Statement.WellFormed,
         Predicate.Condition.Grammatical, Predicate.Condition.Readable]
 
-theorem decode101 (workerFirst : Bool) : (program workerFirst).Evaluates 101 1 := by
-  change decode.checkedExecute .empty [.integer 101] = some (.integer 1)
-  decide +kernel
+private theorem evaluates (workerFirst : Bool) {x y : Int} (fit : Integer.InRange x)
+    (result : decode.checkedExecute .empty [.integer x] = some (.integer y)) :
+    (program workerFirst).Evaluates x y := by
+  obtain ⟨z, ran, _⟩ := (checked workerFirst).evaluation fit
+  simp only [Program.Evaluates, program, Computation.ofDefinition, result, Option.map_some] at ran ⊢
+  have outputs := congrArg ScalarProcedures.Return.outputs (Option.some.inj ran)
+  cases Value.integer.inj (List.cons.inj outputs).1
+  exact ran
 
-theorem decode102 (workerFirst : Bool) : (program workerFirst).Evaluates 102 2 := by
-  change decode.checkedExecute .empty [.integer 102] = some (.integer 2)
-  decide +kernel
+theorem decode101 (workerFirst : Bool) : (program workerFirst).Evaluates 101 1 :=
+  evaluates workerFirst (by decide) (by decide +kernel)
+
+theorem decode102 (workerFirst : Bool) : (program workerFirst).Evaluates 102 2 :=
+  evaluates workerFirst (by decide) (by decide +kernel)
 
 end Silver.Packages.ProtectedObjects.ScalarWorkers.Example

@@ -85,7 +85,7 @@ theorem Step.safe (step : Step p world s pick event t)
     obtain ⟨fit, copied⟩ := before.atWorker phase
     rw [copied] at ran
     exact ⟨before.privateStep (by simp [phase]) (by simp) (by simp [Worker.Owns])
-      (by simp) ⟨fit, copied, ran, (checked.evaluated fit ran).1⟩, rfl⟩
+      (by simp) ⟨fit, copied, ran, checked.evaluated fit ran⟩, rfl⟩
   | assign phase wrote =>
     obtain ⟨fit, copied, ran, result⟩ := before.atWorker phase
     cases Option.some.inj (wrote.symm.trans (assign_checked s.locals result))
