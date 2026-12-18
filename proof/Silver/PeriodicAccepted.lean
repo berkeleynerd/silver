@@ -78,32 +78,6 @@ theorem captured_update (c : Reader.Capture) (p : Period)
     Option.bind_some, advance]
   rfl
 
-/-- On physical Linux traces the monotonic clock is nonnegative. This
-restriction concerns the clock service only. Signed source arithmetic and
-the abstract machine's reverse simulation keep their full domains. -/
-private theorem Prefix.nonnegative {n : Nat} {w : Worker n} {p : Program n}
-    {world s choices events t} (trace : Prefix w p world s choices events t)
-    (checked : p.Checked) (permitted : world.Fits) (before : Invariant w p s)
-    (samples : ∀ now, .worker now ∈ choices → 0 ≤ now.ticks)
-    (first : ∀ prior ∈ s.reg.reached, 0 ≤ prior.ticks) :
-    ∀ prior ∈ t.reg.reached, 0 ≤ prior.ticks := by
-  induction trace with
-  | empty => exact first
-  | next step _ ih =>
-    apply ih (step.safe checked permitted before)
-      (fun now member => samples now (List.mem_cons_of_mem _ member))
-    cases step with
-    | environment | exhausted | wait | acquire => exact first
-    | arm _ head | release _ head => rw [head] at first; exact first
-    | @start now => simp [Register.reached, samples now List.mem_cons_self]
-    | @submit now prior deadline _ pending =>
-      have valid := before.control
-      rw [pending] at valid first
-      have start := first prior rfl
-      have positive := w.period.bounds.1
-      have value := ((w.period.arm_iff ..).mp valid.2).1
-      simp [Register.reached, show 0 ≤ deadline.ticks by omega]
-
 /-- A pending absolute delay on an observed Linux schedule has a positive
 target. For each possible internal sample the service either uses the
 exact future deadline or observes an already expired request. This gives
@@ -113,7 +87,7 @@ theorem Partition.linux_wait {ctx : Context} {sources : ApplicationUnits.Bundle}
     {machine : Machine n Artifact} {a : Reading r n} {artifact : Artifact}
     {world : ScalarProcedures.World} {choices events final prior deadline}
     (partition : Partition machine a artifact) (permitted : world.Fits)
-    (ordered : Ordered choices) (samples : ∀ now, .worker now ∈ choices → 0 ≤ now.ticks)
+    (ordered : Ordered choices) (samples : ∀ now, .worker a.worker.owner now ∈ choices → 0 ≤ now.ticks)
     (ran : machine.executed artifact world choices events final)
     (pending : final.reg = .delaying prior deadline) :
     0 ≤ prior.ticks ∧ 0 < deadline.ticks ∧ deadline.ticks ≤ horizon ∧
@@ -156,15 +130,18 @@ theorem untimed_source (ordinary : a.periodMS = 0) :
 def timed (active : a.periodMS ≠ 0) : Periodic.Reading a.original a.original.workers.length where
   base := a.reading
   period := ⟨a.periodMS, (a.periodic active).1⟩
-  singleton := (a.periodic active).2.1
-  oneAction := (a.periodic active).2.2.1
-  ordinary := (a.periodic active).2.2.2
+  owner := a.owner active
+  producer := a.owner_target active
+  topology := (a.periodic active).2
 
 /-- The periodic semantics takes its action, local values and five
-arithmetic checks from the same single worker on the original bytes. -/
+arithmetic checks from the selected procedure caller on the original bytes.
+The entry caller, when present, has an empty timing record. -/
 structure TimedSource (active : a.periodMS ≠ 0) (w : Reader.Worker) (after : Nat) : Prop
     extends a.PeriodicSource w after where
-  worker : ∀ i, a.worker i = w
+  worker : a.worker (a.timed active).worker.owner = w
+  peer : ∀ i, i ≠ (a.timed active).worker.owner →
+    (a.worker i).target = 2 ∧ (a.worker i).timing = {}
   action : a.reading.target (a.timed active).worker.owner = w.target
   located : ∀ site, Periodic.Located (sources.prefix .packageBody) w.timing site
   ordered : Periodic.OrderedSites w.timing
@@ -179,6 +156,42 @@ structure TimedSource (active : a.periodMS ≠ 0) (w : Reader.Worker) (after : N
   checks : ∀ site, Periodic.rangeSites.count site = 1 ∧
     site.condition (a.timed active).period = true ∧ site.Valid (a.timed active).period
 
+/-- Both the physical time sites and the logical procedure calls
+identify exactly the same declaration index. -/
+theorem TimedSource.producer {a : Inventory ctx sources} {active w after}
+    (source : a.TimedSource active w after) (i : Fin a.original.workers.length) :
+    ((a.worker i).timing.periodMS ≠ 0 ↔ i = (a.timed active).worker.owner) ∧
+      ((a.worker i).target = 1 ↔ i = (a.timed active).worker.owner) := by
+  by_cases same : i = (a.timed active).worker.owner
+  · subst i
+    exact ⟨iff_of_true (by rw [source.worker, source.duration]; exact active) rfl,
+      iff_of_true (source.action.trans source.target) rfl⟩
+  · obtain ⟨target, timing⟩ := source.peer i same
+    have zero : (a.worker i).timing.periodMS = 0 := congrArg Reader.Timing.periodMS timing
+    exact ⟨iff_of_false (fun positive => positive zero) same,
+      iff_of_false (by rw [target]; decide) same⟩
+
+/-- Ordinals are zero-based here. In particular a consumer-first
+mailbox attaches Clock, delay and the five arithmetic sites to slot one. -/
+theorem TimedSource.declaration_order {a : Inventory ctx sources} {active w after}
+    (source : a.TimedSource active w after) :
+    (a.original.workers = [w] ∧ (a.timed active).worker.owner.val = 0 ∧ a.barrier = none) ∨
+    ∃ c b, ((a.original.workers = [w,c] ∧ (a.timed active).worker.owner.val = 0) ∨
+      (a.original.workers = [c,w] ∧ (a.timed active).worker.owner.val = 1)) ∧
+      c.target = 2 ∧ c.timing = {} ∧ a.barrier = some b := by
+  have index : (a.timed active).worker.owner.val = Reader.timedIndex a.original.workers :=
+    a.owner_val active
+  have positive : w.timing.periodMS ≠ 0 := by rw [source.duration]; exact active
+  rcases source.toPeriodicSource.rows with ⟨one, empty⟩ | ⟨c, b, pair, target, timing, present⟩
+  · exact .inl ⟨one, index.trans (congrArg Reader.timedIndex one), empty⟩
+  refine .inr ⟨c, b, ?_, target, timing, present⟩
+  rcases pair with first | second
+  · exact .inl ⟨first, by rw [index, first]; simp [Reader.timedIndex, positive]⟩
+  · refine .inr ⟨second, ?_⟩
+    have zero : c.timing.periodMS = 0 := congrArg Reader.Timing.periodMS timing
+    rw [index, second]
+    simp [Reader.timedIndex, zero, positive]
+
 theorem TimedSource.distinct {a : Inventory ctx sources} {active w after}
     (source : a.TimedSource active w after) (x y : Periodic.RangeSite)
     (same : x.position w.timing = y.position w.timing) : x = y :=
@@ -187,11 +200,8 @@ theorem TimedSource.distinct {a : Inventory ctx sources} {active w after}
 theorem timed_source (active : a.periodMS ≠ 0) : ∃ w after, a.TimedSource active w after := by
   obtain ⟨w, after, source⟩ := a.periodic_source active
   obtain ⟨sites, guard, timing, _⟩ := source.captured
-  have sole (i : Fin a.original.workers.length) : a.worker i = w := by
-    have member : a.worker i ∈ a.original.workers := List.get_mem _ i
-    rw [source.rows] at member
-    exact List.mem_singleton.mp member
-  refine ⟨w, after, source, sole, congrArg Reader.Worker.target (sole _),
+  refine ⟨w, after, source, source.owner active, a.peer_target active,
+    congrArg Reader.Worker.target (source.owner active),
     ?_, ?_, ?_, fun site => ⟨Periodic.occurs_once site, Periodic.arithmetic _ site⟩⟩
   · rw [timing]
     exact (Periodic.positions sites).1
