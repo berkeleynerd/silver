@@ -89,6 +89,7 @@ def Plan.render (t : Plan) : List String :=
 procedure call, loop and task have distinct final semicolons. -/
 structure Loop where
   head : List Token
+  probe : List Token
   closeGuard : List Token
   selector : Token
   stop : List Token
@@ -97,7 +98,7 @@ structure Loop where
   closing : Token
 
 def loop : Loop :=
-  ⟨[.keyword "task", .keyword "body"],
+  ⟨[.keyword "task", .keyword "body"], [.keyword "is", .keyword "use"],
    [.keyword "if", .mark ';', .keyword "end"],
    .mark '.', [.mark ';', .keyword "end"], [.keyword "loop", .mark ';'],
    [.keyword "end"], .mark ';'⟩
@@ -106,30 +107,34 @@ def Loop.eval (syntaxTree : Loop) (periodic : Bool) (text : Source) (pos : Nat) 
     (decl : NameSpan) : Option (Worker × Nat) :=
   let p := scan text pos syntaxTree.head
   let opened := identifier text p
-  let head := plan.eval text opened.after periodic
+  let timed := periodic && scan text opened.after syntaxTree.probe != 0
+  let head := plan.eval text opened.after timed
   let receiver := identifier text head.after
   let operation := identifier text (Token.take text receiver.after syntaxTree.selector)
   let p := scan text operation.after syntaxTree.stop
-  let p := if periodic then scan text p syntaxTree.closeGuard else p
+  let p := if timed then scan text p syntaxTree.closeGuard else p
   let p := scan text p syntaxTree.repeatEnd
   let closed := identifier text (scan text p syntaxTree.finish)
-  checkBody text info decl opened receiver operation closed head.timing
+  checkBody text info decl opened receiver operation closed periodic timed head.timing
     (Token.take text closed.after syntaxTree.closing)
 
 theorem loop_eval (periodic : Bool) (text : Source) (start : Nat) (info : Metadata) (decl : NameSpan) :
     loop.eval periodic text start info decl = readBody periodic text start info decl := by
-  simp only [Loop.eval, loop, plan_eq, scan, List.foldl_cons, List.foldl_nil, Token.take, readBody]
+  simp only [Loop.eval, loop, plan_eq, scan, List.foldl_cons, List.foldl_nil, Token.take, readBody, usesTime]
+  rfl
 
 def Loop.render (t : Loop) : List String :=
   expectedTokens "Item.Declaration := Declared.Items (I).Declaration; P :=" ++
   Native.render "P" t.head ++
   expectedTokens "; Item.Completion := Identifier (Text, P); if not Packages.Same_Name (Text, Item.Completion, Item.Declaration) then return Empty; end if;" ++
-  expectedTokens "Head := Read_Prefix (Text, Item.Completion.After, Periodic); Item.Timing := Head.Timing;" ++
+  expectedTokens "Timed := Periodic and then" ++ Native.render "Item.Completion.After" t.probe ++
+  expectedTokens "/= 0; Head := Read_Prefix (Text, Item.Completion.After, Timed); Item.Timing := Head.Timing;" ++
   expectedTokens "Item.Object_Name := Identifier (Text, Head.After); if not Packages.Same_Name (Text, Item.Object_Name, Info.Protected_Object) then return Empty; end if; Item.Operation_Name := Identifier (Text," ++
   Native.render "Item.Object_Name.After" [t.selector] ++
-  expectedTokens "); Item.Target := Resolve (Text, Item.Operation_Name, Info); if Item.Target = 0 then return Empty; end if; P :=" ++
+  expectedTokens "); Item.Target := Resolve (Text, Item.Operation_Name, Info); if Item.Target = 0" ++
+  expectedTokens "or else Timed /= (Periodic and then Item.Target = 1) then return Empty; end if; P :=" ++
   Native.render "Item.Operation_Name.After" t.stop ++
-  expectedTokens "; if Periodic then P :=" ++ Native.render "P" t.closeGuard ++
+  expectedTokens "; if Timed then P :=" ++ Native.render "P" t.closeGuard ++
   expectedTokens "; end if; P :=" ++ Native.render "P" t.repeatEnd ++
   expectedTokens "; Item.Closing := Identifier (Text," ++ Native.render "P" t.finish ++
   expectedTokens "); if not Packages.Same_Name (Text, Item.Closing, Item.Declaration) then return Empty; end if; Result.Items (I) := Item; P :=" ++
