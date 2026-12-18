@@ -751,7 +751,8 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
       end if;
 
       declare
-         Step : Scalar_Step renames G.Progress (Owner);
+         Selected : constant Scalar_Owner := Owner;
+         Step     : Scalar_Step renames G.Progress (Selected);
          Is_Task : constant Boolean := Owner in First_Task | Second_Task;
          Computing : constant Boolean := Is_Task and then
            Workers.Items ((if Owner = First_Task then 1 else 2)).Target = 2;
