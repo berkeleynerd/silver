@@ -99,6 +99,8 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 the [combined driver](docs/ravenscar-tasking-plan.md#integrated-mailbox-delivery)
 through independent review. A periodic producer shares one protected
 object with a waiting consumer. Both task orders are supported. The
+[Linux validation](docs/evidence/integrated-mailbox-602-20261218/delivery/README.md)
+covers both orders. The
 [Rosetta assessment](rosetta/assessment-periodic-mailbox-20261218.md)
 retains the existing stages. **Events** also requires independent manual
 reset. The owner retains the feature merge decision.

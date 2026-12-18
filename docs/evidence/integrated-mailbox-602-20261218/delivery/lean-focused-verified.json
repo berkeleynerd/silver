@@ -1,0 +1,75 @@
+{
+  "run": "20261218T125747-102f165ef24f",
+  "pin": "d34b71aa4ae70f0bbc3d3b76a5835f05bf783171",
+  "host": "linux-x86_64",
+  "affinity": [
+    6,
+    7
+  ],
+  "workers": 2,
+  "threads": 2,
+  "targets": [
+    "Silver.PeriodicDelivery"
+  ],
+  "scope": "focused",
+  "axiom_audit": "passed",
+  "inputs_digest": "d56038ed760c2f7f686aa3498e3093bbc38ea6bab7b96bc9062e72effada9769",
+  "inputs": 3165,
+  "modules": 2745,
+  "declarations": 274045,
+  "changed_modules": [
+    "Silver.PeriodicAccepted",
+    "Silver.PeriodicAli",
+    "Silver.PeriodicAliGroups",
+    "Silver.PeriodicAliScan",
+    "Silver.PeriodicAliSource",
+    "Silver.PeriodicDelivery",
+    "Silver.PeriodicHistory",
+    "Silver.PeriodicMailbox",
+    "Silver.PeriodicObligations",
+    "Silver.PeriodicPipeline",
+    "Silver.PeriodicPolicy",
+    "Silver.PeriodicPrefix",
+    "Silver.PeriodicReader",
+    "Silver.PeriodicReferences",
+    "Silver.PeriodicRuntime",
+    "Silver.PeriodicSafety",
+    "Silver.PeriodicSource",
+    "Silver.PeriodicSourceBounds",
+    "Silver.PeriodicSourcePositions",
+    "Silver.PeriodicWitness",
+    "Silver.StaticTaskAli",
+    "Silver.StaticTaskAliNative",
+    "Silver.StaticTaskAliProgram",
+    "Silver.StaticTaskAliRows",
+    "Silver.StaticTaskBoundWorker",
+    "Silver.StaticTaskLexical",
+    "Silver.StaticTaskNative",
+    "Silver.StaticTaskNativeSource",
+    "Silver.StaticTaskPolicySource",
+    "Silver.StaticTaskProjection",
+    "Silver.StaticTaskReader",
+    "Silver.StaticTaskReferences",
+    "Silver.StaticTaskWidths",
+    "Silver.StaticTasksBodyCertificate"
+  ],
+  "log_sha256": "3891cc5fa092a6043ba330bf75ae3b7e7f22cf9123454c1569f22de0c2de9098",
+  "evidence_sha256": "d70cbb2d55b4913bb44897b91dadf993f03d5d772db34db5a8cfd44c131678fe",
+  "journal_sha256": "e0e28ac8cc1270b09e512a213fbef0dda814e92e6afda689c127aaa291977ba6",
+  "phases": [
+    {
+      "phase": "build",
+      "started_at": "2026-12-18T12:58:06.337324+00:00",
+      "finished_at": "2026-12-18T12:58:23.905475+00:00",
+      "elapsed_seconds": 17.568,
+      "exit_code": 0
+    },
+    {
+      "phase": "audit",
+      "started_at": "2026-12-18T12:58:25.896466+00:00",
+      "finished_at": "2026-12-18T12:58:35.547400+00:00",
+      "elapsed_seconds": 9.651,
+      "exit_code": 0
+    }
+  ]
+}

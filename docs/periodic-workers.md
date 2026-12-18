@@ -187,6 +187,15 @@ and excludes worker range rows from Main and untimed packages.
 
 ## Review and validation
 
+The [periodic mailbox delivery](evidence/integrated-mailbox-602-20261218/delivery/README.md)
+records the integrated Linux checks for [#421](https://github.com/berkeleynerd/silver/issues/421).
+The [two repairs](evidence/integrated-mailbox-602-20261218/delivery/README.md#findings-and-repairs)
+prevent cross-operation Why identifier collisions and connect the consumer's
+original claim lists to the verified job. The [linked program review](evidence/integrated-mailbox-602-20261218/delivery/independent-runtime-review.md)
+covers both task orders and the limits of the silent observation.
+
+### Standalone periodic worker
+
 [PR #593](https://github.com/berkeleynerd/silver/pull/593)
 [merged on December 18](https://github.com/berkeleynerd/silver/commit/41405453227850b67a6207584f3a1b290299d918)
 with the exact tree of reviewed head `7f1a5346a6`. The

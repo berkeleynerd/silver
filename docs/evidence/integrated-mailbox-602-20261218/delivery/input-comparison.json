@@ -1,0 +1,30 @@
+{
+  "revision": "d34b71aa4ae70f0bbc3d3b76a5835f05bf783171",
+  "native_build": "20261218T130006-0f9528392692",
+  "native_proof": "20261218T153153-3d02fb7df5dd",
+  "native_inputs": 2764,
+  "matching_native_tools": 12,
+  "native_lean_shared": 159,
+  "native_test_shared": 168,
+  "lean_focused": "20261218T125747-102f165ef24f",
+  "lean_complete": "20261218T153020-568471d82fca",
+  "lean_shared_inputs": 3165,
+  "lean_workspace_inputs": 3051,
+  "project_modules": 3049,
+  "regression_build": "20261218T125644-ef2850dc22d7",
+  "final_checker_sha256": "617c7a79d30626fff3ada063e510a3d0776dcc9b543ec9ceadaca5c62e0ef7ea",
+  "latest_test": "20261218T125952-17edc958f023",
+  "latest_test_inputs": 3444,
+  "tracked_blobs": 3436,
+  "normalized_build_paths": [
+    ".silver/linux-x86_64/generated/silver_build.ads",
+    ".silver/linux-x86_64/generated/silver_image_config.ads",
+    ".tools/linux-x86_64/alire/settings/settings.toml"
+  ],
+  "alire_index_last_update": {
+    "regression": 299422550,
+    "native": 299421992
+  },
+  "exact_build_inputs_across_all": 2761,
+  "checked_inventory_sha256": "18854457d586a13dc8e82e7a08d283bc21c35849fb16369160188696f0374da3"
+}

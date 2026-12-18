@@ -1,5 +1,6 @@
 # Integrated mailbox on Linux x86-64
 
+[Verified Silver delivery](delivery/README.md) ·
 [Runtime paths and assumptions](runtime.md) · [Capacity](capacity.md) ·
 [Source and execution](../../periodic-workers.md#waiting-consumer)
 
