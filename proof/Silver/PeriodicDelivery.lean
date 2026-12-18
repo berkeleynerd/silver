@@ -43,7 +43,8 @@ structure ClockDelivery (host : Host) (a : Inventory ctx sources)
         let binding : Timed.Binding := ⟨owner, w.timing⟩
         Timed.Producer a.original.workers binding ∧
         owner.number = a.timingSlot.val + 1 ∧
-        report.Split owner ∧ report.scanned a.original.workers binding ∧
+        report.Split ∧ report.scanned a.original.workers binding ∧
+        report.peerScanned a.original.workers binding ∧
         Timed.Witnesses.runFor true a.original.workers report.proofRows = true ∧
         Timed.Census report.timed binding ∧
         Accepted true a.original.workers unit.analysis.packageInfo.protectedRoutineCount
@@ -90,6 +91,7 @@ theorem clock_delivered {tools : Tools a.original.workers.length Artifact} {issu
   have split := e.packageReport.split rfl ⟨owner, w.timing⟩
     (by rw [Gate.package_input]; exact role.selected)
   have scanned := assessed_mixed matched role domain split
+  have peer := assessed_peer active index role census claims split
   have witnesses := assessed_witnesses matched role domain
   have aligned := (Timed.original_sites census).trans
     (verified.ranges.map (fun (site : Periodic.RangeSite) => site.position w.timing)).symm
@@ -98,7 +100,7 @@ theorem clock_delivered {tools : Tools a.original.workers.length Artifact} {issu
     (task_dispatch declined admitted host .compile).2, artifact, steps, prepared_task host a,
     execution, output, p, g, v, l, b, o, ran, covered, parsed, generated, proved, libraries, built,
     total, observed, matched, e.runtime, verified,
-    ⟨w, after, source, source.toPeriodicSource.unit_sites, owner, role, index, split, scanned,
+    ⟨w, after, source, source.toPeriodicSource.unit_sites, owner, role, index, split, scanned, peer,
       witnesses, census, claims, aligned⟩, ?_, publication.mpr ⟨matched, e.runtime⟩⟩
   intro i
   refine ⟨inventory_target host admitted i, ?_, fun rule => assessed_worker matched i rule⟩

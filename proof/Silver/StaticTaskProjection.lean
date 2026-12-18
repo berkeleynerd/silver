@@ -43,8 +43,8 @@ structure Projection where
   proofRows : List Timed.Witnesses.Item
   externalDeclarations : List Timed.Declaration
   externalReferences : List Timed.Edge
-  /-- Original decoded reference lists for the periodic worker. -/
-  mixed : Predicate → List Timed.Mixed.Item
+  /-- Original decoded reference lists for each worker, in claim order. -/
+  mixed : Timed.Ordinal → Predicate → List Timed.Mixed.Item
 
 def Projection.rows (p : Projection) : List Row :=
   Timed.Witnesses.declarations p.proofRows
@@ -52,36 +52,53 @@ def Projection.rows (p : Projection) : List Row :=
 def Projection.timed (p : Projection) : Timed.Records :=
   ⟨Timed.Witnesses.ranges p.proofRows, p.externalDeclarations, p.externalReferences⟩
 
+def Projection.externalFor (p : Projection) (i : Timed.Ordinal) :=
+  p.timed.references.filter fun e => decide (e.claim.owner = .worker i.number)
+
 open Timed.Mixed in
-/-- Relate the ordinary and external columns to the same two input lists.
-This says nothing about whether either scan succeeds. The claim keys are
-retained even if the external column is reordered. -/
-structure Projection.Split (p : Projection) (owner : Timed.Ordinal) : Prop where
-  origin : ∀ k, entry owner k (p.mixed k) ∈ p.entries
-  external : (combined owner (p.mixed .effects) (p.mixed .aorte)).Perm p.timed.references
+/-- The ordinary and external columns come from the same original
+lists, including the waiting worker's. The filter retains every
+external edge at its actual owner, with no permission test. -/
+structure Projection.Split (p : Projection) : Prop where
+  origin : ∀ i k, worker i k ∈ p.entries.map Entry.claim → entry i k (p.mixed i k) ∈ p.entries
+  external : ∀ i, (combined i (p.mixed i .effects) (p.mixed i .aorte)).Perm (p.externalFor i)
 
 def Projection.scanned (p : Projection) (ws : Gate.Workers) (b : Timed.Binding) : Prop :=
-  Timed.Mixed.run ws b .effects (p.mixed .effects) = true ∧
-    Timed.Mixed.run ws b .aorte (p.mixed .aorte) = true
+  Timed.Mixed.run ws b .effects (p.mixed b.owner .effects) = true ∧
+    Timed.Mixed.run ws b .aorte (p.mixed b.owner .aorte) = true
 
 open Timed.Mixed in
-/-- The reference part of the projected flag checks can be replaced in
-either direction by scans of the original lists. No successful flag,
-claim census or permitted order is assumed here. -/
 theorem Projection.scanned_iff {p : Projection} {ws : Gate.Workers} {b : Timed.Binding}
-    (split : p.Split b.owner) (role : Timed.Producer ws b) :
+    (split : p.Split) (role : Timed.Producer ws b) :
     p.scanned ws b ↔
-      (∀ k, (actions (p.mixed k)).Perm (assumptions ws (worker b.owner k))) ∧
-      p.timed.references.Perm (Timed.requiredEdges b.owner) := by
+      (∀ k, (actions (p.mixed b.owner k)).Perm (assumptions ws (worker b.owner k))) ∧
+      (p.externalFor b.owner).Perm (Timed.requiredEdges b.owner) := by
   rw [scanned, both_iff role]
   constructor
   · rintro ⟨eff, rte, refs⟩
-    refine ⟨?_, split.external.symm.trans refs⟩
+    refine ⟨?_, (split.external b.owner).symm.trans refs⟩
     intro k
     cases k
     · exact eff
     · exact rte
-  · exact fun h => ⟨h.1 .effects, h.1 .aorte, split.external.trans h.2⟩
+  · exact fun h => ⟨h.1 .effects, h.1 .aorte, (split.external b.owner).trans h.2⟩
+
+private theorem number_eq {i j : Timed.Ordinal} (same : i.number = j.number) : i = j := by
+  cases i <;> cases j <;> first | rfl | contradiction
+
+private theorem only_owner {p : Projection} {b : Timed.Binding}
+    (census : Timed.Census p.timed b) (e : Timed.Edge) (hit : e ∈ p.timed.references) :
+    e.claim.owner = .worker b.owner.number := by
+  have allowed := (Timed.allowed _ _).mpr (census.references.mem_iff.mp hit)
+  exact of_decide_eq_true (Bool.and_eq_true_iff.mp allowed).1
+
+open Timed.Mixed in
+def Projection.peerScanned (p : Projection) (ws : Gate.Workers) (b : Timed.Binding) : Prop :=
+  ∀ i : Timed.Ordinal, i ≠ b.owner → i.number ≤ ws.length →
+    (ws[i.number - 1]?).map Reader.Worker.target = some 2 ∧
+    ∀ k, scanClaim ws (worker i k) (p.mixed i k) = true ∧
+      (p.mixed i k).Perm ([⟨.task (.action 2), .effects⟩] ++
+        if k = .aorte then [⟨.task (.action 2), .aorte⟩] else [])
 
 def Projection.column (p : Projection) : (f : Dispatch.Field) → f.value
   | .flow => p.flow
@@ -124,7 +141,7 @@ structure Printed (p : Projection) (input : Gate.ReportInput) (owns : Bool) : Pr
   bounded : p.tooLong = false
   advisories : ∀ d ∈ p.flow, inScope owns input.unit.analysis.packageInfo.protectedRoutineCount d = true
   timing : Timed.Printed p.timed (Timed.active owns input.workers)
-  split : owns = true → ∀ b, Timed.active true input.workers = some b → p.Split b.owner
+  split : owns = true → ∀ b, Timed.active true input.workers = some b → p.Split
   valid : ∀ row ∈ p.rows, row.valid input.workers = true
   main : owns = false → p.rows = []
   pairs : owns = true → ∀ i : Fin input.workers.length, ∀ rule,
@@ -451,12 +468,67 @@ theorem assessed_mixed (ok : ReportsMatch o.responses unit ws) {b : Timed.Bindin
     (role : Timed.Producer ws b)
     (domain : Counts unit.analysis.packageInfo.protectedRoutineCount ws.length) :
     let p := o.report (packageReportPath unit) (Gate.packageInput unit ws)
-    p.Split b.owner → p.scanned ws b := by
+    p.Split → p.scanned ws b := by
   intro p split
   obtain ⟨census, claims⟩ := assessed_periodic ok role domain
   apply (Projection.scanned_iff split role).mpr
-  refine ⟨?_, census.references⟩
+  have all : p.externalFor b.owner = p.timed.references :=
+    List.filter_eq_self.mpr (fun e h => decide_eq_true (only_owner census e h))
+  refine ⟨?_, all ▸ census.references⟩
   intro k
-  exact claims.edges _ (split.origin k)
+  have pos : 0 < b.owner.number := by cases b.owner <;> decide
+  have size : b.owner.number ≤ ws.length := by
+    have := role.target
+    apply Classical.byContradiction
+    intro invalid
+    rw [List.getElem?_eq_none (by omega)] at this
+    contradiction
+  exact claims.edges _ (split.origin b.owner k ((claims.seen _).mpr (by
+    simp [Timed.Mixed.worker, required, pos, size])))
+
+open Timed.Mixed in
+/-- Read both claims at the waiting worker's own declaration. The
+accepted external census rules out even a single time edge there.
+Recombine the projections to recover the complete original lists. -/
+theorem assessed_peer {p : Projection} {b : Timed.Binding} {n : Nat}
+    (active : a.periodMS ≠ 0) (ordinal : b.owner.number = a.timingSlot.val + 1)
+    (role : Timed.Producer a.original.workers b)
+    (census : Timed.Census p.timed b)
+    (claims : Accepted true a.original.workers n (warned p.flow) p.entries)
+    (split : p.Split) : p.peerScanned a.original.workers b := by
+  intro i different size
+  have pos : 0 < i.number := by cases i <;> decide
+  let j : Fin a.original.workers.length := ⟨i.number - 1, by omega⟩
+  have other : j ≠ a.owner active := by
+    intro eq
+    apply different
+    apply number_eq
+    have same : i.number - 1 = a.timingSlot.val := congrArg Fin.val eq
+    omega
+  have target := (a.peer_target active j other).1
+  have found : a.original.workers[i.number - 1]? = some (a.worker j) :=
+    List.getElem?_eq_getElem j.isLt
+  have called : (a.original.workers[i.number - 1]?).map Reader.Worker.target = some 2 := by
+    rw [found, Option.map_some, target]
+  have empty : p.externalFor i = [] := by
+    apply List.filter_eq_nil_iff.mpr
+    intro e hit
+    simp [only_owner census e hit, show b.owner.number ≠ i.number from
+      fun same => different (number_eq same.symm)]
+  have none := split.external i
+  rw [empty, List.perm_nil, combined, List.append_eq_nil_iff] at none
+  refine ⟨called, ?_⟩
+  intro k
+  have noEdges : Timed.Mixed.edges i k (p.mixed i k) = [] := by
+    cases k
+    · exact none.1
+    · exact none.2
+  have origin := split.origin i k ((claims.seen _).mpr (by simp [worker, required, pos, size]))
+  have localRefs := (claims.edges _ origin).map fromClaim
+  have both := reconstruct i k (p.mixed i k)
+  rw [noEdges, List.map_nil, List.append_nil] at both
+  have exactList := both.trans localRefs
+  rw [consumer_iff role i different called k, and_self]
+  cases k <;> simpa [entry, assumptions, worker, found, target, fromClaim] using exactList
 
 end Silver.Packages.ProtectedObjects.StaticTasks.Tool.Driver
