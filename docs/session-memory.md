@@ -1,5 +1,18 @@
 # Session memory
 
+## 2026-12-18 — Merge the worker and verification assessments
+
+The owner instructed **“merge both.”** after the independent reviews.
+[PR #612](https://github.com/berkeleynerd/silver/pull/612) merged at
+[`769383f781`](https://github.com/berkeleynerd/silver/commit/769383f781bfe732b8d95eaf3b8648c2c42ac3b2)
+with the tree of `964c7b2d20`. [PR #613](https://github.com/berkeleynerd/silver/pull/613)
+merged at [`4e98d1cf5b`](https://github.com/berkeleynerd/silver/commit/4e98d1cf5b02bfefbdc2074aebf99f982deb2af2)
+with the verified combination of that tree and `c4307f797b`.
+This completes the [worker assessment](jorvik-reassessment.md) and
+[compositional verification study](research/compositional-verification.md).
+The [proposed worker change](../roadmap.md#near-term-feature-queue)
+awaits owner selection. The language and production limits are unchanged.
+
 ## 2026-12-18 — Assess computation inside static workers
 
 After asking whether tasks can execute functions, the owner replied
