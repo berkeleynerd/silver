@@ -5,6 +5,7 @@ with Silver_Application_Units;
 with Silver_Libc;
 with Silver_Output_Lexical;
 with Silver_Platform;
+with Silver_Static_Task_Reports;
 
 package body Silver_Static_Task_Evidence with SPARK_Mode => On is
    package Metadata renames Silver_Application_Report_Metadata;
@@ -15,6 +16,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
    use type System.Address;
    use type Packages.Routine_Kind;
    use type Packages.Routine_Set;
+   use type Packages.State_Set;
 
    function Bound_Worker
      (Source : String; Info : Packages.Metadata; Item : Tasks.Worker) return Boolean is
@@ -32,7 +34,16 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
 
    function Bound_Inventory
      (Source : String; Info : Packages.Metadata; Workers : Tasks.Topology) return Boolean is
-     (Packages.Complete_Metadata (Source, Info) and then Packages.Has_Main_Declaration (Source, Info)
+     (if Info.Protected_Routine_Count = 3 then
+        Packages.Complete_Metadata (Source, Info) and then Packages.Has_Main_Declaration (Source, Info)
+        and then Info.Export_Count = 0 and then Info.Parameter_Count = 3
+        and then Info.State_Count > 0 and then Workers.Count = 2
+        and then Info.Routines (4).May_Read = Packages.Empty_State_Set
+        and then Info.Routines (4).May_Write = Packages.Empty_State_Set
+        and then Silver_Static_Task_Reports.Valid
+          (Source, (Metadata.For_Package (Info) with delta Workers => Workers),
+           Metadata.Owned_Functions (Info), Metadata.Owned_Procedures (Info))
+      else Packages.Complete_Metadata (Source, Info) and then Packages.Has_Main_Declaration (Source, Info)
       and then Info.Export_Count = 0 and then Info.Parameter_Count = 0
       and then Info.State_Count = Info.Protected_State_Count and then Info.State_Count > 0
       and then Info.Routine_Count = Info.Protected_Routine_Count
@@ -100,9 +111,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
      (not Item.Long and then Item.Data (1 .. Item.Last) = Value)
      with Global => null;
 
-   --  The longest selected periodic record has 39 fields. The counter
-   --  saturates one past that length. Feed every field after the first
-   --  five to the entry scanner, even after saturation.
+   --  The longest selected row is the 56-field package EK_GLOBALS
+   --  for the scalar worker. Saturate one past it. Continue feeding
+   --  the entry scanner even after saturation.
    type Tail_Step is (Need_Kind, Find_Calls, Need_Count, Need_Target,
                       Need_Suspends, Need_Zero, Need_Accesses, Need_Last, Done, Invalid);
    type Globals_Tail is record
@@ -110,7 +121,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
       Entity, Target : Word;
       One : Boolean := False;
    end record;
-   type Word_Array is array (1 .. 40) of Word;
+   type Word_Array is array (1 .. 57) of Word;
    type Line is record
       Fields : Word_Array;
       Count : Natural range 0 .. Word_Array'Last := 0;
@@ -196,6 +207,16 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
       Entry_Proof, Consumer_Instance, Consumer_Calls, Consumer_Proof, Consumer_Lock,
       Consumer_Effects, Mailbox_Sync);
    type Periodic_Set is array (Periodic_Item) of Boolean;
+   --  Per-owner row order is independent of declaration order. Only
+   --  tasks have instance and locking records.
+   type Scalar_Owner is
+     (Unit_Root, Feed_Action, Take_Action, Publish_Action, Helper, First_Task, Second_Task);
+   type Scalar_Step is (No_Rows, Instanced, Called, Dependencies, Locked, Analyzed);
+   type Scalar_Progress is array (Scalar_Owner) of Scalar_Step;
+   type Scalar_Graph is record
+      Progress : Scalar_Progress := (others => No_Rows);
+      Singleton, Queue, Volatiles, Synchronized_Objects : Boolean := False;
+   end record;
    type Parser is record
       Good : Boolean := True;
       Part : Section := Need_Body;
@@ -206,6 +227,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
       Instances, Calls, Locks : Worker_Set := (others => False);
       Seen : Entry_Set := (others => False);
       Timing : Periodic_Set := (others => False);
+      Scalar : Scalar_Graph;
    end record;
 
    --  U identifies each physical unit. The selected D record supplies
@@ -581,6 +603,201 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
       end if;
    end Check_Timing;
 
+   --  Set-valued records need the exact arity and all three distinct
+   --  names. Their serialization order need not match the call sites.
+   subtype Triple_Start is Positive range 1 .. Word_Array'Last - 2;
+   function Triple (F : Word_Array; Start : Triple_Start; A, B, C : String) return Boolean is
+     ((for some J in Start .. Start + 2 => Matches (F (J), A))
+      and then (for some J in Start .. Start + 2 => Matches (F (J), B))
+      and then (for some J in Start .. Start + 2 => Matches (F (J), C)))
+     with Global => null;
+
+   --  The protected action's implicit object and the helper's scalar
+   --  parameter are not external globals. A worker reads and writes
+   --  the singleton. The three package variables are that singleton and
+   --  the two tasks, irrespective of the number of private components.
+   function Scalar_Globals
+     (Row : Line; Owner : Scalar_Owner; Main, Computing : Boolean;
+      Unit_Name, Object_Name, Entry_Name, First_Name, Second_Name : String) return Boolean
+     with Global => null
+   is
+      F : Word_Array renames Row.Fields;
+      Is_Task : constant Boolean := Owner in First_Task | Second_Task;
+      Is_Package : constant Boolean := Owner = Unit_Root and then not Main;
+      Base : constant Positive range 10 .. 11 :=
+        (if Owner in Unit_Root | Take_Action or else Is_Task then 10 else 11);
+      Calls : constant Positive range 22 .. 32 :=
+        (if Is_Package then 32 elsif Is_Task then 26 else Base + 12);
+      Flags : constant Positive range 28 .. 45 := (if Is_Package then 45 else Calls + 6);
+   begin
+      if Row.Count < 37 or else Row.Tail.Step /= Done or else Row.Tail.One /= Computing
+        or else not Matches (F (4), "local") or else not Matches (F (5), "FALSE")
+        or else not Matches (F (6),
+          (case Owner is
+             when Unit_Root => (if Main then "E_PROCEDURE" else "E_PACKAGE"),
+             when Feed_Action | Publish_Action => "E_PROCEDURE",
+             when Take_Action => "E_ENTRY",
+             when Helper => "E_FUNCTION",
+             when First_Task | Second_Task => "E_TASK_TYPE"))
+      then return False; end if;
+      if Owner /= Take_Action and then not Is_Task
+        and then not Matches (F (7), (if Main or else Owner = Helper then "FALSE" else "TRUE"))
+      then return False; end if;
+      if not Matches (F (Base - (if Owner = Unit_Root then 2 else 3)), "ORIGIN_FLOW")
+        or else (if Owner = Unit_Root then not Matches (F (9), "0")
+                 else not Matches (F (Base - 2), "1") or else not Matches (F (Base - 1), Unit_Name))
+        or else not Matches (F (Calls), "calls_proof") or else not Matches (F (Calls + 1), "0")
+        or else not Matches (F (Calls + 2), "calls") or else not Matches (F (Calls + 3), "0")
+        or else not Matches (F (Calls + 4), "calls_conditional") or else not Matches (F (Calls + 5), "0")
+      then return False; end if;
+
+      if Is_Task then
+         return Row.Count = (if Computing then 38 else 37)
+           and then Matches (F (10), "proper_proof_in") and then Matches (F (11), "0")
+           and then Matches (F (12), "proper_input") and then Matches (F (13), "1")
+           and then Matches (F (14), Object_Name)
+           and then Matches (F (15), "proper_output") and then Matches (F (16), "1")
+           and then Matches (F (17), Object_Name)
+           and then Matches (F (18), "refined_proof_in") and then Matches (F (19), "0")
+           and then Matches (F (20), "refined_input") and then Matches (F (21), "1")
+           and then Matches (F (22), Object_Name)
+           and then Matches (F (23), "refined_output") and then Matches (F (24), "1")
+           and then Matches (F (25), Object_Name)
+           and then Matches (F (32), "ENTRY_CALLS")
+           and then (if Computing then Matches (Row.Tail.Target, Entry_Name));
+      end if;
+      return Row.Count = Flags + 11
+        and then Matches (F (Base), "proper_proof_in")
+        and then Matches (F (Base + 2), "proper_input")
+        and then Matches (F (Base + 4), "proper_output")
+        and then Matches (F (Base + 6), "refined_proof_in")
+        and then Matches (F (Base + 8), "refined_input")
+        and then Matches (F (Base + 10), "refined_output")
+        and then (for all J in 0 .. 5 => Matches (F (Base + 2 * J + 1), "0"))
+        and then (if Is_Package then
+          Matches (F (22), "initializes") and then Matches (F (23), "3")
+          and then Triple (F, 24, Object_Name, First_Name, Second_Name)
+          and then Matches (F (27), "refined_initializes") and then Matches (F (28), "3")
+          and then Triple (F, 29, Object_Name, First_Name, Second_Name)
+          and then Matches (F (38), "local_packages") and then Matches (F (39), "0")
+          and then Matches (F (40), "local_var") and then Matches (F (41), "3")
+          and then Triple (F, 42, Object_Name, First_Name, Second_Name))
+        and then Matches (F (Flags), (if Is_Package or else Owner = Helper then "TRUE" else "FALSE"))
+        and then (for all J in 1 .. 3 => Matches (F (Flags + J), "FALSE"))
+        and then Matches (F (Flags + 4), (if Is_Package then "FALSE" else "TRUE"))
+        and then Matches (F (Flags + 5), "FALSE")
+        and then Matches (F (Flags + 6), "ENTRY_CALLS");
+   end Scalar_Globals;
+
+   procedure Check_Scalar
+     (State : in out Parser; Row : Line; Main : Boolean; Source, Unit_Name : String;
+      Info : Packages.Metadata; Workers : Tasks.Topology)
+     with Global => null, Pre => Bounded (Unit_Name)
+   is
+      F : Word_Array renames Row.Fields;
+      G : Scalar_Graph renames State.Scalar;
+      Object_Name : constant String := Unit_Name & "__" & Spelling (Source, Info.Protected_Object);
+      Feed_Name : constant String := Object_Name & "T__" & Spelling (Source, Info.Routines (1).Spec_Name);
+      Take_Name : constant String := Object_Name & "T__" & Spelling (Source, Info.Routines (2).Spec_Name);
+      Publish_Name : constant String := Object_Name & "T__" & Spelling (Source, Info.Routines (3).Spec_Name);
+      Helper_Name : constant String := Unit_Name & "__" & Spelling (Source, Info.Routines (4).Spec_Name);
+      Entry_Name : constant String := Object_Name & "__" & Spelling (Source, Info.Routines (2).Spec_Name);
+      First_Name : constant String := Unit_Name & "__" & Spelling (Source, Workers.Items (1).Declaration);
+      Second_Name : constant String := Unit_Name & "__" & Spelling (Source, Workers.Items (2).Declaration);
+      Owner : Scalar_Owner;
+   begin
+      if Matches (F (2), "EK_FLOW_SCOPE") then
+         --  Visibility records include external scopes even in null Main.
+         return;
+      elsif Row.Count < 4 then
+         State.Good := False;
+         return;
+      elsif Matches (F (2), "EK_PROTECTED_INSTANCE") then
+         State.Good := not Main and then not G.Singleton and then Row.Count = 4
+           and then Matches (F (3), Object_Name) and then Matches (F (4), "DEFAULT_PRIO");
+         G.Singleton := True;
+         return;
+      elsif Matches (F (2), "EK_MAX_QUEUE_LENGTH") then
+         State.Good := not Main and then not G.Queue and then Row.Count = 4
+           and then Matches (F (3), Entry_Name) and then Matches (F (4), "0");
+         G.Queue := True;
+         return;
+      elsif Matches (F (2), "EK_VOLATILES") then
+         State.Good := not Main and then not G.Volatiles and then Row.Count = 12
+           and then Matches (F (3), "AR") and then Matches (F (4), "1")
+           and then Matches (F (5), Object_Name)
+           and then Matches (F (6), "AW") and then Matches (F (7), "1")
+           and then Matches (F (8), Object_Name)
+           and then Matches (F (9), "ER") and then Matches (F (10), "0")
+           and then Matches (F (11), "EW") and then Matches (F (12), "0");
+         G.Volatiles := True;
+         return;
+      elsif Matches (F (2), "EK_SYNCHRONIZED") then
+         State.Good := not Main and then not G.Synchronized_Objects and then Row.Count = 6
+           and then Matches (F (3), "3") and then Triple (F, 4, Object_Name, First_Name, Second_Name);
+         G.Synchronized_Objects := True;
+         return;
+      end if;
+
+      if Matches (F (3), (if Main then "main" else Unit_Name)) then Owner := Unit_Root;
+      elsif Main then State.Good := False; return;
+      elsif Matches (F (3), Feed_Name) then Owner := Feed_Action;
+      elsif Matches (F (3), Take_Name) then Owner := Take_Action;
+      elsif Matches (F (3), Publish_Name) then Owner := Publish_Action;
+      elsif Matches (F (3), Helper_Name) then Owner := Helper;
+      elsif Matches (F (3), First_Name & "TK") then Owner := First_Task;
+      elsif Matches (F (3), Second_Name & "TK") then Owner := Second_Task;
+      else State.Good := False; return;
+      end if;
+
+      declare
+         Step : Scalar_Step renames G.Progress (Owner);
+         Is_Task : constant Boolean := Owner in First_Task | Second_Task;
+         Computing : constant Boolean := Is_Task and then
+           Workers.Items ((if Owner = First_Task then 1 else 2)).Target = 2;
+      begin
+         if Matches (F (2), "EK_TASK_INSTANCE") then
+            State.Good := Is_Task and then Step = No_Rows and then Row.Count = 5
+              and then Matches (F (4), (if Owner = First_Task then First_Name else Second_Name))
+              and then Matches (F (5), "1");
+            Step := Instanced;
+         elsif Matches (F (2), "EK_DIRECT_CALLS") then
+            State.Good := Step = (if Is_Task then Instanced else No_Rows)
+              and then (if Computing then Row.Count = 7 and then Matches (F (4), "3")
+                          and then Triple (F, 5, Take_Name, Helper_Name, Publish_Name)
+                        elsif Is_Task then Row.Count = 5 and then Matches (F (4), "1")
+                          and then Matches (F (5), Feed_Name)
+                        else Row.Count = 4 and then Matches (F (4), "0"));
+            Step := Called;
+         elsif Matches (F (2), "EK_PROOF_DEPENDENCIES") then
+            State.Good := Step = Called and then Row.Count = 4 and then Matches (F (4), "0");
+            Step := Dependencies;
+         elsif Matches (F (2), "EK_LOCKING_CALL") then
+            --  GNAT keys this set by object prefix. The entry is the
+            --  first acquisition in the computing worker, so a single
+            --  row represents both acquisitions of this singleton.
+            State.Good := Is_Task and then Step = Dependencies and then Row.Count = 5
+              and then Matches (F (4), Object_Name)
+              and then Matches (F (5), (if Computing then Take_Name else Feed_Name));
+            Step := Locked;
+         elsif Matches (F (2), "EK_GLOBALS") then
+            State.Good := Step = (if Is_Task then Locked else Dependencies)
+              and then Scalar_Globals (Row, Owner, Main, Computing, Unit_Name, Object_Name,
+                                       Entry_Name, First_Name, Second_Name);
+            Step := Analyzed;
+         else
+            State.Good := False;
+         end if;
+      end;
+   end Check_Scalar;
+
+   function Scalar_Covered (G : Scalar_Graph; Main : Boolean) return Boolean is
+     (G.Singleton = (not Main) and then G.Queue = (not Main)
+      and then G.Volatiles = (not Main) and then G.Synchronized_Objects = (not Main)
+      and then (for all Owner in Scalar_Owner =>
+        G.Progress (Owner) = (if not Main or else Owner = Unit_Root then Analyzed else No_Rows)))
+     with Global => null;
+
    type Worker_Row is (Instance, Direct, Locking);
 
    procedure Graph_Row
@@ -598,6 +815,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
       elsif Matches (F (2), "EK_END_MARKER") then
          State.Good := Row.Count = 2;
          State.Part := Finished;
+         return;
+      elsif Info.Protected_Routine_Count = 3 then
+         Check_Scalar (State, Row, Main, Source, Unit_Name, Info, Workers);
          return;
       elsif Matches (F (2), "EK_MAX_QUEUE_LENGTH")
         or else (Has_Entry and then Matches (F (2), "EK_GLOBALS"))
@@ -688,7 +908,8 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
 
    function Covered
      (State : Parser; Main, Has_Entry : Boolean; Info : Packages.Metadata; Workers : Tasks.Topology) return Boolean is
-     (State.Part = Finished and then State.Root and then State.Singleton = (not Main)
+     (if Info.Protected_Routine_Count = 3 then State.Part = Finished and then Scalar_Covered (State.Scalar, Main)
+      else State.Part = Finished and then State.Root and then State.Singleton = (not Main)
       and then (not Periodic (Workers) or else
         (for all Item in Periodic_Item => State.Timing (Item) = Timing_Required (Item, Main, Has_Entry)))
       and then (for all Item in Entry_Item => State.Seen (Item) = Required (Item, Main, Has_Entry))
