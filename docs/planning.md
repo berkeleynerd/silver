@@ -121,6 +121,13 @@ The roadmap states their order and authorization; the capability record holds
 the design and evidence; the milestone and issues hold live work status.
 Use existing records and board fields, without a second planning database.
 
+When choosing a successor, start with the
+[long-term application goal](../roadmap.md#playable-multiplayer-mud).
+Identify the behavior the proposed work would enable or the assurance gap
+it would close. At handoff, refresh the short progress paragraph there and
+link the relevant sample, evidence or blocking issue. Keep live status on
+the board and record priority changes in the dated session memory.
+
 Before implementing a batch, its capability plan names:
 
 - The user-visible outcome and concrete Rosetta tasks, preserving required

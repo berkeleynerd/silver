@@ -12,6 +12,60 @@ changes to earlier rules and examples must be explicit and consistent. The
 [development policy](development.md) prioritizes foundations needed for the
 next capability while retaining full assurance for the current language.
 
+## Playable multiplayer MUD
+
+The [owner's long-term priority](docs/session-memory.md#2026-12-18--prioritize-a-playable-multiplayer-mud)
+is a playable text-based multi-user dungeon (MUD) written in Silver.
+**Two-user chat is an intermediate milestone.** When a bulletin board
+system (BBS) and the game need different capabilities, prioritize gameplay.
+
+**Where we are.** The [mailbox](samples/static_task_mailbox/) and
+[periodic worker](samples/periodic_worker/) run separately. Both are silent.
+The next decision is whether to start the remaining
+[#421 integration](https://github.com/berkeleynerd/silver/issues/421).
+It combines a periodic producer and a waiting consumer, including the case
+where the last release leaves the consumer waiting indefinitely.
+Immediately afterward, [#422](https://github.com/berkeleynerd/silver/issues/422)
+reassesses Jorvik against observed proof costs and concrete needs.
+The [Ravenscar sequence](#ravenscar-priority--2026-11-22) remains in effect.
+
+**How we'll recognize progress.** These are proposed demonstrations for
+choosing future work. Their implementation and exact bounds remain open.
+
+| Demonstration | What a user can do | What to check |
+| --- | --- | --- |
+| Local command loop | Enter `look` and `go north` in one session and see the new room. | Read repeated bounded lines, preserve state across commands, reject malformed and overlong input safely and handle end of input. |
+| Two-user chat | Two people connect from separate terminals, choose distinct names and exchange messages. One leaves and rejoins while the other stays connected. | Compare both transcripts. Exercise a full session pool and a slow reader. A reused slot must not receive its previous occupant's messages. |
+| Playable multiplayer MUD | Two players explore rooms, talk to nearby players and race to pick up a key that opens a locked door. | Check both players' views. Only one player acquires the key, only its holder can unlock the door, and moving changes who hears speech. |
+
+**Proposed design.** Use bounded text buffers, a fixed set of player slots
+and one owner for shared world updates. Give each session a bounded output
+queue with explicit behavior when full. Keep session identity, routing and
+world rules in Silver. An external SSH gateway could handle authentication
+and transport. Before relying on it, specify its assumptions, observable
+effects and failure behavior under the [Oracle](oracle.md). Silver-owned
+runtime adapters still require SPARK and full Bronze and Silver verification.
+Native sockets, persistent worlds, larger player counts and BBS features
+remain separate scope decisions.
+The [Rosetta Chat server](rosetta/c/chat-server/task.wiki) specifically
+requires Telnet. An SSH demo alone would leave that requirement open.
+
+Use the smallest representative program to identify the next obstacle.
+Today the [input interface](language.md#command-line-initialization-and-path-requirements)
+reads a startup argument and [persistent workers](language.md#static-tasks-and-persistent-protected-calls)
+have no application I/O. Check capacity early. The whole application shares
+a [4,096-byte source limit](language.md#source-and-lexical-rules) and a
+[budget of 63 operators](language.md#common-string-expressions) for String
+concatenation and scalar arithmetic.
+If a limit binds, retain the example and measurement for the
+[capacity decision](#unbounded-programs). The existing deferrals stand.
+Runnable demonstrations complement the [required assurance](development.md)
+for every admitted program and composition.
+
+At each [delivery handoff](docs/planning.md#delivery-batches), update
+**Where we are** with the latest runnable evidence, the first remaining
+obstacle and the next owner decision. Explain any change of direction.
+
 ## External review response — validated and accepted, 2026-11-09
 
 Owner-authorized [milestone 22](https://github.com/berkeleynerd/silver/milestone/22)
@@ -1612,14 +1666,15 @@ implementation work. The owner's
 [Ravenscar priority of 2026-11-22](#ravenscar-priority--2026-11-22) supersedes the
 former plan to wait until the natural surface was filled out before reassessing
 parallelism. Bounded packages, protected state, static tasks, entries and absolute
-delay are now the proposed successor, with Jorvik reassessment immediately after
-that delivery. General records, enumerations, generics, heap allocation and
+delay have merged. Integrated assurance precedes the Jorvik reassessment.
+General records, enumerations, generics, heap allocation and
 general `while` loops are not prerequisites for this fragment. The pinned SPARK
 guide permits Ravenscar and sequential-elaboration pragmas in compiler-owned
 configuration, so the Oracle's restriction on application-source pragmas is not
 a blanket ban on tasking. The same configuration and author units must be used
-for proof and build. Networking and other demanding programs remain candidate
-work; add real-world targets where Rosetta is thin. The
+for proof and build. The [multiplayer MUD](#playable-multiplayer-mud)
+provides a concrete application for assessing interactive I/O, session
+ownership and networking alongside the Rosetta examples. The
 [Rosetta README](rosetta/README.md) describes the assessments, the inclusion
 policy and the supported-construct list. No support or Rosetta stage changes are
 claimed by this planning update.

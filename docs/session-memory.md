@@ -1,5 +1,18 @@
 # Session memory
 
+## 2026-12-18 — Prioritize a playable multiplayer MUD
+
+Asked which application should guide longer-term choices when a MUD and
+a BBS need different capabilities, the owner selected **“Prioritize a
+playable multiplayer MUD”** and accepted a two-user chat demo as an
+intermediate milestone. The [roadmap](../roadmap.md#playable-multiplayer-mud)
+records the direction and proposed demonstrations.
+
+The [Ravenscar integration and Jorvik reassessment](../roadmap.md#ravenscar-priority--2026-11-22)
+retain their order. This planning decision leaves implementation,
+transport, capacity changes and dates open. It grants no feature merge
+authority and changes no Oracle guarantee.
+
 ## 2026-12-18 — Merge periodic workers and absolute delays
 
 After the [independent reviews](periodic-workers.md#review-and-validation),
