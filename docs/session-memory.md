@@ -1,5 +1,16 @@
 # Session memory
 
+## 2026-12-18 — Implement scalar worker computation
+
+After [both assessments merged](#2026-12-18--merge-the-worker-and-verification-assessments),
+the owner replied **“Proceed.”** to enabling a static worker to receive a
+value, execute a user function outside the lock and publish the result.
+This selects [#615](https://github.com/berkeleynerd/silver/issues/615)
+through a validated, independently reviewed PR. The [delivery plan](scalar-workers.md)
+and [work order](../roadmap.md#near-term-feature-queue) retain the task
+profile, application limits and Oracle. The owner retains the feature
+merge decision.
+
 ## 2026-12-18 — Merge the worker and verification assessments
 
 The owner instructed **“merge both.”** after the independent reviews.

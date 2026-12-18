@@ -30,8 +30,8 @@ The first worker gap is moving a value out of the mailbox and processing
 it. A [Linux Ada/SPARK probe](docs/evidence/worker-computation-422-20261218/README.md)
 proved and linked under the same profile. Silver rejects that program.
 The [#422 assessment](docs/jorvik-reassessment.md) recommends retaining
-the restrictions. The owner can decide whether to add a static worker
-that receives an integer, calls a user function and publishes the result.
+the restrictions. The [selected worker change](docs/scalar-workers.md) will let a static
+worker receive an integer, call a user function and publish the result.
 
 **How we'll recognize progress.** These are proposed demonstrations for
 choosing future work. Their implementation and exact bounds remain open.
@@ -104,11 +104,19 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Next owner decision.** A static worker could receive a scalar, call
-a user function outside the lock and publish the result. This would
-let a worker process a command under the current scheduling restrictions.
-The [research merges](docs/session-memory.md#2026-12-18--merge-the-worker-and-verification-assessments)
-leave implementation open.
+**Selected on 2026-12-18 — [scalar worker computation #615](https://github.com/berkeleynerd/silver/issues/615).**
+The [owner selected](docs/session-memory.md#2026-12-18--implement-scalar-worker-computation)
+the [receive, compute and publish cycle](docs/scalar-workers.md)
+through independent review in [milestone 31](https://github.com/berkeleynerd/silver/milestone/31).
+The feature merge is a separate decision.
+
+| Order | Required result | Issue |
+| --- | --- | --- |
+| 1 | Qualify the result transfer, runtime and combined bounds | [#616](https://github.com/berkeleynerd/silver/issues/616) |
+| 2 | Recognize and bind both orders on the three original units | [#617](https://github.com/berkeleynerd/silver/issues/617) |
+| 3 | Prove execution through service, private computation and publication | [#618](https://github.com/berkeleynerd/silver/issues/618) |
+| 4 | Reconcile the actual obligations, flow and automatic proof | [#619](https://github.com/berkeleynerd/silver/issues/619) |
+| 5 | Validate the integrated change, assess Rosetta and obtain independent review | [#620](https://github.com/berkeleynerd/silver/issues/620) |
 
 **Completed on 2026-12-18 — [Jorvik #422](https://github.com/berkeleynerd/silver/issues/422)
 and [compositional verification #601](https://github.com/berkeleynerd/silver/issues/601).**
