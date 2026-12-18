@@ -2,6 +2,10 @@
 
 ## Selection and scope
 
+**Selection on 2026-12-18.** The [owner authorized](session-memory.md#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research)
+the [integrated mailbox](#integrated-mailbox-delivery) through a validated,
+independently reviewed PR. The subsequent Jorvik work is an assessment.
+
 **Selection on 2026-12-16.** After the static task merge, the owner selected
 [protected entries](#protected-entry-delivery) through independent review.
 The [roadmap](../roadmap.md#near-term-feature-queue) lists the five increments.
@@ -187,6 +191,37 @@ separate from combined Ravenscar assurance in #421. Relative delay
 remains outside this language.
 The [merge of PR #593](https://github.com/berkeleynerd/silver/commit/41405453227850b67a6207584f3a1b290299d918)
 completed #420 on 2026-12-18.
+
+## Integrated mailbox delivery
+
+The [remaining #421 work](../roadmap.md#near-term-feature-queue) combines
+the [periodic producer](../samples/periodic_worker/) and the
+[waiting consumer](../samples/static_task_mailbox/) in one silent application.
+Keep the original three units, shared 4,096 bytes and 63 operators, null
+Main, one protected object, a procedure followed by a Boolean-guarded
+entry, and one caller per operation. Accept either worker order. Only
+the procedure caller has the fixed periodic body. Preserve both existing
+forms, all name exclusions, and the full declared scalar domains.
+
+Check the pinned Linux configuration through proof, compilation and binding.
+Account for default priority and ceiling, activation, both task stacks,
+the one-place queue, clock state, application storage and report bounds.
+Keep output and nested calls outside this fragment. The producer waits
+outside the protected action. A queued consumer may be served on the
+producer's updated state before unlock. Attribute that service to the
+waiting caller. At clock exhaustion the producer issues no more calls.
+Cover possible consumer steps as well as a call left queued forever.
+Assume no scheduling fairness, deadline guarantee or eventual delivery.
+
+Check focused native contracts, source and execution proofs, and actual
+proof and build reports for both declaration orders. Exercise altered
+guards, wrong roles, displaced timing checks and missing task evidence.
+Reuse prior evidence only for matching inputs. After focused checks,
+run the [integrated validation](#feasibility-and-validation-plan) once
+on the combined inputs and resolve independent review findings. Reassess
+Rosetta **Events** against its manual reset and observable behavior.
+A silent bounded observation cannot demonstrate a delivery. Record the
+cost, limits and remaining needs for [#422](https://github.com/berkeleynerd/silver/issues/422).
 
 ## Concrete drivers and boundaries
 

@@ -21,7 +21,7 @@ system (BBS) and the game need different capabilities, prioritize gameplay.
 
 **Where we are.** The [mailbox](samples/static_task_mailbox/) and
 [periodic worker](samples/periodic_worker/) run separately. Both are silent.
-The next decision is whether to start the remaining
+The owner selected the remaining
 [#421 integration](https://github.com/berkeleynerd/silver/issues/421).
 It combines a periodic producer and a waiting consumer, including the case
 where the last release leaves the consumer waiting indefinitely.
@@ -93,6 +93,28 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
+**Selected on 2026-12-18 — integrated Ravenscar mailbox
+[#421](https://github.com/berkeleynerd/silver/issues/421).** The
+[owner selected](docs/session-memory.md#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research)
+the [combined driver](docs/ravenscar-tasking-plan.md#integrated-mailbox-delivery)
+through independent review. A periodic producer shares one protected
+object with a waiting consumer. Current support still covers these forms
+separately. The owner retains the feature merge decision.
+
+| Order | Required result | Issue |
+| --- | --- | --- |
+| 1 | Qualify the combined driver, runtime assumptions, configuration and capacity | [#602](https://github.com/berkeleynerd/silver/issues/602) |
+| 2 | Recognize both worker orders and prove correspondence to the original units | [#603](https://github.com/berkeleynerd/silver/issues/603) |
+| 3 | Prove timing, queue and service safety over every finite prefix through exhaustion | [#604](https://github.com/berkeleynerd/silver/issues/604) |
+| 4 | Connect both workers, both operations and all timing sites to actual proof and build evidence | [#605](https://github.com/berkeleynerd/silver/issues/605) |
+| 5 | Deliver the sample, assess Rosetta, validate the composition and obtain independent review | [#606](https://github.com/berkeleynerd/silver/issues/606) |
+
+The next assessments are [Jorvik](https://github.com/berkeleynerd/silver/issues/422)
+and then [compositional verification](https://github.com/berkeleynerd/silver/issues/601).
+Early capacity research may measure chat and MUD sources and probe
+larger inputs under resource guards. The production limit remains
+4,096 bytes. Further language changes require an owner decision.
+
 **Merged on 2026-12-18 — real-time clock and absolute delay
 [#420](https://github.com/berkeleynerd/silver/issues/420).** The
 [owner selected](docs/session-memory.md#2026-12-17--implement-periodic-workers-with-absolute-delays)
@@ -116,9 +138,7 @@ the same application.
 
 [PR #593](https://github.com/berkeleynerd/silver/pull/593) completed all five
 increments under the [owner's merge decision](docs/session-memory.md#2026-12-18--merge-periodic-workers-and-absolute-delays).
-The only remaining work in milestone 28 is
-[#421](https://github.com/berkeleynerd/silver/issues/421). It combines
-periodic release and a waiting consumer in one bounded mailbox application.
+The integrated mailbox above closes the remaining scope of milestone 28 once delivered.
 
 **Merged on 2026-12-16 — protected entries and Boolean barriers
 [#419](https://github.com/berkeleynerd/silver/issues/419).** The
@@ -434,8 +454,8 @@ independent review remain necessary before any new fragment is supported.
 Immediately after Ravenscar delivery, the next planning item is
 [Jorvik reassessment #422](https://github.com/berkeleynerd/silver/issues/422),
 using delivered evidence and cost to assess multiple protected entries, additional
-queued callers, richer barriers and relative delays. It remains Backlog, with no
-separate provisional implementation milestone or automatic Jorvik admission.
+queued callers, richer barriers and relative delays. The authorized assessment
+creates no implementation milestone and admits no additional Jorvik forms.
 Existing Rosetta candidates remain inputs to later choices; this dated owner
 priority supersedes waiting for the whole natural surface before tasking.
 Deferred #381/#382 and #398 remain outside this queue; PR #385 stays held and
