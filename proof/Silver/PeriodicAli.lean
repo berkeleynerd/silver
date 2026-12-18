@@ -260,13 +260,13 @@ def atWord (row : Line) (i : Nat) (expected : Bytes) : Bool :=
   row[i]?.any fun actual => Entries.field actual expected
 
 def test (e : Env) (k : Item) (row : Line) : Bool :=
-  decide (min row.length 40 = k.arity) && atWord row 1 k.tag.toList &&
+  decide (min row.length 57 = k.arity) && atWord row 1 k.tag.toList &&
     atWord row 2 (k.third.bytes e) && k.columns.all fun c =>
       (c.words row).any fun actual => Entries.field actual (c.value.bytes e)
 
 /-- Reserve the last cell for excess fields. All selected positions
 are strictly below it, including the final zero in EK_GLOBALS. -/
-theorem arity (k : Item) : k.arity < 40 := by cases k <;> decide
+theorem arity (k : Item) : k.arity < 57 := by cases k <;> decide
 
 theorem indices (k : Item) :
     k.columns.all (fun c => decide (3 ≤ c.index ∧ 0 < c.width ∧ c.index + c.width ≤ k.arity)) = true := by
@@ -325,7 +325,7 @@ theorem test_exact {e : Env} (room : Room e) (k : Item) (row : Line)
     (needed : required.run e k = true) : test e k row = true ↔ Shape e k row := by
   obtain ⟨tag, third, all⟩ := parameters e k needed
   have short := arity k
-  have count : min row.length 40 = k.arity ↔ row.length = k.arity := by omega
+  have count : min row.length 57 = k.arity ↔ row.length = k.arity := by omega
   rw [test, Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true, decide_eq_true_eq, count,
     atWord_exact _ _ _ (by simpa only [String.length_toList] using tag), atWord_exact _ _ _ (size room _ third),
     List.all_eq_true, Shape, and_assoc, and_assoc]

@@ -36,7 +36,7 @@ def selected (e : Env) (row : Line) : Bool :=
   | tag :: kind :: _ =>
     e.timed && Entries.field tag graphTag.toList &&
       (Entries.field kind Kind.instanceRow.tag.toList ||
-       (Entries.field kind Kind.direct.tag.toList && decide (min row.length 40 ≠ 4)) ||
+       (Entries.field kind Kind.direct.tag.toList && decide (min row.length 57 ≠ 4)) ||
        Entries.field kind proofTag.toList || Entries.field kind Kind.locking.tag.toList ||
        (Entries.field kind Entries.globalsTag && (atWord row 5 Entries.taskKind ||
           (atWord row 2 (taskOwner e) || (e.has && atWord row 2 (peerOwner e))))) ||
@@ -61,7 +61,7 @@ theorem selected_eq {e : Env} (cap : Capacity e) (row : Line) :
         intro has
         exact atWord_exact _ _ _ (by
           simpa only [peerOwner, Value.bytes, String.length_toList] using (cap active).peerTask has)
-      have count : ∀ n, min n 40 ≠ 4 ↔ n ≠ 4 := by intro n; omega
+      have count : ∀ n, min n 57 ≠ 4 ↔ n ≠ 4 := by intro n; omega
       apply Bool.eq_iff_iff.mpr
       simp only [selected, relevant, Bool.and_eq_true, Bool.or_eq_true, Entries.field, beq_iff_eq,
         decide_eq_true_eq, count, peer, atWord_exact _ _ Entries.taskKind (by decide), atWord_exact _ _ _ small,
