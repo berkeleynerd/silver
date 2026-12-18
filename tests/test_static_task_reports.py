@@ -153,7 +153,7 @@ end Probe;
                 raw = scalar_worker_fixtures.blob(record["reports"][name + "~1.spark"])
                 with self.subTest(case=case, scope=scope):
                     self.audit(raw.decode("ascii"), True, scope=scope, units=units)
-            for label, data in scalar_worker_fixtures.invalid_reports(case):
+            for label, data in scalar_worker_fixtures.invalid_reports(case, with_work_orders=False):
                 with self.subTest(case=case, label=label):
                     self.audit(data, False, units=units)
 

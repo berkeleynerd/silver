@@ -39,7 +39,7 @@ def replay(case, directory):
     return tuple(paths), reports
 
 
-def invalid_reports(case):
+def invalid_reports(case, *, with_work_orders=True):
     original = json.loads(blob(RECORDS[case]["reports"][PACKAGE + ".spark"]))
     ids = {v["name"].split(".")[-1]: int(k) for k, v in original["entities"].items()}
     for section in ("flow", "proof"):
@@ -47,6 +47,12 @@ def invalid_reports(case):
             if record["severity"] != "info":
                 continue
             for mutation in ("delete", "duplicate", "move", "owner", "unproved"):
+                # An isolated .spark reader sees only emitted scalar checks.
+                # Distinguishing a deletion from producer elimination, or
+                # determining multiplicity, needs the matching Why job.
+                if (not with_work_orders and mutation in {"delete", "duplicate"}
+                        and record["rule"] in {"VC_RANGE_CHECK", "VC_OVERFLOW_CHECK"}):
+                    continue
                 data = deepcopy(original)
                 rows = data[section]
                 if mutation == "delete":
