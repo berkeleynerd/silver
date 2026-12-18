@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import unittest
 
-from tests import entry_fixtures, periodic_fixtures
+from tests import entry_fixtures, mailbox_fixtures, periodic_fixtures
 from scripts.platforms import alire_command, native_layout, tool_environment
 
 
@@ -145,6 +145,17 @@ end Probe;
                              capture_output=True, text=True, timeout=30)
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertEqual(run.stdout.strip(), str(accepted).upper(), run.stderr)
+
+    def test_periodic_mailbox_ownership(self):
+        for order in mailbox_fixtures.ORDERS:
+            units = mailbox_fixtures.units(order)
+            reports = mailbox_fixtures.RECORDS[order]["reports"]
+            for scope, name in (("package", "protected_example"), ("main", "main")):
+                raw = mailbox_fixtures.blob(reports[name + "~1.spark"])
+                self.audit(raw.decode("ascii"), True, units=units, scope=scope)
+            for label, data in mailbox_fixtures.invalid_reports(order):
+                with self.subTest(order=order, label=label):
+                    self.audit(data, False, units=units)
 
     def test_periodic_dependencies_and_range_sites(self):
         for case in periodic_fixtures.ACCEPTED:

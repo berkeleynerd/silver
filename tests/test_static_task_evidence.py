@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import unittest
 
-from tests import periodic_fixtures
+from tests import mailbox_fixtures, periodic_fixtures
 from scripts.check_evidence import EvidenceError, static_task_ali, static_task_inventory
 from scripts.platforms import alire_command, native_layout, tool_environment
 from tests.test_static_task_inventory import ENTRY, PAIR, SHARED, SINGLE, Sources
@@ -117,6 +117,22 @@ end Probe;
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(result.stdout.splitlines(), [str(expected).upper()])
+
+    def test_periodic_mailbox_ali(self):
+        for order in mailbox_fixtures.ORDERS:
+            with tempfile.TemporaryDirectory() as temp:
+                paths, reports = mailbox_fixtures.replay(order, Path(temp))
+                sources = Sources(*mailbox_fixtures.units(order))
+                inventory = static_task_inventory(paths)
+                self.check(reports, True, sources)
+                static_task_ali(reports, inventory)
+                for label, raw in mailbox_fixtures.invalid_ali(order):
+                    with self.subTest(order=order, label=label):
+                        for folder in (reports, reports / "phase1"):
+                            (folder / "protected_example~1.ali").write_bytes(raw)
+                        self.check(reports, False, sources)
+                        with self.assertRaises(EvidenceError):
+                            static_task_ali(reports, inventory)
 
     def test_periodic_effects_and_phase_identity(self):
         for case in periodic_fixtures.ACCEPTED:
