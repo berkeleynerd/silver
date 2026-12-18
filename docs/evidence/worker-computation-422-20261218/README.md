@@ -1,7 +1,7 @@
 # One worker calling a function under the current profile
 
 [Assessment](../../jorvik-reassessment.md) · [Run receipt](receipt.json) ·
-[GNATprove summary](gnatprove.out) · [Package records](package.json) ·
+[GNATprove summary](gnatprove.out) · [Package records](package-report.json) ·
 [Worker calls](worker.json) · [Linked instructions](linked.txt)
 
 On 2026-12-18 a 1,802-byte Ada/SPARK partition passed GNATprove and
@@ -30,8 +30,9 @@ There is no text input, session, output or game client.
   [Silver's generator](../../../src/silver.adb#L221-L230).
   The phase-one and final proof ALIs matched byte for byte for Main and
   the package. Both compiled ALIs refer to the same configuration and
-  have the same restriction rows as proof. The binder includes general
-  protected entries and operations and restricted task activation.
+  have the same 27 active restriction rows (`RR`) as proof. Usage rows
+  (`RV`) differ. The binder includes general protected entries and
+  operations and restricted task activation.
 * GNATprove FSF 16.1.0 took 19.886 managed seconds. Of the 75 checks
   across six units, **nine belong to this package**. Flow established
   initialization of `Command`, `Request` and `Candidate` and termination
@@ -44,6 +45,11 @@ There is no text input, session, output or game client.
   calls the general protected entry at `6886`, loads its result at
   `68ac`, calls `Decode` at `68b6` and the `Claim` wrapper at `68cd`.
   That wrapper acquires the lock at `6719`. These are static instructions.
+  At `6853` the compiler takes the address of a stack slot. On return,
+  `688b`–`68a3` test the result pointer and branch to an access check
+  failure on null. This generated path is distinct from the worker's
+  two source proof conditions. Its validity depends on the compiler,
+  the runtime and the lifetime of the caller's result slot.
 * The [observer](../ravenscar-feasibility-421-20261122/observe.py)
   saw three threads in all 20 samples over one second, then sent SIGTERM
   and reaped the silent process. There is no observation of receipt, a
@@ -67,7 +73,7 @@ needs one ceiling per caller and object. That row cannot show whether
 Claim was called or in what order. Check ordered sites, target sets,
 entry callers and ceiling coverage independently.
 
-The [package extract](package.json) retains the SPARK entity map,
+The [package extract](package-report.json) retains the SPARK entity map,
 analysis status, diagnostics, claims and assumptions. Of 11 claims,
 the worker has only `CLAIM_AORTE` (absence of run-time errors). It
 references both Effects and AoRTE for all three callees. Worker, Take
@@ -113,3 +119,37 @@ Use `objdump -d --no-show-raw-insn` on `out/bin/native/main` and pass
 that executable and a scratch JSON filename to the observer on the
 same CPU with a 64 MiB stack limit. Raw digests identify the original
 run. Paths, times and linked addresses may differ on replay.
+
+## Independent review and scope
+
+The independent Linux reviewer of [`863052a43c`](https://github.com/berkeleynerd/silver/commit/863052a43cd693d5ce68769ab1501432210be5c7)
+found no blocker. The review checked the eleven project and runtime
+inputs, ten artifacts, proof ALIs, package extract, observation, fresh
+disassembly excerpts and six historical cost rows. The lead confirmed
+and incorporated three clarifications. Main and package procedures can
+both call protected operations on the environment task. Active
+restriction rows matched across proof and compilation, while usage
+rows differed. Future
+qualification must cover the generated result address on both entry
+paths. The package extract was renamed to avoid confusion with a
+package manager manifest.
+
+The lead checked the final extracts against the original outputs, both
+sets of twelve tool binaries and the linked instructions. The changed
+paths are disjoint from all 3,436 tracked inputs in the [#421 comparison](../integrated-mailbox-602-20261218/delivery/input-comparison.json).
+No complete compiler proof, Lean build or regression suite was rerun
+for this research. No new Silver support is claimed.
+
+| Work | Model and selected effort | Elapsed seconds | Output tokens | Estimated USD | Result |
+| --- | --- | ---: | ---: | ---: | --- |
+| Profile | GPT-6.3 Astra Extra High | 210 | 7,944 | 1.95 | Distinguished blocked callers from buffered data |
+| Composition and follow-up | GPT-6.3 Astra Max | 434 | 5,655 | 1.76 | Identified interference and explained missing Effects claims |
+| Delivery costs | GPT-6.2 Sol Extra High | 271 | 12,011 | 0.54 | Compared the six managed checkpoints and reuse conditions |
+| Lead, partial through 21:16:59 UTC | GPT-6.3 Astra, effort unavailable | 683 | 26,995 | 6.02 | Checked the worker, linked code and producer records |
+| Independent review | GPT-6.3 Astra Extra High | About 120 | Unavailable | Unavailable | Confirmed the recommendation with the clarifications above |
+
+AgentsView supplied the first four model names, output counts and price
+estimates including input and cache usage. The review row uses the launch
+selection and reviewer timing. Effective effort, backend revisions and
+actual billing were unavailable. Durations include waiting and overlap.
+Managed tool times are reported separately above.

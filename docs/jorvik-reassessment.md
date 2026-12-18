@@ -16,8 +16,9 @@ direct parameterless protected call. The [periodic mailbox](periodic-workers.md#
 adds specific release logic to one worker. Its consumer can wait on a
 Boolean, but cannot receive a value, assign a local, call a user function
 or submit a result. The [finite protected form](../language.md#library-level-protected-scalar-object)
-has scalar arguments with Main as the caller. That admission does not
-extend to tasks. A general-purpose worker here means an ordinary static
+admits scalar arguments from Main or an ordinary package procedure,
+both on the environment task. This support does not extend to workers.
+A general-purpose worker here means an ordinary static
 task with a computation in its body. Ada generic instantiation, task
 types, runtime creation, dispatch and task rendezvous are separate.
 Neither profile supplies dynamic task creation or task rendezvous.
@@ -78,7 +79,9 @@ shared across the three sources.
 
 Silver [generates](../src/silver.adb#L221-L230) `Profile (Jorvik)` plus
 seven restrictions restoring the [Ravenscar requirements](../references/ada/2022/RM-D-13.html)
-and uses Sequential elaboration. This spelling matters. The
+and uses Sequential elaboration. [GNAT 16.1](../references/gnat/16.1/gcc/ada/libgnat/s-rident.ads#L575-L631)
+keeps Pure_Barriers under Jorvik. The selected Boolean satisfies
+both barrier rules. The
 [#584 repair](evidence/protected-entries-570-20261216/repair584/profile-review.md)
 selects GNAT's general entry completion loop, which rechecks after a
 wake. Retain that path. A per-entry maximum of one can reselect the
@@ -110,7 +113,8 @@ The differences matter even for small programs.
   cannot confer a portable priority or fairness guarantee. The
   [flow checker](https://github.com/AdaCore/spark2014/blob/42554fc241fcd1fdf08d3a2feccb3f86912acbc0/src/flow/flow-analysis.adb#L6143-L6266)
   checks positive effective maxima. Keep a rejection control with one
-  caller too many. There need be no separate queue proof condition.
+  caller too many. SPARK checks the caller bound through flow analysis
+  without generating a separate proof condition.
 * A barrier cannot depend on an [entry formal](../references/ada/2022/RM-9-5-2.html#L169-L171).
   Exclude `E'Count`. Ada permits it in a pure barrier, but the pinned
   [SPARK attribute table](../references/spark/16.1/docs/lrm/source/language-defined-aspects-and-attributes.rst#L146)
@@ -123,8 +127,9 @@ The differences matter even for small programs.
   adds a clipped interval to a fresh time sample. Scheduling delay can
   exhaust the headroom after an earlier guard. Re-establish horizon,
   rounding, blocking and clock effects before relying on that path.
-  [Absolute release exhaustion](periodic-workers.md#where-releases-end)
-  alone cannot settle it.
+  The [absolute wait argument](periodic-workers.md#clock-and-wait-contract)
+  depends on an already-due target near the horizon. A fresh
+  positive relative delay has no such target.
 * Retain the other three exclusions. No command here requires implicit
   heap allocation, civil time or a group synchronization barrier.
   Allocation would need storage and failure bounds. [Calendar](../references/gnat/16.1/gcc/ada/libgnat/a-calend.ads#L36-L114)
@@ -176,7 +181,10 @@ and application I/O separate from this first proposal.
    preserving the pending 102. Model input evaluation before acquisition,
    caller-owned storage through blocking, completion visibility, resumption
    and copy-back, with no reliance on uninterrupted execution. Keep
-   mandatory service under lock and allow indefinite waiting.
+   mandatory service under lock and allow indefinite waiting. Account
+   for [notification before object unlock](evidence/protected-entries-570-20261216/repair584/README.md#linked-path-and-controls).
+   A resumed caller can start private computation before it can acquire
+   the object again.
 3. **Prove composition.** Extend the [task state and steps](../proof/Silver/StaticTaskPrefix.lean)
    and [queue semantics](../proof/Silver/StaticTaskQueue.lean) with
    activation, private frames, program positions and pending results.
@@ -204,6 +212,8 @@ and application I/O separate from this first proposal.
 5. **Bound and validate the result.** Recompute application and report
    capacities, task and call frames, argument temporaries and lifetime,
    primary and secondary stack demand, queue records and service work.
+   Check that [the generated result address](evidence/worker-computation-422-20261218/linked.txt#L50-L73)
+   remains valid on immediate service and across every wake and return.
    Confirm the linked paths for both worker orders and delayed or early
    wakes. Keep proof and build on identical original units, runtime and
    configuration. Require focused complete-contract checks, applicable
