@@ -52,7 +52,11 @@ A task is a candidate when it has no conflicts and needs only the effects the
 exit status, standard input and named files are allowed by default. The
 `conditional_effects` policy allows clock and delay only for assessments whose
 uses of those effects fit the exact `periodic-protected-worker` form in
-`assess.js`. Constructs listed in `excluded_constructs` also exclude a task.
+`assess.js`. That form permits a timed procedure caller with an optional
+untimed entry caller under the `protected-entry-barriers` rules.
+[Periodic mailbox assessment](assessment-periodic-mailbox-20261218.md)
+
+Constructs listed in `excluded_constructs` also exclude a task.
 Candidates whose outlook is
 likely or plausible are ordered in `progression.md`, starting from today's
 Silver: each step takes the sample whose new constructs the most remaining

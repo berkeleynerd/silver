@@ -382,7 +382,10 @@ ADMISSION = {
     "periodic-protected-worker": "How do one initial clock read, a positive constant millisecond period and "
                                  "guarded deadline advances preserve finite-prefix safety and establish the "
                                  "original-source obligations for each absolute wait and protected call, "
-                                 "including late releases and exhaustion?",
+                                 "including late releases and exhaustion? When the protected-entry-barriers "
+                                 "rules admit an untimed peer, how do the timed caller, one-place queue and "
+                                 "service before unlock compose in either worker order, including when the "
+                                 "entry caller keeps running or waits indefinitely after exhaustion?",
     "protected-entry-barriers": "How does one statically determined caller wait on a private Boolean "
                                 "component, with a one-place queue and service on the updated protected "
                                 "state before release, while preserving safety even if the barrier never opens?",
