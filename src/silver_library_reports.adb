@@ -1100,6 +1100,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         when Protected_Entity => Task_Reports.Singleton,
         when Procedure_Entity_Base + 1 => Task_Reports.Action_1,
         when Procedure_Entity_Base + 2 => Task_Reports.Action_2,
+        when Procedure_Entity_Base + 3 => Task_Reports.Action_3,
+        when Main_Entity + 1 => Task_Reports.Scalar_Function,
         when Protected_Entity + 1 => Task_Reports.Worker_1,
         when Protected_Entity + 2 => Task_Reports.Worker_2,
         when others => Task_Reports.Other);
@@ -2089,7 +2091,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
             (Source, Functions.Parameters (I).First, Functions.Parameters (I).After, False)))));
 
    subtype List_Kind is Natural range
-     0 .. 22 + Function_Bindings.Max_Functions + Procedure_Bindings.Max_Formals;
+     0 .. 25 + Function_Bindings.Max_Functions + Procedure_Bindings.Max_Formals;
    Checks : constant List_Kind := 0;
    Main_Checks : constant List_Kind := 1;
    Binding_Diagnostics : constant List_Kind := 2;
@@ -2103,12 +2105,16 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    Argument_Postconditions : constant List_Kind := 10;
    subtype Termination_Witness is List_Kind range 11 .. 10 + Function_Bindings.Max_Functions;
    Initialization_Witness_Base : constant List_Kind := Termination_Witness'Last;
-   Ceiling_Witness : constant List_Kind := List_Kind'Last - 11;
+   Ceiling_Witness : constant List_Kind := List_Kind'Last - 14;
    subtype Initialization_Witness is List_Kind range Initialization_Witness_Base + 1 .. Ceiling_Witness - 1;
    subtype Worker_Witness is List_Kind range Ceiling_Witness + 1 .. Ceiling_Witness + 9;
-   subtype Exact_Witness is List_Kind range Termination_Witness'First .. Worker_Witness'Last;
-   First_Action_Clean : constant List_Kind := List_Kind'Last - 1;
-   Second_Action_Clean : constant List_Kind := List_Kind'Last;
+   Request_Witness : constant List_Kind := Worker_Witness'Last + 1;
+   Candidate_Witness : constant List_Kind := Worker_Witness'Last + 2;
+   subtype Local_Witness is List_Kind range Request_Witness .. Candidate_Witness;
+   subtype Exact_Witness is List_Kind range Termination_Witness'First .. Local_Witness'Last;
+   First_Action_Clean : constant List_Kind := List_Kind'Last - 2;
+   Second_Action_Clean : constant List_Kind := List_Kind'Last - 1;
+   Third_Action_Clean : constant List_Kind := List_Kind'Last;
 
    --  Reserve two declaration checks per worker, followed by five
    --  sites on the timed body. Resolve the original dots and operators.
@@ -2153,6 +2159,44 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         when Assigned_Main | Assigned_Eliminated => Assignment_Diagnostics,
         when Selected_Main | Selected_Eliminated => Selected_Diagnostics,
         when others => Checks);
+
+   --  Worker private storage is declared in the body. A local and
+   --  a procedure formal may share a spelling, but never an owner or
+   --  physical declaration. Resolve the owner and point before checking
+   --  the producer's exact message.
+   function Local_Slot
+     (Name : Entity_Kind; Line, Column : Coordinate; Source : String; Context : Application_Context)
+      return List_Kind
+   is
+      Position : Natural;
+   begin
+      if Name not in Worker_Entity or else not Application_Metadata.Owns_Package (Context)
+        or else not Task_Reports.Computing (Context, Name - Protected_Entity)
+      then return Checks; end if;
+      Position := Application_Metadata.Position_At
+        (Source, Context.Source_Units (Application_Metadata.Units.Package_Body), Line, Column);
+      if Position = 0 then return Checks; end if;
+      if Position = Context.Workers.Items (Name - Protected_Entity).Scalar.Request.First then
+         return Request_Witness;
+      elsif Position = Context.Workers.Items (Name - Protected_Entity).Scalar.Candidate.First then
+         return Candidate_Witness;
+      else
+         return Checks;
+      end if;
+   end Local_Slot;
+
+   function Local_Initialization_Message
+     (Slot : List_Kind; Source : String; Context : Application_Context) return String
+   is
+      Index : constant Task_Reports.Tasks.Worker_Index :=
+        (if Task_Reports.Computing (Context, 1) then 1 else 2);
+      Local : constant Packages.Name_Span :=
+        (if Slot = Request_Witness then Context.Workers.Items (Index).Scalar.Request
+         else Context.Workers.Items (Index).Scalar.Candidate);
+   begin
+      if Slot not in Local_Witness or else not Packages.Valid_Name (Source, Local) then return ""; end if;
+      return "initialization of " & Escaped_Quote & Source (Local.First .. Local.After - 1) & Escaped_Quote & " proved";
+   end Local_Initialization_Message;
 
    --  Match the declaration chosen by the message and procedure owner, not
    --  the location of the assignment or the body copy of the formal.
@@ -2230,16 +2274,23 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
      (declare Name : constant Entity_Kind := Entity_Name_Spec
         (Text, Referenced_Entity_Spec (Text, Entities, Field_Spec (Text, Item, JSON_entity)), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
-      begin Initialization_Site
+        Slot : constant List_Kind := Local_Slot
+          (Name, Coordinate_Value (Text, Field_Spec (Text, Item, JSON_line)),
+           Coordinate_Value (Text, Field_Spec (Text, Item, JSON_col)), Source, Context);
+      begin (if Slot in Local_Witness then
+          String_Equal (Text, Field_Spec (Text, Item, JSON_file), Application_Metadata.Implementation_File (Source, Context))
+          and then String_Equal (Text, Field_Spec (Text, Field_Spec (Text, Item, JSON_message), JSON_text),
+            Local_Initialization_Message (Slot, Source, Context))
+        else Initialization_Site
           (Initialization_Index_Model
              (Text, Field_Spec (Text, Field_Spec (Text, Item, JSON_message), JSON_text),
               Source, Procedures, Name, Procedures.Parameter_Count),
            Coordinate_Value (Text, Field_Spec (Text, Item, JSON_line)),
            Coordinate_Value (Text, Field_Spec (Text, Item, JSON_col)), Source, Procedures, Context)
+        and then String_Equal (Text, Field_Spec (Text, Item, JSON_file), Application_Metadata.Declaration_File (Source, Context)))
         and then String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_UNINITIALIZED)
         and then String_Equal (Text, Field_Spec (Text, Item, JSON_severity), Atom_info)
         and then String_Equal (Text, Field_Spec (Text, Item, JSON_how_proved), JSON_flow)
-        and then String_Equal (Text, Field_Spec (Text, Item, JSON_file), Application_Metadata.Declaration_File (Source, Context))
         and then Positive_Number (Text, Field_Spec (Text, Item, JSON_line))
         and then Positive_Number (Text, Field_Spec (Text, Item, JSON_col))
         and then Field_Spec (Text, Item, JSON_justification) = Missing
@@ -2255,17 +2306,24 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    is
       Name : constant Entity_Kind := Entity_Name
         (Text, Referenced_Entity (Text, Entities, Field (Text, Item, JSON_entity)), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
+      Slot : constant List_Kind := Local_Slot
+        (Name, Coordinate_Value (Text, Field (Text, Item, JSON_line)),
+         Coordinate_Value (Text, Field (Text, Item, JSON_col)), Source, Context);
    begin
-      return Initialization_Site
+      return (if Slot in Local_Witness then
+          String_Equal (Text, Field (Text, Item, JSON_file), Application_Metadata.Implementation_File (Source, Context))
+          and then String_Equal (Text, Field (Text, Field (Text, Item, JSON_message), JSON_text),
+            Local_Initialization_Message (Slot, Source, Context))
+        else Initialization_Site
           (Initialization_Index
              (Text, Field (Text, Field (Text, Item, JSON_message), JSON_text),
               Source, Procedures, Name),
            Coordinate_Value (Text, Field (Text, Item, JSON_line)),
            Coordinate_Value (Text, Field (Text, Item, JSON_col)), Source, Procedures, Context)
+        and then String_Equal (Text, Field (Text, Item, JSON_file), Application_Metadata.Declaration_File (Source, Context)))
         and then String_Equal (Text, Field (Text, Item, JSON_rule), Atom_UNINITIALIZED)
         and then String_Equal (Text, Field (Text, Item, JSON_severity), Atom_info)
         and then String_Equal (Text, Field (Text, Item, JSON_how_proved), JSON_flow)
-        and then String_Equal (Text, Field (Text, Item, JSON_file), Application_Metadata.Declaration_File (Source, Context))
         and then Positive_Number (Text, Field (Text, Item, JSON_line))
         and then Positive_Number (Text, Field (Text, Item, JSON_col))
         and then Field (Text, Item, JSON_justification) = Missing
@@ -2274,6 +2332,24 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         and then Field (Text, Item, JSON_annot_kind) = Missing
         and then Field (Text, Item, JSON_justif_msg) = Missing;
    end Initialization_OK;
+
+   --  Both subprogram views carry the shared package formal pool.
+   --  Only the publishing procedure and the ordinary function have
+   --  input formals in a scalar worker package.
+   function Scalar_Input
+     (Name : Entity_Kind; Procedures : Procedure_Metadata) return Procedure_Bindings.Formal is
+     (if Name = Procedure_Entity_Base + 3 then Procedures.Parameters (2)
+      elsif Name = Main_Entity + 1 then Procedures.Parameters (3)
+      else Procedure_Bindings.Empty_Formal);
+
+   function Unused_Scalar_Input
+     (Name : Entity_Kind; Source : String; Procedures : Procedure_Metadata) return String
+   is
+      Item : constant Procedure_Bindings.Formal := Scalar_Input (Name, Procedures);
+   begin
+      if not Source_Name_Valid (Source, Item) then return ""; end if;
+      return "unused variable " & Escaped_Quote & Source (Item.First .. Item.After - 1) & Escaped_Quote;
+   end Unused_Scalar_Input;
 
    --  The message clause is shared by runtime and text-model record checks.
    --  All list kinds, entity identifiers and typed metadata remain permitted.
@@ -2290,7 +2366,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
        and then
          ((String_Equal (Text, Rule, Atom_UNUSED_VARIABLE)
            and then Is_Local_Subprogram (Name, Functions, Procedures)
-           and then Initializer_Message (Text, Message, True, Call_Name => Atom_Empty))
+           and then (if Task_Reports.Scalar (Context) then
+             String_Equal (Text, Message, Unused_Scalar_Input (Name, Source, Procedures))
+           else Initializer_Message (Text, Message, True, Call_Name => Atom_Empty)))
           or else (String_Equal (Text, Rule, Atom_INOUT_ONLY_READ)
             and then Formal_Advisory_Message (Text, Message, Name, Source, Functions, Procedures, True))
           or else (String_Equal (Text, Rule, Atom_UNUSED_INITIAL_VALUE)
@@ -2396,25 +2474,48 @@ package body Silver_Library_Reports with SPARK_Mode => On is
            Context.Routines (I).Name.First = Declaration_Position (Owner, Functions, Procedures, Context)
            and then Position >= Context.Routines (I).Body_Range.First
            and then Position < Context.Routines (I).Body_Range.After))
+      elsif Task_Reports.Scalar (Context) then
+        Application_Metadata.Owns_Package (Context) and then At_Body
+        and then Owner = Main_Entity + 1 and then Is_Local_Function (Owner, Functions)
+        and then Rule in Range_Check | Overflow_Check | Division_Check
+        and then (declare Position : constant Natural := Application_Metadata.Position_At
+           (Source, Context.Source_Units (Application_Metadata.Units.Package_Body), Line, Column);
+         begin Position /= 0 and then Position >= Context.Routines (4).Body_Range.First
+           and then Position < Context.Routines (4).Body_Range.After)
       else Is_Application_Entity (Owner, Functions, Procedures)
         and then (At_Body or else (Application_Metadata.Owns_Package (Context) and then At_Spec))
         and then Outside_Protected_Sites (At_Body, Line, Column, Source, Context));
 
    function Task_Diagnostic_Site
-     (Owner : Entity_Kind; At_Body, At_Spec : Boolean; Line, Column : Coordinate;
-      Source : String; Context : Application_Context) return Boolean is
-     (Context.Workers.Count = 0 or else
-       (Application_Metadata.Owns_Package (Context)
-        and then Owner in Procedure_Entity_Base + 1 .. Procedure_Entity_Base + Context.Protected_Routine_Count
-        and then (declare
-          Action : constant Application_Metadata.Routine_Identity := Context.Routines (Owner - Procedure_Entity_Base);
-          Position : constant Natural := Application_Metadata.Position_At
-            (Source, Context.Source_Units
-              ((if At_Body then Application_Metadata.Units.Package_Body
-               else Application_Metadata.Units.Package_Specification)), Line, Column);
-        begin Position /= 0 and then
-          ((At_Body and then Position >= Action.Body_Range.First and then Position < Action.Body_Range.After)
-           or else (At_Spec and then Position = Action.Name.First)))));
+     (Owner : Entity_Kind; At_Body, At_Spec, Formal_Advisory : Boolean; Line, Column : Coordinate;
+      Source : String; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean
+   is
+      Routine : Packages.Routine_Index;
+      Position : Natural;
+   begin
+      if Context.Workers.Count = 0 then return True; end if;
+      if not Application_Metadata.Owns_Package (Context) then return False; end if;
+      if Owner in Procedure_Entity_Base + 1 .. Procedure_Entity_Base + Context.Protected_Routine_Count then
+         Routine := Owner - Procedure_Entity_Base;
+      elsif Task_Reports.Scalar (Context) and then Owner = Main_Entity + 1 then
+         Routine := 4;
+      else
+         return False;
+      end if;
+      Position := Application_Metadata.Position_At
+        (Source, Context.Source_Units
+          ((if At_Body then Application_Metadata.Units.Package_Body
+           else Application_Metadata.Units.Package_Specification)), Line, Column);
+      if Position = 0 then return False; end if;
+      if At_Body then
+         return Position >= Context.Routines (Routine).Body_Range.First
+           and then Position < Context.Routines (Routine).Body_Range.After;
+      elsif At_Spec and then Task_Reports.Scalar (Context) and then Formal_Advisory then
+         return Position = Scalar_Input (Owner, Procedures).First;
+      else
+         return At_Spec and then Position = Context.Routines (Routine).Name.First;
+      end if;
+   end Task_Diagnostic_Site;
 
    function Record_Policy (Text : String; Item, Entities : Span; Kind : List_Kind;
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
@@ -2428,10 +2529,10 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Scope : Reference_Scope := Library_Scope)
      return Boolean is
      (if Kind = References then Reference_Policy (Text, Entities, Item, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope)
-      elsif Kind in First_Action_Clean | Second_Action_Clean then
+      elsif Kind in First_Action_Clean | Second_Action_Clean | Third_Action_Clean then
         Entity_Name_Spec (Text, Referenced_Entity_Spec
              (Text, Entities, Field_Spec (Text, Item, JSON_entity)), Source, Functions, Procedures, Context) /=
-          Procedure_Entity_Base + (if Kind = First_Action_Clean then 1 else 2)
+          Procedure_Entity_Base + (if Kind = First_Action_Clean then 1 elsif Kind = Second_Action_Clean then 2 else 3)
       elsif Kind in Worker_Witness then
         Worker_Proof
           (Kind, Entity_Name_Spec (Text, Referenced_Entity_Spec
@@ -2440,6 +2541,13 @@ package body Silver_Library_Reports with SPARK_Mode => On is
            String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_VC_Task_Termination),
            Coordinate_Value (Text, Field_Spec (Text, Item, JSON_line)),
            Coordinate_Value (Text, Field_Spec (Text, Item, JSON_col)), Source, Context)
+      elsif Kind in Local_Witness then
+        String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_UNINITIALIZED)
+        and then Local_Slot
+          (Entity_Name_Spec (Text, Referenced_Entity_Spec
+             (Text, Entities, Field_Spec (Text, Item, JSON_entity)), Source, Functions, Procedures, Context),
+           Coordinate_Value (Text, Field_Spec (Text, Item, JSON_line)),
+           Coordinate_Value (Text, Field_Spec (Text, Item, JSON_col)), Source, Context) = Kind
       elsif Kind = Ceiling_Witness then
         String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_VC_Ceiling)
       elsif Kind in Termination_Witness then
@@ -2487,7 +2595,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         and then Field_Spec (Text, Item, JSON_annot_kind) = Missing
         and then Field_Spec (Text, Item, JSON_justif_msg) = Missing
       elsif Kind in Main_Diagnostics then
-        Termination_Policy (Text, Item, Entities, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) or else
+        (not Task_Reports.Scalar (Context) or else
+          String_Equal (Text, Field_Spec (Text, Field_Spec (Text, Item, JSON_unproved_status), JSON_status), Atom_unknown))
+        and then (Termination_Policy (Text, Item, Entities, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) or else
         Initialization_Policy (Text, Item, Entities, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) or else
         (String_Equal (Text, Field_Spec (Text, Item, JSON_severity), Atom_warning)
         and then String_Equal (Text, Field_Spec (Text, Item, JSON_how_proved), JSON_flow)
@@ -2500,8 +2610,10 @@ package body Silver_Library_Reports with SPARK_Mode => On is
              (Text, Entities, Field_Spec (Text, Item, JSON_entity)), Source, Functions, Procedures, Context),
            String_Equal (Text, Field_Spec (Text, Item, JSON_file), Application_Metadata.Implementation_File (Source, Context)),
            String_Equal (Text, Field_Spec (Text, Item, JSON_file), Application_Metadata.Declaration_File (Source, Context)),
+           String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_UNUSED_VARIABLE)
+             or else String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_UNUSED_INITIAL_VALUE),
            Coordinate_Value (Text, Field_Spec (Text, Item, JSON_line)),
-           Coordinate_Value (Text, Field_Spec (Text, Item, JSON_col)), Source, Context)
+           Coordinate_Value (Text, Field_Spec (Text, Item, JSON_col)), Source, Procedures, Context)
         and then
           Diagnostic_Message
           (Text, Field_Spec (Text, Item, JSON_rule),
@@ -2513,7 +2625,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         and then Field_Spec (Text, Item, JSON_justified) = Missing
         and then Field_Spec (Text, Item, JSON_suppressed) = Missing
         and then Field_Spec (Text, Item, JSON_annot_kind) = Missing
-        and then Field_Spec (Text, Item, JSON_justif_msg) = Missing)
+        and then Field_Spec (Text, Item, JSON_justif_msg) = Missing))
       elsif Kind in Postconditions | Put_Postconditions | Argument_Postconditions then
         String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_VC_POSTCONDITION)
         and then String_Equal (Text, Field_Spec (Text, Item, JSON_how_proved), Atom_prover)
@@ -2589,10 +2701,10 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       How : Span;
    begin
       if Kind = References then return Reference_OK (Text, Entities, Item, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope); end if;
-      if Kind in First_Action_Clean | Second_Action_Clean then
+      if Kind in First_Action_Clean | Second_Action_Clean | Third_Action_Clean then
          return Entity_Name (Text, Referenced_Entity
              (Text, Entities, Field (Text, Item, JSON_entity)), Source, Functions, Procedures, Context) /=
-           Procedure_Entity_Base + (if Kind = First_Action_Clean then 1 else 2);
+           Procedure_Entity_Base + (if Kind = First_Action_Clean then 1 elsif Kind = Second_Action_Clean then 2 else 3);
       end if;
       if Kind in Worker_Witness then
          return Worker_Proof
@@ -2602,6 +2714,14 @@ package body Silver_Library_Reports with SPARK_Mode => On is
             String_Equal (Text, Field (Text, Item, JSON_rule), Atom_VC_Task_Termination),
            Coordinate_Value (Text, Field (Text, Item, JSON_line)),
            Coordinate_Value (Text, Field (Text, Item, JSON_col)), Source, Context);
+      end if;
+      if Kind in Local_Witness then
+         return String_Equal (Text, Field (Text, Item, JSON_rule), Atom_UNINITIALIZED)
+        and then Local_Slot
+          (Entity_Name (Text, Referenced_Entity
+             (Text, Entities, Field (Text, Item, JSON_entity)), Source, Functions, Procedures, Context),
+           Coordinate_Value (Text, Field (Text, Item, JSON_line)),
+           Coordinate_Value (Text, Field (Text, Item, JSON_col)), Source, Context) = Kind;
       end if;
       if Kind = Ceiling_Witness then
          return String_Equal (Text, Field (Text, Item, JSON_rule), Atom_VC_Ceiling);
@@ -2654,7 +2774,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         and then Field (Text, Item, JSON_justif_msg) = Missing;
       end if;
       if Kind in Main_Diagnostics then
-         return Termination_OK (Text, Item, Entities, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) or else
+         return (not Task_Reports.Scalar (Context) or else
+          String_Equal (Text, Field (Text, Field (Text, Item, JSON_unproved_status), JSON_status), Atom_unknown))
+        and then (Termination_OK (Text, Item, Entities, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) or else
            Initialization_OK (Text, Item, Entities, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) or else
         (String_Equal (Text, Field (Text, Item, JSON_severity), Atom_warning)
         and then String_Equal (Text, Field (Text, Item, JSON_how_proved), JSON_flow)
@@ -2667,8 +2789,10 @@ package body Silver_Library_Reports with SPARK_Mode => On is
              (Text, Entities, Field (Text, Item, JSON_entity)), Source, Functions, Procedures, Context),
            String_Equal (Text, Field (Text, Item, JSON_file), Application_Metadata.Implementation_File (Source, Context)),
            String_Equal (Text, Field (Text, Item, JSON_file), Application_Metadata.Declaration_File (Source, Context)),
+           String_Equal (Text, Field (Text, Item, JSON_rule), Atom_UNUSED_VARIABLE)
+             or else String_Equal (Text, Field (Text, Item, JSON_rule), Atom_UNUSED_INITIAL_VALUE),
            Coordinate_Value (Text, Field (Text, Item, JSON_line)),
-           Coordinate_Value (Text, Field (Text, Item, JSON_col)), Source, Context)
+           Coordinate_Value (Text, Field (Text, Item, JSON_col)), Source, Procedures, Context)
         and then
           Diagnostic_Message
           (Text, Field (Text, Item, JSON_rule),
@@ -2680,7 +2804,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         and then Field (Text, Item, JSON_justified) = Missing
         and then Field (Text, Item, JSON_suppressed) = Missing
         and then Field (Text, Item, JSON_annot_kind) = Missing
-        and then Field (Text, Item, JSON_justif_msg) = Missing);
+        and then Field (Text, Item, JSON_justif_msg) = Missing));
       end if;
 
       if Kind in Postconditions | Put_Postconditions | Argument_Postconditions then
@@ -2767,13 +2891,17 @@ package body Silver_Library_Reports with SPARK_Mode => On is
      (Seen with delta Target => (Seen (Target) with delta Token => True));
 
    --  Only the timed caller requires the five runtime operations.
-   --  Both callers must supply the complete predicate set for their
-   --  own action. Permitted_Reference checks every target and owner.
+   --  A scalar worker needs both predicates on all three callees.
+   --  Merely checking the predicates on each surviving target would
+   --  accept a report that dropped both references to one callee.
    function Complete_Assumptions
      (Seen : Assumption_Sets; Scope : Reference_Scope; Context : Application_Context) return Boolean is
      ((not Time_Owner (Scope.Owner, Context) or else
          (Seen (Procedure_Entity_Base + 1) (Effects_Token)
           and then (for all T in Time_Entity => Seen (T) (Effects_Token))))
+      and then (for all Target in Entity_Kind =>
+        (if Task_Reports.Direct_Target (Task_Owner (Scope.Owner), Task_Owner (Target), Context) then
+           Seen (Target) (Effects_Token)))
       and then (for all Target in Entity_Kind =>
         Seen (Target) = No_Predicates or else
         Seen (Target) = (Effects_Token => True,
@@ -2962,9 +3090,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       end loop;
    end List_OK;
 
-   --  The task route accepts flow advisories only inside their owning
-   --  protected procedure. Once those records pass the flow policy, these
-   --  two scans determine which Effects claims GNATprove must emit.
+   --  A clean protected procedure must have an Effects claim. The
+   --  scalar entry always emits a required initialization message, so
+   --  the producer does not register its own Effects claim.
    function Required_Effects_Spec
      (Text : String; Flow, Entities : Span; Source : String;
       Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context)
@@ -2972,7 +3100,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
      (if Context.Workers.Count = 0 or else not Application_Metadata.Owns_Package (Context) then Task_Reports.No_Actions
       else (First => List_Spec (Text, Flow, Entities, First_Action_Clean, Source, Functions, Procedures, Context),
             Second => Context.Protected_Routine_Count = 2 and then
-              List_Spec (Text, Flow, Entities, Second_Action_Clean, Source, Functions, Procedures, Context)))
+              List_Spec (Text, Flow, Entities, Second_Action_Clean, Source, Functions, Procedures, Context),
+            Third => Task_Reports.Scalar (Context) and then
+              List_Spec (Text, Flow, Entities, Third_Action_Clean, Source, Functions, Procedures, Context)))
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length <= Max_Report_Length;
 
@@ -2990,7 +3120,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       end if;
       return (First => List_OK (Text, Flow, Entities, First_Action_Clean, Source, Functions, Procedures, Context),
               Second => Context.Protected_Routine_Count = 2 and then
-                List_OK (Text, Flow, Entities, Second_Action_Clean, Source, Functions, Procedures, Context));
+                List_OK (Text, Flow, Entities, Second_Action_Clean, Source, Functions, Procedures, Context),
+              Third => Task_Reports.Scalar (Context) and then
+                List_OK (Text, Flow, Entities, Third_Action_Clean, Source, Functions, Procedures, Context));
    end Required_Effects;
 
    function Dependencies_From
@@ -3152,7 +3284,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
      (if Kind in Application_Audit and then Context.Workers.Count > 0 then
         Seen = (Name = Main_Entity or else
           (Application_Metadata.Owns_Package (Context) and then
-            (Name = Protected_Entity or else Is_Local_Procedure (Name, Procedures)
+            (Name = Protected_Entity or else Is_Local_Subprogram (Name, Functions, Procedures)
              or else Name in Protected_Entity + 1 .. Protected_Entity + Context.Workers.Count
              or else (not Coverage and then Periodic (Context) and then Name in Time_Entity))))
       elsif Kind in Application_Audit and then Name in Worker_Entity then not Seen
@@ -3413,6 +3545,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         and then List_Spec (Text, Field_Spec (Text, Object, JSON_proof), Entities,
                            (if Kind in Application_Audit then Main_Checks else Checks), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
         and then (if Kind in Application_Audit then
+          (if Application_Metadata.Owns_Package (Context) and then Task_Reports.Scalar (Context) then
+             List_Spec (Text, Field_Spec (Text, Object, JSON_flow), Entities, Request_Witness,
+               Source, Functions, Procedures, Context) and then
+             List_Spec (Text, Field_Spec (Text, Object, JSON_flow), Entities, Candidate_Witness,
+               Source, Functions, Procedures, Context)) and then
           (for all I in 1 .. Worker_Witness_Count (Context) => List_Spec
             (Text, Field_Spec (Text, Object, JSON_proof), Entities, Ceiling_Witness + I,
              Source, Functions, Procedures, Context)) and then
@@ -3918,16 +4055,23 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
      (declare Name : constant Entity_Kind := Raw_Entity_Name
         (Text, Raw_Referenced_Entity (Text, Entities, Raw_Field (Text, Item, JSON_entity)), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
-      begin Initialization_Site
+        Slot : constant List_Kind := Local_Slot
+          (Name, Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_line)),
+           Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_col)), Source, Context);
+      begin (if Slot in Local_Witness then
+          Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_file), Application_Metadata.Implementation_File (Source, Context))
+          and then Raw_String_Equal (Text, Raw_Field (Text, Raw_Field (Text, Item, JSON_message), JSON_text),
+            Local_Initialization_Message (Slot, Source, Context))
+        else Initialization_Site
           (Raw_Initialization_Index
              (Text, Raw_Field (Text, Raw_Field (Text, Item, JSON_message), JSON_text),
               Source, Procedures, Name, Procedures.Parameter_Count),
            Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_line)),
            Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_col)), Source, Procedures, Context)
+        and then Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_file), Application_Metadata.Declaration_File (Source, Context)))
         and then Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_rule), Atom_UNINITIALIZED)
         and then Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_severity), Atom_info)
         and then Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_how_proved), JSON_flow)
-        and then Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_file), Application_Metadata.Declaration_File (Source, Context))
         and then Raw_Positive_Number (Text, Raw_Field (Text, Item, JSON_line))
         and then Raw_Positive_Number (Text, Raw_Field (Text, Item, JSON_col))
         and then Raw_Field (Text, Item, JSON_justification) = Raw_Scan.Missing
@@ -3971,7 +4115,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
        and then
          ((Raw_String_Equal (Text, Rule, Atom_UNUSED_VARIABLE)
            and then Is_Local_Subprogram (Name, Functions, Procedures)
-           and then Raw_Initializer_Message (Text, Message, True, Call_Name => Atom_Empty))
+           and then (if Task_Reports.Scalar (Context) then
+             Raw_String_Equal (Text, Message, Unused_Scalar_Input (Name, Source, Procedures))
+           else Raw_Initializer_Message (Text, Message, True, Call_Name => Atom_Empty)))
           or else (Raw_String_Equal (Text, Rule, Atom_INOUT_ONLY_READ)
             and then Raw_Formal_Advisory_Message (Text, Message, Name, Source, Functions, Procedures, True))
           or else (Raw_String_Equal (Text, Rule, Atom_UNUSED_INITIAL_VALUE)
@@ -4017,10 +4163,10 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Scope : Reference_Scope := Library_Scope)
      return Boolean is
      (if Kind = References then Raw_Reference_Policy (Text, Entities, Item, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope)
-      elsif Kind in First_Action_Clean | Second_Action_Clean then
+      elsif Kind in First_Action_Clean | Second_Action_Clean | Third_Action_Clean then
         Raw_Entity_Name (Text, Raw_Referenced_Entity
              (Text, Entities, Raw_Field (Text, Item, JSON_entity)), Source, Functions, Procedures, Context) /=
-          Procedure_Entity_Base + (if Kind = First_Action_Clean then 1 else 2)
+          Procedure_Entity_Base + (if Kind = First_Action_Clean then 1 elsif Kind = Second_Action_Clean then 2 else 3)
       elsif Kind in Worker_Witness then
         Worker_Proof
           (Kind, Raw_Entity_Name (Text, Raw_Referenced_Entity
@@ -4029,6 +4175,13 @@ package body Silver_Library_Reports with SPARK_Mode => On is
            Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_rule), Atom_VC_Task_Termination),
            Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_line)),
            Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_col)), Source, Context)
+      elsif Kind in Local_Witness then
+        Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_rule), Atom_UNINITIALIZED)
+        and then Local_Slot
+          (Raw_Entity_Name (Text, Raw_Referenced_Entity
+             (Text, Entities, Raw_Field (Text, Item, JSON_entity)), Source, Functions, Procedures, Context),
+           Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_line)),
+           Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_col)), Source, Context) = Kind
       elsif Kind = Ceiling_Witness then
         Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_rule), Atom_VC_Ceiling)
       elsif Kind in Termination_Witness then
@@ -4076,7 +4229,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         and then Raw_Field (Text, Item, JSON_annot_kind) = Raw_Scan.Missing
         and then Raw_Field (Text, Item, JSON_justif_msg) = Raw_Scan.Missing
       elsif Kind in Main_Diagnostics then
-        Raw_Termination_Policy (Text, Item, Entities, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) or else
+        (not Task_Reports.Scalar (Context) or else
+          Raw_String_Equal (Text, Raw_Field (Text, Raw_Field (Text, Item, JSON_unproved_status), JSON_status), Atom_unknown))
+        and then (Raw_Termination_Policy (Text, Item, Entities, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) or else
         Raw_Initialization_Policy (Text, Item, Entities, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context) or else
         (Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_severity), Atom_warning)
         and then Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_how_proved), JSON_flow)
@@ -4089,8 +4244,10 @@ package body Silver_Library_Reports with SPARK_Mode => On is
              (Text, Entities, Raw_Field (Text, Item, JSON_entity)), Source, Functions, Procedures, Context),
            Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_file), Application_Metadata.Implementation_File (Source, Context)),
            Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_file), Application_Metadata.Declaration_File (Source, Context)),
+           Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_rule), Atom_UNUSED_VARIABLE)
+             or else Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_rule), Atom_UNUSED_INITIAL_VALUE),
            Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_line)),
-           Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_col)), Source, Context)
+           Raw_Coordinate_Value (Text, Raw_Field (Text, Item, JSON_col)), Source, Procedures, Context)
         and then
           Raw_Diagnostic_Message
           (Text, Raw_Field (Text, Item, JSON_rule),
@@ -4102,7 +4259,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         and then Raw_Field (Text, Item, JSON_justified) = Raw_Scan.Missing
         and then Raw_Field (Text, Item, JSON_suppressed) = Raw_Scan.Missing
         and then Raw_Field (Text, Item, JSON_annot_kind) = Raw_Scan.Missing
-        and then Raw_Field (Text, Item, JSON_justif_msg) = Raw_Scan.Missing)
+        and then Raw_Field (Text, Item, JSON_justif_msg) = Raw_Scan.Missing))
       elsif Kind in Postconditions | Put_Postconditions | Argument_Postconditions then
         Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_rule), Atom_VC_POSTCONDITION)
         and then Raw_String_Equal (Text, Raw_Field (Text, Item, JSON_how_proved), Atom_prover)
@@ -4236,7 +4393,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
      (if Context.Workers.Count = 0 or else not Application_Metadata.Owns_Package (Context) then Task_Reports.No_Actions
       else (First => Raw_List_Spec (Text, Flow, Entities, First_Action_Clean, Source, Functions, Procedures, Context),
             Second => Context.Protected_Routine_Count = 2 and then
-              Raw_List_Spec (Text, Flow, Entities, Second_Action_Clean, Source, Functions, Procedures, Context)))
+              Raw_List_Spec (Text, Flow, Entities, Second_Action_Clean, Source, Functions, Procedures, Context),
+            Third => Task_Reports.Scalar (Context) and then
+              Raw_List_Spec (Text, Flow, Entities, Third_Action_Clean, Source, Functions, Procedures, Context)))
      with Ghost => Static, Global => null;
 
    function Raw_Dependencies_From
@@ -4379,6 +4538,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         and then Raw_List_Spec (Text, Raw_Field (Text, Object, JSON_proof), Entities,
                            (if Kind in Application_Audit then Main_Checks else Checks), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
         and then (if Kind in Application_Audit then
+          (if Application_Metadata.Owns_Package (Context) and then Task_Reports.Scalar (Context) then
+             Raw_List_Spec (Text, Raw_Field (Text, Object, JSON_flow), Entities, Request_Witness,
+               Source, Functions, Procedures, Context) and then
+             Raw_List_Spec (Text, Raw_Field (Text, Object, JSON_flow), Entities, Candidate_Witness,
+               Source, Functions, Procedures, Context)) and then
           (for all I in 1 .. Worker_Witness_Count (Context) => Raw_List_Spec
             (Text, Raw_Field (Text, Object, JSON_proof), Entities, Ceiling_Witness + I,
              Source, Functions, Procedures, Context)) and then
@@ -5794,6 +5958,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Mixed_String_Congruence (Raw, L_Rule, Text, R_Rule, Atom_DEAD_CODE);
       Mixed_Initializer_Message (Raw, L_Message, Text, R_Message, Call_Name => Atom_Empty);
       Mixed_Initializer_Message (Raw, L_Message, Text, R_Message, True, Call_Name => Atom_Empty);
+      Mixed_String_Congruence (Raw, L_Message, Text, R_Message, Unused_Scalar_Input (Name, Source, Procedures));
       Mixed_String_Congruence (Raw, L_File, Text, R_File, Application_Metadata.Declaration_File (Source, Context));
       Mixed_String_Congruence (Raw, L_File, Text, R_File, Application_Metadata.Implementation_File (Source, Context));
       Mixed_String_Congruence (Raw, L_Message, Text, R_Message, No_Effect_Text (Name, Source, Procedures));
@@ -5867,6 +6032,20 @@ package body Silver_Library_Reports with SPARK_Mode => On is
          Text, Field_Spec (Text, Field_Spec (Text, R, JSON_message), JSON_text), Source, Procedures,
          Raw_Entity_Name (Raw, Raw_Referenced_Entity (Raw, LE, Raw_Field (Raw, L, JSON_entity)),
            Source => Source, Functions => Functions, Procedures => Procedures, Context => Context), Procedures.Parameter_Count);
+      Mixed_String_Congruence
+        (Raw, Raw_Field (Raw, Raw_Field (Raw, L, JSON_message), JSON_text),
+         Text, Field_Spec (Text, Field_Spec (Text, R, JSON_message), JSON_text),
+         Local_Initialization_Message (Local_Slot
+           (Raw_Entity_Name (Raw, Raw_Referenced_Entity (Raw, LE, Raw_Field (Raw, L, JSON_entity)),
+              Source, Functions, Procedures, Context),
+            Raw_Coordinate_Value (Raw, Raw_Field (Raw, L, JSON_line)),
+            Raw_Coordinate_Value (Raw, Raw_Field (Raw, L, JSON_col)), Source, Context), Source, Context));
+      Mixed_String_Congruence
+        (Raw, Raw_Field (Raw, L, JSON_rule),
+         Text, Field_Spec (Text, R, JSON_rule), Atom_UNUSED_VARIABLE);
+      Mixed_String_Congruence
+        (Raw, Raw_Field (Raw, L, JSON_rule),
+         Text, Field_Spec (Text, R, JSON_rule), Atom_UNUSED_INITIAL_VALUE);
       Mixed_String_Congruence
         (Raw, Raw_Field (Raw, L, JSON_rule),
          Text, Field_Spec (Text, R, JSON_rule), Atom_UNINITIALIZED);
@@ -6837,6 +7016,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    begin
       Mixed_List_Congruence (Raw, L, LE, Text, R, RE, First_Action_Clean, Source, Functions, Procedures, Context);
       Mixed_List_Congruence (Raw, L, LE, Text, R, RE, Second_Action_Clean, Source, Functions, Procedures, Context);
+      Mixed_List_Congruence (Raw, L, LE, Text, R, RE, Third_Action_Clean, Source, Functions, Procedures, Context);
    end Mixed_Required_Effects;
 
    procedure Mixed_Object
@@ -6906,6 +7086,12 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Mixed_Termination_Witnesses
         (Raw, Raw_Field (Raw, L, JSON_flow), LE,
          Text, Field_Spec (Text, R, JSON_flow), RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
+      Mixed_List_Congruence (Raw, Raw_Field (Raw, L, JSON_flow), LE,
+                             Text, Field_Spec (Text, R, JSON_flow), RE, Request_Witness,
+                             Source, Functions, Procedures, Context);
+      Mixed_List_Congruence (Raw, Raw_Field (Raw, L, JSON_flow), LE,
+                             Text, Field_Spec (Text, R, JSON_flow), RE, Candidate_Witness,
+                             Source, Functions, Procedures, Context);
       Mixed_Initialization_Witnesses
         (Raw, Raw_Field (Raw, L, JSON_flow), LE,
          Text, Field_Spec (Text, R, JSON_flow), RE, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context);
@@ -7081,6 +7267,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
            and then List_OK (Text, Field (Text, Object, JSON_proof), Entities,
                              (if Kind in Application_Audit then Main_Checks else Checks), Source => Source, Functions => Functions, Procedures => Procedures, Context => Context)
            and then (if Kind in Application_Audit then
+          (if Application_Metadata.Owns_Package (Context) and then Task_Reports.Scalar (Context) then
+             List_OK (Text, Field (Text, Object, JSON_flow), Entities, Request_Witness,
+               Source, Functions, Procedures, Context) and then
+             List_OK (Text, Field (Text, Object, JSON_flow), Entities, Candidate_Witness,
+               Source, Functions, Procedures, Context)) and then
           (for all I in 1 .. Worker_Witness_Count (Context) => List_OK
             (Text, Field (Text, Object, JSON_proof), Entities, Ceiling_Witness + I,
              Source, Functions, Procedures, Context)) and then
