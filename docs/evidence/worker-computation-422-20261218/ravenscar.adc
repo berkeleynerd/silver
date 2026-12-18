@@ -1,0 +1,9 @@
+pragma Profile (Jorvik);
+pragma Restrictions (Max_Entry_Queue_Length => 1);
+pragma Restrictions (Max_Protected_Entries => 1);
+pragma Restrictions (Simple_Barriers);
+pragma Restrictions (No_Implicit_Heap_Allocations);
+pragma Restrictions (No_Relative_Delay);
+pragma Restrictions (No_Dependence => Ada.Calendar);
+pragma Restrictions (No_Dependence => Ada.Synchronous_Barriers);
+pragma Partition_Elaboration_Policy (Sequential);

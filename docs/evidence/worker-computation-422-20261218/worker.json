@@ -1,0 +1,48 @@
+{
+  "ALI_rows": [
+    "GG EK_TASK_INSTANCE protected_example__workerTK protected_example__worker 1",
+    "GG EK_DIRECT_CALLS protected_example__workerTK 3 protected_example__gateT__take protected_example__gateT__claim protected_example__decode",
+    "GG EK_PROOF_DEPENDENCIES protected_example__workerTK 0",
+    "GG EK_LOCKING_CALL protected_example__workerTK protected_example__gate protected_example__gateT__take",
+    "GG EK_GLOBALS protected_example__workerTK local FALSE E_TASK_TYPE ORIGIN_FLOW 1 protected_example proper_proof_in 0 proper_input 1 protected_example__gate proper_output 1 protected_example__gate refined_proof_in 0 refined_input 1 protected_example__gate refined_output 1 protected_example__gate calls_proof 0 calls 0 calls_conditional 0 ENTRY_CALLS 1 protected_example__gate__take SUSPENDS_ON 0 UNSYNCH_ACCESSES 0",
+    "GG EK_FLOW_SCOPE protected_example__workerTK FALSE FALSE FALSE FALSE TRUE protected_example VISIBLE_PART",
+    "GG EK_MAX_QUEUE_LENGTH protected_example__gate__take 0"
+  ],
+  "why_theory": "Protected_example__workerTK__task_body",
+  "program_fun_calls_in_tree_order": [
+    [
+      "protected_example.adb",
+      48,
+      "take",
+      "Protected_example__gateT__take___program_fun"
+    ],
+    [
+      "protected_example.adb",
+      49,
+      "decode",
+      "Protected_example__decode___program_fun"
+    ],
+    [
+      "protected_example.adb",
+      50,
+      "claim",
+      "Protected_example__gateT__claim___program_fun"
+    ]
+  ],
+  "check_labels": [
+    [
+      "4",
+      "VC_TASK_TERMINATION",
+      "protected_example.ads",
+      14,
+      9
+    ],
+    [
+      "3",
+      "VC_CEILING_PRIORITY_PROTOCOL",
+      "protected_example.ads",
+      14,
+      9
+    ]
+  ]
+}
