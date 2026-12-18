@@ -1,5 +1,17 @@
 # Session memory
 
+## 2026-12-18 — Merge periodic workers and absolute delays
+
+After the [independent reviews](periodic-workers.md#review-and-validation),
+the owner instructed **“Let's merge and then determine the next unit of work
+we should tackle.”** [PR #593](https://github.com/berkeleynerd/silver/pull/593)
+merged into `main` at [`4140545322`](https://github.com/berkeleynerd/silver/commit/41405453227850b67a6207584f3a1b290299d918).
+The merge preserved the reviewed tree of `7f1a5346a6` and completed
+[#420](https://github.com/berkeleynerd/silver/issues/420) and its
+[five increments](../roadmap.md#near-term-feature-queue).
+The remaining [#421 integration](ravenscar-tasking-plan.md#concrete-drivers-and-boundaries)
+is the recommended next unit. Its implementation awaits owner selection.
+
 ## 2026-12-17 — Implement periodic workers with absolute delays
 
 The owner instructed **“Proceed to drive 420 to merge readiness.”**

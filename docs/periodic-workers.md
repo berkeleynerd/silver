@@ -158,6 +158,12 @@ and excludes worker range rows from Main and untimed packages.
 
 ## Review and validation
 
+[PR #593](https://github.com/berkeleynerd/silver/pull/593)
+[merged on December 18](https://github.com/berkeleynerd/silver/commit/41405453227850b67a6207584f3a1b290299d918)
+with the exact tree of reviewed head `7f1a5346a6`. The
+[independent closing review](evidence/periodic-workers-586-20261217/delivery/final-review.md)
+covered `1fac4d0948`. The final commit added the review and its index link.
+
 The [Linux delivery record](evidence/periodic-workers-586-20261217/delivery/README.md)
 binds the complete compiler proof, source audit and regression results
 to [`62116a8ac0`](https://github.com/berkeleynerd/silver/tree/62116a8ac03357dec7e356ad843c451a5a9565a6).
@@ -181,6 +187,34 @@ The [report review](evidence/periodic-workers-586-20261217/policy-review.md)
 and [regression review](evidence/periodic-workers-586-20261217/delivery/regression-review.md)
 distinguish the genuine producer output from the altered inputs that
 exposed the two independent checker defects.
+
+### Additional review of the published head
+
+On 2026-12-18 the owner requested a Gemini Carbon High review of
+[`7f1a5346a6`](https://github.com/berkeleynerd/silver/commit/7f1a5346a6d3701aa65cc456ff63892b88456f73).
+Antigravity confirmed selection of Gemini 4 Carbon (High) with high effort.
+The static review took 902 seconds and reported 932,977 total tokens.
+Cost and a separate backend revision were unavailable.
+
+The reviewer found no blocker in the linked wait path or proof coverage.
+The lead checked the [twelve retained histories](evidence/periodic-workers-586-20261217/cases.json)
+and the worker checks, dependency lists and call edges for seven fixtures
+and the compiled sample. These checks reused the Linux evidence.
+Three suggestions required no change to this delivery.
+
+* The [independent audit](../scripts/check_evidence.py) already rejects
+  numeric owner aliases. Checking them locally in the native entity map
+  would duplicate that safeguard for the periodic reports.
+* The [Oracle](../oracle.md) permits patch differences. Retain the
+  [release checks](../tests/test_static_task_evidence.py) across both units
+  and the audit's comparison with SARIF. The clock qualification still
+  depends on the reviewed runtime.
+* The [ALI reader](../src/silver_static_task_evidence.adb) checks the worker's
+  global effects and requires empty direct calls for the other owners.
+  The closed syntax excludes entries. Additional checks on non-worker
+  global records would guard against inconsistent producer output.
+  All 24 observed non-worker records reported zero entry calls,
+  suspensions and unsynchronized accesses.
 
 ## Scope beyond this example
 
