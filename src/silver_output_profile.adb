@@ -11839,6 +11839,9 @@ is
       Cell : Packages.State_Id;
    begin
       if Info.Completed /= 4 or else Formal.Body_Type_Name.After not in Text'Range
+        or else Compute.Body_Result_Name.After not in Text'Range
+        or else Take_Token (Text, Take_Token (Text, Compute.Body_Result_Name.After, Is_Keyword),
+                            Left_Parenthesis) /= 0
         or else (for some I in 1 .. 3 =>
           Entry_At (Text, Info.Routines (I).Body_First) /= (I = 2))
         or else Compute.May_Read /= Packages.Empty_State_Set
