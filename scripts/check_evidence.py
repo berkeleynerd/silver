@@ -939,15 +939,35 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
     actions = {}
     action_spellings = {}
     spec_lines = data[1].decode("ascii").expandtabs().splitlines()
+    body_lines = data[2].decode("ascii").expandtabs().splitlines()
+    formals, flow, calls = {}, {}, {}
+    function = computing = publisher = locals_pair = None
+
+    def spelling(lines, name, point):
+        row, col = point
+        return lines[row - 1][col - 1:col - 1 + len(name)]
+
+    def formal(owner, mode):
+        name, pos = spec("(", None, ":", mode, "integer", ")")[1]
+        formals[owner] = spelling(spec_lines, name, pos), pos
+        return name
+
     entry = None
     while peek() in {"procedure", "entry"}:
         kind = peek()
-        name, point = spec(kind, None, ";")[1]
+        name, point = spec(kind, None)[1]
         owner = singleton + "." + name
         require(owner not in owners, "static tasks: duplicate original action")
         if kind == "entry":
             require(len(actions) == 1, "static tasks: expected a single procedure before the entry")
             entry = owner
+        if peek() == "(":
+            require(owner == entry or (len(actions) == 2 and entry in formals),
+                    "static tasks: invalid action parameters")
+            formal(owner, "out" if owner == entry else "in")
+            if owner != entry:
+                publisher = owner
+        spec(";")
         actions[name] = owner
         row, column = point
         action_spellings[owner] = spec_lines[row - 1][column - 1:column - 1 + len(name)]
@@ -974,6 +994,16 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
         if mark == "integer":
             initializers.append((first, after))
     spec("end", object_name, ";")
+    if formals:
+        require(len(actions) == 3 and publisher and entry in formals,
+                "static tasks: incomplete scalar action set")
+        fn, point = spec("function", None)[1]
+        function = package_name + "." + fn
+        require(function not in owners and fn != package_name, "static tasks: invalid function identity")
+        owners[function] = point
+        action_spellings[function] = spelling(spec_lines, fn, point)
+        formal(function, "in")
+        spec("return", "integer", ";")
     tasks = {}
     while peek() == "task":
         name, point = spec("task", None, ";")[1]
@@ -984,7 +1014,7 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
         owners[owner] = point
     spec("end", package_name, ";")
     finish()
-    require(bool(components) and 1 <= len(actions) <= len(tasks) <= 2,
+    require(bool(components) and (len(tasks) == 2 if function else 1 <= len(actions) <= len(tasks) <= 2),
             "static tasks: unexpected original declaration counts")
 
     body, peek, finish = cursor(tokens[2])
@@ -994,6 +1024,7 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
     period = None
     time = ("ada", ".", "real_time")
     if periodic:
+        require(not function, "static tasks: timed scalar worker")
         body("with", *time, ";")
         require(len(tasks) == len(actions) and (len(tasks) == 1 or entry is not None)
                 and {package_name, object_name, *tasks}.isdisjoint({"ada", "period", "next"}),
@@ -1001,15 +1032,25 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
     body("package", "body", package_name, "is", *pragma, "protected", "body", object_name, "is")
     action_spans = {}
     barrier = None
-    for name, owner in actions.items():
+
+    def completion(kind, name, owner):
+        nonlocal barrier
+        _, first = body(kind, name)[0]
+        if owner in formals:
+            arg, pos = formals[owner]
+            body("(", arg.lower(), ":", "out" if owner == entry else "in", "integer", ")")
         if owner == entry:
-            header = body("entry", name, "when", None, "is")
-            _, first = header[0]
-            barrier, _ = header[3]
-            require(components.get(barrier) == "boolean",
+            barrier, _ = body("when", None)[1]
+            require(components.get(barrier) == "boolean" and (not function or barrier != arg.lower()),
                     "static tasks: barrier must name a private Boolean component")
-        else:
-            _, first = body("procedure", name, "is")[0]
+            if function:
+                flow[owner, "UNINITIALIZED", "ads", pos] = f'initialization of "{arg}" proved'
+        elif kind == "function":
+            body("return", "integer")
+            flow[owner, "SUBPROGRAM_TERMINATION", "ads", owners[owner]] = (
+                f'implicit aspect Always_Terminates on "{action_spellings[owner]}" has been proved, '
+                "subprogram will terminate")
+        body("is")
         # An admitted action contains scalar declarations and statements. Its
         # only named closing clause is the end of this action.
         while True:
@@ -1022,11 +1063,27 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
                 require(peek() is not None, "static tasks: missing original action completion")
                 body(peek())
         action_spans[owner] = (first, end)
+
+    for name, owner in actions.items():
+        completion("entry" if owner == entry else "procedure", name, owner)
     body("end", object_name, ";")
+    if function:
+        completion("function", fn, function)
     targets = {}
     producer = None
     for name, owner in tasks.items():
         body("task", "body", name, "is")
+        if function and peek() != "begin":
+            require(computing is None, "static tasks: multiple computing workers")
+            computing = owner
+            request, request_pos = body(None, ":", "integer", ";")[0]
+            result, result_pos = body(None, ":", "integer", ";")[0]
+            require(request != result and {request, result}.isdisjoint({package_name, object_name, fn, *tasks}),
+                    "static tasks: ambiguous private worker locals")
+            locals_pair = (request, result)
+            for local, pos in ((request, request_pos), (result, result_pos)):
+                flow[owner, "UNINITIALIZED", "adb", pos] = (
+                    f'initialization of "{spelling(body_lines, local, pos)}" proved')
         timed = periodic and peek() == "use"
         if timed:
             require(producer is None, "static tasks: multiple timed workers")
@@ -1050,7 +1107,19 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
             sites["period"] = body("-", "period", "then", "next", ":=")[0][1]
             starts["addition"] = body("next")[0][1]
             sites["addition"] = body("+", "period", ";", "delay", "until", "next", ";")[0][1]
-        target, _ = body(object_name, ".", None, ";")[2]
+        acquisition = body(object_name, ".", None)
+        target, _ = acquisition[2]
+        if owner == computing:
+            require(actions.get(target) == entry, "static tasks: wrong receive operation")
+            body("(", request, ")", ";")
+            compute = body(result, ":=", fn, "(", request, ")", ";")
+            publish = body(object_name, ".", publisher.rsplit(".", 1)[1], "(", result, ")", ";")
+            calls[owner] = ((entry, acquisition[0][1]), (function, compute[0][1]), (publisher, publish[0][1]))
+        else:
+            body(";")
+            if function:
+                require(target == next(iter(actions)), "static tasks: wrong feeder action")
+                calls[owner] = ((actions[target], acquisition[0][1]),)
         if timed:
             body("end", "if", ";")
         body("end", "loop", ";", "end", name, ";")
@@ -1063,7 +1132,8 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
     if entry is not None:
         require(list(targets.values()).count(entry) == 1,
                 "static tasks: expected exactly one caller of the protected entry")
-    require(set(targets.values()) == set(actions.values()), "static tasks: unused original action")
+    require(set(targets.values()) == set(actions.values()) - {publisher},
+            "static tasks: unused original action")
 
     main, _, finish = cursor(tokens[0])
     _, main_point = main("with", package_name, ";", "procedure", "main", "is", *pragma,
@@ -1075,6 +1145,8 @@ def static_task_inventory(sources: tuple[Path, Path, Path]) -> dict:
     return dict(package=package_name, singleton=singleton, stem=stem, owners=owners, main=main_point,
                 actions=action_spans, action_spellings=action_spellings, targets=targets,
                 entry=entry, barrier=barrier, initializers=initializers, producer=producer,
+                function=function, computing=computing, publisher=publisher, flow=flow,
+                formals=formals, calls=calls, locals_pair=locals_pair,
                 period=period, time_sites=sites,
                 time_lines={point: starts[key][0] for key, point in sites.items()},
                 points=dict(zip((path.name for path in sources), positions)))
@@ -1085,7 +1157,8 @@ def static_task_symbols(inventory: dict) -> dict[str, str]:
     instance = singleton.replace(".", "__")
     return {
         **{owner: owner.replace(".", "__") + "TK" for owner in inventory["targets"]},
-        **{owner: instance + "T__" + owner.rsplit(".", 1)[1] for owner in inventory["actions"]},
+        **{owner: (owner.replace(".", "__") if owner == inventory["function"] else
+                   instance + "T__" + owner.rsplit(".", 1)[1]) for owner in inventory["actions"]},
         singleton: instance + "T",
     }
 
@@ -1181,6 +1254,86 @@ def periodic_ali(rows: list[tuple[str, ...]], inventory: dict, worker: str, acti
             "static tasks: inconsistent periodic ALI proof, call or effect records")
 
 
+def scalar_worker_ali(rows: list[tuple[str, ...]], inventory: dict, *, main: bool) -> None:
+    """Match each owner's ordered ALI records and the complete singleton metadata."""
+    package = inventory["package"]
+    obj = inventory["singleton"].replace(".", "__")
+    symbols = static_task_symbols(inventory)
+    objects = sorted([obj, *(symbols[name][:-2] for name in inventory["targets"])])
+    queue = inventory["entry"].replace(".", "__")
+    chains = {}
+    tail = ("calls_proof", "0", "calls", "0", "calls_conditional", "0")
+
+    def chain(owner, kind, direct=()):
+        root = kind == "E_PACKAGE"
+        task = kind == "E_TASK_TYPE"
+        computing = task and len(direct) == 3
+        symbol = symbols.get(owner, owner)
+        result = []
+        if task:
+            result.append(("EK_TASK_INSTANCE", symbol, symbol[:-2], "1"))
+        result.extend([("EK_DIRECT_CALLS", symbol, str(len(direct)), *sorted(direct)),
+                       ("EK_PROOF_DEPENDENCIES", symbol, "0")])
+        if task:
+            # GNAT groups locks by object prefix. The first acquisition
+            # names the entry, even though publication locks again.
+            result.append(("EK_LOCKING_CALL", symbol, obj, direct[0]))
+        flags = () if task or kind == "E_ENTRY" else (
+            "FALSE" if main or kind == "E_FUNCTION" else "TRUE",)
+        scope = ("0",) if main or root else ("1", package)
+        state = ("1", obj) if task else ("0",)
+        globals_row = ["EK_GLOBALS", symbol, "local", "FALSE", kind, *flags, "ORIGIN_FLOW", *scope]
+        for mode in ("proper_", "refined_"):
+            globals_row.extend((mode + "proof_in", "0", mode + "input", *state, mode + "output", *state))
+        if root:
+            globals_row.extend(("initializes", "3", *objects, "refined_initializes", "3", *objects))
+        globals_row.extend(tail)
+        if root:
+            globals_row.extend(("local_packages", "0", "local_var", "3", *objects))
+        if not task:
+            globals_row.extend(("TRUE" if root or kind == "E_FUNCTION" else "FALSE", "FALSE", "FALSE",
+                                "FALSE", "FALSE" if root else "TRUE", "FALSE"))
+        entries = ("1", queue) if computing else ("0",)
+        globals_row.extend(("ENTRY_CALLS", *entries, "SUSPENDS_ON", "0", "UNSYNCH_ACCESSES", "0"))
+        result.append(tuple(globals_row))
+        chains[symbol] = result
+
+    other = []
+    if main:
+        chain("main", "E_PROCEDURE")
+    else:
+        chain(package, "E_PACKAGE")
+        for action in inventory["actions"]:
+            chain(action, "E_ENTRY" if action == inventory["entry"] else
+                  "E_FUNCTION" if action == inventory["function"] else "E_PROCEDURE")
+        for owner, calls in inventory["calls"].items():
+            chain(owner, "E_TASK_TYPE", tuple(symbols[name] for name, _ in calls))
+        other = [("EK_MAX_QUEUE_LENGTH", queue, "0"), ("EK_PROTECTED_INSTANCE", obj, "DEFAULT_PRIO"),
+                 ("EK_VOLATILES", "AR", "1", obj, "AW", "1", obj, "ER", "0", "EW", "0"),
+                 ("EK_SYNCHRONIZED", "3", *objects)]
+
+    observed = {owner: [] for owner in chains}
+    metadata = []
+    other_kinds = {row[0] for row in other}
+    for _, kind, *fields in rows:
+        if kind in {"EK_FLOW_SCOPE", "EK_END_MARKER"}:
+            continue
+        if kind == "EK_SYNCHRONIZED":
+            fields[1:] = sorted(fields[1:])
+        if kind in other_kinds:
+            metadata.append((kind, *fields))
+            continue
+        require(fields and fields[0] in chains, "static tasks: unexpected scalar ALI owner")
+        if kind == "EK_DIRECT_CALLS":
+            fields[2:] = sorted(fields[2:])
+        if kind == "EK_GLOBALS" and fields[0] == package:
+            for index in (21, 26, 39):
+                fields[index:index + 3] = sorted(fields[index:index + 3])
+        observed[fields[0]].append((kind, *fields))
+    require(observed == chains and Counter(metadata) == Counter(other),
+            "static tasks: inconsistent scalar worker ALI records")
+
+
 def static_task_ali(report_dir: Path, inventory: dict) -> str:
     """Check the exact source-derived direct calls, task instances and lock rows."""
     package, stem = inventory["package"], inventory["stem"]
@@ -1247,6 +1400,9 @@ def static_task_ali(report_dir: Path, inventory: dict) -> str:
                 and rows.index(units[-1]) < rows.index(specs[0]) < rows.index(header),
                 "static tasks: missing or malformed original specification dependency")
         spec_checksums.add(specs[0][3])
+        if inventory["function"]:
+            scalar_worker_ali(proof_rows, inventory, main=unit == "main")
+            continue
         if periodic:
             worker = symbols[inventory["producer"]]
             if unit == package:
@@ -1357,6 +1513,57 @@ requires return returns scope so then theory to true try type use val variant wh
 """.split())
 
 
+def scalar_worker_calls(loop: list, calls: list, owner: str, inventory: dict, symbols: dict) -> None:
+    """Recover the three ordered program calls and both private data paths."""
+    expected = inventory["calls"][owner]
+    require(len(calls) == len(expected), "static tasks: wrong scalar worker call count")
+    # Preserve node identity and enclosing assignment when following loop[6].
+    context = {}
+    pending = [(loop[6], None, None)]
+    while pending:
+        node, location, parent = pending.pop()
+        if why_tag(node, "W_LOC_LABEL", 5):
+            location = node[3]
+        if why_tag(node, "W_CALL", 5):
+            context[id(node)] = location, parent
+        if isinstance(node, list):
+            pending.extend((child, location, node) for child in node if isinstance(child, list))
+
+    def short(name):
+        return name + "__" if name in WHY_KEYWORDS else name
+
+    def symbol_is(node, name, module):
+        actual, where = why_identifier(node)
+        return (isinstance(actual, str) and actual.isascii() and actual.lower() == short(name)
+                and isinstance(where, str) and where.isascii() and where.lower() == module.lower())
+
+    def local(node, name):
+        return symbol_is(node, name, symbols[owner] + "__" + name)
+
+    request, candidate = inventory["locals_pair"]
+    for call, (target, (line, _)) in zip(calls, expected):
+        location, parent = context.get(id(call), (None, None))
+        require(location == [inventory["stem"] + ".adb", line] and type(location[1]) is int
+                and symbol_is(call[3], target.rsplit(".", 1)[1], symbols[target] + "___program_fun")
+                and isinstance(call[4], list), "static tasks: misplaced or incorrect scalar worker call")
+        args = call[4]
+        if target == inventory["function"]:
+            require(why_tag(parent, "W_ASSIGNMENT", 5) and parent[4] is call
+                    and local(parent[3], candidate) and len(args) == 1
+                    and why_tag(args[0], "W_DEREF", 4) and local(args[0][3], request),
+                    "static tasks: wrong private computation or result")
+            continue
+        require(args and why_identifier(args[0]) == ("self__", None),
+                "static tasks: missing protected object argument")
+        if target == inventory["entry"]:
+            valid = len(args) == 2 and local(args[1], request)
+        elif target == inventory["publisher"]:
+            valid = len(args) == 2 and why_tag(args[1], "W_DEREF", 4) and local(args[1][3], candidate)
+        else:
+            valid = len(args) == 1
+        require(valid, "static tasks: incorrect scalar action arguments")
+
+
 def static_task_work(report_dir: Path, inventory: dict) -> dict[str, Counter]:
     """Check worker work orders and recover scalar checks independently of .spark."""
     expected: dict[str, Counter] = {}
@@ -1441,15 +1648,19 @@ def static_task_work(report_dir: Path, inventory: dict) -> dict[str, Counter]:
                             for node, check in timed),
                     "static tasks: incorrect periodic clock read or loop")
             calls = calls[1:]
-        require(len(calls) == len(loops) == 1 and any(node is calls[0] for node in why_nodes(loops[0][6])),
-                "static tasks: expected one Why acquisition inside the worker loop")
-        name, module = why_identifier(calls[0][3])
-        short = target.rsplit(".", 1)[1]
-        if short in WHY_KEYWORDS:
-            short += "__"
-        require(isinstance(name, str) and name.isascii() and name.lower() == short
-                and module.isascii() and module.lower() == symbols[target].lower() + "___program_fun",
-                "static tasks: Why worker acquisition disagrees with original source")
+        if inventory["function"]:
+            require(len(loops) == 1, "static tasks: expected one scalar worker loop")
+            scalar_worker_calls(loops[0], calls, owner, inventory, symbols)
+        else:
+            require(len(calls) == len(loops) == 1 and any(node is calls[0] for node in why_nodes(loops[0][6])),
+                    "static tasks: expected one Why acquisition inside the worker loop")
+            name, module = why_identifier(calls[0][3])
+            short = target.rsplit(".", 1)[1]
+            if short in WHY_KEYWORDS:
+                short += "__"
+            require(isinstance(name, str) and name.isascii() and name.lower() == short
+                    and module.isascii() and module.lower() == symbols[target].lower() + "___program_fun",
+                    "static tasks: Why worker acquisition disagrees with original source")
         expected[owner] = ranges + Counter({(TASK_NONTERMINATION, spec, *point): 1, (TASK_CEILING, spec, *point): 1})
     for owner in (*inventory["actions"], inventory["singleton"]):
         symbol = symbols[owner]
@@ -1552,22 +1763,36 @@ def audit_static_task_report(unit: str, report: dict, summary: tuple[int, int], 
     warnings = []
     reassociations = []
     affected = set()
+    witnesses = []
+    remaining = {} if main else inventory["flow"].copy()
     for record in report["flow"]:
         spelling = resolve(record.get("entity"))
         owner = spelling.lower()
         rule, file, line, col, message = item = diagnostic(record)
-        point = (line, col)
-        bounds = inventory["actions"].get(owner)
-        require(bounds is not None
-                and (bounds[0] <= point <= bounds[1] if file == body else point == declarations[owner])
-                and static_task_advisory(rule, message, file == spec, inventory["action_spellings"][owner])
-                and record.get("severity") == "warning" and record.get("how_proved") == "flow"
+        point = line, col
+        require(record.get("how_proved") == "flow"
                 and record.get("unproved_status") == {"status": "unknown"}
-                and not UNSAFE_RECORD_FIELDS & record.keys(),
-                f"{unit}: invalid static task action advisory")
+                and not UNSAFE_RECORD_FIELDS & record.keys(), f"{unit}: invalid static task flow status")
+        if record.get("severity") == "info":
+            key = owner, rule, file[-3:], point
+            require(record.get("check_tree") == {} and remaining.pop(key, None) == message,
+                    f"{unit}: unexpected or duplicate static task flow witness")
+            witnesses.append((item, spelling))
+        else:
+            bounds = inventory["actions"].get(owner)
+            if file == spec and inventory["function"] and rule == "UNUSED_VARIABLE":
+                arg, site = inventory["formals"].get(owner, (None, None))
+                advisory = owner != inventory["entry"] and point == site and message == f'unused variable "{arg}"'
+            else:
+                advisory = (bounds is not None
+                            and (bounds[0] <= point <= bounds[1] if file == body else point == declarations[owner])
+                            and static_task_advisory(rule, message, file == spec, inventory["action_spellings"][owner]))
+            require(advisory and record.get("severity") == "warning",
+                    f"{unit}: invalid static task action advisory")
+            warnings.append((item, spelling))
         affected.add(owner)
-        warnings.append((item, spelling))
         diagnostics.append(item)
+    require(not remaining, f"{unit}: missing static task flow witness")
     require(len(warnings) == len(set(warnings)), f"{unit}: duplicate static task action advisory")
     for record in report["warn_error"]:
         item = diagnostic(record)
@@ -1591,10 +1816,11 @@ def audit_static_task_report(unit: str, report: dict, summary: tuple[int, int], 
             if action not in affected:
                 expected_claims[action, TASK_EFFECTS] = set()
         for worker, target in inventory["targets"].items():
-            callees = {target}
+            callees = {name for name, _ in inventory["calls"][worker]} if inventory["function"] else {target}
             if worker == inventory["producer"]:
                 callees.update(name.lower() for name in external)
-            expected_claims[worker, TASK_EFFECTS] = {(name, TASK_EFFECTS) for name in callees}
+            if worker != inventory["computing"]:
+                expected_claims[worker, TASK_EFFECTS] = {(name, TASK_EFFECTS) for name in callees}
             expected_claims[worker, TASK_AORTE] = {
                 (name, role) for name in callees for role in (TASK_EFFECTS, TASK_AORTE)}
 
@@ -1616,7 +1842,6 @@ def audit_static_task_report(unit: str, report: dict, summary: tuple[int, int], 
     require(claims == expected_claims, f"{unit}: static task claims or dependencies disagree")
 
     checks = {owner: Counter() for owner in work}
-    witnesses = []
     for record in report["proof"]:
         spelling = resolve(record.get("entity"))
         owner = spelling.lower()
@@ -1874,6 +2099,7 @@ def audit_reports(report_dir: Path, expected_units: set[str],
             stats["units"] += 1
             stats["entities"] += entity_count
             stats["proof_checks"] += proof_count
+            stats["flow_checks"] += len(report["flow"]) - len(warnings)
             stats["assignment_advisories"] += len(warnings)
             stats["operator_reassociation_advisories"] += len(reassociations)
             continue

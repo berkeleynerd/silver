@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import unittest
 
-from tests import mailbox_fixtures, periodic_fixtures
+from tests import mailbox_fixtures, periodic_fixtures, scalar_worker_fixtures
 from scripts.check_evidence import EvidenceError, static_task_ali, static_task_inventory
 from scripts.platforms import alire_command, native_layout, tool_environment
 from tests.test_static_task_inventory import ENTRY, PAIR, SHARED, SINGLE, Sources
@@ -117,6 +117,18 @@ end Probe;
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(result.stdout.splitlines(), [str(expected).upper()])
+
+    def test_scalar_worker_ali(self):
+        for case in scalar_worker_fixtures.RECORDS:
+            with tempfile.TemporaryDirectory() as temp:
+                _, reports = scalar_worker_fixtures.replay(case, Path(temp))
+                sources = Sources(*scalar_worker_fixtures.units(case))
+                self.check(reports, True, sources)
+                for valid, label, raw in scalar_worker_fixtures.ali_controls(case):
+                    with self.subTest(case=case, label=label):
+                        for folder in (reports, reports / "phase1"):
+                            (folder / "protected_example~1.ali").write_bytes(raw)
+                        self.check(reports, valid, sources)
 
     def test_periodic_mailbox_ali(self):
         for order in mailbox_fixtures.ORDERS:
