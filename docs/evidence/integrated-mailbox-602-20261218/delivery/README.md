@@ -14,6 +14,11 @@ the barrier for a queued call, the producer serves that call under the
 lock before it can rearm. This entry visit belongs to the consumer.
 Signals can coalesce, and exhaustion can leave a caller queued forever.
 
+The [independent closing review](closing-review.md) confirmed the
+implementation and evidence at [`c9b150d0ae`](https://github.com/berkeleynerd/silver/commit/c9b150d0ae16a3a95e9c38ca5338abe96778c94f).
+Both findings below are resolved in this delivery. The owner retains
+the merge decision.
+
 ## Scope of #421
 
 | Issue | Result |
@@ -37,11 +42,13 @@ no macOS or successful external I/O claim.
 
 ## Findings and repairs
 
-The [native review](independent-native-review.md) reproduced aliases
+For [#608](https://github.com/berkeleynerd/silver/issues/608), the
+[native review](independent-native-review.md) reproduced aliases
 between Why identifiers in different work orders. Commit `457af51db8`
 checks identity across the package while preserving repeated appearances
 of the same scalar term. All eight altered cases were rejected. The
-review also identified a missing connection from the waiting worker's
+[second finding](https://github.com/berkeleynerd/silver/issues/609)
+identified a missing connection from the waiting worker's
 original claim arrays to the delivery theorem. Commit `646bf34ff0`
 retains the owner and predicate for each list. It recovers both peer
 lists and rules out clock references there. The [execution review](independent-execution-review.md)
@@ -188,3 +195,8 @@ measured separately.
 | `mailbox_execution_review` | `gpt-6.3-astra` | Max | 244 | 8,213 | 3.62 | Independent source and execution review |
 | `mailbox_runtime_review` | `gpt-6.3-astra` | Max | 326 | 12,958 | 2.94 | Independent runtime and capacity review |
 | `mailbox_correspondence` | `gpt-6.3-astra` | Max | 186 | 6,833 | 3.55 | Composed ALI and report correspondence review |
+| `mailbox_closing_review` | `gpt-6.3-astra` | Max | 337 | 12,386 | Partial | Final evidence, implementation and review dispositions |
+
+The closing review row uses the local session counter through
+17:07:01 UTC. At 17:05:15 the archive had priced 8,358 of those output
+tokens along with their input and cache usage at an estimated $2.51.

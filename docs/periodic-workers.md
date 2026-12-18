@@ -188,7 +188,9 @@ and excludes worker range rows from Main and untimed packages.
 ## Review and validation
 
 The [periodic mailbox delivery](evidence/integrated-mailbox-602-20261218/delivery/README.md)
-records the integrated Linux checks for [#421](https://github.com/berkeleynerd/silver/issues/421).
+records the Linux checks for [#421](https://github.com/berkeleynerd/silver/issues/421).
+The [closing review](evidence/integrated-mailbox-602-20261218/delivery/closing-review.md)
+verified that these results apply to `d34b71aa4a`.
 The [two repairs](evidence/integrated-mailbox-602-20261218/delivery/README.md#findings-and-repairs)
 prevent cross-operation Why identifier collisions and connect the consumer's
 original claim lists to the verified job. The [linked program review](evidence/integrated-mailbox-602-20261218/delivery/independent-runtime-review.md)

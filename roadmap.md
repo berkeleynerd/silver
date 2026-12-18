@@ -20,12 +20,13 @@ is a playable text-based multi-user dungeon (MUD) written in Silver.
 system (BBS) and the game need different capabilities, prioritize gameplay.
 
 **Where we are.** The [periodic mailbox](samples/periodic_mailbox/) combines
-a periodic producer and a waiting consumer in one silent partition. Its
-one-place queue can remain occupied after the last release. The
+a periodic producer and a waiting consumer in one silent partition.
+[Linux validation and review](docs/evidence/integrated-mailbox-602-20261218/delivery/README.md)
+cover both worker orders. A caller can remain queued after the last release. The
 [service rules](docs/periodic-workers.md#waiting-consumer) give no
 fairness, delivery or deadline guarantee. Two-user chat still needs
 external input, output and independent sessions.
-Immediately afterward, [#422](https://github.com/berkeleynerd/silver/issues/422)
+After the owner merges the mailbox, [#422](https://github.com/berkeleynerd/silver/issues/422)
 reassesses Jorvik against observed proof costs and concrete needs.
 The [Ravenscar sequence](#ravenscar-priority--2026-11-22) remains in effect.
 
