@@ -1363,6 +1363,15 @@ def static_task_work(report_dir: Path, inventory: dict) -> dict[str, Counter]:
     spec = inventory["stem"] + ".ads"
     symbols = static_task_symbols(inventory)
     require(why_work_order(report_dir, "main") is None, "static tasks: unexpected Main Why work order")
+    # GNAT assigns check IDs across the package, including worker and
+    # protected-action work orders. Repeated scalar terms for one check
+    # are collapsed below before testing IDs across distinct obligations.
+    check_ids: set[str] = set()
+
+    def record_id(check):
+        require(check[0] not in check_ids, "static tasks: duplicate Why check ID")
+        check_ids.add(check[0])
+
     for ordinal, (owner, target) in enumerate(inventory["targets"].items(), 1):
         symbol = symbols[owner]
         tree = why_work_order(report_dir, symbol)
@@ -1380,6 +1389,9 @@ def static_task_work(report_dir: Path, inventory: dict) -> dict[str, Counter]:
         # and newlines. The check label must still identify the exact operator.
         checks = [(node, check) for node in body
                   if (check := why_check(node, time_lines=inventory["time_lines"])) is not None]
+        record_id(post)
+        for _, check in checks:
+            record_id(check)
         ranges = Counter()
         if timing:
             ranges = Counter(("VC_RANGE_CHECK", inventory["stem"] + ".adb", *point)
@@ -1402,7 +1414,6 @@ def static_task_work(report_dir: Path, inventory: dict) -> dict[str, Counter]:
             require(Counter(check[1:] for _, check in timed) == ranges
                     and all([tag for tag in node[4][3] if isinstance(tag, str) and tag.startswith("GP_Shape:")]
                             == ["GP_Shape:" + shapes[check[-2:]]] for node, check in timed)
-                    and len({c[0] for _, c in checks} | {post[0]}) == 7
                     and all(any(node is assertion for assertion in proved) for node, _ in timed),
                     "static tasks: missing or misplaced periodic Why assertion")
             checks = [(node, check) for node, check in checks if check[1] != "VC_RANGE_CHECK"]
@@ -1450,8 +1461,9 @@ def static_task_work(report_dir: Path, inventory: dict) -> dict[str, Counter]:
         terms = why_definition(tree, symbol + suffix)[9]
         span = inventory["actions"].get(owner)
         checks = {check for node in why_nodes(terms) if (check := why_check(node, action_span=span)) is not None}
-        require(bool(checks) and len({check[0] for check in checks}) == len(checks),
-                "static tasks: invalid scalar Why work order")
+        require(bool(checks), "static tasks: invalid scalar Why work order")
+        for check in checks:
+            record_id(check)
         expected[owner] = Counter(check[1:] for check in checks)
     require(why_work_order(report_dir, inventory["package"]) is None,
             "static tasks: unexpected package elaboration Why work order")
