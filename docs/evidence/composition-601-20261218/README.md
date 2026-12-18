@@ -230,3 +230,37 @@ load. Retain stops as stops. Preserve current managed allocations and
 the eight-CPU ceiling. Recheck actual headroom before each phase,
 retain the guards above and stop scaling on a resource stop, failed
 check or unexplained coverage difference.
+
+## Independent review and scope
+
+An independent reviewer checked [`4dc27459cf`](https://github.com/berkeleynerd/silver/commit/4dc27459cfabbab37e3a4cdc294b659a11b6bd4c)
+against `c2c906a228` on Linux, including all 23 measurements, both
+journals, prepared inputs, compiler and tool identities, archived files,
+the stale and fresh work orders and size projections. The reviewer
+found no material issue with the evidence, recommendation or scope.
+The timing comparison remains limited to single observations.
+
+The lead checked all 37 archive members against their originals and
+reconciled 3,170 rule occurrences across the 23 source snapshots,
+including repeated phases. For each interval the dispatcher calls the
+expected kind of function with the original arguments and its leaves
+cover the exact places, guards and arithmetic. This is a static fixture
+check. The follow-up records the review and clarifies the research
+sequence on the roadmap. Changes are disjoint from all 3,436 tracked
+inputs in the [#421 validation](../integrated-mailbox-602-20261218/delivery/input-comparison.json).
+No complete compiler proof, Lean audit or regression suite was rerun.
+
+| Work | Model and selected effort | Elapsed seconds | Output tokens | Estimated USD | Result |
+| --- | --- | ---: | ---: | ---: | --- |
+| Composition | GPT-6.3 Astra Max | 209 | 7,262 | 2.64 | Distinguished locality from a replacement theorem |
+| Native context | GPT-6.3 Astra Max | 222 | 7,682 | 2.25 | Identified imported equations, transitive flow and replay limits |
+| Capacity | GPT-6.3 Astra Extra High | 166 | 6,036 | 1.41 | Located existing arithmetic and tool constraints |
+| Lead through 21:50:10 UTC | GPT-6.3 Astra, effort unavailable | 962 | 37,986 | 7.81 | Ran comparisons, checked coverage and wrote the assessment |
+| Independent review | GPT-6.3 Astra Extra High | About 100 | 298 partial | 0.06 partial | Verified the conclusions and original data |
+
+AgentsView supplied model names, output counts and pricing estimates
+including inputs and cache usage. The lead row is partial. The reviewer
+reported elapsed time and the available usage covers only the first
+nine seconds through 21:50:19 UTC. Effective efforts, backend revisions
+and actual charges were unavailable. Agent times overlap and include
+waiting. Managed execution times are listed separately above.

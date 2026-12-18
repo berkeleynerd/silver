@@ -102,6 +102,13 @@ preserves this response and uses its complete validation, with only the three
 affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
+> **2026-12-18 update.** The “Next” entries below record the original
+> research order. Both assessments are now available for review.
+> [#422](https://github.com/berkeleynerd/silver/pull/612) recommends
+> a static worker that receives a value, calls a function outside the
+> lock and publishes a result. The [#601 study](docs/research/compositional-verification.md)
+> finds no need to wait for proof caching. The owner decides whether
+> to select that worker change.
 
 **Next — [Jorvik reassessment #422](https://github.com/berkeleynerd/silver/issues/422).**
 Compare the delivered mailbox with the needs of [two-user chat and a
