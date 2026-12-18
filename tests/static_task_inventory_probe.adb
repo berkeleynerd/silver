@@ -69,6 +69,19 @@ procedure Static_Task_Inventory_Probe is
             Put (Item.Object_Name);
             Put (Item.Operation_Name);
             Ada.Text_IO.Put_Line (Item.Target'Image);
+            if Item.Scalar.Request.First /= 0 then
+               Ada.Text_IO.Put ("SCALAR");
+               Put (Item.Scalar.Request);
+               Put (Item.Scalar.Candidate);
+               Put (Item.Scalar.Take_Actual);
+               Put (Item.Scalar.Assignment_Target);
+               Put (Item.Scalar.Function_Name);
+               Put (Item.Scalar.Function_Actual);
+               Put (Item.Scalar.Publish_Object);
+               Put (Item.Scalar.Publish_Name);
+               Put (Item.Scalar.Publish_Actual);
+               Ada.Text_IO.New_Line;
+            end if;
             if Item.Timing.Period_MS /= 0 then
                Ada.Text_IO.Put_Line
                  ("PERIOD" & Item.Timing.Period_MS'Image & Item.Timing.Milliseconds'Image

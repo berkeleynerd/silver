@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from scripts.check_evidence import audit_reports, static_task_inventory
-from tests import mailbox_fixtures, periodic_fixtures
+from tests import mailbox_fixtures, periodic_fixtures, scalar_worker_fixtures
 from tests.entry_fixtures import original
 from tests.test_silver import HOST, PROTECTED_CONFIGURATION, ROOT, invoke
 
@@ -79,6 +79,13 @@ class StaticTaskExecutionTests(unittest.TestCase):
         for case, workers in (("single-production-io", 1), ("shared-production-io", 2)):
             with self.subTest(case=case):
                 self.check_application(CASES / case / "src", workers)
+
+    def test_scalar_worker_reversed_and_unused_inputs(self) -> None:
+        for case in ("worker", "unused"):
+            with self.subTest(case=case), TemporaryDirectory() as directory:
+                path = Path(directory)
+                scalar_worker_fixtures.replay(case, path)
+                self.check_application(path, 2, package="protected_example", timeout=240)
 
     def test_periodic_workers(self) -> None:
         # Compare the production driver with the original indexed probes.
