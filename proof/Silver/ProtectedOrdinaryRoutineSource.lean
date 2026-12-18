@@ -22,7 +22,7 @@ initializer, full block and return. No earlier fallback scanner or completed
 callable semantics are substituted for the selected current source. -/
 theorem ordinary_code {file : OriginalFile} {length reader cells base globals info locals ready returned result}
     {specText : Source} {specInfo : Metadata} {specResult : SpecificationResult}
-    (specified : Specification.ExportSource reader specText specInfo specResult)
+    (specified : Specification.ActionSeeds reader specText specInfo specResult)
     (acceptedSpec : specResult.exports.position ≠ 0)
     (specValid : ValidText specText) (specTyped : specInfo.Typed)
     (physical : ConditionNative.Reached.PhysicalLibrary) (valid : file.Valid) (size : ValidText file.prefixBytes)

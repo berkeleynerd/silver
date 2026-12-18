@@ -129,7 +129,7 @@ source execution. The scalar prefix and shared library advance together;
 all earlier dispatches retain their meaning on their complete raw domains. -/
 theorem physical_library {file : OriginalFile} {length reader cells base globals info expression}
     {specText : Silver.Source} {specInfo : Metadata} {specResult : SpecificationResult}
-    (specified : Specification.ExportSource reader specText specInfo specResult)
+    (specified : Specification.ActionSeeds reader specText specInfo specResult)
     (acceptedSpec : specResult.exports.position ≠ 0)
     (specValid : ValidText specText) (specTyped : specInfo.Typed)
     (physical : ConditionNative.Reached.PhysicalLibrary) (valid : file.Valid) (size : ValidText file.prefixBytes)

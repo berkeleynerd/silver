@@ -105,7 +105,7 @@ Its checks and execution cover every private state and formal vector, without
 requiring an ordinary-package source history or a valid caller input flag. -/
 theorem invocation_start {file : OriginalFile} {length reader cells base globals info locals ready}
     {specText : Source} {specInfo : Metadata} {specResult : SpecificationResult}
-    (specified : Specification.ExportSource reader specText specInfo specResult)
+    (specified : Specification.ActionSeeds reader specText specInfo specResult)
     (acceptedSpec : specResult.exports.position ≠ 0)
     (specValid : ValidText specText) (specTyped : specInfo.Typed)
     (valid : file.Valid) (size : ValidText file.prefixBytes)
@@ -158,7 +158,7 @@ theorem invocation_start {file : OriginalFile} {length reader cells base globals
   have final := OrdinarySource.reached_frame frames size metadata (header.states ▸ history.declarations)
     (header.states ▸ history.bounds) outputs checked
   obtain ⟨decls', _, sourceRows, formed, _, dischargedLocals, shapes, localReads, localCallees, localsRan⟩ :=
-    local_invocation (.package specified) acceptedSpec specValid specTyped valid size history header prior noLocals
+    local_invocation specified acceptedSpec specValid specTyped valid size history header prior noLocals
       schemaValid started room decls
   obtain ⟨known, stored, _⟩ := header_tables (file := file) (globals := globals) prior noLocals room s
   obtain ⟨rows, evaluated, sequence, installed, checkedRows, carried, readRows,
@@ -187,8 +187,7 @@ theorem invocation_start {file : OriginalFile} {length reader cells base globals
       localCallees, outputCallees, frameCallees⟩
   refine ⟨code, original, formed, ?_, shapes, fun cell member => carried cell (localReads cell member),
     checkedRows, readRows, sequence.row_context, ?_⟩
-  · dsimp only [Specification.ActionSeeds.seeds] at dischargedLocals
-    rw [discharged_append, dischargedLocals, dischargedRows]; rfl
+  · rw [discharged_append, dischargedLocals, dischargedRows]; rfl
   · intro captured fitting args allowed
     obtain ⟨_, stores, executed, _, preFit⟩ := localsRan captured args fitting allowed
     let pre := PackagePhysical.runtime captured stores

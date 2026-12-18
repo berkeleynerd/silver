@@ -185,7 +185,7 @@ theorem completion_library {file : OriginalFile} {length reader cells base} {uni
           fragment, signature, rfl, rfl, reached⟩
       exact ⟨finalP, finalLibrary, .cons step tail, facts, localEnd⟩
     · obtain ⟨i, original, ready, _, reached⟩ := physical_library
-        specified acceptedSpec specValid specTyped physical valid size
+        (.package specified) acceptedSpec specValid specTyped physical valid size
         (sources row List.mem_cons_self) (headers row List.mem_cons_self)
         (outside row List.mem_cons_self) (writes row List.mem_cons_self) schemaValid prior noLocals
         (starts row List.mem_cons_self) chosen live
