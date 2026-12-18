@@ -268,6 +268,26 @@ theorem name_member : w.declaration ∈ a.original.names := by
   rw [← a.order]
   exact List.mem_map.mpr ⟨w, member, rfl⟩
 
+private theorem object_allowed {text pos info}
+    (present : declarations text pos info ≠ []) :
+    validName (metadataText text) info.protectedObject = true := by
+  apply Bool.of_not_eq_false
+  intro absent
+  simp [declarations, chooseDeclarations, absent] at present
+
+include member in
+/-- The declaration guard on the specification excludes a worker sharing
+the object's name. Both spans retain that distinction on the packed source
+used for proof and synchronization evidence. -/
+theorem not_object :
+    sameName (metadataText (sources.pool.take sources.used)) w.declaration
+      a.original.finalInfo.protectedObject = false := by
+  have permitted := (declarations_shape a.declared).2.2.2.1 _ (name_member a w member)
+  simp only [allowed, Bool.and_eq_true, Bool.not_eq_true'] at permitted
+  change sameName _ _ a.original.completed.info.protectedObject = false
+  rw [a.original.owner, full_name a.original.valid permitted.1.1.1.1 (object_allowed a.declared)]
+  exact permitted.1.2
+
 include member in
 theorem order :
     a.original.spec.exports.position ≤ w.declaration.first ∧
