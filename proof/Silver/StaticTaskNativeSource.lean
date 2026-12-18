@@ -1,8 +1,10 @@
 module
 
 public import Silver.StaticTaskNative
+public import Silver.ScalarWorkerReaderSource
 public import Silver.StaticTasksSpecCertificate
 public import Silver.StaticTasksBodyCertificate
+meta import Silver.CertificateWitness
 import all Init.Data.Repr
 
 @[expose] public section
@@ -56,11 +58,14 @@ def specification (limit : Nat) : List String :=
   [
     "type", "periodic_sites", "is", "record", "period_ms", ":", "natural", ":=", "0", ";",
     "milliseconds", ",", "margin_minus", ",", "seconds", ",", "period_minus", ",", "addition", ":",
-    "literal_position", ":=", "0", ";", "end", "record", ";",
+    "literal_position", ":=", "0", ";", "end", "record", ";"] ++
+  ScalarReader.sitesType ++
+  [
     "type", "worker", "is", "record", "declaration", ",", "completion", ",", "closing", ":", "packages", ".",
     "name_span", ":=", "packages", ".", "no_name", ";", "object_name", ",", "operation_name", ":", "packages", ".",
     "name_span", ":=", "packages", ".", "no_name", ";", "target", ":", "packages", ".", "routine_count_type", ":=",
-    "0", ";", "timing", ":", "periodic_sites", ";", "end", "record", ";", "type", "worker_array", "is", "array", "(", "worker_index", ")",
+    "0", ";", "timing", ":", "periodic_sites", ";", "scalar", ":", "scalar_sites", ";",
+    "end", "record", ";", "type", "worker_array", "is", "array", "(", "worker_index", ")",
     "of", "worker", ";", "type", "topology", "is", "record", "count", ":", "worker_count", ":=", "0",
     ";", "items", ":", "worker_array", ":=", "(", "others", "=>", "(", "others", "=>", "<",
     ">", ")", ")", ";", "end", "record", ";", "empty", ":", "constant", "topology", ":=",
@@ -85,7 +90,8 @@ def specification (limit : Nat) : List String :=
     "result", ".", "count", "=", "declared", ".", "count", "and", "then", "(", "for", "all",
     "i", "in", "1", "..", "completions", "'", "result", ".", "count", "=>", "completions", "'",
     "result", ".", "items", "(", "i", ")", ".", "target", "in", "1", "..", "info",
-    ".", "protected_routine_count", ")", ")", ";", "end", "silver_static_tasks", ";"]
+    ".", "protected_routine_count", ")", ")", ";"] ++
+  ScalarReader.specification ++ ["end", "silver_static_tasks", ";"]
 
 def periodicGuard : List String :=
   expectedTokens "(Periodic and then (Declared.Count /= Info.Protected_Routine_Count" ++
@@ -255,17 +261,18 @@ def implementation (limit : Nat) (syntaxTree : Declaration) (query : Lookup)
     "end", "loop", ";", "if", "not", "footer", "(", "text", ",", "p", ",", "(",
     "info", ".", "name_first", ",", "info", ".", "name_after", ")", ")", "then", "return", "empty",
     ";", "end", "if", ";", "result", ".", "count", ":=", "declared", ".", "count", ";",
-    "return", "result", ";", "end", "completions", ";", "end", "silver_static_tasks", ";"]
+    "return", "result", ";", "end", "completions", ";"] ++
+  ScalarReader.grammar.render ++ ["end", "silver_static_tasks", ";"]
 
 theorem specification_checked :
     Silver.Source.lex Silver.Source.staticTasksSpec = some (specification 2) := by
   rw [Silver.Source.staticTasksSpecTokens_correct]
-  decide +kernel
+  kernel_exact (Eq.refl (some Silver.Source.staticTasksSpecTokens))
 
 theorem implementation_checked :
     Silver.Source.lex Silver.Source.staticTasksBody = some (implementation 2 declaration lookup loop) := by
   rw [Silver.Source.staticTasksBodyTokens_correct]
-  decide +kernel
+  kernel_exact (Eq.refl (some Silver.Source.staticTasksBodyTokens))
 
 theorem accepted {periodic text info start ds workers}
     (execution : loop.run periodic text info ds start = some workers) :
