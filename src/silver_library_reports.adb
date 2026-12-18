@@ -1074,9 +1074,18 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    Time_Milliseconds : constant Time_Entity := Time_Entity'First + 3;
    Time_Seconds : constant Time_Entity := Time_Entity'First + 4;
 
+   --  Timing belongs to the procedure caller, in either declaration
+   --  order. The reader excludes a second timed worker.
+   function Timed_Worker (Context : Application_Context) return Task_Reports.Tasks.Worker_Index is
+     (if Context.Workers.Count = 2 and then Context.Workers.Items (1).Timing.Period_MS = 0
+      then 2 else 1);
+
    function Periodic (Context : Application_Context) return Boolean is
-     (Application_Metadata.Owns_Package (Context) and then Context.Workers.Count = 1
-      and then Context.Workers.Items (1).Timing.Period_MS /= 0);
+     (Application_Metadata.Owns_Package (Context) and then Context.Workers.Count > 0
+      and then Context.Workers.Items (Timed_Worker (Context)).Timing.Period_MS /= 0);
+
+   function Time_Owner (Name : Entity_Kind; Context : Application_Context) return Boolean is
+     (Periodic (Context) and then Name = Protected_Entity + Timed_Worker (Context));
 
    --  Keep the function IDs stable and put procedures in a disjoint block.
    Procedure_Entity_Base : constant Entity_Kind := Main_Entity + Function_Bindings.Max_Functions;
@@ -1223,7 +1232,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
              when Application_Assumption | Application_Effects_Assumption =>
                (Scope.Origin /= Application_Effects_Assumption or else Is_Effects)
                and then (Task_Reports.Direct_Target (Task_Owner (Scope.Owner), Task_Owner (Name), Context)
-                         or else (Periodic (Context) and then Scope.Owner = Protected_Entity + 1
+                         or else (Time_Owner (Scope.Owner, Context)
                                   and then Name in Time_Entity)),
              when Library_Reference => False)
       else Name /= Unknown
@@ -2080,7 +2089,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
             (Source, Functions.Parameters (I).First, Functions.Parameters (I).After, False)))));
 
    subtype List_Kind is Natural range
-     0 .. 20 + Function_Bindings.Max_Functions + Procedure_Bindings.Max_Formals;
+     0 .. 22 + Function_Bindings.Max_Functions + Procedure_Bindings.Max_Formals;
    Checks : constant List_Kind := 0;
    Main_Checks : constant List_Kind := 1;
    Binding_Diagnostics : constant List_Kind := 2;
@@ -2094,43 +2103,44 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    Argument_Postconditions : constant List_Kind := 10;
    subtype Termination_Witness is List_Kind range 11 .. 10 + Function_Bindings.Max_Functions;
    Initialization_Witness_Base : constant List_Kind := Termination_Witness'Last;
-   Ceiling_Witness : constant List_Kind := List_Kind'Last - 9;
+   Ceiling_Witness : constant List_Kind := List_Kind'Last - 11;
    subtype Initialization_Witness is List_Kind range Initialization_Witness_Base + 1 .. Ceiling_Witness - 1;
-   subtype Worker_Witness is List_Kind range Ceiling_Witness + 1 .. Ceiling_Witness + 7;
+   subtype Worker_Witness is List_Kind range Ceiling_Witness + 1 .. Ceiling_Witness + 9;
    subtype Exact_Witness is List_Kind range Termination_Witness'First .. Worker_Witness'Last;
    First_Action_Clean : constant List_Kind := List_Kind'Last - 1;
    Second_Action_Clean : constant List_Kind := List_Kind'Last;
 
-   --  Periodic workers have two declaration checks and five distinct
-   --  body sites. Use the original selector dots and arithmetic operators.
+   --  Reserve two declaration checks per worker, followed by five
+   --  sites on the timed body. Resolve the original dots and operators.
    function Time_Slot
      (Source : String; Context : Application_Context; Line, Column : Coordinate) return Natural is
      (declare
-        T : constant Task_Reports.Tasks.Periodic_Sites := Context.Workers.Items (1).Timing;
+        T : constant Task_Reports.Tasks.Periodic_Sites := Context.Workers.Items (Timed_Worker (Context)).Timing;
         Site : constant Natural := Application_Metadata.Position_At
           (Source, Context.Source_Units (Application_Metadata.Units.Package_Body), Line, Column);
       begin
         (if Site = 0 then 0
-         elsif Site = T.Milliseconds then 3
-         elsif Site = T.Margin_Minus then 4
-         elsif Site = T.Seconds then 5
-         elsif Site = T.Period_Minus then 6
-         elsif Site = T.Addition then 7
+         elsif Site = T.Milliseconds then 1
+         elsif Site = T.Margin_Minus then 2
+         elsif Site = T.Seconds then 3
+         elsif Site = T.Period_Minus then 4
+         elsif Site = T.Addition then 5
          else 0));
 
    function Worker_Witness_Count (Context : Application_Context) return Natural is
-     (if Periodic (Context) then 7
-      elsif Application_Metadata.Owns_Package (Context) then 2 * Context.Workers.Count else 0)
-     with Post => Worker_Witness_Count'Result <= 7;
+     (if Application_Metadata.Owns_Package (Context) then
+        2 * Context.Workers.Count + (if Periodic (Context) then 5 else 0)
+      else 0)
+     with Post => Worker_Witness_Count'Result <= 9;
 
    --  Main_Checks validates both coordinates, owner, rule and status.
    --  The list scan separately requires exactly one witness per slot.
    function Worker_Proof
      (Kind : Worker_Witness; Name : Entity_Kind; Ceiling, Nontermination : Boolean;
       Line, Column : Coordinate; Source : String; Context : Application_Context) return Boolean is
-     (if Periodic (Context) and then Kind > Ceiling_Witness + 2 then
-        Name = Protected_Entity + 1 and then not Ceiling and then not Nontermination
-        and then Time_Slot (Source, Context, Line, Column) = Kind - Ceiling_Witness
+     (if Periodic (Context) and then Kind > Ceiling_Witness + 2 * Context.Workers.Count then
+        Time_Owner (Name, Context) and then not Ceiling and then not Nontermination
+        and then Time_Slot (Source, Context, Line, Column) = Kind - Ceiling_Witness - 2 * Context.Workers.Count
       else Kind <= Ceiling_Witness + 4 and then Name = Protected_Entity + (Kind - Ceiling_Witness + 1) / 2
         and then (if (Kind - Ceiling_Witness) mod 2 = 1 then Ceiling else Nontermination));
 
@@ -2359,7 +2369,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       elsif Owner in Worker_Entity then
         Application_Metadata.Owns_Package (Context) and then Owner <= Protected_Entity + Context.Workers.Count
         and then (if Rule = Range_Check then
-                    Periodic (Context) and then At_Body and then Exact_Range
+                    Time_Owner (Owner, Context) and then At_Body and then Exact_Range
                     and then Time_Slot (Source, Context, Line, Column) /= 0
                   else At_Spec and then Declaration_Site (Owner, Line, Column, Source, Functions, Procedures, Context)
                     and then ((Rule = Ceiling_Check and then Exact_Ceiling)
@@ -2756,24 +2766,24 @@ package body Silver_Library_Reports with SPARK_Mode => On is
      (Seen : Assumption_Sets; Target : Entity_Kind; Token : Assumption_Kind) return Assumption_Sets is
      (Seen with delta Target => (Seen (Target) with delta Token => True));
 
-   --  On the periodic route the only nonempty reference lists are
-   --  those of the worker. Require every runtime operation and the
-   --  sole action in both lists, including the complete predicate pairs.
+   --  Only the timed caller requires the five runtime operations.
+   --  Both callers must supply the complete predicate set for their
+   --  own action. Permitted_Reference checks every target and owner.
    function Complete_Assumptions
-     (Seen : Assumption_Sets; Origin : Reference_Origin; Context : Application_Context) return Boolean is
-     ((not Periodic (Context) or else Seen = No_Assumptions or else
+     (Seen : Assumption_Sets; Scope : Reference_Scope; Context : Application_Context) return Boolean is
+     ((not Time_Owner (Scope.Owner, Context) or else
          (Seen (Procedure_Entity_Base + 1) (Effects_Token)
           and then (for all T in Time_Entity => Seen (T) (Effects_Token))))
       and then (for all Target in Entity_Kind =>
         Seen (Target) = No_Predicates or else
         Seen (Target) = (Effects_Token => True,
-                         AoRTE_Token => Origin = Application_Assumption,
-                         Post_Token => Origin = Application_Assumption and then Has_Runtime_Postcondition (Target))));
+                         AoRTE_Token => Scope.Origin = Application_Assumption,
+                         Post_Token => Scope.Origin = Application_Assumption and then Has_Runtime_Postcondition (Target))));
 
    function Assumption_Sets_From
      (Text : String; Items, Entities : Span; Position : Offset;
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
-      Origin : Reference_Origin; Seen : Assumption_Sets) return Boolean
+      Scope : Reference_Scope; Seen : Assumption_Sets) return Boolean
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length <= Max_Report_Length
          and then Valid (Text, Items)
@@ -2783,12 +2793,12 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    function Assumption_Sets_From
      (Text : String; Items, Entities : Span; Position : Offset;
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
-      Origin : Reference_Origin; Seen : Assumption_Sets) return Boolean is
+      Scope : Reference_Scope; Seen : Assumption_Sets) return Boolean is
      (declare M : constant Member := Item_Spec (Text, Items, Position);
       begin
         (case M.State is
            when Broken => False,
-           when Finished => Complete_Assumptions (Seen, Origin, Context),
+           when Finished => Complete_Assumptions (Seen, Scope, Context),
            when Present =>
              (declare Target : constant Entity_Kind :=
                         Reference_Target_Spec (Text, Entities, M.Value, Source, Functions, Procedures, Context);
@@ -2799,15 +2809,15 @@ package body Silver_Library_Reports with SPARK_Mode => On is
               begin not Seen (Target) (Token)
                 and then Assumption_Sets_From
                   (Text, Items, Entities, M.Next, Source, Functions, Procedures, Context,
-                   Origin, Add_Assumption (Seen, Target, Token)))));
+                   Scope, Add_Assumption (Seen, Target, Token)))));
 
    function Assumption_Sets_OK
      (Text : String; Items, Entities : Span;
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
-      Origin : Reference_Origin) return Boolean
+      Scope : Reference_Scope) return Boolean
      with Pre => Text'First = 1 and then Text'Length <= Max_Report_Length and then Valid (Text, Items),
        Post => (Static => Assumption_Sets_OK'Result = Assumption_Sets_From
-         (Text, Items, Entities, Items.First + 1, Source, Functions, Procedures, Context, Origin, No_Assumptions))
+         (Text, Items, Entities, Items.First + 1, Source, Functions, Procedures, Context, Scope, No_Assumptions))
    is
       Seen : Assumption_Sets := No_Assumptions;
       P : Offset := Items.First + 1;
@@ -2817,13 +2827,13 @@ package body Silver_Library_Reports with SPARK_Mode => On is
          pragma Loop_Invariant (P in Items.First + 1 .. Text'Length + 1);
          pragma Loop_Invariant
            (Static => Assumption_Sets_From
-              (Text, Items, Entities, Items.First + 1, Source, Functions, Procedures, Context, Origin, No_Assumptions) =
-            Assumption_Sets_From (Text, Items, Entities, P, Source, Functions, Procedures, Context, Origin, Seen));
+              (Text, Items, Entities, Items.First + 1, Source, Functions, Procedures, Context, Scope, No_Assumptions) =
+            Assumption_Sets_From (Text, Items, Entities, P, Source, Functions, Procedures, Context, Scope, Seen));
          pragma Loop_Variant (Increases => P);
          M := Read_Item (Text, Items, P);
          case M.State is
             when Broken => return False;
-            when Finished => return Complete_Assumptions (Seen, Origin, Context);
+            when Finished => return Complete_Assumptions (Seen, Scope, Context);
             when Present =>
                declare
                   Target : constant Entity_Kind :=
@@ -2903,7 +2913,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         and then (if Kind = References and then Scope.Owner in Worker_Entity then
           Item_Spec (Text, Items, Items.First + 1).State = Present)
         and then (if Protected_Assumptions (Kind, Scope, Context) then Assumption_Sets_From
-          (Text, Items, Entities, Items.First + 1, Source, Functions, Procedures, Context, Scope.Origin, No_Assumptions))
+          (Text, Items, Entities, Items.First + 1, Source, Functions, Procedures, Context, Scope, No_Assumptions))
         and then List_Policy (List_From (Text, Items, Entities, Kind, Items.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope), Kind));
 
    function List_OK
@@ -2924,7 +2934,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         and then Read_Item (Text, Items, Items.First + 1).State /= Present
       then return False; end if;
       if Protected_Assumptions (Kind, Scope, Context) and then not Assumption_Sets_OK
-        (Text, Items, Entities, Source, Functions, Procedures, Context, Scope.Origin)
+        (Text, Items, Entities, Source, Functions, Procedures, Context, Scope)
       then return False; end if;
       P := Items.First + 1;
       loop
@@ -4147,7 +4157,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    function Raw_Assumption_Sets_From
      (Text : Raw_Bytes.Sequence; Items, Entities : Raw_Scan.Span; Position : Raw_Scan.Offset;
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
-      Origin : Reference_Origin; Seen : Assumption_Sets) return Boolean
+      Scope : Reference_Scope; Seen : Assumption_Sets) return Boolean
      with Ghost => Static, Global => null,
        Pre => Raw_Scan.Valid (Text, Items)
          and then Position >= Items.First + 1 and then Position <= Raw_Bytes.Length (Text) + 1,
@@ -4156,12 +4166,12 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    function Raw_Assumption_Sets_From
      (Text : Raw_Bytes.Sequence; Items, Entities : Raw_Scan.Span; Position : Raw_Scan.Offset;
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
-      Origin : Reference_Origin; Seen : Assumption_Sets) return Boolean is
+      Scope : Reference_Scope; Seen : Assumption_Sets) return Boolean is
      (declare M : constant Raw_Scan.Member := Raw_Scan.Item_Spec (Text, Items, Position);
       begin
         (case M.State is
            when Raw_Scan.Broken => False,
-           when Raw_Scan.Finished => Complete_Assumptions (Seen, Origin, Context),
+           when Raw_Scan.Finished => Complete_Assumptions (Seen, Scope, Context),
            when Raw_Scan.Present =>
              (declare Target : constant Entity_Kind :=
                         Raw_Reference_Target (Text, Entities, M.Value, Source, Functions, Procedures, Context);
@@ -4172,7 +4182,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
               begin not Seen (Target) (Token)
                 and then Raw_Assumption_Sets_From
                   (Text, Items, Entities, M.Next, Source, Functions, Procedures, Context,
-                   Origin, Add_Assumption (Seen, Target, Token)))));
+                   Scope, Add_Assumption (Seen, Target, Token)))));
 
    function Raw_List_From
      (Text : Raw_Bytes.Sequence; Items, Entities : Raw_Scan.Span; Kind : List_Kind; Position : Raw_Scan.Offset;
@@ -4216,7 +4226,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
         and then (if Kind = References and then Scope.Owner in Worker_Entity then
           Raw_Scan.Item_Spec (Text, Items, Items.First + 1).State = Raw_Scan.Present)
         and then (if Protected_Assumptions (Kind, Scope, Context) then Raw_Assumption_Sets_From
-          (Text, Items, Entities, Items.First + 1, Source, Functions, Procedures, Context, Scope.Origin, No_Assumptions))
+          (Text, Items, Entities, Items.First + 1, Source, Functions, Procedures, Context, Scope, No_Assumptions))
         and then List_Policy (Raw_List_From (Text, Items, Entities, Kind, Items.First + 1, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope), Kind));
 
    function Raw_Required_Effects_Spec
@@ -6084,7 +6094,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
      (Raw : Raw_Bytes.Sequence; L, LE : Raw_Scan.Span; LP : Raw_Scan.Offset;
       Text : String; R, RE : Span; RP : Offset;
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context;
-      Origin : Reference_Origin; Seen : Assumption_Sets)
+      Scope : Reference_Scope; Seen : Assumption_Sets)
      with Ghost => Static, Global => null,
        Pre => Text'First = 1 and then Text'Length <= Max_Report_Length
          and then Raw_Scan.Valid (Raw, L) and then Valid (Text, R)
@@ -6092,8 +6102,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
          and then RP in R.First + 1 .. Text'Length + 1
          and then List_Items_Agreement
            (Raw, L, LE, LP, Text, R, RE, RP, True, False, Source, Functions, Procedures, Context),
-       Post => Raw_Assumption_Sets_From (Raw, L, LE, LP, Source, Functions, Procedures, Context, Origin, Seen) =
-                 Assumption_Sets_From (Text, R, RE, RP, Source, Functions, Procedures, Context, Origin, Seen),
+       Post => Raw_Assumption_Sets_From (Raw, L, LE, LP, Source, Functions, Procedures, Context, Scope, Seen) =
+                 Assumption_Sets_From (Text, R, RE, RP, Source, Functions, Procedures, Context, Scope, Seen),
        Subprogram_Variant => (Decreases => (Raw_Bytes.Length (Raw) + 1) - LP)
    is
       LM : constant Raw_Scan.Member := Raw_Scan.Item_Spec (Raw, L, LP);
@@ -6114,7 +6124,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
               (Raw, Raw_Field (Raw, LM.Value, JSON_predicate), Text, Predicate, Atom_CLAIM_POST);
             Mixed_Assumption_Sets
               (Raw, L, LE, LM.Next, Text, R, RE, RM.Next, Source, Functions, Procedures, Context,
-               Origin, Add_Assumption (Seen, Target, Token));
+               Scope, Add_Assumption (Seen, Target, Token));
          end;
       end if;
    end Mixed_Assumption_Sets;
@@ -6180,7 +6190,7 @@ package body Silver_Library_Reports with SPARK_Mode => On is
          if Protected_Assumptions (Kind, Scope, Context) then
             Mixed_Assumption_Sets
               (Raw, L, LE, L.First + 1, Text, R, RE, R.First + 1, Source, Functions, Procedures, Context,
-               Scope.Origin, No_Assumptions);
+               Scope, No_Assumptions);
          end if;
          Mixed_List_Items_Congruence (Raw, L, LE, L.First + 1, Text, R, RE, R.First + 1, Kind, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context, Scope => Scope);
       end if;
