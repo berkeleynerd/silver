@@ -862,10 +862,12 @@ def input_inventory(source: Path, report_dir: Path) -> dict:
     require(words[:8] == ["with", "silver_io", ".", "input", ";", "procedure", "main", "is"],
             "input: unexpected Main context")
     calls = {READ_LINE: [], "Silver_IO.Put_Line": []}
-    declared, writes, slices = {}, set(), set()
+    declared, buffers, writes, slices = {}, set(), set(), set()
     for i, word in enumerate(words):
         if words[i+1:i+3] in ([":", "string"], [":", "integer"], [":", "boolean"]):
             declared[word] = tokens[i]
+            if words[i+2] == "string":
+                buffers.add(word)
         if words[i:i+5] == ["silver_io", ".", "input", ".", "read_line"]:
             require(words[i+5:i+13:2] == ["(", ",", ",", ")"], "input: malformed read")
             calls[READ_LINE].append(sites[i+4])
@@ -876,7 +878,7 @@ def input_inventory(source: Path, report_dir: Path) -> dict:
                 writes.add((sites[i+3], ghost))
         if words[i:i+3] == ["silver_io", ".", "put_line"]:
             calls["Silver_IO.Put_Line"].append(sites[i+2])
-        if word in declared and words[i+1:i+2] == ["("]:
+        if word in buffers and words[i+1:i+5] == ["(", "1", ".", "."] and words[i-1] != ".":
             slices.add(sites[i])
     require(calls[READ_LINE], "input: no source read")
     path = report_dir / "main~1.ali"
@@ -910,6 +912,9 @@ def audit_input_main(report_dir: Path, report: dict, inventory: dict) -> None:
     """Bind retained calls to claims and Main proofs to the original Why work order."""
     require(report.get("warn_error") == [] and isinstance(report.get("proof"), list)
             and isinstance(report.get("flow"), list), "input: invalid Main report sections")
+    for row in report["flow"]:
+        require(isinstance(row, dict), "input: malformed Main flow")
+        input_diagnostic(row, False)
     main = inventory["main"]
     targets = inventory["targets"]
     claims = {}

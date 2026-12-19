@@ -13,7 +13,7 @@ import tempfile
 import termios
 import unittest
 
-from scripts.check_evidence import EvidenceError, audit_reports
+from scripts.check_evidence import EvidenceError, audit_reports, input_inventory
 from tests.test_input_profile import READ, program
 from tests.test_silver import HOST, ROOT, invoke
 
@@ -183,6 +183,7 @@ class LineInputTests(unittest.TestCase):
             ("silver_io-input.spark", lambda d: d["assumptions"][0]["assumptions"].pop()),
             ("silver_input_libc.spark", lambda d: d["spark"].clear()),
             ("main~1.spark", lambda d: d["proof"].clear()),
+            ("main~1.spark", lambda d: d["flow"][0].pop("unproved_status")),
             ("main~1.spark", lambda d: d["assumptions"][0]["assumptions"].pop()),
             ("main~1.spark", lambda d: d["proof"][0].update(line=1, check_line=1)),
         ):
@@ -202,12 +203,15 @@ class LineInputTests(unittest.TestCase):
         # Two overwritten calls and a syntactically present, empty loop.
         # Exercise tabs, comment boundaries, mixed case and ghost-name collisions.
         text = program(f'{READ}{READ} for T in 1 .. 0 loop Silver_IO.Put_Line ("dead"); end loop;')
+        text = text.replace("Active :", "Read_Line :").replace("begin ", "Put_Line : Boolean := False; begin ")
         text = text.replace("Line,", "STOP,").replace("Line :", "Stop :").replace("procedure Main", "procedure\tmAiN")
         text = text.replace("Silver_IO.Input.", "Silver_IO -- comment\r.Input.")
         text += "--" + "x" * (4094 - len(text))
         self.assertEqual(len(text), 4096)
         executable = compile_original(type(self), text.encode("ascii"))
-        self.assertEqual(audit(executable.parent.parent)["proof_checks"], 64)
+        job = executable.parent.parent
+        self.assertEqual(audit(job)["proof_checks"], 64)
+        self.assertEqual(input_inventory(job / "main.adb", job / "obj/gnatprove")["slices"], set())
         with tempfile.TemporaryFile() as source:
             source.write(b"x" * 112 + b"look\n")
             source.seek(0)

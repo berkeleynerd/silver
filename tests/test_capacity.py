@@ -273,7 +273,16 @@ class CapacityEnvelopeTests(unittest.TestCase):
         self.assertLessEqual(package_envelope(), report_limit)
         self.assertEqual(report_limit, 256 * 1024 * 1024)
         self.assertGreaterEqual(platform_limit, report_limit)
-        for proof_count, flow_count in ((36, 12), (11, 7), (0, 0)):
+        # Local input has a separate Main. Even charging a full source-length
+        # target in every flow message leaves room for all static slice checks.
+        reader = maximal_retained_record(flow=True)
+        reader["message"]["text"] = '"silver_io.input.Bytes" is set by "Read_Line" but not used after the call'
+        self.assertLessEqual(embedded_record_bytes(reader), FLOW_RECORD_BYTES)
+        input_main = (2 * SOURCE_BYTES * MAIN_RECORD_BYTES +
+                      8 * SOURCE_BYTES * (FLOW_RECORD_BYTES + SOURCE_BYTES) + METADATA_BYTES)
+        self.assertEqual(input_main, 184_614_912)
+        self.assertLessEqual(input_main, report_limit)
+        for proof_count, flow_count in ((36, 12), (11, 7), (17, 8), (0, 0)):
             self.assertLessEqual(proof_count * MAIN_RECORD_BYTES + flow_count * FLOW_RECORD_BYTES
                                  + METADATA_BYTES, runtime_limit)
 
