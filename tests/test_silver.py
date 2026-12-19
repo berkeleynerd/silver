@@ -168,6 +168,21 @@ class SilverIntegrationTests(unittest.TestCase):
         self.assertFalse(tasks["normal_partition_termination"])
         self.assertEqual(tasks["second_operation_alternative"], "protected_entry_barriers")
         self.assertEqual(tasks["worker_body_alternative"], "periodic_protected_worker")
+        self.assertEqual(tasks["three_operation_alternative"], "scalar_worker_computation")
+        scalar = constructs[tasks["three_operation_alternative"]]["conditions"]
+        self.assertEqual(scalar["operation_order"], ["procedure", "entry", "procedure"])
+        self.assertEqual(scalar["operation_formals"], [[], ["out Integer"], ["in Integer"]])
+        self.assertEqual((scalar["worker_count"], scalar["queue_bound"]), (2, 1))
+        self.assertEqual(scalar["worker_calls"], ["receive", "compute", "publish"])
+        self.assertFalse(scalar["timed"])
+        self.assertFalse(scalar["eventual_service_guaranteed"])
+        example = (ROOT / "samples/scalar_worker/protected_example.adb").read_text().lower()
+        actual = re.findall(r"[a-z_]+|:=|\S",
+                            example[example.index("task body worker"):example.index("end protected_example;")])
+        names = {"<same_task_name>": "worker", "<protected_object_name>": "gate",
+                 "<request>": "request", "<candidate>": "candidate", "<entry_name>": "take",
+                 "<function_name>": "decode", "<publication_name>": "claim"}
+        self.assertEqual(actual, [names.get(token, token) for token in catalogue[scalar["worker_body_tokens"]]])
         periodic = constructs[tasks["worker_body_alternative"]]["conditions"]
         self.assertEqual((periodic["timed_worker_count"], periodic["procedure_count"],
                           periodic["timed_target"]), (1, 1, "procedure"))

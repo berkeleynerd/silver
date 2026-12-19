@@ -1,7 +1,7 @@
 module
 
 public import Silver.StaticTaskSourceSafety
-public import Silver.ProtectedToolSafety
+public import Silver.ProtectedToolDomain
 
 @[expose] public section
 noncomputable section
@@ -33,9 +33,9 @@ abbrev Reading.program (reading : Reading r n) := reading.safe.table.program rea
 
 /-- Main has no executable calls. Its metadata fields are also empty all
 the way from the fresh package through the last completed operation. -/
-private def mainFields (info : Metadata) := (info.mainName, info.mainDirectCallees, info.mainAcquiresProtected)
+def mainFields (info : Metadata) := (info.mainName, info.mainDirectCallees, info.mainAcquiresProtected)
 
-private theorem initial_fields {calls : SpecificationCalls} {text info first}
+theorem initial_fields {calls : SpecificationCalls} {text info first}
     (entered : specificationStart calls text info = .loop first) :
     mainFields first.info = mainFields info := by
   dsimp only [specificationStart] at entered
@@ -46,7 +46,7 @@ private theorem initial_fields {calls : SpecificationCalls} {text info first}
     · cases entered
       rfl
 
-private theorem start_fields {text frame info entry} (entered : Specification.start text frame info = .next entry) :
+theorem start_fields {text frame info entry} (entered : Specification.start text frame info = .next entry) :
     mainFields entry.info = mainFields info := by
   dsimp only [Specification.start] at entered
   split at entered
@@ -71,7 +71,7 @@ private theorem member_fields (reader : BooleanElaboration.Native.Reader) (text 
       · exact same
       · split <;> exact same
 
-private theorem members_fields {reader text before after} (trace : Specification.MemberReads reader text before after) :
+theorem members_fields {reader text before after} (trace : Specification.MemberReads reader text before after) :
     mainFields after.info = mainFields before.info := by
   induction trace with
   | @finished state privatePart step =>
@@ -98,7 +98,7 @@ private theorem component_fields (reader : BooleanElaboration.Native.Reader) (te
     · rfl
     · split <;> rfl
 
-private theorem components_fields {reader text state objects result}
+theorem components_fields {reader text state objects result}
     (trace : Specification.ComponentReads reader text state objects result) :
     mainFields result.info = mainFields state.info := by
   induction trace with
@@ -111,7 +111,7 @@ private theorem components_fields {reader text state objects result}
     rw [step] at same
     exact tail.trans same
 
-private theorem unit_fields {calls : UnitCalls} {text exports info outer}
+theorem unit_fields {calls : UnitCalls} {text exports info outer}
     (started : startUnit calls text exports info = .continued outer) :
     mainFields outer.info = mainFields info := by
   dsimp only [startUnit] at started
@@ -122,7 +122,7 @@ private theorem unit_fields {calls : UnitCalls} {text exports info outer}
     · cases started
       rfl
 
-private theorem completion_fields {expression calls text frame info}
+theorem completion_fields {expression calls text frame info}
     (live : (Completion.run expression calls text frame info).globals.position ≠ 0) :
     mainFields (Completion.run expression calls text frame info).info = mainFields info := by
   obtain ⟨_, _, _, _, result, _, installed⟩ := Completion.accepted_arm live
@@ -130,7 +130,7 @@ private theorem completion_fields {expression calls text frame info}
   have same := congrArg mainFields (readSignature_exec text frame info true).retains_fields
   exact same
 
-private theorem body_fields {expression calls text frame info rows result}
+theorem body_fields {expression calls text frame info rows result}
     (history : BodyFrame.Completions (Completion.step expression calls) text frame info rows result)
     (live : result.globals.position ≠ 0) : mainFields result.info = mainFields info := by
   induction history with

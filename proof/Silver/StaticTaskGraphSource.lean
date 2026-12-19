@@ -1,6 +1,7 @@
 module
 
 public import Silver.StaticTaskBoundSyntax
+public import Silver.ScalarWorkerPolicyAliSource
 public import Silver.StaticTaskAliProgram
 public import Silver.TaskEvidenceSpecSource
 public import Silver.TaskEvidenceBodySource
@@ -47,6 +48,7 @@ with Silver_Application_Units;
 with Silver_Libc;
 with Silver_Output_Lexical;
 with Silver_Platform;
+with Silver_Static_Task_Reports;
 
 package body Silver_Static_Task_Evidence with SPARK_Mode => On is
    package Metadata renames Silver_Application_Report_Metadata;
@@ -57,6 +59,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
    use type System.Address;
    use type Packages.Routine_Kind;
    use type Packages.Routine_Set;
+   use type Packages.State_Set;
 
 "### ++
   Bounds.evidence.render ++
@@ -101,9 +104,9 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
   driver_chars% r###")
      with Global => null;
 
-   --  The longest selected periodic record has 39 fields. The counter
-   --  saturates one past that length. Feed every field after the first
-   --  five to the entry scanner, even after saturation.
+   --  The longest selected row is the 56-field package EK_GLOBALS
+   --  for the scalar worker. Saturate one past it. Continue feeding
+   --  the entry scanner even after saturation.
    type Tail_Step is (Need_Kind, Find_Calls, Need_Count, Need_Target,
                       "### ++
   List.intercalate (driver_chars% ", ") (Entries.trailer.map Entries.Guard.label) ++
@@ -113,7 +116,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
       Entity, Target : Word;
       One : Boolean := False;
    end record;
-   type Word_Array is array (1 .. 40) of Word;
+   type Word_Array is array (1 .. 57) of Word;
    type Line is record
       Fields : Word_Array;
       Count : Natural range 0 .. Word_Array'Last := 0;
@@ -155,6 +158,8 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
    type Entry_Set is array (Entry_Item) of Boolean;
 "###,
   Periodic.declaration,
+  ['\n'],
+  ScalarWorkers.Report.Graph.declaration,
   driver_chars% r###"
    type Parser is record
       Good : Boolean := True;
@@ -168,6 +173,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
       Instances, Calls, Locks : Worker_Set := (others => False);
       Seen : Entry_Set := (others => False);
       Timing : Periodic_Set := (others => False);
+      Scalar : Scalar_Graph;
    end record;
 
    --  U identifies each physical unit. The selected D record supplies
@@ -260,6 +266,8 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
   Entries.entryMatch.source,
   ['\n', '\n'],
   Periodic.source,
+  ['\n', '\n'],
+  ScalarWorkers.Report.Graph.source,
   driver_chars% r###"
 
    type Worker_Row is (Instance, Direct, Locking);
@@ -287,6 +295,11 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
          "### ++
   Native.afterMarker.assign ++
   driver_chars% r###"
+         return;
+      elsif "### ++
+  ScalarWorkers.Report.Graph.selected ++
+  driver_chars% r###" then
+         Check_Scalar (State, Row, Main, Source, Unit_Name, Info, Workers);
          return;
       "### ++
   Entries.inspect.source,
@@ -384,6 +397,8 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
    function Covered
      (State : Parser; Main, Has_Entry : Boolean; Info : Packages.Metadata; Workers : Tasks.Topology) return Boolean is
      ("### ++
+  driver_chars% "if " ++ ScalarWorkers.Report.Graph.selected ++
+  driver_chars% " then State.Part = Finished and then Scalar_Covered (State.Scalar, Main)\n      else " ++
   Native.coverage.source ++
   driver_chars% r###")
      with Global => null;

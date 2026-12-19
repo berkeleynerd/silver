@@ -648,8 +648,8 @@ procedure Silver with SPARK_Mode => On is
             end if;
          end if;
          if Workers.Count > 0 then
-            --  Each worker has one direct call site. The package report
-            --  owns its task and timing checks. Null Main has no call.
+            --  Assess every direct worker call site. The package report
+            --  owns the task and timing checks. Null Main has no call.
             Silver_Static_Task_Evidence.Assess
               (Report_Directory => Directory & "/obj/gnatprove", Package_Stem => Package_Stem,
                Source => Source, Info => Analysis.Package_Info, Workers => Workers,

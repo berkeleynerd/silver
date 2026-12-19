@@ -545,6 +545,62 @@ is pending. A completed wait establishes neither dispatch by a deadline
 nor receipt of a value. The application has no output or failure
 reporting channel. Process survival alone cannot establish service.
 
+### Scalar worker boundary
+
+The [scalar worker](scalar-workers.md) relies on the same configuration,
+activation and lock semantics. The [runtime qualification](scalar-worker-runtime.md)
+also requires a live caller-owned result slot, a valid descriptor for
+the entire outstanding entry call and visibility of the completed
+write before the caller copies it back. The worker can wake before
+the thread servicing the queue unlocks. Its private calculation
+requires no access to the object. Publication must acquire it anew.
+The Linux observations and selected frame sizes depend on the stated
+ABI and runtime. Every admitted body needs sufficient storage on
+both potential service stacks.
+
+The [contract](../proof/Silver/ScalarWorkerPipeline.lean) requires
+faithful check generation, sound elimination, completion for the
+bounded work, correct initial states and preservation of individual
+steps. The correspondence is over abstract control states. Unwritten
+locals have arbitrary ghost contents. A read requires an actual write.
+The projection groups internal instructions, wake retries and lock
+operations. It describes the response to a supplied schedule, without
+requiring Linux to realize every schedule. The modeled protected
+ceiling of 97 and default priority of 48 describe Ada semantics.
+They imply no Linux scheduler priority change.
+
+The [producer](../proof/Silver/ScalarWorkerDelivery.lean)
+supplies each generated obligation together with its original
+occurrence and location. The audit compares the multiset of generated
+obligations with the proof job and the multiset of locations with SPARK
+and SARIF. Both comparisons preserve multiplicity. Swapping locations
+between two formulas would preserve both multisets. The exact pairing
+depends on faithful translation.
+
+The [report comparison](../proof/Silver/ScalarWorkerPublication.lean)
+starts with readable reports within capacity, successful common JSON
+checks and the producer's decoded rows for that same proof invocation.
+It assumes the specified status, locations and messages of warnings,
+worker checks and arithmetic records. The [scalar reader](../proof/Silver/ScalarWorkerPolicyRecords.lean)
+checks their owners, witnesses and claim dependencies. The separate
+[ALI scan](../proof/Silver/ScalarWorkerPolicyPrinted.lean) derives the
+graph verdict from the physical header and graph rows in both phases.
+JSON, message and coordinate decoding, tool and runtime integrity,
+private stable files and accurate production of the original unit
+dependencies remain essential. Agreement of a specification checksum
+and release across units and equality of corresponding ALI phase bytes
+cannot authenticate a body. The graph readers select the call,
+locking, queue and globals records. They do not reconstruct scope
+parentage from every `EK_FLOW_SCOPE` row.
+
+The independent Why audit checks the selected work orders, check
+labels, caller identities, ordered calls, private operands and
+assignment target. It relies on the translation of the receiver,
+control flow and formula at each label. Neither that comparison nor
+agreement with SARIF proves the external translator or solvers correct.
+The native report reader cannot infer missing arithmetic records
+from syntax when legitimate elimination is possible.
+
 ### Static task tool contract
 
 The [external tool contract](../proof/Silver/StaticTaskToolPipeline.lean)

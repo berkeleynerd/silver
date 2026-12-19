@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from contextlib import suppress
+import json
 import os
 from pathlib import Path
 import re
@@ -14,7 +15,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from scripts.check_evidence import audit_reports, static_task_inventory
-from tests import mailbox_fixtures, periodic_fixtures
+from tests import mailbox_fixtures, periodic_fixtures, scalar_worker_fixtures
 from tests.entry_fixtures import original
 from tests.test_silver import HOST, PROTECTED_CONFIGURATION, ROOT, invoke
 
@@ -79,6 +80,78 @@ class StaticTaskExecutionTests(unittest.TestCase):
         for case, workers in (("single-production-io", 1), ("shared-production-io", 2)):
             with self.subTest(case=case):
                 self.check_application(CASES / case / "src", workers)
+
+    def test_scalar_worker_reversed_and_unused_inputs(self) -> None:
+        for case in ("worker", "unused"):
+            with self.subTest(case=case), TemporaryDirectory() as directory:
+                path = Path(directory)
+                scalar_worker_fixtures.replay(case, path)
+                self.check_application(path, 2, package="protected_example", timeout=240)
+
+    def test_scalar_worker_guarded_function(self) -> None:
+        # Check is a Why keyword. GNAT2Why also escapes Result, a name
+        # outside that keyword list. Both uses retain their full modules.
+        # Arithmetic and the private assignment cross a physical line.
+        spec, body, main = scalar_worker_fixtures.units("feeder")
+        body = body.replace("if Command = 101 then\n         Result := 1;",
+                            "if Command < 100 then\n         Result := Command\n           + 1;")
+        self.assertIn("+ 1;", body)
+        body = body.replace("Candidate := Decode (Request);",
+                            "Candidate :=\n           cHeCk (iNpUt_CoDe);")
+        self.assertIn("cHeCk", body)
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for path, source in zip(application_units(root, PACKAGE.lower()), (main, spec, body)):
+                source = (source.replace("Decode", "Check").replace("Request", "Input_Code")
+                          .replace("Gate", "Mailbox").replace("Claim", "Publish")
+                          .replace("Worker", "Processor").replace("Candidate", "Result"))
+                path.write_text(source, encoding="ascii")
+            self.check_application(root, 2, timeout=240)
+
+    def test_scalar_worker_unused_initial_values(self) -> None:
+        # Each formal is read, but its value is overwritten before use.
+        spec, body, main = scalar_worker_fixtures.units("feeder")
+        body = body[:body.index("      begin\n         if Owner")] + """         Scratch : Integer := Player;
+      begin
+         Scratch := 0;
+         if Scratch = 0 then Owner := 0; end if;
+""" + body[body.index("      end Claim;"):]
+        body = body[:body.index("      Result : Integer")] + """      Result : Integer := Command;
+   begin
+      Result := 0;
+""" + body[body.index("      return Result;"):]
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for path, source in zip(application_units(root, PACKAGE.lower()), (main, spec, body)):
+                path.write_text(source, encoding="ascii")
+            executable = self.check_application(root, 2, timeout=240)
+            report = executable.parent.parent / "obj/gnatprove/protected_example~1.spark"
+            warnings = [row["message"]["text"] for row in json.loads(report.read_bytes())["flow"]
+                        if row["rule"] == "UNUSED_INITIAL_VALUE"]
+            self.assertCountEqual(warnings, ['unused initial value of "Player"', 'unused initial value of "Command"'])
+
+    def test_scalar_worker_aggregate_limits(self) -> None:
+        spec, body, main = scalar_worker_fixtures.units("worker")
+        # One charge in the feeder, the rest in the private function.
+        body = body.replace("Code := 102;", "Code := 101 + 1;")
+        self.assertIn("101 + 1", body)
+        for count in (62, 63):
+            changed = body.replace("return Result;", "Result := Result + 0; " * count + "return Result;")
+            self.assertEqual(changed.count("+"), count + 1)
+            self.assertLess(len(spec + changed + main), 4096)
+            for size in (4096, 4097):
+                with self.subTest(operators=count + 1, size=size), TemporaryDirectory() as directory:
+                    root = Path(directory)
+                    padded = main.ljust(size - len(spec + changed))
+                    units = application_units(root, PACKAGE.lower())
+                    for path, source in zip(units, (padded, spec, changed)):
+                        path.write_text(source, encoding="ascii")
+                    valid = size == 4096 and count == 62
+                    before = set(HOST.artifacts.glob("program-*"))
+                    for command in (("check",) if valid else ("check", "compile")):
+                        result = invoke(command, units[0])
+                        self.assertEqual(result.returncode, 0 if valid else 2, result.stdout)
+                        self.assertEqual(set(HOST.artifacts.glob("program-*")), before)
 
     def test_periodic_workers(self) -> None:
         # Compare the production driver with the original indexed probes.

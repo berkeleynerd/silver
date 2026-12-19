@@ -20,10 +20,18 @@ package Silver_Static_Task_Reports with SPARK_Mode => On is
      (Source : String; Item : Context; Index : Tasks.Worker_Index) return String
      with Global => null;
 
+   --  The scalar package has three protected operations followed by a
+   --  single ordinary function. Only the caller of the entry computes.
+   function Scalar (Item : Context) return Boolean is
+     (Item.Workers.Count /= 0 and then Item.Protected_Routine_Count = 3)
+     with Global => null;
+   function Computing (Item : Context; Index : Tasks.Worker_Index) return Boolean is
+     (Scalar (Item) and then Index <= Item.Workers.Count and then Item.Workers.Items (Index).Target = 2)
+     with Global => null;
+
    --  The unit owner denotes Main or the package, as selected by Scope.
-   --  Each operation in a task package is the target of at least one worker,
-   --  so there are at most two operation identities as well.
-   type Owner is (Other, Unit_Owner, Singleton, Action_1, Action_2, Worker_1, Worker_2);
+   type Owner is (Other, Unit_Owner, Singleton, Action_1, Action_2, Action_3,
+                  Scalar_Function, Worker_1, Worker_2);
    type Predicate is (Effects, AoRTE);
    type Claims is array (Owner, Predicate) of Boolean;
    No_Claims : constant Claims := (others => (others => False));
@@ -41,11 +49,12 @@ package Silver_Static_Task_Reports with SPARK_Mode => On is
                   Add'Result (N, P) = (Seen (N, P) or else
                     (N = Name and then (P = Effects) = Is_Effects)))));
 
-   --  The producer registers Effects for a procedure when that procedure's
-   --  flow analysis has no warnings or errors. An independently audited
-   --  advisory on one action leaves every other owner's claims unchanged.
+   --  With --report=all an initialization or termination success also
+   --  prevents Effects registration. The scalar entry, function and
+   --  computing worker always have such witnesses. Check the other
+   --  actions independently for accepted advisories.
    type Action_Effects is record
-      First, Second : Boolean := False;
+      First, Second, Third : Boolean := False;
    end record;
    No_Actions : constant Action_Effects := (others => False);
 
@@ -60,9 +69,15 @@ package Silver_Static_Task_Reports with SPARK_Mode => On is
                                AoRTE => Metadata.Owns_Package (Item)),
                 Action_2   => (Effects => Required.Second,
                                AoRTE => Metadata.Owns_Package (Item)
-                                 and then Item.Protected_Routine_Count = 2),
-                Worker_1   => (Effects => Metadata.Owns_Package (Item), AoRTE => Metadata.Owns_Package (Item)),
-                Worker_2   => (Effects => Metadata.Owns_Package (Item) and then Item.Workers.Count = 2,
+                                 and then Item.Protected_Routine_Count >= 2),
+                Action_3   => (Effects => Required.Third,
+                               AoRTE => Metadata.Owns_Package (Item) and then Scalar (Item)),
+                Scalar_Function => (Effects => False,
+                                    AoRTE => Metadata.Owns_Package (Item) and then Scalar (Item)),
+                Worker_1   => (Effects => Metadata.Owns_Package (Item) and then not Computing (Item, 1),
+                               AoRTE => Metadata.Owns_Package (Item)),
+                Worker_2   => (Effects => Metadata.Owns_Package (Item) and then Item.Workers.Count = 2
+                                 and then not Computing (Item, 2),
                                AoRTE => Metadata.Owns_Package (Item) and then Item.Workers.Count = 2)))
      with Global => null;
 
@@ -71,9 +86,11 @@ package Silver_Static_Task_Reports with SPARK_Mode => On is
    function Direct_Target (Caller, Callee : Owner; Item : Context) return Boolean is
      (Metadata.Owns_Package (Item)
       and then Caller in Worker_1 | Worker_2
-      and then Callee in Action_1 | Action_2
       and then Item.Workers.Count >= (if Caller = Worker_1 then 1 else 2)
-      and then Item.Workers.Items ((if Caller = Worker_1 then 1 else 2)).Target =
-        (if Callee = Action_1 then 1 else 2))
+      and then (if Callee in Action_3 | Scalar_Function then
+                  Computing (Item, (if Caller = Worker_1 then 1 else 2))
+                else Callee in Action_1 | Action_2
+                  and then Item.Workers.Items ((if Caller = Worker_1 then 1 else 2)).Target =
+                    (if Callee = Action_1 then 1 else 2)))
      with Global => null;
 end Silver_Static_Task_Reports;

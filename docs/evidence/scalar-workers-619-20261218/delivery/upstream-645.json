@@ -1,0 +1,22 @@
+{
+  "base": "faa113e7caa992c29dcf919cdcf41f278fdbef08",
+  "upstream": "413c67120b9a02e756dd60e577aadb5f03241403",
+  "shape": "225b10334be832597c8603ca6a8d547a2bd0c88c",
+  "tree": "9452a2eb056b1d6c8c361cb2e30321833eeb8fb2",
+  "delta": [
+    "AGENTS.md",
+    "docs/evidence/factory-pickup-644/README.md",
+    "docs/evidence/factory-pickup-644/main.adb",
+    "docs/evidence/factory-pickup-644/observations.json",
+    "docs/evidence/factory-pickup-644/observe.py",
+    "docs/evidence/factory-pickup-644/requirement.json",
+    "docs/evidence/factory-pickup-644/review.py",
+    "docs/evidence/factory-pickup-644/test_review.py",
+    "docs/evidence/factory-pickup-644/variants.py",
+    "docs/research/anneal.md",
+    "docs/research/factory.md",
+    "docs/research/rattle.md",
+    "docs/session-memory.md",
+    "roadmap.md"
+  ]
+}

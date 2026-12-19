@@ -233,6 +233,17 @@ private theorem components {reader text state rows result}
 
 variable {ctx : CurrentTools.Context} {sources : ApplicationUnits.Bundle}
 
+/-- The shared protected specification ends before the next declaration.
+A following scalar helper does not change the initial direct uses. -/
+theorem declaration_fields {calls : SpecificationCalls} {reader text units first result}
+    (entered : specificationStart calls text {units} = .loop first)
+    (history : Specification.DeclarationHistory reader text first.exports first.info result)
+    (present : result.exports.position ≠ 0) :
+    result.info.directUses = {} ∧ result.info.protectedSpecEnd.after ≤ result.exports.position := by
+  have clean := components history.components (members history.members
+    (entered_spec history.entered (header entered))) present
+  exact ⟨clean.1.uses, clean.2⟩
+
 private theorem specification (r : OriginalPrefix ctx sources) :
     Clean r.spec.info ∧ r.spec.info.protectedSpecEnd.after ≤ r.spec.exports.position := by
   obtain ⟨history⟩ := r.declaration
@@ -265,7 +276,7 @@ theorem declared (r : OriginalPrefix ctx sources) :
 
 /-- The executable protected operation footer resets the procedure's
 runtime summary. Its state masks remain in the installed routine. -/
-private structure Kept (before after : Metadata) : Prop where
+structure Kept (before after : Metadata) : Prop where
   closing : after.protectedSpecEnd = before.protectedSpecEnd
   loaded : after.ioLoaded = before.ioLoaded
   uses : after.directUses = before.directUses
@@ -312,7 +323,7 @@ private theorem installed {text : Source} {frame : ParserState} {info : Metadata
       exact procedure
     exact (Completion.installed_action_effects kind locked ending room).1
 
-private theorem kept {expression calls text frame info rows result}
+theorem kept {expression calls text frame info rows result}
     (history : BodyFrame.Completions (Completion.step expression calls) text frame info rows result)
     (live : result.globals.position ≠ 0) : Kept info result.info := by
   induction history with

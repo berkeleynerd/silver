@@ -224,7 +224,7 @@ private theorem exact_row (role : Predicate) (cs : List Claim) (target : Owner) 
   rw [same]
   exact ⟨fun h => ⟨h.1, h.2.1⟩, fun h => ⟨h.1, h.2, rfl⟩⟩
 
-private theorem final_sets (role : Predicate) (cs : List Claim) (runtime : Owner → Bool)
+theorem final_sets (role : Predicate) (cs : List Claim) (runtime : Owner → Bool)
     (noPost : ∀ c ∈ cs, runtime c.owner = false) :
     program.complete (program.scope role) runtime (cs.reverse.map program.key) = true ↔
       ∀ c ∈ cs, (⟨c.owner, .effects⟩ : Claim) ∈ cs ∧
@@ -301,6 +301,26 @@ theorem run_iff (runtime : Owner → Bool) (action : ∀ i, runtime (.action i) 
   · intro ok
     have cells := final_sets e.claim.role e.premises runtime (fun c h => allowed c (ok.permitted c h).1)
     exact ⟨ok.present, ⟨ok.unique, cells.mpr ok.complete⟩, ok.permitted⟩
+
+/-- In a one-target loop the new census follows from the independent
+first-member, permission and final-row tests. It also applies to the
+application projection of a timed caller. -/
+theorem all_direct {owns ws e} (ok : ReferenceChecks owns ws e)
+    (target : Owner) (edge : direct owns ws e.claim.owner target = true) :
+    (⟨target, .effects⟩ : Claim) ∈ e.premises := by
+  cases h : e.claim.owner with
+  | worker i =>
+    obtain ⟨c, member⟩ := List.exists_mem_of_ne_nil _ (ok.present i h)
+    have permitted := (ok.permitted c member).1
+    rw [h] at edge permitted
+    have same : c.owner = target := by
+      revert permitted
+      generalize c.owner = name
+      cases name <;> cases target <;> simp [direct] at edge ⊢
+      grind
+    rw [← same]
+    exact (ok.complete c member).1
+  | _ => rw [h] at edge; contradiction
 
 end Reference
 
@@ -462,13 +482,19 @@ def Program.renderSets (p : Program) : List Char :=
      (Seen with delta Target => (Seen (Target) with delta Token => True));
 
    --  Only the timed caller requires the five runtime operations.
-   --  Both callers must supply the complete predicate set for their
-   --  own action. Permitted_Reference checks every target and owner.
+   --  A scalar worker needs both predicates on all three callees.
+   --  Merely checking the predicates on each surviving target would
+   --  accept a report that dropped both references to one callee.
    function Complete_Assumptions
      (Seen : Assumption_Sets; Scope : Reference_Scope; Context : Application_Context) return Boolean is
      ((not Time_Owner (Scope.Owner, Context) or else
          (Seen (Procedure_Entity_Base + 1) (Effects_Token)
           and then (for all T in Time_Entity => Seen (T) (Effects_Token))))
+      and then (for all Target in Entity_Kind =>
+        (if Task_Reports.Direct_Target (Task_Owner (Scope.Owner), Task_Owner (Target), Context) then
+           Seen (Target) ("### ++
+  p.effectsToken.column ++
+  driver_chars% r###")))
       and then (for all Target in Entity_Kind =>
         Seen (Target) = No_Predicates or else
         Seen (Target) = ("### ++

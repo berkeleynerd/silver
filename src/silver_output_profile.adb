@@ -11804,6 +11804,137 @@ is
         and then Info.States (Cell).Kind = Functions.Boolean_Kind;
    end Valid_Task_Entries;
 
+   --  All three actuals and the result have exactly the predefined
+   --  Integer type. No copy-back or assignment narrows that domain.
+   function Scalar_Signatures (Text : String; Info : Packages.Metadata)
+      return Boolean is
+     (Info.Export_Count = 0 and then Info.State_Count = Info.Protected_State_Count
+      and then Info.Protected_Routine_Count = 3 and then Info.Routine_Count = 4
+      and then Info.Parameter_Count = 3 and then Info.Routines (1).Count = 0
+      and then (for all I in 1 .. 3 =>
+        Info.Routines (I).Kind = Packages.Procedure_Routine
+        and then Entry_At (Text, Info.Routines (I).Spec_First) = (I = 2)
+        and then Info.Routines (I + 1).Formal_First = I
+        and then Info.Routines (I + 1).Count = 1
+        and then Info.Parameters (I).Mode = (if I = 1 then Procedures.Output else Procedures.Input)
+        and then Info.Parameters (I).Kind = Functions.Integer_Kind
+        and then Info.Parameters (I).Type_Identity = Packages.Integer_Type
+        and then Info.Parameters (I).Bounds = Scalars.Full)
+      and then Info.Routines (4).Kind = Packages.Function_Routine
+      and then Info.Routines (4).Result_Kind = Functions.Integer_Kind
+      and then Info.Routines (4).Result_Type_Identity = Packages.Integer_Type
+      and then Info.Routines (4).Result_Bounds = Scalars.Full)
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+
+   function Scalar_Actions (Text : String; Info : Packages.Metadata) return Boolean
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+   is
+      use type Packages.Routine_Set;
+      use type Procedures.Effect_Summary;
+      Formal : constant Packages.Formal := Info.Parameters (1);
+      Compute : constant Packages.Routine := Info.Routines (4);
+      Barrier : Packages.Name_Span;
+      Cell : Packages.State_Id;
+   begin
+      if Info.Completed /= 4 or else Formal.Body_Type_Name.After not in Text'Range
+        or else Entry_At (Text, Compute.Body_First)
+        or else Compute.Body_Result_Name.After not in Text'Range
+        or else Take_Token (Text, Take_Token (Text, Compute.Body_Result_Name.After, Is_Keyword),
+                            Left_Parenthesis) /= 0
+        or else (for some I in 1 .. 3 =>
+          Entry_At (Text, Info.Routines (I).Body_First) /= (I = 2))
+        or else Compute.May_Read /= Packages.Empty_State_Set
+        or else Compute.May_Write /= Packages.Empty_State_Set
+        or else Compute.Direct_Callees /= Packages.Empty_Routine_Set
+        or else Compute.Acquires_Protected or else Compute.Effects /= Procedures.No_Effects
+      then return False; end if;
+      --  Start at the matching formal's original subtype mark, with no
+      --  action locals yet in scope. A same-named formal hides the cell.
+      Barrier := Barrier_Name (Text, Take_Token (Text, Formal.Body_Type_Name.After, Right_Parenthesis));
+      Cell := Packages.Lookup_State (Text, Info, Barrier);
+      return Cell in 1 .. Info.Protected_State_Count
+        and then Info.States (Cell).Kind = Functions.Boolean_Kind
+        and then not Packages.Same_Name (Text, Barrier, Formal.Body_Name);
+   end Scalar_Actions;
+
+   --  The common prefix has charged each original unit and read the
+   --  protected declaration. Continue in the same package frame. The only
+   --  ordinary signature is a function and its formal scope ends at the
+   --  semicolon. No ordinary state or additional context is admitted.
+   function Inspect_Scalar_Tasks
+     (Sources : Units.Bundle; Outer : Parser_State; Protected_Info : Packages.Metadata)
+      return Task_Inventory
+     with Global => null,
+       Pre => Units.Valid (Sources),
+       Post => (if Inspect_Scalar_Tasks'Result.Workers.Count > 0 then
+         Inspect_Scalar_Tasks'Result.Package_Info.Units = Sources.Units
+         and then Packages.Complete_Metadata
+           (Sources.Pool (1 .. Sources.Used), Inspect_Scalar_Tasks'Result.Package_Info)
+         and then Packages.Has_Main_Declaration
+           (Sources.Pool (1 .. Sources.Used), Inspect_Scalar_Tasks'Result.Package_Info)
+         and then (for all I in 1 .. Inspect_Scalar_Tasks'Result.Workers.Count =>
+           Inspect_Scalar_Tasks'Result.Workers.Items (I).Target in
+             1 .. Inspect_Scalar_Tasks'Result.Package_Info.Protected_Routine_Count))
+   is
+      Info : Packages.Metadata := Protected_Info;
+      Frame : Parser_State := Outer;
+      Declared, Workers : Silver_Static_Tasks.Topology;
+   begin
+      declare
+         Spec : constant String := Units.Prefix (Sources, Units.Package_Specification);
+         Header : Parser_State;
+      begin
+         if not Valid_State (Spec, Frame) or else Frame.Position = 0
+           or else Take_Token (Spec, Frame.Position, Function_Keyword) = 0
+         then return No_Tasks; end if;
+         Package_Signature_At (Spec, Frame, Info, False, Header);
+         if Header.Position = 0 or else not Scalar_Signatures (Spec, Info)
+           or else not Packages.Valid_Name (Spec, Info.Routines (4).Spec_Name)
+         then return No_Tasks; end if;
+         Frame.Position := Header.Position;
+         Frame.Hiding := Hide_Name (Spec, Frame.Hiding,
+           Info.Routines (4).Spec_Name.First, Info.Routines (4).Spec_Name.After);
+         Declared := Silver_Static_Tasks.Scalar_Declarations (Spec, Frame.Position, Info);
+         if Declared.Count = 0 then return No_Tasks; end if;
+      end;
+      declare
+         Impl : constant String := Units.Prefix (Sources, Units.Package_Body);
+         Start : constant Cursor := Sources.Units (Units.Package_Body).First;
+         First : constant Literal_Position := Skip_At (Impl,
+           Package_Word (Impl, Package_Word (Impl, Start, "package"), "body"));
+         Last : constant Literal_Position := Name_After (Impl, First);
+      begin
+         if not Valid_State (Impl, Frame)
+           or else not Packages.Same_Name (Impl, (First, Last), (Info.Name_First, Info.Name_After))
+         then return No_Tasks; end if;
+         Info.IO_Loaded := False;
+         Info.Body_Name_First := First;
+         Info.Body_Name_After := Last;
+         Frame.Context_First := Start;
+         Frame.Position := Spark_Pragma_After (Impl, Take_Token (Impl, Last, Is_Keyword));
+         if Frame.Position = 0 or else not Valid_State (Impl, Frame) then return No_Tasks; end if;
+         Protected_Body_At (Impl, Frame, Info);
+         if Frame.Position = 0 then return No_Tasks; end if;
+         Package_Completion_At (Impl, Frame, Info);
+         if Frame.Position = 0 or else not Scalar_Actions (Impl, Info) then return No_Tasks; end if;
+         Workers := Silver_Static_Tasks.Scalar_Completions (Impl, Frame.Position, Info, Declared);
+         if Workers.Count = 0 then return No_Tasks; end if;
+      end;
+      declare
+         Text : constant String := Sources.Pool (1 .. Sources.Used);
+      begin
+         if not Packages.Complete_Metadata (Text, Info) then return No_Tasks; end if;
+         Info.Main_Name := Task_Main (Text, Sources.Units (Units.Main_Body).First,
+           (Info.Name_First, Info.Name_After));
+         if Info.Units /= Sources.Units or else not Packages.Has_Main_Declaration (Text, Info)
+           or else not Packages.Complete_Metadata (Text, Info)
+         then return No_Tasks; end if;
+      end;
+      return (Workers, Info);
+   end Inspect_Scalar_Tasks;
+
    function Inspect_Tasks (Sources : Units.Bundle) return Task_Inventory is
       Info : Packages.Metadata := Packages.Empty_Metadata;
       Frame : Parser_State;
@@ -11833,6 +11964,9 @@ is
          if Frame.Position = 0 or else not Valid_State (Spec, Frame) then return No_Tasks; end if;
          Protected_Spec_At (Spec, Frame, Info);
          if Frame.Position = 0 then return No_Tasks; end if;
+         if Info.Protected_Routine_Count = 3 then
+            return Inspect_Scalar_Tasks (Sources, Frame, Info);
+         end if;
          Declared := Silver_Static_Tasks.Declarations (Spec, Frame.Position, Info);
          if Declared.Count = 0 then return No_Tasks; end if;
       end;

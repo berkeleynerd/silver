@@ -35,6 +35,7 @@ import Silver.ScalarInitializerPackedRoutineWalk
 import Silver.ScalarInitializerPackedSourceExecution
 import Silver.ScalarWorkerApplicationAction
 import Silver.ScalarWorkerDeclarationPacked
+import Silver.ScalarWorkerExample
 import Silver.ScalarWorkerPackageCompletion
 import Silver.ScalarWorkerPackageGlobalUnits
 import Silver.AxiomAudit

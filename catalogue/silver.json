@@ -156,6 +156,7 @@
         "package_context": [],
         "worker_declaration_tokens": "static_task_declaration_tokens",
         "worker_body_tokens": "static_task_body_tokens",
+        "three_operation_alternative": "scalar_worker_computation",
         "worker_body_alternative": "periodic_protected_worker",
         "shared_operation_target": true,
         "second_operation_alternative": "protected_entry_barriers",
@@ -167,6 +168,51 @@
         "accesses_arguments": false,
         "normal_partition_termination": false,
         "proof_coverage": "all application and selected runtime obligations; separate ceiling and nontermination witnesses for every worker"
+      }
+    },
+    {
+      "id": "scalar_worker_computation",
+      "ada_kind": "task_body_with_entry_call_and_scalar_assignment",
+      "conditions": {
+        "package_form": "static_protected_task_loops",
+        "declaration_order": [
+          "protected_object",
+          "scalar_function",
+          "task",
+          "task"
+        ],
+        "completion_order": "declaration order",
+        "worker_order": "either",
+        "worker_count": 2,
+        "operation_order": [
+          "procedure",
+          "entry",
+          "procedure"
+        ],
+        "operation_formals": [
+          [],
+          [
+            "out Integer"
+          ],
+          [
+            "in Integer"
+          ]
+        ],
+        "barrier": "one private Boolean name visible at the entry header, distinct from its out formal",
+        "function": "one ordinary loop-free block function from Integer to Integer. Total on the full domain with no callees, shared reads, shared writes, output or acquisition",
+        "worker_locals": "two distinct uninitialized Integers, excluding package, object, task and function names and the usual worker exclusions",
+        "feeder_body_tokens": "static_task_body_tokens",
+        "worker_body_tokens": "scalar_task_body_tokens",
+        "worker_calls": [
+          "receive",
+          "compute",
+          "publish"
+        ],
+        "transfer": "copy back after entry service, then compute privately and acquire afresh to publish against the current store",
+        "queue_bound": 1,
+        "eventual_service_guaranteed": false,
+        "timed": false,
+        "application_output": false
       }
     },
     {
@@ -2128,6 +2174,7 @@
   "string_slice_tokens": ["<fixed_bound_string_name>", "(", "<integer_expression>", "..", "<integer_expression>", ")"],
   "protected_entry_declaration_tokens": ["entry","<operation_name>",";"],
   "protected_entry_header_tokens": ["entry","<same_operation_name>","when","<private_boolean_name>","is"],
+  "scalar_task_body_tokens": ["task","body","<same_task_name>","is","<request>",":","integer",";","<candidate>",":","integer",";","begin","loop","<protected_object_name>",".","<entry_name>","(","<request>",")",";","<candidate>",":=","<function_name>","(","<request>",")",";","<protected_object_name>",".","<publication_name>","(","<candidate>",")",";","end","loop",";","end","<same_task_name>",";"],
   "periodic_context_tokens": ["with","ada",".","real_time",";"],
   "periodic_task_body_tokens": ["task","body","<same_task_name>","is","use","type","ada",".","real_time",".","time",";","period",":","constant","ada",".","real_time",".","time_span",":=","ada",".","real_time",".","milliseconds","(","<period_ms>",")",";","next",":","ada",".","real_time",".","time",":=","ada",".","real_time",".","clock",";","begin","loop","if","next","<=","ada",".","real_time",".","time_last","-","ada",".","real_time",".","seconds","(","15811200",")","-","period","then","next",":=","next","+","period",";","delay","until","next",";","<protected_object_name>",".","<operation_name>",";","end","if",";","end","loop",";","end","<same_task_name>",";"],
   "static_task_declaration_tokens": ["task","<task_name>",";"],

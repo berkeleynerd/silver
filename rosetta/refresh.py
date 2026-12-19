@@ -343,6 +343,7 @@ SURFACE_LABELS = {"integer-for-loops": "Integer range for loops",
                   "bounded-library-packages": "bounded scalar library packages and original application units",
                   "library-level-protected-objects": "library-level protected scalar objects",
                   "protected-entry-barriers": "one protected entry with a private Boolean barrier",
+                  "scalar-worker-computation": "scalar worker reception, computation and publication",
                   "static-protected-task-loops": "static tasks with persistent protected calls",
                   "named-integer-array-parameters": "named constrained Integer-array inputs and static bounds queries",
                   "fixed-boolean-arrays": "fixed-size Boolean arrays",
@@ -379,6 +380,11 @@ USES = {"stdin": "standard input", "files": "files", "arguments": "arguments", "
 # The question each construct's admission must answer: the decidable rule under which every program
 # using it proves automatically.
 ADMISSION = {
+    "scalar-worker-computation": "How do one feeder, a single Boolean-guarded entry with one out Integer, "
+                                 "a full-domain private computation and a separate publishing procedure "
+                                 "preserve entry copy-back, initialization and safety through every finite "
+                                 "execution prefix in both worker orders? How do the original units establish "
+                                 "complete automatic discharge for each protected action, function and worker?",
     "periodic-protected-worker": "How do one initial clock read, a positive constant millisecond period and "
                                  "guarded deadline advances preserve finite-prefix safety and establish the "
                                  "original-source obligations for each absolute wait and protected call, "

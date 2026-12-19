@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import unittest
 
-from tests import entry_fixtures, mailbox_fixtures, periodic_fixtures
+from tests import entry_fixtures, mailbox_fixtures, periodic_fixtures, scalar_worker_fixtures
 from scripts.platforms import alire_command, native_layout, tool_environment
 
 
@@ -145,6 +145,17 @@ end Probe;
                              capture_output=True, text=True, timeout=30)
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertEqual(run.stdout.strip(), str(accepted).upper(), run.stderr)
+
+    def test_scalar_worker_reports(self):
+        for case, record in scalar_worker_fixtures.RECORDS.items():
+            units = scalar_worker_fixtures.units(case)
+            for scope, name in (("package", "protected_example"), ("main", "main")):
+                raw = scalar_worker_fixtures.blob(record["reports"][name + "~1.spark"])
+                with self.subTest(case=case, scope=scope):
+                    self.audit(raw.decode("ascii"), True, scope=scope, units=units)
+            for label, data in scalar_worker_fixtures.invalid_reports(case, with_work_orders=False):
+                with self.subTest(case=case, label=label):
+                    self.audit(data, False, units=units)
 
     def test_periodic_mailbox_ownership(self):
         for order in mailbox_fixtures.ORDERS:

@@ -12,6 +12,7 @@ public import Silver.StaticTaskHistory
 public import Silver.StaticTaskInventory
 public import Silver.StaticTaskDelivery
 public import Silver.PeriodicDelivery
+public import Silver.ScalarWorkerSourceDelivery
 
 public import Silver.Source
 -- Retained conditional model lemmas; not the current scanner interpretation.

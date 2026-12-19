@@ -287,4 +287,159 @@ package body Silver_Static_Tasks with SPARK_Mode => On is
       Result.Count := Declared.Count;
       return Result;
    end Completions;
+
+   function Scalar_Declarations
+     (Text : String; Start : Literal_Position; Info : Packages.Metadata)
+      return Topology
+   is
+      Unit_Name : constant Span := (Info.Name_First, Info.Name_After);
+      First : constant Span := Identifier (Text, Word (Text, Start, "task"));
+      Second : constant Span := Identifier (Text, Word (Text, Mark (Text, First.After, ';'), "task"));
+      Result : Topology;
+   begin
+      if Info.Protected_Routine_Count /= 3 or else Info.Routine_Count /= 4
+        or else not Allowed (Text, First, Unit_Name, Info.Protected_Object)
+        or else not Allowed (Text, Second, Unit_Name, Info.Protected_Object)
+        or else Packages.Same_Name (Text, First, Second)
+        or else Packages.Same_Name (Text, First, Info.Routines (4).Spec_Name)
+        or else Packages.Same_Name (Text, Second, Info.Routines (4).Spec_Name)
+        or else not Footer (Text, Mark (Text, Second.After, ';'), Unit_Name)
+      then return Empty; end if;
+      Result.Count := 2;
+      Result.Items (1).Declaration := First;
+      Result.Items (2).Declaration := Second;
+      return Result;
+   end Scalar_Declarations;
+
+   --  The ordinary completion reader has already checked the whole function
+   --  including the return expression. Its scalar grammar has no strings or
+   --  character literals. Skip comments and whole identifiers so that only
+   --  a block body with no counted loop can supply the worker's computation.
+   function Loop_Free_Block (Text : String; Item : Packages.Routine) return Boolean
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length
+   is
+      P : Literal_Position := Item.Body_First;
+      Name : Span;
+      Block : Boolean := False;
+   begin
+      if P = 0 or else Item.Body_After > Text'Last + 1 then return False; end if;
+      while P < Item.Body_After loop
+         pragma Loop_Invariant (P > 0);
+         pragma Loop_Variant (Increases => P);
+         Skip_Trivia (Text, P);
+         exit when P >= Item.Body_After;
+         Name := Identifier (Text, P);
+         if Name.First /= 0 and then Name.After > P then
+            if Name_Is (Text, Name.First, Name.After, "loop") then return False; end if;
+            if Name_Is (Text, Name.First, Name.After, "begin") then Block := True; end if;
+            P := Name.After;
+         else
+            P := P + 1;
+         end if;
+      end loop;
+      return Block;
+   end Loop_Free_Block;
+
+   function Private_Name (Text : String; Name : Span; Info : Packages.Metadata;
+                          Declared : Topology) return Boolean is
+     (Allowed (Text, Name, (Info.Name_First, Info.Name_After), Info.Protected_Object)
+      and then not Packages.Same_Name (Text, Name, Info.Routines (4).Spec_Name)
+      and then not Packages.Same_Name (Text, Name, Declared.Items (1).Declaration)
+      and then not Packages.Same_Name (Text, Name, Declared.Items (2).Declaration))
+     with Global => null;
+
+   type Scalar_Body_Result is record
+      Item : Worker;
+      After : Literal_Position := 0;
+   end record;
+   Invalid_Scalar_Body : constant Scalar_Body_Result := (others => <>);
+
+   function Scalar_Body
+     (Text : String; Start : Literal_Position; Info : Packages.Metadata;
+      Declared : Topology; Index : Worker_Index) return Scalar_Body_Result
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length,
+       Post => Scalar_Body'Result.After = 0 or else Scalar_Body'Result.Item.Target in 1 .. 2
+   is
+      Item : Worker;
+      Sites : Scalar_Sites;
+      P : Literal_Position := Word (Text, Word (Text, Start, "task"), "body");
+   begin
+      Item.Declaration := Declared.Items (Index).Declaration;
+      Item.Completion := Identifier (Text, P);
+      if not Packages.Same_Name (Text, Item.Completion, Item.Declaration) then
+         return Invalid_Scalar_Body;
+      end if;
+      P := Word (Text, Item.Completion.After, "is");
+      if Word (Text, P, "begin") /= 0 then
+         Item.Target := 1;
+      else
+         Item.Target := 2;
+         Sites.Request := Identifier (Text, P);
+         P := Mark (Text, Word (Text, Mark (Text, Sites.Request.After, ':'), "integer"), ';');
+         Sites.Candidate := Identifier (Text, P);
+         P := Mark (Text, Word (Text, Mark (Text, Sites.Candidate.After, ':'), "integer"), ';');
+         if not Private_Name (Text, Sites.Request, Info, Declared)
+           or else not Private_Name (Text, Sites.Candidate, Info, Declared)
+           or else Packages.Same_Name (Text, Sites.Request, Sites.Candidate)
+         then return Invalid_Scalar_Body; end if;
+      end if;
+      P := Word (Text, Word (Text, P, "begin"), "loop");
+      Item.Object_Name := Identifier (Text, P);
+      Item.Operation_Name := Identifier (Text, Mark (Text, Item.Object_Name.After, '.'));
+      if not Packages.Same_Name (Text, Item.Object_Name, Info.Protected_Object)
+        or else not Packages.Same_Name (Text, Item.Operation_Name, Info.Routines (Item.Target).Spec_Name)
+      then return Invalid_Scalar_Body; end if;
+      P := Item.Operation_Name.After;
+      if Item.Target = 2 then
+         --  The entry's out assignment precedes the only read of Request.
+         --  The full Integer result is assigned before publication. No
+         --  operand can come from an earlier iteration or another object.
+         Sites.Take_Actual := Identifier (Text, Mark (Text, P, Character'Val (40)));
+         P := Mark (Text, Mark (Text, Sites.Take_Actual.After, ')'), ';');
+         Sites.Assignment_Target := Identifier (Text, P);
+         Sites.Function_Name := Identifier (Text, Pair (Text, Sites.Assignment_Target.After, ':'));
+         Sites.Function_Actual := Identifier (Text, Mark (Text, Sites.Function_Name.After, Character'Val (40)));
+         P := Mark (Text, Mark (Text, Sites.Function_Actual.After, ')'), ';');
+         Sites.Publish_Object := Identifier (Text, P);
+         Sites.Publish_Name := Identifier (Text, Mark (Text, Sites.Publish_Object.After, '.'));
+         Sites.Publish_Actual := Identifier (Text, Mark (Text, Sites.Publish_Name.After, Character'Val (40)));
+         P := Mark (Text, Sites.Publish_Actual.After, ')');
+         if not Packages.Same_Name (Text, Sites.Take_Actual, Sites.Request)
+           or else not Packages.Same_Name (Text, Sites.Assignment_Target, Sites.Candidate)
+           or else not Packages.Same_Name (Text, Sites.Function_Name, Info.Routines (4).Spec_Name)
+           or else not Packages.Same_Name (Text, Sites.Function_Actual, Sites.Request)
+           or else not Packages.Same_Name (Text, Sites.Publish_Object, Info.Protected_Object)
+           or else not Packages.Same_Name (Text, Sites.Publish_Name, Info.Routines (3).Spec_Name)
+           or else not Packages.Same_Name (Text, Sites.Publish_Actual, Sites.Candidate)
+         then return Invalid_Scalar_Body; end if;
+         Item.Scalar := Sites;
+      end if;
+      P := Mark (Text, Word (Text, Word (Text, Mark (Text, P, ';'), "end"), "loop"), ';');
+      Item.Closing := Identifier (Text, Word (Text, P, "end"));
+      if not Packages.Same_Name (Text, Item.Closing, Item.Declaration) then
+         return Invalid_Scalar_Body;
+      end if;
+      return (Item, Mark (Text, Item.Closing.After, ';'));
+   end Scalar_Body;
+
+   function Scalar_Completions
+     (Text : String; Start : Literal_Position; Info : Packages.Metadata;
+      Declared : Topology) return Topology
+   is
+      First, Second : Scalar_Body_Result;
+   begin
+      if Declared.Count /= 2 or else Info.Protected_Routine_Count /= 3
+        or else Info.Routine_Count /= 4 or else Info.Completed /= 4
+        or else not Loop_Free_Block (Text, Info.Routines (4))
+      then return Empty; end if;
+      First := Scalar_Body (Text, Start, Info, Declared, 1);
+      if First.After = 0 then return Empty; end if;
+      Second := Scalar_Body (Text, First.After, Info, Declared, 2);
+      if Second.After = 0 or else First.Item.Target = Second.Item.Target
+        or else not Footer (Text, Second.After, (Info.Name_First, Info.Name_After))
+      then return Empty; end if;
+      return (2, (First.Item, Second.Item));
+   end Scalar_Completions;
 end Silver_Static_Tasks;

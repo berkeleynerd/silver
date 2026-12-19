@@ -46,10 +46,10 @@ def resetSource : Bytes :=
 def fields (s : Stream α) : Line :=
   if s.item = [] then s.done else s.done ++ [s.item]
 
-def count (row : Line) := min row.length 40
+def count (row : Line) := min row.length 57
 
 theorem count_enter (row : Line) (w : Bytes) :
-    count (row ++ [w]) = if count row < 40 then count row + 1 else count row := by
+    count (row ++ [w]) = if count row < 57 then count row + 1 else count row := by
   split <;> simp only [count, List.length_append, List.length_singleton] at * <;> omega
 
 def latch : Fragment (Stream α → Char → Bool) :=

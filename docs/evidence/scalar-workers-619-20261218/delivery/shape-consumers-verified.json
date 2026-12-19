@@ -1,0 +1,66 @@
+{
+  "run": "20261219T043533-1939470ed184",
+  "scope": "focused",
+  "targets": [
+    "Silver.ComposeSourceCandidate",
+    "Silver.FunctionSourceCandidate",
+    "Silver.PredicateFlowSourceCandidate",
+    "Silver.PredicateNativeHelpersCandidate",
+    "Silver.PredicateScalarBodyCandidate",
+    "Silver.ProcedureDeclarationHelperWholeSourceCandidate",
+    "Silver.ProcedureDeclarationHighSourceCandidate",
+    "Silver.ComposeArrayTypeSourceCandidate",
+    "Silver.ProcedureMetadataSourceCandidate",
+    "Silver.PredicateContextSourcePart",
+    "Silver.PredicateValidFlowSource"
+  ],
+  "changed_modules": [
+    "Silver.ReviewedOutputShape"
+  ],
+  "revision": "225b10334be832597c8603ca6a8d547a2bd0c88c",
+  "host": "linux-x86_64",
+  "toolchain": "4.34.1",
+  "phases": [
+    [
+      "build",
+      0
+    ],
+    [
+      "audit",
+      0
+    ]
+  ],
+  "workers": 2,
+  "threads": 2,
+  "affinity": [
+    3,
+    7
+  ],
+  "memory_mib": 24576,
+  "clean": false,
+  "kernel_recheck": null,
+  "seconds": 6636.419,
+  "started": "2026-12-19T04:35:44.737345+00:00",
+  "finished": "2026-12-19T06:26:09.642076+00:00",
+  "modules": 1133,
+  "task_modules": [],
+  "declarations": 96999,
+  "foundations": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "inputs": 3242,
+  "workspace_inputs": 3128,
+  "artifacts": 18286,
+  "inputs_digest": "aefaf1ee63a5ec9737834160e2ef882f1b526eafa5d5aa8ddea876c769a1aaca",
+  "tools": {
+    ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d"
+  },
+  "receipts": {
+    "events.jsonl": "c456da9a1f02de6e42624fc1f304dd9cbe39f8d371bd1f5d0d20a07145441301",
+    "lean-focused.log": "9a01045d6a75fdbfb359d4b73af5fd6f5539515606e01fa68c04a990e2deb7f3",
+    "lean-focused-evidence.json": "5ee96c1dccbf333067234bcad368ae89011375c812b9975e0f88b63a8479a9a7"
+  }
+}

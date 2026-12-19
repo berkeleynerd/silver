@@ -5,6 +5,10 @@
 [Linux runtime qualification](evidence/protected-entries-570-20261216/repair584/README.md) ·
 [Delivery plan](ravenscar-tasking-plan.md#protected-entry-delivery)
 
+The parameterless entry has no data argument. The [scalar worker](scalar-workers.md)
+uses the same single-caller service rules with an additional caller-owned
+Integer result and a separate protected publication.
+
 ## A one-place mailbox
 
 The [periodic mailbox](periodic-workers.md#waiting-consumer) uses the

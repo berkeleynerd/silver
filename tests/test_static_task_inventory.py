@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import unittest
 
-from tests import mailbox_fixtures, periodic_fixtures
+from tests import mailbox_fixtures, periodic_fixtures, scalar_worker_fixtures
 from scripts.platforms import alire_command, native_layout, tool_environment
 
 
@@ -207,6 +207,67 @@ end Probe;
 
     def assert_rejected(self, sources):
         self.assertEqual(self.observe(sources), ["TASKS 0"])
+
+    def test_scalar_worker_sites(self):
+        for case in scalar_worker_fixtures.RECORDS:
+            spec, body, main = scalar_worker_fixtures.units(case)
+            with self.subTest(case=case):
+                source = Sources(spec, body, main)
+                observed = self.observe(source)
+                self.assertEqual(observed[0], "TASKS 2")
+                self.assertEqual([r.split()[-1] for r in observed if r.startswith("WORKER")],
+                                 ["1", "2"] if case == "feeder" else ["2", "1"])
+                start = body.index("task body Worker")
+                offsets = []
+                for token in ("Request", "Candidate", "Request", "Candidate", "Decode",
+                              "Request", "Gate", "Claim", "Candidate"):
+                    pos = body.index(token, start)
+                    start = pos + len(token)
+                    offsets.extend((len(spec) + pos + 1, len(spec) + start + 1))
+                self.assertIn(row("SCALAR", *offsets), observed)
+                renamed = [unit.replace("Worker", "Processor").replace("Gate", "Mailbox")
+                           .replace("Decode", "Translate").replace("Request", "Input_Code")
+                           .replace("Candidate", "Player_Id").replace("Claim", "Publish")
+                           .replace("Take", "Receive").replace("Feeder", "Source_Task")
+                           for unit in (spec, body, main)]
+                renamed[1] = renamed[1].replace("Translate (Input_Code);", "tRaNsLaTe (input_CODE);")
+                self.assertEqual(self.observe(Sources(*renamed))[0], "TASKS 2")
+
+    def test_scalar_worker_rejections(self):
+        source = Sources(*scalar_worker_fixtures.units("feeder"))
+        for old, new in (
+            ("Request : Integer;", "Request : Integer range 0 .. 10;"),
+            ("Candidate : Integer;", "Candidate : Integer := 0;"),
+            ("Request : Integer;", "Candidate : Integer;"),
+            ("Command := Code;", "null;"),
+            ("Command := Code;", "if Pending then Command := Code; end if;"),
+            ("Gate.Take (Request);", "Gate.Take (Candidate);"),
+            ("Candidate := Decode (Request);", "Candidate := Decode (Candidate);"),
+            ("Candidate := Decode (Request);", "Request := Decode (Request);"),
+            ("Candidate := Decode (Request);", "Candidate := Request;"),
+            ("Gate.Claim (Candidate);", "Gate.Claim (Request);"),
+            ("Gate.Claim (Candidate);", "Gate.Offer;"),
+            ("Gate.Offer;", "Gate.Take (Request);"),
+            ("Gate.Offer;", "delay 0.1; Gate.Offer;"),
+            ("return Result;", "return Command + 1;"),
+            ("return Result;", "return Code;"),
+            ("return Result;", "Gate.Offer; return Result;"),
+            ("return Result;", "return Decode (Command);"),
+            ("return Result;", "for I in 1 .. 2 loop Result := I; end loop; return Result;"),
+            ("when Pending is", "when Command is"),
+            ("end Worker;", "end Feeder;"),
+        ):
+            with self.subTest(change=new):
+                self.assert_rejected(source.change("body", old, new))
+        for name in ("Decode", "Gate", "Worker", "Feeder", "Protected_Example", "Candidate"):
+            with self.subTest(local=name):
+                self.assert_rejected(replace(source, body=source.body.replace("Request", name)))
+        for name in ("Pending", "pending"):
+            spec, body, main = scalar_worker_fixtures.units("feeder")
+            self.assert_rejected(Sources(spec.replace("Command : out", name + " : out"),
+                                         body.replace("Command : out", name + " : out")
+                                         .replace("Command := Code", name + " := Code"), main))
+        self.assert_rejected(source.change("main", "null;", "Protected_Example.Gate.Offer;"))
 
     def test_periodic_offsets_and_period_bounds(self):
         for case in periodic_fixtures.ACCEPTED:

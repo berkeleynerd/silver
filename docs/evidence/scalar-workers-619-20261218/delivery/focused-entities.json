@@ -1,0 +1,6761 @@
+{
+  "reader-unit": {
+    "Silver_Static_Tasks.Next": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.adb",
+          "line": 10
+        }
+      ],
+      "flow": 3,
+      "proof": 5,
+      "proof_rules": {
+        "VC_OVERFLOW_CHECK": 2,
+        "VC_RANGE_CHECK": 1,
+        "VC_PRECONDITION": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Static_Tasks.Real_Time": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.adb",
+          "line": 128
+        }
+      ],
+      "flow": 2,
+      "proof": 3,
+      "proof_rules": {
+        "VC_PRECONDITION": 3
+      }
+    },
+    "Silver_Static_Tasks.Resolve": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.adb",
+          "line": 112
+        }
+      ],
+      "flow": 2,
+      "proof": 1,
+      "proof_rules": {
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Static_Tasks.Scalar_Body": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.adb",
+          "line": 358
+        }
+      ],
+      "flow": 4,
+      "proof": 44,
+      "proof_rules": {
+        "VC_PRECONDITION": 42,
+        "VC_INDEX_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Static_Tasks.Completions": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.ads",
+          "line": 63
+        }
+      ],
+      "flow": 6,
+      "proof": 28,
+      "proof_rules": {
+        "VC_PRECONDITION": 22,
+        "VC_INDEX_CHECK": 3,
+        "VC_LOOP_INVARIANT_INIT": 1,
+        "VC_LOOP_INVARIANT_PRESERV": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Static_Tasks.Word": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.adb",
+          "line": 40
+        }
+      ],
+      "flow": 2,
+      "proof": 4,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_RANGE_CHECK": 2
+      }
+    },
+    "Silver_Static_Tasks.Private_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.adb",
+          "line": 344
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Tasks.Unhidden": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.adb",
+          "line": 155
+        }
+      ],
+      "flow": 2,
+      "proof": 9,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 6,
+        "VC_PRECONDITION": 3
+      }
+    },
+    "Silver_Static_Tasks.Decimal": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.adb",
+          "line": 164
+        }
+      ],
+      "flow": 3,
+      "proof": 5,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_INDEX_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Static_Tasks.Loop_Free_Block": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.adb",
+          "line": 318
+        }
+      ],
+      "flow": 3,
+      "proof": 15,
+      "proof_rules": {
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_RANGE_CHECK": 7,
+        "VC_PRECONDITION": 4,
+        "VC_LOOP_INVARIANT_INIT": 1,
+        "VC_LOOP_INVARIANT_PRESERV": 1,
+        "VC_LOOP_VARIANT": 1
+      }
+    },
+    "Silver_Static_Tasks.Allowed": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.adb",
+          "line": 73
+        }
+      ],
+      "flow": 2,
+      "proof": 15,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 10,
+        "VC_PRECONDITION": 5
+      }
+    },
+    "Silver_Static_Tasks.Task_Context": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.ads",
+          "line": 46
+        }
+      ],
+      "flow": 2,
+      "proof": 8,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_RANGE_CHECK": 1,
+        "VC_OVERFLOW_CHECK": 3,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Static_Tasks.Scalar_Completions": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.ads",
+          "line": 86
+        }
+      ],
+      "flow": 4,
+      "proof": 5,
+      "proof_rules": {
+        "VC_PRECONDITION": 4,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Static_Tasks": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 9,
+          "file": "silver_static_tasks.ads",
+          "line": 8
+        }
+      ],
+      "flow": 0,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Tasks.Declarations": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.ads",
+          "line": 54
+        }
+      ],
+      "flow": 4,
+      "proof": 6,
+      "proof_rules": {
+        "VC_PRECONDITION": 4,
+        "VC_INDEX_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Static_Tasks.Mark": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.adb",
+          "line": 52
+        }
+      ],
+      "flow": 2,
+      "proof": 3,
+      "proof_rules": {
+        "VC_PRECONDITION": 1,
+        "VC_RANGE_CHECK": 1,
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Static_Tasks.Pair": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.adb",
+          "line": 144
+        }
+      ],
+      "flow": 2,
+      "proof": 5,
+      "proof_rules": {
+        "VC_PRECONDITION": 1,
+        "VC_RANGE_CHECK": 1,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_INDEX_CHECK": 2
+      }
+    },
+    "Silver_Static_Tasks.Footer": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.adb",
+          "line": 62
+        }
+      ],
+      "flow": 2,
+      "proof": 5,
+      "proof_rules": {
+        "VC_PRECONDITION": 4,
+        "VC_OVERFLOW_CHECK": 1
+      }
+    },
+    "Silver_Static_Tasks.Scalar_Declarations": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.ads",
+          "line": 76
+        }
+      ],
+      "flow": 3,
+      "proof": 8,
+      "proof_rules": {
+        "VC_PRECONDITION": 7,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Static_Tasks.Identifier": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.adb",
+          "line": 23
+        }
+      ],
+      "flow": 4,
+      "proof": 5,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_RANGE_CHECK": 1,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Static_Tasks.Read_Prefix": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_tasks.adb",
+          "line": 191
+        }
+      ],
+      "flow": 4,
+      "proof": 67,
+      "proof_rules": {
+        "VC_PRECONDITION": 66,
+        "VC_RANGE_CHECK": 1
+      }
+    }
+  },
+  "static_task_reports": {
+    "Silver_Static_Task_Reports.Fresh": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_reports.ads",
+          "line": 39
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Reports.Add": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_reports.ads",
+          "line": 44
+        }
+      ],
+      "flow": 2,
+      "proof": 1,
+      "proof_rules": {
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Static_Task_Reports.Worker_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_reports.ads",
+          "line": 19
+        }
+      ],
+      "flow": 2,
+      "proof": 4,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 4
+      }
+    },
+    "Silver_Static_Task_Reports.Valid_Worker": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_reports.adb",
+          "line": 18
+        }
+      ],
+      "flow": 2,
+      "proof": 1,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Static_Task_Reports": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 9,
+          "file": "silver_static_task_reports.ads",
+          "line": 7
+        }
+      ],
+      "flow": 0,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Reports.Valid_Scalar_Views": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_reports.adb",
+          "line": 68
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Reports.Scalar": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_reports.ads",
+          "line": 25
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Reports.Valid": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_reports.ads",
+          "line": 14
+        }
+      ],
+      "flow": 2,
+      "proof": 13,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 13
+      }
+    },
+    "Silver_Static_Task_Reports.Valid_Sites": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_reports.adb",
+          "line": 36
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Reports.Direct_Target": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_reports.ads",
+          "line": 86
+        }
+      ],
+      "flow": 2,
+      "proof": 1,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Static_Task_Reports.Complete": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_reports.ads",
+          "line": 61
+        }
+      ],
+      "flow": 2,
+      "proof": 9,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 9
+      }
+    },
+    "Silver_Static_Task_Reports.Computing": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_reports.ads",
+          "line": 28
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Reports.Valid_Scalar": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_reports.adb",
+          "line": 108
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    }
+  },
+  "inspect-11809": {
+    "Silver_Output_Profile.Scalar_Signatures": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_output_profile.adb",
+          "line": 11809
+        }
+      ],
+      "flow": 2,
+      "proof": 1,
+      "proof_rules": {
+        "VC_PRECONDITION": 1
+      }
+    }
+  },
+  "header-action": {
+    "Silver_Output_Profile.Scalar_Actions": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_output_profile.adb",
+          "line": 11830
+        }
+      ],
+      "flow": 4,
+      "proof": 7,
+      "proof_rules": {
+        "VC_PRECONDITION": 6,
+        "VC_INDEX_CHECK": 1
+      }
+    }
+  },
+  "header-inspect": {
+    "Silver_Output_Profile.Inspect_Scalar_Tasks": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_output_profile.adb",
+          "line": 11866
+        }
+      ],
+      "flow": 5,
+      "proof": 27,
+      "proof_rules": {
+        "VC_PRECONDITION": 21,
+        "VC_RANGE_CHECK": 4,
+        "VC_INDEX_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    }
+  },
+  "header-main": {
+    "Silver_Output_Profile.Inspect_Tasks": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_output_profile.ads",
+          "line": 168
+        }
+      ],
+      "flow": 6,
+      "proof": 35,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 5,
+        "VC_PRECONDITION": 27,
+        "VC_INDEX_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    }
+  },
+  "offset-evidence": {
+    "Silver_Static_Task_Evidence.Triple": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 609
+        }
+      ],
+      "flow": 2,
+      "proof": 3,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 3
+      }
+    },
+    "Silver_Static_Task_Evidence.Tail_Word": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_static_task_evidence.adb",
+          "line": 132
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Evidence.Graph_Row": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_static_task_evidence.adb",
+          "line": 804
+        }
+      ],
+      "flow": 2,
+      "proof": 11,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 9,
+        "VC_PRECONDITION": 2
+      }
+    },
+    "Silver_Static_Task_Evidence.Timing_Match": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 353
+        }
+      ],
+      "flow": 2,
+      "proof": 22,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 22
+      }
+    },
+    "Silver_Static_Task_Evidence.Entry_Match": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 281
+        }
+      ],
+      "flow": 2,
+      "proof": 9,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 9
+      }
+    },
+    "Silver_Static_Task_Evidence.Uses_Entry": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 81
+        }
+      ],
+      "flow": 5,
+      "proof": 5,
+      "proof_rules": {
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_RANGE_CHECK": 1,
+        "VC_PRECONDITION": 3
+      }
+    },
+    "Silver_Static_Task_Evidence.Aligned": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 335
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Evidence.Producer": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 327
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Evidence.Spelling": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 58
+        }
+      ],
+      "flow": 2,
+      "proof": 6,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 4,
+        "VC_LENGTH_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Static_Task_Evidence.In_Order": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 556
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Evidence.Periodic": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 322
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Evidence.Required": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 274
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Evidence.Covered": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 910
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Evidence.Supported": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 192
+        }
+      ],
+      "flow": 2,
+      "proof": 2,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1,
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Static_Task_Evidence.Read_Unit": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_static_task_evidence.adb",
+          "line": 925
+        }
+      ],
+      "flow": 11,
+      "proof": 9,
+      "proof_rules": {
+        "VC_PRECONDITION": 7,
+        "VC_RANGE_CHECK": 1,
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Static_Task_Evidence.Check_Timing": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_static_task_evidence.adb",
+          "line": 569
+        }
+      ],
+      "flow": 1,
+      "proof": 7,
+      "proof_rules": {
+        "VC_PRECONDITION": 1,
+        "VC_RANGE_CHECK": 6
+      }
+    },
+    "Silver_Static_Task_Evidence.Timing_Required": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 343
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Evidence.Check_Scalar": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_static_task_evidence.adb",
+          "line": 692
+        }
+      ],
+      "flow": 2,
+      "proof": 19,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 18,
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Static_Task_Evidence.Assess": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_static_task_evidence.ads",
+          "line": 9
+        }
+      ],
+      "flow": 7,
+      "proof": 18,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_RANGE_CHECK": 14,
+        "VC_LENGTH_CHECK": 2
+      }
+    },
+    "Silver_Static_Task_Evidence.Bound_Inventory": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 35
+        }
+      ],
+      "flow": 2,
+      "proof": 4,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 4
+      }
+    },
+    "Silver_Static_Task_Evidence.Bound_Worker": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 21
+        }
+      ],
+      "flow": 2,
+      "proof": 1,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Static_Task_Evidence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 9,
+          "file": "silver_static_task_evidence.ads",
+          "line": 5
+        }
+      ],
+      "flow": 0,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Evidence.Bounded": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 75
+        }
+      ],
+      "flow": 2,
+      "proof": 1,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Static_Task_Evidence.Header_Row": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_static_task_evidence.adb",
+          "line": 235
+        }
+      ],
+      "flow": 1,
+      "proof": 7,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 7
+      }
+    },
+    "Silver_Static_Task_Evidence.Consumer": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 331
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Evidence.Append": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_static_task_evidence.adb",
+          "line": 160
+        }
+      ],
+      "flow": 1,
+      "proof": 13,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 3,
+        "VC_INDEX_CHECK": 10
+      }
+    },
+    "Silver_Static_Task_Evidence.Scalar_Covered": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 795
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Static_Task_Evidence.Scalar_Globals": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 619
+        }
+      ],
+      "flow": 2,
+      "proof": 2,
+      "proof_rules": {
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Static_Task_Evidence.Matches": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_static_task_evidence.adb",
+          "line": 110
+        }
+      ],
+      "flow": 2,
+      "proof": 1,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1
+      }
+    }
+  },
+  "sample-catalogue": {
+    "Silver_Catalogue.Export_Tokens": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_catalogue.adb",
+          "line": 2193
+        }
+      ],
+      "flow": 1,
+      "proof": 9,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 6,
+        "VC_INDEX_CHECK": 1,
+        "VC_PRECONDITION": 2
+      }
+    },
+    "Silver_Catalogue.Export_Constructs": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_catalogue.adb",
+          "line": 38
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Catalogue.Form_Tokens": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_catalogue.adb",
+          "line": 2164
+        }
+      ],
+      "flow": 1,
+      "proof": 6,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 4,
+        "VC_INDEX_CHECK": 2
+      }
+    },
+    "Silver_Catalogue.Bytes": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_catalogue.adb",
+          "line": 13
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 2
+      }
+    },
+    "Silver_Catalogue.Export_Rules": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_catalogue.adb",
+          "line": 2108
+        }
+      ],
+      "flow": 1,
+      "proof": 10,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 6,
+        "VC_PRECONDITION": 4
+      }
+    },
+    "Silver_Catalogue.Export_Compositions": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_catalogue.adb",
+          "line": 1952
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Catalogue": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 9,
+          "file": "silver_catalogue.ads",
+          "line": 1
+        }
+      ],
+      "flow": 0,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Catalogue.Export": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_catalogue.ads",
+          "line": 2
+        }
+      ],
+      "flow": 0,
+      "proof": 0,
+      "proof_rules": {}
+    }
+  },
+  "library-repair": {
+    "Silver_Library_Reports.Mixed_To_Content": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5158
+        }
+      ],
+      "flow": 1,
+      "proof": 3,
+      "proof_rules": {
+        "VC_PRECONDITION": 1,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Referenced_Entity": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5353
+        }
+      ],
+      "flow": 1,
+      "proof": 12,
+      "proof_rules": {
+        "VC_PRECONDITION": 7,
+        "VC_RANGE_CHECK": 3,
+        "VC_INDEX_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Location_OK": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1374
+        }
+      ],
+      "flow": 4,
+      "proof": 21,
+      "proof_rules": {
+        "VC_PRECONDITION": 15,
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 3,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Source_Assumption": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1152
+        }
+      ],
+      "flow": 1,
+      "proof": 3,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 3
+      }
+    },
+    "Silver_Library_Reports.Raw_Field_Key": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3701
+        }
+      ],
+      "flow": 1,
+      "proof": 6,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 3,
+        "VC_PRECONDITION": 3
+      }
+    },
+    "Silver_Library_Reports.Protected_Assumptions": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2873
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Content_Window": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5026
+        }
+      ],
+      "flow": 1,
+      "proof": 23,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 19,
+        "VC_PRECONDITION": 2,
+        "VC_ASSERT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Merge_Agreement": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 4837
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Reference_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3959
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Ghost_Joined_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 5502
+        }
+      ],
+      "flow": 2,
+      "proof": 8,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 6,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Padded_Field_From": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5318
+        }
+      ],
+      "flow": 1,
+      "proof": 19,
+      "proof_rules": {
+        "VC_PRECONDITION": 6,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 9,
+        "VC_RANGE_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Initialization_Index": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2004
+        }
+      ],
+      "flow": 1,
+      "proof": 14,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2,
+        "VC_PRECONDITION": 4,
+        "VC_RANGE_CHECK": 2,
+        "VC_LOOP_INVARIANT_INIT": 2,
+        "VC_LOOP_INVARIANT_PRESERV": 2,
+        "VC_LOOP_VARIANT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.List_From": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2988
+        }
+      ],
+      "flow": 2,
+      "proof": 10,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_RANGE_CHECK": 3,
+        "VC_OVERFLOW_CHECK": 3
+      }
+    },
+    "Silver_Library_Reports.Imported_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1466
+        }
+      ],
+      "flow": 1,
+      "proof": 13,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 3,
+        "VC_PRECONDITION": 4,
+        "VC_LOOP_INVARIANT_INIT": 2,
+        "VC_LOOP_INVARIANT_PRESERV": 2,
+        "VC_LOOP_VARIANT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Report_Rebase_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 7306
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_LENGTH_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Object_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3519
+        }
+      ],
+      "flow": 2,
+      "proof": 54,
+      "proof_rules": {
+        "VC_PRECONDITION": 46,
+        "VC_OVERFLOW_CHECK": 3,
+        "VC_RANGE_CHECK": 5
+      }
+    },
+    "Silver_Library_Reports.Field": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 962
+        }
+      ],
+      "flow": 3,
+      "proof": 19,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 3,
+        "VC_PRECONDITION": 5,
+        "VC_LOOP_INVARIANT_INIT": 3,
+        "VC_LOOP_INVARIANT_PRESERV": 3,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_LOOP_VARIANT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Function_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1520
+        }
+      ],
+      "flow": 1,
+      "proof": 13,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 1,
+        "VC_PRECONDITION": 4,
+        "VC_RANGE_CHECK": 2,
+        "VC_LOOP_INVARIANT_INIT": 2,
+        "VC_LOOP_INVARIANT_PRESERV": 2,
+        "VC_LOOP_VARIANT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Procedure_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5602
+        }
+      ],
+      "flow": 1,
+      "proof": 20,
+      "proof_rules": {
+        "VC_PRECONDITION": 6,
+        "VC_INDEX_CHECK": 6,
+        "VC_RANGE_CHECK": 5,
+        "VC_ASSERT": 1,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Formal_Advisory_Text": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2065
+        }
+      ],
+      "flow": 1,
+      "proof": 6,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 6
+      }
+    },
+    "Silver_Library_Reports.Mixed_Dependencies_From": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6672
+        }
+      ],
+      "flow": 1,
+      "proof": 45,
+      "proof_rules": {
+        "VC_PRECONDITION": 29,
+        "VC_PREDICATE_CHECK": 11,
+        "VC_ASSERT": 1,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_RANGE_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Pushed": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 200
+        }
+      ],
+      "flow": 2,
+      "proof": 3,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1,
+        "VC_INDEX_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Task_Owner": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1097
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Raw_Content_String_Congruence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 4925
+        }
+      ],
+      "flow": 1,
+      "proof": 20,
+      "proof_rules": {
+        "VC_PRECONDITION": 6,
+        "VC_ASSERT": 3,
+        "VC_PREDICATE_CHECK": 7,
+        "VC_OVERFLOW_CHECK": 2,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.May_Call_Package_Procedure": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1866
+        }
+      ],
+      "flow": 1,
+      "proof": 3,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Time_Slot": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2121
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Raw_Owner_Spelling": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3783
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Assumption_Sets_OK": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2942
+        }
+      ],
+      "flow": 2,
+      "proof": 20,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 5,
+        "VC_PRECONDITION": 8,
+        "VC_LOOP_INVARIANT_INIT": 2,
+        "VC_LOOP_INVARIANT_PRESERV": 2,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_LOOP_VARIANT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Advance_Map": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 3383
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Observe_Preserved_List": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6524
+        }
+      ],
+      "flow": 1,
+      "proof": 10,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 3,
+        "VC_RANGE_CHECK": 2,
+        "VC_PRECONDITION": 4,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Literal_At": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3922
+        }
+      ],
+      "flow": 1,
+      "proof": 10,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 6,
+        "VC_RANGE_CHECK": 1,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_PRECONDITION": 1,
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Output_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 4709
+        }
+      ],
+      "flow": 1,
+      "proof": 11,
+      "proof_rules": {
+        "VC_PRECONDITION": 7,
+        "VC_LOOP_INVARIANT_INIT": 1,
+        "VC_LOOP_INVARIANT_PRESERV": 1,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Procedure_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1574
+        }
+      ],
+      "flow": 1,
+      "proof": 13,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 1,
+        "VC_PRECONDITION": 4,
+        "VC_RANGE_CHECK": 2,
+        "VC_LOOP_INVARIANT_INIT": 2,
+        "VC_LOOP_INVARIANT_PRESERV": 2,
+        "VC_LOOP_VARIANT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Map_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4450
+        }
+      ],
+      "flow": 2,
+      "proof": 15,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 15
+      }
+    },
+    "Silver_Library_Reports.Space_End": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 184
+        }
+      ],
+      "flow": 2,
+      "proof": 14,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 6,
+        "VC_PRECONDITION": 1,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_INDEX_CHECK": 1,
+        "VC_OVERFLOW_CHECK": 4,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Key_Equal": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3664
+        }
+      ],
+      "flow": 1,
+      "proof": 19,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 14,
+        "VC_PRECONDITION": 5
+      }
+    },
+    "Silver_Library_Reports.Equal_Content": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 812
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 2
+      }
+    },
+    "Silver_Library_Reports.Mixed_Preserved_Field": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5184
+        }
+      ],
+      "flow": 1,
+      "proof": 19,
+      "proof_rules": {
+        "VC_PRECONDITION": 9,
+        "VC_PREDICATE_CHECK": 8,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Required_Effects": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3109
+        }
+      ],
+      "flow": 2,
+      "proof": 6,
+      "proof_rules": {
+        "VC_PRECONDITION": 4,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Value_Spec": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 254
+        }
+      ],
+      "flow": 2,
+      "proof": 9,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 4,
+        "VC_INDEX_CHECK": 2,
+        "VC_PRECONDITION": 1,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Space_Before": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5373
+        }
+      ],
+      "flow": 1,
+      "proof": 21,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 14,
+        "VC_PRECONDITION": 4,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Record_OK": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2680
+        }
+      ],
+      "flow": 2,
+      "proof": 215,
+      "proof_rules": {
+        "VC_PRECONDITION": 211,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_RANGE_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Empty_Array": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1029
+        }
+      ],
+      "flow": 2,
+      "proof": 7,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 2,
+        "VC_PRECONDITION": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Output_Formal": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1957
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2
+      }
+    },
+    "Silver_Library_Reports.Complete_Runtime_Proof": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.ads",
+          "line": 83
+        }
+      ],
+      "flow": 2,
+      "proof": 2,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Coordinate_Value": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1314
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_PRECONDITION": 1,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Audit_Of@silver_library_reports.adb:30:13": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 30
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Member_Observation": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 584
+        }
+      ],
+      "flow": 6,
+      "proof": 55,
+      "proof_rules": {
+        "VC_PRECONDITION": 21,
+        "VC_PREDICATE_CHECK": 3,
+        "VC_INDEX_CHECK": 6,
+        "VC_ASSERT": 13,
+        "VC_RANGE_CHECK": 10,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Image_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3612
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Mixed_Empty_Object": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5856
+        }
+      ],
+      "flow": 1,
+      "proof": 16,
+      "proof_rules": {
+        "VC_PRECONDITION": 7,
+        "VC_PREDICATE_CHECK": 6,
+        "VC_RANGE_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Assumption_Sets": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6272
+        }
+      ],
+      "flow": 1,
+      "proof": 27,
+      "proof_rules": {
+        "VC_PRECONDITION": 12,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 9,
+        "VC_RANGE_CHECK": 3,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Has_Runtime_Postcondition": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1224
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Declaration_Site": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1332
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Formal_Advisory_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2071
+        }
+      ],
+      "flow": 2,
+      "proof": 13,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 3,
+        "VC_INDEX_CHECK": 8,
+        "VC_PRECONDITION": 2
+      }
+    },
+    "Silver_Library_Reports.Raw_Check_Rule": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4144
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Token_Kind": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2886
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Raw_Object_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4513
+        }
+      ],
+      "flow": 2,
+      "proof": 7,
+      "proof_rules": {
+        "VC_OVERFLOW_CHECK": 3,
+        "VC_RANGE_CHECK": 4
+      }
+    },
+    "Silver_Library_Reports.Raw_Name_Unique": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 4942
+        }
+      ],
+      "flow": 1,
+      "proof": 19,
+      "proof_rules": {
+        "VC_ASSERT": 3,
+        "VC_OVERFLOW_CHECK": 4,
+        "VC_INDEX_CHECK": 4,
+        "VC_PREDICATE_CHECK": 2,
+        "VC_PRECONDITION": 2,
+        "VC_LOOP_INVARIANT_INIT": 1,
+        "VC_LOOP_INVARIANT_PRESERV": 1,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Dependencies_Spec": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3165
+        }
+      ],
+      "flow": 2,
+      "proof": 5,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 2,
+        "VC_PRECONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Ghost_Routine_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 5509
+        }
+      ],
+      "flow": 2,
+      "proof": 8,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 5,
+        "VC_PRECONDITION": 1,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Observe_Preserved_Items": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6490
+        }
+      ],
+      "flow": 1,
+      "proof": 26,
+      "proof_rules": {
+        "VC_PRECONDITION": 13,
+        "VC_PREDICATE_CHECK": 9,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_RANGE_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Permitted_Reference": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1227
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_PRECONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Root_Field_Queries": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 4985
+        }
+      ],
+      "flow": 1,
+      "proof": 28,
+      "proof_rules": {
+        "VC_PRECONDITION": 10,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 15,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Observe_Check_List": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6566
+        }
+      ],
+      "flow": 1,
+      "proof": 10,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 3,
+        "VC_RANGE_CHECK": 2,
+        "VC_PRECONDITION": 4,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Value_From": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 209
+        }
+      ],
+      "flow": 2,
+      "proof": 54,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 18,
+        "VC_PRECONDITION": 9,
+        "VC_SUBPROGRAM_VARIANT": 8,
+        "VC_INDEX_CHECK": 14,
+        "VC_OVERFLOW_CHECK": 4,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Projection_Field_Names": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6865
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Report_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4571
+        }
+      ],
+      "flow": 1,
+      "proof": 12,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 9,
+        "VC_PRECONDITION": 3
+      }
+    },
+    "Silver_Library_Reports.Local_Slot": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2167
+        }
+      ],
+      "flow": 2,
+      "proof": 4,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1,
+        "VC_INDEX_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Imported_Spelling": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3792
+        }
+      ],
+      "flow": 1,
+      "proof": 3,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 3
+      }
+    },
+    "Silver_Library_Reports.Termination_OK": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2241
+        }
+      ],
+      "flow": 1,
+      "proof": 30,
+      "proof_rules": {
+        "VC_PRECONDITION": 28,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Complete_Application_Proof": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.ads",
+          "line": 124
+        }
+      ],
+      "flow": 2,
+      "proof": 1,
+      "proof_rules": {
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Audit_Normalized_Report": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 7214
+        }
+      ],
+      "flow": 7,
+      "proof": 64,
+      "proof_rules": {
+        "VC_PRECONDITION": 52,
+        "VC_RANGE_CHECK": 6,
+        "VC_OVERFLOW_CHECK": 4,
+        "VC_ASSERT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Empty_Object": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3710
+        }
+      ],
+      "flow": 1,
+      "proof": 8,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_PREDICATE_CHECK": 5
+      }
+    },
+    "Silver_Library_Reports.Raw_List_Spec": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4371
+        }
+      ],
+      "flow": 2,
+      "proof": 14,
+      "proof_rules": {
+        "VC_PRECONDITION": 5,
+        "VC_PREDICATE_CHECK": 9
+      }
+    },
+    "Silver_Library_Reports.Referenced_Entity_Spec": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1721
+        }
+      ],
+      "flow": 2,
+      "proof": 6,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_RANGE_CHECK": 2,
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Function_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5562
+        }
+      ],
+      "flow": 1,
+      "proof": 35,
+      "proof_rules": {
+        "VC_PRECONDITION": 10,
+        "VC_INDEX_CHECK": 12,
+        "VC_RANGE_CHECK": 5,
+        "VC_ASSERT": 6,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Add_Assumption": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2889
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2
+      }
+    },
+    "Silver_Library_Reports.Field_Query_Observations": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4852
+        }
+      ],
+      "flow": 2,
+      "proof": 20,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 15,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.String_Equal": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 499
+        }
+      ],
+      "flow": 1,
+      "proof": 4,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 2
+      }
+    },
+    "Silver_Library_Reports.Bounded_Field": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5133
+        }
+      ],
+      "flow": 1,
+      "proof": 7,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 2,
+        "VC_PRECONDITION": 2,
+        "VC_INDEX_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Runtime_Operation": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1163
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Member_Spec": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 531
+        }
+      ],
+      "flow": 2,
+      "proof": 18,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 6,
+        "VC_PRECONDITION": 7,
+        "VC_INDEX_CHECK": 3,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Initialization_Witnesses": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6972
+        }
+      ],
+      "flow": 1,
+      "proof": 20,
+      "proof_rules": {
+        "VC_OVERFLOW_CHECK": 5,
+        "VC_RANGE_CHECK": 8,
+        "VC_PRECONDITION": 4,
+        "VC_LOOP_INVARIANT_INIT": 1,
+        "VC_LOOP_INVARIANT_PRESERV": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Merge_Field": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3619
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Audit_Of@silver_library_reports.adb:37:13": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 37
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Is_Imported_Routine": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1109
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Mixed_Object": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 7022
+        }
+      ],
+      "flow": 1,
+      "proof": 70,
+      "proof_rules": {
+        "VC_PRECONDITION": 66,
+        "VC_LOOP_INVARIANT_PRESERV": 1,
+        "VC_LOOP_INVARIANT_INIT": 1,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Owner_Spelling": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1430
+        }
+      ],
+      "flow": 1,
+      "proof": 3,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Procedure_Output_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1921
+        }
+      ],
+      "flow": 2,
+      "proof": 32,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 17,
+        "VC_RANGE_CHECK": 10,
+        "VC_PRECONDITION": 5
+      }
+    },
+    "Silver_Library_Reports.Raw_Map_From": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4474
+        }
+      ],
+      "flow": 2,
+      "proof": 14,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 9,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Initialization_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4054
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_PRECONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Reference_Target": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1775
+        }
+      ],
+      "flow": 2,
+      "proof": 6,
+      "proof_rules": {
+        "VC_PRECONDITION": 4,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_State": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 6230
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Map_From": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3340
+        }
+      ],
+      "flow": 2,
+      "proof": 10,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_RANGE_CHECK": 3,
+        "VC_OVERFLOW_CHECK": 3
+      }
+    },
+    "Silver_Library_Reports.Audit_Rebased_Report": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 7322
+        }
+      ],
+      "flow": 1,
+      "proof": 6,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 2,
+        "VC_LENGTH_CHECK": 1,
+        "VC_PRECONDITION": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Equivalent_Field": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 819
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Observe_Proof_List": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6874
+        }
+      ],
+      "flow": 1,
+      "proof": 5,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Initializer_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3930
+        }
+      ],
+      "flow": 1,
+      "proof": 38,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 29,
+        "VC_PRECONDITION": 5,
+        "VC_RANGE_CHECK": 4
+      }
+    },
+    "Silver_Library_Reports.Complete_Assumptions": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2897
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Earlier_Printer": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1876
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Dependencies_Spec": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4437
+        }
+      ],
+      "flow": 2,
+      "proof": 6,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_PREDICATE_CHECK": 3
+      }
+    },
+    "Silver_Library_Reports.Unused_Scalar_Input": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2345
+        }
+      ],
+      "flow": 1,
+      "proof": 3,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 3
+      }
+    },
+    "Silver_Library_Reports.Raw_Procedure_Spelling": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3841
+        }
+      ],
+      "flow": 1,
+      "proof": 3,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 3
+      }
+    },
+    "Silver_Library_Reports.Raw_Dynamic_Field_From": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5282
+        }
+      ],
+      "flow": 1,
+      "proof": 21,
+      "proof_rules": {
+        "VC_PRECONDITION": 5,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 12,
+        "VC_RANGE_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Worker_Witness_Count": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2136
+        }
+      ],
+      "flow": 1,
+      "proof": 3,
+      "proof_rules": {
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.List_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3016
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Mixed_Coordinate": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 4669
+        }
+      ],
+      "flow": 1,
+      "proof": 14,
+      "proof_rules": {
+        "VC_ASSERT": 5,
+        "VC_PREDICATE_CHECK": 2,
+        "VC_PRECONDITION": 4,
+        "VC_RANGE_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_List_Congruence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6358
+        }
+      ],
+      "flow": 1,
+      "proof": 16,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 6,
+        "VC_RANGE_CHECK": 3,
+        "VC_PRECONDITION": 6,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Is_Local_Function": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1114
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Expected_Entity": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3230
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Coordinate_Digits": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1297
+        }
+      ],
+      "flow": 2,
+      "proof": 6,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 4,
+        "VC_LENGTH_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Runtime_Presence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3262
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Application_Projection_Correspondence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.ads",
+          "line": 52
+        }
+      ],
+      "flow": 1,
+      "proof": 4,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.String_Name_Unique": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 872
+        }
+      ],
+      "flow": 1,
+      "proof": 22,
+      "proof_rules": {
+        "VC_ASSERT": 3,
+        "VC_OVERFLOW_CHECK": 6,
+        "VC_INDEX_CHECK": 6,
+        "VC_LOOP_INVARIANT_INIT": 1,
+        "VC_LOOP_INVARIANT_PRESERV": 1,
+        "VC_RANGE_CHECK": 2,
+        "VC_PRECONDITION": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Field_Inside": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5706
+        }
+      ],
+      "flow": 1,
+      "proof": 24,
+      "proof_rules": {
+        "VC_PRECONDITION": 6,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 15,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Initialization_Site": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2203
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2
+      }
+    },
+    "Silver_Library_Reports.Read_Member": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 658
+        }
+      ],
+      "flow": 5,
+      "proof": 19,
+      "proof_rules": {
+        "VC_PRECONDITION": 8,
+        "VC_INDEX_CHECK": 3,
+        "VC_RANGE_CHECK": 6,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Initialization_Index": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4013
+        }
+      ],
+      "flow": 2,
+      "proof": 6,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1,
+        "VC_PRECONDITION": 1,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_INDEX_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.List_Items_Agreement": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 6239
+        }
+      ],
+      "flow": 2,
+      "proof": 19,
+      "proof_rules": {
+        "VC_PRECONDITION": 5,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 9,
+        "VC_RANGE_CHECK": 3,
+        "VC_OVERFLOW_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Source_Name_Valid@silver_library_reports.adb:1488:13": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1488
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1,
+        "VC_OVERFLOW_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Caller_Uses": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1172
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Record_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4155
+        }
+      ],
+      "flow": 2,
+      "proof": 3,
+      "proof_rules": {
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_RANGE_CHECK": 1,
+        "VC_PRECONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Output_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3975
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_PRECONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Procedure_Name_Model": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1558
+        }
+      ],
+      "flow": 2,
+      "proof": 7,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 2,
+        "VC_PRECONDITION": 2,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_INDEX_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Finish_Map": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 3398
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Member_Inside": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5040
+        }
+      ],
+      "flow": 1,
+      "proof": 20,
+      "proof_rules": {
+        "VC_PRECONDITION": 5,
+        "VC_PREDICATE_CHECK": 14,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Package_Routine": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1136
+        }
+      ],
+      "flow": 1,
+      "proof": 3,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1,
+        "VC_INDEX_CHECK": 2
+      }
+    },
+    "Silver_Library_Reports.Reference_Observation_Agreement": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 6189
+        }
+      ],
+      "flow": 2,
+      "proof": 6,
+      "proof_rules": {
+        "VC_PRECONDITION": 5,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Field_From": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3625
+        }
+      ],
+      "flow": 2,
+      "proof": 14,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 9,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Dynamic_Key": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5244
+        }
+      ],
+      "flow": 1,
+      "proof": 28,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 15,
+        "VC_OVERFLOW_CHECK": 2,
+        "VC_PRECONDITION": 2,
+        "VC_INDEX_CHECK": 2,
+        "VC_ASSERT": 2,
+        "VC_RANGE_CHECK": 4,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Map_Spec": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4500
+        }
+      ],
+      "flow": 2,
+      "proof": 6,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_PREDICATE_CHECK": 3
+      }
+    },
+    "Silver_Library_Reports.Raw_Empty_Array": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3716
+        }
+      ],
+      "flow": 1,
+      "proof": 8,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_PREDICATE_CHECK": 5
+      }
+    },
+    "Silver_Library_Reports.Observation_Nesting": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 268
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Mixed_Main_Spelling": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5459
+        }
+      ],
+      "flow": 1,
+      "proof": 4,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Nonempty_String": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1700
+        }
+      ],
+      "flow": 1,
+      "proof": 3,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Is_Local_Procedure": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1116
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Equivalent_Members": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 826
+        }
+      ],
+      "flow": 2,
+      "proof": 14,
+      "proof_rules": {
+        "VC_PRECONDITION": 4,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_RANGE_CHECK": 5,
+        "VC_OVERFLOW_CHECK": 4
+      }
+    },
+    "Silver_Library_Reports.Object_Observation_Agreement": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 6779
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Mixed_Location": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5387
+        }
+      ],
+      "flow": 1,
+      "proof": 101,
+      "proof_rules": {
+        "VC_PRECONDITION": 35,
+        "VC_PREDICATE_CHECK": 42,
+        "VC_ASSERT": 16,
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 5,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Check_Rule": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2398
+        }
+      ],
+      "flow": 1,
+      "proof": 8,
+      "proof_rules": {
+        "VC_PRECONDITION": 7,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Merge_Field": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 769
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Scalar_Input": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2339
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Required_Output": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1971
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Worker_Proof": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2144
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_DIVISION_CHECK": 2
+      }
+    },
+    "Silver_Library_Reports.Procedure_Input_Formal": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2031
+        }
+      ],
+      "flow": 1,
+      "proof": 3,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 3
+      }
+    },
+    "Silver_Library_Reports.List_Observation_Agreement": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 6340
+        }
+      ],
+      "flow": 2,
+      "proof": 12,
+      "proof_rules": {
+        "VC_PRECONDITION": 5,
+        "VC_INDEX_CHECK": 2,
+        "VC_PREDICATE_CHECK": 3,
+        "VC_RANGE_CHECK": 2
+      }
+    },
+    "Silver_Library_Reports.Source_Name_Valid@silver_library_reports.adb:1542:13": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1542
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1,
+        "VC_OVERFLOW_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Imported_Spelling": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1438
+        }
+      ],
+      "flow": 1,
+      "proof": 5,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 4,
+        "VC_PRECONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Observation_Push": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 271
+        }
+      ],
+      "flow": 1,
+      "proof": 6,
+      "proof_rules": {
+        "VC_PRECONDITION": 4,
+        "VC_ASSERT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Diagnostic_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4105
+        }
+      ],
+      "flow": 2,
+      "proof": 4,
+      "proof_rules": {
+        "VC_PRECONDITION": 4
+      }
+    },
+    "Silver_Library_Reports.Is_Local_Subprogram": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1118
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Raw_Main_Spelling": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3761
+        }
+      ],
+      "flow": 1,
+      "proof": 17,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 11,
+        "VC_PRECONDITION": 6
+      }
+    },
+    "Silver_Library_Reports.Raw_Padded_Field": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5338
+        }
+      ],
+      "flow": 1,
+      "proof": 9,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 3,
+        "VC_PRECONDITION": 4,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Initializer_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 4726
+        }
+      ],
+      "flow": 1,
+      "proof": 21,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 10,
+        "VC_PRECONDITION": 5,
+        "VC_OVERFLOW_CHECK": 2,
+        "VC_PREDICATE_CHECK": 3,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Dependencies": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6737
+        }
+      ],
+      "flow": 1,
+      "proof": 33,
+      "proof_rules": {
+        "VC_ASSERT": 10,
+        "VC_PRECONDITION": 11,
+        "VC_INDEX_CHECK": 2,
+        "VC_PREDICATE_CHECK": 6,
+        "VC_RANGE_CHECK": 3,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Imported_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5522
+        }
+      ],
+      "flow": 1,
+      "proof": 34,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 6,
+        "VC_RANGE_CHECK": 11,
+        "VC_ASSERT": 6,
+        "VC_PRECONDITION": 9,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Task_Diagnostic_Site": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2489
+        }
+      ],
+      "flow": 3,
+      "proof": 1,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Content_Bounded": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5145
+        }
+      ],
+      "flow": 1,
+      "proof": 7,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 1,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_PRECONDITION": 1,
+        "VC_INDEX_CHECK": 1,
+        "VC_ASSERT": 1,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_String_Congruence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 4632
+        }
+      ],
+      "flow": 1,
+      "proof": 20,
+      "proof_rules": {
+        "VC_PRECONDITION": 4,
+        "VC_INDEX_CHECK": 2,
+        "VC_ASSERT": 3,
+        "VC_PREDICATE_CHECK": 6,
+        "VC_RANGE_CHECK": 4,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Procedure_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3849
+        }
+      ],
+      "flow": 2,
+      "proof": 5,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1,
+        "VC_PRECONDITION": 1,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_INDEX_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Remember": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3301
+        }
+      ],
+      "flow": 2,
+      "proof": 2,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.No_Effect_Text": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1885
+        }
+      ],
+      "flow": 1,
+      "proof": 5,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 4,
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Location_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1352
+        }
+      ],
+      "flow": 2,
+      "proof": 19,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 3,
+        "VC_PRECONDITION": 14
+      }
+    },
+    "Silver_Library_Reports.Runtime_Report_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.ads",
+          "line": 29
+        }
+      ],
+      "flow": 2,
+      "proof": 1,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Field_From": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 774
+        }
+      ],
+      "flow": 2,
+      "proof": 11,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_RANGE_CHECK": 3,
+        "VC_OVERFLOW_CHECK": 3,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Termination_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1596
+        }
+      ],
+      "flow": 1,
+      "proof": 6,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 3,
+        "VC_RANGE_CHECK": 3
+      }
+    },
+    "Silver_Library_Reports.Source_Name_Valid@silver_library_reports.adb:1976:13": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1976
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1,
+        "VC_OVERFLOW_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Reference_Target_Spec": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1751
+        }
+      ],
+      "flow": 2,
+      "proof": 4,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Function_Spelling": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1493
+        }
+      ],
+      "flow": 1,
+      "proof": 5,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 4,
+        "VC_PRECONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Procedure_Output_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3980
+        }
+      ],
+      "flow": 2,
+      "proof": 30,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 17,
+        "VC_RANGE_CHECK": 9,
+        "VC_PRECONDITION": 4
+      }
+    },
+    "Silver_Library_Reports.Value_End": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 403
+        }
+      ],
+      "flow": 1,
+      "proof": 88,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 24,
+        "VC_INDEX_CHECK": 17,
+        "VC_PRECONDITION": 23,
+        "VC_OVERFLOW_CHECK": 12,
+        "VC_ASSERT": 9,
+        "VC_LOOP_INVARIANT_PRESERV": 1,
+        "VC_LOOP_INVARIANT_INIT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Dependencies_From": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3128
+        }
+      ],
+      "flow": 2,
+      "proof": 16,
+      "proof_rules": {
+        "VC_PRECONDITION": 9,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_RANGE_CHECK": 3,
+        "VC_OVERFLOW_CHECK": 3
+      }
+    },
+    "Silver_Library_Reports.List_Spec": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3028
+        }
+      ],
+      "flow": 2,
+      "proof": 9,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 4,
+        "VC_PRECONDITION": 3
+      }
+    },
+    "Silver_Library_Reports.Is_Application_Entity": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1121
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Referenced_Entity": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1734
+        }
+      ],
+      "flow": 1,
+      "proof": 8,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 1,
+        "VC_PRECONDITION": 4,
+        "VC_RANGE_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Item_Observation": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 721
+        }
+      ],
+      "flow": 3,
+      "proof": 19,
+      "proof_rules": {
+        "VC_PRECONDITION": 9,
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 5,
+        "VC_PREDICATE_CHECK": 1,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Word_Congruence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 4905
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Object_Field": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6785
+        }
+      ],
+      "flow": 1,
+      "proof": 19,
+      "proof_rules": {
+        "VC_PRECONDITION": 7,
+        "VC_PREDICATE_CHECK": 10,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Coordinate_Value": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3734
+        }
+      ],
+      "flow": 1,
+      "proof": 9,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 5,
+        "VC_RANGE_CHECK": 2,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_PRECONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Expected_Coverage": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3241
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Local_Initialization_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2188
+        }
+      ],
+      "flow": 1,
+      "proof": 4,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 4
+      }
+    },
+    "Silver_Library_Reports.Global_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1831
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Raw_Field_Key_From": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3677
+        }
+      ],
+      "flow": 2,
+      "proof": 14,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 9,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Report_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3578
+        }
+      ],
+      "flow": 2,
+      "proof": 8,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 2,
+        "VC_PRECONDITION": 4,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_LENGTH_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Test_Congruence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 4808
+        }
+      ],
+      "flow": 1,
+      "proof": 11,
+      "proof_rules": {
+        "VC_PRECONDITION": 9,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Application_Report_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.ads",
+          "line": 31
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Observe_Reference": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6459
+        }
+      ],
+      "flow": 1,
+      "proof": 10,
+      "proof_rules": {
+        "VC_PRECONDITION": 8,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Imported_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3804
+        }
+      ],
+      "flow": 2,
+      "proof": 5,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 2,
+        "VC_PRECONDITION": 1,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Dependencies_OK": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3179
+        }
+      ],
+      "flow": 3,
+      "proof": 23,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 3,
+        "VC_PRECONDITION": 11,
+        "VC_LOOP_INVARIANT_INIT": 2,
+        "VC_LOOP_INVARIANT_PRESERV": 2,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_LOOP_VARIANT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Timed_Worker": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1079
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Observe_Check_Items": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6541
+        }
+      ],
+      "flow": 1,
+      "proof": 23,
+      "proof_rules": {
+        "VC_PRECONDITION": 7,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 10,
+        "VC_RANGE_CHECK": 3,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Reference_OK": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1787
+        }
+      ],
+      "flow": 1,
+      "proof": 8,
+      "proof_rules": {
+        "VC_PRECONDITION": 6,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Initialization_Index": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5874
+        }
+      ],
+      "flow": 1,
+      "proof": 9,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 1,
+        "VC_PRECONDITION": 4,
+        "VC_RANGE_CHECK": 2,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Empty_Object_Spec": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 995
+        }
+      ],
+      "flow": 2,
+      "proof": 5,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 2,
+        "VC_PRECONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Digits": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3722
+        }
+      ],
+      "flow": 1,
+      "proof": 5,
+      "proof_rules": {
+        "VC_PRECONDITION": 1,
+        "VC_PREDICATE_CHECK": 4
+      }
+    },
+    "Silver_Library_Reports.Procedure_Spelling": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1547
+        }
+      ],
+      "flow": 1,
+      "proof": 5,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 4,
+        "VC_PRECONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Audit_Report": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 7333
+        }
+      ],
+      "flow": 1,
+      "proof": 3,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Identity_Field": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5092
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Assumption_Sets_From": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2911
+        }
+      ],
+      "flow": 2,
+      "proof": 13,
+      "proof_rules": {
+        "VC_PRECONDITION": 6,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_RANGE_CHECK": 3,
+        "VC_OVERFLOW_CHECK": 3
+      }
+    },
+    "Silver_Library_Reports.Mixed_Record_Congruence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5975
+        }
+      ],
+      "flow": 1,
+      "proof": 140,
+      "proof_rules": {
+        "VC_PRECONDITION": 135,
+        "VC_ASSERT": 3,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Bounded_Field_From": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5111
+        }
+      ],
+      "flow": 1,
+      "proof": 18,
+      "proof_rules": {
+        "VC_PRECONDITION": 9,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 1,
+        "VC_RANGE_CHECK": 3,
+        "VC_OVERFLOW_CHECK": 3,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Map_Spec": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3411
+        }
+      ],
+      "flow": 2,
+      "proof": 5,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 2,
+        "VC_PRECONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Is_Protected_Operation": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1125
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2
+      }
+    },
+    "Silver_Library_Reports.Entities_OK": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3497
+        }
+      ],
+      "flow": 1,
+      "proof": 4,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Diagnostic_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5923
+        }
+      ],
+      "flow": 1,
+      "proof": 22,
+      "proof_rules": {
+        "VC_PRECONDITION": 20,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Coordinate_Field": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5206
+        }
+      ],
+      "flow": 1,
+      "proof": 14,
+      "proof_rules": {
+        "VC_PRECONDITION": 12,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Ghost_Output_Text": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1841
+        }
+      ],
+      "flow": 1,
+      "proof": 8,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 8
+      }
+    },
+    "Silver_Library_Reports.Termination_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2214
+        }
+      ],
+      "flow": 2,
+      "proof": 28,
+      "proof_rules": {
+        "VC_PRECONDITION": 27,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Case_String_Equal": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5472
+        }
+      ],
+      "flow": 1,
+      "proof": 4,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Empty_Preserved": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6835
+        }
+      ],
+      "flow": 1,
+      "proof": 16,
+      "proof_rules": {
+        "VC_PRECONDITION": 7,
+        "VC_PREDICATE_CHECK": 6,
+        "VC_RANGE_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Valid": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 173
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Owner_Spelling": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5487
+        }
+      ],
+      "flow": 1,
+      "proof": 5,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_List_From": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4344
+        }
+      ],
+      "flow": 2,
+      "proof": 13,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 9,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Map": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6655
+        }
+      ],
+      "flow": 1,
+      "proof": 10,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 3,
+        "VC_RANGE_CHECK": 2,
+        "VC_PRECONDITION": 4,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Record_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2520
+        }
+      ],
+      "flow": 2,
+      "proof": 205,
+      "proof_rules": {
+        "VC_PRECONDITION": 202,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_RANGE_CHECK": 2
+      }
+    },
+    "Silver_Library_Reports.Record_Field_Queries": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 4958
+        }
+      ],
+      "flow": 1,
+      "proof": 25,
+      "proof_rules": {
+        "VC_PRECONDITION": 7,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 15,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Initialization_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1981
+        }
+      ],
+      "flow": 1,
+      "proof": 3,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 3
+      }
+    },
+    "Silver_Library_Reports.Mixed_Worker_Witnesses": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6940
+        }
+      ],
+      "flow": 1,
+      "proof": 18,
+      "proof_rules": {
+        "VC_OVERFLOW_CHECK": 5,
+        "VC_RANGE_CHECK": 6,
+        "VC_PRECONDITION": 4,
+        "VC_LOOP_INVARIANT_INIT": 1,
+        "VC_LOOP_INVARIANT_PRESERV": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Ceiling_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2414
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 2
+      }
+    },
+    "Silver_Library_Reports.Live_Main": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1189
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Mixed_Entity_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5627
+        }
+      ],
+      "flow": 1,
+      "proof": 39,
+      "proof_rules": {
+        "VC_PRECONDITION": 37,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Main_Spelling": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1405
+        }
+      ],
+      "flow": 1,
+      "proof": 7,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 6,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Decimal_Value": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1285
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Coverage_OK": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3506
+        }
+      ],
+      "flow": 1,
+      "proof": 4,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Unbounded_Runtime_Report_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.ads",
+          "line": 39
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Raw_Expected_Congruence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 4915
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Has_Writable_Formal": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1895
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Diagnostic_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2357
+        }
+      ],
+      "flow": 2,
+      "proof": 21,
+      "proof_rules": {
+        "VC_PRECONDITION": 20,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Observe_Flow_List": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6890
+        }
+      ],
+      "flow": 1,
+      "proof": 5,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Entity_Name_Spec": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1605
+        }
+      ],
+      "flow": 2,
+      "proof": 33,
+      "proof_rules": {
+        "VC_PRECONDITION": 32,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Report": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 7119
+        }
+      ],
+      "flow": 1,
+      "proof": 18,
+      "proof_rules": {
+        "VC_PRECONDITION": 11,
+        "VC_PREDICATE_CHECK": 1,
+        "VC_RANGE_CHECK": 4,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Initialization_OK": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2302
+        }
+      ],
+      "flow": 1,
+      "proof": 39,
+      "proof_rules": {
+        "VC_PRECONDITION": 37,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Space_End_Observation": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 283
+        }
+      ],
+      "flow": 1,
+      "proof": 19,
+      "proof_rules": {
+        "VC_PRECONDITION": 4,
+        "VC_INDEX_CHECK": 2,
+        "VC_ASSERT": 1,
+        "VC_RANGE_CHECK": 5,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 2,
+        "VC_OVERFLOW_CHECK": 3,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Map_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6584
+        }
+      ],
+      "flow": 1,
+      "proof": 23,
+      "proof_rules": {
+        "VC_PRECONDITION": 12,
+        "VC_ASSERT": 1,
+        "VC_RANGE_CHECK": 2,
+        "VC_PREDICATE_CHECK": 7,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Basic_Tests": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 4693
+        }
+      ],
+      "flow": 1,
+      "proof": 11,
+      "proof_rules": {
+        "VC_PRECONDITION": 5,
+        "VC_INDEX_CHECK": 2,
+        "VC_ASSERT": 2,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Same_Coordinate_Digits": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1309
+        }
+      ],
+      "flow": 2,
+      "proof": 1,
+      "proof_rules": {
+        "VC_INLINE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Object_Field_Congruence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 941
+        }
+      ],
+      "flow": 1,
+      "proof": 15,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 6,
+        "VC_PRECONDITION": 4,
+        "VC_INDEX_CHECK": 4,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Content": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4593
+        }
+      ],
+      "flow": 1,
+      "proof": 3,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 2,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Entity_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1651
+        }
+      ],
+      "flow": 2,
+      "proof": 34,
+      "proof_rules": {
+        "VC_PRECONDITION": 32,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Map_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3317
+        }
+      ],
+      "flow": 2,
+      "proof": 8,
+      "proof_rules": {
+        "VC_PRECONDITION": 5,
+        "VC_RANGE_CHECK": 3
+      }
+    },
+    "Silver_Library_Reports.Mixed_Map_From": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6623
+        }
+      ],
+      "flow": 1,
+      "proof": 28,
+      "proof_rules": {
+        "VC_PRECONDITION": 15,
+        "VC_PREDICATE_CHECK": 9,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_RANGE_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Outside_Protected_Sites": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2420
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2
+      }
+    },
+    "Silver_Library_Reports.Space": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 177
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Unbounded_Application_Report_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.ads",
+          "line": 42
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Raw_Positive_Number": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3728
+        }
+      ],
+      "flow": 1,
+      "proof": 5,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 4,
+        "VC_PRECONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Entity_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3864
+        }
+      ],
+      "flow": 2,
+      "proof": 5,
+      "proof_rules": {
+        "VC_PRECONDITION": 5
+      }
+    },
+    "Silver_Library_Reports.Mixed_Field_Shift": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5768
+        }
+      ],
+      "flow": 1,
+      "proof": 12,
+      "proof_rules": {
+        "VC_PRECONDITION": 6,
+        "VC_PREDICATE_CHECK": 4,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Check_Required": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1195
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Initialization_Index_Model": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1986
+        }
+      ],
+      "flow": 2,
+      "proof": 8,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 2,
+        "VC_PRECONDITION": 2,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_INDEX_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Flow_List": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2155
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Raw_Termination_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4030
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Output_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1849
+        }
+      ],
+      "flow": 2,
+      "proof": 3,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Bounded_Merge": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5102
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Function_Name_Model": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1504
+        }
+      ],
+      "flow": 2,
+      "proof": 7,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 2,
+        "VC_PRECONDITION": 2,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_INDEX_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Dependency_Checks_Agree": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 7180
+        }
+      ],
+      "flow": 1,
+      "proof": 11,
+      "proof_rules": {
+        "VC_PRECONDITION": 6,
+        "VC_ASSERT": 1,
+        "VC_LOOP_INVARIANT_INIT": 1,
+        "VC_LOOP_INVARIANT_PRESERV": 1,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Window_Part": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5055
+        }
+      ],
+      "flow": 1,
+      "proof": 7,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 6,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Nonempty_String": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3909
+        }
+      ],
+      "flow": 1,
+      "proof": 5,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 3,
+        "VC_PRECONDITION": 2
+      }
+    },
+    "Silver_Library_Reports.Shifted_Merge": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5724
+        }
+      ],
+      "flow": 1,
+      "proof": 9,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 8,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Observe_Preserved_Record": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6417
+        }
+      ],
+      "flow": 1,
+      "proof": 30,
+      "proof_rules": {
+        "VC_PRECONDITION": 28,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Required_Effects_Spec": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4389
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Skip_Space": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 385
+        }
+      ],
+      "flow": 0,
+      "proof": 17,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 5,
+        "VC_PRECONDITION": 3,
+        "VC_LOOP_INVARIANT_INIT": 2,
+        "VC_LOOP_INVARIANT_PRESERV": 2,
+        "VC_OVERFLOW_CHECK": 2,
+        "VC_INDEX_CHECK": 1,
+        "VC_LOOP_VARIANT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 9,
+          "file": "silver_library_reports.ads",
+          "line": 7
+        }
+      ],
+      "flow": 0,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Package_Output_Text": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1903
+        }
+      ],
+      "flow": 1,
+      "proof": 13,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 13
+      }
+    },
+    "Silver_Library_Reports.Raw_Function_Spelling": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3818
+        }
+      ],
+      "flow": 1,
+      "proof": 3,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 3
+      }
+    },
+    "Silver_Library_Reports.Entity_File": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1259
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Mixed_Reference_Congruence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6209
+        }
+      ],
+      "flow": 1,
+      "proof": 10,
+      "proof_rules": {
+        "VC_PRECONDITION": 8,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Field_Agreement": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4827
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Raw_Padded_Dynamic_Key": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5263
+        }
+      ],
+      "flow": 1,
+      "proof": 27,
+      "proof_rules": {
+        "VC_PRECONDITION": 5,
+        "VC_OVERFLOW_CHECK": 4,
+        "VC_INDEX_CHECK": 2,
+        "VC_PREDICATE_CHECK": 10,
+        "VC_ASSERT": 2,
+        "VC_RANGE_CHECK": 3,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Case_String_Equal": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3770
+        }
+      ],
+      "flow": 1,
+      "proof": 18,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 2,
+        "VC_PREDICATE_CHECK": 7,
+        "VC_PRECONDITION": 4,
+        "VC_OVERFLOW_CHECK": 3,
+        "VC_INDEX_CHECK": 2
+      }
+    },
+    "Silver_Library_Reports.Initializer_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1806
+        }
+      ],
+      "flow": 2,
+      "proof": 27,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 15,
+        "VC_OVERFLOW_CHECK": 7,
+        "VC_INDEX_CHECK": 5
+      }
+    },
+    "Silver_Library_Reports.Map_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3367
+        }
+      ],
+      "flow": 2,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Required_Effects_Spec": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3096
+        }
+      ],
+      "flow": 2,
+      "proof": 4,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Field": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3649
+        }
+      ],
+      "flow": 1,
+      "proof": 6,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 3,
+        "VC_PRECONDITION": 3
+      }
+    },
+    "Silver_Library_Reports.Field_Spec": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 795
+        }
+      ],
+      "flow": 2,
+      "proof": 6,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 2,
+        "VC_PRECONDITION": 1,
+        "VC_INDEX_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Field": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4600
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Initialization_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2269
+        }
+      ],
+      "flow": 2,
+      "proof": 37,
+      "proof_rules": {
+        "VC_PRECONDITION": 36,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Formal_Advisory_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5892
+        }
+      ],
+      "flow": 1,
+      "proof": 19,
+      "proof_rules": {
+        "VC_PRECONDITION": 5,
+        "VC_INDEX_CHECK": 8,
+        "VC_LOOP_INVARIANT_INIT": 2,
+        "VC_LOOP_INVARIANT_PRESERV": 2,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Declaration_Position": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1319
+        }
+      ],
+      "flow": 1,
+      "proof": 4,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 4
+      }
+    },
+    "Silver_Library_Reports.May_Call_Procedure": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1855
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Function_Input_Formal": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2049
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Claim_Scope": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1208
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Field_Query_Congruence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 4878
+        }
+      ],
+      "flow": 1,
+      "proof": 27,
+      "proof_rules": {
+        "VC_PRECONDITION": 9,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 15,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Periodic": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1083
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Fold": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1416
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Member_Field_Congruence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 903
+        }
+      ],
+      "flow": 1,
+      "proof": 29,
+      "proof_rules": {
+        "VC_PRECONDITION": 16,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_ASSERT": 2,
+        "VC_RANGE_CHECK": 5,
+        "VC_OVERFLOW_CHECK": 4,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_String_Equal": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3601
+        }
+      ],
+      "flow": 1,
+      "proof": 11,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 5,
+        "VC_RANGE_CHECK": 1,
+        "VC_PRECONDITION": 3,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_INDEX_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Reference_Target": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3952
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Mixed_Required_Effects": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 7006
+        }
+      ],
+      "flow": 1,
+      "proof": 7,
+      "proof_rules": {
+        "VC_PRECONDITION": 5,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Value_Spec_Observation": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 367
+        }
+      ],
+      "flow": 1,
+      "proof": 15,
+      "proof_rules": {
+        "VC_PRECONDITION": 4,
+        "VC_INDEX_CHECK": 2,
+        "VC_ASSERT": 1,
+        "VC_RANGE_CHECK": 4,
+        "VC_PREDICATE_CHECK": 2,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Map_OK": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3425
+        }
+      ],
+      "flow": 4,
+      "proof": 35,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 5,
+        "VC_PRECONDITION": 16,
+        "VC_ASSERT": 5,
+        "VC_LOOP_INVARIANT_INIT": 2,
+        "VC_LOOP_INVARIANT_PRESERV": 2,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_LOOP_VARIANT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Empty_Object": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1004
+        }
+      ],
+      "flow": 2,
+      "proof": 7,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 2,
+        "VC_PRECONDITION": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Field_Bounded": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5170
+        }
+      ],
+      "flow": 1,
+      "proof": 3,
+      "proof_rules": {
+        "VC_PRECONDITION": 1,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Read_Item": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 744
+        }
+      ],
+      "flow": 3,
+      "proof": 13,
+      "proof_rules": {
+        "VC_PRECONDITION": 5,
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 4,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Observe_Check_Record": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6378
+        }
+      ],
+      "flow": 1,
+      "proof": 29,
+      "proof_rules": {
+        "VC_PRECONDITION": 27,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_List_Items_Congruence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6311
+        }
+      ],
+      "flow": 1,
+      "proof": 23,
+      "proof_rules": {
+        "VC_PRECONDITION": 8,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 9,
+        "VC_RANGE_CHECK": 3,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Byte_Correspondence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 4652
+        }
+      ],
+      "flow": 1,
+      "proof": 21,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 14,
+        "VC_ASSERT": 1,
+        "VC_PRECONDITION": 1,
+        "VC_RANGE_CHECK": 2,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_INDEX_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.String_Content_Congruence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 854
+        }
+      ],
+      "flow": 1,
+      "proof": 15,
+      "proof_rules": {
+        "VC_ASSERT": 4,
+        "VC_INDEX_CHECK": 4,
+        "VC_RANGE_CHECK": 4,
+        "VC_PRECONDITION": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Observation_Span": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 572
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 2
+      }
+    },
+    "Silver_Library_Reports.Assumption_Scope": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1212
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Raw_Location": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3741
+        }
+      ],
+      "flow": 1,
+      "proof": 17,
+      "proof_rules": {
+        "VC_PRECONDITION": 5,
+        "VC_PREDICATE_CHECK": 12
+      }
+    },
+    "Silver_Library_Reports.Value_From_Observation": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 302
+        }
+      ],
+      "flow": 1,
+      "proof": 61,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 15,
+        "VC_PRECONDITION": 14,
+        "VC_INDEX_CHECK": 15,
+        "VC_ASSERT": 1,
+        "VC_SUBPROGRAM_VARIANT": 8,
+        "VC_PREDICATE_CHECK": 3,
+        "VC_OVERFLOW_CHECK": 4,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Merge_Field_Congruence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 891
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Observe_Object_List": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6808
+        }
+      ],
+      "flow": 1,
+      "proof": 22,
+      "proof_rules": {
+        "VC_PRECONDITION": 10,
+        "VC_PREDICATE_CHECK": 10,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Item_Inside": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6477
+        }
+      ],
+      "flow": 1,
+      "proof": 14,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_PREDICATE_CHECK": 10,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Padded_Key": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1707
+        }
+      ],
+      "flow": 2,
+      "proof": 10,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 4,
+        "VC_INDEX_CHECK": 3,
+        "VC_OVERFLOW_CHECK": 2,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Reference_Policy": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1758
+        }
+      ],
+      "flow": 2,
+      "proof": 6,
+      "proof_rules": {
+        "VC_PRECONDITION": 5,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Application_Check_Site": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2437
+        }
+      ],
+      "flow": 1,
+      "proof": 5,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 5
+      }
+    },
+    "Silver_Library_Reports.Case_String_Equal": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1419
+        }
+      ],
+      "flow": 1,
+      "proof": 15,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 3,
+        "VC_OVERFLOW_CHECK": 6,
+        "VC_INDEX_CHECK": 6
+      }
+    },
+    "Silver_Library_Reports.Empty_Array_Spec": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1020
+        }
+      ],
+      "flow": 2,
+      "proof": 5,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 2,
+        "VC_PRECONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.List_OK": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3047
+        }
+      ],
+      "flow": 3,
+      "proof": 21,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 4,
+        "VC_PRECONDITION": 8,
+        "VC_LOOP_INVARIANT_INIT": 2,
+        "VC_LOOP_INVARIANT_PRESERV": 2,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_LOOP_VARIANT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Window_Field_Shift": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5738
+        }
+      ],
+      "flow": 1,
+      "proof": 43,
+      "proof_rules": {
+        "VC_PRECONDITION": 14,
+        "VC_PREDICATE_CHECK": 26,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Procedure_Output_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 4753
+        }
+      ],
+      "flow": 1,
+      "proof": 62,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 21,
+        "VC_PRECONDITION": 16,
+        "VC_INDEX_CHECK": 18,
+        "VC_LOOP_INVARIANT_INIT": 3,
+        "VC_LOOP_INVARIANT_PRESERV": 3,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Dynamic_Field": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5302
+        }
+      ],
+      "flow": 1,
+      "proof": 11,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 6,
+        "VC_PRECONDITION": 3,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Referenced_Entity": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3915
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Formal_Name_Valid": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 2061
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1,
+        "VC_OVERFLOW_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Termination_Witnesses": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6908
+        }
+      ],
+      "flow": 1,
+      "proof": 18,
+      "proof_rules": {
+        "VC_OVERFLOW_CHECK": 5,
+        "VC_RANGE_CHECK": 6,
+        "VC_PRECONDITION": 4,
+        "VC_LOOP_INVARIANT_INIT": 1,
+        "VC_LOOP_INVARIANT_PRESERV": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Mixed_Empty_Observed": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 6853
+        }
+      ],
+      "flow": 1,
+      "proof": 4,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Item_Spec": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 690
+        }
+      ],
+      "flow": 2,
+      "proof": 12,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 4,
+        "VC_PRECONDITION": 4,
+        "VC_INDEX_CHECK": 2,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Window_Field_Queries": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5068
+        }
+      ],
+      "flow": 1,
+      "proof": 35,
+      "proof_rules": {
+        "VC_PRECONDITION": 10,
+        "VC_PREDICATE_CHECK": 22,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Formal_Advisory_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4084
+        }
+      ],
+      "flow": 2,
+      "proof": 10,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 2,
+        "VC_INDEX_CHECK": 8
+      }
+    },
+    "Silver_Library_Reports.Raw_Function_Name": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3826
+        }
+      ],
+      "flow": 2,
+      "proof": 5,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 1,
+        "VC_PRECONDITION": 1,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_INDEX_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Time_Owner": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1087
+        }
+      ],
+      "flow": 1,
+      "proof": 0,
+      "proof_rules": {}
+    },
+    "Silver_Library_Reports.Mixed_Record_Field": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 5225
+        }
+      ],
+      "flow": 1,
+      "proof": 18,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 10,
+        "VC_PRECONDITION": 6,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Imported_Name_Model": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1450
+        }
+      ],
+      "flow": 2,
+      "proof": 7,
+      "proof_rules": {
+        "VC_RANGE_CHECK": 3,
+        "VC_PRECONDITION": 2,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Literal_Window_Congruence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.adb",
+          "line": 4607
+        }
+      ],
+      "flow": 1,
+      "proof": 23,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 2,
+        "VC_OVERFLOW_CHECK": 7,
+        "VC_PRECONDITION": 2,
+        "VC_INDEX_CHECK": 4,
+        "VC_ASSERT": 4,
+        "VC_RANGE_CHECK": 1,
+        "VC_LOOP_INVARIANT_INIT": 1,
+        "VC_LOOP_INVARIANT_PRESERV": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Image_Message": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 511
+        }
+      ],
+      "flow": 1,
+      "proof": 4,
+      "proof_rules": {
+        "VC_PRECONDITION": 3,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Assumption_Sets_From": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4314
+        }
+      ],
+      "flow": 2,
+      "proof": 13,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 9,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Dependencies_From": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 4401
+        }
+      ],
+      "flow": 2,
+      "proof": 13,
+      "proof_rules": {
+        "VC_PRECONDITION": 2,
+        "VC_SUBPROGRAM_VARIANT": 1,
+        "VC_PREDICATE_CHECK": 9,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Runtime_Projection_Correspondence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 14,
+          "file": "silver_library_reports.ads",
+          "line": 64
+        }
+      ],
+      "flow": 1,
+      "proof": 3,
+      "proof_rules": {
+        "VC_PRECONDITION": 1,
+        "VC_RANGE_CHECK": 1,
+        "VC_POSTCONDITION": 1
+      }
+    },
+    "Silver_Library_Reports.Positive_Number": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 1273
+        }
+      ],
+      "flow": 1,
+      "proof": 3,
+      "proof_rules": {
+        "VC_INDEX_CHECK": 2,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Observation_Member": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 576
+        }
+      ],
+      "flow": 1,
+      "proof": 1,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Raw_Name_Range": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3659
+        }
+      ],
+      "flow": 1,
+      "proof": 7,
+      "proof_rules": {
+        "VC_PREDICATE_CHECK": 7
+      }
+    },
+    "Silver_Library_Reports.Entity_Presence": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 3280
+        }
+      ],
+      "flow": 1,
+      "proof": 2,
+      "proof_rules": {
+        "VC_PRECONDITION": 1,
+        "VC_RANGE_CHECK": 1
+      }
+    },
+    "Silver_Library_Reports.Record_Observation_Agreement": {
+      "mode": "all",
+      "sloc": [
+        {
+          "column": 13,
+          "file": "silver_library_reports.adb",
+          "line": 5787
+        }
+      ],
+      "flow": 2,
+      "proof": 24,
+      "proof_rules": {
+        "VC_PRECONDITION": 23,
+        "VC_RANGE_CHECK": 1
+      }
+    }
+  }
+}
