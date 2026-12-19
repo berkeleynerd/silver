@@ -1,5 +1,6 @@
 module
 
+public import Silver.ScalarWorkerPolicyNames
 public import Silver.ScalarWorkerPolicyRows
 public import Silver.ScalarWorkerPolicyPipeline
 
@@ -18,8 +19,6 @@ set_option maxRecDepth 65536
 namespace Report.Graph
 open StaticTasks.Graph.Native (Parser Input Visits inHeader transition original
   header_visits header_ignored version_row initial)
-
-def printedNames (u : Job) (s : Source) := names s (String.ofList ∘ Ali.spelling u)
 
 /-- U/D records and the version row refer to this unit's actual files.
 The graph gives the ordered list of fields of every emitted row, its
@@ -44,7 +43,6 @@ structure Printed (unit : Job) (s : Source) (files : Ali.Files)
   libraryLayout : Ali.Layout files.packageFinal libraryRows
   mainPhase : files.main = files.mainPhaseOne
   libraryPhase : files.packageFinal = files.packagePhaseOne
-  distinct : Different (printedNames unit s)
   units : ∃ one two, DocumentPrinted unit s true mainRows one ∧
     DocumentPrinted unit s false libraryRows two ∧ one.hash = two.hash ∧ one.release = two.release
 
@@ -127,7 +125,8 @@ namespace Admission.Inventory
 open Report.Graph
 variable {ctx : CurrentTools.Context} {sources : Bundle} (a : Inventory ctx sources) (host : Host)
 
-/-- The original reader and package signature supply every width bound.
+/-- The original reader and package signature supply every width bound
+and distinguish the seven owners.
 The printed producer facts suffice for the paired physical reader, in
 either order of the two worker declarations. -/
 theorem printed {files : Ali.Files} {mainRows libraryRows : List Line}
@@ -140,11 +139,12 @@ theorem printed {files : Ali.Files} {mainRows libraryRows : List Line}
     simp only [environment, Ali.Native.spelling_eq] at bound
     exact bound
   have stem : (a.taskInput host).stem.toList = Ali.stem (a.job host) := rfl
+  have unique := a.printed_distinct host
   obtain ⟨one, two, main, library, checksum, release⟩ := producer.units
   exact ⟨producer.mainPhase, producer.libraryPhase,
     ⟨true, false, true, one.hash, one.release⟩, ⟨true, true, true, two.hash, two.release⟩,
-    main.observed (a.capacities host) stem sizes producer.distinct,
-    library.observed (a.capacities host) stem sizes producer.distinct, checksum, release⟩
+    main.observed (a.capacities host) stem sizes unique,
+    library.observed (a.capacities host) stem sizes unique, checksum, release⟩
 
 end Admission.Inventory
 end Silver.Packages.ProtectedObjects.ScalarWorkers
