@@ -4,6 +4,7 @@ public import Silver.StaticTaskPolicySource
 public import Silver.StaticTaskBoundSource
 public import Silver.StaticTaskWidths
 public import Silver.ProtectedToolNative
+public import Silver.TaskToolRequests
 public import Silver.StaticTaskGraphSource
 public import Silver.PeriodicAliGroups
 public import Silver.PeriodicReferences
@@ -20,14 +21,6 @@ open CurrentTools.Protected.Ali (Files)
 open CurrentTools.Protected.Driver
 open Policy
 open Classical
-
-/-- These are exactly the two policy inputs and one independent assessment.
-Main's ceiling is Not_Required only after the worker assessment succeeds.
-The callback may fail at any of the three positions. -/
-def ReportsMatch (responses : Gate.TaskReports) (unit : Job) (workers : Gate.Workers) : Prop :=
-  (responses.packageProof (Gate.packageInput unit workers)).usable = true ∧
-  responses.assess (Gate.taskCall.inputs unit workers) = true ∧
-  (responses.mainProof (Gate.mainInput unit workers (some false))).usable = true
 
 /-- Normalized application evidence at the native raw/string policy
 boundary. All names here are ordinals after checking the original name

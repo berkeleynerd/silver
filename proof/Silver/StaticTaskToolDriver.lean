@@ -71,17 +71,6 @@ theorem rejected_iff (ctx : Context) (sources : ApplicationUnits.Bundle) (bounde
       rw [(task_dispatch first second host cmd).1]
       split <;> simp
 
-theorem through_main_iff {workers : Gate.Workers} (present : workers ≠ [])
-    (responses : Gate.TaskReports) (unit : Job) (answer : Job → Option Bool) :
-    responses.throughMain unit workers answer =
-      .ok (true, ⟨some false, some (some false), responses.mainProof (Gate.mainInput unit workers (some false))⟩) ↔
-    ReportsMatch responses unit workers := by
-  rw [Gate.TaskReports.throughMain, Gate.task_gate present]
-  cases pkg : (responses.packageProof (Gate.packageInput unit workers)).usable <;>
-    cases assessed : responses.assess (Gate.taskCall.inputs unit workers) <;>
-    cases main : (responses.mainProof (Gate.mainInput unit workers (some false))).usable <;>
-    simp [ReportsMatch, pkg, assessed, main]
-
 /-- The successful task route contains exactly one assessment, between
 the two reports, with the original comparisons on both sides of Build. -/
 theorem task_route_exact (a : Inventory ctx sources) (host : Host) :
@@ -91,19 +80,7 @@ theorem task_route_exact (a : Inventory ctx sources) (host : Host) :
         .libraryReports unit, .libraries (.same .afterProof) unit.libraries] ++
       compared unit .afterProof ++ [.build unit] ++ compared unit .afterBuild ++
       [.libraries (.same .afterBuild) unit.libraries, .publish] := by
-  have selected : CurrentTools.Protected.mode (a.reading.job host).analysis = true := a.reading.mode
-  simp only [task_route _ _ selected, route_exact, reports, selected, ↓reduceIte, List.append_assoc,
-    List.cons_append, List.nil_append]
-
-private theorem after_failed (ok : CurrentTools.Protected.Driver.Request → Bool)
-    (before after : List CurrentTools.Protected.Driver.Request)
-    {guard target : CurrentTools.Protected.Driver.Request} (failed : ok guard = false) (later : target ∉ before) :
-    target ∉ run ok (before ++ guard :: after) := by
-  induction before with
-  | nil => simp [run, failed]
-  | cons head tail ih =>
-    obtain ⟨different, absent⟩ := List.ne_and_not_mem_of_not_mem_cons later
-    cases passed : ok head <;> simp [run, passed, different, ih absent]
+  exact Phases.task_route_exact _ _ a.reading.mode
 
 /-- Even with arbitrary responses to *all other* requests the early return
 on a failed task assessment precludes the Main reader, Build and Publish. -/
@@ -113,49 +90,18 @@ theorem assessment_failed (a : Inventory ctx sources) (host : Host)
     let unit := a.reading.job host
     let trace := run ok (routeWith unit a.original.workers)
     .mainReport unit ∉ trace ∧ .build unit ∉ trace ∧ .publish ∉ trace := by
-  let unit := a.reading.job host
-  let prior := writes unit ++ [.prove unit, .packageReport unit]
-  let rest := [CurrentTools.Protected.Driver.Request.mainReport unit, .libraryReports unit, .libraries (.same .afterProof) unit.libraries] ++
-    compared unit .afterProof ++ [.build unit] ++ compared unit .afterBuild ++
-    [.libraries (.same .afterBuild) unit.libraries, .publish]
-  have ordered : routeWith unit a.original.workers = prior ++ .assess unit :: rest := by
-    simp only [unit, prior, rest, task_route_exact, List.append_assoc, List.cons_append, List.nil_append]
-  change .mainReport unit ∉ run ok (routeWith unit a.original.workers) ∧
-    .build unit ∉ run ok (routeWith unit a.original.workers) ∧ .publish ∉ run ok (routeWith unit a.original.workers)
-  rw [ordered]
-  refine ⟨after_failed ok prior rest failed ?_, after_failed ok prior rest failed ?_,
-    after_failed ok prior rest failed ?_⟩
-  all_goals
-    cases configured : unit.configuration <;> simp [prior, writes, packageFiles, configured]
+  exact Phases.assessment_failed _ _ a.reading.mode ok failed
 
 variable {n : Nat} {Artifact : Type} {tools : Tools n Artifact} {artifact : Artifact}
   {output : Generated n} {workspace : Workspace} {steps : Nat}
 
-/-- Each tool consumes the same job, and each policy gets the topology
-passed to Compile. The observed library identities are a separate input,
-as on the finite route. The effects of Publish itself are outside the trace. -/
-def SatisfiedTask (tools : Tools n Artifact) (output : Generated n) (artifact : Artifact)
-    (workspace : Workspace) (workers : Gate.Workers) (responses : Gate.TaskReports)
-    (libraries : List (String × String)) : CurrentTools.Protected.Driver.Request → Prop
-  | .author op file => workspace.author op file.1 = some file.2
-  | .configuration op file => workspace.configuration op file.1 = some file.2
-  | .libraries op files => workspace.libraries op = files
-  | .writeProject file => workspace.project .initial file.1 = some file.2
-  | .prove unit => workspace.project .afterProof unit.project.1 = some unit.project.2 ∧
-      ∃ p g v, tools.parse unit p ∧ tools.generate unit output g ∧ tools.prove unit output v
-  | .packageReport unit => (responses.packageProof (Gate.packageInput unit workers)).usable = true
-  | .assess unit => responses.assess (Gate.taskCall.inputs unit workers) = true
-  | .mainReport unit => (responses.mainProof (Gate.mainInput unit workers (some false))).usable = true
-  | .libraryReports unit => libraries = unit.libraries ∧ ∃ l, tools.verifyFixedLibrary unit l
-  | .build unit => workspace.project .afterBuild unit.project.1 = some unit.project.2 ∧
-      ∃ b, tools.build unit artifact b
-  | .publish => True
+def phases (tools : Tools n Artifact) (output : Generated n) (artifact : Artifact) : Phases where
+  proof unit := ∃ p g v, tools.parse unit p ∧ tools.generate unit output g ∧ tools.prove unit output v
+  library unit := ∃ l, tools.verifyFixedLibrary unit l
+  build unit := ∃ b, tools.build unit artifact b
 
-def acceptsTask (tools : Tools n Artifact) (output : Generated n) (artifact : Artifact)
-    (workspace : Workspace) (workers : Gate.Workers) (responses : Gate.TaskReports)
-    (libraries : List (String × String)) (request : CurrentTools.Protected.Driver.Request) : Bool := by
-  classical
-  exact decide (SatisfiedTask tools output artifact workspace workers responses libraries request)
+def acceptsTask (tools : Tools n Artifact) (output : Generated n) (artifact : Artifact) :=
+  (phases tools output artifact).accepts
 
 theorem task_requests_iff {r : OriginalPrefix ctx sources} {reading : Reading r n}
     (ran : Run tools host reading output artifact steps) (stable : Stable (reading.job host) workspace)
@@ -164,58 +110,9 @@ theorem task_requests_iff {r : OriginalPrefix ctx sources} {reading : Reading r 
     let ok := acceptsTask tools output artifact workspace workers responses libraries
     .publish ∈ run ok (routeWith unit workers) ↔
       ReportsMatch responses unit workers ∧ libraries = unit.libraries := by
-  let unit := reading.job host
-  let ok := SatisfiedTask tools output artifact workspace workers responses libraries
-  have selected : CurrentTools.Protected.mode unit.analysis = true := reading.mode
-  have passed : ∀ request, acceptsTask tools output artifact workspace workers responses libraries request = true ↔
-      ok request := by
-    intro request
-    classical
-    exact decide_eq_true_iff
-  dsimp only
-  rw [task_route _ _ selected, publish_iff]
-  simp only [passed]
-  constructor
-  · intro success
-    have accepted : ∀ request ∈ reports unit, ok request := by
-      intro request present
-      apply success
-      rw [route_exact]
-      apply List.mem_append_left
-      apply List.mem_append_left
-      apply List.mem_append_left
-      apply List.mem_append_left
-      apply List.mem_append_left
-      exact List.mem_append_right _ present
-    simp only [reports, selected, ↓reduceIte, List.cons_append, List.nil_append, List.forall_mem_cons] at accepted
-    exact ⟨⟨accepted.1, accepted.2.1, accepted.2.2.1⟩, accepted.2.2.2.1.1⟩
-  · rintro ⟨⟨packageProof, assessed, mainProof⟩, observed⟩
-    obtain ⟨p, g, v, l, b, parsed, generated, proved, librariesProved, built, _⟩ := ran.phases
-    have packages (op : Access) : ∀ request ∈ packageFiles unit op, ok request := by
-      intro request member
-      rcases List.mem_append.mp member with source | config
-      · simp only [List.mem_cons, List.not_mem_nil, or_false] at source
-        rcases source with rfl | rfl
-        · exact stable.author op unit.specification (by simp [unit])
-        · exact stable.author op unit.body (by simp [unit])
-      · obtain ⟨file, present, rfl⟩ := List.mem_map.mp config
-        exact stable.configuration op file (Option.mem_toList.mp present)
-    have main (op : Access) : ok (.author op unit.main) := stable.author op unit.main (by simp [unit])
-    have library (op : Access) : ok (.libraries op unit.libraries) := stable.libraries op
-    have project : ok (.writeProject unit.project) := stable.project .initial
-    have proof : ok (.prove unit) := ⟨stable.project .afterProof, p, g, v, parsed, generated, proved⟩
-    have pkg : ok (.packageReport unit) := packageProof
-    have assessment : ok (.assess unit) := assessed
-    have mainReport : ok (.mainReport unit) := mainProof
-    have libraryReports : ok (.libraryReports unit) := ⟨observed, l, librariesProved⟩
-    have build : ok (.build unit) := ⟨stable.project .afterBuild, b, built⟩
-    have publish : ok .publish := True.intro
-    have empty : ∀ request ∈ ([] : List CurrentTools.Protected.Driver.Request), ok request := by simp
-    change ∀ request ∈ route unit, ok request
-    rw [route_exact]
-    simp only [writes, reports, selected, ↓reduceIte, compared, List.forall_mem_append, List.forall_mem_cons,
-      main, library, project, proof, pkg, assessment, mainReport, libraryReports, build, publish, true_and]
-    repeat' first | exact empty | exact packages _ | constructor
+  obtain ⟨p, g, v, l, b, parsed, generated, proved, verified, built, _⟩ := ran.phases
+  exact (phases tools output artifact).requests_iff reading.mode
+    ⟨⟨p, g, v, parsed, generated, proved⟩, ⟨l, verified⟩, ⟨b, built⟩⟩ stable workers responses libraries
 
 /-- Both commands and the project are evaluated from the expressions
 used to reconstruct Compile. The singleton's configuration has its own
