@@ -497,6 +497,11 @@ compares the returned inventory on both task branches, including
 rejection, with the original reader calls. After finite analysis
 declines a source and the reader returns a scalar worker, the theorem
 ties those calls to the same compiler command and delivery result.
+The [ALI name proof](../proof/Silver/ScalarWorkerPolicyNames.lean)
+distinguishes all seven package owners from the original declarations.
+Case folding keeps uppercase task and protected operation suffixes
+distinct from source identifiers. The package name and its qualified
+helper differ in length. Main has one owner.
 The [native message selection](../proof/Silver/StaticTaskPolicySource.lean)
 and [decoded warning checks](../proof/Silver/ScalarWorkerPolicyRecords.lean)
 share the producer rule and message prefix for each input advisory.
