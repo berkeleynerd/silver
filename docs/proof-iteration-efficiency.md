@@ -1,5 +1,53 @@
 # Proof iteration efficiency
 
+## Verification queue pilot — 2026-12-19
+
+The [five-delivery replay](evidence/verification-queue-373-20261219/README.md)
+for [#373](https://github.com/berkeleynerd/silver/issues/373) found long
+intervals before the compiler proof finished and two expensive failed
+attempts. It cannot establish that other work was ready. Apply the
+[phase measurements from #626](https://github.com/berkeleynerd/silver/issues/626)
+to retained runs first. Separate preparation, translation, solving, checking,
+build, waits, retries and review where observed. Mark missing data and record
+actual inputs, tool settings, cache reuse, concurrent work and resources.
+Use [#381](https://github.com/berkeleynerd/silver/issues/381) for one
+measured native bottleneck if justified. The
+[roadmap](../roadmap.md#build-and-proof-performance-tracking--2026-11-29)
+sets the current assessment order.
+
+For [#670](https://github.com/berkeleynerd/silver/issues/670), compare the
+next suitable group of two or three authorized increments after #661 with
+a similar [delivery batch](planning.md#delivery-batches) sharing one final
+checkpoint. Name the baseline, scope, owners and dependencies up front.
+
+1. Keep one integrated candidate frozen. Prepare at most two independent
+   increments in isolated workspaces within the authorized batch. Give
+   each increment a named owner. Pause intake when both slots are filled.
+   Reassess when work becomes ready, resources free up or a check fails.
+   Start eligible checks promptly without waiting for a timer or a full batch.
+   Use the [managed leases](proof-iteration.md#durable-history-and-workspace-coordination)
+   and disjoint process-tree affinities within eight CPUs total. Preserve
+   existing allocations and confirm memory and disk headroom first.
+2. Require [focused checks](../development.md#proof-loop-and-validation)
+   for changed contracts and affected callers and callees. Combine compatible
+   commits before freezing the next candidate. Record the exact inputs.
+   Require complete applicable native, Lean, source and provenance audits,
+   build, regression, samples and independent review of the integrated result.
+   Reuse evidence on other revisions only after checking applicability.
+3. On failure, preserve the inputs and reports, hold dependent work and give
+   one repair owner an isolated workspace. Check the repair and reassess
+   invalidated evidence before resubmission. Stop overlap on resource conflict,
+   unclear ownership or uncertain evidence. Return to ordinary validation.
+
+Compare independently accepted capabilities of similar scope per elapsed
+week and time to final review. Track queue depth, waiting, first failure,
+resource cost, retries, invalidation and rework. Count elapsed overlap once.
+Recommend adoption only if comparable work finishes sooner after overhead
+with assurance intact. Record an inconclusive result if the comparison is
+weak or no group qualifies. Stop if contention or rework erases the gain.
+Use existing journals and required runs. No new service or solver policy
+is needed for the pilot.
+
 ## Nested expression-function portfolio observation — 2026-12-03
 
 The owner-approved [PR #466 review response](reviews/review-c266f90cd0-gemini-response.md)

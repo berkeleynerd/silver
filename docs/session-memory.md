@@ -1,4 +1,19 @@
 # Session memory
+
+## 2026-12-19 — Measure compiler verification cost and trial a bounded queue
+
+The owner approved revising [#373](https://github.com/berkeleynerd/silver/issues/373)
+to prioritize compiler verification cost and agreed to the [retrospective](evidence/verification-queue-373-20261219/README.md)
+and [bounded pilot](proof-iteration-efficiency.md#verification-queue-pilot--2026-12-19).
+For [#670](https://github.com/berkeleynerd/silver/issues/670), use the next
+compatible group of authorized increments after #661. Keep one candidate
+frozen and prepare at most two independent increments while it runs.
+Dispatch on readiness within the existing eight-CPU allocation. Retain full
+assurance, independent review and owner merge authority. The
+[assessment order](../roadmap.md#build-and-proof-performance-tracking--2026-11-29)
+leaves #661 and factory deferral intact. No new feature or persistent
+service is authorized.
+
 ## 2026-12-19 — Merge the adventure study and implement bounded input
 
 The owner instructed **“Merge and proceed.”** following the

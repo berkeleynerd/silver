@@ -568,6 +568,19 @@ Worca remains stopped. No other feature proposal is removed by this priority.
 
 ### Build and proof performance tracking — 2026-11-29
 
+**Current assessment order, 2026-12-19.** Start with the cost of verifying
+the compiler under [#373](https://github.com/berkeleynerd/silver/issues/373).
+Use [#626](https://github.com/berkeleynerd/silver/issues/626)'s phase
+measurements on retained journals. The [five-delivery replay](docs/evidence/verification-queue-373-20261219/README.md)
+identifies repeated late native failures for diagnosis. Pursue one measured
+helper under [#381](https://github.com/berkeleynerd/silver/issues/381) if
+justified. After #661, use the next compatible group of authorized increments
+for [#670's bounded queue pilot](docs/proof-iteration-efficiency.md#verification-queue-pilot--2026-12-19).
+Start ready work as resources allow and compare with ordinary shared validation.
+Follow measured costs into Lean source checks (#433) or application proof
+workers (#432). The conditions on #382 and the separate scopes of #435
+and #475 below stand. The language delivery order and Oracle are unchanged.
+
 **December 3 follow-up:** the owner-approved #466 review response records
 [#475](https://github.com/berkeleynerd/silver/issues/475) under #373 for the
 reported latency of a nested expression-function shape in the sequential
@@ -576,16 +589,15 @@ workstreams below. No experiment, solver-policy change or additional feature
 merge gate is selected. The [observation and scope](docs/proof-iteration-efficiency.md#nested-expression-function-portfolio-observation--2026-12-03)
 distinguish this question from #432's worker-allocation work.
 
-The owner approved reopening [#373](https://github.com/berkeleynerd/silver/issues/373)
+**November 29 plan.** The owner approved reopening [#373](https://github.com/berkeleynerd/silver/issues/373)
 as the ongoing performance umbrella. Its November 21 reduced delivery, closed
-children and milestone 24 remain complete. Current work organizes evidence and
+children and milestone 24 remain complete. The plan organized evidence and
 five bounded follow-ups, incorporating the owner-selected
 [external review refinements](docs/reviews/review-performance-tickets-20261129.md).
-All five implementation children remain Backlog behind #416 / PR #424; updating
-their remit precedes returning to #424. No new implementation milestone or
-feature merge is authorized.
+All five implementation children were deferred behind #416 / PR #424.
+This plan authorized no new implementation milestone or feature merge.
 
-The recommended assessment order is
+The November 29 assessment order was
 [#432 application-proof parallelism](https://github.com/berkeleynerd/silver/issues/432),
 then [#433 shared Lean source-check cost](https://github.com/berkeleynerd/silver/issues/433),
 then [#381 native helper/context and strategy](https://github.com/berkeleynerd/silver/issues/381).
