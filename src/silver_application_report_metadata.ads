@@ -36,6 +36,7 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
       --  The driver supplies these selectors from the admitted physical unit.
       Direct_Uses, Owner_Direct_Uses : Silver_Names.Operation_Set := (others => True);
       IO_Loaded : Boolean := True;
+      With_Input : Boolean := False;
       Enabled : Boolean := False;
       Scope : Report_Scope := Main_Report;
       Package_Name, Main_Name : Packages.Name_Span := Packages.No_Name;
@@ -72,6 +73,7 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
       Direct_Uses => (if Scope = Package_Report then Info.Direct_Uses else (others => True)),
       Owner_Direct_Uses => (if Scope = Package_Report then Silver_Names.No_Operations else (others => True)),
       IO_Loaded => Scope = Main_Report or else Info.IO_Loaded,
+      With_Input => False,
       Package_Name => (Info.Name_First, Info.Name_After), Main_Name => Info.Main_Name,
       Protected_Object => Info.Protected_Object, Protected_Spec_End => Info.Protected_Spec_End,
       Protected_Routine_Count => Info.Protected_Routine_Count,
