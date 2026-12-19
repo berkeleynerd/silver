@@ -165,6 +165,10 @@ through independent review. The [implementation](docs/local-input.md)
 uses 64 printable bytes and at most 112 attempts per call following a
 [comparison of three widths](docs/evidence/local-input-663-20261219/README.md).
 EOF, read error and lost framing survive repeated calls.
+The [Rosetta assessment](rosetta/assessment-line-input-20261219.md)
+maps `bounded-line-input` to [#668](https://github.com/berkeleynerd/silver/issues/668).
+A bounded command session still leaves Input loop, three Keyboard input
+tasks and Chat server open.
 The owner retains the feature merge decision.
 
 | Order | Required result | Issue |

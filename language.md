@@ -2066,7 +2066,9 @@ the associated report-capacity and validation evidence.
 
 ### Statement sequences and fixed-bound assignment
 
-Every output-capable body contains a nonempty sequence of these statements:
+The ordinary static, argument and finite package forms use the following
+nonempty statement sequences. The [local input form](#bounded-local-line-input)
+has its own restricted statements and conditions.
 
 ```text
 statements       ::= statement { statement }
@@ -2362,6 +2364,7 @@ The catalogue uses these construct identifiers:
 | Capability | Admitted scope |
 | --- | --- |
 | `main_procedure`, `spark_mode_on`, `null_statement` | Fixed Main skeleton, required pragma, separate null shell and basic null statements. |
+| `line_input_context`, `bounded_line_input` | Sole child context, sequential Main, positional reads on three distinct variables, literal replies and the [bounded control and guard subset](#bounded-local-line-input). |
 | `runtime_context`, `argument_context` | Grouped, reordered or repeated with/use clauses for the selected runtime packages in each physical unit; with precedes use. |
 | `string_literal`, `named_string_constant`, `named_string_variable` | Restricted literals and ordered initialized constant/mutable declarations. |
 | `string_copy` | Snapshot initialization and current name reads for compatible assignments. |
@@ -2532,6 +2535,11 @@ safety-check class or authored contract. The Linux
 delivery record covers these producer assumptions and the repaired source
 correspondence for ordered procedure-output assignments.
 [Delivery assurance](docs/scalar-expression-calls.md#delivery-assurance-and-validation)
+
+In the local input form an overwritten read can produce an advisory for
+each of the three actuals and for the reader's ghost observations `Stop`,
+`Bytes` and `Used`. These are flow messages about unused results. They give
+no credit for initializing an output, checking a slice or proving the reader.
 
 All output policies classify finite lists of the exact `INEFFECTIVE` initializer
 advisory. Assignment-bearing policies also classify the exact `unused assignment`

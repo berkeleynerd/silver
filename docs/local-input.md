@@ -49,6 +49,66 @@ keyboard device control or indefinite loop. The
 [Rosetta assessment](../rosetta/assessment-line-input-20261219.md)
 keeps those requirements separate.
 
+## Report capacity
+
+The [producer and projection account](report-capacity.md#retained-data-envelope)
+applies to the pinned FSF producer. For each successful report the streaming
+reader replaces only the immediate proof trees with empty objects. The raw
+file stays intact. The fixed allowances include full-width coordinates,
+including columns after tabs, record punctuation, timing keys and prover
+statistics. This calculation assumes the documented producer fields and
+complete evidence. It does not bound arbitrary JSON or failing reports.
+
+Let `S` be the original source size in bytes, at most 4,096. The sole
+child context excludes application packages, user routines, arrays other
+than the fixed String buffers, arithmetic and general expressions. The
+driver disables loop unrolling. A read consumes whole objects with the
+exact types and bounds of the formals. No narrow scalar copy-back or
+dynamic array length remains. The literal initializers, comparisons,
+replies and loop endpoints have static sizes and ranges. Each prefix
+slice has two fixed endpoints with at most a range check per endpoint.
+Charge both at every source byte. This counts generated report records
+separately from the larger conservative set of semantic checks in
+[Lean](../proof/Silver/LocalInputChecks.lean).
+
+At each source position allow one ineffective statement, initializer or
+assignment diagnostic and one unreachable diagnostic. The producer
+deduplicates flow messages across paths at the same position. In addition,
+a read can yield three actual-target and three ghost-target messages.
+A reply can yield four ghost-target messages. Read and reply are distinct
+sites. Thus eight messages per byte cover every position, even charging
+the two general diagnostics at every call. Each message contains at
+most one author identifier beyond fixed text. Charge the whole source
+for that identifier on every message. ASCII identifiers need no JSON
+escaping. User variables introduce no separate callable entities.
+
+| Retained Main component | Byte allowance |
+| --- | ---: |
+| Range records | `2 × S × 2,048` |
+| Flow records with names | `8 × S × (1,024 + S)` |
+| Metadata | 65,536 |
+| **Total at the source limit** | **184,614,912** |
+
+This fits the existing 268,435,456-byte Main domain. Main has one owned
+entity, at most two callees and at most two claim roots. The child has
+two owned entities, two imported operations and three roots. The import
+unit has two entities and no roots. These all fit the existing metadata
+ledger of eight entities, five owned scopes and ten roots with 24
+dependency tokens each. The [reader table](../src/silver_input_reports.ads)
+accounts for 17 proof records, including initialization and preservation
+of four invariants, and eight flow records. Its retained allowance is
+`65,536 + 17 × 2,048 + 8 × 1,024 = 108,544` bytes. The import unit needs
+only the metadata allowance. Each fits 262,144 bytes. The four common
+runtime reports keep their existing independent bounds. The
+[capacity tests](../tests/test_capacity.py) check the arithmetic against
+the configured limits.
+
+In Linux probes a Main with 77 read sites produced 462 flow advisories
+and a 206,970-byte raw report. A 4,096-byte Main with 155 prefix tests
+produced 155 Main proof checks and a 248,835-byte raw report. The
+corresponding child and import files measured 31,648 and 1,133 raw
+bytes. These are observations before projection.
+
 ## Validation in progress
 
 The [first integrated session](evidence/line-input-667-20261219/interactive.txt)

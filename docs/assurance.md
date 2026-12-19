@@ -2089,8 +2089,9 @@ These specifications describe byte traversal, quoted strings, nesting, audited
 fields, entities, dependencies and every emitted record, without calling the
 executable acceptance traversal. Shared elementary predicates and immutable
 tables do not replace that refinement. Retained application audit data has a
-268,435,456-byte domain under the [package capacity account](bounded-library-packages-report-capacity.md);
-runtime data retains 262,144 bytes. These are storage
+268,435,456-byte domain. The [package account](bounded-library-packages-report-capacity.md)
+and the [separate input Main account](local-input.md#report-capacity)
+cover disjoint compositions. Each runtime report retains 262,144 bytes. These are storage
 bounds after the streaming projection of unaudited `check_tree` values, not
 limits on original evidence-file length. The original reports remain unchanged,
 and every record and policy-relevant field remains in the audited input.
