@@ -1,7 +1,7 @@
 module
 
 public import Silver.StaticTaskSourceSafety
-public import Silver.ProtectedToolSafety
+public import Silver.ProtectedToolDomain
 
 @[expose] public section
 noncomputable section

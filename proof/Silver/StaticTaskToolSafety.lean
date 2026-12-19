@@ -1,6 +1,7 @@
 module
 
 public import Silver.StaticTaskToolDomain
+public import Silver.ProtectedToolSafety
 public import Silver.StaticTaskQueueExamples
 
 @[expose] public section
