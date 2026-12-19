@@ -60,6 +60,8 @@ CERTIFICATE_MODULES = (
 # These constants have dedicated checked rendering or capture proofs. Their
 # byte dependencies remain explicit and equally pinned.
 EXTRA_SOURCE_BINDINGS = {
+    "InputProfileSpecSource": ("inputProfileSpec", "silver_input_profile.ads"),
+    "InputProfileBodySource": ("inputProfileBody", "silver_input_profile.adb"),
     "DriverSource": ("driver", "silver.adb"),
     "AssessmentSource": ("assessment", "silver_protected_report_evidence.ads"),
     "ApplicationReportMetadataSource": ("applicationReportMetadata", "silver_application_report_metadata.ads"),

@@ -173,6 +173,24 @@ lean_lib InputLibcSpecSource where
   globs := #[.one `Silver.InputLibcSpecSource]
   needs := #[inputLibcSpecSource]
 
+input_file inputProfileSpecSource where
+  path := "../src/silver_input_profile.ads"
+  text := false
+
+lean_lib InputProfileSpecSource where
+  roots := #[]
+  globs := #[.one `Silver.InputProfileSpecSource]
+  needs := #[inputProfileSpecSource]
+
+input_file inputProfileBodySource where
+  path := "../src/silver_input_profile.adb"
+  text := false
+
+lean_lib InputProfileBodySource where
+  roots := #[]
+  globs := #[.one `Silver.InputProfileBodySource]
+  needs := #[inputProfileBodySource]
+
 lean_lib ArgumentsSpecSource where
   roots := #[]
   globs := #[.one `Silver.ArgumentsSpecSource]
