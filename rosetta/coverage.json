@@ -41,7 +41,8 @@
   "library-level-protected-objects",
   "static-protected-task-loops",
   "protected-entry-barriers",
-  "periodic-protected-worker"
+  "periodic-protected-worker",
+  "scalar-worker-computation"
  ],
  "tasks": {
   "100 doors": {
@@ -1692,7 +1693,7 @@
    "effects": [
     {
      "effect": "clock",
-     "explanation": "The integrator reads the current time to get t0 and t1 for each trapezoid step, and the test measures elapsed time."
+     "explanation": "The integrator reads the time of successive samples to calculate each trapezoid update."
     },
     {
      "effect": "delay",
@@ -1700,24 +1701,19 @@
     },
     {
      "effect": "console-output",
-     "explanation": "The integrated output S is printed to check that it is approximately 0."
+     "explanation": "The demonstration can report the queried integral to show that it is approximately zero."
     }
    ],
    "features": [
     "tasking",
-    "floating-point",
-    "enumerations",
-    "records",
-    "loops",
-    "subprograms",
-    "packages"
+    "floating-point"
    ],
-   "summary": "The timed mailbox combines a periodic protected procedure with one waiting entry caller. The integrator needs successive time measurements for trapezoid integration, concurrent clients that set its input and query its result, and a separate timed test of the numeric result.",
+   "summary": "The scalar worker can compute privately before publishing to protected state. The active integrator needs successive clock readings, trapezoid updates for a time-dependent input, and callable methods to set the input and query the accumulated result. The demonstration also needs its own two timed waits.",
    "confidence": "medium",
    "review": {
-    "date": "2026-12-18",
-    "record": "assessment-periodic-mailbox-20261218.md#other-tasking-assessments",
-    "method": "Compared the captured task and previous assessment with the combined grammar and original periodic mailbox units."
+    "date": "2026-12-19",
+    "record": "assessment-scalar-workers-20261219.md#active-object",
+    "method": "Compared captured revision 413970 and the earlier periodic mailbox assessment with the scalar worker grammar, catalogue and original sample units."
    }
   },
   "Add a variable to a class instance at runtime": {
@@ -10313,19 +10309,20 @@
    "conflicts": [],
    "effects": [
     {
-     "effect": "arguments",
-     "explanation": "The server takes the listening port as its one command-line argument."
-    },
-    {
      "effect": "network",
-     "explanation": "The server listens on a TCP socket, accepts telnet clients, and reads and writes their lines."
+     "explanation": "The server accepts Telnet clients, reads their nicknames and messages, and broadcasts messages and arrival and departure notices."
     }
    ],
    "features": [
     "tasking"
    ],
-   "summary": "The task needs a listening socket, several clients served at once, and a shared client list, all of which are network and concurrency effects rather than conflicts. A Silver-friendly version uses a fixed number of client slots, each handled by a task declared statically, with bounded nickname and line lengths and a specified outcome for overlong input. Nothing in the task requires exceptions, assertions, access types, or recursion, so the only SPARK feature beyond today's Silver is tasking.",
-   "confidence": "medium"
+   "summary": "The scalar worker illustrates private computation before publication to protected state. The chat server needs Telnet sessions for several connected users, nickname and message handling, broadcasts to other connected users, and arrival and departure notices.",
+   "confidence": "medium",
+   "review": {
+    "date": "2026-12-19",
+    "record": "assessment-scalar-workers-20261219.md#chat-server",
+    "method": "Compared captured revision 414107 with the scalar worker grammar, catalogue and original sample units. The archived Ada solution takes a port argument. The task leaves port selection open."
+   }
   },
   "Chebyshev coefficients": {
    "revision": 415360,
@@ -21740,12 +21737,12 @@
    "features": [
     "tasking"
    ],
-   "summary": "The combined form can delay a signal to a waiting peer, and a nonclearing entry can leave the flag set. The task requires the event to stay signaled until an explicit reset. The 100 ms mailbox sample clears Pending on Take and the combined form has no independent Reset operation. A 1000 ms period can express the demonstration's delay but leaves the reset requirement unmet.",
+   "summary": "The worker entry can wait on a Boolean flag, and its third protected operation is reached only as the receiving worker publishes the function result. A manual-reset event stays signaled until an independent, explicit reset. The demonstration signals a waiting task after one second. The scalar worker form has no timed release and the periodic mailbox form has no independent reset.",
    "confidence": "high",
    "review": {
-    "date": "2026-12-18",
-    "record": "assessment-periodic-mailbox-20261218.md#events",
-    "method": "Compared the manual-reset event and one-second demonstration in captured revision 412774 with the combined grammar and original periodic mailbox units."
+    "date": "2026-12-19",
+    "record": "assessment-scalar-workers-20261219.md#events",
+    "method": "Compared captured revision 412774 and the earlier periodic mailbox assessment with the scalar worker grammar, catalogue and original sample units."
    }
   },
   "Evolutionary algorithm": {
