@@ -306,6 +306,59 @@
       }
     },
     {
+      "id": "bounded_line_input",
+      "ada_kind": "procedure_call_statement",
+      "conditions": {
+        "context": "with Silver_IO.Input;",
+        "unit": "sole context of sequential Main, at least one syntactic read",
+        "operation": "Silver_IO.Input.Read_Line",
+        "actuals": [
+          "writable String (1 .. 64)",
+          "writable Integer length",
+          "distinct writable Integer status"
+        ],
+        "associations": "positional whole objects only",
+        "objects": "initialized String of 64 printable bytes, Integer in 0 .. 4096 at initialization, Boolean literal",
+        "statements": [
+          "read",
+          "qualified Silver_IO.Put_Line of a literal",
+          "Boolean literal assignment",
+          "null",
+          "if/elsif/else",
+          "forward counted for loop"
+        ],
+        "guards": "optional not on flag, Integer or loop index compared with decimal, fixed prefix slice compared with equal-length literal, homogeneous and then or or else chains",
+        "comparisons": [
+          "=",
+          "/="
+        ],
+        "numeric_literals": "decimal 0 .. 4096 without leading zeroes",
+        "descriptor": 0,
+        "delimiter_byte": 10,
+        "payload_bytes": 64,
+        "attempts_per_call": 112,
+        "printable_bytes": [
+          32,
+          126
+        ],
+        "status": [
+          "complete",
+          "too long",
+          "end of input",
+          "read error",
+          "framing lost",
+          "incomplete at EOF",
+          "nonprintable"
+        ],
+        "failure_exit_statuses": [
+          3,
+          4
+        ],
+        "terminal": "EOF including discard, error or exhaustion prevents every later read from consuming data",
+        "result": "space padding after the exact payload, length zero and all spaces on every nonzero status"
+      }
+    },
+    {
       "id": "runtime_context",
       "ada_kind": "with_clause",
       "conditions": {

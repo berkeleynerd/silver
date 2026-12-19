@@ -101,6 +101,11 @@ class SilverIntegrationTests(unittest.TestCase):
         self.assertIs(catalogue["additional_constructs"], False)
         self.assertEqual(catalogue["schema_version"], 1)
         constructs = {item["id"]: item for item in catalogue["constructs"]}
+        reader = constructs["bounded_line_input"]["conditions"]
+        self.assertEqual(reader["operation"], "Silver_IO.Input.Read_Line")
+        self.assertEqual((reader["payload_bytes"], reader["attempts_per_call"]), (64, 112))
+        self.assertEqual(reader["failure_exit_statuses"], [3, 4])
+        self.assertEqual(len(reader["status"]), 7)
         self.assertEqual(constructs["string_literal"]["conditions"]["final_bracket_boundary"],
                          "if a literal's final decoded character is [, its closing quote cannot "
                          "immediately precede an ASCII letter, digit or underscore")
