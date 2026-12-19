@@ -151,17 +151,24 @@ def evidence : Evidence :=
     .count (.equal .routines .protectedRoutines), .count (.within .routines .workers),
     .main, .workers, .covered]⟩
 
+/-- Decimal ordinals and field counts on the scalar evidence path.
+Compute the one- and two-digit cases directly as characters. -/
+def decimal (n : Nat) : List Char :=
+  if n < 10 then [Char.ofNat (48 + n)]
+  else if n < 100 then [Char.ofNat (48 + n / 10), Char.ofNat (48 + n % 10)]
+  else (toString n).toList
+
 def scalarBounds (r : Recipe) : List Char :=
-  driver_chars% r###"if Info.Protected_Routine_Count = "### ++ (toString r.actions).toList ++
+  driver_chars% r###"if Info.Protected_Routine_Count = "### ++ decimal r.actions ++
   driver_chars% r###" then
         Packages.Complete_Metadata (Source, Info) and then Packages.Has_Main_Declaration (Source, Info)
-        and then Info.Export_Count = 0 and then Info.Parameter_Count = "### ++ (toString r.formals).toList ++
+        and then Info.Export_Count = 0 and then Info.Parameter_Count = "### ++ decimal r.formals ++
   driver_chars% r###"
-        and then Info.State_Count > 0 and then Workers.Count = "### ++ (toString r.tasks).toList ++
+        and then Info.State_Count > 0 and then Workers.Count = "### ++ decimal r.tasks ++
   driver_chars% r###"
-        and then Info.Routines ("### ++ (toString r.helper).toList ++
+        and then Info.Routines ("### ++ decimal r.helper ++
   driver_chars% r###").May_Read = Packages.Empty_State_Set
-        and then Info.Routines ("### ++ (toString r.helper).toList ++
+        and then Info.Routines ("### ++ decimal r.helper ++
   driver_chars% r###").May_Write = Packages.Empty_State_Set
         and then Silver_Static_Task_Reports.Valid
           (Source, (Metadata.For_Package (Info) with delta Workers => Workers),
