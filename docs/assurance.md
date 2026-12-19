@@ -1793,9 +1793,11 @@ ordering, not an embedded Lean source certificate for the complete CLI.
 
 ## Selected library sources and evidence
 
-Every output project selects the unchanged application `main.adb` and exactly
-six library files: IO and Arguments specifications/bodies, plus Output_Libc and
-Runtime interface specifications. Null projects select only Main. Bootstrap
+Every output project selects the unchanged application `main.adb` and six
+common library files including IO and Arguments specifications/bodies, plus Output_Libc and
+Runtime interface specifications. The input route also selects the child
+specification/body and its `Silver_Input_Libc` interface. Null projects
+select only Main. Bootstrap
 embeds exact library bytes in `Silver_Library_Sources`; the compiler compares
 installation files with them before capture. The compiler audit checks that
 generated binding, and Lean reads the authoritative library files directly.
@@ -1804,7 +1806,7 @@ Lean validation. This binds source selection, not compiler-binary identity.
 
 `Silver_Libraries` verifies capture/reread equality. The driver checks the same
 captured source set before proof, build and publication, and rereads application
-and library snapshots after proof/build. All four runtime reports are required.
+and library snapshots after proof/build. All four common runtime reports are required.
 `Complete_Runtime_Proof` checks full selected entity coverage, completed analysis,
 every flow/proof record, approved dependency assumptions, and absence of skipped,
 assumed, justified or unexpected warning records. Both owned-body reports require nonempty
@@ -1812,6 +1814,34 @@ checks. IO requires proved Put and Put_Line postconditions, and Arguments requir
 a proved First_Or_Default postcondition. The two interfaces require full package
 coverage and specification coverage for exactly
 the approved imports. No historical check total substitutes for coverage.
+
+### Sequential local input
+
+The [input language](../language.md#bounded-local-line-input) is disjoint
+from the argument and package forms. It adds two mandatory library reports.
+The import interface covers only its package and the external
+`Read_Byte` specification. The reader covers its package, `Read_Line`,
+eight flow duties and seventeen proof duties. Sites distinguish
+initialization from preservation even at a shared source position.
+They include the external call precondition, buffer and observation
+indices, loop invariants and the postcondition. The
+[external read itself](trusted-boundary.md#standard-input) remains trusted.
+
+The application has no local routines. The assigned-output report
+policy uses a separate input flag and the presence of a syntactic
+reply. The reader may run zero times. Source occurrences and calls
+surviving producer elimination are different inventories. The Python
+audit compares original call locations with both ALI phases, checks
+the retained call dependencies and matches Main range proofs to the
+Why work order and the source slices. All selected library obligations
+remain required even for an empty iteration range.
+
+The [capability record](local-input.md) distinguishes focused results
+from the complete checkpoint. The discharge argument requires coverage
+for all syntactic paths and all input replies. The external tools must
+faithfully generate or statically eliminate each obligation, finish
+the bounded proof and preserve observable execution in the built
+program. The operation count assumes completed external calls.
 
 ### Source-selected application policies
 

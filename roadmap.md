@@ -36,12 +36,13 @@ bytes with no charged arithmetic or concatenation operators.
 [Linux checks and review](docs/evidence/scalar-workers-619-20261218/delivery/README.md) cover
 both declaration orders.
 
-A [scripted two-room adventure](docs/evidence/local-command-659-20261219/key.adb)
-now runs in Silver with inventory, a key and a locked door. It uses
-3,258 bytes and no charged operators. Only a separate Ada/SPARK probe
-accepts live commands. The [assessment](docs/research/local-command.md)
-led to the [bounded local input plan](docs/local-input.md). The owner
-selected this work with unchanged source and operator limits.
+The [scripted adventure](docs/research/local-command.md) now has a
+playable counterpart in [Lantern Tower](samples/lantern_tower.adb).
+It reads local commands for up to 24 turns, with inventory, a key and
+a locked door. Its 3,587 bytes use no charged arithmetic or concatenation
+operators. [Validation is in progress](docs/local-input.md). The next
+question is how two independent sessions would fit, including the
+transport and isolation needed for chat.
 
 **How we'll recognize progress.** These are proposed demonstrations for
 choosing future work. Their implementation and exact bounds remain open.
@@ -160,9 +161,10 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 **Selected on 2026-12-19 — [bounded local input #661](https://github.com/berkeleynerd/silver/issues/661).**
 The [owner decision](docs/session-memory.md#2026-12-19--merge-the-adventure-study-and-implement-bounded-input)
 selects [milestone 32](https://github.com/berkeleynerd/silver/milestone/32)
-through independent review. The [plan](docs/local-input.md) calls for a
-playable single-user adventure. Compare payload widths before choosing
-one. Specify terminal state and failure behavior for repeated calls.
+through independent review. The [implementation](docs/local-input.md)
+uses 64 printable bytes and at most 112 attempts per call following a
+[comparison of three widths](docs/evidence/local-input-663-20261219/README.md).
+EOF, read error and lost framing survive repeated calls.
 The owner retains the feature merge decision.
 
 | Order | Required result | Issue |

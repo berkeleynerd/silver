@@ -171,9 +171,9 @@ Ada's minimum implementation requirements alone do not establish it. See the
 
 ## Grammar and capabilities
 
-The finite language has the separate null program and two output-capable
-shells for static statements and argument-input statements. They share
-ordered declarations and finite statement sequences.
+The finite language has a null program, a [local line reader](#bounded-local-line-input)
+and two other output-capable shells for static statements and argument-input
+statements. The last two share ordered declarations and finite statement sequences.
 An output-capable shell need not actually call output. Earlier output, assignment
 and branch-selected samples are instances of these shared rules. A separate
 bounded package form admits persistent protected calls from static workers.
@@ -191,7 +191,7 @@ begin
 end Main;
 ```
 
-Every single-unit output-capable shell has a `with` clause naming `Silver_IO`. The
+The static and argument shells have a `with` clause naming `Silver_IO`. The
 argument-input shell also names `Silver_Arguments`. A static shell may import
 `Silver_Arguments` for unused procedure bodies without acquiring input. A `with`
 clause alone does not select the argument shell. A resolved Main call that
@@ -209,9 +209,98 @@ expression. Initializers, assignment values, comparison operands and output
 share that expression grammar.
 These are grammar metavariables; authors write ordinary Ada source.
 
+### Bounded local line input
+
+The sole context `with Silver_IO.Input;` selects a separate sequential
+form of Main. Its child package provides a line reader and makes the
+parent visible for replies. [Lantern Tower](samples/lantern_tower.adb)
+uses the following pattern to distinguish a whole command from a prefix.
+
+```ada
+with Silver_IO.Input;
+procedure Main is
+   pragma SPARK_Mode (On);
+   Line : String := "                                                                ";
+   N : Integer := 0;
+   Status : Integer := 0;
+begin
+   Silver_IO.Input.Read_Line (Line, N, Status);
+   if Status = 0 and then N = 4 and then Line (1 .. 4) = "look" then
+      Silver_IO.Put_Line ("Hall.");
+   end if;
+end Main;
+```
+
+Only the following declarations and statements apply in this form.
+All source, identifier, literal and token boundaries still apply. The
+4,096-byte source limit includes the buffer initializer. No arithmetic
+or concatenation is available here.
+
+* Declare one initialized variable per declaration. Use `S : String := L;`
+  with exactly 64 decoded printable characters, `I : Integer := d;` or
+  `B : Boolean := True;` or `False` as the initializer. Every `d` in this
+  form is an unsigned decimal numeral from 0 through 4096 with no leading
+  zeroes except `0`. The String has bounds 1 through 64. The Integer
+  object retains its full type.
+* Use distinct names for variables and active loop indices, ignoring
+  ASCII case. Exclude reserved words and `String`, `Integer`, `Boolean`,
+  `True`, `False` and `Silver_IO`. An index leaves scope at its loop end.
+* Include at least one syntactic `Silver_IO.Input.Read_Line (S, I, J);`.
+  Pass a whole String variable and two distinct whole Integer variables
+  positionally. The second receives the length and the third the status.
+  All three are overwritten on every return. Even a read inside a skipped
+  branch or an empty loop counts for admission.
+* Other simple statements are `Silver_IO.Put_Line (L);` with one printable
+  String literal, `B := True;`, `B := False;` and `null;`.
+* Use nonempty statement sequences in Main, in each arm of an
+  `if` statement (with optional `elsif` arms and optional `else`), and in
+  each `for K in d .. d loop ... end loop;`. Nesting is allowed.
+  Iteration is forward, including both bounds, with zero iterations
+  when the lower bound exceeds the upper bound.
+* A guard is a Boolean variable, its negation with `not`, an Integer
+  variable or in-scope index compared with `d`, or a fixed prefix
+  `S (1 .. k)` compared with a String literal of exactly `k` decoded
+  characters, where `k` is a numeral from 1 through 64. Use `=` or `/=`.
+  Chain these tests with only `and then` or only `or else` per guard.
+  Evaluate left to right with short circuiting. Only the selected arm runs.
+
+The input form has no `use` clauses, other imports, application packages,
+user routines, tasks, command-line operations or indefinite loops.
+The context and expression alternatives below belong to the other forms.
+
+#### Returned lines and terminal states
+
+Each call starts at the current position of standard input. It requests
+one byte at a time, up to 112 attempts, stopping at the first LF (10),
+EOF or reported error. A request can block. The limit bounds calls to
+the external reader and gives no elapsed-time guarantee. Spaces count
+as data. CR (13) is invalid payload, including in a raw CR LF pair.
+
+| Status | First stop and preceding payload | Next call |
+| --- | --- | --- |
+| 0 | LF after 0–64 bytes, all printable ASCII (32–126) | Start just after LF |
+| 1 | LF or EOF after 65–111 bytes, regardless of content | Continue after LF or remember EOF |
+| 2 | EOF before any data, or remembered EOF | Return 2 |
+| 3 | Read error at any attempt | Return 3 |
+| 4 | 112 bytes without LF | Return 4 |
+| 5 | EOF after 1–64 bytes, regardless of content | Return 2 |
+| 6 | LF after 1–64 bytes including a nonprintable byte | Start just after LF |
+
+On success, the length excludes LF. The buffer holds the exact payload
+followed by spaces. Every other status gives length zero and 64 spaces.
+EOF, error and lost framing persist across intervening statements.
+Further reads in these states make zero external attempts. Even ignoring
+the status cannot expose a discarded suffix as a new line.
+
+Statuses 3 and 4 set process failure. Neither the reader nor later
+successful output clears a previous failure. Statements continue in
+source order. A returning reply completes its ordinary output and flush
+handling before the next read. See the [external input assumptions](docs/trusted-boundary.md#standard-input)
+and [validation record](docs/local-input.md).
+
 ### Context clauses and call names
 
-In a finite application the context before `procedure Main` or before the
+In the static, argument and finite package forms the context before `procedure Main` or before the
 selected application package body may name the two approved runtime packages
 in grouped or separate clauses. Each physical unit draws runtime visibility
 from its own context clauses.
@@ -2524,12 +2613,15 @@ Authors supply neither contracts nor proof annotations. Admission, proof and
 compilation use the same source bytes. Main is snapshotted as `main.adb`.
 Package applications copy their original specification and body under the
 physical workspace stem defined in the bounded library package section.
-All three snapshots are rechecked after proof and build. Every output
-shell and persistent task application selects the same six library files:
+All three snapshots are rechecked after proof and build. Every non-null
+application selects six common library files including
 the `Silver_IO` spec/body,
 `Silver_Output_Libc` spec, `Silver_Arguments` spec/body and `Silver_Runtime` spec.
 The compiler copies them unchanged, checks their identity after proof and build,
-and audits all four library-unit reports. Null selects no libraries. A proof or
+and audits all four library-unit reports. The local input form also selects
+the `Silver_IO.Input` spec/body and `Silver_Input_Libc` spec under the same
+checks. This brings its total to nine library files and six library reports
+in addition to Main. Null selects no libraries. A proof or
 build failure for admitted source is an implementation/toolchain defect; a
 specified environmental execution failure is an outcome, not source rejection.
 

@@ -1,0 +1,42 @@
+Original bytes 3587
+{'units': 7, 'entities': 21, 'flow_checks': 27, 'proof_checks': 72, 'limitation_notes': 0, 'imported_entities': 7, 'trusted_math_notes': 0, 'vendor_spec_entities': 0, 'array_initialization_advisories': 0, 'operator_reassociation_advisories': 0, 'assignment_advisories': 7, 'image_advisories': 0, 'termination_checks': 0, 'initialization_checks': 0}
+All manifest cases passed.
+Lantern Tower | Reach the beacon in 24 turns.
+Hall. A brass key glints by the north door. Type help for commands.
+> 'look'
+Hall. A brass key lies by the north door.
+> 'go north'
+The north door is locked.
+> 'unlock'
+You need a key.
+> 'inventory'
+Empty.
+> 'take key'
+Taken.
+> 'take key'
+No key here.
+> 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+Too long. Try up to 64 characters.
+> 'unlock\r'
+Use printable ASCII.
+> 'inventory'
+Brass key.
+> 'go north'
+The north door is locked.
+> 'unlock'
+The lock clicks open.
+> 'go north'
+Tower. You light the beacon. The fleet is safe!
+> 'look'
+Tower. The harbor shines below. Stairs lead south.
+> 'go south'
+Back in the Hall.
+> 'look'
+Hall. The tower lies north.
+> 'unlock'
+Already open.
+> 'inventory'
+Brass key.
+> EOF
+Turn exhaustion passed.
+Reported read error after prefix, exit 1.

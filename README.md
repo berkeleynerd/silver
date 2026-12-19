@@ -5,6 +5,14 @@ and Silver assurance a property of language membership. Developers write
 ordinary Ada/SPARK source without contracts or proof annotations. The governing
 requirements are in [oracle.md](oracle.md).
 
+[Lantern Tower](samples/lantern_tower.adb) is a single-player dungeon
+written in 3,587 bytes of ordinary Silver. With a built compiler, run
+`silver compile samples/lantern_tower.adb`, then start the executable
+printed by the compiler. Try `go north`, `take key`, `inventory`,
+`unlock` and `go north` again. Use `help` for the command list.
+The game gives you 24 turns. [Line input rules](language.md#bounded-local-line-input)
+and [validation status](docs/local-input.md) describe the limits.
+
 The [scalar expression-call extension](docs/scalar-expression-calls.md) supports
 ordinary operator spelling, nested calls, call initializers and bounded
 expression-function bodies. Its [delivery checkpoint](docs/scalar-expression-calls.md#delivery-assurance-and-validation)
