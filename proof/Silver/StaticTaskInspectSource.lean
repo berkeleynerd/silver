@@ -1,6 +1,7 @@
 module
 
 public import Silver.StaticTaskInspectChecks
+public import Silver.ScalarWorkerInspectBridge
 public import Silver.StaticTaskMain
 public import Silver.ApplicationAdmissionBudget
 public import Silver.PeriodicSourceBounds
@@ -47,8 +48,9 @@ theorem read_workers (text : Source) (start : Nat) (info : Metadata) (ds : List 
 
 variable {ctx : Context} {sources : Bundle}
 
-/-- Lift the same selected invocation to the full original compiler and
-both task suffix functions. Inputs include malformed layouts. -/
+/-- Correspondence for the static and periodic projection. The complete
+dispatcher is checked below, including the early scalar return. Inputs
+include malformed layouts. -/
 theorem correspondence (ctx : Context) (sources : Bundle) (bounded : sources.Representable) :
     Silver.Source.lex Silver.Source.outputProfileSpec = some Silver.Source.outputSpecTokens ∧
     Silver.Source.lex Silver.Source.outputProfileBody = some Silver.Source.outputBodyTokens ∧
@@ -160,8 +162,9 @@ private theorem packed_prefixes (specification body main : Source) :
     simpa only [List.length_append] using
       (List.take_append_length (l₁ := specification ++ body) (l₂ := main ++ pad))
 
-/-- No intervening bytes, rewritten unit, fabricated package footer or
-separate invocation of the terminating application reader. The equations
+/-- On the static and periodic projection there are no intervening bytes,
+rewritten unit, fabricated package footer or separate invocation of the
+terminating application reader. The equations
 hold even on rejection. An accepted run supplies the exclusion and every
 obligation of this very inventory. -/
 theorem original_units (ctx : Context) (specification body main : Source)
@@ -194,3 +197,20 @@ theorem original_units (ctx : Context) (specification body main : Source)
   exact ⟨exclusion a, a.admitted success⟩
 
 end Silver.Packages.ProtectedObjects.StaticTasks.InspectNative
+
+namespace Silver.Packages.ProtectedObjects.ScalarWorkers.InspectNative
+open ApplicationUnits
+open ScalarFunctions.Initializers.MainPhysical.Application.CurrentTools (Context)
+
+/-- The unique full-source lexical selections and the interpreted dispatcher
+refer to the same typed command trees. This includes both return variants
+and the common No_Tasks result on rejection. -/
+theorem correspondence (ctx : Context) (sources : Bundle) (bounded : sources.Representable) :
+    Silver.Source.lex Silver.Source.outputProfileSpec = some Silver.Source.outputSpecTokens ∧
+    Silver.Source.lex Silver.Source.outputProfileBody = some Silver.Source.outputBodyTokens ∧
+    StaticTasks.InspectNative.Checked Silver.Source.outputSpecTokens Silver.Source.outputBodyTokens ∧
+    Meaning ctx sources bounded :=
+  ⟨Silver.Source.outputSpecTokens_correct, Silver.Source.outputBodyTokens_correct,
+    StaticTasks.InspectNative.actual, interpreted ctx sources bounded⟩
+
+end Silver.Packages.ProtectedObjects.ScalarWorkers.InspectNative
