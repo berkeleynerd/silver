@@ -26,6 +26,8 @@ class ScalarWorkerAudit(unittest.TestCase):
                 self.assertEqual(self.audit(), record["summary"])
                 self.assertEqual(record["summary"]["flow_checks"], 23)
                 self.assertEqual(record["summary"]["proof_checks"], 52)
+                self.assertEqual(record["summary"]["termination_checks"], 1)
+                self.assertEqual(record["summary"]["initialization_checks"], 3)
 
     def test_proof_and_flow(self):
         for case in fixtures.RECORDS:
@@ -65,6 +67,20 @@ class ScalarWorkerAudit(unittest.TestCase):
                 path.write_bytes(original.replace(old, new))
                 with self.assertRaises(EvidenceError):
                     self.audit()
+
+    def test_input_advisories_require_original_name_site_and_rule(self):
+        self.load("unused")
+        path = self.reports / (fixtures.PACKAGE + ".spark")
+        original = path.read_bytes()
+        for field, value in (("col", 25), ("line", 12), ("entity", 4),
+                             ("rule", "UNUSED_INITIAL_VALUE"),
+                             ("message", {"text": 'unused variable "player"'})):
+            report = json.loads(original)
+            warning, = (row for row in report["flow"] if row["message"]["text"] == 'unused variable "Player"')
+            warning[field] = value
+            path.write_text(json.dumps(report))
+            with self.subTest(field=field), self.assertRaisesRegex(EvidenceError, "invalid static task action advisory"):
+                self.audit()
 
     def test_missing_flow_in_sarif(self):
         self.load("worker")

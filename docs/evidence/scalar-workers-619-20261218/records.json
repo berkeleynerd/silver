@@ -44,8 +44,8 @@
       "operator_reassociation_advisories": 0,
       "assignment_advisories": 0,
       "image_advisories": 0,
-      "termination_checks": 0,
-      "initialization_checks": 0
+      "termination_checks": 1,
+      "initialization_checks": 3
     }
   },
   "worker": {
@@ -93,8 +93,8 @@
       "operator_reassociation_advisories": 0,
       "assignment_advisories": 0,
       "image_advisories": 0,
-      "termination_checks": 0,
-      "initialization_checks": 0
+      "termination_checks": 1,
+      "initialization_checks": 3
     }
   },
   "unused": {
@@ -142,8 +142,8 @@
       "operator_reassociation_advisories": 0,
       "assignment_advisories": 2,
       "image_advisories": 0,
-      "termination_checks": 0,
-      "initialization_checks": 0
+      "termination_checks": 1,
+      "initialization_checks": 3
     }
   }
 }

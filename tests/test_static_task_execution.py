@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from contextlib import suppress
+import json
 import os
 from pathlib import Path
 import re
@@ -88,8 +89,9 @@ class StaticTaskExecutionTests(unittest.TestCase):
                 self.check_application(path, 2, package="protected_example", timeout=240)
 
     def test_scalar_worker_guarded_function(self) -> None:
-        # Check is a Why keyword. Both arithmetic and the assignment
-        # to the caller's private result cross a physical line.
+        # Check is a Why keyword. GNAT2Why also escapes Result, a name
+        # outside that keyword list. Both uses retain their full modules.
+        # Arithmetic and the private assignment cross a physical line.
         spec, body, main = scalar_worker_fixtures.units("feeder")
         body = body.replace("if Command = 101 then\n         Result := 1;",
                             "if Command < 100 then\n         Result := Command\n           + 1;")
@@ -102,9 +104,31 @@ class StaticTaskExecutionTests(unittest.TestCase):
             for path, source in zip(application_units(root, PACKAGE.lower()), (main, spec, body)):
                 source = (source.replace("Decode", "Check").replace("Request", "Input_Code")
                           .replace("Gate", "Mailbox").replace("Claim", "Publish")
-                          .replace("Worker", "Processor").replace("Candidate", "Output_Code"))
+                          .replace("Worker", "Processor").replace("Candidate", "Result"))
                 path.write_text(source, encoding="ascii")
             self.check_application(root, 2, timeout=240)
+
+    def test_scalar_worker_unused_initial_values(self) -> None:
+        # Each formal is read, but its value is overwritten before use.
+        spec, body, main = scalar_worker_fixtures.units("feeder")
+        body = body[:body.index("      begin\n         if Owner")] + """         Scratch : Integer := Player;
+      begin
+         Scratch := 0;
+         if Scratch = 0 then Owner := 0; end if;
+""" + body[body.index("      end Claim;"):]
+        body = body[:body.index("      Result : Integer")] + """      Result : Integer := Command;
+   begin
+      Result := 0;
+""" + body[body.index("      return Result;"):]
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for path, source in zip(application_units(root, PACKAGE.lower()), (main, spec, body)):
+                path.write_text(source, encoding="ascii")
+            executable = self.check_application(root, 2, timeout=240)
+            report = executable.parent.parent / "obj/gnatprove/protected_example~1.spark"
+            warnings = [row["message"]["text"] for row in json.loads(report.read_bytes())["flow"]
+                        if row["rule"] == "UNUSED_INITIAL_VALUE"]
+            self.assertCountEqual(warnings, ['unused initial value of "Player"', 'unused initial value of "Command"'])
 
     def test_scalar_worker_aggregate_limits(self) -> None:
         spec, body, main = scalar_worker_fixtures.units("worker")

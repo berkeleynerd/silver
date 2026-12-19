@@ -1501,15 +1501,16 @@ def why_definition(tree: dict, theory_name: str) -> list:
     return definitions[0]
 
 
-# GNATprove 16.1, why-keywords.adb Update_Keywords. GNAT2Why appends
-# two underscores to a reserved Why short name. The expanded module
-# name and the physical work order keep the original identifier.
+# GNATprove 16.1, why-keywords.adb Update_Keywords and the six additional
+# names in gnat2why-util.adb. Avoid_Why3_Keyword appends two underscores
+# only to the short name. Keep expanded modules and filenames unchanged.
 WHY_KEYWORDS = frozenset("""
 abstract absurd alias any as assert assume at axiom begin break by check clone coinductive
 constant continue diverges do done downto else end ensures epsilon exception exists export false
 float for forall fun function ghost goal if import in inductive invariant label lemma let match
 meta module mutable not old partial predicate private pure raise raises range reads rec ref
 requires return returns scope so then theory to true try type use val variant while with writes
+bool int real unit result string
 """.split())
 
 
@@ -1696,7 +1697,7 @@ def static_task_advisory(rule: str, message: str, spec: bool, action: str) -> bo
 
 
 def audit_static_task_report(unit: str, report: dict, summary: tuple[int, int], inventory: dict,
-                             work: dict[str, Counter]) -> tuple[list, list, list, int, int]:
+                             work: dict[str, Counter]) -> tuple[list, list, list, list, int, int]:
     """Audit exact static-task claims, proof coverage and source-scoped advisories."""
     main = unit == "main"
     declarations = {"main": inventory["main"]} if main else inventory["owners"]
@@ -1780,9 +1781,11 @@ def audit_static_task_report(unit: str, report: dict, summary: tuple[int, int], 
             witnesses.append((item, spelling))
         else:
             bounds = inventory["actions"].get(owner)
-            if file == spec and inventory["function"] and rule == "UNUSED_VARIABLE":
+            if file == spec and inventory["function"] and rule in {"UNUSED_VARIABLE", "UNUSED_INITIAL_VALUE"}:
                 arg, site = inventory["formals"].get(owner, (None, None))
-                advisory = owner != inventory["entry"] and point == site and message == f'unused variable "{arg}"'
+                prefix = "unused variable" if rule == "UNUSED_VARIABLE" else "unused initial value of"
+                advisory = (owner in {inventory["publisher"], inventory["function"]}
+                            and point == site and message == f'{prefix} "{arg}"')
             else:
                 advisory = (bounds is not None
                             and (bounds[0] <= point <= bounds[1] if file == body else point == declarations[owner])
@@ -2100,6 +2103,8 @@ def audit_reports(report_dir: Path, expected_units: set[str],
             stats["entities"] += entity_count
             stats["proof_checks"] += proof_count
             stats["flow_checks"] += len(report["flow"]) - len(warnings)
+            stats["termination_checks"] += sum(item[0] == "SUBPROGRAM_TERMINATION" for item, _ in witnesses)
+            stats["initialization_checks"] += sum(item[0] == "UNINITIALIZED" for item, _ in witnesses)
             stats["assignment_advisories"] += len(warnings)
             stats["operator_reassociation_advisories"] += len(reassociations)
             continue
