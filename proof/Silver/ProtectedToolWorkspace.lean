@@ -7,6 +7,11 @@ noncomputable section
 
 namespace Silver.ScalarFunctions.Initializers.MainPhysical.Application.CurrentTools.Protected.Driver
 
+def packageReportPath (unit : Job) : String :=
+  "obj/gnatprove/" ++ stem (packageName unit.sources unit.analysis.packageInfo) ++ "~1.spark"
+
+def mainReportPath := Gate.mainFile
+
 private theorem publish_last (ok : Request → Bool) (prior : List Request) (fresh : .publish ∉ prior) :
     .publish ∈ run ok (prior ++ [.publish]) ↔ run ok (prior ++ [.publish]) = prior ++ [.publish] := by
   induction prior with
