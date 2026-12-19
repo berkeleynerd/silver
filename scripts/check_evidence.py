@@ -32,6 +32,8 @@ ROOT = Path(__file__).resolve().parents[1]
 # contract tokens (comments/whitespace excluded), not just their filenames.
 # Any interface change requires reviewing the external trust boundary again.
 TRUSTED_IMPORT_SPECS = {
+    # LP64 POSIX read(int, void *, size_t) on one writable unsigned byte.
+    "silver_input_libc.ads": "e67a525898b659d33551c755e3ba56f07ef9935ad9919489bad6ea44ae992375",
     # Existing Ada.Environment_Variables.Value (Name, Default), stable environment.
     "silver_image_runtime.ads": "c0c23f506cf7729cdf3d25aa17947a3c38fd0de950121a33d34661c36147daba",
     # POSIX link: atomic publication without replacing an existing theorem file.
@@ -47,6 +49,7 @@ TRUSTED_IMPORT_SPECS = {
     "silver_output_libc.ads": "ca1aaff15cdf9a2c780f92f6cace9dd49903896b37ddfb01d65833c8333fdb13",
 }
 TRUSTED_IMPORT_ENTITIES = {
+    "silver_input_libc": {"Silver_Input_Libc.Read_Byte"},
     "silver_image_runtime": {"Silver_Image_Runtime.Environment_Value"},
     "silver_libc": {f"Silver_Libc.{name}" for name in
                     ("C_Open", "C_Get", "C_Put", "C_Error", "C_Close", "C_System", "C_Mkdir", "C_Mkdtemp")},
@@ -735,14 +738,227 @@ SELECTED_RUNTIME_FILES = {p + ".ads" for p in SELECTED_RUNTIME_PACKAGES} | {
     "silver_io.adb", "silver_arguments.adb"}
 
 
+# Only an explicit child-unit Main selects these two additional reports.
+# In particular, a user package named Silver_Input_Libc can still be ordinary.
+INPUT_PACKAGES = {"silver_io-input": "Silver_IO.Input", "silver_input_libc": "Silver_Input_Libc"}
+INPUT_FILES = {"silver_io-input.ads", "silver_io-input.adb", "silver_input_libc.ads"}
+READ_LINE = "Silver_IO.Input.Read_Line"
+READ_BYTE = "Silver_Input_Libc.Read_Byte"
+INPUT_CALLS = {"ada___silver_io__input__read_line": READ_LINE, "silver_io__put_line": "Silver_IO.Put_Line"}
+
+
+def reader_checks() -> Counter:
+    """Reviewed obligations for the selected, byte-bound reader, independent of producer IDs."""
+    spec, body = "silver_io-input.ads", "silver_io-input.adb"
+    checks = [
+        ("GLOBAL_WRONG", spec, 24, 11, "data dependencies proved"),
+        ("VC_PRECONDITION", body, 36, 34, "precondition proved"),
+        ("VC_POSTCONDITION", spec, 28, 13, "postcondition proved"),
+    ]
+    for name, line, col in (("Line", 23, 25), ("N", 23, 49), ("Status", 23, 52),
+                            ("Stop", 25, 33), ("Bytes", 25, 39), ("Used", 25, 46), ("Got", 11, 7)):
+        checks.append(("UNINITIALIZED", body if name == "Got" else spec, line, col,
+                       f'initialization of "{name}" proved'))
+    for line, col in ((27, 43), (29, 12), (31, 12), (34, 12)):
+        checks.append(("VC_LOOP_INVARIANT_INIT", body, line, col, "loop invariant initialization proved"))
+        checks.append(("VC_LOOP_INVARIANT_PRESERV", body, line, col, "loop invariant preservation proved"))
+    for file, line, col in ((body, 29, 46), (body, 32, 36), (body, 67, 19), (spec, 35, 56), (spec, 48, 47)):
+        checks.append(("VC_INDEX_CHECK", file, line, col, "index check proved"))
+    for col in (24, 40):
+        checks.append(("VC_RANGE_CHECK", spec, 34, col, "range check proved"))
+    return Counter(checks)
+
+
+def input_claims(report: dict, expected: dict[tuple[str, str], set[tuple[str, str]]]) -> None:
+    """Require the entire claim graph, including empty roots and retained call dependencies."""
+    names = {}
+    for key, entity in report["entities"].items():
+        require(re.fullmatch(r" ?[1-9][0-9]{0,8}", key) and int(key) not in names,
+                "input: invalid or duplicate entity identifier")
+        names[int(key)] = entity["name"]
+
+    def resolve(ref):
+        require(isinstance(ref, dict) and ref.keys() == {"arg", "predicate"}
+                and type(ref["arg"]) is int and ref["arg"] in names and isinstance(ref["predicate"], str),
+                "input: malformed assumption reference")
+        return names[ref["arg"]], ref["predicate"]
+
+    claims = report.get("assumptions")
+    require(isinstance(claims, list) and len(claims) == len(expected), "input: incomplete claim inventory")
+    seen = set()
+    for entry in claims:
+        require(isinstance(entry, dict) and entry.keys() == {"claim", "assumptions"}
+                and isinstance(entry["assumptions"], list), "input: malformed assumption list")
+        claim = resolve(entry["claim"])
+        require(claim in expected and claim not in seen
+                and Counter(map(resolve, entry["assumptions"])) == Counter(expected[claim]),
+                "input: unexpected owner or dependencies")
+        seen.add(claim)
+
+
+def input_diagnostic(check: dict, proof: bool) -> tuple:
+    site = (check.get("file"), check.get("line"), check.get("col"))
+    require(type(site[1]) is int and type(site[2]) is int
+            and check.get("unproved_status") == {"status": "unknown"}
+            and isinstance(check.get("message"), dict) and check["message"].keys() == {"text"}
+            and isinstance(check["message"]["text"], str)
+            and check.get("how_proved") == ("prover" if proof else "flow")
+            and (not proof or (type(check.get("check_line")) is int and type(check.get("check_col")) is int
+                               and (check.get("check_file"), check["check_line"], check["check_col"]) == site)),
+            "input: invalid diagnostic point or proof classification")
+    return check.get("rule"), *site, check["message"]["text"]
+
+
+def audit_input_runtime(unit: str, report: dict, names: dict) -> list[tuple[tuple, str]]:
+    spec = "silver_io-input.ads"
+    sites = {READ_BYTE: ("silver_input_libc.ads", 8, 13)}
+    if unit == "silver_input_libc":
+        sites["Silver_Input_Libc"] = ("silver_input_libc.ads", 6, 9)
+        input_claims(report, {})
+        require(report.get("flow") == [] and report.get("proof") == [], "input: checks on imported body")
+    else:
+        sites.update({"Silver_IO.Input": (spec, 3, 19), READ_LINE: (spec, 23, 14),
+                      "Silver_Output_Libc.Set_Exit_Status": ("silver_output_libc.ads", 22, 14)})
+        imports = {(target, predicate) for target in (READ_BYTE, "Silver_Output_Libc.Set_Exit_Status")
+                   for predicate in ("CLAIM_EFFECTS", "CLAIM_AORTE")}
+        input_claims(report, {("Silver_IO.Input", "CLAIM_AORTE"): set(),
+                              (READ_LINE, "CLAIM_AORTE"): imports, (READ_LINE, "CLAIM_POST"): imports})
+    for key, name in names.items():
+        file, line, column = sites[name]
+        require(report["entities"][key]["sloc"] == [dict(file=file, line=line, column=column)],
+                "input: misplaced reader declaration")
+    if unit == "silver_input_libc":
+        return []
+    witnesses = []
+    for section in ("flow", "proof"):
+        for check in report[section]:
+            owner = names.get(f" {check['entity']}", names.get(str(check["entity"])))
+            item = input_diagnostic(check, section == "proof")
+            require(owner == READ_LINE and item[0].startswith("VC_") == (section == "proof"),
+                    "input: incorrect reader obligation owner or section")
+            witnesses.append((item, owner))
+    require(Counter(item for item, _ in witnesses) == reader_checks(), "input: reader obligations disagree")
+    return witnesses
+
+
+def input_inventory(source: Path, report_dir: Path) -> dict:
+    """Read an admitted Main snapshot and check its original calls against both ALI phases."""
+    require(source.name == "main.adb" and 0 < source.stat().st_size <= 4096,
+            "input: expected original bounded Main")
+    for file in SELECTED_RUNTIME_FILES | INPUT_FILES:
+        snapshot = source.parent / file
+        require(snapshot.is_file() and snapshot.read_bytes() == (ROOT / "src" / file).read_bytes(),
+                f"input: runtime snapshot changed: {file}")
+    # Token positions are GNAT's one-based, tab-expanded columns. Comments
+    # and doubled-quote literals cannot introduce calls or declarations.
+    tokens, sites = [], []
+    for line, text in enumerate(re.split(r"\r\n|\n\r|\r|\n", source.read_bytes().decode("ascii")), 1):
+        for match in re.finditer(r'--.*|"(?:[^"]|"")*"|[a-zA-Z][a-zA-Z_0-9]*|\S', text.expandtabs(8)):
+            if match[0].startswith("--"):
+                break
+            tokens.append(match[0])
+            sites.append((line, match.start() + 1))
+    words = [s.lower() for s in tokens]
+    require(words[:8] == ["with", "silver_io", ".", "input", ";", "procedure", "main", "is"],
+            "input: unexpected Main context")
+    calls = {READ_LINE: [], "Silver_IO.Put_Line": []}
+    declared, writes, slices = {}, set(), set()
+    for i, word in enumerate(words):
+        if words[i+1:i+3] in ([":", "string"], [":", "integer"], [":", "boolean"]):
+            declared[word] = tokens[i]
+        if words[i:i+5] == ["silver_io", ".", "input", ".", "read_line"]:
+            require(words[i+5:i+13:2] == ["(", ",", ",", ")"], "input: malformed read")
+            calls[READ_LINE].append(sites[i+4])
+            for k in (i+6, i+8, i+10):
+                require(words[k] in declared, "input: missing read actual")
+                writes.add((sites[k], declared[words[k]]))
+            for ghost in ("Stop", "Bytes", "Used"):
+                writes.add((sites[i+3], ghost))
+        if words[i:i+3] == ["silver_io", ".", "put_line"]:
+            calls["Silver_IO.Put_Line"].append(sites[i+2])
+        if word in declared and words[i+1:i+2] == ["("]:
+            slices.add(sites[i])
+    require(calls[READ_LINE], "input: no source read")
+    path = report_dir / "main~1.ali"
+    before = report_dir / "phase1" / path.name
+    require(path.is_file() and before.is_file() and before.read_bytes() == path.read_bytes(),
+            "input: missing or inconsistent Main ALI")
+    ali = path.read_bytes().decode("latin1").replace("\r\n", "\n").replace("\n. ", " ")
+    require(re.findall(r"(?m)^U\s+(\S+)\s+(\S+)", ali) == [("main%b", "main.adb")],
+            "input: wrong Main unit")
+    main_files = re.findall(r"(?m)^X (\d+) main\.adb$", ali)
+    require(len(main_files) == 1, "input: missing original file in ALI")
+    for name, declaration in ((READ_LINE, "23U14*Read_Line"), ("Silver_IO.Put_Line", "18U14*Put_Line")):
+        refs = [row.split()[1:] for row in ali.splitlines() if row.split()[:1] == [declaration]]
+        expected = [f"{line}s{col}" for line, col in calls[name]]
+        if expected:
+            expected[0] = main_files[0] + "|" + expected[0]
+        require(refs == ([expected] if expected else []), "input: original call references disagree")
+    rows = [row.split()[2:] for row in ali.splitlines() if row.split()[:2] == ["GG", "EK_DIRECT_CALLS"]]
+    require(len(rows) == 1 and rows[0][:2] == ["main", str(len(rows[0]) - 2)]
+            and len(set(rows[0][2:])) == len(rows[0]) - 2
+            and all(key in INPUT_CALLS and calls[INPUT_CALLS[key]] for key in rows[0][2:]),
+            "input: unexpected retained calls")
+    targets = {INPUT_CALLS[key] for key in rows[0][2:]}
+    version = re.findall(r"(?m)^QQ SPARKVERSION FSF (16\.1\.\d+)$", ali)
+    require(len(version) == 1, "input: invalid ALI producer")
+    return dict(main=tokens[6], site=sites[6], writes=writes, targets=targets, slices=slices,
+                version=version[0], output=bool(calls["Silver_IO.Put_Line"]))
+
+
+def audit_input_main(report_dir: Path, report: dict, inventory: dict) -> None:
+    """Bind retained calls to claims and Main proofs to the original Why work order."""
+    require(report.get("warn_error") == [] and isinstance(report.get("proof"), list)
+            and isinstance(report.get("flow"), list), "input: invalid Main report sections")
+    main = inventory["main"]
+    targets = inventory["targets"]
+    claims = {}
+    if not report["flow"]:
+        claims[main, "CLAIM_EFFECTS"] = {(target, "CLAIM_EFFECTS") for target in targets}
+    if report["proof"]:
+        claims[main, "CLAIM_AORTE"] = {(target, predicate) for target in targets
+                                      for predicate in ("CLAIM_POST", "CLAIM_AORTE", "CLAIM_EFFECTS")}
+    input_claims(report, claims)
+    line, column = inventory["site"]
+    declarations = {main: ("main.adb", line, column), READ_LINE: ("silver_io-input.ads", 23, 14),
+                    "Silver_IO.Put_Line": ("silver_io.ads", 18, 14)}
+    names = {key: value["name"] for key, value in report["entities"].items()}
+    require(set(names.values()) == ({main} | (targets if claims else set())),
+            "input: missing or extra Main dependency")
+    for key, name in names.items():
+        file, line, column = declarations[name]
+        require(report["entities"][key]["sloc"] == [dict(file=file, line=line, column=column)],
+                "input: incorrect Main declaration")
+    work = why_work_order(report_dir, "main")
+    orders = {}
+    if work is not None:
+        definition = why_definition(work, "main__subprogram_def")
+        for node in why_nodes(definition[9]):
+            if (check := why_check(node)) is not None:
+                ident, rule, file, line, col = check
+                require(rule == "VC_RANGE_CHECK" and file == "main.adb" and (line, col) in inventory["slices"]
+                        and ident not in orders, "input: unexpected Main work order")
+                orders[ident] = (rule, file, line, col, "range check proved")
+    witnesses = []
+    for check in report["proof"]:
+        require(isinstance(check, dict), "input: malformed Main check")
+        witnesses.append(input_diagnostic(check, True))
+    require(Counter(witnesses) == Counter(orders.values()), "input: Main work orders and proofs disagree")
+
+
 def audit_selected_runtime(unit: str, report: dict) -> list[tuple[tuple, str]]:
     """Check the selected runtime and return the owned proof witnesses for SARIF."""
-    root = SELECTED_RUNTIME_PACKAGES[unit]
+    root = (SELECTED_RUNTIME_PACKAGES | INPUT_PACKAGES)[unit]
     owned = {root}
     spec = set()
     imports = set()
     required_posts = set()
-    if unit in ("silver_output_libc", "silver_runtime"):
+    files = SELECTED_RUNTIME_FILES
+    if unit == "silver_io-input":
+        owned.add(READ_LINE)
+        imports = {READ_BYTE, "Silver_Output_Libc.Set_Exit_Status"}
+        files = INPUT_FILES
+    elif unit in ("silver_output_libc", "silver_runtime", "silver_input_libc"):
         spec = TRUSTED_IMPORT_ENTITIES[unit]
     elif unit == "silver_io":
         required_posts = set(OUTPUT_OPERATIONS.values())
@@ -762,6 +978,7 @@ def audit_selected_runtime(unit: str, report: dict) -> list[tuple[tuple, str]]:
             f"{unit}: unexpected selected runtime coverage")
     for key, name in names.items():
         file = ("silver_arguments.adb" if name == "Silver_Arguments.Is_Message"
+                else "silver_io-input.ads" if name in ("Silver_IO.Input", READ_LINE)
                 else name.split(".")[0].lower() + ".ads")
         locations = entities[key].get("sloc")
         require(isinstance(locations, list) and len(locations) == 1 and isinstance(locations[0], dict)
@@ -777,7 +994,7 @@ def audit_selected_runtime(unit: str, report: dict) -> list[tuple[tuple, str]]:
         for check in checks:
             require(isinstance(check, dict) and type(check.get("entity")) is int and check["entity"] > 0
                     and check.get("severity") == "info" and check.get("how_proved") in ("flow", "prover", "trivial")
-                    and check.get("file") in SELECTED_RUNTIME_FILES
+                    and check.get("file") in files
                     and isinstance(check.get("rule"), str) and bool(check["rule"])
                     and all(type(check.get(k)) is int and check[k] > 0 for k in ("line", "col"))
                     and not any(k in check for k in ("suppressed", "justification", "justified", "annot_kind", "justif_msg")),
@@ -789,6 +1006,8 @@ def audit_selected_runtime(unit: str, report: dict) -> list[tuple[tuple, str]]:
                     diagnostic = (check["rule"], check["file"], check["line"], check["col"],
                                   check.get("message", {}).get("text"))
                     witnesses.append((diagnostic, owner))
+    if unit in INPUT_PACKAGES:
+        return audit_input_runtime(unit, report, names)
     require(required_posts == {owner for _, owner in witnesses},
             f"{unit}: missing required runtime postcondition")
     return witnesses
@@ -1892,6 +2111,7 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                   application_runtime: Mapping | None = None,
                   indexed_main: bool = False,
                   indexed_packages: bool = False,
+                  input_main: Path | None = None,
                   static_task_sources: tuple[Path, Path, Path] | None = None,
                   proof_instance: tuple[int, int, int] | None = None,
                   proof_instances: dict[str, tuple[int, int, int]] | None = None,
@@ -1920,6 +2140,10 @@ def audit_reports(report_dir: Path, expected_units: set[str],
     lists transitive syntactic printers. ``io_loaded`` records whether this
     unit withs Silver_IO or Silver_Arguments, whose spec itself withs Silver_IO.
 
+    ``input_main`` selects a bounded-input Main and its nine runtime files.
+    Supply the original admitted Main snapshot in its proof workspace. The
+    caller binds that workspace to the report directory and effective argv.
+
     ``static_task_sources`` selects the separate static-task application audit.
     It supplies (Main, specification, body) paths to the exact admitted physical
     source snapshots in the proof job, including the private `pkg_unit` alias
@@ -1933,6 +2157,20 @@ def audit_reports(report_dir: Path, expected_units: set[str],
     task_unit = None
     task_work = {}
     task_ali_version = None
+    input_context = None
+    if input_main is not None:
+        require(static_task_sources is None and application_kind is None and not application_functions
+                and application_procedures is None and application_formals is None
+                and application_package is None and application_runtime is None and not indexed_packages
+                and proof_instance is None and not proof_instances and signed_conversion_instance is None
+                and expected_units == {"main"} | SELECTED_RUNTIME_PACKAGES.keys() | INPUT_PACKAGES.keys()
+                and trusted_import_units == {"silver_output_libc", "silver_input_libc", "silver_runtime"},
+                "input: conflicting policy or wrong unit inventory")
+        input_context = input_inventory(input_main, report_dir)
+        indexed_main = True
+        application_kind = "assigned"
+        application_runtime = dict(owner=("Put_Line",) if input_context["output"] else (),
+                                   procedures={}, may_output=(), io_loaded=True)
     if static_task_sources is not None:
         require(application_kind is None and not application_functions
                 and application_procedures is None and application_formals is None
@@ -2050,6 +2288,9 @@ def audit_reports(report_dir: Path, expected_units: set[str],
     ceiling_required, ali_version = (protected_call_evidence(
         report_dir, package_unit, package_stem, protected, main_inventory, main_runtime, package_runtime)
         if protected else (False, None))
+    if input_context:
+        ali_version = input_context["version"]
+        main_runtime["owner"].add("Read_Line")
     if task_inventory is not None:
         ali_version = task_ali_version
     has_callables = bool(all_callable_names) or application_package is not None or task_inventory is not None
@@ -2063,7 +2304,7 @@ def audit_reports(report_dir: Path, expected_units: set[str],
         stats["image_advisories"] = 0
         stats["termination_checks"] = 0
         stats["initialization_checks"] = 0
-    reports = {unit: read_json(report_dir / name, unique=task_inventory is not None)
+    reports = {unit: read_json(report_dir / name, unique=task_inventory is not None or input_context is not None)
                for unit, name in report_names.items()}
     owned_names: set[str] = set()
     owned_locations: dict[str, set[str]] = {}
@@ -2117,7 +2358,10 @@ def audit_reports(report_dir: Path, expected_units: set[str],
         require(isinstance(coverage, dict) and bool(coverage), f"{unit}: no SPARK coverage")
         package_report = package_inventory is not None and unit == package_unit
         application = application_kind is not None and (unit == "main" or package_report)
-        if application_kind is not None and unit in SELECTED_RUNTIME_PACKAGES:
+        if input_context and unit == "main":
+            audit_input_main(report_dir, report, input_context)
+        if ((application_kind is not None and unit in SELECTED_RUNTIME_PACKAGES)
+                or (input_context and unit in INPUT_PACKAGES)):
             required_witnesses.update(audit_selected_runtime(unit, report))
         unit_kind = ("assigned" if package_assigned else "static") if package_report else application_kind
         assignment = application and unit_kind in ("assigned", "selected")
@@ -2166,6 +2410,8 @@ def audit_reports(report_dir: Path, expected_units: set[str],
             callees = {APPLICATION_OPERATIONS[op]: ("silver_io.ads" if op in OUTPUT_OPERATIONS
                                                     else "silver_arguments.ads")
                        for op in runtime["unit"]}
+            if input_context:
+                callees[READ_LINE] = "silver_io-input.ads"
             actual_names = [value.get("name") for key, value in entities.items()
                             if key not in application_entities and key not in imported_package_entities]
             procedure_callees = {APPLICATION_OPERATIONS[op]
@@ -2278,7 +2524,7 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                             require(name.rsplit(".", 1)[1] in permitted,
                                     "application: runtime dependency outside its claim owner's direct operations")
                 if application and reference["predicate"] == "CLAIM_POST":
-                    require(name in CONTRACTED_RUNTIME_OPERATIONS,
+                    require(name in CONTRACTED_RUNTIME_OPERATIONS or (input_context and name == READ_LINE),
                             "application: subprogram has an unapproved claim")
                 locations = entity.get("sloc", [])
                 trusted_runtime = name in TRUSTED_RUNTIME_CALLEES and bool(locations) and all(
@@ -2440,7 +2686,11 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                                                                 package=package_report, imported=True)
                         writable = (protected_copyback or callee in bare_callees and local_call
                                     or callee in imported_bare_callees and imported_call)
-                        unused_call = ((message in global_output_messages
+                        reader_write = (input_context is not None and callee == "Read_Line"
+                                        and owner_name == "main"
+                                        and ((record.get("line"), record.get("col")), target)
+                                        in input_context["writes"])
+                        unused_call = (reader_write or (message in global_output_messages
                                         and (local_call if package_report else imported_call))
                             or (writable and len(target) <= 4096
                                 and re.fullmatch(r"[A-Za-z](?:[A-Za-z0-9]|_[A-Za-z0-9])*", target) is not None)
@@ -2575,7 +2825,8 @@ def audit_reports(report_dir: Path, expected_units: set[str],
                               record.get("message", {}).get("text"))
                 # Package snapshots may use a short physical stem. Each required
                 # witness still names its full Ada owner, including ordinary calls.
-                if application and package_inventory is not None and (key == "proof" or termination or initialization):
+                if application and (package_inventory is not None or input_context) and (
+                        key == "proof" or termination or initialization):
                     witness = entities.get(f" {record['entity']}", entities.get(str(record["entity"])))
                     required_witnesses[(diagnostic, witness["name"])] += 1
                 diagnostics[diagnostic] += 1
@@ -2601,7 +2852,7 @@ def audit_reports(report_dir: Path, expected_units: set[str],
         stats["flow_checks"] += (len(termination_entities) + len(initialization_entities)) if application else len(report["flow"])
         stats["proof_checks"] += len(report["proof"])
 
-    sarif = read_json(report_dir / "gnatprove.sarif", unique=task_inventory is not None)
+    sarif = read_json(report_dir / "gnatprove.sarif", unique=task_inventory is not None or input_context is not None)
     require(sarif.get("version") == "2.1.0", "unsupported SARIF schema")
     runs = sarif.get("runs")
     require(isinstance(runs, list) and len(runs) == 1, "missing or ambiguous GNATprove invocation")
@@ -2637,10 +2888,10 @@ def audit_reports(report_dir: Path, expected_units: set[str],
         require(values == [expected], f"conflicting/repeated {option} configuration")
     require(not has_callables or "--no-inlining" in arguments,
             "application: subprogram proofs require modular no-inlining analysis")
-    if task_inventory is not None:
+    if task_inventory is not None or input_context:
         require("-U" in arguments and "--no-loop-unrolling" in arguments
                 and [arg for arg in arguments if arg.startswith("--checks-as-errors=")] == ["--checks-as-errors=on"],
-                "static tasks: expected full-unit modular proof configuration")
+                "application: expected full-unit modular proof configuration")
     results = run.get("results")
     require(isinstance(results, list), "missing SARIF results")
     sarif_diagnostics: Counter = Counter()
