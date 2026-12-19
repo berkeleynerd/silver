@@ -87,6 +87,48 @@ class StaticTaskExecutionTests(unittest.TestCase):
                 scalar_worker_fixtures.replay(case, path)
                 self.check_application(path, 2, package="protected_example", timeout=240)
 
+    def test_scalar_worker_guarded_function(self) -> None:
+        # Check is a Why keyword. Both arithmetic and the assignment
+        # to the caller's private result cross a physical line.
+        spec, body, main = scalar_worker_fixtures.units("feeder")
+        body = body.replace("if Command = 101 then\n         Result := 1;",
+                            "if Command < 100 then\n         Result := Command\n           + 1;")
+        self.assertIn("+ 1;", body)
+        body = body.replace("Candidate := Decode (Request);",
+                            "Candidate :=\n           cHeCk (iNpUt_CoDe);")
+        self.assertIn("cHeCk", body)
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for path, source in zip(application_units(root, PACKAGE.lower()), (main, spec, body)):
+                source = (source.replace("Decode", "Check").replace("Request", "Input_Code")
+                          .replace("Gate", "Mailbox").replace("Claim", "Publish")
+                          .replace("Worker", "Processor").replace("Candidate", "Output_Code"))
+                path.write_text(source, encoding="ascii")
+            self.check_application(root, 2, timeout=240)
+
+    def test_scalar_worker_aggregate_limits(self) -> None:
+        spec, body, main = scalar_worker_fixtures.units("worker")
+        # One charge in the feeder, the rest in the private function.
+        body = body.replace("Code := 102;", "Code := 101 + 1;")
+        self.assertIn("101 + 1", body)
+        for count in (62, 63):
+            changed = body.replace("return Result;", "Result := Result + 0; " * count + "return Result;")
+            self.assertEqual(changed.count("+"), count + 1)
+            self.assertLess(len(spec + changed + main), 4096)
+            for size in (4096, 4097):
+                with self.subTest(operators=count + 1, size=size), TemporaryDirectory() as directory:
+                    root = Path(directory)
+                    padded = main.ljust(size - len(spec + changed))
+                    units = application_units(root, PACKAGE.lower())
+                    for path, source in zip(units, (padded, spec, changed)):
+                        path.write_text(source, encoding="ascii")
+                    valid = size == 4096 and count == 62
+                    before = set(HOST.artifacts.glob("program-*"))
+                    for command in (("check",) if valid else ("check", "compile")):
+                        result = invoke(command, units[0])
+                        self.assertEqual(result.returncode, 0 if valid else 2, result.stdout)
+                        self.assertEqual(set(HOST.artifacts.glob("program-*")), before)
+
     def test_periodic_workers(self) -> None:
         # Compare the production driver with the original indexed probes.
         # The minimum and maximum periods must both build and stay alive.
