@@ -797,8 +797,10 @@ class ProofEvidenceTests(unittest.TestCase):
 
         for unit, package in (("silver_io", "Silver_IO"),
                               ("silver_output_libc", "Silver_Output_Libc"),
+                              ("silver_input_libc", "Silver_Input_Libc"),
                               ("silver_arguments", "Silver_Arguments"),
                               ("silver_runtime", "Silver_Runtime"),
+                              ("silver_io-input", "Silver_IO.Input"),
                               ("silver_library_sources", "Silver_Library_Sources")):
             report = copy.deepcopy(self.report)
             names = [package, *sorted(TRUSTED_IMPORT_ENTITIES.get(unit, set()))]
@@ -813,9 +815,9 @@ class ProofEvidenceTests(unittest.TestCase):
         report_path = self.path / "silver_build.spark"
         report_path.write_text(json.dumps(report))
         self.refresh_reports()
-        self.assertEqual(audit_sources(source_dir, self.path, generated_dir)["units"], 7)
+        self.assertEqual(audit_sources(source_dir, self.path, generated_dir)["units"], 9)
 
-        for unit in ("silver_arguments", "silver_runtime"):
+        for unit in ("silver_arguments", "silver_runtime", "silver_io-input", "silver_input_libc"):
             target = self.path / (unit + ".spark")
             original_report = target.read_bytes()
             target.unlink()
@@ -906,6 +908,7 @@ class ProofEvidenceTests(unittest.TestCase):
                               ("silver_image_runtime", ("ada__environment_variables__value__2",)),
                               ("silver_runtime", ("__gnat_set_exit_status",)),
                               ("silver_output_libc", ("putchar",)),
+                              ("silver_input_libc", ("read",)),
                               ("silver_process_runtime", ("system__os_lib__spawn__2",
                                                           "system__strings__free__2"))):
             target = self.path / (unit + ".ads")
@@ -953,6 +956,7 @@ class ProofEvidenceTests(unittest.TestCase):
     def test_import_declaration_checks_cannot_be_waived(self) -> None:
         for unit, package in (("silver_libc", "Silver_Libc"),
                               ("silver_output_libc", "Silver_Output_Libc"),
+                              ("silver_input_libc", "Silver_Input_Libc"),
                               ("silver_process_runtime", "Silver_Process_Runtime")):
             with self.subTest(unit=unit):
                 report = copy.deepcopy(self.report)
@@ -1119,6 +1123,7 @@ class CompilerHideInfoPolicyTests(unittest.TestCase):
                        "Termination_Policy", "Initialization_Policy",
                        "Initialization_Index_Model", "Raw_Initialization_Index",
                        "Diagnostic_Message", "Raw_Diagnostic_Message",
+                       "Reader_Policy", "Raw_Reader_Policy",
                        "Output_Message", "Raw_Output_Message",
                        "Formal_Advisory_Message", "Raw_Formal_Advisory_Message",
                        "Object_Policy", "Raw_Object_Policy",
@@ -1135,6 +1140,7 @@ class CompilerHideInfoPolicyTests(unittest.TestCase):
 
     def test_hide_info_requires_exact_complete_pragma(self) -> None:
         for target in ("Raw_List_Spec", "Raw_Dependencies_Spec", "Dependencies_Spec",
+                       "Reader_Policy", "Raw_Reader_Policy",
                        "Formal_Advisory_Message",
                        "Raw_Formal_Advisory_Message", "Object_Policy", "Raw_Object_Policy",
                        "Application_Metadata.Valid", "Application_Metadata.Owned_Views_Match"):
