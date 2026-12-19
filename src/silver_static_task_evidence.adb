@@ -673,7 +673,7 @@ package body Silver_Static_Task_Evidence with SPARK_Mode => On is
         and then Matches (F (Base + 6), "refined_proof_in")
         and then Matches (F (Base + 8), "refined_input")
         and then Matches (F (Base + 10), "refined_output")
-        and then (for all J in 0 .. 5 => Matches (F (Base + 2 * J + 1), "0"))
+        and then (for all J in 0 .. 5 => Matches (F ((Base + 2 * J) + 1), "0"))
         and then (if Is_Package then
           Matches (F (22), "initializes") and then Matches (F (23), "3")
           and then Triple (F, 24, Object_Name, First_Name, Second_Name)
