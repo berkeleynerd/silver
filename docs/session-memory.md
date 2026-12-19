@@ -1,4 +1,17 @@
 # Session memory
+## 2026-12-19 — Merge the adventure study and implement bounded input
+
+The owner instructed **“Merge and proceed.”** following the
+[local command assessment](research/local-command.md) and the
+recommendation to implement [#661](https://github.com/berkeleynerd/silver/issues/661).
+[PR #662](https://github.com/berkeleynerd/silver/pull/662) merged at
+[`cfe3202adf`](https://github.com/berkeleynerd/silver/commit/cfe3202adf574c7d26580a30c9e742acbe469d2b)
+with the reviewed tree of `be134c06d7`. The [delivery plan](local-input.md)
+and [work order](../roadmap.md#near-term-feature-queue) cover bounded
+local reads in sequential Main through a validated, independently
+reviewed PR. Use a playable single-user dungeon as the driver.
+Preserve existing application limits, the Oracle and factory deferral.
+The owner retains the new feature merge decision.
 ## 2026-12-19 — Merge scalar workers and assess local commands
 
 The owner selected **“Merge #658, then run the assessment.”**

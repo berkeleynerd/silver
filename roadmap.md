@@ -40,8 +40,8 @@ A [scripted two-room adventure](docs/evidence/local-command-659-20261219/key.adb
 now runs in Silver with inventory, a key and a locked door. It uses
 3,258 bytes and no charged operators. Only a separate Ada/SPARK probe
 accepts live commands. The [assessment](docs/research/local-command.md)
-recommends [bounded local input](https://github.com/berkeleynerd/silver/issues/661)
-as the next owner decision. Keep the existing source and operator limits.
+led to the [bounded local input plan](docs/local-input.md). The owner
+selected this work with unchanged source and operator limits.
 
 **How we'll recognize progress.** These are proposed demonstrations for
 choosing future work. Their implementation and exact bounds remain open.
@@ -95,8 +95,7 @@ The [first measurement](docs/evidence/local-command-659-20261219/README.md)
 found that existing finite loops handle the interaction. A real input
 operation needs explicit behavior for malformed or overlong lines,
 end of input and failure. In particular, remember EOF even when it
-terminates excess input. The [proposal](docs/research/local-command.md#proposed-next-capability)
-covers one sequential Main. It awaits owner selection.
+terminates excess input. The [selected scope](docs/local-input.md) covers one sequential Main.
 
 Keep [#623](https://github.com/berkeleynerd/silver/issues/623) open for
 larger workloads and [#629](https://github.com/berkeleynerd/silver/issues/629)
@@ -157,6 +156,22 @@ preserves this response and uses its complete validation, with only the three
 affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
+
+**Selected on 2026-12-19 — [bounded local input #661](https://github.com/berkeleynerd/silver/issues/661).**
+The [owner decision](docs/session-memory.md#2026-12-19--merge-the-adventure-study-and-implement-bounded-input)
+selects [milestone 32](https://github.com/berkeleynerd/silver/milestone/32)
+through independent review. The [plan](docs/local-input.md) calls for a
+playable single-user adventure. Compare payload widths before choosing
+one. Specify terminal state and failure behavior for repeated calls.
+The owner retains the feature merge decision.
+
+| Order | Required result | Issue |
+| --- | --- | --- |
+| 1 | Compare capacities and verify the SPARK reader and external boundary | [#663](https://github.com/berkeleynerd/silver/issues/663) |
+| 2 | Recognize and bind original programs, including branches and loops | [#664](https://github.com/berkeleynerd/silver/issues/664) |
+| 3 | Prove consumption, state changes and ordered effects | [#665](https://github.com/berkeleynerd/silver/issues/665) |
+| 4 | Establish report coverage, capacity and automatic discharge | [#666](https://github.com/berkeleynerd/silver/issues/666) |
+| 5 | Validate the adventure and all affected inputs, assess [Rosetta](https://github.com/berkeleynerd/silver/issues/668) and review independently | [#667](https://github.com/berkeleynerd/silver/issues/667) |
 
 **Merged on 2026-12-19 — [scalar worker computation #615](https://github.com/berkeleynerd/silver/issues/615).**
 The [owner selected](docs/session-memory.md#2026-12-18--implement-scalar-worker-computation)
