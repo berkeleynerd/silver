@@ -54,8 +54,8 @@ def TaskCall.render (call : TaskCall) : List Char :=
 
 def TaskArm.render (p : Program) (arm : TaskArm) : List Char :=
   driver_chars% "         if " ++ arm.enabled.render .formal ++ driver_chars% r###" then
-            --  Each worker has one direct call site. The package report
-            --  owns its task and timing checks. Null Main has no call.
+            --  Assess every direct worker call site. The package report
+            --  owns the task and timing checks. Null Main has no call.
             "### ++ arm.call.render ++ driver_chars% "            if not " ++ evidenceFlag ++
   driver_chars% r###" then
                Failure ("Verification failure for admitted Silver: incomplete task-call evidence.");
