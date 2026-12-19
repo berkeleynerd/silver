@@ -68,7 +68,6 @@ theorem previous {ctx : Context} {old : StaticTasks.Inventory ctx sources}
   have retained := ((InspectNative.interpreted ctx sources represented).static old).mpr admitted
   rw [command, inspection, retained, StaticTasks.Tool.Driver.dispatch,
     StaticTasks.Tool.Driver.inspection, admitted]
-  rfl
 
 /-- End-to-end result for the scalar arm of the actual selection.
 Only the original physical results are supplied. No intermediate
