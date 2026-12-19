@@ -191,6 +191,15 @@ lean_lib InputProfileBodySource where
   globs := #[.one `Silver.InputProfileBodySource]
   needs := #[inputProfileBodySource]
 
+input_file inputReportsSpecSource where
+  path := "../src/silver_input_reports.ads"
+  text := false
+
+lean_lib InputReportsSpecSource where
+  roots := #[]
+  globs := #[.one `Silver.InputReportsSpecSource]
+  needs := #[inputReportsSpecSource]
+
 lean_lib ArgumentsSpecSource where
   roots := #[]
   globs := #[.one `Silver.ArgumentsSpecSource]

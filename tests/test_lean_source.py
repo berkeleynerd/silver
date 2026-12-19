@@ -62,6 +62,7 @@ CERTIFICATE_MODULES = (
 EXTRA_SOURCE_BINDINGS = {
     "InputProfileSpecSource": ("inputProfileSpec", "silver_input_profile.ads"),
     "InputProfileBodySource": ("inputProfileBody", "silver_input_profile.adb"),
+    "InputReportsSpecSource": ("inputReportsSpec", "silver_input_reports.ads"),
     "DriverSource": ("driver", "silver.adb"),
     "AssessmentSource": ("assessment", "silver_protected_report_evidence.ads"),
     "ApplicationReportMetadataSource": ("applicationReportMetadata", "silver_application_report_metadata.ads"),

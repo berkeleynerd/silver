@@ -64,6 +64,7 @@ public import Silver.InputBodySource
 public import Silver.InputLibcSpecSource
 public import Silver.InputProfileSpecSource
 public import Silver.InputProfileBodySource
+public import Silver.InputReportsSpecSource
 public import Silver.ArgumentsSpecSource
 public import Silver.ArgumentsBodySource
 public import Silver.RuntimeSpecSource
