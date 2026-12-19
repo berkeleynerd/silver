@@ -4627,6 +4627,43 @@
       }
     },
     {
+      "source": "scalar_worker/main.adb",
+      "capabilities": [
+        "main_procedure",
+        "spark_mode_on",
+        "null_statement",
+        "bounded_library_packages",
+        "library_level_protected_objects",
+        "static_protected_task_loops",
+        "scalar_worker_computation",
+        "scalar_function",
+        "scalar_function_call",
+        "named_boolean_variable",
+        "boolean_assignment",
+        "boolean_expression",
+        "boolean_predicate",
+        "statement_sequence",
+        "named_integer_variable",
+        "scalar_integer_literal",
+        "integer_range_constraint",
+        "integer_assignment",
+        "integer_expression",
+        "integer_comparison",
+        "scalar_guard_refinement"
+      ],
+      "specification": "../language.md#scalar-worker-computation",
+      "application_package": {
+        "name": "Protected_Example",
+        "specification": "scalar_worker/protected_example.ads",
+        "body": "scalar_worker/protected_example.adb"
+      },
+      "persistent_observation": {
+        "workers": 2,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
       "source": "static_task_mailbox/main.adb",
       "capabilities": [
         "main_procedure",
