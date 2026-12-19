@@ -222,7 +222,8 @@ class SilverIntegrationTests(unittest.TestCase):
                          ["entry", "<same_operation_name>", "when", "<private_boolean_name>", "is"])
         compositions = {item["name"]: item for item in catalogue["compositions"]}
         self.assertEqual(set(compositions),
-                         {"null", "static_statements", "argument_statements", "static_protected_tasks"})
+                         {"null", "static_statements", "argument_statements", "static_protected_tasks",
+                          "sequential_line_input"})
         self.assertEqual(compositions["null"]["statements"], ["null_statement"])
         self.assertEqual(compositions["null"]["context"], [])
         self.assertEqual(compositions["static_statements"]["statements"], ["statement_sequence"])
@@ -295,7 +296,24 @@ class SilverIntegrationTests(unittest.TestCase):
             if name == "null":
                 continue
             self.assertEqual(composition["context_is_exact_package_set"],
-                             name in {"argument_statements", "static_protected_tasks"})
+                             name in {"argument_statements", "static_protected_tasks",
+                          "sequential_line_input"})
+            if name == "sequential_line_input":
+                self.assertEqual(composition["context"], ["line_input_context"])
+                self.assertEqual(composition["declarative_items"], ["spark_mode_on"])
+                self.assertIn("bounded_line_input", composition["statements"])
+                self.assertTrue(composition["restrictions"]["distinct_actuals"])
+                self.assertEqual(composition["restrictions"]["minimum_syntactic_reads"], 1)
+                self.assertEqual(composition["library_units"],
+                                 compositions["static_statements"]["library_units"] +
+                                 ["silver_io-input.ads", "silver_io-input.adb", "silver_input_libc.ads"])
+                context = constructs["line_input_context"]["conditions"]
+                self.assertEqual(catalogue[context["tokens"]], ["with", "silver_io", ".", "input", ";"])
+                self.assertEqual(catalogue[composition["tokens"]][:5], catalogue[context["tokens"]])
+                self.assertEqual(catalogue[composition["restrictions"]["read"]],
+                                 ["silver_io", ".", "input", ".", "read_line", "(", "<buffer>",
+                                  ",", "<length>", ",", "<status>", ")", ";"])
+                continue
             if name == "static_protected_tasks":
                 # Its only declarative item is the required pragma.
                 self.assertNotIn("declaration_list", composition)
