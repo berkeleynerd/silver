@@ -77,6 +77,36 @@ At each [delivery handoff](docs/planning.md#delivery-batches), update
 **Where we are** with the latest runnable evidence, the first remaining
 obstacle and the next owner decision. Explain any change of direction.
 
+## Verification research for the multiplayer game
+
+**Proposed next unit after [#615](https://github.com/berkeleynerd/silver/issues/615).**
+At handoff, check the [scalar worker delivery](docs/scalar-workers.md)
+and reuse any measurements already available. The
+[earlier probes](docs/evidence/composition-601-20261218/README.md)
+measured library rules without an interactive Main. The first proposed
+measurement in [#623](https://github.com/berkeleynerd/silver/issues/623)
+sizes a local `look`, `go north`, `look` session. Include malformed and
+overlong commands and end of input. Use an admitted fixed transcript as
+an output control and label any interactive Ada/SPARK probe separately.
+Record missing operations alongside source bytes and charged operators.
+
+If the loop fits the budgets and repeated input is the obstacle, use its
+trace to scope bounded line input under
+[#629](https://github.com/berkeleynerd/silver/issues/629). If it exceeds
+a limit, retain the smallest witness for the [capacity decision](#unbounded-programs).
+The [existing research scope](docs/session-memory.md#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research)
+and production limits stand.
+
+The [comparison with Rattle](docs/research/rattle.md) asks how much it
+costs to deliver a program that meets independently specified requirements.
+Use the key pickup rule to study [behavioral correctness](https://github.com/berkeleynerd/silver/issues/631)
+and [optional Gold and Platinum proofs](https://github.com/berkeleynerd/silver/issues/638).
+Longer term, [assess CompCert](https://github.com/berkeleynerd/silver/issues/636)
+and the [gap from assembly to execution](https://github.com/berkeleynerd/silver/issues/637).
+These questions can proceed independently of chat. The
+[research index](https://github.com/berkeleynerd/silver/issues/622)
+ranks proposals. The [feature queue](#near-term-feature-queue) records selections.
+
 ## External review response — validated and accepted, 2026-11-09
 
 Owner-authorized [milestone 22](https://github.com/berkeleynerd/silver/milestone/22)
