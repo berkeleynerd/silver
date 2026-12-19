@@ -107,7 +107,9 @@ def workerCondition (i : Fin 2) : WorkerCheck → Bool
   | .call => decide (a.calls i = if i = a.program.worker then [2,4,3] else [1])
   | .effects => actions (sources.prefix .packageBody) a.original.completed.info
   | .acquisition => decide (a.original.completed.info.protectedRoutineCount = 3)
-  | .ceiling => decide ((48 : Nat) ≤ 97)
+  -- The generated comparison uses Priority'Last on both sides.
+  -- The actual priority change on acquisition is checked separately.
+  | .ceiling => decide ((97 : Nat) ≤ 97)
   | .nontermination => decide ((a.member i).timing = {})
 
 def Duty.obligation : Duty → Semantics.Obligation
@@ -153,7 +155,11 @@ def WorkerValid (i : Fin 2) : WorkerCheck → Prop
   | .effects => ∀ (world : World), world.Fits → ∀ s event t, Safe a.program s →
       Step a.program world s (a.program.resolve (.worker i)) event t →
       Safe a.program t ∧ t.worker.Fits a.program t.locals
-  | .acquisition | .ceiling =>
+  | .ceiling =>
+    let choice := a.program.resolve (.worker i)
+    (97 : Nat) ≤ 97 ∧ (48 : Nat) ≤ 97 ∧
+      ∀ s : State, s.priority choice ≤ 97 ∧ (s.Owns choice → s.priority choice = 97)
+  | .acquisition =>
     let choice := a.program.resolve (.worker i)
     ∀ world s event t, Step a.program world s choice event t → ¬s.Owns choice → t.Owns choice →
       s.Free ∧ event = none ∧ s.store = t.store ∧ s.locals = t.locals ∧
@@ -179,7 +185,14 @@ theorem worker_safe (i : Fin 2) (kind : WorkerCheck) : WorkerValid a i kind := b
     intro world permitted s event t safe step
     have next := (step.safe a.safety.checked permitted safe).1
     exact ⟨next, next.initialized⟩
-  | acquisition | ceiling => exact fun _ _ _ _ step => step.acquired
+  | acquisition => exact fun _ _ _ _ step => step.acquired
+  | ceiling =>
+    refine ⟨by decide, by decide, ?_⟩
+    intro s
+    cases a.program.resolve (.worker i) with
+    | worker => cases h : s.worker <;> simp [State.priority, State.Owns, Worker.Owns, h]
+    | feeder => cases h : s.feeder <;> simp [State.priority, State.Owns, Feeder.Owns, h]
+    | environment => simp [State.priority, State.Owns]
   | nontermination =>
     intro world permitted s safe
     obtain ⟨event, t, step⟩ := a.safety.checked.step permitted safe (a.program.resolve (.worker i))

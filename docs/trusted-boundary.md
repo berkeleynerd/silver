@@ -561,7 +561,14 @@ both potential service stacks.
 The [contract](../proof/Silver/ScalarWorkerPipeline.lean) requires
 faithful check generation, sound elimination, completion for the
 bounded work, correct initial states and preservation of individual
-steps. The [producer](../proof/Silver/ScalarWorkerDelivery.lean)
+steps. The correspondence is over abstract control states. Unwritten
+locals have arbitrary ghost contents. A read requires an actual write.
+The projection groups internal instructions, wake retries and lock
+operations. It describes the response to a supplied schedule, without
+requiring Linux to realize every schedule. The modeled protected
+ceiling of 97 and default priority of 48 describe Ada semantics.
+They imply no Linux scheduler priority change.
+The [producer](../proof/Silver/ScalarWorkerDelivery.lean)
 supplies the generated occurrence and location mapping and the
 decoded physical rows of the same successful proof invocation.
 JSON, message and coordinate decoding, tool and runtime integrity,
