@@ -42,7 +42,8 @@
   "static-protected-task-loops",
   "protected-entry-barriers",
   "periodic-protected-worker",
-  "scalar-worker-computation"
+  "scalar-worker-computation",
+  "bounded-line-input"
  ],
  "tasks": {
   "100 doors": {
@@ -10316,12 +10317,12 @@
    "features": [
     "tasking"
    ],
-   "summary": "The scalar worker illustrates private computation before publication to protected state. The chat server needs Telnet sessions for several connected users, nickname and message handling, broadcasts to other connected users, and arrival and departure notices.",
+   "summary": "The single-user game handles one local stream. The task needs concurrent Telnet sessions with nicknames, broadcasts to other users and notices when people join and leave.",
    "confidence": "medium",
    "review": {
     "date": "2026-12-19",
-    "record": "assessment-scalar-workers-20261219.md#chat-server",
-    "method": "Compared captured revision 414107 with the scalar worker grammar, catalogue and original sample units. The archived Ada solution takes a port argument. The task leaves port selection open."
+    "record": "assessment-line-input-20261219.md#chat-server",
+    "method": "Compared the requirements of captured revision 414107 with the bounded-line-input grammar, runtime and Lantern Tower sample."
    }
   },
   "Chebyshev coefficients": {
@@ -32788,36 +32789,33 @@
     {
      "effect": "stdin",
      "explanation": "The program reads standard input line by line until end of data."
-    },
-    {
-     "effect": "console-output",
-     "explanation": "Each line read is written to standard output."
     }
    ],
    "surface": [
+    "bounded-line-input",
     "stdin-lines",
-    "while-loops",
-    "string-building",
-    "string-indexing",
-    "integers",
-    "booleans",
-    "ranged-subtypes"
+    "while-loops"
    ],
    "outlook": "likely",
    "risks": [
     {
      "obligation": "length",
-     "explanation": "An input line longer than the fixed buffer must have a specified visible outcome (for example splitting it across reads or rejecting it), which the admitted read operation's contract provides so the slice Line(1..Length) is always in range."
+     "explanation": "Define how to consume a line longer than a single buffer without mistaking its remainder for another line."
     },
     {
      "obligation": "termination",
-     "explanation": "The while loop sits in the Main procedure, which gets no termination check, so no variant is needed even though the input length is unbounded."
+     "explanation": "An unknown amount of data has no fixed iteration bound. Separate progress on returned input from blocking on the stream."
     }
    ],
    "size": 20,
-   "approach": "Main declares a fixed-capacity String buffer, a Natural length and a Boolean end-of-input flag, then runs a while loop in the procedure that calls an admitted Silver_IO line-read operation (returning the length and the end flag) and echoes Line(1..Length) with Put_Line until end of input. The read operation's contract guarantees Length is within the buffer bounds and defines what happens to over-long lines, so the only loop-carried values are bounded by their types.",
-   "summary": "Every check follows from the buffer's declared bounds and the read operation's verified postcondition, and the unbounded stream is handled by a procedure-level while loop that needs no variant.",
-   "confidence": "high"
+   "approach": "Read lines until EOF. The program need not echo the data. A finite loop around Read_Line can stop early but cannot cover every possible stream length. The general stream operation must also preserve the ability to continue after a line exceeds the discard budget.",
+   "summary": "The finite reader can return complete printable lines and remember EOF. Consuming an unknown stream to exhaustion still needs unbounded repetition and handling of lines outside this reader’s payload and framing limits.",
+   "confidence": "high",
+   "review": {
+    "date": "2026-12-19",
+    "record": "assessment-line-input-20261219.md#input-loop",
+    "method": "Compared the requirements of captured revision 412849 with the bounded-line-input grammar, runtime and Lantern Tower sample."
+   }
   },
   "Input/Output for lines of text": {
    "revision": 415209,
@@ -34923,8 +34921,13 @@
    "features": [
     "loops"
    ],
-   "summary": "The task is to drain already-buffered keyboard input without waiting, a loop around a non-blocking immediate-read operation; this needs a stdin/terminal library operation with specified non-blocking behavior but breaks no fixed Oracle rule.",
-   "confidence": "high"
+   "summary": "Draining the currently queued keys requires a way to detect when the queue becomes empty. Read_Line may wait for more bytes and stops at the first LF.",
+   "confidence": "high",
+   "review": {
+    "date": "2026-12-19",
+    "record": "assessment-line-input-20261219.md#keyboard-input",
+    "method": "Compared the requirements of captured revision 415048 with the bounded-line-input grammar, runtime and Lantern Tower sample."
+   }
   },
   "Keyboard input/Keypress check": {
    "revision": 409183,
@@ -34945,8 +34948,13 @@
     }
    ],
    "features": [],
-   "summary": "The task asks for a non-blocking check for a key press, stored in a variable. A Silver program can express this with a bounded Character and a Boolean once an admitted library operation provides non-blocking keystroke input with specified outcomes. It breaks no fixed Oracle rule. It only needs a stdin or terminal effect that Silver lacks today.",
-   "confidence": "high"
+   "summary": "The program must return immediately if no key is pending. The line reader can block, and treating an external error as a pending-key check would disable future reads.",
+   "confidence": "high",
+   "review": {
+    "date": "2026-12-19",
+    "record": "assessment-line-input-20261219.md#keyboard-input",
+    "method": "Compared the requirements of captured revision 409183 with the bounded-line-input grammar, runtime and Lantern Tower sample."
+   }
   },
   "Keyboard input/Obtain a Y or N response": {
    "revision": 414914,
@@ -34972,11 +34980,15 @@
    ],
    "features": [
     "characters",
-    "loops",
-    "subprograms"
+    "loops"
    ],
-   "summary": "A loop reads single keystrokes through an admitted terminal/keyboard operation (immediate, flushed, no Enter) until Y/y or N/n is seen, then returns the answer. That is ordinary SPARK with no rule conflicts. Silver would need a specified raw-keyboard library operation, including an outcome for end of input.",
-   "confidence": "high"
+   "summary": "A line-based prompt can test an exact one-byte answer after LF. The task also needs stale keystrokes flushed and an immediate response without Enter.",
+   "confidence": "high",
+   "review": {
+    "date": "2026-12-19",
+    "record": "assessment-line-input-20261219.md#keyboard-input",
+    "method": "Compared the requirements of captured revision 414914 with the bounded-line-input grammar, runtime and Lantern Tower sample."
+   }
   },
   "Keyboard macros": {
    "revision": 411154,
