@@ -568,9 +568,23 @@ operations. It describes the response to a supplied schedule, without
 requiring Linux to realize every schedule. The modeled protected
 ceiling of 97 and default priority of 48 describe Ada semantics.
 They imply no Linux scheduler priority change.
+
 The [producer](../proof/Silver/ScalarWorkerDelivery.lean)
-supplies the generated occurrence and location mapping and the
-decoded physical rows of the same successful proof invocation.
+supplies each generated obligation together with its original
+occurrence and location. The audit compares the multiset of generated
+obligations with the proof job and the multiset of locations with SPARK
+and SARIF. Both comparisons preserve multiplicity. Swapping locations
+between two formulas would preserve both multisets. The exact pairing
+depends on faithful translation.
+
+The [report comparison](../proof/Silver/ScalarWorkerPublication.lean)
+starts with readable reports within capacity, successful common JSON
+checks and the producer's decoded rows for that same proof invocation.
+It assumes the specified status, locations and messages of warnings,
+worker checks and arithmetic records. The [scalar reader](../proof/Silver/ScalarWorkerPolicyRecords.lean)
+checks their owners, witnesses and claim dependencies. The separate
+[ALI scan](../proof/Silver/ScalarWorkerPolicyPrinted.lean) derives the
+graph verdict from the physical header and graph rows in both phases.
 JSON, message and coordinate decoding, tool and runtime integrity,
 private stable files and accurate production of the original unit
 dependencies remain essential. Agreement of a specification checksum

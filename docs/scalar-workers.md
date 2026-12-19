@@ -92,8 +92,35 @@ matches generated scalar sites to SPARK and compares the corresponding
 SARIF results with multiplicity. See the [control cases](evidence/scalar-workers-619-20261218/README.md)
 and [trusted boundary](trusted-boundary.md#scalar-worker-boundary).
 
+## Delivery plan
+
+Check the source reader, worker execution and report policy on both
+declaration orders. Reject changed owners, missing witnesses, invalid
+name bindings and uninitialized reads. Compare the original application
+units with both ALI phases, Why work orders, SPARK records, SARIF and
+linked code. The combined checkpoint requires complete Linux compiler
+and Lean audits, regression coverage, bounded observation of both
+executables and independent review. Recheck applicability whenever
+source, tools, policy, runtime or fixtures change.
+
 The [original feasibility study](jorvik-reassessment.md#smallest-useful-language-proposal)
 and [owner decision](session-memory.md#2026-12-18--implement-scalar-worker-computation)
 set the scope of [#615](https://github.com/berkeleynerd/silver/issues/615).
 The [delivery order](../roadmap.md#near-term-feature-queue) separates
 runtime qualification, binding, execution, report checks and review.
+
+## Deliberate limits
+
+* The fixed loop assigns both locals before each use. Retaining values
+  across iterations or branching around a call would require invariants
+  for the additional control paths. Multiple arguments, other result
+  types, procedure calls and shared effects would also require new
+  aliasing, copy-back and call-chain proofs.
+* One entry caller and one object keep the queue bound at one.
+  Additional callers or objects change the scheduling and lock-order
+  arguments. Combining this loop with the [periodic form](periodic-workers.md)
+  would also require accounting for elapsed time while the caller waits.
+* Interactive text and network I/O need explicit failure and lifetime
+  rules. The [two-user chat milestone](../roadmap.md#playable-multiplayer-mud)
+  keeps those requirements visible. The [Rosetta comparison](../rosetta/assessment-scalar-workers-20261219.md)
+  explains why the worker alone completes none of the three tasks.

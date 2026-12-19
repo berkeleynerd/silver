@@ -492,6 +492,16 @@ refer to that same job. The [report and publication proof](../proof/Silver/Scala
 requires the package report, both ALI pairs, Main and matching libraries.
 The [physical observations and delivery](../proof/Silver/ScalarWorkerDelivery.lean)
 retain the job, generated duties and proof invocation together.
+The [physical selection theorem](../proof/Silver/ScalarWorkerSourceDelivery.lean)
+compares the returned inventory on both task branches, including
+rejection, with the original reader calls. After finite analysis
+declines a source and the reader returns a scalar worker, the theorem
+ties those calls to the same compiler command and delivery result.
+The [native message selection](../proof/Silver/StaticTaskPolicySource.lean)
+and [decoded warning checks](../proof/Silver/ScalarWorkerPolicyRecords.lean)
+share the producer rule and message prefix for each input advisory.
+The ceiling obligation compares the two priority upper bounds, 97 and
+97. The nominal task priority of 48 belongs to the acquisition argument.
 [Verification details](scalar-workers.md#proof-and-reports) distinguish
 the separate Why and SARIF comparisons from what the native driver reads.
 
