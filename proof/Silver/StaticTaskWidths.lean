@@ -37,7 +37,7 @@ private theorem same_spelling {a b : NameSpan}
   rw [spelling_valid left, spelling_valid right,
     (Named.equalName_iff _ _ _ _ _ p (Nat.le_of_lt l) m q (Nat.le_of_lt r) n).mp names]
 
-private theorem object_spelling (capacity : Ali.Capacities unit) :
+theorem object_spelling (capacity : Ali.Capacities unit) :
     (forJob unit workers).singleton.toList = Ali.objectName unit := by
   change ((forJob unit workers).libraryName ++ separator ++
     String.ofList (Ali.spelling unit unit.analysis.packageInfo.protectedObject)).toList = _
@@ -60,7 +60,7 @@ theorem operation_eq_action
   rw [field, same_spelling selected.operation]
   rfl
 
-private theorem action_width (capacity : Ali.Capacities unit)
+theorem action_width (capacity : Ali.Capacities unit)
     {i : Nat} (positive : 0 < i) (enabled : i ≤ unit.analysis.packageInfo.protectedRoutineCount) :
     ((forJob unit workers).action i).length ≤ Ali.maxWord := by
   have member : Ali.Symbol.caller (.routine i) ∈ Ali.symbols unit := by
@@ -101,7 +101,7 @@ private theorem worker_room (capacity : Ali.Capacities unit) {w}
     Ali.spelling, declared, ↓reduceIte, ApplicationUnits.Native.SourceValue.slice, List.length_take]
   omega
 
-private theorem worker_width (capacity : Ali.Capacities unit)
+theorem worker_width (capacity : Ali.Capacities unit)
     (bound : ∀ w ∈ workers, BoundWorker (text unit.sources) unit.analysis.packageInfo w)
     {i : Nat} (inside : i - 1 < workers.length) :
     ((forJob unit workers).worker i ++ taskSuffix).length ≤ Ali.maxWord ∧
@@ -301,7 +301,7 @@ private theorem expanded_no_clock {u : Job} {a b : NameSpan} (e : Env)
   simp only [String.toList_append, String.toList_ofList, List.map_append] at raw
   exact no_clock (spelling_components left).2 (spelling_components right).2 raw
 
-private theorem declaration_differs {u : Job} {a b : NameSpan}
+theorem declaration_differs {u : Job} {a b : NameSpan}
     (left : validName (text u.sources) a = true) (right : validName (text u.sources) b = true)
     (different : sameName (text u.sources) a b = false) :
     Ali.spelling u a ≠ Ali.spelling u b := by
