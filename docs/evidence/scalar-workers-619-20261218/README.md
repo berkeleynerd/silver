@@ -30,6 +30,10 @@ checks. It still needs termination evidence, a declaration, safety claim
 and both kinds of outgoing reference from the worker. The independent
 audit and native report tests exercise losses and changes to this evidence.
 
+See [delivery validation](delivery/README.md) for the complete compiler
+and Lean audits and [linked observations](delivery/product.md) for
+both production builds.
+
 ## Replay counts
 
 The [runtime inventory](../scalar-worker-runtime-616-20261218/records.json)

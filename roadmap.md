@@ -31,8 +31,12 @@ The [scalar worker](samples/scalar_worker/) demonstrates one part of
 the game loop under the same restrictions. A task receives a player
 code, calls an ordinary function privately and tries to claim a key
 under a fresh lock. Another offer can arrive in the meantime. This
-untimed example still uses a local feeder. The [next demonstration](#playable-multiplayer-mud)
-needs a bounded source of external commands and a way to return replies.
+untimed example still uses a local feeder. Its three units total 1,802
+bytes with no charged arithmetic or concatenation operators.
+[Linux checks and review](docs/evidence/scalar-workers-619-20261218/delivery/README.md) cover
+both declaration orders. The [next proposed measurement](#verification-research-for-the-multiplayer-game)
+needs repeated bounded input, observable replies and a way to handle
+malformed lines, overlong commands and end of input.
 
 **How we'll recognize progress.** These are proposed demonstrations for
 choosing future work. Their implementation and exact bounds remain open.
@@ -81,8 +85,9 @@ obstacle and the next owner decision. Explain any change of direction.
 ## Verification research for the multiplayer game
 
 **Proposed next unit after [#615](https://github.com/berkeleynerd/silver/issues/615).**
-At handoff, check the [scalar worker delivery](docs/scalar-workers.md)
-and reuse any measurements already available. The
+The [scalar worker delivery](docs/scalar-workers.md) establishes the
+receive, compute and publish step with a local feeder. The size and
+proof cost of an interactive command loop remain open. The
 [earlier probes](docs/evidence/composition-601-20261218/README.md)
 measured library rules without an interactive Main. The first proposed
 measurement in [#623](https://github.com/berkeleynerd/silver/issues/623)
@@ -151,11 +156,11 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Selected on 2026-12-18 — [scalar worker computation #615](https://github.com/berkeleynerd/silver/issues/615).**
+**Validated on 2026-12-19 — [scalar worker computation #615](https://github.com/berkeleynerd/silver/issues/615).**
 The [owner selected](docs/session-memory.md#2026-12-18--implement-scalar-worker-computation)
 the [receive, compute and publish cycle](docs/scalar-workers.md)
 through independent review in [milestone 31](https://github.com/berkeleynerd/silver/milestone/31).
-The feature merge is a separate decision. The
+The [delivery record](docs/evidence/scalar-workers-619-20261218/delivery/README.md) covers all five increments. The
 [Rosetta assessment](rosetta/assessment-scalar-workers-20261219.md)
 maps `scalar-worker-computation` to [#640](https://github.com/berkeleynerd/silver/issues/640).
 Active object, Events and Chat server still require additional capabilities.

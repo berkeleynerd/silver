@@ -1,0 +1,65 @@
+{
+  "run": "20261219T043118-dcfff11de187",
+  "scope": "focused",
+  "targets": [
+    "Silver.OutputSourceBridge"
+  ],
+  "changed_modules": [
+    "Silver.OutputBodyCertificate",
+    "Silver.OutputBodyLines0",
+    "Silver.OutputBodyLines1",
+    "Silver.OutputBodyLines2",
+    "Silver.OutputBodyLines3",
+    "Silver.OutputBodyLines4",
+    "Silver.OutputBodyLines5",
+    "Silver.OutputBodyLines6",
+    "Silver.OutputBodyLines7",
+    "Silver.ReviewedOutputShape"
+  ],
+  "revision": "225b10334be832597c8603ca6a8d547a2bd0c88c",
+  "host": "linux-x86_64",
+  "toolchain": "4.34.1",
+  "phases": [
+    [
+      "build",
+      0
+    ],
+    [
+      "audit",
+      0
+    ]
+  ],
+  "workers": 2,
+  "threads": 2,
+  "affinity": [
+    3,
+    7
+  ],
+  "memory_mib": 24576,
+  "clean": false,
+  "kernel_recheck": null,
+  "seconds": 239.844,
+  "started": "2026-12-19T04:31:30.580636+00:00",
+  "finished": "2026-12-19T04:35:18.543192+00:00",
+  "modules": 49,
+  "task_modules": [],
+  "declarations": 100718,
+  "foundations": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "inputs": 3242,
+  "workspace_inputs": 3128,
+  "artifacts": 18286,
+  "inputs_digest": "aefaf1ee63a5ec9737834160e2ef882f1b526eafa5d5aa8ddea876c769a1aaca",
+  "tools": {
+    ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d"
+  },
+  "receipts": {
+    "events.jsonl": "d902455af023f6d4b0d4f68572d6f7116f96f589b45c79c20bd07c97cefb68af",
+    "lean-focused.log": "73a8c6be5b4d82b35655fdf0760a53879b002a382a90d091780e1ce57159aa57",
+    "lean-focused-evidence.json": "acd05cf7e8f5851c60659f4e383819fb7188a8e0114eb4647f0c28d406fdc700"
+  }
+}

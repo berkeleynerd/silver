@@ -10,6 +10,7 @@ declaration order. The three original units include a null Main. The
 worker loop has a fixed sequence of three steps and runs without
 application I/O or timing operations.
 [Delivery plan](../docs/scalar-workers.md) ·
+[Linux delivery evidence](../docs/evidence/scalar-workers-619-20261218/delivery/README.md) ·
 [Validation and review issue #620](https://github.com/berkeleynerd/silver/issues/620)
 
 A caller may wait indefinitely. After entry service, the Integer is

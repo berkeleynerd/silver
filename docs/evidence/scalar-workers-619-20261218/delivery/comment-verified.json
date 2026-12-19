@@ -1,0 +1,24 @@
+{
+  "src/silver.adb": {
+    "old": "e1cfae334483a309ca53634b9ca73d48bb124de83cdba23a9d3f565fc4aa57e4",
+    "new": "3e4e53ad2f1a2098337500226ce5d4ee41adba4754d3a98fdf3e9a880e964243",
+    "lines": [
+      651,
+      652
+    ]
+  },
+  "proof/Silver/ProtectedToolDriver.lean": {
+    "old": "a63a4f6fe9238b7d9abfc2b90ee1fad800e9f38a88292977ab3014888c9ff419",
+    "new": "897ee314b46becdeb8392bb3459a05f7143283a3232d1cb65a48dc111dbf7296",
+    "lines": [
+      57,
+      58
+    ]
+  },
+  "old": "c94330a6770e3370c9059f40b499dde57fcd09dc53278be681927bbd23d3ff6d",
+  "new": "6e7e79b012fa6e7596454a849196549c3cabd50bc05d5cf05bb5c698a8b4e65d",
+  "stripped_debug_sha256": "d25e773a6180a8a51500c6c219966fc3765f2ceee2c3e76cba9efaad5cf0daf6",
+  "image_adapter": "347be62de754506216b67d26b9ae796bd11f68667be4f5546e8cdb7d91af96e6",
+  "before": "13099d3d17317f407888353a2a054878990db9a2",
+  "after": "3194186198707cff23dd0164846803f8be42f21e"
+}

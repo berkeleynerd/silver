@@ -96,6 +96,12 @@ and [trusted boundary](trusted-boundary.md#scalar-worker-boundary).
 
 ## Delivery plan
 
+The [Linux validation and review](evidence/scalar-workers-619-20261218/delivery/README.md)
+cover the two task orders, full compiler proof, complete Lean audit,
+regression results and [review dispositions](evidence/scalar-workers-619-20261218/delivery/findings.md).
+The [runtime comparison](evidence/scalar-workers-619-20261218/delivery/product.md)
+identifies both executables and the limits of the external observations.
+
 Check the source reader, worker execution and report policy on both
 declaration orders. Reject changed owners, missing witnesses, invalid
 name bindings and uninitialized reads. Compare the original application
@@ -120,7 +126,10 @@ runtime qualification, binding, execution, report checks and review.
   aliasing, copy-back and call-chain proofs.
 * One entry caller and one object keep the queue bound at one.
   Additional callers or objects change the scheduling and lock-order
-  arguments. Combining this loop with the [periodic form](periodic-workers.md)
+  arguments. Call wrappers and nested locks would change which
+  protected action owns an effect and which resources it can acquire.
+  See the [profile assessment](jorvik-reassessment.md#which-restrictions-earn-their-cost).
+  Combining this loop with the [periodic form](periodic-workers.md)
   would also require accounting for elapsed time while the caller waits.
 * Interactive text and network I/O need explicit failure and lifetime
   rules. The [two-user chat milestone](../roadmap.md#playable-multiplayer-mud)

@@ -1,0 +1,115 @@
+{
+  "run": "20261219T000217-e784343fd375",
+  "revision": "2d2ec0ce8bcd7f5ab9dea99e9f6e8df7873fe5ad",
+  "managed_seconds": 11733.807678353,
+  "outcome": "failure",
+  "failure_keys": [
+    "silver_library_reports.adb:2305:27:VC_POSTCONDITION",
+    "silver_library_reports.adb:6173:10:VC_ASSERT"
+  ],
+  "unproved": [
+    {
+      "col": 27,
+      "file": "silver_library_reports.adb",
+      "how_proved": "prover",
+      "line": 2305,
+      "message": {
+        "text": "postcondition might fail, cannot prove String_Equal (Text, Field_Spec (Text, Item, JSON_file), Application_Metadata.Implementation_File (Source, Context))"
+      },
+      "rule": "VC_POSTCONDITION",
+      "severity": "medium"
+    },
+    {
+      "col": 10,
+      "file": "silver_library_reports.adb",
+      "how_proved": "prover",
+      "line": 6173,
+      "message": {
+        "text": "assertion might fail, cannot prove String_Equal (Text, Field_Spec (Text, Field_Spec (Text, Item, JSON_message), JSON_text), Local_Initialization_Message (Slot, Source, Context))"
+      },
+      "rule": "VC_ASSERT",
+      "severity": "medium"
+    }
+  ],
+  "prior_advisories": [
+    [
+      "warning",
+      "trivial",
+      "operator-reassociation",
+      "possible reassociation due to missing parentheses [operator-reassociation]",
+      14
+    ],
+    [
+      "warning",
+      "trivial",
+      "contracts-recursive",
+      "function contract might not be available on recursive calls [contracts-recursive]",
+      15
+    ],
+    [
+      "warning",
+      "trivial",
+      "numeric-variant",
+      "expression function body of subprograms with a numeric variant might not be available on recursive calls [numeric-variant]",
+      29
+    ],
+    [
+      "warning",
+      "trivial",
+      "contracts-recursive",
+      "implicit function contract might not be available on recursive calls [contracts-recursive]",
+      2
+    ],
+    [
+      "warning",
+      "trivial",
+      "error",
+      "function Is_Valid is assumed to return True",
+      725
+    ],
+    [
+      "info",
+      "trivial",
+      "error",
+      "cannot unroll loop (too many loop iterations) [info-unrolling-inlining]",
+      2
+    ]
+  ],
+  "incomplete": {
+    "silver_library_reports__initialization_ok": {
+      "sha256": "016f2f928ebeedb88ab9cceeac66536da0fb02437851e34fdd016a6e93866147",
+      "attempted": {
+        "def'vc.91": [
+          "timeout",
+          "timeout",
+          "timeout",
+          "timeout"
+        ],
+        "def'vc.91.0": [
+          "timeout"
+        ]
+      }
+    },
+    "silver_library_reports__mixed_record_congruence": {
+      "sha256": "fe933f85bf74c97430600b5255e88dbd7f0f1c3decf42ac2f3b8f995cf018223",
+      "attempted": {
+        "def'vc.559": [
+          "timeout",
+          "timeout",
+          "timeout",
+          "timeout"
+        ],
+        "def'vc.559.0": [
+          "timeout"
+        ]
+      }
+    }
+  },
+  "sessions": 280,
+  "receipt": {
+    "events.jsonl": "b5758d2b249ce01a502f111f03f37ed9b8f02380199e0dee8ae04c9f1e90e25b",
+    "native.log": "15b97a6ca8499b93cbc3575066a76b86019c8c39d81415493a19f0e91f181991"
+  },
+  "report": "3c77ed32bb63cbb11a8de26011c888e8e879b4c06a3a161a5857754e42ed8594",
+  "credit": 0
+}

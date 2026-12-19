@@ -509,6 +509,9 @@ The ceiling obligation compares the two priority upper bounds, 97 and
 97. The nominal task priority of 48 belongs to the acquisition argument.
 [Verification details](scalar-workers.md#proof-and-reports) distinguish
 the separate Why and SARIF comparisons from what the native driver reads.
+[Linux validation](evidence/scalar-workers-619-20261218/delivery/README.md)
+records the compiler proof, input correspondence, regression coverage
+and both linked observations.
 
 ## Small nonrecursive scalar functions
 

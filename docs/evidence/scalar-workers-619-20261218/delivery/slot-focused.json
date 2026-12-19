@@ -1,0 +1,90 @@
+{
+  "revision": "ca2928d74ecdef38e07fa70d57238d3f7bbb7e51",
+  "policy": [
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60",
+    "--memlimit=4000"
+  ],
+  "proofs": {
+    "Local_Slot": {
+      "run": "20261219T014330-59bac4aed1c7",
+      "selection": "--limit-subp=silver_library_reports.adb:2167",
+      "coverage": {
+        "entity_count": 1,
+        "flow_checks": 2,
+        "proof_checks": 4,
+        "subprograms": [
+          "Silver_Library_Reports.Local_Slot"
+        ]
+      },
+      "postconditions": [
+        2169
+      ],
+      "spark": "98a3c8032f9ba956eb3104b837dbbca6de6b503553db30737f7c6e0c1f7c93fe",
+      "events": "f9b8230df677c99c36bab7947fad97897dc76a2807620e0daa09f6c61fa74e71",
+      "elapsed": 87.287397387
+    },
+    "Initialization_OK": {
+      "run": "20261219T014509-22f0c5123854",
+      "selection": "--limit-subp=silver_library_reports.adb:2302",
+      "coverage": {
+        "entity_count": 1,
+        "flow_checks": 1,
+        "proof_checks": 39,
+        "subprograms": [
+          "Silver_Library_Reports.Initialization_OK"
+        ]
+      },
+      "postconditions": [
+        2305
+      ],
+      "spark": "709ee209edf357ad01363e707bcc82bf6d581185f649c7297fc0482e4a7c8cc5",
+      "events": "4356cdb4d96e3a26b89d845714a5ea826bcfd68ae27cc285973940f34685de70",
+      "elapsed": 165.63679356,
+      "before": {
+        "order": "9d44d8fd5371cf2b90e635e989e059900632302d7ae8393eb6f221d60610cd4f",
+        "program_fun_occurrences": 0,
+        "inline_markers": 3
+      },
+      "after": {
+        "order": "1141a7b1a078ef853f3cabd4f2bfc920393c99d992484d641e8bfa44093f97d9",
+        "program_fun_occurrences": 3,
+        "inline_markers": 0
+      }
+    },
+    "Mixed_Record_Congruence": {
+      "run": "20261219T014806-0840a4b12666",
+      "selection": "--limit-subp=silver_library_reports.adb:5975",
+      "coverage": {
+        "entity_count": 1,
+        "flow_checks": 1,
+        "proof_checks": 140,
+        "subprograms": [
+          "Silver_Library_Reports.Mixed_Record_Congruence"
+        ]
+      },
+      "postconditions": [
+        5983
+      ],
+      "spark": "87fcf07dd09fc1e6d69158ddd3f9d93d438779ca3a8f1e14d1303147d7b8f443",
+      "events": "1d467604e01a27d7a1d6a664832154dce8616b8b914ea1ffca18f138d689fa46",
+      "elapsed": 2199.360555405,
+      "before": {
+        "order": "b26d44b4e20def03c295f7e03bb31380ac544353eaa8355b9c90c5a608843f3c",
+        "program_fun_occurrences": 0,
+        "inline_markers": 3
+      },
+      "after": {
+        "order": "36dd8111c953c28d4b8ef615d3459c4e8e6ae9e823ae125cdb3d032552cb1fce",
+        "program_fun_occurrences": 3,
+        "inline_markers": 0
+      }
+    }
+  }
+}

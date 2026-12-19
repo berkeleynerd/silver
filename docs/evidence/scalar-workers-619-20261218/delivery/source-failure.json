@@ -1,0 +1,29 @@
+{
+  "run": "20261219T025238-89f08d170c19",
+  "before": "ca2928d74ecdef38e07fa70d57238d3f7bbb7e51",
+  "after": "225b10334be832597c8603ca6a8d547a2bd0c88c",
+  "diagnostic": [
+    "lean:build:Silver/OutputSourceBridge.lean:130:2:(kernel) declaration type mismatch, '_private.Silver.OutputSourceBridge.0.Silver.Output.SourceBridge.actual_complete_shape._proof_1_1' has type",
+    "lean:build:Silver/ProtectedDeclarationActual.lean:17:2:(kernel) declaration type mismatch, '_private.Silver.ProtectedDeclarationActual.0.Silver.Packages.ProtectedObjects.Specification.DeclarationNative.actual_source._proof_1_1' has type",
+    "lean:build:Silver/ProtectedPackageSpecificationActual.lean:21:2:(kernel) declaration type mismatch, '_private.Silver.ProtectedPackageSpecificationActual.0.Silver.Packages.ProtectedObjects.Specification.Native.package_actual_source._proof_1_1' has type"
+  ],
+  "exit": 1,
+  "seconds": 12296.813807609,
+  "proof_credit": false,
+  "inputs": 3242,
+  "changed": "proof/Silver/ReviewedOutputShape.lean",
+  "delta": {
+    "base": "faa113e7caa992c29dcf919cdcf41f278fdbef08",
+    "parent": "ca2928d74ecdef38e07fa70d57238d3f7bbb7e51",
+    "source": "4ebc2fc257d1b04161d5f7c61bf91a3f71fdc107adeb04fea53af737c5424c27",
+    "before": "8d445228c442f157d55ec1951874e2df8e92aa1adb45b0f922ecb78bdc32662f",
+    "after": "8d937d0853434b97403fdd4ccb0f4cfccbd09292aede6175ba143b9a2e900224",
+    "before_tokens": 126533,
+    "after_tokens": 127872,
+    "helpers": 1319,
+    "dispatch": 20,
+    "changed_part": 12
+  },
+  "events": "392edd5350a32b62a4a79c6819d8e23699b06df15c070a90b254a4e899d88647",
+  "log": "5cbd79dba1387204d05223534e410b620cfd1f0fa8771b2e2535a63d85db86f2"
+}

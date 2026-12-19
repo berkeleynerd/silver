@@ -1,0 +1,107 @@
+{
+  "revision": "225b10334be832597c8603ca6a8d547a2bd0c88c",
+  "native_revision": "225b10334be832597c8603ca6a8d547a2bd0c88c",
+  "native_build": "20261219T014302-9d45cb16eed3",
+  "native_proof": "20261219T053055-339780a7c130",
+  "lean_focused": "20261219T062630-a5f7c2b3fd58",
+  "lean_complete": "20261219T070511-46b03ee294f9",
+  "project_modules": 3126,
+  "native_inputs": 2770,
+  "lean_inputs": 3242,
+  "lean_workspace": 3128,
+  "latest_test_inputs": 3526,
+  "native_lean_shared": 159,
+  "native_test_shared": 168,
+  "matching_native_tools": 12,
+  "matching_lean_tools": 2,
+  "tracked": 3518,
+  "tracked_sha256": "a3a4bc0ab94ac181c0022459ceaed530fed77529d2e158e5162c459d885b4b74",
+  "latest_test": "20261219T042545-15775fc0cb3f",
+  "regression_build": "20261219T003028-27fa1ebf0cff",
+  "regression_build_paths": [
+    ".silver/linux-x86_64/generated/silver_build.ads",
+    ".silver/linux-x86_64/generated/silver_image_config.ads",
+    ".tools/linux-x86_64/alire/settings/settings.toml"
+  ],
+  "shape_delta": {
+    "base": "faa113e7caa992c29dcf919cdcf41f278fdbef08",
+    "parent": "ca2928d74ecdef38e07fa70d57238d3f7bbb7e51",
+    "source": "4ebc2fc257d1b04161d5f7c61bf91a3f71fdc107adeb04fea53af737c5424c27",
+    "before": "8d445228c442f157d55ec1951874e2df8e92aa1adb45b0f922ecb78bdc32662f",
+    "after": "8d937d0853434b97403fdd4ccb0f4cfccbd09292aede6175ba143b9a2e900224",
+    "before_tokens": 126533,
+    "after_tokens": 127872,
+    "helpers": 1319,
+    "dispatch": 20,
+    "changed_part": 12
+  },
+  "slot_repair_paths": [
+    "proof/Silver/StaticTaskPolicySource.lean",
+    "src/silver_library_reports.adb"
+  ],
+  "reviewed_slot_repair": {
+    "src/silver_library_reports.adb": {
+      "old": "9dd9ad1cc079e2fc761f2d28bc8f5c2a40777055d4ee0235b03989f3a9181619",
+      "new": "7b4fee648635715a420dd7b025a2ef938da081880b9d44106957939fe1a2362d",
+      "lines": [
+        2168,
+        2169
+      ]
+    },
+    "old": "6e7e79b012fa6e7596454a849196549c3cabd50bc05d5cf05bb5c698a8b4e65d",
+    "new": "47dccc44c3bb2899d250fbffd4c0b211bc33a2d99795b9cf277cbedbf12a7ac4",
+    "sections": {
+      ".text": {
+        "old": "b7308420772f08175401902143125764f58df976e961bcafc556278905893e59",
+        "new": "b7308420772f08175401902143125764f58df976e961bcafc556278905893e59",
+        "identical": true,
+        "different_bytes": 0
+      },
+      ".rodata": {
+        "old": "846dc35218a387ec599632203d3ef7b547ede28e1d3507f04ce7f62493fb05a0",
+        "new": "2850d2e57110f57b0619eabc139d6818053fb62126fc02bc6b68f8699fd5fbe2",
+        "identical": false,
+        "different_bytes": 4
+      },
+      ".data": {
+        "old": "711f80932c3f0bbb167bb196c94ed1b2eeaafc43f85195e333ae84a269e52af8",
+        "new": "711f80932c3f0bbb167bb196c94ed1b2eeaafc43f85195e333ae84a269e52af8",
+        "identical": true,
+        "different_bytes": 0
+      },
+      "-stripped": {
+        "old": "d25e773a6180a8a51500c6c219966fc3765f2ceee2c3e76cba9efaad5cf0daf6",
+        "new": "c4a51fe2470ff1c57b996989332acf1ef45028deba436ea8ab4cfc74e27b39e2",
+        "identical": false,
+        "different_bytes": 4
+      }
+    },
+    "image_adapter": "347be62de754506216b67d26b9ae796bd11f68667be4f5546e8cdb7d91af96e6",
+    "before": "3194186198707cff23dd0164846803f8be42f21e",
+    "after": "ca2928d74ecdef38e07fa70d57238d3f7bbb7e51"
+  },
+  "reviewed_driver_change": {
+    "src/silver.adb": {
+      "old": "e1cfae334483a309ca53634b9ca73d48bb124de83cdba23a9d3f565fc4aa57e4",
+      "new": "3e4e53ad2f1a2098337500226ce5d4ee41adba4754d3a98fdf3e9a880e964243",
+      "lines": [
+        651,
+        652
+      ]
+    },
+    "proof/Silver/ProtectedToolDriver.lean": {
+      "old": "a63a4f6fe9238b7d9abfc2b90ee1fad800e9f38a88292977ab3014888c9ff419",
+      "new": "897ee314b46becdeb8392bb3459a05f7143283a3232d1cb65a48dc111dbf7296",
+      "lines": [
+        57,
+        58
+      ]
+    },
+    "old": "c94330a6770e3370c9059f40b499dde57fcd09dc53278be681927bbd23d3ff6d",
+    "new": "6e7e79b012fa6e7596454a849196549c3cabd50bc05d5cf05bb5c698a8b4e65d",
+    "stripped_debug_sha256": "d25e773a6180a8a51500c6c219966fc3765f2ceee2c3e76cba9efaad5cf0daf6",
+    "image_adapter": "347be62de754506216b67d26b9ae796bd11f68667be4f5546e8cdb7d91af96e6",
+    "before": "13099d3d17317f407888353a2a054878990db9a2",
+    "after": "3194186198707cff23dd0164846803f8be42f21e"
+  }
+}
