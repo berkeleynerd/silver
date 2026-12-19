@@ -1,5 +1,17 @@
 # Session memory
 
+## 2026-12-19 — Include Google Anneal in assurance research
+
+After [PR #639](https://github.com/berkeleynerd/silver/pull/639) merged,
+the owner asked to apply the Anneal recommendations. Use
+[Google Anneal](research/anneal.md) alongside Rattle and CompCert as a
+reference. Study separate requirements and proofs first for optional
+functional assurance. The [research index](https://github.com/berkeleynerd/silver/issues/622)
+now includes independent requirements review and application verification
+reports. These are planning changes. Keep the Oracle, application syntax,
+toolchain and [proposed handoff after scalar workers](../roadmap.md#verification-research-for-the-multiplayer-game)
+unchanged. No new experiment or implementation is authorized.
+
 ## 2026-12-19 — Plan stronger assurance for AI-generated applications
 
 The owner confirmed the goal of efficient, assured application delivery

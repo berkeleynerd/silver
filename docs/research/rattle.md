@@ -20,6 +20,11 @@ For each comparison, name the source, the verified property, where the proof
 ends and the assumptions that remain. Keep fresh whole-application checks as
 the control for [proof decomposition and reuse](compositional-verification.md).
 
+The [Google Anneal comparison](anneal.md) applies the same cost measure
+to Rust checked against a separately written Lean specification. Use the
+pickup rule below to compare the exact property, input domain and scope
+each system can verify. A whole game and one transition are different scopes.
+
 ## Can a safe program give the key to the wrong player?
 
 Yes. Let owner 0 mean free and let players 1 and 2 be eligible. An eligible
@@ -43,8 +48,9 @@ this transition. Neither proves that a queued request will be served.
 
 The [Oracle](../../oracle.md) excludes application contracts and proof
 annotations. [#638](https://github.com/berkeleynerd/silver/issues/638)
-compares separately checked requirements over the original units with
-possible future SPARK aspects such as `Post` and `Contract_Cases`.
+first assesses [a separate requirement and proof](anneal.md#first-comparison)
+bound to the original units. Compare that design with possible future
+SPARK aspects such as `Post` and `Contract_Cases`.
 Admitting annotations would require explicit owner approval of an Oracle
 amendment and corresponding admission, proof and source changes.
 The [capacity modes proposed in PR #147](https://github.com/berkeleynerd/silver/pull/147)
