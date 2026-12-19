@@ -1,5 +1,6 @@
 """Exercise the actual Linux binaries, comparing raw bytes and process status."""
 import os
+import termios
 from select import select
 from subprocess import PIPE, Popen, run
 
@@ -24,6 +25,7 @@ def examples(game):
     yield "partial17", b"x"*17, b"Too long\n"
     yield "recover63", b"x"*63 + b"\nlook\n", b"Too long\nHall\n"
     yield "stop64", b"x"*64 + b"\nlook\n", b"Input limit\n"
+    yield "stop64tail", b"x"*64 + b"look\nlook\n", b"Input limit\n"
     yield "stop64eof", b"x"*64, b"Input limit\n"
     yield "suffix", b"x"*17 + b"look\nlook\n", b"Too long\nHall\n"
     yield "raw", b"look\r\nlook\x00\nlook \nlook\xff\nlook\n", b"Unknown\n"*4 + b"Hall\n"
@@ -45,6 +47,42 @@ def check(condition, label):
         raise ValueError(label)
 
 
+def read_reply(process, reply):
+    seen = b""
+    while len(seen) < len(reply):
+        check(select([process.stdout], [], [], 3)[0], "reply timeout")
+        part = os.read(process.stdout.fileno(), 128)
+        check(part, "unexpected EOF")
+        seen += part
+    check(seen == reply, repr(seen))
+
+
+def terminal_eof(binary):
+    # Characterize a limitation. After an overlong record ends at EOF,
+    # this probe can accept a later line on a terminal that remains open.
+    master, slave = os.openpty()
+    try:
+        attrs = termios.tcgetattr(slave)
+        attrs[3] |= termios.ICANON
+        attrs[3] &= ~(termios.ECHO | termios.ECHONL)
+        attrs[6][termios.VEOF] = b"\x04"
+        termios.tcsetattr(slave, termios.TCSANOW, attrs)
+        with Popen([binary], stdin=slave, stdout=PIPE, stderr=PIPE) as p:
+            try:
+                # First VEOF releases the partial record, second gives a zero read.
+                os.write(master, b"x"*17 + b"\x04\x04")
+                read_reply(p, b"Too long\n")
+                os.write(master, b"look\n\x04")
+                check(p.communicate(timeout=3) == (b"Hall\n", b"") and p.returncode == 0,
+                      "terminal remained readable after EOF")
+            finally:
+                if p.poll() is None:
+                    p.kill()
+    finally:
+        os.close(master)
+        os.close(slave)
+
+
 def turns(binary):
     # Supply the next command only after observing the previous flushed reply.
     with Popen([binary], stdin=PIPE, stdout=PIPE, stderr=PIPE, bufsize=0) as p:
@@ -54,13 +92,7 @@ def turns(binary):
                                   ([b"look\n"], b"Tower\n")]:
                 for chunk in chunks:
                     p.stdin.write(chunk)
-                seen = b""
-                while len(seen) < len(reply):
-                    check(select([p.stdout], [], [], 3)[0], "reply timeout")
-                    part = os.read(p.stdout.fileno(), 128)
-                    check(part, "unexpected EOF")
-                    seen += part
-                check(seen == reply, repr(seen))
+                read_reply(p, reply)
             p.stdin.close()
             check(p.wait(timeout=3) == 0 and not p.stderr.read() and not p.stdout.read(), "end")
         finally:
@@ -98,6 +130,8 @@ def exercise(binary, game, mode):
         finally:
             os.close(rd)
             os.close(wr)
+        terminal_eof(binary)
+        passed.append("terminal-eof-limitation")
         if game == "rooms":
             turns(binary)
             passed.append("alternating")

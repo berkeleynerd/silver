@@ -34,9 +34,14 @@ under a fresh lock. Another offer can arrive in the meantime. This
 untimed example still uses a local feeder. Its three units total 1,802
 bytes with no charged arithmetic or concatenation operators.
 [Linux checks and review](docs/evidence/scalar-workers-619-20261218/delivery/README.md) cover
-both declaration orders. The [next measurement](#verification-research-for-the-multiplayer-game)
-needs repeated bounded input, observable replies and a way to handle
-malformed lines, overlong commands and end of input.
+both declaration orders.
+
+A [scripted two-room adventure](docs/evidence/local-command-659-20261219/key.adb)
+now runs in Silver with inventory, a key and a locked door. It uses
+3,258 bytes and no charged operators. Only a separate Ada/SPARK probe
+accepts live commands. The [assessment](docs/research/local-command.md)
+recommends [bounded local input](https://github.com/berkeleynerd/silver/issues/661)
+as the next owner decision. Keep the existing source and operator limits.
 
 **How we'll recognize progress.** These are proposed demonstrations for
 choosing future work. Their implementation and exact bounds remain open.
@@ -84,26 +89,21 @@ obstacle and the next owner decision. Explain any change of direction.
 
 ## Verification research for the multiplayer game
 
-**[Local command assessment #659](https://github.com/berkeleynerd/silver/issues/659)** follows the
-[scalar worker merge](docs/session-memory.md#2026-12-19--merge-scalar-workers-and-assess-local-commands).
-The [scalar worker delivery](docs/scalar-workers.md) establishes the
-receive, compute and publish step with a local feeder. The size and
-proof cost of an interactive command loop remain open. The
-[earlier probes](docs/evidence/composition-601-20261218/README.md)
-measured library rules without an interactive Main. The first
-measurement in [#623](https://github.com/berkeleynerd/silver/issues/623)
-sizes a local `look`, `go north`, `look` session. Include malformed and
-overlong commands and end of input. Use an admitted fixed transcript as
-an output control and label any interactive Ada/SPARK probe separately.
-Then size a key, inventory and a locked door. Record missing operations
-alongside source bytes, charged operators and proof cost.
+The [local command study #659](https://github.com/berkeleynerd/silver/issues/659)
+followed the [scalar worker merge](docs/session-memory.md#2026-12-19--merge-scalar-workers-and-assess-local-commands).
+The [first measurement](docs/evidence/local-command-659-20261219/README.md)
+found that existing finite loops handle the interaction. A real input
+operation needs explicit behavior for malformed or overlong lines,
+end of input and failure. In particular, remember EOF even when it
+terminates excess input. The [proposal](docs/research/local-command.md#proposed-next-capability)
+covers one sequential Main. It awaits owner selection.
 
-If the loop fits the budgets and repeated input is the obstacle, use its
-trace to scope bounded line input under
-[#629](https://github.com/berkeleynerd/silver/issues/629). If it exceeds
-a limit, retain the smallest witness for the [capacity decision](#unbounded-programs).
-The [existing research scope](docs/session-memory.md#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research)
-and production limits stand.
+Keep [#623](https://github.com/berkeleynerd/silver/issues/623) open for
+larger workloads and [#629](https://github.com/berkeleynerd/silver/issues/629)
+for transport and file effects. Size two independent sessions before
+choosing a chat transport. The [capacity deferrals](#unbounded-programs)
+and [existing research scope](docs/session-memory.md#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research)
+stand.
 
 Compare Silver, [Rattle](docs/research/rattle.md) and Rust checked by
 [Google Anneal](docs/research/anneal.md) on the cost of delivering the

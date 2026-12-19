@@ -60,6 +60,7 @@
       "partial17",
       "recover63",
       "stop64",
+      "stop64tail",
       "stop64eof",
       "suffix",
       "raw",
@@ -68,6 +69,7 @@
       "return",
       "read-error",
       "prefix-error",
+      "terminal-eof-limitation",
       "write-error"
     ],
     "rejected_read_bytes": 2518,
@@ -257,6 +259,7 @@
       "partial17",
       "recover63",
       "stop64",
+      "stop64tail",
       "stop64eof",
       "suffix",
       "raw",
@@ -265,6 +268,7 @@
       "false-move",
       "read-error",
       "prefix-error",
+      "terminal-eof-limitation",
       "alternating",
       "write-error"
     ],
