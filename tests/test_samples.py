@@ -375,7 +375,8 @@ class SupportedSampleTests(unittest.TestCase):
                                    "boolean_assignment", "boolean_array_assignment", "character_assignment", "string_element_assignment",
                                    "scalar_function_call", "scalar_procedure_call"}
                                   & set(sample["capabilities"]))
-                output = "runtime_context" in sample["capabilities"]
+                interactive = "bounded_line_input" in sample["capabilities"]
+                output = interactive or "runtime_context" in sample["capabilities"]
                 functions = tuple(sample.get("application_functions", []))
                 procedures = {name: tuple(outputs) for name, outputs in
                               sample.get("application_procedures", {}).items()}
@@ -386,12 +387,16 @@ class SupportedSampleTests(unittest.TestCase):
                     units.add(package["name"].lower())
                 if output:
                     units |= {"silver_io", "silver_output_libc", "silver_arguments", "silver_runtime"}
-                statistics = audit_reports(reports[0].parent, units,
-                                           {"silver_output_libc", "silver_runtime"} if output else set(),
+                trusted = {"silver_output_libc", "silver_runtime"} if output else set()
+                if interactive:
+                    units.update(("silver_io-input", "silver_input_libc"))
+                    trusted.add("silver_input_libc")
+                statistics = audit_reports(reports[0].parent, units, trusted,
+                                           input_main=workspace / "main.adb" if interactive else None,
                                            application_kind=sample.get("application_kind",
                                                (("selected" if assignment else "argument")
                                                 if "argument_context" in sample["capabilities"]
-                                                else ("assigned" if assignment else "static")) if output else None),
+                                                else ("assigned" if assignment else "static")) if output and not interactive else None),
                                            indexed_main=True, application_functions=functions,
                                            **({'application_procedures': procedures} if procedures else {}),
                                            **({'application_formals': {
@@ -399,7 +404,7 @@ class SupportedSampleTests(unittest.TestCase):
                                                for name, formals in sample['application_formals'].items()}}
                                               if 'application_formals' in sample else {}),
                                            application_runtime=(_manifest_runtime(sample['application_runtime'])
-                                                                if output else None),
+                                                                if output and not interactive else None),
                                            **({'application_package': package, 'indexed_packages': True}
                                               if package is not None else {}))
                 self.assertEqual(statistics["units"], len(units))
@@ -411,10 +416,12 @@ class SupportedSampleTests(unittest.TestCase):
                 # Compiler diagnostics are not application output. Execute the
                 # published binary directly and compare each stream as bytes.
                 cases = [{"arguments": [], "expected": sample["expected"]},
-                         *sample.get("argument_cases", [])]
+                         *sample.get("argument_cases", []),
+                         *(dict(arguments=[], **case) for case in sample.get("input_cases", []))]
                 for case in cases:
-                    with self.subTest(arguments=case["arguments"]):
+                    with self.subTest(arguments=case["arguments"], stdin=case.get("stdin")):
                         execution = subprocess.run([str(executable), *case["arguments"]],
+                                                   input=case.get("stdin", "").encode("ascii") if interactive else None,
                                                    timeout=10, capture_output=True)
                         expected = case["expected"]
                         self.assertEqual(execution.returncode, expected["exit_status"], execution.stderr)
