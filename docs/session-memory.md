@@ -1,5 +1,21 @@
 # Session memory
 
+## 2026-12-19 — Plan stronger assurance for AI-generated applications
+
+The owner confirmed the goal of efficient, assured application delivery
+in an AI software factory and requested a plan covering optional Gold
+and Platinum proofs, CompCert and the next unit after scalar workers.
+The [research plan](research/rattle.md) uses Rattle as a reference.
+The [research index](https://github.com/berkeleynerd/silver/issues/622)
+links the questions to comparative workloads. Revisit the
+[proposed next measurement](../roadmap.md#verification-research-for-the-multiplayer-game)
+against actual delivery evidence at the #615 handoff.
+
+This request covers planning. The [playable MUD](../roadmap.md#playable-multiplayer-mud)
+remains the application goal. The existing Oracle, annotation-free
+application source, GNAT pipeline, capacity limits and authorizations
+stand. No new language feature, backend, experiment or merge was selected.
+
 ## 2026-12-18 — Implement scalar worker computation
 
 After [both assessments merged](#2026-12-18--merge-the-worker-and-verification-assessments),

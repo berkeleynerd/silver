@@ -107,6 +107,10 @@ model or effort changed.
 - Use [docs/assurance.md](docs/assurance.md) for exact proof claims and
   [docs/trusted-boundary.md](docs/trusted-boundary.md) for assumptions. Samples
   exercise language rules; they do not establish universal assurance.
+- For architecture work on proof reuse, behavioral specifications or native
+  compilation, consult the [Rattle and CompCert research plan](docs/research/rattle.md).
+  Identify which guarantee a proposed technique adds, what it assumes and
+  whether automatic verification still covers the original Silver source.
 
 ## Working conventions
 
