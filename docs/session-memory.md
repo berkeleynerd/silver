@@ -1,4 +1,23 @@
 # Session memory
+## 2026-12-19 — Merge scalar workers and assess local commands
+
+The owner selected **“Merge #658, then run the assessment.”**
+[PR #658](https://github.com/berkeleynerd/silver/pull/658) merged at
+[`97d0e446a0`](https://github.com/berkeleynerd/silver/commit/97d0e446a0bdbba3087050599dab9a450d72e9a9)
+with the exact tree of `b8597e3514`. The [additional Carbon High review](scalar-workers.md#merge-and-additional-review)
+left the delivery unchanged. All 19 issues in
+[milestone 31](https://github.com/berkeleynerd/silver/milestone/31) closed.
+
+[Measure a local two-room interaction](https://github.com/berkeleynerd/silver/issues/659)
+under the [MUD roadmap](../roadmap.md#verification-research-for-the-multiplayer-game).
+Compare an admitted script with an isolated interactive Ada/SPARK probe.
+Include the cost of inventory, a key and a locked door. Identify the
+first missing capability and recommend the next step. This selects only
+the initial measurement in [#623](https://github.com/berkeleynerd/silver/issues/623)
+and local input question in [#629](https://github.com/berkeleynerd/silver/issues/629).
+The owner wants factory work deferred until Silver is closer to release.
+The Oracle, language and production limits stand. No further feature
+implementation or research merge is selected.
 
 ## 2026-12-19 — Merge the factory research if safe
 

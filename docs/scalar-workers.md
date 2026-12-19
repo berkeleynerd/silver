@@ -146,3 +146,20 @@ The worker holds both private values.
   rules. The [two-user chat milestone](../roadmap.md#playable-multiplayer-mud)
   keeps those requirements visible. The [Rosetta comparison](../rosetta/assessment-scalar-workers-20261219.md)
   explains why the worker alone completes none of the three tasks.
+
+## Merge and additional review
+
+[PR #658](https://github.com/berkeleynerd/silver/pull/658) merged on
+2026-12-19 with the exact tree of `b8597e3514`. After the
+[delivery review](evidence/scalar-workers-619-20261218/delivery/README.md),
+Gemini Carbon High examined activation, queued service, lock boundaries,
+source correspondence and automatic proof. The static review found no
+blocker. The lead checked both linked products against their 53 recorded
+hashes each and the independent reader rejected 37 evidence mutations.
+
+Two suggested checks would improve diagnostics at most. Narrower warning
+locations cannot replace range or initialization evidence. A format check on the body checksum would catch
+a missing record. In a substitution test both phase copies came from a
+different body and still had a well-formed checksum. The [trusted boundary](trusted-boundary.md#scalar-worker-boundary)
+requires stable inputs in a private workspace. Neither suggestion changed
+the delivery or justified another proof run.
