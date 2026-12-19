@@ -65,8 +65,8 @@ def Witness.render (w : Witness) : List Char :=
 
 def localCode : List Char :=
   driver_chars% r###"   function Local_Slot
-     (Name : Entity_Kind; Line, Column : Coordinate; Source : String; Context : Application_Context)
-      return List_Kind
+     (Name : Entity_Kind; Line, Column : Coordinate; Source : String; Context : Application_Context) return List_Kind
+     with Post => (Static => Local_Slot'Result = Checks or else Local_Slot'Result in Local_Witness)
    is
       Position : Natural;
    begin
@@ -987,41 +987,41 @@ theorem shared_exact : Silver.Source.applicationPolicyBody =
     (String.ofList witness.render ++
     (policy_text% 118418 119167 ++
     (String.ofList localCode ++
-    (policy_text% 120806 120954 ++
+    (policy_text% 120900 121048 ++
     (String.ofList initializationCode ++
-    (policy_text% 123829 125845 ++
+    (policy_text% 123923 125939 ++
     (String.ofList initializationPolicy ++
-    (policy_text% 128475 131105 ++
+    (policy_text% 128569 131199 ++
     (String.ofList inputCode ++
-    (policy_text% 134835 137343 ++
+    (policy_text% 134929 137437 ++
     (String.ofList siteCode ++
-    (policy_text% 142863 142865 ++
+    (policy_text% 142957 142959 ++
     (String.ofList Dispatch.rowCode ++
-    (policy_text% 146239 148576 ++
+    (policy_text% 146333 148670 ++
     (String.ofList diagnosticCode ++
-    (policy_text% 151354 157798 ++
+    (policy_text% 151448 157892 ++
     (String.ofList recordCode ++
-    (policy_text% 158835 169781 ++
+    (policy_text% 158929 169875 ++
     (String.ofList assumptionSetsCode ++
-    (policy_text% 172058 172638 ++
+    (policy_text% 172152 172732 ++
     (String.ofList assumptionSetsFromCode ++
-    (policy_text% 173901 176665 ++
+    (policy_text% 173995 176759 ++
     (String.ofList Dispatch.listCode ++
-    (policy_text% 178404 178788 ++
+    (policy_text% 178498 178882 ++
     (String.ofList referenceListCode ++
-    (policy_text% 179714 181494 ++
+    (policy_text% 179808 181588 ++
     (String.ofList exactCode ++
-    (policy_text% 182082 182619 ++
+    (policy_text% 182176 182713 ++
     (String.ofList Dispatch.effectsCode ++
-    (policy_text% 183553 185331 ++
+    (policy_text% 183647 185425 ++
     (String.ofList Dispatch.nextCode ++
-    (policy_text% 187074 187491 ++
+    (policy_text% 187168 187585 ++
     (String.ofList Dispatch.entryCode ++
-    (policy_text% 188062 193929 ++
+    (policy_text% 188156 194023 ++
     (String.ofList timeCoverage ++
-    (policy_text% 194629 211110 ++
+    (policy_text% 194723 211204 ++
     (String.ofList Dispatch.fieldCode ++
-    (policy_text% 213511 452191)))))))))))))))))))))))))))))))))))))))))))))))))))))))))) := by
+    (policy_text% 213605 452285)))))))))))))))))))))))))))))))))))))))))))))))))))))))))) := by
   kernel_exact (join
     (policy_chars% 0 3861)
     (policy_chars% 5666 51336)
@@ -1035,24 +1035,24 @@ theorem shared_exact : Silver.Source.applicationPolicyBody =
     (policy_chars% 95163 111173)
     (policy_chars% 116472 116614)
     (policy_chars% 118418 119167)
-    (policy_chars% 120806 120954)
-    (policy_chars% 123829 125845)
-    (policy_chars% 128475 131105)
-    (policy_chars% 134835 137343)
-    (policy_chars% 142863 142865)
-    (policy_chars% 146239 148576)
-    (policy_chars% 151354 157798)
-    (policy_chars% 158835 169781)
-    (policy_chars% 172058 172638)
-    (policy_chars% 173901 176665)
-    (policy_chars% 178404 178788)
-    (policy_chars% 179714 181494)
-    (policy_chars% 182082 182619)
-    (policy_chars% 183553 185331)
-    (policy_chars% 187074 187491)
-    (policy_chars% 188062 193929)
-    (policy_chars% 194629 211110)
-    (policy_chars% 213511 452191))
+    (policy_chars% 120900 121048)
+    (policy_chars% 123923 125939)
+    (policy_chars% 128569 131199)
+    (policy_chars% 134929 137437)
+    (policy_chars% 142957 142959)
+    (policy_chars% 146333 148670)
+    (policy_chars% 151448 157892)
+    (policy_chars% 158929 169875)
+    (policy_chars% 172152 172732)
+    (policy_chars% 173995 176759)
+    (policy_chars% 178498 178882)
+    (policy_chars% 179808 181588)
+    (policy_chars% 182176 182713)
+    (policy_chars% 183647 185425)
+    (policy_chars% 187168 187585)
+    (policy_chars% 188156 194023)
+    (policy_chars% 194723 211204)
+    (policy_chars% 213605 452285))
 
 inductive Slot | worker | action
 

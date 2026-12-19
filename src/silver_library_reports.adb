@@ -2165,8 +2165,8 @@ package body Silver_Library_Reports with SPARK_Mode => On is
    --  physical declaration. Resolve the owner and point before checking
    --  the producer's exact message.
    function Local_Slot
-     (Name : Entity_Kind; Line, Column : Coordinate; Source : String; Context : Application_Context)
-      return List_Kind
+     (Name : Entity_Kind; Line, Column : Coordinate; Source : String; Context : Application_Context) return List_Kind
+     with Post => (Static => Local_Slot'Result = Checks or else Local_Slot'Result in Local_Witness)
    is
       Position : Natural;
    begin
