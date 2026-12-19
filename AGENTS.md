@@ -112,6 +112,10 @@ model or effort changed.
   and [Google Anneal comparison](docs/research/anneal.md). Identify the
   guarantee, its assumptions, who sets the requirement and the exact program
   covered. Preserve automatic verification of the original Silver source.
+- Keep the [software factory](docs/research/factory.md) optional. For
+  research, identify who owns the requirement, what the verifier checked
+  and what the harness merely observed. Preserve standalone offline use
+  and keep experiment code outside production and proof inputs.
 
 ## Working conventions
 
