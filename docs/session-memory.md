@@ -12,6 +12,22 @@ local reads in sequential Main through a validated, independently
 reviewed PR. Use a playable single-user dungeon as the driver.
 Preserve existing application limits, the Oracle and factory deferral.
 The owner retains the new feature merge decision.
+
+## 2026-12-19 — Keep automatic verification uniform as applications grow
+
+The owner approved pursuing larger programs under the existing
+[Oracle](../oracle.md) first and described extended mode as **“a break-glass
+effort.”** The [capacity plan](unbounded-programs.md#one-guarantee-for-larger-programs)
+supersedes the October preference for expanding through two modes.
+Use [#623](https://github.com/berkeleynerd/silver/issues/623) to identify
+a real application constraint and assess decomposition, parameterized proofs
+and compiler storage under one guarantee. Reconsider [draft #147](https://github.com/berkeleynerd/silver/pull/147)
+only if evidence shows that route is impractical at a needed scale and the
+owner chooses to revisit it. Any Oracle amendment still requires explicit
+owner approval. The [roadmap](../roadmap.md#unbounded-programs) retains the
+production limits, #119 deferral and existing conditions for starting
+#88–#94. This planning decision authorizes no implementation or merge.
+
 ## 2026-12-19 — Merge scalar workers and assess local commands
 
 The owner selected **“Merge #658, then run the assessment.”**

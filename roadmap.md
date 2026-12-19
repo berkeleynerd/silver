@@ -100,9 +100,9 @@ terminates excess input. The [selected scope](docs/local-input.md) covers one se
 Keep [#623](https://github.com/berkeleynerd/silver/issues/623) open for
 larger workloads and [#629](https://github.com/berkeleynerd/silver/issues/629)
 for transport and file effects. Size two independent sessions before
-choosing a chat transport. The [capacity deferrals](#unbounded-programs)
-and [existing research scope](docs/session-memory.md#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research)
-stand.
+choosing a chat transport. Pursue [one automatic verification guarantee](#unbounded-programs)
+as applications grow. The [existing research scope](docs/session-memory.md#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research)
+and production limits stand.
 
 Compare Silver, [Rattle](docs/research/rattle.md) and Rust checked by
 [Google Anneal](docs/research/anneal.md) on the cost of delivering the
@@ -1174,11 +1174,9 @@ language, capacity and optional refactors remain unselected.
 [Rosetta progression](rosetta/progression.md) at the current 4,096-byte strict
 language: stage [#9](https://github.com/berkeleynerd/silver/issues/9), whose sample delivery
 is recorded below, then the next construct stage after its own scope and
-authorization. The strict/extended
-assurance-modes milestone (#88–#94 in the order below) follows on the owner's
-later instruction when the current bounds bind a needed program, and the
-deferred #119 strict-mode rule on its recorded trigger. See the
-[decision](docs/session-memory.md#2026-10-24--capacity-derivation-119-deferred-language-development-resumes).
+authorization. The [October decision](docs/session-memory.md#2026-10-24--capacity-derivation-119-deferred-language-development-resumes)
+deferred #119 and made #88–#94 conditional. The [December capacity plan](#unbounded-programs)
+supersedes the proposed order of introducing assurance modes.
 
 ### Rosetta samples using the current language
 
@@ -1361,6 +1359,33 @@ remains part of division's assurance within the existing bounds.
 
 ### Unbounded programs
 
+**One guarantee first, 2026-12-19.** The [owner decision](docs/session-memory.md#2026-12-19--keep-automatic-verification-uniform-as-applications-grow)
+prioritizes automatic Bronze and Silver verification for every admitted
+program and composition as the language grows. The [capacity plan](docs/unbounded-programs.md#one-guarantee-for-larger-programs)
+explains which proofs generalize and what remains to be established.
+
+1. Start with [#623](https://github.com/berkeleynerd/silver/issues/623).
+   Reuse the [local measurements](docs/research/local-command.md#capacity-decision).
+   Size two independent sessions and a shared pickup. Identify the smallest
+   example that needs more capacity, separating missing features from limits.
+2. Compare decomposition into small verified routines, proof rules that
+   accept explicit bounds, and storage that scales with the input. Keep
+   source size separate from value sizes and expression complexity.
+   For a proposed increase, account for the whole program and the pinned
+   tools. Retain the existing limit wherever the argument is incomplete.
+3. Production work on #88–#94 still needs a binding limit on a needed
+   program and a later owner instruction. Preserve the #119 deferral
+   and applicable prerequisites. If selected, address outcomes (#88),
+   storage (#89), parameterized assurance (#90) and tool limits (#91)
+   before source expansion (#92). Select payload changes (#93) separately.
+   Validate the combined change and obtain independent review in #94.
+
+[Draft #147](https://github.com/berkeleynerd/silver/pull/147) remains a
+last resort. Revisit it only if research demonstrates why one guarantee
+is impractical at a needed scale and the owner elects to reconsider.
+Changing the Oracle requires explicit approval. Production stays at 4,096
+source bytes with the current checks and no extended mode.
+
 **Research assessed on 2026-12-18.** The [compositional verification
 study](docs/research/compositional-verification.md#where-size-still-matters)
 identifies source and value bounds that must be separated before raising
@@ -1377,12 +1402,10 @@ the remaining half estimated at 200–415M tokens before any production package.
 Accepted #119 evidence is frozen at the R92 checkpoint `f1920759b1`, tagged
 `evidence/119-r92-accepted-f1920759b1`; #119, its children and the open findings
 are deferred in Backlog. PR #121, which carried that checkpoint, was closed
-without merging on 2026-11-12; its branch and tags are kept. #88–#94 keep
-their conditional authorization but form the later assurance-modes milestone
-(extended mode with a crude sound envelope for the silent hard limits; strict mode
-stays at 4,096 bytes until #119's rule exists). The paragraphs below record the
-2026-10-17 direction and its production order as history; the decision entry
-records the re-sequencing, the resume trigger and what is not authorized.
+without merging on 2026-11-12; its branch and tags are kept.
+The October plan proposed extended mode for the first increase. The
+December decision above replaces that preference. The remaining October
+design notes in this section preserve the earlier proposals and evidence.
 
 **Retained-tool direction adopted; capacity design resumed.** The owner
 [selected](docs/session-memory.md#2026-10-17--retained-tool-capacity-direction-adopted)
@@ -1403,9 +1426,9 @@ These are conditional source facts, not native near-limit failures or safe
 admission thresholds. PR #109 and PR #116 preserve the completed research and
 reviews. Their external-support recommendation is superseded, not their evidence.
 
-The next technical work is
+The October 17 plan identified
 [#119 Derive capacity rules for unchanged tools](https://github.com/berkeleynerd/silver/issues/119),
-a design subpackage of #91 shared with #93. The
+a design subpackage of #91 shared with #93, as the next work. The
 [design contract](docs/research/retained-tool-capacity.md) requires a sound,
 decidable rule accounting for retained and temporary values, generated data,
 dependencies, phase-specific expansion, representation arithmetic and growth.
@@ -1414,9 +1437,9 @@ Prefer program-structure accounting and justify any conservative envelope.
 all compositions. No numerical aggregate cap or larger admission domain is selected.
 
 The selected literal-output native-build increment
-[#145](https://github.com/berkeleynerd/silver/issues/145) is technically complete
-and In review through [draft PR #121](https://github.com/berkeleynerd/silver/pull/121).
-**#119 is In progress** under the [2026-10-20 resumption](docs/session-memory.md#2026-10-20--capacity-goal-119-resumed-after-review-maintenance),
+[#145](https://github.com/berkeleynerd/silver/issues/145) reached technical
+completion on [PR #121](https://github.com/berkeleynerd/silver/pull/121).
+#119 resumed under the [2026-10-20 decision](docs/session-memory.md#2026-10-20--capacity-goal-119-resumed-after-review-maintenance),
 following the completed checkpoint-review maintenance.
 The [review disposition](docs/review-a3af180047-disposition.md) enumerates the
 remaining #119 obligations, shape-dependent accepted region, configuration
@@ -1441,8 +1464,7 @@ automatic discharge. A reporting-only boundary needs an explicit independence
 argument before it may be treated as inconclusive confirmation. These rules
 replace the former blanket confirmation-only producer-limit classification.
 
-The milestone's work packages retain their production order, with #119's design
-before any expanded membership:
+The original milestone placed #119's design before any expanded membership.
 
 1. **Scope and design [#87](https://github.com/berkeleynerd/silver/issues/87):**
    completed historical proposal and corrections; #117 selects the revised route.
@@ -1471,9 +1493,8 @@ before any expanded membership:
    complete stable native/Lean assurance, outcome/capacity validation, independent
    review and synchronized capability records before claiming support.
 
-#119 is the current design increment. The owner has also authorized production
-#88–#94 once the capacity rule is justified. Those packages remain unstarted,
-with their dependencies recorded; no further implementation go-ahead is needed.
+The October 24 deferral superseded the original start instructions.
+#119 remains deferred and #88–#94 remain unstarted.
 No external-tool change, Oracle amendment or arbitrary lower cap is selected.
 If complete sound capacity coverage cannot be established, report the exact
 missing obligation before removing the existing caps; optional confirmation
