@@ -1,5 +1,22 @@
 # Session memory
 
+## 2026-12-19 — Separate the software factory from Silver
+
+The owner replied **“Agreed. Make it so.”** to a separate research
+direction for an optional AI software factory harness. Classify the
+[existing studies](https://github.com/berkeleynerd/silver/issues/622)
+and prototype the exchange of requirements and evidence for
+[one key pickup](https://github.com/berkeleynerd/silver/issues/644).
+Use [requirements review](https://github.com/berkeleynerd/silver/issues/641)
+and [verification reports](https://github.com/berkeleynerd/silver/issues/642)
+as the starting point. Keep Silver usable offline without the harness.
+Tools determine the exact checks that passed. The owner decides intent.
+
+This selects the bounded pilot only. It leaves the Oracle, the language,
+production tools and the [MUD delivery sequence](../roadmap.md#verification-research-for-the-multiplayer-game)
+unchanged. A standalone repository, wider implementation, optional
+application proofs and merging remain separate decisions.
+
 ## 2026-12-19 — Include Google Anneal in assurance research
 
 After [PR #639](https://github.com/berkeleynerd/silver/pull/639) merged,
