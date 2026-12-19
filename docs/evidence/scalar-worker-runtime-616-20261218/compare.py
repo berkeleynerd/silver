@@ -12,7 +12,37 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def inspect(binary):
+# Only these complete production images received the relocation review.
+# The displacement check below is additional to this exact image match.
+PRODUCTION = {
+    "feeder": "fa27ec9063f72f54968e1e146efe7a3964d13c39b0d571a13268c7a22ff05338",
+    "worker": "c7bec39f1e0294599ce8005cc408313509162fae0f59db79d0b189655458c5b0",
+}
+
+
+def probe_displacements(code, address, listing):
+    """Undo the reviewed 32-byte PLT shift in a private copy of .text."""
+    restored = bytearray(code)
+    counts = {"call": 0, "jmp": 0}
+    for line in listing.splitlines():
+        match = re.fullmatch(r"\s*([0-9a-f]+):\s+(call|jmp)\s+([0-9a-f]+) <[^>]+@plt>", line)
+        if match is None:
+            continue
+        at, op, target = int(match[1], 16), match[2], int(match[3], 16)
+        start = at - address
+        if not 0 <= start <= len(code) - 5 or not 0x4530 <= target < 0x4e10:
+            raise ValueError("unexpected PLT reference")
+        delta = int.from_bytes(code[start + 1:start + 5], "little", signed=True)
+        if code[start] != {"call": 0xe8, "jmp": 0xe9}[op] or at + 5 + delta != target:
+            raise ValueError("inconsistent direct branch")
+        counts[op] += 1
+        restored[start + 1:start + 5] = (delta + 32).to_bytes(4, "little", signed=True)
+    if counts != {"call": 537, "jmp": 69}:
+        raise ValueError(f"unexpected PLT counts: {counts}")
+    return digest(restored)
+
+
+def inspect(binary, *, restore_plt=False):
     def read(*args):
         return subprocess.check_output([*args, str(binary.resolve())], text=True)
 
@@ -64,7 +94,11 @@ def inspect(binary):
         if relocations.get(table + offset) != symbols[package + role][0]:
             raise ValueError(f"unexpected callback for {role}")
     libraries = re.findall(r"\(NEEDED\).*?\[(.*?)\]", read("readelf", "-dW"))
-    return {"code_sha256": hashes, "layout": layout, "libraries": libraries}
+    result = {"code_sha256": hashes, "layout": layout, "libraries": libraries}
+    if restore_plt:
+        listing = read("objdump", "--no-show-raw-insn", "-d", "-j", ".text")
+        result["text_with_probe_displacements_sha256"] = probe_displacements(code, addr, listing)
+    return result
 
 
 if __name__ == "__main__":
@@ -73,8 +107,16 @@ if __name__ == "__main__":
     parser.add_argument("executable", type=Path)
     args = parser.parse_args()
     ref = json.loads(Path(__file__).with_name("records.json").read_text())["orders"][args.order]
-    actual = inspect(args.executable)
-    same = actual == ref["linked"]
+    executable_hash = digest(args.executable.read_bytes())
+    production = executable_hash == PRODUCTION[args.order]
+    probe = executable_hash == ref["native_sha256"]["out/bin/native/main"]
+    actual = inspect(args.executable, restore_plt=production)
+    compared = actual.copy()
+    if production:
+        compared["code_sha256"] = dict(actual["code_sha256"],
+                                       full_text=compared.pop("text_with_probe_displacements_sha256"))
+    same = (probe or production) and compared == ref["linked"]
     print(json.dumps({"matches_linked_selection": same,
-                      "executable_sha256": digest(args.executable.read_bytes()), **actual}, indent=2))
+                      "reviewed_image": "production" if production else "probe" if probe else None,
+                      "executable_sha256": executable_hash, **actual}, indent=2))
     raise SystemExit(0 if same else 1)

@@ -51,13 +51,47 @@ python3 -B docs/evidence/scalar-worker-runtime-616-20261218/compare.py feeder FE
 python3 -B docs/evidence/scalar-worker-runtime-616-20261218/compare.py worker WORKER_FIRST_BINARY
 ```
 
-It compares the full `.text`, selected code spans, symbol layout,
-callback relocations and named dynamic dependencies. Both original
-images matched their selections. The reversed image failed the
-feeder-first comparison. A change requires inspection of the affected
-paths. Even an exact selection match leaves other sections, loaded
-libraries and the environment to check separately. This review covers
-the pinned Linux target only.
+It requires a reviewed whole-image digest and compares the full
+`.text`, selected code spans, symbol layout, callback relocations and
+named dynamic dependencies. Both probes and both reviewed Silver images
+matched. All four failed with the opposite order. A different image
+requires checking applicability again. Loaded libraries and the
+environment still need separate checks. This review covers Linux only.
+
+### Silver product comparison
+
+The two original Silver products retained on 2026-12-19 used a shorter
+workspace-relative RPATH than the direct tool probes. In each order
+the Main, package and binder objects and binder specification matched
+their probe byte for byte. The generated binder bodies differed only
+in path comments. The raw worker, feeder, action and dispatch code
+spans and callback relocations agreed. The full text digests differed,
+prompting a separate comparison of every changed instruction.
+
+| First task | SHA-256 of the reviewed Silver executable | SHA-256 of its raw text section |
+| --- | --- | --- |
+| Feeder | `fa27ec9063f72f54968e1e146efe7a3964d13c39b0d571a13268c7a22ff05338` | `eb76cc4256374b073108d478401e94ff8448be27a18414aaa805951480cbbc75` |
+| Worker | `c7bec39f1e0294599ce8005cc408313509162fae0f59db79d0b189655458c5b0` | `41d217817a375c2cb55d2224aa60bca630bfcc9812447f5c1f5b44dfd4f48050` |
+
+The shorter RPATH reduced `.dynstr` from 0x830 to 0x80b bytes.
+The procedure linkage table moved from 4550 to 4530 and `.plt.got`
+from 4e10 to 4df0. The aligned text section still starts at 4e40.
+For both orders I compared the target labels in `objdump -d` for all
+55,832 text instructions. All 537 changed calls and 69 changed jumps
+kept the same PLT symbol, now 32 bytes earlier. For these exact products
+the comparison script checks each direct opcode, destination and
+displacement, restores the 32 bytes of displacement in a private copy
+and requires the original full text hash. No other text bytes changed.
+
+The PLT stubs have the same operations, associated GOT slots and
+relative jump to the shifted resolver. The initialization section
+moved 40 bytes and retained its GOT reference and local branch.
+Both relocation sections, dynamic symbol listings, read-only data,
+writable data and exception tables agreed. The frame listings differ
+only in the two PLT ranges. Both select `/lib64/ld-linux-x86-64.so.2`
+(SHA-256 `e897c388c48def252a2d445cbc10e16631d2653d08d5e733189c7399ddf881a2`).
+Neither RPATH directory in any product supplied a shadow libc or loader.
+The same loading and synchronization assumptions apply to all four.
 
 ## Elaboration and activation
 
