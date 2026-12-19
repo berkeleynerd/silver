@@ -1836,20 +1836,55 @@ the retained call dependencies and matches Main range proofs to the
 Why work order and the source slices. All selected library obligations
 remain required even for an empty iteration range.
 
-The [capability record](local-input.md) distinguishes focused results
-from the complete checkpoint. The discharge argument requires coverage
-for all syntactic paths and all input replies. The external tools must
-faithfully generate or statically eliminate each obligation, finish
-the bounded proof and preserve observable execution in the built
-program. The operation count assumes completed external calls.
+In [the Lean delivery argument](../proof/Silver/LocalInputDelivery.lean),
+`Silver.LocalInput.Original.delivered` starts with an original Main
+selected by the driver. The [source binding](../proof/Silver/LocalInputBinding.lean)
+connects the unique typed program to that Main, all nine library files,
+the project and the proof and build commands. The
+[tool argument](../proof/Silver/LocalInputToolsAssurance.lean) discharges
+the source checks and every generated refinement. It retains the same
+job, generated inventory, artifact and phase count through publication.
+For an observed completed run, `delivered_run` establishes these
+properties for its particular inventory and artifact. The observations
+cover every returning input and output environment, including ignored
+statuses and failures. External calls can block.
+
+These results use the existing physical reader contracts and three
+[external premises](trusted-boundary.md#standard-input).
+
+- [`Tools.Contract`](../proof/Silver/LocalInputTools.lean) requires
+  faithful parsing and generation, including static elimination, completion
+  of the bounded proof, library check and build, and execution that
+  preserves and realizes the checked observations.
+- [`Interactive.Stable`](../proof/Silver/LocalInputPublication.lean)
+  requires the original files, selected library snapshots and project
+  at the corresponding workspace operations.
+- `Interactive.Producer` requires faithful issuance for this proof
+  invocation, including common report decoding, retained dependencies
+  and the pairing of physical sites with indexed obligations. The
+  [printed report argument](../proof/Silver/LocalInputPrinted.lean)
+  permits reordering, checks multiplicity and derives acceptance of
+  the input-specific records. The independent Python audit compares
+  physical sites with the source, Why and SARIF. The native reader
+  does not perform that three-way comparison.
+
+Given a completed tool run and stable files, `publication_iff` requires
+both decoded report groups to pass even without assuming faithful
+issuance. Publication here means reaching the driver's publish operation.
+A filesystem or device can still fail. The [capability record](local-input.md)
+describes report capacity and validation.
 
 ### Source-selected application policies
 
-`Uses_Arguments`, `Uses_Assignment` and `Uses_Output` have SPARK-proved refinements to
-the same grammar's selectors. The driver uses only the argument and assignment
-selectors to compute `Application_Kind`, then uses that kind consistently in
-report acceptance and build/publication prerequisites. `Uses_Output` currently
-has no driver consumer. Each policy requires Main and every declared local
+For ordinary output, `Uses_Arguments`, `Uses_Assignment` and `Uses_Output`
+have SPARK-proved refinements to the same grammar's selectors. The driver
+uses the first two to compute `Application_Kind` and applies that kind
+through report acceptance, build and publication. The separate input
+reader selects assigned output with `With_Input` set. Its own
+`Interactive.Uses_Output` flag records whether the source contains a
+reply and determines the permitted output call inventory.
+
+Each policy requires Main and every declared local
 subprogram. Its runtime entities are restricted to the unit's source-backed
 inventory: Main's own direct operations and the direct operations of its owned
 procedures, including unused bodies. Thus a static or assigned program may
