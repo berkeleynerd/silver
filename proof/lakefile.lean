@@ -146,6 +146,33 @@ lean_lib OutputLibcSpecSource where
   globs := #[.one `Silver.OutputLibcSpecSource]
   needs := #[outputLibcSource]
 
+input_file inputSpecSource where
+  path := "../src/silver_io-input.ads"
+  text := false
+
+lean_lib InputSpecSource where
+  roots := #[]
+  globs := #[.one `Silver.InputSpecSource]
+  needs := #[inputSpecSource]
+
+input_file inputBodySource where
+  path := "../src/silver_io-input.adb"
+  text := false
+
+lean_lib InputBodySource where
+  roots := #[]
+  globs := #[.one `Silver.InputBodySource]
+  needs := #[inputBodySource]
+
+input_file inputLibcSpecSource where
+  path := "../src/silver_input_libc.ads"
+  text := false
+
+lean_lib InputLibcSpecSource where
+  roots := #[]
+  globs := #[.one `Silver.InputLibcSpecSource]
+  needs := #[inputLibcSpecSource]
+
 lean_lib ArgumentsSpecSource where
   roots := #[]
   globs := #[.one `Silver.ArgumentsSpecSource]

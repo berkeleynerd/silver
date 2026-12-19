@@ -42,6 +42,9 @@ public import Silver.OutputBodyCertificate
 public import Silver.IOSpecCertificate
 public import Silver.IOBodyCertificate
 public import Silver.OutputLibcCertificate
+public import Silver.InputSpecCertificate
+public import Silver.InputBodyCertificate
+public import Silver.InputLibcCertificate
 public import Silver.ArgumentsSpecCertificate
 public import Silver.ArgumentsBodyCertificate
 public import Silver.RuntimeSpecCertificate
