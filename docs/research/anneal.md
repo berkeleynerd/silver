@@ -111,3 +111,8 @@ Someone comparing two releases could see which rules were proved, which
 assumptions changed and which checks disappeared. As with
 [Anneal's receipt comparison](https://github.com/google/anneal/blob/694bbfacf0d2e21181de4801a125525951070bff/docs/alpha.md#L783-L811),
 checking a report for consistency cannot establish who produced it.
+
+The [factory pilot](../evidence/factory-pickup-644/README.md) exercises
+the reporting boundary on actual Silver applications. The
+[research plan](factory.md) separates proof search and presentation from
+the verifier's responsibility for defining and checking the claim.

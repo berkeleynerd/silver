@@ -112,6 +112,17 @@ These questions can proceed independently of chat. The
 [research index](https://github.com/berkeleynerd/silver/issues/622)
 ranks proposals. The [feature queue](#near-term-feature-queue) records selections.
 
+## Optional software factory
+
+The [factory research plan](docs/research/factory.md) separates planning,
+agent work and reporting from Silver's language and verification tools.
+Silver remains independently usable offline. In the
+[key pickup pilot](docs/evidence/factory-pickup-644/README.md), all six
+programs passed automatic checks. The behavioral examples caught four
+distinct mistakes. The next factory question is how to show a reviewer
+that changing eligibility affects earlier results. That research can
+proceed separately from the local command loop, chat and the playable MUD.
+
 ## External review response — validated and accepted, 2026-11-09
 
 Owner-authorized [milestone 22](https://github.com/berkeleynerd/silver/milestone/22)
