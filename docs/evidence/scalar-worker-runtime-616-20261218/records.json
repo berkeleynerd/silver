@@ -1,0 +1,305 @@
+{
+  "platform": "linux-x86_64",
+  "scope": "Two direct managed GNATprove and GPRbuild probes from 2026-12-18",
+  "input_and_report_index_sha256": "f46f646181703bc64e1c9b5752474c29ad96205d9a8d76da1e9e66290c4529c1",
+  "orders": {
+    "feeder": {
+      "runs": {
+        "proof": {
+          "run_id": "20261218T210843-2ab7e12486ca",
+          "seconds": 19.886196258,
+          "workers": 1,
+          "affinity": [
+            4
+          ],
+          "launcher_log_sha256": "6ce6dd6310e8a1693815c819e07d738d5a2e0c7834838ea5a629562fd59e6d64",
+          "exit": 0
+        },
+        "build": {
+          "run_id": "20261218T210913-579f363e1759",
+          "seconds": 11.641276074,
+          "workers": 1,
+          "affinity": [
+            4
+          ],
+          "launcher_log_sha256": "7da16e0aacf5f5994dc46c259d5d98a5c1b6ba14d803d2aa744d325acd0bee58",
+          "exit": 0
+        }
+      },
+      "inputs_sha256": {
+        "src/main.adb": "33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba",
+        "src/protected_example.ads": "4f9bf00ce51c782f62cd8d46e63d82606f69f8fdb4007d9ef082a649883ffced",
+        "src/protected_example.adb": "b5d40980dca80e3d966e14746dc1c4ff356b0f71d657d6789da1f1660e3ab793",
+        "probe.gpr": "93db467ee561be0f1d39e697f87d2fd925e227067e3cdde3e6859dd21655a70e",
+        "ravenscar.adc": "f4676f87dcc8db927c62a6d9671d4d197224dcf0d61892cfa36c4cc37bbb6f2b",
+        "runtime/silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+        "runtime/silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+        "runtime/silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+        "runtime/silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+        "runtime/silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+        "runtime/silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+      },
+      "native_sha256": {
+        "out/obj/native/main~1.ali": "3f71d5d504052adb5ecb1c0638062f7ec566ce622758d35c77c9fd8dee27ac8a",
+        "out/obj/native/protected_example~1.ali": "0dd5c0d256be14f42613c403fbb30c5cffcd1be6c6273a219615febcf2ea71b2",
+        "out/obj/native/main~1.o": "16ef610e9d611c17a21c37af7bdab21e2950a5b3a466a4c7a5bf91776544e097",
+        "out/obj/native/protected_example~1.o": "189bf80114e90703b48a061a2abfbac35bfd36a20a4db88b582c8015d2d210fa",
+        "out/obj/native/b__main~1.ali": "00538e8fe2823d4d17c2a047b128ea3b723444c3edbc07e2e8423dc2ed923716",
+        "out/obj/native/b__main~1.o": "f505dd37d8933a8b756670babc9e3a1c2f973741f61085a18812344b04895248",
+        "out/obj/native/b__main~1.adb": "5e177e333d6a8a674bf9b58294678a55fb927e47a1a0dd837738d398c9a6cb3b",
+        "out/obj/native/b__main~1.ads": "2a8345eb065c8251055224d57ad706ea97266516fa9a55d4a94c0a4477a1c3bd",
+        "out/bin/native/main": "1d45970f4d84395b428d65b6bf4d037394caee478f2387f7ef590aa855a9bb44"
+      },
+      "linked": {
+        "code_sha256": {
+          "gate_and_decode": "495ab61565ce8c95ed97e7d03922a480cbf093319f23ea8acb2dd097fae3f1fd",
+          "feeder": "6d1c08945f74d4d4475ef18955298d895d4ef1db5dea9976aa2136f1da47d3b1",
+          "worker": "b7a814079562acbc3fbafc369186ef39188fd68070900b788f662b771fc859fc",
+          "dispatch": "4b72b128dd56da53ca50dff5d92427bb4f4fa15a8d065acb3dedfac13e3139fd",
+          "full_text": "0a3135755d20510faa7a9709b62fd79f98371176c30969a8dec5290b918e7d50"
+        },
+        "layout": {
+          "gate": [
+            "0x5cae0",
+            224
+          ],
+          "gateTA": [
+            "0x515f0",
+            16
+          ],
+          "gateMN": [
+            "0x5cac0",
+            24
+          ],
+          "worker": [
+            "0x5d980",
+            3504
+          ],
+          "feeder": [
+            "0x5cbc0",
+            3504
+          ],
+          "workerTKB": [
+            "0x6834",
+            212
+          ],
+          "feederTKB": [
+            "0x67be",
+            97
+          ],
+          "gate__take_B9s": [
+            "0x63ba",
+            40
+          ],
+          "gate__take_E8s": [
+            "0x64e8",
+            355
+          ],
+          "gateTF": [
+            "0x676a",
+            16
+          ],
+          "secondary_pool": 30960
+        },
+        "libraries": [
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ]
+      },
+      "dependency_rows": {
+        "main~1.ali": [
+          [
+            "main.adb",
+            "20261218210835",
+            "1b287df2"
+          ],
+          [
+            "protected_example.ads",
+            "20261218210835",
+            "04f5f392"
+          ]
+        ],
+        "protected_example~1.ali": [
+          [
+            "protected_example.ads",
+            "20261218210835",
+            "04f5f392"
+          ],
+          [
+            "protected_example.adb",
+            "20261218210835",
+            "2e63b4a2"
+          ]
+        ]
+      }
+    },
+    "worker": {
+      "runs": {
+        "proof": {
+          "run_id": "20261218T233522-d3a95f4d1e14",
+          "seconds": 74.761658598,
+          "workers": 1,
+          "affinity": [
+            5
+          ],
+          "launcher_log_sha256": "d13010dcfa049f60b241025a07e3b535bc3d142ab5e484a17da0d34d2b6b4edd",
+          "exit": 0
+        },
+        "build": {
+          "run_id": "20261218T233709-794ef3e84ad6",
+          "seconds": 46.631393082,
+          "workers": 1,
+          "affinity": [
+            5
+          ],
+          "launcher_log_sha256": "3fcd053a626944edaf87c8c18adc3c90ff98d724b2e8bf4281e37b190d4ebc47",
+          "exit": 0
+        }
+      },
+      "inputs_sha256": {
+        "src/main.adb": "33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba",
+        "src/protected_example.ads": "1029b0ea4dea6f4a4e0ffdbe9efd3e1b513d97376f8c49285e9003bdc38d0a19",
+        "src/protected_example.adb": "59f1a8853dd20e8b922ad6dd618a344ed0aa29fd90e70a251b50f3d50b3e5810",
+        "probe.gpr": "93db467ee561be0f1d39e697f87d2fd925e227067e3cdde3e6859dd21655a70e",
+        "ravenscar.adc": "f4676f87dcc8db927c62a6d9671d4d197224dcf0d61892cfa36c4cc37bbb6f2b",
+        "runtime/silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+        "runtime/silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+        "runtime/silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+        "runtime/silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+        "runtime/silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+        "runtime/silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7"
+      },
+      "native_sha256": {
+        "out/obj/native/main~1.ali": "a5c8c5c918204b87227ce81ff5f51d4f33531606a363fc4b69ce110208eed24c",
+        "out/obj/native/protected_example~1.ali": "18d5d4477b4da428a136f9a9fcca75cafde2772bc778f04f838b853c81067147",
+        "out/obj/native/main~1.o": "16ef610e9d611c17a21c37af7bdab21e2950a5b3a466a4c7a5bf91776544e097",
+        "out/obj/native/protected_example~1.o": "14695b02b8c14edfaa657913a410d8e04b151403776b54752b41355674c65538",
+        "out/obj/native/b__main~1.ali": "ccad6526ba7a30d3587ef3005b41a1b4b34344261bc7791344edf4ca772b9a90",
+        "out/obj/native/b__main~1.o": "11268e0dd289f33a6a69970fb0b69be938d2362bf30c082ae90543499b91b794",
+        "out/obj/native/b__main~1.adb": "0ae2fcc6b684235b695d3c33fd4fbf373ca6aed2e8d274eb01fe69cff61caacd",
+        "out/obj/native/b__main~1.ads": "abc963969d94278eae9263483529d12847333cdcbf272d0405e4c3391d83d4b6",
+        "out/bin/native/main": "ad257b4ab3002b073ef45a4942d624c498d79a350e71c5fbe1e76e0d3ea5ac75"
+      },
+      "linked": {
+        "code_sha256": {
+          "gate_and_decode": "495ab61565ce8c95ed97e7d03922a480cbf093319f23ea8acb2dd097fae3f1fd",
+          "feeder": "902cc9645aa35c1b16337623cda5db95774edaf82e0f041320d061afadd32a80",
+          "worker": "53190f8bf2f31fada1c1b27ec5b547bbd1458802a70800138e8fbc05e8295569",
+          "dispatch": "4b72b128dd56da53ca50dff5d92427bb4f4fa15a8d065acb3dedfac13e3139fd",
+          "full_text": "46692f8d55799c4be6f8e521c3a26c2f44a6a6695208f8d1dade6aaa307bce39"
+        },
+        "layout": {
+          "gate": [
+            "0x5cae0",
+            224
+          ],
+          "gateTA": [
+            "0x515f0",
+            16
+          ],
+          "gateMN": [
+            "0x5cac0",
+            24
+          ],
+          "worker": [
+            "0x5cbc0",
+            3504
+          ],
+          "feeder": [
+            "0x5d980",
+            3504
+          ],
+          "workerTKB": [
+            "0x67be",
+            212
+          ],
+          "feederTKB": [
+            "0x68a6",
+            97
+          ],
+          "gate__take_B9s": [
+            "0x63ba",
+            40
+          ],
+          "gate__take_E8s": [
+            "0x64e8",
+            355
+          ],
+          "gateTF": [
+            "0x676a",
+            16
+          ],
+          "secondary_pool": 30960
+        },
+        "libraries": [
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ]
+      },
+      "dependency_rows": {
+        "main~1.ali": [
+          [
+            "main.adb",
+            "20261218231910",
+            "1b287df2"
+          ],
+          [
+            "protected_example.ads",
+            "20261218233431",
+            "fd35abe3"
+          ]
+        ],
+        "protected_example~1.ali": [
+          [
+            "protected_example.ads",
+            "20261218233431",
+            "fd35abe3"
+          ],
+          [
+            "protected_example.adb",
+            "20261218233431",
+            "2280fd1f"
+          ]
+        ]
+      }
+    }
+  },
+  "RR": [
+    "RR SIMPLE_BARRIERS",
+    "RR PURE_BARRIERS",
+    "RR NO_ABORT_STATEMENTS",
+    "RR NO_ASYNCHRONOUS_CONTROL",
+    "RR NO_DYNAMIC_ATTACHMENT",
+    "RR NO_DYNAMIC_CPU_ASSIGNMENT",
+    "RR NO_DYNAMIC_PRIORITIES",
+    "RR NO_IMPLICIT_HEAP_ALLOCATIONS",
+    "RR NO_IMPLICIT_TASK_ALLOCATIONS",
+    "RR NO_IMPLICIT_PROTECTED_OBJECT_ALLOCATIONS",
+    "RR NO_LOCAL_TIMING_EVENTS",
+    "RR NO_LOCAL_PROTECTED_OBJECTS",
+    "RR NO_PROTECTED_TYPE_ALLOCATORS",
+    "RR NO_RELATIVE_DELAY",
+    "RR NO_REQUEUE_STATEMENTS",
+    "RR NO_SELECT_STATEMENTS",
+    "RR NO_SPECIFIC_TERMINATION_HANDLERS",
+    "RR NO_TASK_ALLOCATORS",
+    "RR NO_TASK_ATTRIBUTES_PACKAGE",
+    "RR NO_TASK_HIERARCHY",
+    "RR NO_TASK_TERMINATION",
+    "RR NO_TERMINATE_ALTERNATIVES",
+    "RR MAX_PROTECTED_ENTRIES=1",
+    "RR MAX_SELECT_ALTERNATIVES=0",
+    "RR MAX_TASK_ENTRIES=0",
+    "RR MAX_ASYNCHRONOUS_SELECT_NESTING=0",
+    "RR MAX_ENTRY_QUEUE_LENGTH=1"
+  ],
+  "runtime_sha256": {
+    "libgnarl.a": "0b277da8075d68deaa17bd4c52928b83c9d12653b171993db06801a751e26f37",
+    "libgnat.a": "0ad4faf3482b659765f96e1cc6fc3dcb13c7206b6f366d565a5d3d04a78a756d",
+    "libc.so.6": "75c7cfd5d3cbc68681e4729d938adf61c2f671f52af21fc391cd722bb18d9dee",
+    "s-oscons.ads": "7b306c352094393fefd8337fc28100874077561b600a86a159d1fc5a123fac15",
+    "ada__model.mlw": "bb27b8013711690d9ee00e32aa6b37a66294a10b2b55ecdf0626b3a049577657"
+  },
+  "reference_manifest_sha256": "9e0f35964ccaae692d29e33f84a235632500ded3d707f4397a009f1fc8dcb2f7",
+  "tools_and_arguments_manifest_sha256": "4e86b9d4db524a85574112b366eb3e37fcc5138092f9088892a2dba1bcfdb90c"
+}
