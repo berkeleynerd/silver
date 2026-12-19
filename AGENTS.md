@@ -107,10 +107,15 @@ model or effort changed.
 - Use [docs/assurance.md](docs/assurance.md) for exact proof claims and
   [docs/trusted-boundary.md](docs/trusted-boundary.md) for assumptions. Samples
   exercise language rules; they do not establish universal assurance.
-- For architecture work on proof reuse, behavioral specifications or native
-  compilation, consult the [Rattle and CompCert research plan](docs/research/rattle.md).
-  Identify which guarantee a proposed technique adds, what it assumes and
-  whether automatic verification still covers the original Silver source.
+- For architecture work on proof reuse, behavioral specifications, evidence
+  or native compilation, consult the [Rattle and CompCert plan](docs/research/rattle.md)
+  and [Google Anneal comparison](docs/research/anneal.md). Identify the
+  guarantee, its assumptions, who sets the requirement and the exact program
+  covered. Preserve automatic verification of the original Silver source.
+- Keep the [software factory](docs/research/factory.md) optional. For
+  research, identify who owns the requirement, what the verifier checked
+  and what the harness merely observed. Preserve standalone offline use
+  and keep experiment code outside production and proof inputs.
 
 ## Working conventions
 

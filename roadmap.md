@@ -98,15 +98,31 @@ a limit, retain the smallest witness for the [capacity decision](#unbounded-prog
 The [existing research scope](docs/session-memory.md#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research)
 and production limits stand.
 
-The [comparison with Rattle](docs/research/rattle.md) asks how much it
-costs to deliver a program that meets independently specified requirements.
-Use the key pickup rule to study [behavioral correctness](https://github.com/berkeleynerd/silver/issues/631)
-and [optional Gold and Platinum proofs](https://github.com/berkeleynerd/silver/issues/638).
+Compare Silver, [Rattle](docs/research/rattle.md) and Rust checked by
+[Google Anneal](docs/research/anneal.md) on the cost of delivering the
+same independently specified behavior. Use the key pickup rule to study
+[behavioral correctness](https://github.com/berkeleynerd/silver/issues/631).
+For [optional Gold and Platinum proofs](https://github.com/berkeleynerd/silver/issues/638),
+assess a separate specification and proof first. Investigate how to
+[keep the reviewed rule fixed](https://github.com/berkeleynerd/silver/issues/641)
+and [show what changed between verification results](https://github.com/berkeleynerd/silver/issues/642).
+
 Longer term, [assess CompCert](https://github.com/berkeleynerd/silver/issues/636)
 and the [gap from assembly to execution](https://github.com/berkeleynerd/silver/issues/637).
 These questions can proceed independently of chat. The
 [research index](https://github.com/berkeleynerd/silver/issues/622)
 ranks proposals. The [feature queue](#near-term-feature-queue) records selections.
+
+## Optional software factory
+
+The [factory research plan](docs/research/factory.md) separates planning,
+agent work and reporting from Silver's language and verification tools.
+Silver remains independently usable offline. In the
+[key pickup pilot](docs/evidence/factory-pickup-644/README.md), all six
+programs passed automatic checks. The behavioral examples caught four
+distinct mistakes. The next factory question is how to show a reviewer
+that changing eligibility affects earlier results. That research can
+proceed separately from the local command loop, chat and the playable MUD.
 
 ## External review response — validated and accepted, 2026-11-09
 

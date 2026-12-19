@@ -1,5 +1,46 @@
 # Session memory
 
+## 2026-12-19 — Merge the factory research if safe
+
+The owner authorized merging the [pickup pilot and research plan](https://github.com/berkeleynerd/silver/pull/645)
+if judged safe and appropriate. Its planning base,
+[PR #643](https://github.com/berkeleynerd/silver/pull/643), landed at
+[`d7bd27c82a`](https://github.com/berkeleynerd/silver/commit/d7bd27c82a63d973092f8ad1b976b25297e6477e).
+The [pilot evidence](evidence/factory-pickup-644/README.md) covers
+examples of one sequential rule. The merge assessment used the offline
+tests, retained native reports and executable output. No independent
+review or hosted CI result is claimed. This decision covers the research
+changes only. The Oracle and delivery queue stand.
+
+## 2026-12-19 — Separate the software factory from Silver
+
+The owner replied **“Agreed. Make it so.”** to a separate research
+direction for an optional AI software factory harness. Classify the
+[existing studies](https://github.com/berkeleynerd/silver/issues/622)
+and prototype the exchange of requirements and evidence for
+[one key pickup](https://github.com/berkeleynerd/silver/issues/644).
+Use [requirements review](https://github.com/berkeleynerd/silver/issues/641)
+and [verification reports](https://github.com/berkeleynerd/silver/issues/642)
+as the starting point. Keep Silver usable offline without the harness.
+Tools determine the exact checks that passed. The owner decides intent.
+
+This selects the bounded pilot only. It leaves the Oracle, the language,
+production tools and the [MUD delivery sequence](../roadmap.md#verification-research-for-the-multiplayer-game)
+unchanged. A standalone repository, wider implementation, optional
+application proofs and merging remain separate decisions.
+
+## 2026-12-19 — Include Google Anneal in assurance research
+
+After [PR #639](https://github.com/berkeleynerd/silver/pull/639) merged,
+the owner asked to apply the Anneal recommendations. Use
+[Google Anneal](research/anneal.md) alongside Rattle and CompCert as a
+reference. Study separate requirements and proofs first for optional
+functional assurance. The [research index](https://github.com/berkeleynerd/silver/issues/622)
+now includes independent requirements review and application verification
+reports. These are planning changes. Keep the Oracle, application syntax,
+toolchain and [proposed handoff after scalar workers](../roadmap.md#verification-research-for-the-multiplayer-game)
+unchanged. No new experiment or implementation is authorized.
+
 ## 2026-12-19 — Plan stronger assurance for AI-generated applications
 
 The owner confirmed the goal of efficient, assured application delivery

@@ -1,0 +1,232 @@
+{
+  "applications": {
+    "always_refuse": {
+      "audit": {
+        "array_initialization_advisories": 0,
+        "assignment_advisories": 2,
+        "entities": 18,
+        "flow_checks": 20,
+        "image_advisories": 3,
+        "imported_entities": 6,
+        "initialization_checks": 0,
+        "limitation_notes": 0,
+        "operator_reassociation_advisories": 0,
+        "proof_checks": 51,
+        "termination_checks": 1,
+        "trusted_math_notes": 0,
+        "units": 5,
+        "vendor_spec_entities": 0
+      },
+      "sha256": {
+        "gnatprove.sarif": "f2632998e0d7df8b836af8d369d998388dad69ea894cd9a0cdc9013310eba1b1",
+        "main": "575c9b3a25e6d580bacebbbf7485d6509dd5da1b8b71057fd8d950038fbd8472",
+        "main.adb": "cde5a0bda1027b93343d4b42acb6c643bfbfdaa9781a55beffa17ce8fbbc7cb2",
+        "main~1.spark": "259e751210ca6a97e0b48b846bd693d028fd9c247f6ffff20d4a191dd523ec27",
+        "program.gpr": "3e99dd2e5c909ebfba6a7d8554d034bcc497b32f275e9a9aad3bd290221725ff",
+        "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+        "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+        "silver_arguments.spark": "ced03eda06a0dfde877360d12a46ea7e448feda0f874149dc9334acbf3d5bd98",
+        "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+        "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+        "silver_io.spark": "d30425bad4f5371f869d19ac09978aa1d566e9da69250bf3c03b569c89f013af",
+        "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+        "silver_output_libc.spark": "049d85d02d690a1c04f8a26cbf21b2fb1d6f1e48e9920970c0dd8398da2fe560",
+        "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7",
+        "silver_runtime.spark": "eda87ccc0870d0112ac9e1eaa1672969b38d3068c72b01c634988cfb5f4f4903"
+      },
+      "stdout": " 0,-1, 0\n 0, 0, 0\n 0, 1, 0\n 0, 2, 0\n 0, 3, 0\n 1,-1, 1\n 1, 0, 1\n 1, 1, 1\n 1, 2, 1\n 1, 3, 1\n 2,-1, 2\n 2, 0, 2\n 2, 1, 2\n 2, 2, 2\n 2, 3, 2\n"
+    },
+    "baseline": {
+      "audit": {
+        "array_initialization_advisories": 0,
+        "assignment_advisories": 2,
+        "entities": 18,
+        "flow_checks": 20,
+        "image_advisories": 3,
+        "imported_entities": 6,
+        "initialization_checks": 0,
+        "limitation_notes": 0,
+        "operator_reassociation_advisories": 0,
+        "proof_checks": 51,
+        "termination_checks": 1,
+        "trusted_math_notes": 0,
+        "units": 5,
+        "vendor_spec_entities": 0
+      },
+      "sha256": {
+        "gnatprove.sarif": "943ee9ef9b57eebd76cbbeee88153128dee950c87472c06cccd098c8e496615c",
+        "main": "e49979f22be2e113b042548a66ce52b23d38f0259b0b1a2da24d2f33eca39134",
+        "main.adb": "a73bc775cc8d13dfb14b5722112f5006021fc2117ce0cfae4332f29ab862936b",
+        "main~1.spark": "dc918b86cba07a92ec68db425e8ec40916e681faab3574b956774f697ef6a60c",
+        "program.gpr": "3e99dd2e5c909ebfba6a7d8554d034bcc497b32f275e9a9aad3bd290221725ff",
+        "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+        "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+        "silver_arguments.spark": "fb7f4310a319fe23186c88e05d907b756d0d2a1d7a8853545e65769df5e3ae11",
+        "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+        "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+        "silver_io.spark": "9a9aa60a5789dad0d13f42c48f9ccf281b5b7445431c663e2af750957ae039f8",
+        "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+        "silver_output_libc.spark": "3d1c937b0cd6447da4a5730fc7dba7df7677f0b531d4cbc0fcc0d06fb825e35e",
+        "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7",
+        "silver_runtime.spark": "f336773a62fe49908b245ed6e863ace0af4f6530534e9ef53b6a5c7bd38372b1"
+      },
+      "stdout": " 0,-1, 0\n 0, 0, 0\n 0, 1, 1\n 0, 2, 2\n 0, 3, 0\n 1,-1, 1\n 1, 0, 1\n 1, 1, 1\n 1, 2, 1\n 1, 3, 1\n 2,-1, 2\n 2, 0, 2\n 2, 1, 2\n 2, 2, 2\n 2, 3, 2\n"
+    },
+    "comment": {
+      "audit": {
+        "array_initialization_advisories": 0,
+        "assignment_advisories": 2,
+        "entities": 18,
+        "flow_checks": 20,
+        "image_advisories": 3,
+        "imported_entities": 6,
+        "initialization_checks": 0,
+        "limitation_notes": 0,
+        "operator_reassociation_advisories": 0,
+        "proof_checks": 51,
+        "termination_checks": 1,
+        "trusted_math_notes": 0,
+        "units": 5,
+        "vendor_spec_entities": 0
+      },
+      "sha256": {
+        "gnatprove.sarif": "2f7019fa92330c334b9e58fb6ea5934d503b6e12b2a972c682068dc625f4e9f7",
+        "main": "38e6748291224ca93d5dadaa2921693b00b97e19e45770b735a0052830549b3f",
+        "main.adb": "9803492b06fc647490526a53532d8d309a3f822e57d6674b1f3e12f8e09b4d34",
+        "main~1.spark": "2b0c91cc4efc4eec3023805c9f070c4e6ca5143ca0f1e3406c9f59b2521bea85",
+        "program.gpr": "3e99dd2e5c909ebfba6a7d8554d034bcc497b32f275e9a9aad3bd290221725ff",
+        "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+        "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+        "silver_arguments.spark": "2284fd5fac1530fb90b36be1907f2460970c6390a153f0000503d077086e3d96",
+        "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+        "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+        "silver_io.spark": "a4938201febd09e23301059630188cb330bcbe77579ff4596b8d2d46ba286e93",
+        "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+        "silver_output_libc.spark": "ff2b779a6cb7d7e4ecff20bbd672730d7d0399c27d8cc28a74db72e224146223",
+        "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7",
+        "silver_runtime.spark": "baf43f2cc788d08198bbc43ccc64540b985aa0ff9c9eb2c4b23bffaafe0088ee"
+      },
+      "stdout": " 0,-1, 0\n 0, 0, 0\n 0, 1, 1\n 0, 2, 2\n 0, 3, 0\n 1,-1, 1\n 1, 0, 1\n 1, 1, 1\n 1, 2, 1\n 1, 3, 1\n 2,-1, 2\n 2, 0, 2\n 2, 1, 2\n 2, 2, 2\n 2, 3, 2\n"
+    },
+    "invalid_player": {
+      "audit": {
+        "array_initialization_advisories": 0,
+        "assignment_advisories": 2,
+        "entities": 18,
+        "flow_checks": 20,
+        "image_advisories": 3,
+        "imported_entities": 6,
+        "initialization_checks": 0,
+        "limitation_notes": 0,
+        "operator_reassociation_advisories": 0,
+        "proof_checks": 51,
+        "termination_checks": 1,
+        "trusted_math_notes": 0,
+        "units": 5,
+        "vendor_spec_entities": 0
+      },
+      "sha256": {
+        "gnatprove.sarif": "816dec0df02a1ed863008fd401716d7ebb4749df5765951af9fbb60a55905f7f",
+        "main": "964dd177e9eadf7254b81373c87eb969b72451ceb4277a27f62702aca77eabbc",
+        "main.adb": "312e59cbed01ae527fcf124272c98836d20b91bfc71e0c7fda699aa36623995f",
+        "main~1.spark": "284c4159a35956663d87e05edc65b5520db380345e01ffa927989ebebcb536b4",
+        "program.gpr": "3e99dd2e5c909ebfba6a7d8554d034bcc497b32f275e9a9aad3bd290221725ff",
+        "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+        "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+        "silver_arguments.spark": "9f6800acc76ccb54bd4dc9c7c73a8a44786fe04e28d6b74da3341843b12c7926",
+        "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+        "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+        "silver_io.spark": "b5f7ffef16739b9f94a520179792994c42c4590eee3242cbcc3237b4ce9676e2",
+        "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+        "silver_output_libc.spark": "3ac675f3100276727a42d29b65fb569b25147af08d90654f8b112c7fc44f01f5",
+        "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7",
+        "silver_runtime.spark": "ea69a165975dfe6f1a2b65ab0c2d34437bb0c9c81db7110681f433ecc4022f65"
+      },
+      "stdout": " 0,-1, 0\n 0, 0, 0\n 0, 1, 1\n 0, 2, 2\n 0, 3, 1\n 1,-1, 1\n 1, 0, 1\n 1, 1, 1\n 1, 2, 1\n 1, 3, 1\n 2,-1, 2\n 2, 0, 2\n 2, 1, 2\n 2, 2, 2\n 2, 3, 2\n"
+    },
+    "other_player": {
+      "audit": {
+        "array_initialization_advisories": 0,
+        "assignment_advisories": 2,
+        "entities": 18,
+        "flow_checks": 20,
+        "image_advisories": 3,
+        "imported_entities": 6,
+        "initialization_checks": 0,
+        "limitation_notes": 0,
+        "operator_reassociation_advisories": 0,
+        "proof_checks": 52,
+        "termination_checks": 1,
+        "trusted_math_notes": 0,
+        "units": 5,
+        "vendor_spec_entities": 0
+      },
+      "sha256": {
+        "gnatprove.sarif": "b234ae16afd9ab258ecbe1f295f8e949e6b4c573f3b1e082ab4c433edcf6c69e",
+        "main": "be1359cae583158b59bbdae4dfe3af2d0f1e51a2c786ed53f9c7d14b70cea00b",
+        "main.adb": "23c08d1a6ca729df0baf0e17c29bec79cb33825b1d53fecbf1122c335d9dea7f",
+        "main~1.spark": "664d60541277f6612c47989a87cb9a6a45207199e2edf202c85fe12edde92bb4",
+        "program.gpr": "3e99dd2e5c909ebfba6a7d8554d034bcc497b32f275e9a9aad3bd290221725ff",
+        "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+        "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+        "silver_arguments.spark": "822b6908b01327632e1b35622b26b23ee8803ff72936bf50005a155bc511fb3d",
+        "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+        "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+        "silver_io.spark": "4cf1f5c8359417d0ddd5cadc8a8dff65501f049a6fc182834aa0ca705a01e147",
+        "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+        "silver_output_libc.spark": "168043e9d60c8aafb6141fa40be06a7113695e3b97fb41a1eff73ba50b73f9b7",
+        "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7",
+        "silver_runtime.spark": "0aca486164290698e0024a2fdb895872d2d02477ae1dcd8e8cd61365e3e58b86"
+      },
+      "stdout": " 0,-1, 0\n 0, 0, 0\n 0, 1, 2\n 0, 2, 1\n 0, 3, 0\n 1,-1, 1\n 1, 0, 1\n 1, 1, 1\n 1, 2, 1\n 1, 3, 1\n 2,-1, 2\n 2, 0, 2\n 2, 1, 2\n 2, 2, 2\n 2, 3, 2\n"
+    },
+    "steal": {
+      "audit": {
+        "array_initialization_advisories": 0,
+        "assignment_advisories": 2,
+        "entities": 18,
+        "flow_checks": 20,
+        "image_advisories": 3,
+        "imported_entities": 6,
+        "initialization_checks": 0,
+        "limitation_notes": 0,
+        "operator_reassociation_advisories": 0,
+        "proof_checks": 51,
+        "termination_checks": 1,
+        "trusted_math_notes": 0,
+        "units": 5,
+        "vendor_spec_entities": 0
+      },
+      "sha256": {
+        "gnatprove.sarif": "0a636065415297aadcd7011d961cd95bae7147941ebe913cf5ffe43170ad2f0c",
+        "main": "b268fdd73b08f89197b5e908f7990c046f6da54a477074fef6049ff55838e69a",
+        "main.adb": "ca97c86e563a2d1969424b48f1f2c896bce139d71885c2a666e95bba3ab5ca84",
+        "main~1.spark": "917f0d689fae8b0bb530d85d96dc6540294387eae88f45318a47d47d534a70d7",
+        "program.gpr": "3e99dd2e5c909ebfba6a7d8554d034bcc497b32f275e9a9aad3bd290221725ff",
+        "silver_arguments.adb": "74271048db16452bb5b6329f44c70151f73afdfebb089fe4a2a99e66e3b45918",
+        "silver_arguments.ads": "5991cb89d0af92506704109882e6f464edda3f781713e9a38a33829b97d78032",
+        "silver_arguments.spark": "452aa5d70c984b2f1e970d5927a4207d37767feb8942c48315fa101443e67bc4",
+        "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+        "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+        "silver_io.spark": "a384a41865d92e60d1d67d4ea9b73fe750e083932d96d93cd78f83671a8aa703",
+        "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+        "silver_output_libc.spark": "5660fec7c84e09cca4895d9b27a83ef0a58f83e955157edeb9eaa6f74299e47b",
+        "silver_runtime.ads": "53f6791b0e7484703639eece0f87acb680c1d4f12b06e044f69244f0ce1b6ea7",
+        "silver_runtime.spark": "fefbef4fe66e01231b3408574c89b854ff74ab998b8b1930d3fc85243a7e9fec"
+      },
+      "stdout": " 0,-1, 0\n 0, 0, 0\n 0, 1, 1\n 0, 2, 2\n 0, 3, 0\n 1,-1, 1\n 1, 0, 1\n 1, 1, 1\n 1, 2, 2\n 1, 3, 1\n 2,-1, 2\n 2, 0, 2\n 2, 1, 2\n 2, 2, 2\n 2, 3, 2\n"
+    }
+  },
+  "tools": {
+    "auditor_sha256": "617c7a79d30626fff3ada063e510a3d0776dcc9b543ec9ceadaca5c62e0ef7ea",
+    "compiler_sha256": "31c112356906b62405a79faba9f73b90565f5d05d7f6b704171bdf533b694dcf",
+    "platform": [
+      "Linux",
+      "x86_64"
+    ],
+    "policy": {
+      "gnatprove": "FSF 16.1.0",
+      "options": "-U --mode=all --report=all --warnings=continue --checks-as-errors=on --level=2 --prover=cvc5,z3,altergo --steps=100000 --timeout=0 --memlimit=1000 -j1 --no-loop-unrolling --no-inlining"
+    }
+  }
+}

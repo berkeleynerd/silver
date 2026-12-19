@@ -1,0 +1,23 @@
+{
+  "id": "pickup",
+  "decision": "https://github.com/berkeleynerd/silver/issues/644",
+  "status": "research fixture",
+  "scope": "One sequential key pickup. Owner 0 means free.",
+  "domain": {"owners": [0, 1, 2], "claimant": [-2147483648, 2147483647]},
+  "eligible": [1, 2],
+  "clauses": {
+    "grant": "An eligible claimant receives a free key.",
+    "refuse": "A free key stays free for an ineligible claimant.",
+    "retain": "An occupied key keeps its owner for every claimant."
+  },
+  "assumptions": ["The caller supplies the player identity correctly."],
+  "excluded": ["Authentication", "concurrent claims", "eventual service", "binary correctness"],
+  "examples": {
+    "claimants": [-1, 0, 1, 2, 3],
+    "expected_by_owner": [
+      [0, 0, 1, 2, 0],
+      [1, 1, 1, 1, 1],
+      [2, 2, 2, 2, 2]
+    ]
+  }
+}
