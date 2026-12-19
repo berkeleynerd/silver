@@ -73,15 +73,32 @@ private theorem pragma_step (text : Source) (position : Nat) :
     (fixed_step text _ ")" false (by decide))).follow
     (fixed_step text _ ";" false (by decide))
 
-private def bodyCursor (text : Source) (info : Metadata) : Nat :=
+private def bodyCursor (text : Source) (start : Nat) : Nat :=
   sparkPragmaAfter text (tokenAfter text (nameAfter text (skipAt text
-    (packageWord text (packageWord text (context text (info.units .packageBody).first).after
+    (packageWord text (packageWord text start
       "package") "body"))) (.word "is"))
 
-private theorem body_cursor_step (text : Source) (info : Metadata) :
-    CursorStep text (context text (info.units .packageBody).first).after (bodyCursor text info) :=
+private theorem body_cursor_step (text : Source) (start : Nat) :
+    CursorStep text start (bodyCursor text start) :=
   ((((word_step text _ "package").follow (word_step text _ "body")).follow
     (name_step text _)).follow (fixed_step text _ "is" true (by decide))).follow (pragma_step text _)
+
+def withContext (read : Source → Nat → Names.Context) (base : UnitCalls) : UnitCalls :=
+  {base with readContext := read}
+
+def Advances (read : Source → Nat → Names.Context) : Prop :=
+  ∀ text start, (read text start).after ≠ 0 →
+    start ≤ (read text start).after ∧ (read text start).after ≤ text.length + 1
+
+/-- The scalar body does not consume a timing clause. The zero sentinel
+is unreachable at a valid application body start. -/
+def plain (text : Source) (start : Nat) : Names.Context :=
+  {after := if start ≤ text.length + 1 then start else 0}
+
+theorem plain_bounds : Advances plain := by
+  intro text start
+  simp only [plain]
+  split <;> omega
 
 private theorem unit_start_position {calls : UnitCalls} {text : Source} {exports : ParserState}
     {info : Metadata} {state : UnitState}
@@ -101,36 +118,43 @@ private theorem unit_start_position {calls : UnitCalls} {text : Source} {exports
 
 /-- Both the plain and periodic routes install the physical body start,
 while the protected declaration always follows the entire header. -/
+theorem positionsWith {read : Source → Nat → Names.Context} (bounds : Advances read) {reader : BooleanElaboration.Native.Reader}
+    {completion : Source → ParserState → Metadata → CompletionResult}
+    {text : Source} {exports : ParserState} {info : Metadata} {state : UnitState}
+    (entered : startUnit (withContext read (unitReaders reader completion)) text exports info = .continued state) :
+    (info.units .packageBody).first < state.globals.position ∧ state.globals.position ≤ text.length + 1 := by
+  have position : state.globals.position = bodyCursor text (read text (info.units .packageBody).first).after ∧ state.globals.position ≠ 0 := by
+    simpa only [withContext, unitReaders, bodyCursor] using unit_start_position entered
+  have live : bodyCursor text (read text (info.units .packageBody).first).after ≠ 0 := position.1 ▸ position.2
+  have path := body_cursor_step text (read text (info.units .packageBody).first).after
+  have contextLive := path.incoming live
+  have contextBefore := bounds _ _ contextLive
+  have moved := path.advances live contextBefore.2
+  rw [position.1]
+  exact ⟨Nat.lt_of_le_of_lt contextBefore.1 moved.1, moved.2⟩
+
 theorem positions {reader : BooleanElaboration.Native.Reader}
     {completion : Source → ParserState → Metadata → CompletionResult}
     {text : Source} {exports : ParserState} {info : Metadata} {state : UnitState}
     (entered : startUnit (calls (unitReaders reader completion)) text exports info = .continued state) :
     (info.units .packageBody).first < state.globals.position ∧ state.globals.position ≤ text.length + 1 := by
-  have position : state.globals.position = bodyCursor text info ∧ state.globals.position ≠ 0 := by
-    simpa only [calls, unitReaders, bodyCursor] using unit_start_position entered
-  have live : bodyCursor text info ≠ 0 := position.1 ▸ position.2
-  have path := body_cursor_step text info
-  have contextLive := path.incoming live
-  have contextBefore := context_bounds contextLive
-  have moved := path.advances live contextBefore.2
-  rw [position.1]
-  exact ⟨Nat.lt_of_le_of_lt contextBefore.1 moved.1, moved.2⟩
+  exact positionsWith (read := context) (fun _ _ => context_bounds) entered
 
 set_option backward.dsimp.instances true
 attribute [local irreducible] context packageWord sparkPragmaAfter tokenAfter PackageBindings.sameName
 
 /-- Use the original context cursor in the installed reader frame. No
 assumption about an already accepted task or successful footer is used. -/
-theorem domain (reader : BooleanElaboration.Native.Reader)
+theorem domainWith {read : Source → Nat → Names.Context} (bounds : Advances read) (reader : BooleanElaboration.Native.Reader)
     (completion : Source → ParserState → Metadata → CompletionResult)
     {text : Source} (valid : ValidText text) (exports : ParserState) (framed : ReaderFrame text exports)
     (info : Metadata) (typed : info.Typed) {state : UnitState}
-    (entered : startUnit (calls (unitReaders reader completion)) text exports info = .continued state) :
+    (entered : startUnit (withContext read (unitReaders reader completion)) text exports info = .continued state) :
     UnitDomain text state := by
-  have cursor := positions entered
+  have cursor := positionsWith bounds entered
   have bounded := Nat.le_trans (Nat.le_of_lt cursor.1) cursor.2
   have positive := (typed.2.2.1 .packageBody).1
-  dsimp +instances only [startUnit, calls, unitReaders] at entered
+  dsimp +instances only [startUnit, withContext, unitReaders] at entered
   split at entered
   · contradiction
   · split at entered
@@ -150,7 +174,7 @@ theorem domain (reader : BooleanElaboration.Native.Reader)
           split
           · exact model_name_valid text _
           · exact Nat.zero_le _
-        let clauses := context text (info.units .packageBody).first
+        let clauses := read text (info.units .packageBody).first
         let bodyEnd := packageWord text (packageWord text clauses.after "package") "body"
         have first := model_skip_valid text bodyEnd (word _ "body")
         have last := model_name_valid text (skipAt text bodyEnd)
@@ -158,5 +182,14 @@ theorem domain (reader : BooleanElaboration.Native.Reader)
         change _ ≤ maxSourceLength + 1 ∧ _ ≤ maxSourceLength + 1
         exact ⟨Nat.le_trans first (Nat.add_le_add_right valid.2 1),
           Nat.le_trans last (Nat.add_le_add_right valid.2 1)⟩
+
+theorem domain (reader : BooleanElaboration.Native.Reader)
+    (completion : Source → ParserState → Metadata → CompletionResult)
+    {text : Source} (valid : ValidText text) (exports : ParserState) (framed : ReaderFrame text exports)
+    (info : Metadata) (typed : info.Typed) {state : UnitState}
+    (entered : startUnit (calls (unitReaders reader completion)) text exports info = .continued state) :
+    UnitDomain text state := by
+  exact domainWith (read := context) (fun _ _ => context_bounds) reader completion valid exports
+    framed info typed entered
 
 end Silver.Packages.ProtectedObjects.StaticTasks.BodyContext
