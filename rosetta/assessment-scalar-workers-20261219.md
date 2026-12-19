@@ -4,7 +4,7 @@ The [scalar worker sample](../samples/scalar_worker/) demonstrates
 `scalar-worker-computation`, catalogue `scalar_worker_computation`. A
 feeder repeatedly offers an Integer to one protected object. A second
 task receives an Integer through the Boolean-guarded entry, decodes it
-in a private package function and calls a separate protected procedure
+in an ordinary package function and calls a separate protected procedure
 to claim a key. The two tasks can appear in either order, with bodies in
 declaration order. The three original units include a null Main. The
 worker loop has a fixed sequence of three steps and runs without

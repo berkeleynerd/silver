@@ -95,6 +95,18 @@ included [upstream changes](upstream-645.json) to research and
 guidance. They did not change the measured inputs. The optional
 factory pilot covers separate sequential examples.
 
+## Independent closing review
+
+The [closing review](closing-review.md) found no remaining blocker in
+the [delivery candidate](https://github.com/berkeleynerd/silver/commit/d30b350b7370043dd7b84703a8b19e778e2ea5da)
+against [main at review](https://github.com/berkeleynerd/silver/commit/413c67120b9a02e756dd60e577aadb5f03241403).
+The reviewer checked the original source, caller and report obligations,
+managed journals, five regression selections and both sample orders.
+The [findings record](findings.md) links each material repair to its issue
+and evidence. The reviewer also checked the wording correction in the
+[Rosetta assessment](../../../../rosetta/assessment-scalar-workers-20261219.md).
+The final documentation preserves all 3,518 measured inputs.
+
 ## Regression and the next measurement
 
 The [regression inventory](regression-verified.json) covers 1,136

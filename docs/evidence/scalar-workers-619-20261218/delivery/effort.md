@@ -65,8 +65,16 @@ lags or a session has no matching usage record.
 | `findings_inventory615` | gpt-6.2-sol | High | 317 | 13,634 | 0.47 | Consolidate the original eleven findings and dispositions |
 | `shape_correspondence615` | gpt-6.3-astra | Max | 181 | 6,854 | 1.76 | Check both token insertions and the semantic interpretation |
 | `handoff_inventory615` | gpt-6.2-sol | Extra High | 194 | 8,462 | 0.31 | Review the roadmap handoff against existing measurements |
+| `closing615` | gpt-6.3-astra | Max | 181 | 5,643 | 1.96 | Review the exact implementation and assembled delivery evidence |
 
-Last observed activity in this extract was 2026-12-19 17:20:04 UTC.
-The 18 recorded sessions account for 935,386 output tokens
-and an estimated USD 253.42 over the observed interval.
+Last observed activity in this extract was 2026-12-19 17:34:14 UTC.
+The 19 recorded sessions account for 941,029 output tokens
+and an estimated USD 255.38 over the observed interval.
 The contemporaneous reviews retain their own timing and measurement limits.
+
+The table uses the latest available observation for each session.
+The last extract omitted the lead, so the lead row retains the earlier
+observation through 17:20:04 UTC. The closing reviewer’s archive entry
+ends at 17:34:14 UTC, before the [review](closing-review.md) finished
+at 17:36:11 UTC. These partial totals exclude the unrecorded intervals
+and subsequent publication work.
