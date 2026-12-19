@@ -1038,7 +1038,7 @@ private theorem join (s0 s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 
     (String.ofList s41)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) := by
   simp only [String.ofList_append]
 
-theorem shared_exact : Silver.Source.applicationPolicyBody =
+def sharedPolicy : String :=
     policy_text% 0 1006 ++
     (String.ofList Silver.LocalInput.Policy.Code.audit ++
     (policy_text% 3929 5784 ++
@@ -1121,7 +1121,9 @@ theorem shared_exact : Silver.Source.applicationPolicyBody =
     (String.ofList Silver.LocalInput.Policy.Code.obligations ++
     (policy_text% 230033 465903 ++
     (String.ofList Silver.LocalInput.Policy.Code.application ++
-    (policy_text% 466920 481388)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) := by
+    (policy_text% 466920 481388))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+
+theorem shared_exact : Silver.Source.applicationPolicyBody = sharedPolicy := by
   kernel_exact (join
     (policy_chars% 0 1006)
     (policy_chars% 3929 5784)
