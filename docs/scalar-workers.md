@@ -61,7 +61,9 @@ are unchanged. The entry writes one full Integer on every path.
 Both protected procedures and the entry must be safe over every
 declared cell and input domain. The function has no calls, loop,
 shared state or external effects. Its local variables and guarded
-arithmetic follow the ordinary block function rules.
+arithmetic follow the [package routine rules](../language.md#bounded-library-packages).
+For example, `Result : Integer := Command;` may read the input
+as soon as the function starts.
 
 The two private values are assigned afresh in every completed cycle.
 The worker has no user-selected branch around its three statements.

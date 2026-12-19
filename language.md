@@ -1333,10 +1333,12 @@ including full-domain checks, the output initialization prefix for
 [Boolean barrier and service rules](#protected-entry-barriers).
 The formal `X` must leave the barrier name visible. Resolve the barrier
 before the entry's locals enter scope. No other package state or
-exports are present. The [ordinary function](#small-nonrecursive-scalar-functions)
+exports are present. The [ordinary package function](#bounded-library-packages)
 has a loop-free block body, initialized scalar locals, scalar assignments,
-tests and a final return. It must work for every Integer, with no
-callees, protected access, shared reads or writes, or runtime effects.
+tests and a final return. The input formal `Z` is bound before local
+initialization, so a local initializer may read it. The function must
+work for every Integer, with no callees, protected access, shared reads
+or writes, or runtime effects.
 
 The two task names obey the usual task exclusions and differ from
 `F`. The two distinct private names obey the same exclusions and differ
