@@ -34,7 +34,7 @@ under a fresh lock. Another offer can arrive in the meantime. This
 untimed example still uses a local feeder. Its three units total 1,802
 bytes with no charged arithmetic or concatenation operators.
 [Linux checks and review](docs/evidence/scalar-workers-619-20261218/delivery/README.md) cover
-both declaration orders. The [next proposed measurement](#verification-research-for-the-multiplayer-game)
+both declaration orders. The [next measurement](#verification-research-for-the-multiplayer-game)
 needs repeated bounded input, observable replies and a way to handle
 malformed lines, overlong commands and end of input.
 
@@ -84,17 +84,19 @@ obstacle and the next owner decision. Explain any change of direction.
 
 ## Verification research for the multiplayer game
 
-**Proposed next unit after [#615](https://github.com/berkeleynerd/silver/issues/615).**
+**[Local command assessment #659](https://github.com/berkeleynerd/silver/issues/659)** follows the
+[scalar worker merge](docs/session-memory.md#2026-12-19--merge-scalar-workers-and-assess-local-commands).
 The [scalar worker delivery](docs/scalar-workers.md) establishes the
 receive, compute and publish step with a local feeder. The size and
 proof cost of an interactive command loop remain open. The
 [earlier probes](docs/evidence/composition-601-20261218/README.md)
-measured library rules without an interactive Main. The first proposed
+measured library rules without an interactive Main. The first
 measurement in [#623](https://github.com/berkeleynerd/silver/issues/623)
 sizes a local `look`, `go north`, `look` session. Include malformed and
 overlong commands and end of input. Use an admitted fixed transcript as
 an output control and label any interactive Ada/SPARK probe separately.
-Record missing operations alongside source bytes and charged operators.
+Then size a key, inventory and a locked door. Record missing operations
+alongside source bytes, charged operators and proof cost.
 
 If the loop fits the budgets and repeated input is the obstacle, use its
 trace to scope bounded line input under
@@ -126,8 +128,8 @@ Silver remains independently usable offline. In the
 [key pickup pilot](docs/evidence/factory-pickup-644/README.md), all six
 programs passed automatic checks. The behavioral examples caught four
 distinct mistakes. The next factory question is how to show a reviewer
-that changing eligibility affects earlier results. That research can
-proceed separately from the local command loop, chat and the playable MUD.
+that changing eligibility affects earlier results. The [owner deferred further factory work](docs/session-memory.md#2026-12-19--merge-scalar-workers-and-assess-local-commands)
+until Silver is closer to release.
 
 ## External review response — validated and accepted, 2026-11-09
 
@@ -156,7 +158,7 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Validated on 2026-12-19 — [scalar worker computation #615](https://github.com/berkeleynerd/silver/issues/615).**
+**Merged on 2026-12-19 — [scalar worker computation #615](https://github.com/berkeleynerd/silver/issues/615).**
 The [owner selected](docs/session-memory.md#2026-12-18--implement-scalar-worker-computation)
 the [receive, compute and publish cycle](docs/scalar-workers.md)
 through independent review in [milestone 31](https://github.com/berkeleynerd/silver/milestone/31).
