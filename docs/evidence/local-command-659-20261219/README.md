@@ -80,8 +80,8 @@ proof checks, level 2, 100,000 steps and no loop unrolling. The
 [production application command](../../../src/silver.adb#L262-L277)
 sets 1,000 MiB per prover. The independent probes used 4,000 MiB
 and disabled inlining. The [measurement driver](measure.py) checked
-available memory and disk before each command and stopped on a resource
-guard. Available memory stayed above 60 GiB at sampled points. The
+available memory and disk before each measured command. No resource
+guard tripped. Available memory stayed above 60 GiB at sampled points. The
 eight-CPU host allocation was respected. Each job inherited a single
 guest CPU. No capacity or policy settings changed.
 
@@ -162,8 +162,11 @@ run `"$out/run/key-live/bin/main"` and try `inventory`, `take key`,
 The reviewer identified the overlong EOF distinction and suggested a
 direct suffix test at the cap. The lead reproduced both on both binaries,
 adding four cases to the retained suite. The result informs
-[#661](https://github.com/berkeleynerd/silver/issues/661). The initial
-review predates these four cases and the written assessment.
+[#661](https://github.com/berkeleynerd/silver/issues/661). The same reviewer checked the
+[additional cases and assessment](https://github.com/berkeleynerd/silver/commit/7019a7388a5c2775cee7ce7e6e27ad7a69ef34c1)
+in about 20 seconds, reproduced the four observations and requested
+clarification that no resource guard tripped. The final edits clarify
+that point and the repeated use of one procedure.
 Agent efforts are selected settings. Runtime confirmation, token counts
 and incremental costs were unavailable. Agent work and native times
 overlap. No inference about relative model performance follows.

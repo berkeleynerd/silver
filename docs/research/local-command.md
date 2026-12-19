@@ -61,8 +61,8 @@ loop form, player-defined subprograms or worker I/O.
 
 ## Proposed next capability
 
-Start with a single qualified procedure call in a sequential Main
-without startup arguments. Use three distinct writable objects, a
+Start with one qualified procedure that sequential Main can call
+repeatedly without startup arguments. Use three distinct writable objects, a
 one-based buffer of known size, an exact count and a status. Require
 the scalar targets to accommodate the whole return ranges. A program
 can ignore a status, so the runtime must protect its own stream state.
