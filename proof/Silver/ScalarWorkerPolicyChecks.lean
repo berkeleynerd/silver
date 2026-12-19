@@ -48,6 +48,24 @@ def Record.passes (s : Source) (row : Record) : Bool :=
   row.proved && row.unsuppressed && row.originalStatus &&
   decide (row.checkBody = row.key.body ∧ row.checkPosition = row.key.position) && row.key.located s
 
+/-- The two declaration diagnostics use different producer rules and
+different messages. These are also the operands of the native rendering.
+The common JSON decoder removes the escapes around the original name. -/
+inductive InputNotice | unused | initial
+
+def InputNotice.atom : InputNotice → List Char
+  | .unused => driver_chars% "UNUSED_VARIABLE"
+  | .initial => driver_chars% "UNUSED_INITIAL_VALUE"
+
+def InputNotice.lead : InputNotice → List Char
+  | .unused => driver_chars% "unused variable "
+  | .initial => driver_chars% "unused initial value of "
+
+def InputNotice.rule (n : InputNotice) := String.ofList n.atom
+
+def InputNotice.message (n : InputNotice) (name : String) :=
+  String.ofList n.lead ++ "\"" ++ name ++ "\""
+
 def advisorySite (s : Source) (owner : Owner) (body formal : Bool) (p : Nat) : Bool :=
   match owner with
   | .action i =>

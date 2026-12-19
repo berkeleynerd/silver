@@ -19,7 +19,7 @@ structure Advisory where
   message : String
 
 def Advisory.formal (r : Advisory) : Bool :=
-  decide (r.rule = "UNUSED_VARIABLE" ∨ r.rule = "UNUSED_INITIAL_VALUE")
+  decide (r.rule = InputNotice.unused.rule ∨ r.rule = InputNotice.initial.rule)
 
 def Advisory.valid (s : Source) (text : Text) (r : Advisory) : Bool :=
   r.unknown && r.unsuppressed && advisorySite s r.owner r.body r.formal r.position &&
@@ -27,8 +27,8 @@ def Advisory.valid (s : Source) (text : Text) (r : Advisory) : Bool :=
       let parameter := if r.owner = publisher then 2 else recipe.argument
       let name := spelling text (s.info.parameterAt parameter).specName
       !r.body && decide (
-        (r.rule = "UNUSED_VARIABLE" ∧ r.message = "unused variable \"" ++ name ++ "\"") ∨
-        (r.rule = "UNUSED_INITIAL_VALUE" ∧ r.message = "unused initial value of \"" ++ name ++ "\""))
+        (r.rule = InputNotice.unused.rule ∧ r.message = InputNotice.unused.message name) ∨
+        (r.rule = InputNotice.initial.rule ∧ r.message = InputNotice.initial.message name))
     else true)
 
 /-- Both rules compare their own exact message to the case-preserving
@@ -41,9 +41,17 @@ theorem Advisory.formal_iff (s : Source) (text : Text) (r : Advisory) (formal : 
       (let name := spelling text (s.info.parameterAt (if r.owner = publisher then 2 else 3)).specName
        (r.rule = "UNUSED_VARIABLE" ∧ r.message = "unused variable \"" ++ name ++ "\"") ∨
        (r.rule = "UNUSED_INITIAL_VALUE" ∧ r.message = "unused initial value of \"" ++ name ++ "\"")) := by
-  cases body : r.body <;> simp [Advisory.valid, formal, body, input_advisory, recipe, and_assoc]
-  intro _ _ _ _
-  exact ⟨fun h => of_decide_eq_true h, fun h => decide_eq_true h⟩
+  have unused (name : String) :
+      InputNotice.unused.message name = "unused variable \"" ++ name ++ "\"" := by
+    rw [InputNotice.message, show String.ofList InputNotice.unused.lead = "unused variable " by rfl]
+    rfl
+  have initial (name : String) :
+      InputNotice.initial.message name = "unused initial value of \"" ++ name ++ "\"" := by
+    rw [InputNotice.message, show String.ofList InputNotice.initial.lead = "unused initial value of " by rfl]
+    rfl
+  have ru : InputNotice.unused.rule = "UNUSED_VARIABLE" := rfl
+  have ri : InputNotice.initial.rule = "UNUSED_INITIAL_VALUE" := rfl
+  cases body : r.body <;> simp [Advisory.valid, formal, body, input_advisory, recipe, and_assoc, unused, initial, ru, ri]
 
 structure Records where
   flow : List Success

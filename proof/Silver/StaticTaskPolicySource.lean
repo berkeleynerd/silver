@@ -15,7 +15,7 @@ import all Init.Data.Repr
 noncomputable section
 
 namespace Silver.Packages.ProtectedObjects.StaticTasks.Policy
-open ScalarWorkers.Report (recipe publisher helper Duty)
+open ScalarWorkers.Report (recipe publisher helper Duty InputNotice)
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 20000000
@@ -193,8 +193,52 @@ def inputCode : List Char :=
       Item : constant Procedure_Bindings.Formal := Scalar_Input (Name, Procedures);
    begin
       if not Source_Name_Valid (Source, Item) then return ""; end if;
-      return "unused variable " & Escaped_Quote & Source (Item.First .. Item.After - 1) & Escaped_Quote;
-   end Unused_Scalar_Input;"###
+      return ""### ++ InputNotice.unused.lead ++
+  driver_chars% r###"" & Escaped_Quote & Source (Item.First .. Item.After - 1) & Escaped_Quote;
+   end Unused_Scalar_Input;
+
+   --  The message clause is shared by runtime and text-model record checks.
+   --  All list kinds, entity identifiers and typed metadata remain permitted.
+   --  Share the empty actual with the mixed lemma when abstracting classifiers.
+   function Diagnostic_Message
+     (Text : String; Rule, Message, File : Span; Kind : List_Kind; Name : Entity_Kind;
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length <= Max_Report_Length;
+   function Diagnostic_Message
+     (Text : String; Rule, Message, File : Span; Kind : List_Kind; Name : Entity_Kind;
+      Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
+     ((String_Equal (Text, File, Application_Metadata.Declaration_File (Source, Context))
+       and then
+         ((String_Equal (Text, Rule, Atom_"### ++ InputNotice.unused.atom ++
+  driver_chars% r###")
+           and then Is_Local_Subprogram (Name, Functions, Procedures)
+           and then (if Task_Reports.Scalar (Context) then
+             String_Equal (Text, Message, Unused_Scalar_Input (Name, Source, Procedures))
+           else Initializer_Message (Text, Message, True, Call_Name => Atom_Empty)))
+          or else (String_Equal (Text, Rule, Atom_INOUT_ONLY_READ)
+            and then Formal_Advisory_Message (Text, Message, Name, Source, Functions, Procedures, True))
+          or else (String_Equal (Text, Rule, Atom_"### ++ InputNotice.initial.atom ++
+  driver_chars% r###")
+            and then Formal_Advisory_Message (Text, Message, Name, Source, Functions, Procedures, False))
+          or else (String_Equal (Text, Rule, Atom_INEFFECTIVE)
+            and then No_Effect_Text (Name, Source, Procedures)'Length > 0
+            and then String_Equal (Text, Message, No_Effect_Text (Name, Source, Procedures)))))
+      or else (String_Equal (Text, File, Application_Metadata.Implementation_File (Source, Context))
+        and then
+          ((String_Equal (Text, Rule, Atom_INEFFECTIVE)
+            and then
+              (Initializer_Message (Text, Message, Call_Name => Atom_Empty)
+               or else (Caller_Uses (Name, Procedures, Context) (Names.Output_Call)
+                 and then Output_Message (Text, Message, Put_Line_Name, Context.IO_Loaded))
+               or else (Caller_Uses (Name, Procedures, Context) (Names.Partial_Output_Call)
+                 and then Output_Message (Text, Message, Put_Name, Context.IO_Loaded))
+               or else Procedure_Output_Message (Text, Message, Name, Source, Procedures, Context)
+               or else (Kind in Assignment_Diagnostics | Selected_Diagnostics
+                 and then String_Equal (Text, Message, Atom_unused_assignment))
+               or else String_Equal (Text, Message, Atom_statement_no_effect)))
+           or else (String_Equal (Text, Rule, Atom_DEAD_CODE)
+             and then String_Equal (Text, Message, Atom_statement_unreachable)))));"###
 
 def diagnosticCode : List Char :=
   driver_chars% r###"      elsif Kind in Main_Diagnostics then
@@ -213,8 +257,10 @@ def diagnosticCode : List Char :=
              (Text, Entities, Field_Spec (Text, Item, JSON_entity)), Source, Functions, Procedures, Context),
            String_Equal (Text, Field_Spec (Text, Item, JSON_file), Application_Metadata.Implementation_File (Source, Context)),
            String_Equal (Text, Field_Spec (Text, Item, JSON_file), Application_Metadata.Declaration_File (Source, Context)),
-           String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_UNUSED_VARIABLE)
-             or else String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_UNUSED_INITIAL_VALUE),
+           String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_"### ++ InputNotice.unused.atom ++
+  driver_chars% r###")
+             or else String_Equal (Text, Field_Spec (Text, Item, JSON_rule), Atom_"### ++ InputNotice.initial.atom ++
+  driver_chars% r###"),
            Coordinate_Value (Text, Field_Spec (Text, Item, JSON_line)),
            Coordinate_Value (Text, Field_Spec (Text, Item, JSON_col)), Source, Procedures, Context)
         and then
@@ -406,8 +452,71 @@ def linkCode : List Char :=
         when Without_Acquisition => Need_Acquisition,
         when Without_Rejection => Need_Rejection));"###
 
-def kindCode : List Char :=
-  driver_chars% r###"   subtype List_Kind is Natural range
+def formalAndKindCode : List Char :=
+  driver_chars% r###"   function Procedure_Input_Formal
+     (Name : Entity_Kind; Index : Procedure_Bindings.Formal_Count;
+      Procedures : Procedure_Metadata; Only_Read : Boolean) return Boolean is
+     (Is_Local_Procedure (Name, Procedures)
+      and then Index in 1 .. Procedures.Parameter_Count
+      and then (if Only_Read
+        then Procedures.Parameters (Index).Mode = Procedure_Bindings.Input_Output
+        else Procedures.Parameters (Index).Mode in Procedure_Bindings.Input | Procedure_Bindings.Input_Output)
+      and then
+        (declare Item : constant Procedure_Bindings.Signature :=
+           Procedures.Items (Name - Procedure_Entity_Base);
+         begin Item.Formal_First > 0 and then Item.Formal_First <= Procedures.Parameter_Count
+           and then Item.Count > 0
+           and then Item.Count <= Procedures.Parameter_Count - Item.Formal_First + 1
+           and then Index >= Item.Formal_First and then Index - Item.Formal_First < Item.Count));
+
+   --  Every admitted function formal has explicit mode in; the function
+   --  metadata consequently has no mode field.
+   function Function_Input_Formal
+     (Name : Entity_Kind; Index : Function_Bindings.Formal_Count;
+      Functions : Function_Metadata) return Boolean is
+     (Is_Local_Function (Name, Functions)
+      and then Index in 1 .. Functions.Parameter_Count
+      and then
+        (declare Item : constant Function_Bindings.Signature := Functions.Items (Name - Main_Entity);
+         begin Item.Formal_First > 0 and then Item.Formal_First <= Functions.Parameter_Count
+           and then Item.Count > 0
+           and then Item.Count <= Functions.Parameter_Count - Item.Formal_First + 1
+           and then Index >= Item.Formal_First and then Index - Item.Formal_First < Item.Count));
+
+   function Formal_Name_Valid (Source : String; First, After : Natural) return Boolean is
+     (Source'First = 1 and then Source'Length <= 4_096
+      and then First >= 1 and then First < After and then After <= Source'Length + 1);
+
+   function Formal_Advisory_Text
+     (Source : String; First, After : Natural; Only_Read : Boolean) return String is
+     (if not Formal_Name_Valid (Source, First, After) then ""
+      elsif Only_Read then "\""" & Source (First .. After - 1) & "\"" is not modified, could be IN"
+      else ""### ++ InputNotice.initial.lead ++
+  driver_chars% r###"\""" & Source (First .. After - 1) & "\""");
+
+   function Formal_Advisory_Message
+     (Text : String; Message : Span; Name : Entity_Kind; Source : String;
+      Functions : Function_Metadata; Procedures : Procedure_Metadata;
+      Only_Read : Boolean) return Boolean
+     with Global => null,
+       Pre => Text'First = 1 and then Text'Length <= Max_Report_Length;
+   function Formal_Advisory_Message
+     (Text : String; Message : Span; Name : Entity_Kind; Source : String;
+      Functions : Function_Metadata; Procedures : Procedure_Metadata;
+      Only_Read : Boolean) return Boolean is
+     ((for some I in 1 .. Procedures.Parameter_Count =>
+        Procedure_Input_Formal (Name, I, Procedures, Only_Read)
+        and then Formal_Name_Valid (Source, Procedures.Parameters (I).First, Procedures.Parameters (I).After)
+        and then String_Equal (Text, Message, Formal_Advisory_Text
+          (Source, Procedures.Parameters (I).First, Procedures.Parameters (I).After, Only_Read)))
+      or else (not Only_Read and then
+        (for some I in 1 .. Functions.Parameter_Count =>
+          Function_Input_Formal (Name, I, Functions)
+          and then Formal_Name_Valid (Source, Functions.Parameters (I).First, Functions.Parameters (I).After)
+          and then String_Equal (Text, Message, Formal_Advisory_Text
+            (Source, Functions.Parameters (I).First, Functions.Parameters (I).After, False)))));
+
+   subtype List_Kind is Natural range
      0 .. 25 + Function_Bindings.Max_Functions + Procedure_Bindings.Max_Formals;
    Checks : constant List_Kind := 0;
    Main_Checks : constant List_Kind := 1;
@@ -613,8 +722,33 @@ def fieldCode : List Char :=
 
 end Dispatch
 
-def timeAtoms : List Char :=
-  driver_chars% r###"   Atom_Time_Add : constant String := "Ada.Real_Time.\""+\""";
+def diagnosticAtoms : List Char :=
+  driver_chars% r###"   Atom_"### ++ InputNotice.unused.atom ++
+  driver_chars% r###" : constant String := ""### ++ InputNotice.unused.atom ++
+  driver_chars% r###"";
+   Atom_INOUT_ONLY_READ : constant String := "INOUT_ONLY_READ";
+   Atom_"### ++ InputNotice.initial.atom ++
+  driver_chars% r###" : constant String := ""### ++ InputNotice.initial.atom ++
+  driver_chars% r###"";
+   Atom_INEFFECTIVE : constant String := "INEFFECTIVE";
+   Atom_DEAD_CODE : constant String := "DEAD_CODE";
+   Atom_statement_no_effect : constant String := "statement has no effect";
+   Atom_statement_unreachable : constant String := "this statement is never reached";
+   Atom_warning : constant String := "warning";
+   Atom_unused_assignment : constant String := "unused assignment";
+   Put_Name : constant String := "Put";
+   Put_Line_Name : constant String := "Put_Line";
+   Atom_CLAIM_AORTE : constant String := "CLAIM_AORTE";
+   Atom_CLAIM_EFFECTS : constant String := "CLAIM_EFFECTS";
+   Atom_CLAIM_POST : constant String := "CLAIM_POST";
+   Atom_PROGRESS_PROOF : constant String := "PROGRESS_PROOF";
+   Atom_STOP_REASON_NONE : constant String := "STOP_REASON_NONE";
+   Atom_Silver_Arguments : constant String := "Silver_Arguments";
+   Atom_Silver_Arguments_First_Or_Default : constant String := "Silver_Arguments.First_Or_Default";
+   Atom_Silver_Arguments_Input_Is_Valid : constant String := "Silver_Arguments.Input_Is_Valid";
+   Atom_Silver_Arguments_Is_Message : constant String := "Silver_Arguments.Is_Message";
+   Atom_Silver_Arguments_Reject : constant String := "Silver_Arguments.Reject";
+   Atom_Time_Add : constant String := "Ada.Real_Time.\""+\""";
    Atom_Time_Subtract : constant String := "Ada.Real_Time.\""-\""";
    Atom_Time_Clock : constant String := "Ada.Real_Time.Clock";
    Atom_Time_Milliseconds : constant String := "Ada.Real_Time.Milliseconds";
@@ -709,7 +843,7 @@ def timeCoverage : List Char :=
 and range sites. Witnesses fill only the intervening portions of the source. -/
 private theorem join (s0 s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 s17 s18 s19 s20 s21 s22 s23 s24 s25 s26 s27 s28 s29 : List Char) :
     String.ofList (s0 ++
-      (timeAtoms ++
+      (diagnosticAtoms ++
       (s1 ++
       (timeDomains ++
       (s2 ++
@@ -727,7 +861,7 @@ private theorem join (s0 s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 
       (s8 ++
       (referencePolicyCode ++
       (s9 ++
-      (Dispatch.kindCode ++
+      (Dispatch.formalAndKindCode ++
       (s10 ++
       (witness.render ++
       (s11 ++
@@ -768,7 +902,7 @@ private theorem join (s0 s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 
       (Dispatch.fieldCode ++
       (s29))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) =
     String.ofList s0 ++
-    (String.ofList timeAtoms ++
+    (String.ofList diagnosticAtoms ++
     (String.ofList s1 ++
     (String.ofList timeDomains ++
     (String.ofList s2 ++
@@ -786,7 +920,7 @@ private theorem join (s0 s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 
     (String.ofList s8 ++
     (String.ofList referencePolicyCode ++
     (String.ofList s9 ++
-    (String.ofList Dispatch.kindCode ++
+    (String.ofList Dispatch.formalAndKindCode ++
     (String.ofList s10 ++
     (String.ofList witness.render ++
     (String.ofList s11 ++
@@ -829,8 +963,8 @@ private theorem join (s0 s1 s2 s3 s4 s5 s6 s7 s8 s9 s10 s11 s12 s13 s14 s15 s16 
   simp only [String.ofList_append]
 
 theorem shared_exact : Silver.Source.applicationPolicyBody =
-    policy_text% 0 5267 ++
-    (String.ofList timeAtoms ++
+    policy_text% 0 3861 ++
+    (String.ofList diagnosticAtoms ++
     (policy_text% 5666 51336 ++
     (String.ofList timeDomains ++
     (policy_text% 52741 53178 ++
@@ -847,8 +981,8 @@ theorem shared_exact : Silver.Source.applicationPolicyBody =
     (String.ofList timeNames ++
     (policy_text% 85039 94316 ++
     (String.ofList referencePolicyCode ++
-    (policy_text% 95163 114889 ++
-    (String.ofList Dispatch.kindCode ++
+    (policy_text% 95163 111173 ++
+    (String.ofList Dispatch.formalAndKindCode ++
     (policy_text% 116472 116614 ++
     (String.ofList witness.render ++
     (policy_text% 118418 119167 ++
@@ -859,7 +993,7 @@ theorem shared_exact : Silver.Source.applicationPolicyBody =
     (String.ofList initializationPolicy ++
     (policy_text% 128475 131105 ++
     (String.ofList inputCode ++
-    (policy_text% 131833 137343 ++
+    (policy_text% 134835 137343 ++
     (String.ofList siteCode ++
     (policy_text% 142863 142865 ++
     (String.ofList Dispatch.rowCode ++
@@ -889,7 +1023,7 @@ theorem shared_exact : Silver.Source.applicationPolicyBody =
     (String.ofList Dispatch.fieldCode ++
     (policy_text% 213511 452191)))))))))))))))))))))))))))))))))))))))))))))))))))))))))) := by
   kernel_exact (join
-    (policy_chars% 0 5267)
+    (policy_chars% 0 3861)
     (policy_chars% 5666 51336)
     (policy_chars% 52741 53178)
     (policy_chars% 53800 58564)
@@ -898,13 +1032,13 @@ theorem shared_exact : Silver.Source.applicationPolicyBody =
     (policy_chars% 64256 67419)
     (policy_chars% 68575 84645)
     (policy_chars% 85039 94316)
-    (policy_chars% 95163 114889)
+    (policy_chars% 95163 111173)
     (policy_chars% 116472 116614)
     (policy_chars% 118418 119167)
     (policy_chars% 120806 120954)
     (policy_chars% 123829 125845)
     (policy_chars% 128475 131105)
-    (policy_chars% 131833 137343)
+    (policy_chars% 134835 137343)
     (policy_chars% 142863 142865)
     (policy_chars% 146239 148576)
     (policy_chars% 151354 157798)
