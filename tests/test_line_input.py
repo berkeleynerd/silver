@@ -177,6 +177,22 @@ class LineInputTests(unittest.TestCase):
             with self.assertRaisesRegex(EvidenceError, "original call references disagree"):
                 input_inventory(source, self.reports)
 
+    def test_ali_calls_belong_to_the_declaring_file(self):
+        path = self.reports / "main~1.ali"
+        original = path.read_bytes()
+        header = re.search(rb"(?m)^X \d+ silver_io-input\.ads\r?\n", original)[0]
+        read = re.search(rb"(?m)^23U14\*Read_Line [^\n]*\n", original)[0]
+        # Preserve the call and its exact Main coordinates in both phases,
+        # but move its declaration into the preceding parent package.
+        moved = original.replace(read, b"").replace(header, read + header)
+        wrong_id = original.replace(header, b"X 0 silver_io-input.ads\n")
+        for mutation, diagnostic in ((moved, "original call references disagree"),
+                                     (wrong_id, "inconsistent ALI file section")):
+            with self.subTest(diagnostic=diagnostic), replace_bytes(path, mutation), \
+                    replace_bytes(self.reports / "phase1" / path.name, mutation):
+                with self.assertRaisesRegex(EvidenceError, diagnostic):
+                    input_inventory(self.job / "main.adb", self.reports)
+
     def test_selected_input_evidence(self):
         summary = audit(self.job)
         self.assertEqual(summary["units"], 7)

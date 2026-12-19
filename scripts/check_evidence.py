@@ -889,14 +889,28 @@ def input_inventory(source: Path, report_dir: Path) -> dict:
     ali = path.read_bytes().decode("latin1").replace("\r\n", "\n").replace("\n. ", " ")
     require(re.findall(r"(?m)^U\s+(\S+)\s+(\S+)", ali) == [("main%b", "main.adb")],
             "input: wrong Main unit")
-    main_files = re.findall(r"(?m)^X (\d+) main\.adb$", ali)
-    require(len(main_files) == 1, "input: missing original file in ALI")
-    for name, declaration in ((READ_LINE, "23U14*Read_Line"), ("Silver_IO.Put_Line", "18U14*Put_Line")):
-        refs = [row.split()[1:] for row in ali.splitlines() if row.split()[:1] == [declaration]]
+    # An ALI declaration belongs to the preceding X section. Its number
+    # indexes the D dependency list, as does the file prefix of a call.
+    dependencies = {str(i): file for i, file in enumerate(re.findall(r"(?m)^D (\S+)", ali), 1)}
+    sections, entries = {}, []
+    section = None
+    for row in ali.splitlines():
+        fields = row.split()
+        if fields[:1] == ["X"]:
+            require(len(fields) == 3 and dependencies.get(fields[1]) == fields[2]
+                    and fields[2] not in sections, "input: inconsistent ALI file section")
+            section = fields[2]
+            sections[section] = fields[1]
+        elif fields:
+            entries.append((section, fields))
+    require("main.adb" in sections, "input: missing original file in ALI")
+    for name, file, declaration in ((READ_LINE, "silver_io-input.ads", "23U14*Read_Line"),
+                                    ("Silver_IO.Put_Line", "silver_io.ads", "18U14*Put_Line")):
+        refs = [(owner, fields[1:]) for owner, fields in entries if fields[0] == declaration]
         expected = [f"{line}s{col}" for line, col in calls[name]]
         if expected:
-            expected[0] = main_files[0] + "|" + expected[0]
-        require(refs == ([expected] if expected else []), "input: original call references disagree")
+            expected[0] = sections["main.adb"] + "|" + expected[0]
+        require(refs == ([(file, expected)] if expected else []), "input: original call references disagree")
     rows = [row.split()[2:] for row in ali.splitlines() if row.split()[:2] == ["GG", "EK_DIRECT_CALLS"]]
     require(len(rows) == 1 and rows[0][:2] == ["main", str(len(rows[0]) - 2)]
             and len(set(rows[0][2:])) == len(rows[0]) - 2
