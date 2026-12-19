@@ -1124,6 +1124,7 @@ class CompilerHideInfoPolicyTests(unittest.TestCase):
                        "Initialization_Index_Model", "Raw_Initialization_Index",
                        "Diagnostic_Message", "Raw_Diagnostic_Message",
                        "Reader_Policy", "Raw_Reader_Policy",
+                       "Report_Policy", "Raw_Report_Policy",
                        "Output_Message", "Raw_Output_Message",
                        "Formal_Advisory_Message", "Raw_Formal_Advisory_Message",
                        "Object_Policy", "Raw_Object_Policy",
@@ -1141,6 +1142,7 @@ class CompilerHideInfoPolicyTests(unittest.TestCase):
     def test_hide_info_requires_exact_complete_pragma(self) -> None:
         for target in ("Raw_List_Spec", "Raw_Dependencies_Spec", "Dependencies_Spec",
                        "Reader_Policy", "Raw_Reader_Policy",
+                       "Report_Policy", "Raw_Report_Policy",
                        "Formal_Advisory_Message",
                        "Raw_Formal_Advisory_Message", "Object_Policy", "Raw_Object_Policy",
                        "Application_Metadata.Valid", "Application_Metadata.Owned_Views_Match"):
