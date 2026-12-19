@@ -1,7 +1,8 @@
 {
   "platform": "linux-x86_64",
   "scope": "Two direct managed GNATprove and GPRbuild probes from 2026-12-18",
-  "input_and_report_index_sha256": "f46f646181703bc64e1c9b5752474c29ad96205d9a8d76da1e9e66290c4529c1",
+  "input_and_report_index_sha256": "530b254d73fdc672727676e30710abd8972322d393ef94e738d5c9a21d8178f0",
+  "original_index_at_020b54e3c1_sha256": "f46f646181703bc64e1c9b5752474c29ad96205d9a8d76da1e9e66290c4529c1",
   "orders": {
     "feeder": {
       "runs": {

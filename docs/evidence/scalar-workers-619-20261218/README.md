@@ -29,3 +29,14 @@ The function can have no separate Why work order when it generates no
 checks. It still needs termination evidence, a declaration, safety claim
 and both kinds of outgoing reference from the worker. The independent
 audit and native report tests exercise losses and changes to this evidence.
+
+## Replay counts
+
+The [runtime inventory](../scalar-worker-runtime-616-20261218/records.json)
+identifies this index and preserves the digest of the
+[original index at 020b54e3c1](https://github.com/berkeleynerd/silver/blob/020b54e3c1/docs/evidence/scalar-workers-619-20261218/records.json).
+The original summaries omitted the breakdown of four flow checks in
+each case. Replaying the reports with the corrected audit counts one
+termination check for the function and three initialization checks
+for the entry output and worker locals. All three run IDs, all 52 distinct
+input and report payloads, and the overall totals are unchanged.
