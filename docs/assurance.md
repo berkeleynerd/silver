@@ -280,7 +280,7 @@ operation rows. [Integrated control results](https://github.com/berkeleynerd/sil
 The [task package](static-tasks.md) has a different execution endpoint
 from the finite package. The latter retains its original analysis,
 termination and external-result theorems. The driver tries that analysis
-first. On failure, the [inventory](../proof/Silver/StaticTaskInventory.lean)
+first. For the parameterless form the [inventory](../proof/Silver/StaticTaskInventory.lean)
 uses the original package specification, body and Main. It follows the
 successful protected declaration and operation readers up to the two
 task suffixes, verifies the declaration and body order, and requires a
@@ -457,6 +457,43 @@ and rejects check ID collisions across package work orders.
 
 The timing argument depends on faithful lowering and successful external
 services. The prover cannot establish the behavior of a Linux timer.
+
+### Scalar worker computation
+
+The [scalar form](../language.md#scalar-worker-computation) has two
+workers and three protected operations. The [dispatcher](../proof/Silver/ScalarWorkerInspectBridge.lean)
+retains the preceding finite analysis and the static and periodic
+branches. Its scalar branch reads the function header and both ordered
+tasks on the same packed source. The [scope proof](../proof/Silver/ScalarWorkerBound.lean)
+keeps the entry actual, assignment, argument and publication tied to
+the two distinct local declarations. The [source-derived program](../proof/Silver/ScalarWorkerProgram.lean)
+uses the actual checked bodies and their original state and formal
+domains. The [function proof](../proof/Silver/ScalarWorkerFunction.lean)
+covers every Integer input independently of the values the feeder
+can produce.
+
+A [step](../proof/Silver/ScalarWorkerExecutionSteps.lean) separates
+caller, executing task and lock owner. [Every finite prefix](../proof/Silver/ScalarWorkerSafetyHistory.lean)
+preserves the pending result across scheduling choices. The computing
+worker can resume while the feeder holds the object. It cannot publish
+without another acquisition. The [example proof](../proof/Silver/ScalarWorkerExample.lean)
+checks immediate and queued receipt of 101, a new offer of 102,
+publication of 1 and the earlier wake case. The general result
+requires neither the sample's state layout nor a fairness hypothesis.
+
+The [source duties](../proof/Silver/ScalarWorkerDuties.lean) include
+each initializer, all four routines, the three protected actions,
+Main and both tasks. The [tool pipeline](../proof/Silver/ScalarWorkerPipeline.lean)
+accounts for refinements and eliminations by original occurrence.
+It derives finite discharge of the normalized work and relates compiled
+prefixes to source execution under the [external assumptions](trusted-boundary.md#scalar-worker-boundary).
+The [two report contexts](../proof/Silver/ScalarWorkerPolicyPipeline.lean)
+refer to that same job. The [report and publication proof](../proof/Silver/ScalarWorkerPublication.lean)
+requires the package report, both ALI pairs, Main and matching libraries.
+The [physical observations and delivery](../proof/Silver/ScalarWorkerDelivery.lean)
+retain the job, generated duties and proof invocation together.
+[Verification details](scalar-workers.md#proof-and-reports) distinguish
+the separate Why and SARIF comparisons from what the native driver reads.
 
 ## Small nonrecursive scalar functions
 

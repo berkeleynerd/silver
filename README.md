@@ -48,7 +48,7 @@ captures getter results in scalar assignments.
 [Delivery record](docs/protected-objects.md#delivery-assurance-and-validation)
 
 A second package form runs [one or two persistent workers](docs/static-tasks.md).
-Each worker has one protected call site. Their Main returns, but
+Their Main returns, but
 the partition stays active. Use `silver compile` to obtain the executable
 and run it under an external observer that can stop it.
 In the mailbox variant, one worker calls a procedure and the other calls
@@ -60,6 +60,12 @@ clock range. The [periodic mailbox](samples/periodic_mailbox/) pairs that
 producer with a waiting consumer. Signals can coalesce. The consumer can
 remain queued forever after the last release. Timing depends on the
 operating system and scheduler.
+
+The [scalar worker](samples/scalar_worker/) takes an Integer through
+a protected entry, calls an ordinary function outside the lock and
+publishes the result under a new lock. The example decodes a player
+code and tries to claim a key while the next offer may already be pending.
+The [worker rules](docs/scalar-workers.md) keep this cycle silent and untimed.
 
 [Mailbox](samples/static_task_mailbox/) ·
 [Entry rules](docs/protected-entries.md) ·

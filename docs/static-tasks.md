@@ -25,7 +25,14 @@ The [periodic worker](periodic-workers.md) can run alone or with
 one [waiting peer](periodic-workers.md#waiting-consumer). Its package
 body imports `Ada.Real_Time`. Only the procedure caller retains an
 absolute deadline and guards both the wait and the call. The one-call loop, absence of task
-locals and unconditional acquisition rules below describe the untimed form.
+locals and unconditional acquisition rules below describe the untimed,
+parameterless form.
+
+The [scalar worker](scalar-workers.md) uses a different untimed body.
+A private Integer receives the entry output. A second holds the result
+of a pure function until a fresh protected call publishes it. The other
+task can offer data between these two acquisitions. See the
+[result lifetime and wake ordering](scalar-worker-runtime.md).
 
 ## Original units
 

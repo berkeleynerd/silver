@@ -18,6 +18,9 @@ task calls it directly from Main or through ordinary package procedures.
 form with one or two persistent workers calling a library-level protected
 object. [#419](https://github.com/berkeleynerd/silver/issues/419) lets one
 worker wait on a private Boolean component of that object.
+[#615](https://github.com/berkeleynerd/silver/issues/615) adds
+[scalar worker computation](#scalar-worker-computation) between
+receiving a protected value and publishing a result.
 The [language rules](#static-tasks-and-persistent-protected-calls) fix
 the worker topology and separate finite-prefix safety from scheduling progress.
 [Static task execution and evidence](docs/static-tasks.md)
@@ -1190,7 +1193,10 @@ and shared 4,096-byte and 63-operator limits. The specification and body
 use the task alternatives together. The specification starts with `package`
 and the untimed body starts with `package body`. The
 [periodic alternative](#periodic-worker-and-absolute-delay) changes
-the body context and one worker body together. Main has exactly one `with` clause
+the body context and one worker body together. The
+[scalar alternative](#scalar-worker-computation) replaces both item
+lists and keeps the untimed body context. The following one-call
+rules describe the parameterless form. Main has exactly one `with` clause
 naming that package, the required pragma, and one `null;` statement.
 
 ```text
@@ -1285,6 +1291,68 @@ intermediate update. If the barrier remains false, release the lock with
 the call still queued. A call can remain queued indefinitely. The queue
 has room for one caller and carries no argument values.
 [Mailbox and service rules](docs/protected-entries.md)
+
+##### Scalar worker computation
+
+This untimed alternative uses the same specification, body and null
+Main shells, source budgets, compiler configuration and activation rules.
+The protected object has three operations. One ordinary function and
+two task declarations follow it. In this grammar the names stand for
+identifiers chosen by the author. Repeated occurrences of a name must
+match, ignoring ASCII case. Formal names are local to their own routine.
+
+```text
+scalar_worker_spec_items ::= "protected" O "is"
+                             "procedure" Feed ";"
+                             "entry" Take "(" X ":" "out" "Integer" ")" ";"
+                             "procedure" Publish "(" Y ":" "in" "Integer" ")" ";"
+                             "private" protected_component+ "end" O ";"
+                             "function" F "(" Z ":" "in" "Integer" ")" "return" "Integer" ";"
+                             ( "task" A ";" "task" B ";" | "task" B ";" "task" A ";" )
+scalar_worker_body_items ::= "protected" "body" O "is"
+                             protected_operation_body scalar_entry_body protected_operation_body
+                             "end" O ";" scalar_worker_function
+                             ( feeder_body computing_body | computing_body feeder_body )
+scalar_entry_body ::= "entry" Take "(" X ":" "out" "Integer" ")"
+                      "when" private_boolean_name "is" protected_locals "begin"
+                      protected_statements "end" Take ";"
+scalar_worker_function ::= "function" F "(" Z ":" "in" "Integer" ")" "return" "Integer" "is"
+                           { function_local } "begin" { function_statement }
+                           "return" integer_expression ";" "end" F ";"
+feeder_body ::= "task" "body" A "is" "begin"
+                "loop" O "." Feed ";" "end" "loop" ";" "end" A ";"
+computing_body ::= "task" "body" B "is" R ":" "Integer" ";" V ":" "Integer" ";" "begin"
+                   "loop" O "." Take "(" R ")" ";" V ":=" F "(" R ")" ";"
+                   O "." Publish "(" V ")" ";" "end" "loop" ";" "end" B ";"
+```
+
+Complete the operations and tasks in declaration order. Apply the
+[protected operation rules](#library-level-protected-scalar-object),
+including full-domain checks, the output initialization prefix for
+`X`, and the ban on calls inside actions. The entry uses the
+[Boolean barrier and service rules](#protected-entry-barriers).
+The formal `X` must leave the barrier name visible. Resolve the barrier
+before the entry's locals enter scope. No other package state or
+exports are present. The [ordinary function](#small-nonrecursive-scalar-functions)
+has a loop-free block body, initialized scalar locals, scalar assignments,
+tests and a final return. It must work for every Integer, with no
+callees, protected access, shared reads or writes, or runtime effects.
+
+The two task names obey the usual task exclusions and differ from
+`F`. The two distinct private names obey the same exclusions and differ
+from both tasks and `F`. They have no initializers. Each iteration uses
+exactly the three statements shown, with positional bare names and the
+full Integer type throughout. A completed entry supplies `R` before
+its first read. The function sets `V` before the call to `Publish`.
+No value from an earlier iteration can supply either operand.
+
+There is still only one possible queued caller. Its outstanding call
+keeps its own result storage until service has completed. Immediate or
+queued service writes the output under exclusion. The worker copies
+the completed result back outside the action and computes privately.
+It may wake while the servicing task is still releasing the lock.
+Publication must acquire the object afresh and acts on the state at
+that acquisition. Other offers can intervene. A call may wait forever.
 
 ##### Periodic worker and absolute delay
 
@@ -2220,6 +2288,7 @@ The catalogue uses these construct identifiers:
 | `library_level_protected_objects` | One library-level protected object with initialized private Integer or Boolean components and nonblocking scalar operations. In the finite form, Main calls directly or through ordinary package procedures. |
 | `static_protected_task_loops` | One or two single tasks declared in the package specification, each repeatedly calling one parameterless protected operation in a closed package form with null Main. |
 | `protected_entry_barriers` | One procedure and one entry guarded by a private Boolean cell, each called by its own worker. |
+| `scalar_worker_computation` | A feeder and a computing worker share one protected object. The worker receives one Integer, applies an ordinary function privately and publishes under a new acquisition. |
 | `periodic_protected_worker` | One worker advances a guarded absolute deadline and delays before its protected procedure call. An optional untimed peer calls the entry. |
 | `scalar_procedure`, `scalar_procedure_call` | Zero-/input-only or writable-mode procedures with closed local object frames, read-only named Integer-array inputs, leading scalar output initialization, earlier-only positional/named/mixed calls and nonaliasing range-checked copy-back. |
 | `procedure_runtime_effects` | Existing output expressions, validity queries and returning rejection in ordinary local/package procedure statements, composed through calls with fresh invalid-output and guaranteed-rejection summaries. |
@@ -2340,6 +2409,14 @@ nontermination. This holds even when two workers call the same action.
 The null Main has no ceiling check. For an entry the package report owns
 the entry action. Both ALI phases must identify the unique caller, the
 entry, its queue and the matching direct and locking calls.
+The scalar form adds a package function, two initialization witnesses at
+the computing task's private declarations, one at the entry output and
+one termination witness at the function declaration. The function
+remains covered when the producer eliminates all its arithmetic checks.
+The computing worker has three direct callees and one locking target.
+[Scalar evidence](docs/scalar-workers.md#proof-and-reports) ties those
+claims to the original sites and separates native checks from the
+independent comparison of Why, SPARK and SARIF.
 A periodic worker also owns five proved range checks at the selectors
 of `Milliseconds` and `Seconds`, the two subtractions and the addition.
 The [periodic report inventory](docs/periodic-workers.md#verification)
@@ -2470,6 +2547,8 @@ persistent observation. The [static task counter](samples/static_task_counter/ma
 has two workers calling guarded counter updates. The
 [mailbox](samples/static_task_mailbox/protected_example.adb) uses an
 entry to wait for the producer's signal. The
+[scalar worker](samples/scalar_worker/protected_example.adb) decodes
+a player code and tries to claim a key under a fresh lock. The
 [periodic worker](samples/periodic_worker/protected_example.adb) waits
 for successive 100 ms targets before toggling its private flag. The
 [checkpoint synchronization sample](samples/rosetta_checkpoint_synchronization/main.adb)
