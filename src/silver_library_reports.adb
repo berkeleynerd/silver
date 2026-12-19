@@ -7555,6 +7555,12 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       Source : String := ""; Functions : Function_Metadata := Empty_Functions;
       Procedures : Procedure_Metadata := Empty_Procedures; Context : Application_Context := Empty_Context)
    is
+      --  Mixed_Report already proves equality for each retained view.
+      --  Keep these predicates abstract while lifting that equality over Main.
+      pragma Annotate
+        (GNATprove, Hide_Info, "Expression_Function_Body", Raw_Report_Policy);
+      pragma Annotate
+        (GNATprove, Hide_Info, "Expression_Function_Body", Report_Policy);
    begin
       if Context.With_Input then
          for View in Input_Audit loop
