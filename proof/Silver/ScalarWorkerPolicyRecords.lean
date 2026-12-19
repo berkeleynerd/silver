@@ -12,18 +12,38 @@ Formal diagnostics retain the input name from the declaration. -/
 structure Advisory where
   owner : Owner
   body : Bool
-  formal : Bool
+  rule : String
   position : Nat
   unknown : Bool
   unsuppressed : Bool
   message : String
 
+def Advisory.formal (r : Advisory) : Bool :=
+  decide (r.rule = "UNUSED_VARIABLE" ∨ r.rule = "UNUSED_INITIAL_VALUE")
+
 def Advisory.valid (s : Source) (text : Text) (r : Advisory) : Bool :=
   r.unknown && r.unsuppressed && advisorySite s r.owner r.body r.formal r.position &&
-    (if !r.body && r.formal then
+    (if r.formal then
       let parameter := if r.owner = publisher then 2 else recipe.argument
-      decide (r.message = "unused variable \"" ++ spelling text (s.info.parameterAt parameter).specName ++ "\"")
+      let name := spelling text (s.info.parameterAt parameter).specName
+      !r.body && decide (
+        (r.rule = "UNUSED_VARIABLE" ∧ r.message = "unused variable \"" ++ name ++ "\"") ∨
+        (r.rule = "UNUSED_INITIAL_VALUE" ∧ r.message = "unused initial value of \"" ++ name ++ "\""))
     else true)
+
+/-- Both rules compare their own exact message to the case-preserving
+source slice at the corresponding input declaration. -/
+theorem Advisory.formal_iff (s : Source) (text : Text) (r : Advisory) (formal : r.formal = true) :
+    r.valid s text = true ↔
+      r.unknown = true ∧ r.unsuppressed = true ∧ r.body = false ∧ r.position ≠ 0 ∧
+      ((r.owner = publisher ∧ r.position = (s.info.parameterAt 2).specName.first) ∨
+       (r.owner = helper ∧ r.position = (s.info.parameterAt 3).specName.first)) ∧
+      (let name := spelling text (s.info.parameterAt (if r.owner = publisher then 2 else 3)).specName
+       (r.rule = "UNUSED_VARIABLE" ∧ r.message = "unused variable \"" ++ name ++ "\"") ∨
+       (r.rule = "UNUSED_INITIAL_VALUE" ∧ r.message = "unused initial value of \"" ++ name ++ "\"")) := by
+  cases body : r.body <;> simp [Advisory.valid, formal, body, input_advisory, recipe, and_assoc]
+  intro _ _ _ _
+  exact ⟨fun h => of_decide_eq_true h, fun h => decide_eq_true h⟩
 
 structure Records where
   flow : List Success
