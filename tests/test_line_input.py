@@ -80,7 +80,8 @@ def replace_bytes(path, data):
 class LineInputTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.executable = compile_original(cls, reader().encode("ascii"))
+        source = reader().replace("Silver_IO.Input.Read_Line", "Silver_IO.\n\rInput.\r\n\tRead_Line")
+        cls.executable = compile_original(cls, source.encode("ascii"))
         cls.job = cls.executable.parent.parent
         cls.reports = cls.job / "obj/gnatprove"
 
@@ -165,6 +166,16 @@ class LineInputTests(unittest.TestCase):
             result = subprocess.run([self.executable], input=b"look\nlook\n", stdout=sink,
                                     stderr=subprocess.PIPE, timeout=5)
         self.assertEqual(result.returncode, 1, result.stderr)
+
+    def test_call_positions_preserve_line_endings(self):
+        source = self.job / "main.adb"
+        original = source.read_bytes()
+        self.assertIn(b"Silver_IO.\n\rInput.\r\n\tRead_Line", original)
+        input_inventory(source, self.reports)
+        # Swapping the first pair moves the read, even though the tokens agree.
+        with replace_bytes(source, original.replace(b"\n\r", b"\r\n", 1)):
+            with self.assertRaisesRegex(EvidenceError, "original call references disagree"):
+                input_inventory(source, self.reports)
 
     def test_selected_input_evidence(self):
         summary = audit(self.job)

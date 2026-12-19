@@ -852,7 +852,8 @@ def input_inventory(source: Path, report_dir: Path) -> dict:
     # Token positions are GNAT's one-based, tab-expanded columns. Comments
     # and doubled-quote literals cannot introduce calls or declarations.
     tokens, sites = [], []
-    for line, text in enumerate(re.split(r"\r\n|\n\r|\r|\n", source.read_bytes().decode("ascii")), 1):
+    # GNAT counts CR LF as one break and LF CR as two on the admitted alphabet.
+    for line, text in enumerate(source.read_bytes().decode("ascii").splitlines(), 1):
         for match in re.finditer(r'--.*|"(?:[^"]|"")*"|[a-zA-Z][a-zA-Z_0-9]*|\S', text.expandtabs(8)):
             if match[0].startswith("--"):
                 break
