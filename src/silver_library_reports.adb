@@ -7767,6 +7767,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
      (Report : String; Kind : Application_Kind := Argument_Output;
       Source : String := ""; Functions : Function_Metadata := Empty_Functions;
       Procedures : Procedure_Metadata := Empty_Procedures; Context : Application_Context := Empty_Context) return Boolean is
+      --  Audit_Report establishes Report_Policy for each retained view.
+      pragma Annotate
+        (GNATprove, Hide_Info, "Expression_Function_Body", Report_Policy);
    begin
       return (if Context.With_Input then
           Input_Context (Kind, Functions, Procedures, Context) and then
