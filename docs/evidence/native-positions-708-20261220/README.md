@@ -97,6 +97,12 @@ queries and other work in an accepted one-file test process. Fixed
 table sizes avoid multiplying that cost by a larger source allowance.
 They cannot accommodate an arbitrary number of declarations.
 
+[Storage controls](storage/README.md) checked two distinct procedures.
+Both fit the original tables. Reducing either pool to one slot hit that
+pool's guard and returned empty metadata. A static singleton formal index
+failed compilation at two guarded successors. The elaborated singleton
+retained checks and enabled the negative control.
+
 ## Next dependency
 
 The report reader [still checks the whole source length](../../../src/silver_library_reports.adb#L1595-L1609)
