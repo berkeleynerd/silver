@@ -1,0 +1,503 @@
+{
+  "calls": {
+    "library_reports_probe": 3,
+    "report_projection_probe": 6,
+    "run_match": 3,
+    "run_reader": 49
+  },
+  "cases": {
+    "CR": {
+      "bound_match": true,
+      "definition": [
+        179,
+        6,
+        194,
+        1
+      ],
+      "identical": true,
+      "production": "accepted",
+      "size": 465
+    },
+    "CRLF": {
+      "bound_match": true,
+      "definition": [
+        355,
+        6,
+        386,
+        1
+      ],
+      "identical": true,
+      "production": "accepted",
+      "size": 985
+    },
+    "LF": {
+      "bound_match": true,
+      "definition": [
+        157,
+        6,
+        170,
+        1
+      ],
+      "identical": true,
+      "production": "accepted",
+      "size": 400
+    },
+    "NUL in comment": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "rejected",
+      "size": 287
+    },
+    "base projected": {
+      "bound_match": true,
+      "definition": [
+        117,
+        6,
+        125,
+        1
+      ],
+      "identical": true,
+      "production": "accepted",
+      "size": 284
+    },
+    "base raw": {
+      "bound_match": true,
+      "definition": [
+        117,
+        6,
+        125,
+        1
+      ],
+      "identical": true,
+      "production": "accepted",
+      "size": 284
+    },
+    "below projected": {
+      "bound_match": true,
+      "definition": [
+        3928,
+        6,
+        3936,
+        1
+      ],
+      "identical": true,
+      "production": "accepted",
+      "size": 4095
+    },
+    "below raw": {
+      "bound_match": true,
+      "definition": [
+        3928,
+        6,
+        3936,
+        1
+      ],
+      "identical": true,
+      "production": "accepted",
+      "size": 4095
+    },
+    "call mismatch": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "rejected",
+      "size": 282
+    },
+    "closing mismatch": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "rejected",
+      "size": 282
+    },
+    "comment consumes name": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "rejected",
+      "size": 286
+    },
+    "decoys": {
+      "bound_match": true,
+      "definition": [
+        156,
+        6,
+        165,
+        1
+      ],
+      "identical": true,
+      "production": "accepted",
+      "size": 314
+    },
+    "default projected": {
+      "bound_match": true,
+      "definition": [
+        3930,
+        6,
+        3938,
+        1
+      ],
+      "identical": true,
+      "production": "outside",
+      "size": 4097
+    },
+    "default raw": {
+      "bound_match": true,
+      "definition": [
+        3930,
+        6,
+        3938,
+        1
+      ],
+      "identical": true,
+      "production": "outside",
+      "size": 4097
+    },
+    "edge projected": {
+      "bound_match": true,
+      "definition": [
+        3929,
+        6,
+        3937,
+        1
+      ],
+      "identical": true,
+      "production": "accepted",
+      "size": 4096
+    },
+    "edge raw": {
+      "bound_match": true,
+      "definition": [
+        3929,
+        6,
+        3937,
+        1
+      ],
+      "identical": true,
+      "production": "accepted",
+      "size": 4096
+    },
+    "empty": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "rejected",
+      "size": 0
+    },
+    "extra token": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "rejected",
+      "size": 290
+    },
+    "final hyphen": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "rejected",
+      "size": 285
+    },
+    "identifier tail": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "rejected",
+      "size": 286
+    },
+    "inconsistent formal": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "rejected",
+      "size": 286
+    },
+    "indexed projected": {
+      "bound_match": true,
+      "definition": [
+        3930,
+        6,
+        3938,
+        1
+      ],
+      "identical": true,
+      "production": "outside",
+      "size": 4097
+    },
+    "indexed raw": {
+      "bound_match": true,
+      "definition": [
+        3930,
+        6,
+        3938,
+        1
+      ],
+      "identical": true,
+      "production": "outside",
+      "size": 4097
+    },
+    "long gaps": {
+      "bound_match": true,
+      "definition": [
+        22685,
+        6,
+        24746,
+        1
+      ],
+      "identical": true,
+      "production": "outside",
+      "size": 66960
+    },
+    "missing colon": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "rejected",
+      "size": 283
+    },
+    "mixed case": {
+      "bound_match": true,
+      "definition": [
+        113,
+        6,
+        122,
+        1
+      ],
+      "identical": true,
+      "production": "accepted",
+      "size": 258
+    },
+    "no definition": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "rejected",
+      "size": 278
+    },
+    "non-ASCII": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "rejected",
+      "size": 288
+    },
+    "number boundary": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "rejected",
+      "size": 283
+    },
+    "only trivia": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "rejected",
+      "size": 43
+    },
+    "other procedure": {
+      "bound_match": false,
+      "definition": [
+        3929,
+        6,
+        3937,
+        1
+      ],
+      "identical": true,
+      "production": "accepted",
+      "size": 4096
+    },
+    "outside templates": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "accepted",
+      "size": 258
+    },
+    "overlong bad suffix": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "outside",
+      "size": 65539
+    },
+    "padding projected": {
+      "bound_match": true,
+      "definition": [
+        65369,
+        6,
+        65377,
+        1
+      ],
+      "identical": true,
+      "production": "outside",
+      "size": 65536
+    },
+    "padding raw": {
+      "bound_match": true,
+      "definition": [
+        65369,
+        6,
+        65377,
+        1
+      ],
+      "identical": true,
+      "production": "outside",
+      "size": 65536
+    },
+    "rebound stale report": {
+      "bound_match": true,
+      "definition": [
+        3929,
+        6,
+        3937,
+        1
+      ],
+      "identical": true,
+      "production": "accepted",
+      "size": 4096
+    },
+    "renamed formal": {
+      "bound_match": true,
+      "definition": [
+        113,
+        6,
+        122,
+        3
+      ],
+      "identical": true,
+      "production": "accepted",
+      "size": 266
+    },
+    "shared ALI": {
+      "bound_match": false,
+      "definition": [
+        3929,
+        6,
+        3937,
+        1
+      ],
+      "identical": false,
+      "production": "accepted",
+      "size": 4096
+    },
+    "shifted field": {
+      "bound_match": false,
+      "definition": [
+        3929,
+        6,
+        3937,
+        1
+      ],
+      "identical": true,
+      "production": "accepted",
+      "size": 4096
+    },
+    "short": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "rejected",
+      "size": 282
+    },
+    "split assignment": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "rejected",
+      "size": 285
+    },
+    "split range": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "rejected",
+      "size": 285
+    },
+    "stale case": {
+      "bound_match": false,
+      "definition": [
+        3929,
+        6,
+        3937,
+        1
+      ],
+      "identical": false,
+      "production": "accepted",
+      "size": 4096
+    },
+    "stale formal": {
+      "bound_match": false,
+      "definition": [
+        113,
+        6,
+        122,
+        3
+      ],
+      "identical": false,
+      "production": "accepted",
+      "size": 266
+    },
+    "stale padding": {
+      "bound_match": false,
+      "definition": [
+        3929,
+        6,
+        3937,
+        1
+      ],
+      "identical": false,
+      "production": "accepted",
+      "size": 4096
+    },
+    "step sum": {
+      "bound_match": true,
+      "definition": [
+        113,
+        4,
+        120,
+        3
+      ],
+      "identical": true,
+      "production": "accepted",
+      "size": 260
+    },
+    "step x": {
+      "bound_match": true,
+      "definition": [
+        113,
+        4,
+        120,
+        1
+      ],
+      "identical": true,
+      "production": "accepted",
+      "size": 252
+    },
+    "tabs": {
+      "bound_match": true,
+      "definition": [
+        113,
+        6,
+        122,
+        1
+      ],
+      "identical": true,
+      "production": "accepted",
+      "size": 270
+    },
+    "wrong mode": {
+      "bound_match": false,
+      "definition": null,
+      "identical": true,
+      "production": "rejected",
+      "size": 283
+    }
+  },
+  "decoys_matching_spelling_only": {
+    "call": 273,
+    "comment": 14,
+    "end": 237
+  }
+}

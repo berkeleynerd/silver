@@ -102,10 +102,19 @@ SPARK comparison and Lean model cover a local procedure in standalone
 Main. The comparison worked at byte 65,369. The same spelling can occur
 at a declaration, a closing name and a call. The [current reader](evidence/report-match-699-20261220/dependencies/README.md)
 distinguishes them using source positions capped at 4,097.
-[#702](https://github.com/berkeleynerd/silver/issues/702) proposes
-deriving the procedure and formal metadata for the larger original.
-Keep independent checks of source identity, membership, proof coverage
-and resource outcomes. The production limit remains unchanged.
+
+The [#702 reader](evidence/declaration-702-20261220/README.md) recognized
+the full guarded-increment example including comments and whitespace.
+It recovered both defining names and their ownership before matching
+all six raw and projected reports. Comparing the retained and current
+bytes rejects a changed source. A caller pairing an unrelated report
+with a matching snapshot can still pass the name check. Preserve the
+producer and coverage checks.
+
+[#705](https://github.com/berkeleynerd/silver/issues/705) proposes
+connecting these positions to the compiler's [public procedure table](evidence/declaration-702-20261220/dependencies/README.md#first-integration-dependency).
+Separate the cursor bound from the number of declarations, name lengths
+and expression work. The production limit remains unchanged.
 
 A necessary size condition can rule out a program. A sufficient rule must
 also account for everything needed to prove and build every program in

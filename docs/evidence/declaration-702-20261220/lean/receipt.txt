@@ -1,0 +1,43 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550 lean
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b lean-toolchain
+867c7c668e5a6ac3fbc7751094bf3a47b86a944de1c3ee82339633fe1613bbba replay.py
+7713af633d9373b2df19ab49c7f12a7e61d7b0bf06f7e9fddd1a7cf6a6a15200 ReportMatch.lean
+8cc509e4eb5f1997ba40876af83281da492ff4c8a5cd28942c77264035444ffd Defining.lean
+47cb06e63dd120cf1db5ca14f39c3743500c6032d5f68d6e797106cb2903cb7b AxiomAudit.lean
+SILVER_MODULE Silver.AxiomAudit
+SILVER_MODULE Silver.ReportMatch
+SILVER_MODULE Silver.Defining
+Silver axiom audit passed: 339 declarations; foundations: [propext, Quot.sound, Classical.choice]
+'Silver.Defining.skip_sound' does not depend on any axioms
+'Silver.Defining.skip_complete' depends on axioms: [propext]
+'Silver.Defining.gap_before' does not depend on any axioms
+'Silver.Defining.comment_body' depends on axioms: [propext]
+'Silver.Defining.comment_pair' depends on axioms: [propext]
+'Silver.Defining.scan_sound' depends on axioms: [propext, Quot.sound]
+'Silver.Defining.scan_complete' depends on axioms: [propext, Quot.sound]
+'Silver.Defining.unique_spans' depends on axioms: [propext, Quot.sound]
+'Silver.Defining.after_cursor' depends on axioms: [propext, Quot.sound]
+'Silver.Defining.split_occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Defining.occurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Defining.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Defining.name_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Defining.procedure_occurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Defining.formal_occurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Defining.front' depends on axioms: [propext, Quot.sound]
+'Silver.Defining.first_agree' depends on axioms: [propext, Quot.sound]
+'Silver.Defining.routine_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Defining.names_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Defining.template_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Defining.pos_bounds' depends on axioms: [propext, Quot.sound]
+'Silver.Defining.token_iff' depends on axioms: [propext, Quot.sound]
+'Silver.Defining.tests_iff' depends on axioms: [propext, Quot.sound]
+'Silver.Defining.cursor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Defining.choose_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Defining.read_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Defining.read_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Defining.read_exists_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Defining.metadata_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Defining.rejects_stale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Defining.bound_iff_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 31 named theorems
