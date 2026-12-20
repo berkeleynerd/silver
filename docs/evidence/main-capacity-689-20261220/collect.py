@@ -86,6 +86,9 @@ def trace(folder, clean, temp):
         loads = [clean(n) for n in reads if n.endswith(suffixes)]
         row = dict(name=name, program=clean(program), sha256=file_hash(Path(program)),
                    args=clean(args), reads=loads)
+        if name == "gnatbind" and temp:
+            row["missing_mapping"] = [clean(n) for n in re.findall(
+                r'^newfstatat\(.*?, "([^"]+/GNAT-TEMP-000005\.TMP)", .* = -1 ENOENT ', raw, re.M)]
         if name == "gprbuild":
             row["stats"] = [[clean(n), int(v)] for n,v in re.findall(
                 r'^fstat\(\d+<([^>]+)>, .*st_size=(\d+),.* = 0$', raw, re.M)
@@ -97,6 +100,14 @@ def trace(folder, clean, temp):
                     data = path.read_bytes()
                     assert len(data) == b and data.startswith(b"--  This gpr configuration file")
                     row["sample"][n] = dict(text=clean(data.decode()), sha256=digest(data))
+            if temp and "-gnatdM" in args:
+                mapping, = re.findall(
+                    r'^openat\(.*O_WRONLY.* = \d+<([^>]+/GNAT-TEMP-000005\.TMP)>$', raw, re.M)
+                relative = Path(mapping).relative_to(temp)
+                data = (folder.parent/"sample"/relative).read_bytes()
+                row["mapping"] = dict(path=clean(mapping), length=len(mapping.encode()),
+                                      tail=mapping[1000:],
+                                      text=clean(data.decode()), sha256=digest(data))
         processes.append(row)
     return dict(counts=counts, processes=processes)
 

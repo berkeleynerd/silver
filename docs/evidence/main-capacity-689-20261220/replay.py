@@ -206,6 +206,34 @@ def gpr(row):
     return starts, templates
 
 
+def binder_inputs(row):
+    """Compare the sampled mapping with the path passed to GNATbind."""
+    procs = row["trace"]["processes"]
+    native, = [p for p in procs if "mapping" in p]
+    binder, = [p for p in procs if p["name"] == "gnatbind"]
+    linker, = [p for p in procs if p["name"] == "ld"]
+    m = native["mapping"]
+    path = native["stats"][1][0].replace("000001.TMP", "000005.TMP")
+    assert m["path"] == path and m["length"] == row["temp_len"] + 33
+    assert m["text"].splitlines() == [
+        "silver_output_libc%s", "silver_output_libc.ali", "$CASE/obj/silver_output_libc.ali",
+        "silver_io%b", "silver_io.ali", "$CASE/obj/silver_io.ali"]
+    arg, = [s[3:] for s in parse(binder["args"]) if s.startswith("-F=")]
+    warnings = re.findall(r'^warning: could not locate mapping file "(.*)"$', row["log"], re.M)
+    opened = [f for f in binder["reads"] if f.endswith("GNAT-TEMP-000005.TMP")]
+    if m["length"] > 1000:
+        assert arg == m["tail"] == "p" * (row["temp_len"] - 1000) + path[5:]
+        assert len(arg) == m["length"] - 1000
+        assert not opened and warnings == [arg]
+        assert binder["missing_mapping"] == ["$CASE/obj/" + arg]
+    else:
+        assert arg == path and opened == [path] and not m["tail"]
+        assert not warnings and not binder["missing_mapping"]
+    return ([s for s in binder["reads"] if s.endswith(".ali")],
+            [s for s in linker["reads"] if s.endswith(".o")],
+            row["manifest"]["obj/b__main~1.o"], row["manifest"]["bin/main"])
+
+
 def verify(group, name, row):
     sites = verify_source(name, row)
     if not sites:
@@ -288,6 +316,16 @@ def main():
     assert len({r["files"]["main__update.gnat-json"] for r in same}) == 1
     assert len({tuple(r["manifest"]["obj/main~1.o"]) for r in same}) == 1
     assert len({tuple(sorted(r["tasks"].values())) for r in same}) == 1
+    bindings = [binder_inputs(r) for r in same]
+    assert all(x == bindings[0] for x in bindings)
+    missing = deepcopy(same[-1])
+    missing["log"] = ""
+    try:
+        binder_inputs(missing)
+    except AssertionError:
+        print("Rejected lost mapping warning")
+    else:
+        raise AssertionError("missing binder diagnostic")
     starts = [gpr(r)[0] for r in same]
     assert starts[1][2] == 12288 and starts[2][2] == 16384
     assert starts[3][3] == 20480 and starts[4][3] == 28672
