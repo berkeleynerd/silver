@@ -96,8 +96,9 @@ python3 -B "$p/check.py"
 inputs, checks expected results and locations and reuses the [#708
 report checks](../native-positions-708-20261220/audit.py) on selected
 SPARK reports, SARIF, totals and Why3 sessions. It also regenerates the
-two Lean files and checks hashes and module coverage in the recorded
-audit. It rejects a changed proof flag and an incorrect acceptance.
+two Lean files, checks their hashes and verifies 103 distinct module
+names including the three fresh modules in the recorded audit. It
+does not reconstruct the import closure offline. It rejects a changed proof flag and an incorrect acceptance.
 [The collector](pack.py) checks live journal hashes, original artifacts
 and trial logs when packing [the archive](records.json.xz). Installed
 tools, executable identities, host paths and the live import tree need
@@ -172,3 +173,22 @@ These trials use selected contracts, with no whole-reader validation,
 proof of all malformed inputs across the grammar, or assurance of the
 combined private driver. In particular, the [#712 driver](../driver-712-20261220/README.md)
 tested its own earlier copies. The opening repair is separate.
+
+## Review
+
+Independent review of `ce1072a521` against `8c3f471dda` cleared the
+evidence. The packet and both planning files matched byte for byte at
+`3f602e5bca` after adding #712's review record to the base. The reviewer
+reproduced the archive, compared 661 scratch files, all observations
+and all twelve focused reports. Each failure site had a corresponding
+discharged range check. The reviewer separately matched all 103 audited
+modules against the import closure. The offline checks above now specify
+exactly what they test.
+
+| Assignment | Work and cost |
+| --- | --- |
+| Lead | Private sources, tests, focused inspections, certificates and replay from about 14:58 to 15:43 UTC, shared with other research. See the managed durations above. |
+| Sequencing, GPT-6.3 Astra Extra High selected | Identified opening counts and name bounds as separate obstacles for #715 and #716. About 50 seconds. |
+| Independent review, GPT-6.3 Astra Max selected | About 150 seconds on CPU 3, read-only. No builds or prover jobs. |
+
+Runtime model and effort telemetry, token counts and cost were unavailable.
