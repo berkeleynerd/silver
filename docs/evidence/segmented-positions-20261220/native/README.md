@@ -75,7 +75,7 @@ terminal event resolved these. The final sources had fresh object and
 proof directories. This is isolated research outside product validation.
 
 From a configured checkout, select an unused two-CPU mask. These runs
-used CPUs 2–3, a 64 MiB stack, GNAT 16.1.0, GPRbuild 26.0.1 and Python
+used CPUs 2–3, a 64 MiB stack, GNAT 16.1.0, GPRbuild package 26.0.1 (banner 26.0.0) and Python
 3.14.8. The managed runner supplies the two GNATprove workers.
 [The checker](check.py) examines the three reports, compares the scratch
 inputs byte for byte with this directory, builds with assertions and
