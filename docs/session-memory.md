@@ -13,6 +13,18 @@ reviewed PR. Use a playable single-user dungeon as the driver.
 Preserve existing application limits, the Oracle and factory deferral.
 The owner retains the new feature merge decision.
 
+## 2026-12-20 — Maintain the execution order in the roadmap
+
+The owner asked to [record the sequence](../roadmap.md#execution-order)
+now and revise it as the remaining decisions are resolved. Finish
+[#661](https://github.com/berkeleynerd/silver/issues/661) first, then use
+[#623](https://github.com/berkeleynerd/silver/issues/623) to measure which proofs
+need to change and determine how to eliminate the source cap. Keep the
+later steps provisional. Two-user chat is the intermediate demonstration
+on the way to the playable multiplayer MUD. Bring only exceptions that
+need owner judgment. This records priorities without selecting further
+implementation work or authorizing a merge.
+
 ## 2026-12-20 — Eliminate the source cap after #661
 
 The owner said **“I don't want to raise the limit. I want it eliminated.”**

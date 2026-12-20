@@ -12,6 +12,68 @@ changes to earlier rules and examples must be explicit and consistent. The
 [development policy](development.md) prioritizes foundations needed for the
 next capability while retaining full assurance for the current language.
 
+## Execution order
+
+Use the [playable multiplayer MUD](#playable-multiplayer-mud) to choose
+which language capabilities to add. Preserve automatic Bronze and Silver
+verification for every admitted program and composition. Favor work that
+lets authors build larger, more useful programs with less time and effort
+spent on verification.
+
+The owner selected **#661 first and #623 next**. The
+[near-term queue](#near-term-feature-queue) lists the delivery increments.
+Steps 3–9 are provisional. Their order can change as we learn what the
+examples need. Listing work here does not authorize implementation or merge.
+
+| Step | Outcome | Work in proposed order |
+| --- | --- | --- |
+| 1 | Play a local adventure | [#661](https://github.com/berkeleynerd/silver/issues/661) covers repeated input, gameplay, verification and independent review. |
+| 2 | Find a way to remove the source cap | [#623](https://github.com/berkeleynerd/silver/issues/623) starts with a controlled experiment. Separate source length from value sizes and tool limits. Identify which proofs need rewriting. Present a design for arbitrary finite source or reproduce each obstruction. |
+| 3 | Remove the cap if the owner selects production work | [#88](https://github.com/berkeleynerd/silver/issues/88) → [#89](https://github.com/berkeleynerd/silver/issues/89) → [#90](https://github.com/berkeleynerd/silver/issues/90) → [#91](https://github.com/berkeleynerd/silver/issues/91) → [#92](https://github.com/berkeleynerd/silver/issues/92) → [#94](https://github.com/berkeleynerd/silver/issues/94) moves from proof outcomes and storage through parameterized proofs and tool limits to removal and independent validation. Keep [payload limits #93](https://github.com/berkeleynerd/silver/issues/93) separate. |
+| 4 | Reduce measured verification delays | Under [#373](https://github.com/berkeleynerd/silver/issues/373), measure compiler costs with [#626](https://github.com/berkeleynerd/silver/issues/626) and address the largest demonstrated source of delay. |
+| 5 | Verify components as programs grow | [#625](https://github.com/berkeleynerd/silver/issues/625) → [#624](https://github.com/berkeleynerd/silver/issues/624) → [#632](https://github.com/berkeleynerd/silver/issues/632) tests how to derive contracts, identify invalidated proofs and reject stale or incomplete evidence. Compare against fresh whole-application verification. |
+| 6 | Design independent multiplayer sessions | [#629](https://github.com/berkeleynerd/silver/issues/629) → [#630](https://github.com/berkeleynerd/silver/issues/630) → [#627](https://github.com/berkeleynerd/silver/issues/627) → [#628](https://github.com/berkeleynerd/silver/issues/628) covers external I/O, independent progress, safe reuse of player slots and bounded collections. |
+| 7 | Supply missing language and library features | Use the [candidate order](#language-candidates) below. Move a prerequisite forward when an earlier step needs it. |
+| 8 | Demonstrate two-user chat | Two people exchange messages from separate terminals. Disconnect and reconnect one user without interrupting the other or leaking old messages. |
+| 9 | Deliver a playable multiplayer MUD | Two players explore, talk and compete for one key. Check both views, exclusive pickup and access to the locked room. |
+
+### What could change the order
+
+If #623 uncovers a blocker, revisit the [capacity plan](#unbounded-programs)
+with the failing example or proof.
+A higher limit cannot complete step 3. Keep [#119](https://github.com/berkeleynerd/silver/issues/119) deferred.
+If the solver completion assumption leaves an assurance gap, examine it
+under [#635](https://github.com/berkeleynerd/silver/issues/635).
+
+Performance work can overlap suitable deliveries. Investigate an expensive
+native proof under [#381](https://github.com/berkeleynerd/silver/issues/381) when justified. Run the [queue pilot #670](https://github.com/berkeleynerd/silver/issues/670)
+with the next compatible authorized increments after #661. Let the
+measurements determine whether to prioritize early diagnostics ([#435](https://github.com/berkeleynerd/silver/issues/435)),
+Lean checks ([#433](https://github.com/berkeleynerd/silver/issues/433)), validation records ([#541](https://github.com/berkeleynerd/silver/issues/541)) or application
+proof parallelism ([#432](https://github.com/berkeleynerd/silver/issues/432)). Revisit [#545](https://github.com/berkeleynerd/silver/issues/545) with the next suitable
+compiler change.
+
+### Language candidates
+
+For step 7, use this order to break ties between capabilities that the
+examples need. Chat and the game can proceed as soon as their own
+prerequisites are in place.
+
+1. **Modularity.** [#457](https://github.com/berkeleynerd/silver/issues/457) → [#455](https://github.com/berkeleynerd/silver/issues/455) → [#446](https://github.com/berkeleynerd/silver/issues/446) for independent packages, private helpers and calls between local and package routines.
+2. **Text and control flow.** [#448](https://github.com/berkeleynerd/silver/issues/448) → [#452](https://github.com/berkeleynerd/silver/issues/452) → [#454](https://github.com/berkeleynerd/silver/issues/454) → [#447](https://github.com/berkeleynerd/silver/issues/447) for named bounds, text construction, text parameters and early exits.
+3. **Collections.** [#451](https://github.com/berkeleynerd/silver/issues/451) → [#449](https://github.com/berkeleynerd/silver/issues/449) → [#450](https://github.com/berkeleynerd/silver/issues/450) → [#456](https://github.com/berkeleynerd/silver/issues/456) for Boolean arrays, initialization, array interfaces and package-owned state.
+4. **Startup options.** [#453](https://github.com/berkeleynerd/silver/issues/453) for bounded command-line text when needed.
+
+### Maintaining the sequence
+
+Revise the order here as decisions change. At each [handoff](docs/planning.md#delivery-batches),
+identify the next missing behavior or assurance gap and explain any change
+in priority. Record owner decisions in [session memory](docs/session-memory.md).
+Keep live status on the [board](https://github.com/users/berkeleynerd/projects/6).
+Bring only unresolved trade-offs to the owner. The
+[software factory](#optional-software-factory) remains deferred until
+Silver is closer to release.
+
 ## Playable multiplayer MUD
 
 The [owner's long-term priority](docs/session-memory.md#2026-12-18--prioritize-a-playable-multiplayer-mud)
@@ -773,6 +835,9 @@ Existing source and expression budgets, assurance requirements, broad stages
 and deferred capacity work retain their scope.
 
 ## Current development sequence
+
+For upcoming work, see the [execution order](#execution-order). The
+sections below record individual capabilities and their delivery history.
 
 ### Small nonrecursive scalar procedures
 
