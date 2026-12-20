@@ -219,3 +219,22 @@ export MASK=4-7 JOBS=4
 bash "$p/recheck.sh" "$lab/candidate" || echo "Inspect the unit recheck"
 bash "$p/command.sh" "$lab/candidate"
 ```
+
+## Review and cost
+
+Independent review of `8c3f471dda` against `426529b502` found no
+blocker. The reviewer reproduced the archive in memory, matched all
+160 private inputs in each compiler check and independently compared
+the on-disk Why3 checksums for all 1,315 shared branches. The reviewer
+changed each of the five Z3 results in turn to a timeout and confirmed
+rejection. The three applications passed independent report audits.
+
+| Assignment | Work and evidence | Approximate elapsed |
+| --- | --- | --- |
+| Lead | Driver copies, failed build repair, traces, two whole-unit attempts and targeted recovery. Tool costs appear above. Other studies ran concurrently. | 14:45–15:42 UTC |
+| Initial review, GPT-6.3 Astra Max selected | Cleared application and build scope on the packet now at `1b67beeaef`. The replay instructions now export R explicitly. | 4 min |
+| Diagnosis, GPT-6.3 Astra Max selected | Identified the line selector and proposed one longer Z3 attempt. The lead used a 300-second allowance. | 90 s |
+| Separate final review, GPT-6.3 Astra Max selected | Verified all four compiler checks, application results, negative controls and scope. | 178 s |
+
+Reviews used CPU 4 with no new proof runs. Actual runtime model and
+effort, token counts and billing were unavailable.
