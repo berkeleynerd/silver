@@ -123,8 +123,13 @@ carried the name at byte 4,098 and its formal at byte 4,106 without
 enlarging the declaration tables. Changing the text domain alone broke
 two literal-length checks. A separate ghost count and two checked
 increments repaired those checks while preserving the value capacity.
-[#710](https://github.com/berkeleynerd/silver/issues/710) now tests
-the existing report audit on the same original and physical spans.
+The [#710 experiment](evidence/standalone-policy-710-20261220/README.md)
+checked the length of the local procedure name and its position in the
+original. All six genuine pairs passed the private report check. Synthetic
+stale pairs and missing rows show why we still rely on the fresh producer,
+complete proof and original bytes. [#712](https://github.com/berkeleynerd/silver/issues/712)
+follows that original through the driver. [#713](https://github.com/berkeleynerd/silver/issues/713)
+addresses the remaining premises in the current admission proof.
 The production limit remains unchanged.
 
 A necessary size condition can rule out a program. A sufficient rule must
