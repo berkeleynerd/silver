@@ -95,7 +95,7 @@ needs a justified classification of resource outcomes.
 
 The first private build `20261220T144640-31445ffca9c0` failed at
 line 67. The membership test combined a universal integer length with
-two typed bounds. [The pilot](https://github.com/berkeleynerd/silver/commit/c2e4f8f542)
+two typed bounds. [The pilot](https://github.com/berkeleynerd/silver/commit/0615e227c6)
 is retained in the archive. Two equality comparisons have the intended
 domain and compiled successfully. A subsequent scheduler conflict
 started no validation. Separating the configured runner from #713
@@ -121,6 +121,59 @@ Alt-Ergo portfolio without those three experimental restrictions.
 in a fresh output directory. It selected `silver.adb` alone. These
 are experimental checks, outside the production evidence path.
 
+The recheck again passed 46 flow and 238 of 239 proof checks. The
+compound assertion reported its failure at column **51**, the check
+on `Build_Command`. Z3 proved `def'vc.201`. All three provers timed
+out on `.202`, the counterexample attempt timed out and `.203` through
+`.205` had no attempts. Those four leaves remained open among 1,315.
+The command strings fit the 16,384-byte limit. The proof command
+ranges from 946 to 963 bytes here and the build command has 669.
+The assertion also requires every character to be nonzero.
+
+The retained [#667 production record](../line-input-667-20261219/native.json)
+identified Z3 successes on this line, including one recorded at 91.07
+seconds. That was a different generated installation. This observation
+and the private success on `.201` motivated [one focused test](command.sh)
+of the whole assertion with Z3 only, a 300-second timeout, the same
+memory setting and no source changes.
+
+**All five branches passed.** The line selector reported 46 flow
+checks and one proof check. The longest Z3 time was 55.41 seconds.
+The prover selection, isolation and timeout changed together. These
+observations cannot identify a minimum timeout.
+
+The recheck and the focused run had identical private sources,
+generated bindings and project. On disk the 13 translated GNAT inputs
+matched byte for byte, 63,350,636 bytes in total. For `Silver.Compile`
+the SHA-256 was
+`fe99a50ef6782213d10bffb235d917e4d438ddf44971ff3ff73b1eab97d1942d`.
+The archive records the input digests and sizes. The replay checks the
+split identities and the five Z3 successes at `.201` through `.205`
+against the matching unit run. Other unattempted goals in the focused
+sessions stay outside the line selection. Together the two runs give
+experimental evidence for every check on this driver unit. **Neither
+whole-unit run passed.** This does not establish a clean compiler run
+under project policy, the contracts of all imported private helpers,
+a Lean proof of this driver or general admission safety.
+
+## Linux run record
+
+| Stage | Managed run | Managed s | Tool s |
+| --- | --- | ---: | ---: |
+| Failed build | `20261220T144640-31445ffca9c0` | 21.74 | — |
+| Private build | `20261220T144802-1b3b01804159` | 15.65 | 3.85 |
+| Control build | `20261220T144828-33ee9e35f718` | 33.18 | 11.29 |
+| Interceptor build | `20261220T144912-073c84f3c41a` | 15.40 | 3.79 |
+| Private applications | `20261220T144954-cb5ba826452d` | 42.46 | 30.76 |
+| Control applications | `20261220T145047-c9ee28183478` | 26.73 | 15.05 |
+| Faults | `20261220T145124-f3881c5132a2` | 50.36 | 38.70 |
+| Snapshot helper | `20261220T145227-a99557391abb` | 27.21 | 15.29 |
+| Unit with step limit, failed | `20261220T145325-e3275818133e` | 955.91 | — |
+| Unit recheck, failed | `20261220T151152-668f6384edf9` | 1,202.68 | — |
+| Focused command check | `20261220T153440-0d3394a20639` | 149.23 | 136.72 |
+
+Failed runs lack a successful tool phase end in the managed journal.
+
 ## Replay
 
 From this revision, use Python with assertions enabled.
@@ -145,7 +198,7 @@ R with matching scripts, runtime sources, installed Image tool overlay and
 toolchain. Use [the same strace setup](../main-capacity-689-20261220/README.md)
 with R, TRACE and TRACE_LIB exported. The runs used the configured
 regression checkout after the initial pilot. Check managed availability
-first. The scripts bind all descendants to CPUs 4–7, use four workers
+first. The recorded scripts and settings bind all descendants to CPUs 4–7, use four workers
 and a 64 MiB stack. The [outer observation guards](../segmented-positions-20261220/paired/runner.py)
 did not fire. The elapsed times include tracing. Peak memory uses sampled
 aggregate resident pages and can count shared pages more than once.
@@ -162,5 +215,7 @@ done
 bash "$p/prove.sh" "$lab/candidate" snapshot
 # The exploratory driver run failed on the recorded host. Retain its output.
 bash "$p/prove.sh" "$lab/candidate" driver || echo "Inspect the experimental failure"
-MASK=4-7 JOBS=4 bash "$p/recheck.sh" "$lab/candidate"
+export MASK=4-7 JOBS=4
+bash "$p/recheck.sh" "$lab/candidate" || echo "Inspect the unit recheck"
+bash "$p/command.sh" "$lab/candidate"
 ```
