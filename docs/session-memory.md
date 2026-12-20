@@ -1,5 +1,18 @@
 # Session memory
 
+## 2026-12-20 — Derive defining names from the full original
+
+The owner said **“Merge 703 and proceed with 702”**.
+[PR #703](https://github.com/berkeleynerd/silver/pull/703) merged at
+`0cf604a70d`. [#702](https://github.com/berkeleynerd/silver/issues/702)
+selects an isolated experiment under #89 with #90. Derive the local
+procedure and scalar formal metadata from the original Main bytes,
+compare with the current reader and exercise the [report matcher](evidence/report-match-699-20261220/README.md)
+on the six retained pairs. Check source identity and defining occurrences
+through focused proof, independent review and publication. Keep production
+admission, the Oracle, proof configuration and the #119 deferral unchanged.
+The owner's merge approval covers #703 only.
+
 ## 2026-12-20 — Match procedure reports beyond the source limit
 
 The owner said **“Merge 700 and proceed with 699”**. [PR #700](https://github.com/berkeleynerd/silver/pull/700)
