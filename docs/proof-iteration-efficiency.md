@@ -1,5 +1,53 @@
 # Proof iteration efficiency
 
+## Verification queue pilot — 2026-12-19
+
+The [five-delivery replay](evidence/verification-queue-373-20261219/README.md)
+for [#373](https://github.com/berkeleynerd/silver/issues/373) found long
+intervals before the compiler proof finished and two expensive failed
+attempts. It cannot establish that other work was ready. Apply the
+[phase measurements from #626](https://github.com/berkeleynerd/silver/issues/626)
+to retained runs first. Separate preparation, translation, solving, checking,
+build, waits, retries and review where observed. Mark missing data and record
+actual inputs, tool settings, cache reuse, concurrent work and resources.
+Use [#381](https://github.com/berkeleynerd/silver/issues/381) for one
+measured native bottleneck if justified. The
+[roadmap](../roadmap.md#what-could-change-the-order)
+sets the current assessment order.
+
+For [#670](https://github.com/berkeleynerd/silver/issues/670), compare the
+next suitable group of two or three authorized increments after #661 with
+a similar [delivery batch](planning.md#delivery-batches) sharing one final
+checkpoint. Name the baseline, scope, owners and dependencies up front.
+
+1. Keep one integrated candidate frozen. Prepare at most two independent
+   increments in isolated workspaces within the authorized batch. Give
+   each increment a named owner. Pause intake when both slots are filled.
+   Reassess when work becomes ready, resources free up or a check fails.
+   Start eligible checks promptly without waiting for a timer or a full batch.
+   Use the [managed leases](proof-iteration.md#durable-history-and-workspace-coordination)
+   and disjoint process-tree affinities within eight CPUs total. Preserve
+   existing allocations and confirm memory and disk headroom first.
+2. Require [focused checks](../development.md#proof-loop-and-validation)
+   for changed contracts and affected callers and callees. Combine compatible
+   commits before freezing the next candidate. Record the exact inputs.
+   Require complete applicable native, Lean, source and provenance audits,
+   build, regression, samples and independent review of the integrated result.
+   Reuse evidence on other revisions only after checking applicability.
+3. On failure, preserve the inputs and reports, hold dependent work and give
+   one repair owner an isolated workspace. Check the repair and reassess
+   invalidated evidence before resubmission. Stop overlap on resource conflict,
+   unclear ownership or uncertain evidence. Return to ordinary validation.
+
+Compare independently accepted capabilities of similar scope per elapsed
+week and time to final review. Track queue depth, waiting, first failure,
+resource cost, retries, invalidation and rework. Count elapsed overlap once.
+Recommend adoption only if comparable work finishes sooner after overhead
+with assurance intact. Record an inconclusive result if the comparison is
+weak or no group qualifies. Stop if contention or rework erases the gain.
+Use existing journals and required runs. No new service or solver policy
+is needed for the pilot.
+
 ## Nested expression-function portfolio observation — 2026-12-03
 
 The owner-approved [PR #466 review response](reviews/review-c266f90cd0-gemini-response.md)
@@ -22,12 +70,11 @@ delivery and Ravenscar/Jorvik order are unchanged.
 The owner approved reopening [#373](https://github.com/berkeleynerd/silver/issues/373)
 as the ongoing build/proof turnaround tracker, enriching #381/#382 and adding
 two bounded follow-ups. The [dated decision](session-memory.md#2026-11-29--reopen-373-for-build-and-proof-performance-tracking)
-selects planning and evidence organization now. Finish #416 / PR #424 before
-competing implementation or experiments; all five implementation children remain
-Backlog. The owner subsequently selected the
-[review refinements](reviews/review-performance-tickets-20261129.md) for ticket
-updates before returning to #424. This selects no new implementation milestone
-and preserves the Ravenscar order.
+covered planning and evidence organization. At that time the owner
+prioritized #416 / PR #424 over the five proposed workstreams, then
+selected the [review refinements](reviews/review-performance-tickets-20261129.md)
+for ticket updates before returning to #424. The plan preserved the
+Ravenscar order and selected no new implementation milestone.
 
 The November 21 reduced delivery remains complete through PR #406, merge
 `e554e1f088`. Milestone 24 and #377–#380, #383 and #384 stay closed. The reopened
@@ -35,7 +82,7 @@ umbrella and new follow-ups have no active delivery milestone; #381/#382 retain
 their historical milestone-24 association. The dated sections below preserve
 that completed phase and its evidence.
 
-| Assessment order | Workstream | Smallest useful question |
+| November 29 order | Workstream | Smallest useful question |
 | --- | --- | --- |
 | 1 | [#432 — application-proof parallelism](https://github.com/berkeleynerd/silver/issues/432) | First compare proof workers on one frozen generated project, adaptively 1 → 4 → 2 or 8 within the managed share; then integrate only a selected production policy. Keep build jobs unchanged. |
 | 2 | [#433 — Lean source-check cost](https://github.com/berkeleynerd/silver/issues/433) | Test the shared per-check scan/memory hypothesis on a small leaf before a large candidate; distinguish reduced work from factoring and dependency changes. |

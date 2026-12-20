@@ -74,9 +74,12 @@ policy and [#119](https://github.com/berkeleynerd/silver/issues/119)
 deferral in force. The broader [#635](https://github.com/berkeleynerd/silver/issues/635)
 comparison remains deferred.
 
-Performance work can overlap suitable deliveries. Investigate an expensive
-native proof under [#381](https://github.com/berkeleynerd/silver/issues/381) when justified. Run the [queue pilot #670](https://github.com/berkeleynerd/silver/issues/670)
-with the next compatible authorized increments after #661. Let the
+Performance work can overlap suitable deliveries. Use the
+[five-delivery replay](docs/evidence/verification-queue-373-20261219/README.md)
+to investigate an expensive native proof under [#381](https://github.com/berkeleynerd/silver/issues/381)
+when justified. Run the [bounded queue pilot](docs/proof-iteration-efficiency.md#verification-queue-pilot--2026-12-19)
+in [#670](https://github.com/berkeleynerd/silver/issues/670) with the next
+compatible authorized increments after #661. Let the
 measurements determine whether to prioritize early diagnostics ([#435](https://github.com/berkeleynerd/silver/issues/435)),
 Lean checks ([#433](https://github.com/berkeleynerd/silver/issues/433)), validation records ([#541](https://github.com/berkeleynerd/silver/issues/541)) or application
 proof parallelism ([#432](https://github.com/berkeleynerd/silver/issues/432)). Revisit [#545](https://github.com/berkeleynerd/silver/issues/545) with the next suitable
@@ -736,6 +739,11 @@ Worca remains stopped. No other feature proposal is removed by this priority.
 
 ### Build and proof performance tracking — 2026-11-29
 
+The [current assessment order](#what-could-change-the-order) reflects
+the [five-delivery replay](docs/evidence/verification-queue-373-20261219/README.md)
+and the [bounded pilot](docs/proof-iteration-efficiency.md#verification-queue-pilot--2026-12-19).
+The November plan below records the earlier priorities.
+
 **December 3 follow-up:** the owner-approved #466 review response records
 [#475](https://github.com/berkeleynerd/silver/issues/475) under #373 for the
 reported latency of a nested expression-function shape in the sequential
@@ -744,16 +752,15 @@ workstreams below. No experiment, solver-policy change or additional feature
 merge gate is selected. The [observation and scope](docs/proof-iteration-efficiency.md#nested-expression-function-portfolio-observation--2026-12-03)
 distinguish this question from #432's worker-allocation work.
 
-The owner approved reopening [#373](https://github.com/berkeleynerd/silver/issues/373)
+**November 29 plan.** The owner approved reopening [#373](https://github.com/berkeleynerd/silver/issues/373)
 as the ongoing performance umbrella. Its November 21 reduced delivery, closed
-children and milestone 24 remain complete. Current work organizes evidence and
+children and milestone 24 remain complete. The plan organized evidence and
 five bounded follow-ups, incorporating the owner-selected
 [external review refinements](docs/reviews/review-performance-tickets-20261129.md).
-All five implementation children remain Backlog behind #416 / PR #424; updating
-their remit precedes returning to #424. No new implementation milestone or
-feature merge is authorized.
+All five implementation children were deferred behind #416 / PR #424.
+This plan authorized no new implementation milestone or feature merge.
 
-The recommended assessment order is
+The November 29 assessment order was
 [#432 application-proof parallelism](https://github.com/berkeleynerd/silver/issues/432),
 then [#433 shared Lean source-check cost](https://github.com/berkeleynerd/silver/issues/433),
 then [#381 native helper/context and strategy](https://github.com/berkeleynerd/silver/issues/381).
