@@ -76,7 +76,12 @@ For step 7, use this order to break ties between capabilities that the
 examples need. Chat and the game can proceed as soon as their own
 prerequisites are in place.
 
-1. **Modularity.** [#457](https://github.com/berkeleynerd/silver/issues/457) → [#455](https://github.com/berkeleynerd/silver/issues/455) → [#446](https://github.com/berkeleynerd/silver/issues/446) for independent packages, private helpers and calls between local and package routines.
+1. **Modularity.** [#455](https://github.com/berkeleynerd/silver/issues/455) → [#457](https://github.com/berkeleynerd/silver/issues/457) → [#446](https://github.com/berkeleynerd/silver/issues/446) for private package helpers, independent packages and calls from Main-local routines to package routines.
+   [Start with private helpers](docs/session-memory.md#2026-12-20--prioritize-private-helpers-before-multiple-packages)
+   so authors can split a large routine without exposing its parts in the
+   public interface. Revisit this order if #623 shows that keeping proof
+   tasks small requires separate packages or calls from local helpers
+   into a package.
 2. **Text and control flow.** [#448](https://github.com/berkeleynerd/silver/issues/448) → [#452](https://github.com/berkeleynerd/silver/issues/452) → [#454](https://github.com/berkeleynerd/silver/issues/454) → [#447](https://github.com/berkeleynerd/silver/issues/447) for named bounds, text construction, text parameters and early exits.
 3. **Collections.** [#451](https://github.com/berkeleynerd/silver/issues/451) → [#449](https://github.com/berkeleynerd/silver/issues/449) → [#450](https://github.com/berkeleynerd/silver/issues/450) → [#456](https://github.com/berkeleynerd/silver/issues/456) for Boolean arrays, initialization, array interfaces and package-owned state.
 4. **Startup options.** [#453](https://github.com/berkeleynerd/silver/issues/453) for bounded command-line text when needed.

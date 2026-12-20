@@ -13,6 +13,17 @@ reviewed PR. Use a playable single-user dungeon as the driver.
 Preserve existing application limits, the Oracle and factory deferral.
 The owner retains the new feature merge decision.
 
+## 2026-12-20 — Prioritize private helpers before multiple packages
+
+The owner approved the [modularity order](../roadmap.md#language-candidates)
+#455 → #457 → #446, subject to findings from #623. The
+[Ada/SPARK comparison](evidence/composition-601-20261218/README.md#measurements)
+found similar proof times for the same small functions in one package
+and in separate packages on the largest workload. It did not test private
+visibility. Private helpers would let authors split routines while keeping
+the public interface small. All three proposals remain in Backlog.
+This changes planning priority only.
+
 ## 2026-12-20 — Test smaller proofs before proof caching
 
 The owner approved [moving two questions into #623](../roadmap.md#smaller-proofs-with-fresh-verification).
