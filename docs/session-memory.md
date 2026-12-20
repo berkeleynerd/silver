@@ -1,5 +1,21 @@
 # Session memory
 
+## 2026-12-20 — Compare project discovery with ordinary SPARK
+
+The owner approved merging [the Main study](https://github.com/berkeleynerd/silver/pull/695)
+and selected [#693](https://github.com/berkeleynerd/silver/issues/693)
+with **“Proceed.”** The owner accepts a practical upper bound where
+tooling exhausts resources and fails the same way for existing SPARK
+applications, and asked why Silver needs to consider source size.
+
+Compare the same source, project and settings where possible. Separate
+a clear shared tool stop from a Silver-specific limit, lost input or
+incomplete proof. Keep the [current guarantees](../oracle.md) and
+[trusted assumptions](trusted-boundary.md#trusted-computing-base).
+Investigate fresh discovery through the first unsupported dependency
+and independent review. This research selects no production limit
+change, Oracle amendment, #694 implementation or restart of #119.
+
 ## 2026-12-20 — Trace one Main through the installed tools
 
 After the estimate for [#689](https://github.com/berkeleynerd/silver/issues/689),
