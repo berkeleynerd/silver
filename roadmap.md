@@ -31,7 +31,7 @@ examples need. Listing work here does not authorize implementation or merge.
 | Step | Outcome | Work in proposed order |
 | --- | --- | --- |
 | 1 | Play a local adventure | [#661](https://github.com/berkeleynerd/silver/issues/661) covers repeated input, gameplay, verification and independent review. |
-| 2 | Establish when the tools can handle a larger program | The owner selected [removal within proven tool limits](#unbounded-programs). The [private reader](docs/evidence/native-positions-708-20261220/README.md) carries both names beyond 4,096 with fixed table sizes. The [local procedure check](docs/evidence/standalone-policy-710-20261220/README.md) accepts all six genuine pairs. Next test the driver (#712) and remove the conditional declaration choices (#713). |
+| 2 | Establish when the tools can handle a larger program | The owner selected [removal within proven tool limits](#unbounded-programs). The [private reader](docs/evidence/native-positions-708-20261220/README.md) carries both names beyond 4,096 with fixed table sizes. The [local procedure check](docs/evidence/standalone-policy-710-20261220/README.md) accepts all six genuine pairs. The [declaration proof](docs/evidence/dispatch-713-20261220/README.md) now derives the choices from current admission. Test the driver (#712) and grouping counters (#715). |
 | 3 | Remove the cap if the owner selects production work | [#88](https://github.com/berkeleynerd/silver/issues/88) → [#89](https://github.com/berkeleynerd/silver/issues/89) → [#90](https://github.com/berkeleynerd/silver/issues/90) → [#91](https://github.com/berkeleynerd/silver/issues/91) → [#92](https://github.com/berkeleynerd/silver/issues/92) → [#94](https://github.com/berkeleynerd/silver/issues/94) moves from proof outcomes and storage through parameterized proofs and tool limits to removal and independent validation. Keep [payload limits #93](https://github.com/berkeleynerd/silver/issues/93) separate. |
 | 4 | Reduce measured verification delays | Under [#373](https://github.com/berkeleynerd/silver/issues/373), measure compiler costs with [#626](https://github.com/berkeleynerd/silver/issues/626) and address the largest demonstrated source of delay. |
 | 5 | Reassess component verification | Use the results from step 2 to prioritize the remaining contract and coverage questions. Keep proof caching under [#624](https://github.com/berkeleynerd/silver/issues/624) deferred unless measurements justify it. |
@@ -1577,8 +1577,11 @@ Silver or an equivalent hidden budget would leave the problem unsolved.
    [both defining positions](docs/evidence/declaration-702-20261220/README.md)
    from each full original. [#705](https://github.com/berkeleynerd/silver/issues/705)
    connected [the public procedure table](docs/evidence/public-table-705-20261220/README.md)
-   to those positions under the remaining declaration choices. Deriving
-   those choices from admission alone remains open under #90.
+   to those positions under the remaining declaration choices.
+   [#713](https://github.com/berkeleynerd/silver/issues/713) derives
+   [the choices and stop test](docs/evidence/dispatch-713-20261220/README.md)
+   from admission for four layouts. Each original still needs its own
+   successful admission under the current limit.
 5. [#708](https://github.com/berkeleynerd/silver/issues/708) separated
    [physical positions and storage](docs/evidence/native-positions-708-20261220/README.md)
    in a private reader. Guarding the decoded length kept the 4,096-byte
@@ -1586,8 +1589,7 @@ Silver or an equivalent hidden budget would leave the problem unsolved.
    checked [the actual report policy](docs/evidence/standalone-policy-710-20261220/README.md)
    with the same reader. [#712](https://github.com/berkeleynerd/silver/issues/712)
    tests the private driver from the first read to publication under #89
-   and #88. In parallel [#713](https://github.com/berkeleynerd/silver/issues/713)
-   follows the admitted declaration walk under #90. The [continuing instruction](docs/session-memory.md#2026-12-20--follow-defining-positions-through-the-compiler)
+   and #88. The [continuing instruction](docs/session-memory.md#2026-12-20--follow-defining-positions-through-the-compiler)
    covers related research, review and publication.
    [#715](https://github.com/berkeleynerd/silver/issues/715) checks opening
    counts on malformed and balanced inputs. [#716](https://github.com/berkeleynerd/silver/issues/716)

@@ -115,8 +115,11 @@ producer and coverage checks.
 [public procedure table](evidence/public-table-705-20261220/README.md)
 on 616 originals. All 341 rejections gave empty metadata. The conditional
 proof follows the subtype choice, installation and table preservation.
-[Two choices and the stop test](evidence/public-table-705-20261220/lean/README.md#remaining-premise)
-still need to follow from admission for all permitted gaps.
+[#713 derives both choices and the stop test](evidence/dispatch-713-20261220/README.md)
+for the four templates with arbitrary permitted gaps. When both originals
+pass current admission and have identical raw tokens, their public tables
+point to the corresponding defining names. The result preserves exact
+slices and accounts for the shift in each start position.
 
 The [private reader in #708](evidence/native-positions-708-20261220/README.md)
 carried the name at byte 4,098 and its formal at byte 4,106 without
@@ -128,8 +131,7 @@ checked the length of the local procedure name and its position in the
 original. All six genuine pairs passed the private report check. Synthetic
 stale pairs and missing rows show why we still rely on the fresh producer,
 complete proof and original bytes. [#712](https://github.com/berkeleynerd/silver/issues/712)
-follows that original through the driver. [#713](https://github.com/berkeleynerd/silver/issues/713)
-addresses the remaining premises in the current admission proof.
+follows that original through the driver.
 The production limit remains unchanged.
 
 [The #716 proof](evidence/names-716-20261220/README.md) separates
