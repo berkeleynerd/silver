@@ -130,8 +130,11 @@ The [#710 experiment](evidence/standalone-policy-710-20261220/README.md)
 checked the length of the local procedure name and its position in the
 original. All six genuine pairs passed the private report check. Synthetic
 stale pairs and missing rows show why we still rely on the fresh producer,
-complete proof and original bytes. [#712](https://github.com/berkeleynerd/silver/issues/712)
-follows that original through the driver.
+complete proof and original bytes. [The private driver in #712](evidence/driver-712-20261220/README.md)
+proved, built and ran the 4,265-byte original at its usual 1,000 MiB
+per prover. Withholding a report or changing the source after proof or
+build prevented publication. An assertion in the compiler itself
+needed a separate solver check. This remains experimental evidence.
 The production limit remains unchanged.
 
 [The #716 proof](evidence/names-716-20261220/README.md) separates
