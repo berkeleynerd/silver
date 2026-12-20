@@ -1,6 +1,18 @@
 # Session memory
 ## 2026-12-19 — Merge the adventure study and implement bounded input
 
+### 2026-12-20 — Merge bounded local input
+
+After the [additional Carbon High review](local-input.md#merge-and-additional-review),
+the owner said **“Merge approved.”** [PR #673](https://github.com/berkeleynerd/silver/pull/673)
+merged into `main` at [`8d25fb7824`](https://github.com/berkeleynerd/silver/commit/8d25fb7824eb2bdbf1fc903c23980ad6346312b7)
+with the exact tree of reviewed head `90c2caa25f`. This completes
+[bounded local input #661](https://github.com/berkeleynerd/silver/issues/661)
+and [milestone 32](https://github.com/berkeleynerd/silver/milestone/32).
+The approval applies to #673 only.
+
+### Original scope on 2026-12-19
+
 The owner instructed **“Merge and proceed.”** following the
 [local command assessment](research/local-command.md) and the
 recommendation to implement [#661](https://github.com/berkeleynerd/silver/issues/661).

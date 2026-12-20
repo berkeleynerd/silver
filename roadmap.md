@@ -159,10 +159,11 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Validated on Linux on 2026-12-20 — [bounded local input #661](https://github.com/berkeleynerd/silver/issues/661).**
-The [owner decision](docs/session-memory.md#2026-12-19--merge-the-adventure-study-and-implement-bounded-input)
-selects [milestone 32](https://github.com/berkeleynerd/silver/milestone/32)
-through independent review. The [implementation](docs/local-input.md)
+**Merged on 2026-12-20 — [bounded local input #661](https://github.com/berkeleynerd/silver/issues/661).**
+The [owner approved the merge](docs/session-memory.md#2026-12-20--merge-bounded-local-input)
+of [PR #673](https://github.com/berkeleynerd/silver/pull/673), completing
+[milestone 32](https://github.com/berkeleynerd/silver/milestone/32).
+The [implementation](docs/local-input.md)
 uses 64 printable bytes and at most 112 attempts per call following a
 [comparison of three widths](docs/evidence/local-input-663-20261219/README.md).
 EOF, read error and lost framing survive repeated calls.
@@ -172,7 +173,7 @@ A bounded command session still leaves Input loop, three Keyboard input
 tasks and Chat server open.
 The [delivery record](docs/evidence/line-input-667-20261219/README.md)
 includes the focused repairs, full audits, regression and independent
-review. The owner retains the feature merge decision.
+review. The [additional Carbon High review](docs/local-input.md#merge-and-additional-review) found no blocker.
 
 | Order | Required result | Issue |
 | --- | --- | --- |
