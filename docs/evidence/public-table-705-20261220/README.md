@@ -106,3 +106,29 @@ bash "$D/native/build.sh" "$work/build"
 bash "$D/native/test.sh" "$work/build" "$work/check"
 bash "$D/lean/check.sh" "$work/lean"
 ```
+
+## Review and cost
+
+The owner selected [continued research](../../session-memory.md#2026-12-20--follow-defining-positions-through-the-compiler).
+The three subthreads were assigned GPT-6.3 Astra Max. Live settings,
+lead model and effort, token counts and monetary cost were unavailable.
+The times overlap. The work began around 13:43 UTC.
+
+| Assignment | Result | Observed cost |
+| --- | --- | --- |
+| Lead on CPUs 4–7 | Native experiment, context, range, dispatch, composition, integrated replay and archives | 526.55 managed seconds |
+| Lean on CPUs 0–2 | Gaps, physical name and installation proofs, chosen walk | 366.85 managed seconds |
+| Source and artifact inspection on CPU 3 | Selector trace, retained proof inputs and fixed-storage investigation | About 19 minutes across three assignments |
+| Independent review on CPU 3 | Fresh interpretation of fixtures, archive reconstruction, proof and correspondence review | About 200 s plus 80 s for the delta |
+
+The independent reviewer checked [the first integration](https://github.com/berkeleynerd/silver/commit/465cd5097f450bff551ccb0beaad76a867c5c466)
+against `58c6bc3fd7`. Both findings were confirmed. The trace described
+an earlier gap after it had been addressed, and the offline check omitted
+the Why3 file and theory status flags. Both flags were true in the
+original. The [reviewed delta](https://github.com/berkeleynerd/silver/commit/096a9c4435dc5136caf44fa5093061cfd8e2f8a7)
+clarifies the trace and checks both flags with negative controls. It also
+includes the declaration walk and the final combined proof. The reviewer
+independently reconstructed all 616 expected observations, the archive
+byte for byte, the run inventory, import links and retained evidence.
+No blocking finding remained within the scope of #705. The open
+dispatch premise remains a separate assurance task under #90.
