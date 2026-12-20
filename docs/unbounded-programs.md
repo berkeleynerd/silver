@@ -2,6 +2,15 @@
 
 ## One guarantee for larger programs
 
+**Follow-up on 2026-12-20.** [#684 and #686](research/segmented-positions.md)
+found that a segmented cursor can cross the signed position boundary
+and a local range proof can cover any finite number of the studied
+updates. The original 2 GiB Main failed in GPRbuild under both naming
+schemes. A tool-constrained admission rule and support for arbitrary
+finite originals are different outcomes. [#687](https://github.com/berkeleynerd/silver/issues/687)
+tracks the decision. The [review and replay record](evidence/segmented-positions-20261220/README.md)
+leaves production, #93 and the #119 deferral unchanged.
+
 **2026-12-20.** The [#623 investigation](research/source-cap.md)
 found that selected Lean proofs generalize to finite source of arbitrary
 length. GNAT's shared source positions and the unresolved automatic

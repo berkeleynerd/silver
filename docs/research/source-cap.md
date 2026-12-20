@@ -2,6 +2,10 @@
 
 **[Research #623](https://github.com/berkeleynerd/silver/issues/623) · Linux · 2026-12-20**
 
+The [subsequent #684 and #686 results](segmented-positions.md) include
+the large-file test and the actual Silver build of the 32-cell example.
+The scope and measurements below are those of the original study.
+
 **Keep the current limit. The pinned toolchain blocks removal.**
 A program containing only a null Main and extra whitespace already
 separates the two problems. We can prove that a recognizer accepts

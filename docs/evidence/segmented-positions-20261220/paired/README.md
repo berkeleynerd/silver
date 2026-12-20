@@ -22,7 +22,7 @@ indexed naming clause from Silver in a minimal Main project.
 | --- | --- | ---: | ---: |
 | GNATprove, ordinary project | GPRbuild from `gpr-nmsc.adb:8983` fails at `gpr-sinput.adb:473` | 0.477 | 48,156 |
 | GNATprove, indexed Main | Same failure from line 8010 | 0.418 | 46,180 |
-| Indexed flow only | Same failure from line 8010 | 0.231 | 48,076 |
+| Indexed flow only | Same failure from line 8010 | 0.231 | 46,116 |
 | GCC semantic check with reader trace | Inverted bounds, stopped by guard | 120.003 | 25,804 |
 | GCC semantic check without trace | Stopped by guard | 120.010 | 25,704 |
 | Direct GNAT2Why with reader trace | Inverted bounds, stopped by guard | 120.013 | 17,048 |
@@ -131,11 +131,18 @@ managed_probe loci loci "$silver"
 managed_probe collision collision "$silver"
 ```
 
-Only for a fresh large-file investigation with headroom, run
-`managed_probe large runner signed` separately. The observed stop returns
-nonzero by design. Inspect `large/signed/run.json`, the reader trace and
-headroom before continuing. Only after the same guarded scan outcome
-run these commands in the same environment.
+Only for a fresh large-file investigation with headroom, capture the
+nonzero status of the guarded scan without terminating the shell.
+
+```sh
+scan_rc=0
+managed_probe large runner signed || scan_rc=$?
+printf 'scan status %s\n' "$scan_rc"
+```
+
+Inspect `$work/large/signed/run.json`, the reader trace and headroom
+before continuing. Only after the same guarded scan outcome run these
+commands in the same environment.
 
 ```sh
 managed_probe large follow
