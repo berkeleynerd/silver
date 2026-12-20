@@ -1,0 +1,37 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550  lean
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  lean-toolchain
+7a6885d7fe7524ee4d488be1f2d74b4f82ea99319774e6da97792cf1b5cea9b7  replay.sh
+47cb06e63dd120cf1db5ca14f39c3743500c6032d5f68d6e797106cb2903cb7b  AxiomAudit.lean
+63082011d9902b3a1b81130d88792d9f8bbd7926759ab8e63381f0beb87dbee0  Endpoints.lean
+SILVER_MODULE Silver.AxiomAudit
+SILVER_MODULE Silver.Endpoints
+Silver axiom audit passed: 246 declarations; foundations: [propext, Quot.sound, Classical.choice]
+'Silver.Endpoints.enclosed' depends on axioms: [propext]
+'Silver.Endpoints.nested_iff' depends on axioms: [propext]
+'Silver.Endpoints.replay_sound' depends on axioms: [propext, Quot.sound]
+'Silver.Endpoints.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Endpoints.replay_emit' depends on axioms: [propext]
+'Silver.Endpoints.produces_checked' depends on axioms: [propext]
+'Silver.Endpoints.premises' depends on axioms: [propext]
+'Silver.Endpoints.for_all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Endpoints.replay_count' depends on axioms: [propext]
+'Silver.Endpoints.coverage' depends on axioms: [propext]
+'Silver.Endpoints.update_zeros' depends on axioms: [propext]
+'Silver.Endpoints.zeros_small' depends on axioms: [propext]
+'Silver.Endpoints.exact_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Endpoints.upper_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Endpoints.checkExact_iff' depends on axioms: [propext]
+'Silver.Endpoints.automatic' depends on axioms: [propext]
+'Silver.Endpoints.state32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Endpoints.sufficient_wider_bound' depends on axioms: [propext]
+'Silver.Endpoints.wrong_step' depends on axioms: [propext]
+'Silver.Endpoints.wrong_index' depends on axioms: [propext]
+'Silver.Endpoints.missing_join' depends on axioms: [propext]
+'Silver.Endpoints.changed_premise' depends on axioms: [propext]
+'Silver.Endpoints.narrowed_premise' depends on axioms: [propext]
+'Silver.Endpoints.changed_guard' depends on axioms: [propext]
+'Silver.Endpoints.changed_increment' depends on axioms: [propext]
+'Silver.Endpoints.missing_upper' depends on axioms: [propext]
+'Silver.Endpoints.duplicated_lower' depends on axioms: [propext]
+'Silver.Endpoints.missing_lower' depends on axioms: [propext]

@@ -1,0 +1,221 @@
+--- Silver/ApplicationUnits.lean
++++ Silver/ApplicationUnits.lean
+@@ -101,12 +101,7 @@
+ theorem pack_originals (specification body main : Source) :
+     (pack specification body main).pool.take (pack specification body main).used =
+       specification ++ body ++ main := by
+-  change (specification ++ body ++ main ++ _).take
+-    (specification.length + body.length + main.length) = _
+-  simpa only [List.length_append] using
+-    (List.take_append_length (l₁ := (specification ++ body) ++ main)
+-      (l₂ := List.replicate (maxSourceLength -
+-        (specification.length + body.length + main.length)) 0))
++  simp [pack, ← List.length_append]
+
+ theorem pack_padding (specification body main : Source) :
+     (pack specification body main).pool.drop (pack specification body main).used =
+--- Silver/GuardedDecimal.lean
++++ Silver/GuardedDecimal.lean
+@@ -23,7 +23,7 @@
+   else if ¬ digit (Cursor.byteAt text position) then
+     if identifierCharacter (Cursor.byteAt text position) then invalidDecimal
+     else ⟨position, value⟩
+-  else if value > (maxSourceLength - (Cursor.byteAt text position - 48)) / 10 then
++  else if value > (valueLimit - (Cursor.byteAt text position - 48)) / 10 then
+     invalidDecimal
+   else decimalTail text (position + 1) (10 * value + (Cursor.byteAt text position - 48))
+ termination_by text.length + 1 - position
+@@ -38,14 +38,14 @@
+   else decimalTail text (position + 1) (Cursor.byteAt text position - 48)
+
+ inductive DecimalTailAt (text : Source) : Nat → Nat → Nat → Nat → Prop
+-  | ending {position value : Nat} : position = text.length + 1 → value ≤ maxSourceLength →
++  | ending {position value : Nat} : position = text.length + 1 → value ≤ valueLimit →
+       DecimalTailAt text position value value position
+-  | separator {position value : Nat} : position ≤ text.length → value ≤ maxSourceLength →
++  | separator {position value : Nat} : position ≤ text.length → value ≤ valueLimit →
+       ¬ digit (Cursor.byteAt text position) → identifierCharacter (Cursor.byteAt text position) = false →
+       DecimalTailAt text position value value position
+   | next {position value result finish : Nat} : position ≤ text.length →
+       digit (Cursor.byteAt text position) →
+-      10 * value + (Cursor.byteAt text position - 48) ≤ maxSourceLength →
++      10 * value + (Cursor.byteAt text position - 48) ≤ valueLimit →
+       DecimalTailAt text (position + 1) (10 * value + (Cursor.byteAt text position - 48)) result finish →
+       DecimalTailAt text position value result finish
+
+@@ -65,14 +65,14 @@
+   | ending bound within => rw [decimalTail]; simp [bound]
+   | separator bound within different ending => rw [decimalTail]; simp [Nat.not_lt.mpr bound, different, ending]
+   | @next position start value finish bound isDigit within rest ih =>
+-      have bounded : ¬ start > (maxSourceLength - (Cursor.byteAt text position - 48)) / 10 := by
+-        simp only [digit, maxSourceLength] at isDigit within ⊢
++      have bounded : ¬ start > (valueLimit - (Cursor.byteAt text position - 48)) / 10 := by
++        simp only [digit, valueLimit] at isDigit within ⊢
+         omega
+       rw [decimalTail]
+       simp [Nat.not_lt.mpr bound, isDigit, bounded, ih]
+
+ theorem decimalTail_sound (text : Source) (position value : Nat)
+-    (positionBound : position ≤ text.length + 1) (valueBound : value ≤ maxSourceLength)
++    (positionBound : position ≤ text.length + 1) (valueBound : value ≤ valueLimit)
+     (nonzero : (decimalTail text position value).after ≠ 0) :
+     DecimalTailAt text position value (decimalTail text position value).value
+       (decimalTail text position value).after := by
+@@ -81,11 +81,11 @@
+     simp only [decimalTail, ending, ↓reduceIte]
+     exact .ending exactEnd valueBound
+   · by_cases isDigit : digit (Cursor.byteAt text position)
+-    · by_cases overflow : value > (maxSourceLength - (Cursor.byteAt text position - 48)) / 10
++    · by_cases overflow : value > (valueLimit - (Cursor.byteAt text position - 48)) / 10
+       · rw [decimalTail] at nonzero
+         simp [ending, isDigit, overflow, invalidDecimal] at nonzero
+-      · have nextBound : 10 * value + (Cursor.byteAt text position - 48) ≤ maxSourceLength := by
+-          simp only [digit, maxSourceLength] at isDigit overflow ⊢
++      · have nextBound : 10 * value + (Cursor.byteAt text position - 48) ≤ valueLimit := by
++          simp only [digit, valueLimit] at isDigit overflow ⊢
+           omega
+         have equation : decimalTail text position value =
+             decimalTail text (position + 1) (10 * value + (Cursor.byteAt text position - 48)) := by
+@@ -107,7 +107,7 @@
+
+ theorem decimalTail_bounds {text : Source} {position start value finish : Nat}
+     (parsed : DecimalTailAt text position start value finish) :
+-    position ≤ finish ∧ finish ≤ text.length + 1 ∧ value ≤ maxSourceLength := by
++    position ≤ finish ∧ finish ≤ text.length + 1 ∧ value ≤ valueLimit := by
+   induction parsed with
+   | ending bound within => omega
+   | separator bound within different ending => omega
+@@ -136,8 +136,8 @@
+     · by_cases continuing : position < text.length ∧ identifierCharacter (Cursor.byteAt text (position + 1)) = true
+       · simp [decimalAt, zero, continuing, invalidDecimal] at nonzero
+       · simpa [decimalAt, Nat.not_lt.mpr bound, digit, zero, continuing] using DecimalAt.zero bound zero continuing
+-    · have digitBound : Cursor.byteAt text position - 48 ≤ maxSourceLength := by
+-        simp only [digit, maxSourceLength] at digits ⊢
++    · have digitBound : Cursor.byteAt text position - 48 ≤ valueLimit := by
++        simp only [digit, valueLimit] at digits ⊢
+         omega
+       have equation : decimalAt text position = decimalTail text (position + 1) (Cursor.byteAt text position - 48) := by
+         simp [decimalAt, bad, zero]
+@@ -147,9 +147,9 @@
+
+ theorem decimalAt_bounds {text : Source} {position value finish : Nat}
+     (parsed : DecimalAt text position value finish) :
+-    position < finish ∧ finish ≤ text.length + 1 ∧ value ≤ maxSourceLength := by
++    position < finish ∧ finish ≤ text.length + 1 ∧ value ≤ valueLimit := by
+   cases parsed with
+-  | zero bound zero ending => simp only [maxSourceLength]; omega
++  | zero bound zero ending => simp only [valueLimit]; omega
+   | positive bound nonzero digitBound rest =>
+       have facts := decimalTail_bounds rest
+       omega
+--- Silver/GuardedAdmission.lean
++++ Silver/GuardedAdmission.lean
+@@ -92,7 +92,7 @@
+ def suffixMatches (text : Source) : List Token → Nat → Nat → NameState → Nat → Nat → Bool
+   | [], _, position, _, capacity, decorations =>
+       decide (Cursor.triviaPosition text position = text.length + 1) &&
+-        decide (capacity + decorations = maxSourceLength)
++        decide (capacity + decorations = valueLimit)
+   | token :: tokens, index, position, state, capacity, decorations =>
+     let start := Cursor.triviaPosition text position
+     if token = .declarationName then
+@@ -108,7 +108,7 @@
+     else if token = .base .stringLiteral then
+       decide (start ≤ text.length) && (Cursor.byteAt text start == 34) &&
+         decide (Output.literalEnd text (start + 1) ≠ 0) &&
+-        (if index > 39 then decide (decorations + literalLength text (start + 1) ≤ maxSourceLength) else true) &&
++        (if index > 39 then decide (decorations + literalLength text (start + 1) ≤ valueLimit) else true) &&
+         suffixMatches text tokens (index + 1) (Output.literalEnd text (start + 1)) state capacity
+           (if index > 39 then decorations + literalLength text (start + 1) else decorations)
+     else tokenAt text start token &&
+@@ -118,7 +118,7 @@
+ scanner results do not supply its semantic payloads. -/
+ inductive Parsed (text : Source) : List Token → Nat → Nat → NameState → Nat → Nat → List Event → Prop
+   | done {index position capacity decorations : Nat} {state : NameState} :
+-      Cursor.triviaPosition text position = text.length + 1 → capacity + decorations = maxSourceLength →
++      Cursor.triviaPosition text position = text.length + 1 → capacity + decorations = valueLimit →
+       Parsed text [] index position state capacity decorations []
+   | fixed {index position capacity decorations : Nat} {state : NameState}
+       {token : Token} {tokens : List Token} {events : List Event} :
+@@ -147,7 +147,7 @@
+       {tokens : List Token} {events : List Event} :
+       Cursor.triviaPosition text position ≤ text.length → Cursor.byteAt text (Cursor.triviaPosition text position) = 34 →
+       Output.LiteralAt text (Cursor.triviaPosition text position + 1) value finish →
+-      (index > 39 → decorations + value.length ≤ maxSourceLength) →
++      (index > 39 → decorations + value.length ≤ valueLimit) →
+       Parsed text tokens (index + 1) finish state capacity (if index > 39 then decorations + value.length else decorations) events →
+       Parsed text (.base .stringLiteral :: tokens) index position state capacity decorations
+         (.literal value (decide (index > 39)) :: events)
+@@ -276,13 +276,26 @@
+   | @literal index position finish capacity decorations state value tokens events bound opening parsed enough previous ih =>
+       by_cases decorated : index > 39 <;> simpa [Event.kind, Token.eventKind, eventKinds, decorated] using ih
+
++/-- Sum decoded literal lengths along the same token positions. Only a successful
++parse matters. Bytes in names, spelling, layout and comments add nothing. -/
++def payloadBytes (text : Source) : List Token → Nat → Nat
++  | [], _ => 0
++  | token :: tokens, position =>
++    let start := Cursor.triviaPosition text position
++    if token = .declarationName then payloadBytes text tokens (identifierEnd text start)
++    else if token = .referenceName then payloadBytes text tokens (identifierEnd text start)
++    else if token = .capacityLiteral then payloadBytes text tokens (decimalAt text start).after
++    else if token = .base .stringLiteral then
++      literalLength text (start + 1) + payloadBytes text tokens (Output.literalEnd text (start + 1))
++    else payloadBytes text tokens (start + token.spelling.length)
++
+ def Member (source : Source) : Prop :=
+-  0 < source.length ∧
++  0 < source.length ∧ payloadBytes source requiredTokens 1 ≤ valueLimit ∧
+     (∀ byte ∈ source, allowedCharacter byte = true) ∧
+     ∃ events, Parsed source requiredTokens 1 1 {} 0 0 events
+
+ def accepts (source : Source) : Bool :=
+-  decide (0 < source.length) &&
++  decide (0 < source.length ∧ payloadBytes source requiredTokens 1 ≤ valueLimit) &&
+     source.all allowedCharacter && suffixMatches source requiredTokens 1 1 {} 0 0
+
+ theorem accepts_iff_member (source : Source) : accepts source = true ↔ Member source := by
+--- Silver/GuardedSemantics.lean
++++ Silver/GuardedSemantics.lean
+@@ -135,7 +135,7 @@
+
+ theorem parsed_capacity {text : Source} {tokens : List Token} {index position capacity decorations : Nat}
+     {state : NameState} {events : List Event} (parsed : Parsed text tokens index position state capacity decorations events) :
+-    finalCapacity events capacity decorations = maxSourceLength := by
++    finalCapacity events capacity decorations = valueLimit := by
+   induction parsed with
+   | done _ total => exact total
+   | fixed _ _ _ _ _ _ ih => exact ih
+@@ -204,7 +204,7 @@
+   exact ⟨⟨declared, initial, guardRef, capacity, leading, reference, trailing⟩, rfl⟩
+
+ theorem member_has_meaning {source : Source} (member : Member source) : ∃ program, SourceMeaning source program := by
+-  obtain ⟨events, parsed⟩ := member.2.2
++  obtain ⟨events, parsed⟩ := member.2.2.2
+   obtain ⟨program, rfl⟩ := event_shape (parsed_eventKinds parsed)
+   exact ⟨program, member, parsed⟩
+
+@@ -239,12 +239,12 @@
+   omega
+
+ theorem capacity_exact {source : Source} {program : Program} (meaning : SourceMeaning source program) :
+-    program.capacity + program.leading.length + program.trailing.length = maxSourceLength := by
++    program.capacity + program.leading.length + program.trailing.length = valueLimit := by
+   have total := parsed_capacity meaning.2
+   simpa [Program.events, finalCapacity, Nat.add_assoc] using total
+
+ theorem default_domain {source : Source} {program : Program} (meaning : SourceMeaning source program) :
+-    program.defaultValue.length ≤ maxSourceLength ∧
++    program.defaultValue.length ≤ valueLimit ∧
+     ∀ byte ∈ program.defaultValue, Output.printable byte = true := by
+   have facts := parsed_literals meaning.2 program.defaultValue false (by simp [Program.events])
+   exact ⟨Nat.le_trans facts.1 meaning.1.2.1, facts.2⟩
+@@ -275,7 +275,7 @@
+
+ theorem output_domain {source : Source} {program : Program} (meaning : SourceMeaning source program)
+     (arguments : Arguments.Runtime.Arguments) (permitted : guard arguments program = true) :
+-    (decorated arguments program).length ≤ maxSourceLength ∧
++    (decorated arguments program).length ≤ valueLimit ∧
+     ∀ byte ∈ decorated arguments program, Output.printable byte = true := by
+   have exactCapacity := capacity_exact meaning
+   have fits := permitted

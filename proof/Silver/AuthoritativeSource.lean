@@ -59,6 +59,12 @@ public import Silver.OutputProfileBodySource
 public import Silver.IoSpecSource
 public import Silver.IoBodySource
 public import Silver.OutputLibcSpecSource
+public import Silver.InputSpecSource
+public import Silver.InputBodySource
+public import Silver.InputLibcSpecSource
+public import Silver.InputProfileSpecSource
+public import Silver.InputProfileBodySource
+public import Silver.InputReportsSpecSource
 public import Silver.ArgumentsSpecSource
 public import Silver.ArgumentsBodySource
 public import Silver.RuntimeSpecSource

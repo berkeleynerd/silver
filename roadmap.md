@@ -12,6 +12,145 @@ changes to earlier rules and examples must be explicit and consistent. The
 [development policy](development.md) prioritizes foundations needed for the
 next capability while retaining full assurance for the current language.
 
+## Execution order
+
+Use the [playable multiplayer MUD](#playable-multiplayer-mud) to choose
+which language capabilities to add. Preserve automatic Bronze and Silver
+verification for every admitted program and composition. Favor work that
+lets authors build larger, more useful programs with less time and effort
+spent on verification.
+
+After [#661](https://github.com/berkeleynerd/silver/pull/673),
+the [#623 study](docs/research/source-cap.md) identified two obstacles to
+removing the source ceiling. The frontend has finite source positions
+and automatic completion remains open for larger proof contexts.
+The [near-term queue](#near-term-feature-queue) records the outcome.
+Steps 3–9 are provisional. Their order can change as we learn what the
+examples need. Listing work here does not authorize implementation or merge.
+
+| Step | Outcome | Work in proposed order |
+| --- | --- | --- |
+| 1 | Play a local adventure | [#661](https://github.com/berkeleynerd/silver/issues/661) covers repeated input, gameplay, verification and independent review. |
+| 2 | Find a way to remove the source cap | [#623](https://github.com/berkeleynerd/silver/issues/623) completed the [isolated investigation](docs/research/source-cap.md). Removal is blocked. The [paired reader and proof results](docs/research/segmented-positions.md) narrow the next decision to [#687](https://github.com/berkeleynerd/silver/issues/687). |
+| 3 | Remove the cap if the owner selects production work | [#88](https://github.com/berkeleynerd/silver/issues/88) → [#89](https://github.com/berkeleynerd/silver/issues/89) → [#90](https://github.com/berkeleynerd/silver/issues/90) → [#91](https://github.com/berkeleynerd/silver/issues/91) → [#92](https://github.com/berkeleynerd/silver/issues/92) → [#94](https://github.com/berkeleynerd/silver/issues/94) moves from proof outcomes and storage through parameterized proofs and tool limits to removal and independent validation. Keep [payload limits #93](https://github.com/berkeleynerd/silver/issues/93) separate. |
+| 4 | Reduce measured verification delays | Under [#373](https://github.com/berkeleynerd/silver/issues/373), measure compiler costs with [#626](https://github.com/berkeleynerd/silver/issues/626) and address the largest demonstrated source of delay. |
+| 5 | Reassess component verification | Use the results from step 2 to prioritize the remaining contract and coverage questions. Keep proof caching under [#624](https://github.com/berkeleynerd/silver/issues/624) deferred unless measurements justify it. |
+| 6 | Design independent multiplayer sessions | [#629](https://github.com/berkeleynerd/silver/issues/629) → [#630](https://github.com/berkeleynerd/silver/issues/630) → [#627](https://github.com/berkeleynerd/silver/issues/627) → [#628](https://github.com/berkeleynerd/silver/issues/628) covers external I/O, independent progress and [fixed player slots with bounded queues](#player-storage-and-message-queues). |
+| 7 | Supply missing language and library features | Use the [candidate order](#language-candidates) below. Move a prerequisite forward when an earlier step needs it. |
+| 8 | Demonstrate two-user chat | Two people sign in with disposable passwords from separate Telnet clients and exchange messages. Disconnect and reconnect one user without interrupting the other or leaking old messages. |
+| 9 | Deliver a playable multiplayer MUD | Two players explore, talk and compete for one key. Check both views, exclusive pickup and access to the locked room. |
+
+### Smaller proofs with fresh verification
+
+The [focused #625 and #632 comparison](docs/evidence/source-cap-623-20261220/README.md#a-bounded-result-across-a-call)
+found smaller helper tasks but a larger dispatcher. Precise declared
+result ranges reached the caller. A wider result lost the needed fact.
+The audit detected a missing check and a count-preserving duplicate.
+Keep fresh whole-application verification and build. The broader
+[#625](https://github.com/berkeleynerd/silver/issues/625) and
+[#632](https://github.com/berkeleynerd/silver/issues/632) studies remain
+in Backlog.
+
+The [earlier measurements](docs/evidence/composition-601-20261218/README.md#measurements)
+showed that smaller functions helped on the largest Ada/SPARK example.
+The dispatcher still grew as it called more functions. Revisit caching
+only if repeated proof work remains costly after decomposition and the
+likely savings justify tracking and rechecking dependencies.
+
+### What could change the order
+
+The [#684 experiments](docs/evidence/segmented-positions-20261220/paired/README.md)
+showed that the installed project reader fails on a 2 GiB original
+before reaching proof. Even separate invocations have to load Main.
+The [#686 proof](docs/evidence/segmented-positions-20261220/endpoint/README.md)
+gives a terminating argument for two range endpoints in one family.
+Automatic proof for the whole language remains open.
+
+[Decision #687](https://github.com/berkeleynerd/silver/issues/687) asks
+whether to pursue removal of Silver's own byte ceiling within proven
+tool limits first. Arbitrarily large finite originals would require a
+different application proof and compilation path. Keep the 4,096-byte
+policy and [#119](https://github.com/berkeleynerd/silver/issues/119)
+deferral in force. The broader [#635](https://github.com/berkeleynerd/silver/issues/635)
+comparison remains deferred.
+
+Performance work can overlap suitable deliveries. Use the
+[five-delivery replay](docs/evidence/verification-queue-373-20261219/README.md)
+to investigate an expensive native proof under [#381](https://github.com/berkeleynerd/silver/issues/381)
+when justified. Run the [bounded queue pilot](docs/proof-iteration-efficiency.md#verification-queue-pilot--2026-12-19)
+in [#670](https://github.com/berkeleynerd/silver/issues/670) with the next
+compatible authorized increments after #661. Let the
+measurements determine whether to prioritize early diagnostics ([#435](https://github.com/berkeleynerd/silver/issues/435)),
+Lean checks ([#433](https://github.com/berkeleynerd/silver/issues/433)), validation records ([#541](https://github.com/berkeleynerd/silver/issues/541)) or application
+proof parallelism ([#432](https://github.com/berkeleynerd/silver/issues/432)). Revisit [#545](https://github.com/berkeleynerd/silver/issues/545) with the next suitable
+compiler change.
+
+### From bytes to application text
+
+For step 6, [#629](https://github.com/berkeleynerd/silver/issues/629) will
+study a [bounded byte interface](docs/session-memory.md#2026-12-20--keep-raw-bytes-inside-verified-libraries)
+inside Silver-owned SPARK libraries with full Bronze and Silver verification.
+Socket and file buffers must handle all 256 byte values. Track buffer
+capacity, bytes transferred and validated text length separately. Specify
+how callers observe partial transfers, end of input and failures.
+
+The Telnet library would decode commands and line endings across reads,
+validate the complete payload as printable ASCII and encode replies for
+the wire. A malformed or overlong line must never yield a valid command
+from a prefix or discarded suffix. A binary file copy must preserve every
+byte. Reading text records from a file needs its own framing and validation
+rules.
+
+Keep [local line input](language.md#bounded-local-line-input) and
+[startup arguments](language.md#command-line-initialization-and-path-requirements)
+unchanged. For example, the local reader treats CR as invalid even before
+LF. Silver applications would continue to use printable `Character` and
+`String` values. General-purpose byte operations for applications remain
+separate research.
+
+### Player storage and message queues
+
+For step 6, [start with concrete library operations](docs/session-memory.md#2026-12-20--start-with-fixed-player-slots-and-bounded-queues)
+that Silver applications can call. Use a fixed pool of player slots (#627)
+and a bounded first-in, first-out queue for each player's outgoing messages
+(#628). Implement these reusable libraries in SPARK with full Bronze and
+Silver verification. Specify what callers observe when slots or queues
+fill. Show that a new occupant cannot receive a previous player's messages,
+even after a disconnect during a partial write.
+
+Revisit [restricted generics #633](https://github.com/berkeleynerd/silver/issues/633)
+when multiple concrete implementations expose repeated code or proof work.
+Keep general dynamic allocation as longer-term research. Reconsider it if
+a measured application need exceeds what fixed storage can reasonably
+provide. These runtime bounds are separate from the source limit in #623.
+
+### Language candidates
+
+For step 7, use this order to break ties between capabilities that the
+examples need. Chat and the game can proceed as soon as their own
+prerequisites are in place.
+
+1. **Modularity.** [#455](https://github.com/berkeleynerd/silver/issues/455) → [#457](https://github.com/berkeleynerd/silver/issues/457) → [#446](https://github.com/berkeleynerd/silver/issues/446) for private package helpers, independent packages and calls from Main-local routines to package routines.
+   [Start with private helpers](docs/session-memory.md#2026-12-20--prioritize-private-helpers-before-multiple-packages)
+   so authors can split a large routine without exposing its parts in the
+   public interface. Revisit this order if #623 shows that keeping proof
+   tasks small requires separate packages or calls from local helpers
+   into a package.
+2. **Text and control flow.** [#448](https://github.com/berkeleynerd/silver/issues/448) → [#452](https://github.com/berkeleynerd/silver/issues/452) → [#454](https://github.com/berkeleynerd/silver/issues/454) → [#447](https://github.com/berkeleynerd/silver/issues/447) for named bounds, text construction, text parameters and early exits.
+   Apply the text operations to [validated application text](#from-bytes-to-application-text).
+3. **Collections.** [#451](https://github.com/berkeleynerd/silver/issues/451) → [#449](https://github.com/berkeleynerd/silver/issues/449) → [#450](https://github.com/berkeleynerd/silver/issues/450) → [#456](https://github.com/berkeleynerd/silver/issues/456) for Boolean arrays, initialization, array interfaces and package-owned state.
+4. **Startup options.** [#453](https://github.com/berkeleynerd/silver/issues/453) for bounded command-line text when needed.
+
+### Maintaining the sequence
+
+Revise the order here as decisions change. At each [handoff](docs/planning.md#delivery-batches),
+identify the next missing behavior or assurance gap and explain any change
+in priority. Record owner decisions in [session memory](docs/session-memory.md).
+Keep live status on the [board](https://github.com/users/berkeleynerd/projects/6).
+Bring only unresolved trade-offs to the owner. The
+[software factory](#optional-software-factory) remains deferred until
+Silver is closer to release.
+
 ## Playable multiplayer MUD
 
 The [owner's long-term priority](docs/session-memory.md#2026-12-18--prioritize-a-playable-multiplayer-mud)
@@ -36,33 +175,45 @@ bytes with no charged arithmetic or concatenation operators.
 [Linux checks and review](docs/evidence/scalar-workers-619-20261218/delivery/README.md) cover
 both declaration orders.
 
-A [scripted two-room adventure](docs/evidence/local-command-659-20261219/key.adb)
-now runs in Silver with inventory, a key and a locked door. It uses
-3,258 bytes and no charged operators. Only a separate Ada/SPARK probe
-accepts live commands. The [assessment](docs/research/local-command.md)
-led to the [bounded local input plan](docs/local-input.md). The owner
-selected this work with unchanged source and operator limits.
+The [scripted adventure](docs/research/local-command.md) now has a
+playable counterpart in [Lantern Tower](samples/lantern_tower.adb).
+It reads local commands for up to 24 turns, with inventory, a key and
+a locked door. Its 3,587 bytes use no charged arithmetic or concatenation
+operators. The [Linux validation and review](docs/evidence/line-input-667-20261219/README.md)
+cover the local command loop. [Source capacity](docs/research/segmented-positions.md)
+is still unresolved. Testing two independent sessions will also require
+transport and isolation for chat.
 
-**How we'll recognize progress.** These are proposed demonstrations for
-choosing future work. Their implementation and exact bounds remain open.
+**How we'll recognize progress.** The first demonstration works locally.
+The two multiplayer demonstrations guide future work. Their implementation
+and exact bounds remain open.
 
 | Demonstration | What a user can do | What to check |
 | --- | --- | --- |
-| Local command loop | Enter `look` and `go north` in one session and see the new room. | Read repeated bounded lines, preserve state across commands, reject malformed and overlong input safely and handle end of input. |
+| Local command loop | Enter `look`, take the key, unlock the door and enter `go north` to see the new room. | Read repeated bounded lines, preserve state across commands, reject malformed and overlong input safely and handle end of input. |
 | Two-user chat | Two people connect from separate terminals, choose distinct names and exchange messages. One leaves and rejoins while the other stays connected. | Compare both transcripts. Exercise a full session pool and a slow reader. A reused slot must not receive its previous occupant's messages. |
 | Playable multiplayer MUD | Two players explore rooms, talk to nearby players and race to pick up a key that opens a locked door. | Check both players' views. Only one player acquires the key, only its holder can unlock the door, and moving changes who hears speech. |
+
+**First networked demonstration.** The [owner chose](docs/session-memory.md#2026-12-20--target-telnet-for-the-first-networked-demo)
+plain Telnet over native TCP sockets to exercise Silver itself. The goal
+is for Silver to accept connections, handle Telnet commands, authenticate
+users, route messages and release sessions on disconnect. Test the
+[Rosetta Chat server](rosetta/c/chat-server/task.wiki) behaviors with real
+Telnet clients. These include nickname sign-on, broadcasts and notices
+when users join or leave. The Silver demo adds a simple password check.
+
+Telnet transmits passwords in cleartext. Use an isolated test environment
+and disposable credentials. Keep passwords out of chat, logs and retained
+transcripts. Defer SSH, encrypted transport and production deployment.
 
 **Proposed design.** Use bounded text buffers, a fixed set of player slots
 and one owner for shared world updates. Give each session a bounded output
 queue with explicit behavior when full. Keep session identity, routing and
-world rules in Silver. An external SSH gateway could handle authentication
-and transport. Before relying on it, specify its assumptions, observable
-effects and failure behavior under the [Oracle](oracle.md). Silver-owned
+world rules in Silver. Specify the operating system's socket behavior,
+failure outcomes and assumptions under the [Oracle](oracle.md). Silver-owned
 runtime adapters still require SPARK and full Bronze and Silver verification.
-Native sockets, persistent worlds, larger player counts and BBS features
-remain separate scope decisions.
-The [Rosetta Chat server](rosetta/c/chat-server/task.wiki) specifically
-requires Telnet. An SSH demo alone would leave that requirement open.
+Persistent worlds, larger player counts and BBS features remain separate
+scope decisions.
 
 Use the smallest representative program to identify the next obstacle.
 Today the [input interface](language.md#command-line-initialization-and-path-requirements)
@@ -92,17 +243,18 @@ obstacle and the next owner decision. Explain any change of direction.
 The [local command study #659](https://github.com/berkeleynerd/silver/issues/659)
 followed the [scalar worker merge](docs/session-memory.md#2026-12-19--merge-scalar-workers-and-assess-local-commands).
 The [first measurement](docs/evidence/local-command-659-20261219/README.md)
-found that existing finite loops handle the interaction. A real input
-operation needs explicit behavior for malformed or overlong lines,
-end of input and failure. In particular, remember EOF even when it
-terminates excess input. The [selected scope](docs/local-input.md) covers one sequential Main.
+found that existing finite loops handle the interaction. The
+[reader](docs/local-input.md) reports malformed or overlong lines,
+end of input and failure. It remembers EOF even when it terminates
+excess input. Its scope is one sequential Main.
 
-Keep [#623](https://github.com/berkeleynerd/silver/issues/623) open for
-larger workloads and [#629](https://github.com/berkeleynerd/silver/issues/629)
-for transport and file effects. Size two independent sessions before
-choosing a chat transport. The [capacity deferrals](#unbounded-programs)
-and [existing research scope](docs/session-memory.md#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research)
-stand.
+Use two independent sessions and a shared pickup as examples for
+[#623](https://github.com/berkeleynerd/silver/issues/623). Work on
+[eliminating the source cap](#unbounded-programs) can begin after #661
+even if both examples fit. Size the sessions before implementing transport.
+Use [#629](https://github.com/berkeleynerd/silver/issues/629) to define socket
+and Telnet behavior and [#630](https://github.com/berkeleynerd/silver/issues/630)
+to test independent progress and safe reconnection. File persistence can wait.
 
 Compare Silver, [Rattle](docs/research/rattle.md) and Rust checked by
 [Google Anneal](docs/research/anneal.md) on the cost of delivering the
@@ -157,13 +309,21 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Selected on 2026-12-19 — [bounded local input #661](https://github.com/berkeleynerd/silver/issues/661).**
-The [owner decision](docs/session-memory.md#2026-12-19--merge-the-adventure-study-and-implement-bounded-input)
-selects [milestone 32](https://github.com/berkeleynerd/silver/milestone/32)
-through independent review. The [plan](docs/local-input.md) calls for a
-playable single-user adventure. Compare payload widths before choosing
-one. Specify terminal state and failure behavior for repeated calls.
-The owner retains the feature merge decision.
+**Merged on 2026-12-20 — [bounded local input #661](https://github.com/berkeleynerd/silver/issues/661).**
+The [owner approved the merge](docs/session-memory.md#2026-12-20--merge-bounded-local-input)
+of [PR #673](https://github.com/berkeleynerd/silver/pull/673), completing
+[milestone 32](https://github.com/berkeleynerd/silver/milestone/32).
+The [implementation](docs/local-input.md)
+uses 64 printable bytes and at most 112 attempts per call following a
+[comparison of three widths](docs/evidence/local-input-663-20261219/README.md).
+EOF, read error and lost framing survive repeated calls.
+The [Rosetta assessment](rosetta/assessment-line-input-20261219.md)
+maps `bounded-line-input` to [#668](https://github.com/berkeleynerd/silver/issues/668).
+A bounded command session still leaves Input loop, three Keyboard input
+tasks and Chat server open.
+The [delivery record](docs/evidence/line-input-667-20261219/README.md)
+includes the focused repairs, full audits, regression and independent
+review. The [additional Carbon High review](docs/local-input.md#merge-and-additional-review) found no blocker.
 
 | Order | Required result | Issue |
 | --- | --- | --- |
@@ -172,6 +332,17 @@ The owner retains the feature merge decision.
 | 3 | Prove consumption, state changes and ordered effects | [#665](https://github.com/berkeleynerd/silver/issues/665) |
 | 4 | Establish report coverage, capacity and automatic discharge | [#666](https://github.com/berkeleynerd/silver/issues/666) |
 | 5 | Validate the adventure and all affected inputs, assess [Rosetta](https://github.com/berkeleynerd/silver/issues/668) and review independently | [#667](https://github.com/berkeleynerd/silver/issues/667) |
+
+**Investigated 2026-12-20 — [source-cap removal #623](https://github.com/berkeleynerd/silver/issues/623).**
+The [research result](docs/research/source-cap.md) and
+[replayable evidence](docs/evidence/source-cap-623-20261220/README.md)
+show why production stays at 4,096 bytes. The owner selected
+[the follow-up research](docs/session-memory.md#2026-12-20--follow-original-source-through-proof-and-build).
+[#684](https://github.com/berkeleynerd/silver/issues/684) traced actual
+positions and [#686](https://github.com/berkeleynerd/silver/issues/686)
+checked both endpoints in the 32-cell case. The [results and remaining
+decision](docs/research/segmented-positions.md#what-the-next-decision-changes)
+leave the [production sequence](#unbounded-programs) unselected.
 
 **Merged on 2026-12-19 — [scalar worker computation #615](https://github.com/berkeleynerd/silver/issues/615).**
 The [owner selected](docs/session-memory.md#2026-12-18--implement-scalar-worker-computation)
@@ -568,18 +739,10 @@ Worca remains stopped. No other feature proposal is removed by this priority.
 
 ### Build and proof performance tracking — 2026-11-29
 
-**Current assessment order, 2026-12-19.** Start with the cost of verifying
-the compiler under [#373](https://github.com/berkeleynerd/silver/issues/373).
-Use [#626](https://github.com/berkeleynerd/silver/issues/626)'s phase
-measurements on retained journals. The [five-delivery replay](docs/evidence/verification-queue-373-20261219/README.md)
-identifies repeated late native failures for diagnosis. Pursue one measured
-helper under [#381](https://github.com/berkeleynerd/silver/issues/381) if
-justified. After #661, use the next compatible group of authorized increments
-for [#670's bounded queue pilot](docs/proof-iteration-efficiency.md#verification-queue-pilot--2026-12-19).
-Start ready work as resources allow and compare with ordinary shared validation.
-Follow measured costs into Lean source checks (#433) or application proof
-workers (#432). The conditions on #382 and the separate scopes of #435
-and #475 below stand. The language delivery order and Oracle are unchanged.
+The [current assessment order](#what-could-change-the-order) reflects
+the [five-delivery replay](docs/evidence/verification-queue-373-20261219/README.md)
+and the [bounded pilot](docs/proof-iteration-efficiency.md#verification-queue-pilot--2026-12-19).
+The November plan below records the earlier priorities.
 
 **December 3 follow-up:** the owner-approved #466 review response records
 [#475](https://github.com/berkeleynerd/silver/issues/475) under #373 for the
@@ -778,6 +941,9 @@ Existing source and expression budgets, assurance requirements, broad stages
 and deferred capacity work retain their scope.
 
 ## Current development sequence
+
+For upcoming work, see the [execution order](#execution-order). The
+sections below record individual capabilities and their delivery history.
 
 ### Small nonrecursive scalar procedures
 
@@ -1186,11 +1352,9 @@ language, capacity and optional refactors remain unselected.
 [Rosetta progression](rosetta/progression.md) at the current 4,096-byte strict
 language: stage [#9](https://github.com/berkeleynerd/silver/issues/9), whose sample delivery
 is recorded below, then the next construct stage after its own scope and
-authorization. The strict/extended
-assurance-modes milestone (#88–#94 in the order below) follows on the owner's
-later instruction when the current bounds bind a needed program, and the
-deferred #119 strict-mode rule on its recorded trigger. See the
-[decision](docs/session-memory.md#2026-10-24--capacity-derivation-119-deferred-language-development-resumes).
+authorization. The [October decision](docs/session-memory.md#2026-10-24--capacity-derivation-119-deferred-language-development-resumes)
+deferred #119 and made #88–#94 conditional. The [December capacity plan](#unbounded-programs)
+supersedes the proposed order of introducing assurance modes.
 
 ### Rosetta samples using the current language
 
@@ -1373,6 +1537,56 @@ remains part of division's assurance within the existing bounds.
 
 ### Unbounded programs
 
+**Eliminate the aggregate source-byte cap, 2026-12-20.** The [owner decision](docs/session-memory.md#2026-12-20--eliminate-the-source-cap-after-661)
+selected [#623](https://github.com/berkeleynerd/silver/issues/623) after #661.
+The [initial result](docs/research/source-cap.md) records the blockers.
+The [follow-up](docs/research/segmented-positions.md) documents the first
+observed failure and [#687](https://github.com/berkeleynerd/silver/issues/687)
+tracks the remaining scope decision.
+The objective is one language with automatic Bronze and Silver verification
+for every admitted composition and no Silver-imposed source ceiling.
+A larger constant, a limit per file or an equivalent hidden budget would
+leave the problem unsolved.
+
+1. Use the [investigation plan](docs/unbounded-programs.md#eliminating-the-source-cap)
+   to isolate source volume from value size and proof complexity. Compare
+   input-sized storage, parameterized proofs and compositional verification.
+   Account for actual tool representations and physical resource failures.
+2. Produce a supported design with its remaining implementation obligations
+   or a reproducible account of the exact obstruction, failed remedies and
+   changes needed. Keep production unchanged while the argument is incomplete.
+3. Source-cap work no longer requires an application to hit the limit.
+   Production work still needs a later owner instruction. Keep #119 deferred.
+   If selected, address outcomes (#88), storage (#89), parameterized assurance
+   (#90) and tool limits (#91) before removing the source cap (#92).
+   Select payload changes (#93) separately. Validate the combined change
+   and obtain independent review in #94.
+
+**Reusing #119 research.** The [owner's decision](docs/session-memory.md#2026-12-20--reuse-capacity-research-selectively)
+allows a different architecture to meet the same guarantees without
+completing the entire deferred study. Preserve the [accepted research](https://github.com/berkeleynerd/silver/blob/f1920759b17dd328e1b8c71293002be9390d7d53/docs/evidence/retained-providers-auxiliaries-round92-20261024/README.md).
+Check native compilation ([#201](https://github.com/berkeleynerd/silver/issues/201)),
+proof generation and storage ([#202](https://github.com/berkeleynerd/silver/issues/202))
+and report configuration ([#212](https://github.com/berkeleynerd/silver/issues/212)).
+Keep all three deferred with #119.
+
+For each capacity risk, #623 must identify evidence that still applies,
+an equivalent proof, or a proof that the new design removes the dependency.
+Account for new risks as well. For example, streaming a report can remove
+the need to store it all at once while leaving a byte counter that can
+overflow. If a gap remains, identify the smallest part of the deferred
+work needed to close it and explain why.
+
+Before #92 can remove the cap, #90 and #91 must establish the full
+guarantee for the actual tools and every admitted composition, including
+dense programs. An unresolved obligation blocks removal.
+
+[Draft #147](https://github.com/berkeleynerd/silver/pull/147) remains a
+last resort. Revisit it only if research demonstrates why one guarantee
+is impractical at a needed scale and the owner elects to reconsider.
+Changing the Oracle requires explicit approval. Production stays at 4,096
+source bytes with the current checks and no extended mode.
+
 **Research assessed on 2026-12-18.** The [compositional verification
 study](docs/research/compositional-verification.md#where-size-still-matters)
 identifies source and value bounds that must be separated before raising
@@ -1389,12 +1603,10 @@ the remaining half estimated at 200–415M tokens before any production package.
 Accepted #119 evidence is frozen at the R92 checkpoint `f1920759b1`, tagged
 `evidence/119-r92-accepted-f1920759b1`; #119, its children and the open findings
 are deferred in Backlog. PR #121, which carried that checkpoint, was closed
-without merging on 2026-11-12; its branch and tags are kept. #88–#94 keep
-their conditional authorization but form the later assurance-modes milestone
-(extended mode with a crude sound envelope for the silent hard limits; strict mode
-stays at 4,096 bytes until #119's rule exists). The paragraphs below record the
-2026-10-17 direction and its production order as history; the decision entry
-records the re-sequencing, the resume trigger and what is not authorized.
+without merging on 2026-11-12; its branch and tags are kept.
+The October plan proposed extended mode for the first increase. The
+December decision above replaces that preference. The remaining October
+design notes in this section preserve the earlier proposals and evidence.
 
 **Retained-tool direction adopted; capacity design resumed.** The owner
 [selected](docs/session-memory.md#2026-10-17--retained-tool-capacity-direction-adopted)
@@ -1415,9 +1627,9 @@ These are conditional source facts, not native near-limit failures or safe
 admission thresholds. PR #109 and PR #116 preserve the completed research and
 reviews. Their external-support recommendation is superseded, not their evidence.
 
-The next technical work is
+The October 17 plan identified
 [#119 Derive capacity rules for unchanged tools](https://github.com/berkeleynerd/silver/issues/119),
-a design subpackage of #91 shared with #93. The
+a design subpackage of #91 shared with #93, as the next work. The
 [design contract](docs/research/retained-tool-capacity.md) requires a sound,
 decidable rule accounting for retained and temporary values, generated data,
 dependencies, phase-specific expansion, representation arithmetic and growth.
@@ -1426,9 +1638,9 @@ Prefer program-structure accounting and justify any conservative envelope.
 all compositions. No numerical aggregate cap or larger admission domain is selected.
 
 The selected literal-output native-build increment
-[#145](https://github.com/berkeleynerd/silver/issues/145) is technically complete
-and In review through [draft PR #121](https://github.com/berkeleynerd/silver/pull/121).
-**#119 is In progress** under the [2026-10-20 resumption](docs/session-memory.md#2026-10-20--capacity-goal-119-resumed-after-review-maintenance),
+[#145](https://github.com/berkeleynerd/silver/issues/145) reached technical
+completion on [PR #121](https://github.com/berkeleynerd/silver/pull/121).
+#119 resumed under the [2026-10-20 decision](docs/session-memory.md#2026-10-20--capacity-goal-119-resumed-after-review-maintenance),
 following the completed checkpoint-review maintenance.
 The [review disposition](docs/review-a3af180047-disposition.md) enumerates the
 remaining #119 obligations, shape-dependent accepted region, configuration
@@ -1453,8 +1665,7 @@ automatic discharge. A reporting-only boundary needs an explicit independence
 argument before it may be treated as inconclusive confirmation. These rules
 replace the former blanket confirmation-only producer-limit classification.
 
-The milestone's work packages retain their production order, with #119's design
-before any expanded membership:
+The original milestone placed #119's design before any expanded membership.
 
 1. **Scope and design [#87](https://github.com/berkeleynerd/silver/issues/87):**
    completed historical proposal and corrections; #117 selects the revised route.
@@ -1483,9 +1694,8 @@ before any expanded membership:
    complete stable native/Lean assurance, outcome/capacity validation, independent
    review and synchronized capability records before claiming support.
 
-#119 is the current design increment. The owner has also authorized production
-#88–#94 once the capacity rule is justified. Those packages remain unstarted,
-with their dependencies recorded; no further implementation go-ahead is needed.
+The October 24 deferral superseded the original start instructions.
+#119 remains deferred and #88–#94 remain unstarted.
 No external-tool change, Oracle amendment or arbitrary lower cap is selected.
 If complete sound capacity coverage cannot be established, report the exact
 missing obligation before removing the existing caps; optional confirmation

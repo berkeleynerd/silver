@@ -1,0 +1,24 @@
+{
+  "lean": {
+    "compared": {
+      "artifacts_sha256": 19108,
+      "tools_sha256": 2,
+      "tracked": 3305,
+      "workspace_inputs_sha256": 3188
+    },
+    "receipt": "55e50ddd8c5ebec90bde78f0cec1a32b0421e3014d1688515c2d17dd60f356cf",
+    "run": "20261220T034341-9dab65802cda"
+  },
+  "native": {
+    "compared": {
+      "flow": 2632,
+      "installation": 2608,
+      "proof": 22283,
+      "reports": 91,
+      "tools_sha256": 12,
+      "tracked": 168
+    },
+    "receipt": "f7cc05088f343d237096da21a09ea57a22e0a85df4a17d13bb5a6946a1341687",
+    "run": "20261220T034646-4a3831f00d92"
+  }
+}

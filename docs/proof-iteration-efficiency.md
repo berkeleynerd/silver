@@ -12,7 +12,7 @@ build, waits, retries and review where observed. Mark missing data and record
 actual inputs, tool settings, cache reuse, concurrent work and resources.
 Use [#381](https://github.com/berkeleynerd/silver/issues/381) for one
 measured native bottleneck if justified. The
-[roadmap](../roadmap.md#build-and-proof-performance-tracking--2026-11-29)
+[roadmap](../roadmap.md#what-could-change-the-order)
 sets the current assessment order.
 
 For [#670](https://github.com/berkeleynerd/silver/issues/670), compare the
@@ -70,12 +70,11 @@ delivery and Ravenscar/Jorvik order are unchanged.
 The owner approved reopening [#373](https://github.com/berkeleynerd/silver/issues/373)
 as the ongoing build/proof turnaround tracker, enriching #381/#382 and adding
 two bounded follow-ups. The [dated decision](session-memory.md#2026-11-29--reopen-373-for-build-and-proof-performance-tracking)
-selects planning and evidence organization now. Finish #416 / PR #424 before
-competing implementation or experiments; all five implementation children remain
-Backlog. The owner subsequently selected the
-[review refinements](reviews/review-performance-tickets-20261129.md) for ticket
-updates before returning to #424. This selects no new implementation milestone
-and preserves the Ravenscar order.
+covered planning and evidence organization. At that time the owner
+prioritized #416 / PR #424 over the five proposed workstreams, then
+selected the [review refinements](reviews/review-performance-tickets-20261129.md)
+for ticket updates before returning to #424. The plan preserved the
+Ravenscar order and selected no new implementation milestone.
 
 The November 21 reduced delivery remains complete through PR #406, merge
 `e554e1f088`. Milestone 24 and #377–#380, #383 and #384 stay closed. The reopened
@@ -83,7 +82,7 @@ umbrella and new follow-ups have no active delivery milestone; #381/#382 retain
 their historical milestone-24 association. The dated sections below preserve
 that completed phase and its evidence.
 
-| Assessment order | Workstream | Smallest useful question |
+| November 29 order | Workstream | Smallest useful question |
 | --- | --- | --- |
 | 1 | [#432 — application-proof parallelism](https://github.com/berkeleynerd/silver/issues/432) | First compare proof workers on one frozen generated project, adaptively 1 → 4 → 2 or 8 within the managed share; then integrate only a selected production policy. Keep build jobs unchanged. |
 | 2 | [#433 — Lean source-check cost](https://github.com/berkeleynerd/silver/issues/433) | Test the shared per-check scan/memory hypothesis on a small leaf before a large candidate; distinguish reduced work from factoring and dependency changes. |

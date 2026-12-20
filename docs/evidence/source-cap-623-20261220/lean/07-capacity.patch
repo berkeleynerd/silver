@@ -1,0 +1,24 @@
+--- Silver/ApplicationUnits.lean
++++ Silver/ApplicationUnits.lean
+@@ -112,7 +112,7 @@
+       (sources.units kind).first < (sources.units kind).after ∧
+       (sources.units kind).after ≤ sources.used + 1 := by
+   have layout := valid.2
+-  have positive := (valid.1.2.2 kind).1
++  have positive := (valid.1.2 kind).1
+   cases kind <;> simp only [Layout] at layout <;> omega
+
+ theorem Bundle.unitSource_eq_prefix_drop {sources : Bundle} (valid : sources.Valid)
+--- Silver/GuardedSemantics.lean
++++ Silver/GuardedSemantics.lean
+@@ -275,9 +275,8 @@
+
+ theorem default_fits_capacity {source : Source} {program : Program} (meaning : SourceMeaning source program) :
+     program.defaultValue.length ≤ program.capacity := by
+-  have consumed := literal_bounds meaning
++  have consumed := value_bounds meaning
+   have exactCapacity := capacity_exact meaning
+-  have bounded := meaning.1.2.1
+   omega
+
+ theorem default_is_message {source : Source} {program : Program} (meaning : SourceMeaning source program) :

@@ -7,7 +7,15 @@ package Silver_Libraries with SPARK_Mode => On is
    Max_Source_Length : constant Positive := 16_384;
    type Unit_Kind is
      (IO_Specification, IO_Implementation, Imported_Interface,
-      Arguments_Specification, Arguments_Implementation, Runtime_Interface);
+      Arguments_Specification, Arguments_Implementation, Runtime_Interface,
+      Input_Specification, Input_Implementation, Input_Interface);
+   --  The child and its private import belong only to the local input job.
+   --  A shorter selection leaves their slots empty, including on recheck.
+   function Last_Unit (With_Input : Boolean) return Unit_Kind is
+     (if With_Input then Input_Interface else Runtime_Interface);
+   function Last_Report (With_Input : Boolean) return Silver_Library_Reports.Report_Kind is
+     (if With_Input then Silver_Library_Reports.Input_Interface
+      else Silver_Library_Reports.Runtime_Interface);
    subtype Source_Buffer is String (1 .. Max_Source_Length);
    subtype Source_Length is Natural range 0 .. Max_Source_Length;
    type Buffer_Array is array (Unit_Kind) of Source_Buffer;
@@ -17,8 +25,8 @@ package Silver_Libraries with SPARK_Mode => On is
       Lengths : Length_Array;
    end record;
 
-   function Complete (Sources : Source_Set) return Boolean is
-     (for all Kind in Unit_Kind => Sources.Lengths (Kind) > 0);
+   function Complete (Sources : Source_Set; With_Input : Boolean := False) return Boolean is
+     (for all Kind in Unit_Kind => (Sources.Lengths (Kind) > 0) = (Kind <= Last_Unit (With_Input)));
    function Same_Bytes (Left, Right : Source_Set) return Boolean is
      (Left.Lengths = Right.Lengths
       and then (for all Kind in Unit_Kind =>
@@ -35,9 +43,10 @@ package Silver_Libraries with SPARK_Mode => On is
      with Global => null,
           Post => Expected_Source'Result'First = 1
             and then Expected_Source'Result'Length in 1 .. Max_Source_Length;
-   function Bound_To_Compiler (Sources : Source_Set) return Boolean is
-     (for all Kind in Unit_Kind =>
-        Sources.Bytes (Kind) (1 .. Sources.Lengths (Kind)) = Expected_Source (Kind));
+   function Bound_To_Compiler (Sources : Source_Set; With_Input : Boolean := False) return Boolean is
+     (Complete (Sources, With_Input) and then
+      (for all Kind in Unit_Kind'First .. Last_Unit (With_Input) =>
+        Sources.Bytes (Kind) (1 .. Sources.Lengths (Kind)) = Expected_Source (Kind)));
 
    --  These observations come from actual returned read/write results.
    Captured, Checked : Source_Set :=
@@ -49,14 +58,15 @@ package Silver_Libraries with SPARK_Mode => On is
      of Silver_Report_Reader.Model.Byte_Sequences.Sequence with Ghost => Static;
    Raw_Reports : Raw_Report_Array :=
      (others => Silver_Report_Reader.Model.Byte_Sequences.Empty_Sequence) with Ghost => Static;
-   function Audited_Raw_Reports return Boolean is
-     (for all Kind in Silver_Library_Reports.Report_Kind =>
+   function Audited_Raw_Reports (With_Input : Boolean := False) return Boolean is
+     (for all Kind in Silver_Library_Reports.Report_Kind'First .. Last_Report (With_Input) =>
        Silver_Library_Reports.Unbounded_Runtime_Report_Policy (Raw_Reports (Kind), Kind))
      with Ghost => Static;
    All_Written, Proof_Complete : Boolean := False with Ghost => Static;
 
 
-   procedure Check_Proof_Evidence (Directory : String; Success : out Boolean)
+   procedure Check_Proof_Evidence
+     (Directory : String; Success : out Boolean; With_Input : Boolean := False)
      with Global => (In_Out => Ada.Text_IO.File_System,
                      Output => (Silver_Report_Reader.Raw_Bytes,
                                 Silver_Report_Reader.Projected_Bytes,
@@ -69,21 +79,24 @@ package Silver_Libraries with SPARK_Mode => On is
           Pre => Valid_Directory (Directory)
             and then Directory'Length <= Silver_Platform.Max_Path_Length - 45,
           Post => (Static => Success = Proof_Complete
-            and then (if Success then Audited_Raw_Reports
-              and then (for all Kind in Silver_Library_Reports.Report_Kind => Accepted_Reports (Kind))));
+            and then (if Success then Audited_Raw_Reports (With_Input)
+              and then (for all Kind in Silver_Library_Reports.Report_Kind'First .. Last_Report (With_Input) =>
+                Accepted_Reports (Kind))));
 
    procedure Same_Sources
-     (Directory : String; Expected : Source_Set; Success : out Boolean)
+     (Directory : String; Expected : Source_Set; Success : out Boolean;
+      With_Input : Boolean := False)
      with Global => (In_Out => Ada.Text_IO.File_System,
                      Output => (Silver_Platform.Read_Bytes, Silver_Platform.Read_Count,
                                 Silver_Platform.Read_Ended, Silver_Platform.Read_Closed,
                                 Checked)),
-          Pre => Valid_Directory (Directory) and then Complete (Expected),
+          Pre => Valid_Directory (Directory) and then Complete (Expected, With_Input),
           Post => (Static => (if Success then Same_Bytes (Checked, Expected)
-            and then Bound_To_Compiler (Checked) = Bound_To_Compiler (Expected)));
+            and then Bound_To_Compiler (Checked, With_Input) = Bound_To_Compiler (Expected, With_Input)));
 
    procedure Capture_And_Snapshot
-     (Directory : String; Sources : out Source_Set; Success : out Boolean)
+     (Directory : String; Sources : out Source_Set; Success : out Boolean;
+      With_Input : Boolean := False)
      with Global => (In_Out => (Ada.Text_IO.File_System,
                                 Silver_Platform.Read_Bytes, Silver_Platform.Read_Count,
                                 Silver_Platform.Read_Ended, Silver_Platform.Read_Closed,
@@ -91,8 +104,8 @@ package Silver_Libraries with SPARK_Mode => On is
                                 Silver_Platform.Write_Closed),
                      Output => (Captured, Checked, All_Written)),
           Pre => Valid_Directory (Directory),
-          Post => (Runtime => Complete (Sources) = Success,
+          Post => (Runtime => Complete (Sources, With_Input) = Success,
                    Static => (if Success then
                      Same_Bytes (Captured, Sources) and then Same_Bytes (Checked, Sources)
-                     and then Bound_To_Compiler (Sources) and then All_Written));
+                     and then Bound_To_Compiler (Sources, With_Input) and then All_Written));
 end Silver_Libraries;

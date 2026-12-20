@@ -92,7 +92,7 @@ keeps the pinned frontend premise consistent with the admitted bytes.
 
 The recorded Linux report-capacity checks used an 8 MiB process stack. `compile`
 and `run` reuse a 256 MiB library-level buffer for retained Main and package
-audit data. The four runtime reports reuse a separate 262,144-byte local
+audit data. The runtime reports each reuse a separate 262,144-byte local
 buffer. The driver's one-based application report slices take the auditor's
 direct path without a report-sized stack copy. The
 generic non-one-based path retains a rebasing copy in a separate frame; the
@@ -1534,6 +1534,33 @@ unsafe expression after a join. No new runtime operation or external dependency
 is introduced. Context alternatives and extra initializer-call placements remain
 later work. [branches.md](branches.md) tracks the final integrated checkpoint.
 
+#### Standard input
+
+The [bounded line form](../language.md#bounded-local-line-input) owns
+standard input exclusively. The verified child calls the unverified
+POSIX `read` symbol through [Silver_Input_Libc](../src/silver_input_libc.ads).
+The LP64 C binding passes descriptor 0 as `int`, the address of one
+writable `unsigned char` and a `size_t` count of 1. The signed result
+fits C `long`. On a return of 1 exactly one byte has been consumed
+and written. A return of 0 signals EOF. The reader treats any other
+return as an error, including interrupted or nonblocking reads. It
+does not retry or interpret `errno`. The external call must respect
+the buffer extent, calling convention and modeled file-system effects.
+
+The environment supplies the actual byte stream, including any
+terminal line discipline or redirection. Assume stable descriptor
+ownership, no competing readers or descriptor reassignment, and
+no asynchronous termination by a signal. The operation can block
+indefinitely. The 112-attempt bound applies per application call.
+The first EOF permanently closes this reader to more requests,
+including at a terminal where later input could otherwise be read.
+The output and process-status assumptions still apply. A completed
+flush gives no guarantee of human receipt. The model makes no claim
+about latency, keystroke order before terminal processing, network
+framing or confidential input.
+
+#### Runtime selection
+
 Every output composition selects the verified `Silver_IO` and
 `Silver_Arguments` specifications/bodies and the `Silver_Output_Libc` and
 `Silver_Runtime` interfaces. Their source
@@ -1545,6 +1572,8 @@ the authoritative files. Refresh bootstrap, rebuild and both audits after edits.
 This assumes a compiler built from those audited inputs; binary attestation
 remains deferred. The generated project explicitly selects `main.adb`, those
 six files and, for package applications, the selected specification and body.
+For the line reader it adds `silver_io-input.ads`, `silver_io-input.adb` and
+`silver_input_libc.ads` under the same capture and equality checks.
 It excludes caller-planted library replacements. The [protected route](#library-level-protected-object-boundary)
 also selects the compiler-owned configuration for proof and build.
 Null programs select no library files.
@@ -1589,7 +1618,10 @@ and absence of hostile concurrent replacement inside the private workspace are
 part of the external trust assumptions.
 
 For output, `Silver_Library_Reports.Complete_Runtime_Proof` additionally audits
-all four library reports. It checks immediate required fields, completed analysis,
+the four common library reports. The input form additionally requires the
+child implementation and its single-import interface. The reader's sites
+are fixed by [Silver_Input_Reports](../src/silver_input_reports.ads).
+The policy checks immediate required fields, completed analysis,
 no skipped checks, `pragma Assume` or warnings; approved dependency predicates,
 exact selected
 entity coverage and each flow/proof record. The IO report requires package and
@@ -1965,8 +1997,8 @@ execution/native-contract or external-tool premises described above.
 Handwritten modules fix the source bindings for the actual recognizer
 specifications/bodies, lexical and context/name helpers, bounded and scalar
 integer literals, scalar expressions, length intervals, path facts, Image theory,
-scanner, templates and file transformation, and the six selected runtime library
-files. The `Silver.AuthoritativeSource` facade imports
+scanner, templates and file transformation, the six common library files
+and the three additional input files. The `Silver.AuthoritativeSource` facade imports
 all bindings; each certificate imports only its own binding. The certificate
 generator emits candidate reconstruction data and cannot select replacement bindings. Lean
 checks that every source byte, including comments and literals, belongs to

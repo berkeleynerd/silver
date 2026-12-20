@@ -1,0 +1,52 @@
+--- Silver/ApplicationUnits.lean
++++ Silver/ApplicationUnits.lean
+@@ -126,7 +126,6 @@
+ theorem Bundle.prefix_length {sources : Bundle} (valid : sources.Valid) (kind : UnitKind) :
+     (sources.prefix kind).length = (sources.units kind).after - 1 := by
+   have bounds := sources.span_bounds valid kind
+-  have used := valid.1.2.1
+   simp only [Bundle.prefix, List.length_take, valid.1.1]
+   omega
+
+--- Silver/GuardedObligations.lean
++++ Silver/GuardedObligations.lean
+@@ -58,11 +58,11 @@
+   · split <;> omega
+
+ def rangeObligations (program : Program) : List RangeObligation :=
+-  [⟨program.leading.length, maxSourceLength⟩,
+-   ⟨program.leading.length + program.trailing.length, maxSourceLength⟩]
++  [⟨program.leading.length, valueLimit⟩,
++   ⟨program.leading.length + program.trailing.length, valueLimit⟩]
+
+ def uniformRangeObligations : List RangeObligation :=
+-  [⟨maxSourceLength, maxSourceLength⟩, ⟨maxSourceLength + maxSourceLength, maxSourceLength⟩]
++  [⟨valueLimit, valueLimit⟩, ⟨valueLimit + valueLimit, valueLimit⟩]
+
+ /-- Coefficient domination is independent of solver success. It establishes
+ that each program-specific range schema lies within the uniformly checked one. -/
+@@ -91,10 +91,10 @@
+   intro check member
+   simp only [rangeObligations, List.mem_cons, List.not_mem_nil, or_false] at member
+   rcases member with rfl | rfl
+-  · refine ⟨⟨maxSourceLength, maxSourceLength⟩, by simp [uniformRangeObligations], ?_⟩
++  · refine ⟨⟨valueLimit, valueLimit⟩, by simp [uniformRangeObligations], ?_⟩
+     simp only [RangeObligation.Refines]
+     constructor <;> omega
+-  · refine ⟨⟨maxSourceLength + maxSourceLength, maxSourceLength⟩, by simp [uniformRangeObligations], ?_⟩
++  · refine ⟨⟨valueLimit + valueLimit, valueLimit⟩, by simp [uniformRangeObligations], ?_⟩
+     simp only [RangeObligation.Refines]
+     constructor <;> omega
+
+@@ -128,9 +128,9 @@
+     program.leading.length + (selected arguments program).length + program.trailing.length ≤ guaranteedIntegerLast := by
+   have domain := (Arguments.Runtime.message_iff _).mp
+     (Arguments.Runtime.initializer_domain arguments program.defaultValue)
+-  have first := range_obligations_valid meaning ⟨program.leading.length, maxSourceLength⟩
++  have first := range_obligations_valid meaning ⟨program.leading.length, valueLimit⟩
+     (by simp [rangeObligations]) (selected arguments program).length domain.1
+-  have last := range_obligations_valid meaning ⟨program.leading.length + program.trailing.length, maxSourceLength⟩
++  have last := range_obligations_valid meaning ⟨program.leading.length + program.trailing.length, valueLimit⟩
+     (by simp [rangeObligations]) (selected arguments program).length domain.1
+   change program.leading.length + (selected arguments program).length ≤ guaranteedIntegerLast at first
+   change program.leading.length + program.trailing.length + (selected arguments program).length ≤ guaranteedIntegerLast at last

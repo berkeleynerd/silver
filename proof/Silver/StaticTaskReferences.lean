@@ -1,6 +1,7 @@
 module
 
 public import Silver.StaticTaskClaims
+public import Silver.LocalInputPolicyDispatch
 public meta import Silver.ProtectedToolLiterals
 
 @[expose] public section
@@ -374,16 +375,17 @@ def Need.render : Need → List Char
 
 def Program.renderScope (p : Program) : List Char :=
   driver_chars% r###"   function Claim_Scope (Kind : Audit_Kind) return Reference_Scope is
-     (if Kind in Application_Audit then (Origin => "### ++
+     (if Kind in Application_Audit | Reader_Body | Input_Libc_Interface then
+        (Origin => "### ++
   p.claimScope.render ++
-  driver_chars% r###", Owner => Unknown, Uses => Names.No_Operations)
+  driver_chars% r###", Job => Kind, Owner => Unknown, Uses => Names.No_Operations)
       else Library_Scope);
 
    function Assumption_Scope
      (Owner : Entity_Kind; Kind : Audit_Kind; Check : Main_Dependency_Check;
       Procedures : Procedure_Metadata; Context : Application_Context; Effects_Claim : Boolean) return Reference_Scope is
-     (if Kind not in Application_Audit then Library_Scope
-      else (Origin => (if Effects_Claim then "### ++
+     (if Kind not in Application_Audit | Reader_Body | Input_Libc_Interface then Library_Scope
+      else (Job => Kind, Origin => (if Effects_Claim then "### ++
   p.effectsScope.render ++
   driver_chars% r###" else "### ++
   p.ordinaryScope.render ++
@@ -401,7 +403,8 @@ def Program.renderScope (p : Program) : List Char :=
    function Permitted_Reference
      (Name : Entity_Kind; Scope : Reference_Scope; Is_Post, Is_Effects : Boolean;
       Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean is
-     (if Context.Workers.Count /= 0 then
+     ("### ++ Silver.LocalInput.Policy.Code.permissions ++
+  driver_chars% r###"elsif Context.Workers.Count /= 0 then
         not Is_Post and then
           (case Scope.Origin is
              when "### ++
@@ -447,7 +450,9 @@ def Program.renderPolicy (p : Program) : List Char :=
 def Program.renderSets (p : Program) : List Char :=
   driver_chars% r###"   function Protected_Assumptions
      (Kind : List_Kind; Scope : Reference_Scope; Context : Application_Context) return Boolean is
-     (Kind = References and then Context.Protected_Object /= Packages.No_Name
+     (Kind = References and then
+       (Context.Protected_Object /= Packages.No_Name or else Scope.Job in "### ++ Silver.LocalInput.Policy.Code.selected ++
+  driver_chars% r###")
       and then Scope.Origin in "### ++
   Origin.ordinary.render ++
   driver_chars% r###" | "### ++
@@ -487,7 +492,8 @@ def Program.renderSets (p : Program) : List Char :=
    --  accept a report that dropped both references to one callee.
    function Complete_Assumptions
      (Seen : Assumption_Sets; Scope : Reference_Scope; Context : Application_Context) return Boolean is
-     ((not Time_Owner (Scope.Owner, Context) or else
+     ("### ++ Silver.LocalInput.Policy.Code.assumptions ++
+  driver_chars% r###"(not Time_Owner (Scope.Owner, Context) or else
          (Seen (Procedure_Entity_Base + 1) (Effects_Token)
           and then (for all T in Time_Entity => Seen (T) (Effects_Token))))
       and then (for all Target in Entity_Kind =>

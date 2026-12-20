@@ -1,5 +1,22 @@
 # Session memory
 
+## 2026-12-20 — Follow original source through proof and build
+
+After [#623](research/source-cap.md), the owner said **“Proceed. Drive
+this process through related tickets systematically stopping only when
+my judgement is required.”** The owner also permitted Gemini Carbon High,
+including orchestration, when useful.
+
+Start with [#684](https://github.com/berkeleynerd/silver/issues/684),
+the [segmented source test](research/source-cap.md#candidate-design-and-what-would-falsify-it)
+under #89 and #91. Follow the evidence through the related proof, identity
+and completion questions in the [capacity plan](unbounded-programs.md#eliminating-the-source-cap).
+Use the existing Oracle. Keep the production policy in force until its
+replacement is justified. A higher cap, an unverified Silver-owned tool
+or a change in the trusted boundary cannot be assumed. Keep #93 separate,
+#119 and the factory deferred. Bring any necessary change of direction
+or external commitment to the owner.
+
 ## 2026-12-19 — Measure compiler verification cost and trial a bounded queue
 
 The owner approved revising [#373](https://github.com/berkeleynerd/silver/issues/373)
@@ -16,6 +33,18 @@ service is authorized.
 
 ## 2026-12-19 — Merge the adventure study and implement bounded input
 
+### 2026-12-20 — Merge bounded local input
+
+After the [additional Carbon High review](local-input.md#merge-and-additional-review),
+the owner said **“Merge approved.”** [PR #673](https://github.com/berkeleynerd/silver/pull/673)
+merged into `main` at [`8d25fb7824`](https://github.com/berkeleynerd/silver/commit/8d25fb7824eb2bdbf1fc903c23980ad6346312b7)
+with the exact tree of reviewed head `90c2caa25f`. This completes
+[bounded local input #661](https://github.com/berkeleynerd/silver/issues/661)
+and [milestone 32](https://github.com/berkeleynerd/silver/milestone/32).
+The approval applies to #673 only.
+
+### Original scope on 2026-12-19
+
 The owner instructed **“Merge and proceed.”** following the
 [local command assessment](research/local-command.md) and the
 recommendation to implement [#661](https://github.com/berkeleynerd/silver/issues/661).
@@ -27,6 +56,155 @@ local reads in sequential Main through a validated, independently
 reviewed PR. Use a playable single-user dungeon as the driver.
 Preserve existing application limits, the Oracle and factory deferral.
 The owner retains the new feature merge decision.
+
+## 2026-12-20 — Keep raw bytes inside verified libraries
+
+The owner approved the [I/O design direction](../roadmap.md#from-bytes-to-application-text)
+for [#629](https://github.com/berkeleynerd/silver/issues/629). Use distinct
+bounded byte buffers inside fully verified Silver-owned SPARK libraries
+for sockets and files. The libraries handle protocol framing and expose
+only validated printable text to Silver applications. Preserve the existing
+`Character` and `String` guarantees in #448, #452 and #454. Keep #453
+specific to command-line text. General-purpose application byte operations
+remain separate research. This decision selects no implementation and
+leaves the Oracle and execution order unchanged.
+
+## 2026-12-20 — Start with fixed player slots and bounded queues
+
+The owner approved the [collection research order](../roadmap.md#player-storage-and-message-queues).
+Start with fixed player slots (#627) and bounded outgoing queues (#628)
+in reusable, fully verified SPARK libraries callable from Silver. Revisit
+restricted generics (#633) when concrete implementations demonstrate a
+need for reuse. General dynamic allocation remains longer-term research.
+This records the preferred design and leaves implementation unselected.
+
+## 2026-12-20 — Target Telnet for the first networked demo
+
+The owner chose plain Telnet over native TCP sockets with simple password
+authentication for [two-user chat](../roadmap.md#playable-multiplayer-mud).
+The aim is to exercise Silver's own connection handling, authentication,
+routing and session cleanup. Use isolated tests and disposable credentials
+because Telnet sends passwords in cleartext. Defer SSH and production
+security work. [#629](https://github.com/berkeleynerd/silver/issues/629)
+and [#630](https://github.com/berkeleynerd/silver/issues/630) carry the
+research questions. The #661 → #623 order, Oracle and current language
+remain unchanged. This decision authorizes no implementation or merge.
+
+## 2026-12-20 — Prioritize private helpers before multiple packages
+
+The owner approved the [modularity order](../roadmap.md#language-candidates)
+#455 → #457 → #446, subject to findings from #623. The
+[Ada/SPARK comparison](evidence/composition-601-20261218/README.md#measurements)
+found similar proof times for the same small functions in one package
+and in separate packages on the largest workload. It did not test private
+visibility. Private helpers would let authors split routines while keeping
+the public interface small. All three proposals remain in Backlog.
+This changes planning priority only.
+
+## 2026-12-20 — Measure repeated parsing during source cap research
+
+The owner approved adding the [procedure call experiment](unbounded-programs.md#admission-cost-of-procedure-calls)
+from [#398](https://github.com/berkeleynerd/silver/issues/398) to
+[#623](https://github.com/berkeleynerd/silver/issues/623). Removing the
+source cap could amplify the cost of checking the same expression for
+several writable arguments. Measure the current compiler before deciding
+whether a repair is worthwhile. The repair remains deferred.
+
+## 2026-12-20 — Test smaller proofs before proof caching
+
+The owner approved [moving two questions into #623](../roadmap.md#smaller-proofs-with-fresh-verification).
+Test automatically derived function contracts from
+[#625](https://github.com/berkeleynerd/silver/issues/625) and use
+[#632](https://github.com/berkeleynerd/silver/issues/632) to check for
+lost obligations. Keep fresh whole-application verification. Defer proof
+caching under [#624](https://github.com/berkeleynerd/silver/issues/624)
+until measurements justify the additional complexity. This selects the
+focused research after #661. Broader implementation and merge decisions
+remain open.
+
+## 2026-12-20 — Investigate solver workload and proof certificates
+
+The owner approved asking [#623](https://github.com/berkeleynerd/silver/issues/623)
+whether larger programs can generate more checks while keeping the work
+for each solver task bounded. Start with the existing SPARK and Lean path.
+Use [#635](https://github.com/berkeleynerd/silver/issues/635) to assess
+independent certificate checking against a concrete gap. A checker can
+validate a supplied proof. Automatic production of a proof for every
+required check remains a [separate obligation](assurance.md#automatic-completion-and-the-external-boundary).
+This research selects no new tooling or change to the Oracle.
+
+## 2026-12-20 — Reuse capacity research selectively
+
+The owner approved [assessing each capacity obligation](../roadmap.md#unbounded-programs)
+in [#623](https://github.com/berkeleynerd/silver/issues/623). This supersedes
+the [October requirement](#2026-10-24--capacity-derivation-119-deferred-language-development-resumes)
+to finish all of #119 before admitting dense programs beyond measured
+prover reach. A different architecture may establish the same guarantees
+or prove that a dependency no longer exists. Every remaining obligation
+still needs proof under the Oracle before #92 can remove the source cap.
+
+Keep #119, #201, #202 and #212 deferred. Preserve the
+[frozen evidence](#2026-11-12--draft-pr-121-closed-without-merging-119s-record-stays-at-its-tag).
+Reconsider only work shown to be necessary. This decision starts no
+deferred work and authorizes no production change or merge.
+
+## 2026-12-20 — Maintain the execution order in the roadmap
+
+The owner asked to [record the sequence](../roadmap.md#execution-order)
+now and revise it as the remaining decisions are resolved. Finish
+[#661](https://github.com/berkeleynerd/silver/issues/661) first, then use
+[#623](https://github.com/berkeleynerd/silver/issues/623) to measure which proofs
+need to change and determine how to eliminate the source cap. Keep the
+later steps provisional. Two-user chat is the intermediate demonstration
+on the way to the playable multiplayer MUD. Bring only exceptions that
+need owner judgment. This records priorities without selecting further
+implementation work or authorizing a merge.
+
+## 2026-12-20 — Run and merge the source-cap investigation
+
+After #661 the owner said **“Proceed. Merge it whenever is appropriate.”**
+[Planning PR #672](https://github.com/berkeleynerd/silver/pull/672)
+merged at `23c14e91a9`. The authorization covers the isolated
+[#623 investigation](research/source-cap.md), review and merge of its
+evidence. The study includes the focused questions from #625 and #632
+and a [measurement of #398](evidence/source-cap-623-20261220/README.md#procedure-argument-cost).
+The latter repair remains deferred. Production removal is blocked.
+The authorization leaves #88–#94 unselected, #119 deferred and the
+Oracle intact. The [next proposed test](research/source-cap.md#candidate-design-and-what-would-falsify-it)
+requires a separate selection.
+
+## 2026-12-20 — Eliminate the source cap after #661
+
+The owner said **“I don't want to raise the limit. I want it eliminated.”**
+They selected [#623](https://github.com/berkeleynerd/silver/issues/623) as
+the [next unit after #661](../roadmap.md#near-term-feature-queue) and
+removed the requirement that a representative application first exceed
+the source limit. This supersedes that part of the earlier capacity plans.
+The [objective](unbounded-programs.md#eliminating-the-source-cap) is to
+remove Silver's fixed aggregate source-byte ceiling while preserving
+automatic verification for every admitted composition. If blocked,
+identify the exact failure, evidence, attempted remedies and remaining work.
+A higher ceiling does not achieve the objective.
+
+Keep #119 deferred, #93 separate and extended mode a last resort. The
+current language, Oracle and production checks stand. This selects #623
+without starting the production packages or authorizing a merge.
+
+## 2026-12-19 — Keep automatic verification uniform as applications grow
+
+The owner approved pursuing larger programs under the existing
+[Oracle](../oracle.md) first and described extended mode as **“a break-glass
+effort.”** The [capacity plan](unbounded-programs.md#one-guarantee-for-larger-programs)
+supersedes the October preference for expanding through two modes.
+Use [#623](https://github.com/berkeleynerd/silver/issues/623) to identify
+a real application constraint and assess decomposition, parameterized proofs
+and compiler storage under one guarantee. Reconsider [draft #147](https://github.com/berkeleynerd/silver/pull/147)
+only if evidence shows that route is impractical at a needed scale and the
+owner chooses to revisit it. Any Oracle amendment still requires explicit
+owner approval. The [roadmap](../roadmap.md#unbounded-programs) retains the
+production limits, #119 deferral and existing conditions for starting
+#88–#94. This planning decision authorizes no implementation or merge.
+
 ## 2026-12-19 — Merge scalar workers and assess local commands
 
 The owner selected **“Merge #658, then run the assessment.”**

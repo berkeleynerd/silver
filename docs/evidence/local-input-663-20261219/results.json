@@ -1,0 +1,396 @@
+{
+  "cases": [
+    {
+      "admission": {
+        "alias": {
+          "accepted": true,
+          "bytes": 2560,
+          "sha256": "eb63b82602a94e2e9d1cbd9f520ab11292913cf92455410c285e5e7cb2833ad6"
+        },
+        "baseline": {
+          "accepted": true,
+          "bytes": 2485,
+          "sha256": "9e93cc12da91891181acda6f99beadc78286eb4febd4415787be6e39678c62ea"
+        },
+        "live": {
+          "accepted": false,
+          "bytes": 2605,
+          "sha256": "f88d2d3e4e6c90dad76a50187c289dc6c371b6e9f6dbc85859b4ffb479fe0aa3"
+        },
+        "long": {
+          "accepted": false,
+          "bytes": 2564,
+          "sha256": "f31d0879406877760173ae86dfceb6fba92658bd0e18f308caac39ea5dc63e42"
+        },
+        "proposed": {
+          "accepted": false,
+          "bytes": 2593,
+          "sha256": "160bfd52c8b193078b76600639b79247e6fac169bce4cab91a68e0b22940b967"
+        }
+      },
+      "attempts": 64,
+      "build": {
+        "available_mib": 61687,
+        "disk_mib": 12992,
+        "elapsed_s": 0.64,
+        "gnatprove_span_s": null,
+        "gnatwhy3_bytes": 0,
+        "min_available_mib": 61656,
+        "samples": 24,
+        "tree_bytes": 62152704
+      },
+      "by_unit": {
+        "console": {
+          "flow": 5,
+          "proof": 12
+        },
+        "main": {
+          "flow": 0,
+          "proof": 8
+        },
+        "silver_io": {
+          "flow": 12,
+          "proof": 36
+        },
+        "silver_output_libc": {
+          "flow": 0,
+          "proof": 0
+        }
+      },
+      "largest_order_bytes": 953485,
+      "options": [
+        "--subdirs=explore",
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=continue",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--steps=100000",
+        "--timeout=0",
+        "--memlimit=4000",
+        "-j1",
+        "--no-loop-unrolling",
+        "--no-inlining"
+      ],
+      "orders": 4,
+      "passed": [
+        "empty-stream",
+        "empty-line",
+        "printable-boundaries",
+        "raw-nonprintable",
+        "long-phrase",
+        "exact",
+        "one-over",
+        "partial",
+        "overlong-eof",
+        "last-lf",
+        "late-lf",
+        "suffix",
+        "turn-limit",
+        "alternating",
+        "read-error"
+      ],
+      "payload": 16,
+      "proof": {
+        "available_mib": 61666,
+        "disk_mib": 12992,
+        "elapsed_s": 10.776,
+        "gnatprove_span_s": 10.748,
+        "gnatwhy3_bytes": 120393728,
+        "min_available_mib": 61538,
+        "samples": 342,
+        "tree_bytes": 217624576
+      },
+      "sha256": {
+        "build.log": "dbd7b0d4cb0ac4b08407761d469f8998c865e1f7ebc63efc280f96f40bb3dd58",
+        "console.adb": "81d7858ed9a57c820ad4102a65cc91bf5e73457b0bf0abf1fd3dc9004847edf5",
+        "console.ads": "d1148c2113f47eae6bdbef14dbb629a3d385afd801cb7b6f2a2eeb3607379910",
+        "console.spark": "3b503c602c90142212ddf4dd6f0d1bac59186ad65137976a47270104cfe52291",
+        "gnatprove.out": "f4941df82a04fc0ca52ef0bf11c2b7c4966695aced993dbba2aa4eff6bfe8fb7",
+        "gnatprove.sarif": "08b199bb71109c905f12172376b4357909298fefb26ce90f727277cdd9fa0c51",
+        "main": "35025a37a51fd622bdbaf67ebfc678a283447f6995766b600bdf9fc77e22ce38",
+        "main.adb": "f88d2d3e4e6c90dad76a50187c289dc6c371b6e9f6dbc85859b4ffb479fe0aa3",
+        "main.spark": "552cf7e7546e0bc3ee30ef31a08ed0c08d7e82f354aa08f69b80485407be7814",
+        "probe.gpr": "240b7fb7f752a7b9073946929854bf623e5cee08aa4dd519c653a9b9ff837c09",
+        "proof.log": "f788a0ab99bb25f016b5dbfa4d64f06dc4288b26a813aa72ca849fdf2b682c2d",
+        "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+        "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+        "silver_io.spark": "721a5b4b02f8bbca9618efce6c66a731bce1343533728df65a8035cbfc9bf270",
+        "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+        "silver_output_libc.spark": "d23d3a92d61864e8a2a75cf68d847a5b5d06cfb221d0a4ace86b54c30db8ebec"
+      },
+      "spark_bytes": 94486,
+      "version": "FSF 16.1.0",
+      "warnings": [
+        "initialization of \"Line\" has no effect",
+        "initialization of \"N\" has no effect",
+        "initialization of \"Status\" has no effect"
+      ],
+      "why3_goals": 207
+    },
+    {
+      "admission": {
+        "alias": {
+          "accepted": true,
+          "bytes": 2608,
+          "sha256": "28a5b082b5dbb30e55e890442cae45bb6cf7b322053d498821d121872211cfd1"
+        },
+        "baseline": {
+          "accepted": true,
+          "bytes": 2533,
+          "sha256": "c71d741c9c17eb5559cca4cc97be2c683f358eefed0cd3e63e8bc29c89772305"
+        },
+        "live": {
+          "accepted": false,
+          "bytes": 2653,
+          "sha256": "50ceb14ed2fb784f80b6ff7534eb7cd6698cb999d4821760265ead638bed6627"
+        },
+        "long": {
+          "accepted": true,
+          "bytes": 2612,
+          "sha256": "7ab7845783775ef69bba156e5ee44d985a2b472bf8663be0e81630718f058dda"
+        },
+        "proposed": {
+          "accepted": false,
+          "bytes": 2641,
+          "sha256": "27344d5b32ea8d2c3e1c9e49c6caf136616dc24ef73d4de9634dbe11684f9a56"
+        }
+      },
+      "attempts": 112,
+      "build": {
+        "available_mib": 61686,
+        "disk_mib": 12992,
+        "elapsed_s": 0.614,
+        "gnatprove_span_s": null,
+        "gnatwhy3_bytes": 0,
+        "min_available_mib": 61676,
+        "samples": 23,
+        "tree_bytes": 62611456
+      },
+      "by_unit": {
+        "console": {
+          "flow": 5,
+          "proof": 12
+        },
+        "main": {
+          "flow": 0,
+          "proof": 8
+        },
+        "silver_io": {
+          "flow": 12,
+          "proof": 36
+        },
+        "silver_output_libc": {
+          "flow": 0,
+          "proof": 0
+        }
+      },
+      "largest_order_bytes": 1029277,
+      "options": [
+        "--subdirs=explore",
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=continue",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--steps=100000",
+        "--timeout=0",
+        "--memlimit=4000",
+        "-j1",
+        "--no-loop-unrolling",
+        "--no-inlining"
+      ],
+      "orders": 4,
+      "passed": [
+        "empty-stream",
+        "empty-line",
+        "printable-boundaries",
+        "raw-nonprintable",
+        "long-phrase",
+        "exact",
+        "one-over",
+        "partial",
+        "overlong-eof",
+        "last-lf",
+        "late-lf",
+        "suffix",
+        "turn-limit",
+        "alternating",
+        "read-error"
+      ],
+      "payload": 64,
+      "proof": {
+        "available_mib": 61666,
+        "disk_mib": 12992,
+        "elapsed_s": 9.058,
+        "gnatprove_span_s": 9.032,
+        "gnatwhy3_bytes": 119627776,
+        "min_available_mib": 61539,
+        "samples": 335,
+        "tree_bytes": 215543808
+      },
+      "sha256": {
+        "build.log": "dbd7b0d4cb0ac4b08407761d469f8998c865e1f7ebc63efc280f96f40bb3dd58",
+        "console.adb": "a0e91ce4717be625e41f176376b680b955fe843ac9532176e972580ff61fb028",
+        "console.ads": "589e2f51caf3047a54290b9a63841acf371aca09b6e136ea221ea6d973f5a638",
+        "console.spark": "4904996f9c5054fd3696f9d4cb4f3771051b22379dc104b288121f94f1a341b0",
+        "gnatprove.out": "f4941df82a04fc0ca52ef0bf11c2b7c4966695aced993dbba2aa4eff6bfe8fb7",
+        "gnatprove.sarif": "9e6f4f7193ced2429a0a248914fd47de7e82c6040dc77933ad096c55bd65515b",
+        "main": "e5d71a4d919632ae4dd543e2bea501835f26ea3e92da276820a8089cf796fcb5",
+        "main.adb": "50ceb14ed2fb784f80b6ff7534eb7cd6698cb999d4821760265ead638bed6627",
+        "main.spark": "a59423326e19133dc6d9f308175c9c5d87e74d86cf451fe524c66f320bd7e587",
+        "probe.gpr": "240b7fb7f752a7b9073946929854bf623e5cee08aa4dd519c653a9b9ff837c09",
+        "proof.log": "05de4d89f43c8abfe8756a0b6d7d2f61ed9463f4f9baed068cb3cdc191f3ba2c",
+        "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+        "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+        "silver_io.spark": "d54fc704f5bdbe4287e68e565c00578bc494c71942947c62bc6634e5bde97f3a",
+        "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+        "silver_output_libc.spark": "cc91886a52c1cdf7de2438cb7ef6f9102db77ee77fa2e87b5a9e1fc658835823"
+      },
+      "spark_bytes": 94486,
+      "version": "FSF 16.1.0",
+      "warnings": [
+        "initialization of \"Line\" has no effect",
+        "initialization of \"N\" has no effect",
+        "initialization of \"Status\" has no effect"
+      ],
+      "why3_goals": 207
+    },
+    {
+      "admission": {
+        "alias": {
+          "accepted": true,
+          "bytes": 2672,
+          "sha256": "3c6ccd2b0f0dd9f4ea8c29db3533624d165944e5c3afdd9b5ccea5cb827203d3"
+        },
+        "baseline": {
+          "accepted": true,
+          "bytes": 2597,
+          "sha256": "7d462d662123516ec7af1b8e158a144d91f02e8e7958bca903333b3409ec9786"
+        },
+        "live": {
+          "accepted": false,
+          "bytes": 2717,
+          "sha256": "70b3dd56cec8107f6b9d104aa8e9b0ff25d95ca931cc64b390e7b791c3bc00f4"
+        },
+        "long": {
+          "accepted": true,
+          "bytes": 2676,
+          "sha256": "13131edd62335db45178a5efb79fe8c1daff8167155f9f127b9088bac911390d"
+        },
+        "proposed": {
+          "accepted": false,
+          "bytes": 2705,
+          "sha256": "e2368c8fa4c168639978e7aa3ea471faf309b7843c2f73503f6c05ccca48ac6f"
+        }
+      },
+      "attempts": 176,
+      "build": {
+        "available_mib": 61686,
+        "disk_mib": 12992,
+        "elapsed_s": 1.778,
+        "gnatprove_span_s": null,
+        "gnatwhy3_bytes": 0,
+        "min_available_mib": 61629,
+        "samples": 24,
+        "tree_bytes": 62214144
+      },
+      "by_unit": {
+        "console": {
+          "flow": 5,
+          "proof": 12
+        },
+        "main": {
+          "flow": 0,
+          "proof": 8
+        },
+        "silver_io": {
+          "flow": 12,
+          "proof": 36
+        },
+        "silver_output_libc": {
+          "flow": 0,
+          "proof": 0
+        }
+      },
+      "largest_order_bytes": 1130368,
+      "options": [
+        "--subdirs=explore",
+        "-U",
+        "--mode=all",
+        "--report=all",
+        "--warnings=continue",
+        "--checks-as-errors=on",
+        "--level=2",
+        "--prover=cvc5,z3,altergo",
+        "--steps=100000",
+        "--timeout=0",
+        "--memlimit=4000",
+        "-j1",
+        "--no-loop-unrolling",
+        "--no-inlining"
+      ],
+      "orders": 4,
+      "passed": [
+        "empty-stream",
+        "empty-line",
+        "printable-boundaries",
+        "raw-nonprintable",
+        "long-phrase",
+        "exact",
+        "one-over",
+        "partial",
+        "overlong-eof",
+        "last-lf",
+        "late-lf",
+        "suffix",
+        "turn-limit",
+        "alternating",
+        "read-error"
+      ],
+      "payload": 128,
+      "proof": {
+        "available_mib": 61689,
+        "disk_mib": 12992,
+        "elapsed_s": 9.807,
+        "gnatprove_span_s": 9.781,
+        "gnatwhy3_bytes": 122056704,
+        "min_available_mib": 61569,
+        "samples": 347,
+        "tree_bytes": 216031232
+      },
+      "sha256": {
+        "build.log": "dbd7b0d4cb0ac4b08407761d469f8998c865e1f7ebc63efc280f96f40bb3dd58",
+        "console.adb": "85622d9055d42e3806de40c2cbd90f89ea09ff27c6e687406299db76ff4be1ba",
+        "console.ads": "e519bc0bb7a81a9962b7324138ec0f853a7353c2d1ad1307e9d4d34d9bfe9565",
+        "console.spark": "6862ff0f1f2dde74bc026c87dd88ba514db5b225c7971b08a661cbf4c4e4a03a",
+        "gnatprove.out": "f4941df82a04fc0ca52ef0bf11c2b7c4966695aced993dbba2aa4eff6bfe8fb7",
+        "gnatprove.sarif": "45fcd72cbcd9b176892d9be8fca61912a4a184e3baab49c6c57ffcee661c222c",
+        "main": "9c411c80f2d82f767a17b1e37bcc46d8cbc1d63f1600694abac1ccef9ec9e08c",
+        "main.adb": "70b3dd56cec8107f6b9d104aa8e9b0ff25d95ca931cc64b390e7b791c3bc00f4",
+        "main.spark": "00c4e12c000701071c82f3353a4074d32cc4692e23c5017480eec6649cd6b4df",
+        "probe.gpr": "240b7fb7f752a7b9073946929854bf623e5cee08aa4dd519c653a9b9ff837c09",
+        "proof.log": "4ad80838081c9f88fd759871ba2cd106f96a0ae889b48c713cb80b99a885b36c",
+        "silver_io.adb": "e82a62f420651e7ad9de80ffe485e929ac9b5d48348f97d6b766440357dda358",
+        "silver_io.ads": "691565e501e458a5cb280b468cb5947b7548128483169f9ba171d4024379802c",
+        "silver_io.spark": "cd8dbaaeba2317053fec20daaf453fe68c09de39868714fbe7805e2ed56568e6",
+        "silver_output_libc.ads": "7c595fa7d94c4b21d39b271ba6df51ebed440a6342314c503fbf91319cd10229",
+        "silver_output_libc.spark": "2036090afe627f5060adbf20bd88ce1a97862637ef145dd3f74fb406d5cf8d03"
+      },
+      "spark_bytes": 94486,
+      "version": "FSF 16.1.0",
+      "warnings": [
+        "initialization of \"Line\" has no effect",
+        "initialization of \"N\" has no effect",
+        "initialization of \"Status\" has no effect"
+      ],
+      "why3_goals": 207
+    }
+  ],
+  "gnatprove": "544e6da2eedc24ce87d9200d44f61e8e789726466e81e68bf8935489d7f5323e",
+  "silver": "47dccc44c3bb2899d250fbffd4c0b211bc33a2d99795b9cf277cbedbf12a7ac4"
+}

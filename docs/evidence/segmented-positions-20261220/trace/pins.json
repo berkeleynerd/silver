@@ -1,0 +1,200 @@
+{
+  "gcc-16.1": {
+    "repository": "gcc-mirror/gcc",
+    "commit": "6afcc4f6da931eb93f3ab001a0dd9650ea71d1ea",
+    "ref": "releases/gcc-16.1.0",
+    "files": {
+      "gcc/ada/ali.adb": "a3af929177f6dcbc32b66768cad43a8466d12d030cf3360d7147455ea396f5a0",
+      "gcc/ada/gen_il-gen-gen_nodes.adb": "22d4802e880b126a9f251c44fd95b3cc0afa3ae5554e910327db8a181825cf2b",
+      "gcc/ada/gen_il-gen.adb": "c52ad207573f942a6bc32132a2d5b5e82e008b9a297c60a9e15670e10b24ed14",
+      "gcc/ada/lib-load.adb": "4f589143677f09575bebbd041abe3d0001c480b6392cccbfd60e699f7fa8f09b",
+      "gcc/ada/lib-writ.adb": "57fe2cca04d7c0aaf756169e324b481189998137f78c0d508ba6b0077099e342",
+      "gcc/ada/lib-xref.adb": "147491988f39790a213cf02e69c6997adb1809df75758940757cc0ebc7a700c4",
+      "gcc/ada/libgnat/s-os_lib.ads": "ea714bd0754c1fe909b6bc4b9c25575e9f700ad0cdbf6714aa9b05e9ad260b91",
+      "libcpp/line-map.cc": "d451c89e3145c6bea1e1f3f413c9071b61139aabbbe15a004dabf81b51e0b8fd",
+      "libcpp/include/line-map.h": "4088fa107d3b3c6d1f750b43e284178aeffd0679d091956744eb62462b9a1ab5",
+      "gcc/ada/osint.ads": "f3c98d4108e17a7e7716dcde0603e5a557f55cccca82f9448c2c3bf119f19993",
+      "gcc/ada/scans.ads": "0118586b2957fdb579cff22d886308e007b3fbfce002b977fe2c50b6f3496e4a",
+      "gcc/ada/types.h": "3b688be6eaba2108885ddaa0342be93416f3f53da12d3e4f6dc2fb38ee787fa3",
+      "gcc/ada/sem_util.adb": "27440cef1797aee98a033d63d84756aae9fbab5110e706c30c79ecdbb8e21bc4"
+    }
+  },
+  "gcc-release": {
+    "repository": "gcc-mirror/gcc",
+    "ref": "releases/gcc-16.2.0",
+    "commit": "78d4ac73dd391005b895a6148cd9831e28e1208b",
+    "resolved_utc": "2026-12-20T09:56:05.671450+00:00",
+    "files": {
+      "gcc/ada/osint.adb": "432c6fb6324140ba2e25ab1a6c79ca306e7a662970ed268009cb962263e89e69",
+      "gcc/ada/sinput-l.adb": "ecafb23271ccde16bdfc282afb4a8787f4d04a736154e2e83c27acfb3c4a01fd",
+      "gcc/ada/sinput.adb": "0f91bb7890e87f6d23bfa97375a0b36e37cd2c38921f93bc2fec2daeb39243e8",
+      "gcc/ada/types.ads": "70948582972ea423cd57897a06bf1a2b8888f7b1b96d7c2bf9a611601d3899d5"
+    }
+  },
+  "gcc-16": {
+    "repository": "gcc-mirror/gcc",
+    "ref": "releases/gcc-16",
+    "commit": "59770542986747730b827d0c1734bfbafebee92a",
+    "resolved_utc": "2026-12-20T09:55:11.890978+00:00",
+    "files": {
+      "gcc/ada/osint.adb": "432c6fb6324140ba2e25ab1a6c79ca306e7a662970ed268009cb962263e89e69",
+      "gcc/ada/sinput-l.adb": "ecafb23271ccde16bdfc282afb4a8787f4d04a736154e2e83c27acfb3c4a01fd",
+      "gcc/ada/sinput.adb": "0f91bb7890e87f6d23bfa97375a0b36e37cd2c38921f93bc2fec2daeb39243e8",
+      "gcc/ada/types.ads": "70948582972ea423cd57897a06bf1a2b8888f7b1b96d7c2bf9a611601d3899d5"
+    }
+  },
+  "gcc-darwin": {
+    "repository": "iains/gcc-16-branch",
+    "ref": "gcc-16-2-darwin-pre-0",
+    "commit": "97f8cc058fcb386fda01ccba81202131bd8637c8",
+    "resolved_utc": "2026-12-20T09:56:03.772263+00:00",
+    "files": {
+      "gcc/ada/osint.adb": "432c6fb6324140ba2e25ab1a6c79ca306e7a662970ed268009cb962263e89e69",
+      "gcc/ada/sinput-l.adb": "ecafb23271ccde16bdfc282afb4a8787f4d04a736154e2e83c27acfb3c4a01fd",
+      "gcc/ada/sinput.adb": "0f91bb7890e87f6d23bfa97375a0b36e37cd2c38921f93bc2fec2daeb39243e8",
+      "gcc/ada/types.ads": "70948582972ea423cd57897a06bf1a2b8888f7b1b96d7c2bf9a611601d3899d5"
+    }
+  },
+  "gcc-head": {
+    "repository": "gcc-mirror/gcc",
+    "ref": "master",
+    "commit": "62cf867de1fe0c3991efe36c5d3b52666897c41b",
+    "resolved_utc": "2026-12-20T09:55:13.563912+00:00",
+    "files": {
+      "gcc/ada/osint.adb": "8d9e39db6f1a6831b0322ed4cd2dd18e6481fe15648204c15cda32b5c3b0dfd2",
+      "gcc/ada/sinput-l.adb": "9b3aca672180ca1b63e5473bcecf0279ea5adcf23d84d8c50f31c0e72043eb82",
+      "gcc/ada/sinput.adb": "4186d3def289d628ecb8e001def2c5a4c94105be7c6a17b7e5229d1d0e838b1c",
+      "gcc/ada/types.ads": "ddeb20e3ee9557e67ef68bc6da191cfaa0ebfe55fb476108d6696dff60e54f9e"
+    }
+  },
+  "spark-fsf16": {
+    "repository": "AdaCore/spark2014",
+    "ref": "adacore/gcc-fsf-16",
+    "commit": "42554fc241fcd1fdf08d3a2feccb3f86912acbc0",
+    "resolved_utc": "2026-12-20T09:56:07.487587+00:00",
+    "files": {},
+    "recipe_branch_lookup": {
+      "url": "https://api.github.com/repos/AdaCore/spark2014/commits/fsf-16",
+      "queried_utc": "2026-12-20T10:02:58.511562+00:00",
+      "status": 422,
+      "message": "No commit found for SHA: fsf-16"
+    }
+  },
+  "spark-head": {
+    "repository": "AdaCore/spark2014",
+    "ref": "master",
+    "commit": "a9c89d778ef1b468cd1842040e814a20b57ac08b",
+    "resolved_utc": "2026-12-20T09:55:15.353102+00:00",
+    "files": {
+      "gnat2why/gnat2why_gnat.gpr": "c627aad20546ce4c0db9b97b58e81d50457135d44cdef1835dde17558c14fa7a",
+      "src/why/xgen/why-atree-to_json.adb-tmpl": "634f218e59e225ced82095a509f1e074a5681d5143e71f2a32dd886f3882465e",
+      "src/why/why-gen-expr.adb": "54c1d2c4b1e754744aaffc053dac3ff50963937d61e6520353d71e38a8737f36"
+    }
+  },
+  "llvm-head": {
+    "repository": "AdaCore/gnat-llvm",
+    "ref": "master",
+    "commit": "b471f14743e7ffb1348db4d3fd0e1e85f521420e",
+    "resolved_utc": "2026-12-20T09:55:17.852964+00:00",
+    "files": {
+      "README.md": "ed2deb058b9e969f4a529536476a4ab3b58bcfc01bf5dfec22fce9a0d41fe6f9"
+    }
+  },
+  "gnatprove-16.2.0-1": {
+    "repository": "alire-project/GNAT-FSF-builds",
+    "ref": "gnatprove-16.2.0-1",
+    "commit": "1418546910de9740eea6d3aa7fd5fad511bcc2d5",
+    "resolved_utc": "2026-12-20T09:56:00.788620+00:00",
+    "files": {
+      "specs/spark2014.anod": "7fbe0dd29e2bf665c4aeb12bd691aeb759e9b19b03244d94fb53cc2627e67377"
+    }
+  },
+  "gnat-16.2.0-pre0": {
+    "repository": "alire-project/GNAT-FSF-builds",
+    "ref": "gnat-16.2.0-pre0",
+    "commit": "5ea8914ccbd9984e7d4f47715f053907f31573c5",
+    "resolved_utc": "2026-12-20T09:56:01.834076+00:00",
+    "files": {
+      "specs/gcc.anod": "25f6a75001d0019b8341ae6af4c6f694e40a65979732ac61af74465b78f01dcc"
+    }
+  },
+  "index": {
+    "repository": "alire-project/alire-index",
+    "ref": "stable-1.4.0",
+    "commit": "592206db0cf120e3796c4b0ee3bb682e220d205a",
+    "resolved_utc": "2026-12-20T09:55:18.634040+00:00",
+    "files": {
+      "index/gn/gnat_native/gnat_native-16.2.0-pre0.toml": "89300eb4fa8a16134d3b696fdbe2ca1eabb2e5b2808100322e4cb18e57d6e7e0",
+      "index/gn/gnatprove/gnatprove-16.2.0.toml": "f19087bf39b131c4ba410450a00f5a304aa0d6d7049cfdb3a0b1001a17c91ad2"
+    },
+    "tree_entries": 3764,
+    "truncated": false,
+    "versions": {
+      "gnat_native": [
+        "10.3.1",
+        "10.3.2",
+        "11.2.1",
+        "11.2.2",
+        "11.2.3",
+        "11.2.4",
+        "12.1.1",
+        "12.1.2",
+        "12.2.1",
+        "13.1.0",
+        "13.2.1",
+        "13.2.2",
+        "14.1.3",
+        "14.2.1",
+        "15.1.2",
+        "15.2.1",
+        "15.3.1",
+        "16.1.0",
+        "16.2.0-pre0"
+      ],
+      "gnatprove": [
+        "11.2.3",
+        "12.1.1",
+        "13.2.1",
+        "14.1.1",
+        "15.1.0",
+        "16.1.0",
+        "16.2.0"
+      ],
+      "gnat_llvm": []
+    }
+  },
+  "gpr-26.2": {
+    "repository": "AdaCore/gprbuild",
+    "commit": "f5ba69349b7f6d2ef29207e72d7d8e74cad7e7ae",
+    "files": {
+      "gpr/src/gpr-sinput.adb": "6edc1791ef4423d45221353893849f59f3f6c4f49d11eae7e2a0f1c8d4dab427",
+      "gpr/src/gpr-nmsc.adb": "2d0ad863a31167033790d21008a81bbce73d26a737c37a8ed8f6d32a5ddfb094",
+      "gpr/src/gpr.ads": "375cae80791bdbea2ee55253de326ab2e25a83acc23b11a74b6c471008286f1b",
+      "gpr/src/gpr-osint.ads": "8b5db9685c2a83c3982419800c05c18ee870fa5d8f222e2a357dbddfd398e0c7",
+      "gpr/src/gpr-util.adb": "ea41517db36fa2cb3a09bfcf6f2827d5d7d1fbaf3dbafd9f3ded491196821ca1",
+      "src/gprbuild-compile.adb": "6a0a2bb3cad840f8d5330b829e4b83e4ff0a0f8d08fe15b36b034d8c6bbffcad"
+    },
+    "ref": "26.2",
+    "resolved_utc": "2026-12-20T10:04:58.145970+00:00"
+  },
+  "gpr-retained": {
+    "repository": "AdaCore/gprbuild",
+    "commit": "bdfb879cf03643ec8e48a09ce07b08c4a6ff0263",
+    "files": {
+      "gpr/src/gpr-sinput.adb": "6edc1791ef4423d45221353893849f59f3f6c4f49d11eae7e2a0f1c8d4dab427",
+      "gpr/src/gpr-nmsc.adb": "2d0ad863a31167033790d21008a81bbce73d26a737c37a8ed8f6d32a5ddfb094",
+      "gpr/src/gpr.ads": "375cae80791bdbea2ee55253de326ab2e25a83acc23b11a74b6c471008286f1b",
+      "gpr/src/gpr-osint.ads": "8b5db9685c2a83c3982419800c05c18ee870fa5d8f222e2a357dbddfd398e0c7",
+      "gpr/src/gpr-util.adb": "ea41517db36fa2cb3a09bfcf6f2827d5d7d1fbaf3dbafd9f3ded491196821ca1",
+      "src/gprbuild-compile.adb": "6a0a2bb3cad840f8d5330b829e4b83e4ff0a0f8d08fe15b36b034d8c6bbffcad"
+    }
+  },
+  "gpr-recipe": {
+    "repository": "alire-project/GNAT-FSF-builds",
+    "commit": "0334dd54a2c479faa3dfad47a911373581b11739",
+    "ref": "gnatprove-16.1.0-1",
+    "files": {
+      "specs/gprbuild.anod": "c106f1dd46b65786c5d0fb20b4e5cb7fca83f333a7b4018be27e17cf6f688fda"
+    }
+  }
+}

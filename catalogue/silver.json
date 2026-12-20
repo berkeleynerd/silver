@@ -306,6 +306,69 @@
       }
     },
     {
+      "id": "line_input_context",
+      "ada_kind": "with_clause",
+      "conditions": {
+        "package": "Silver_IO.Input",
+        "sole_clause": true,
+        "use": false,
+        "tokens": "line_input_context_tokens"
+      }
+    },
+    {
+      "id": "bounded_line_input",
+      "ada_kind": "procedure_call_statement",
+      "conditions": {
+        "context": "with Silver_IO.Input;",
+        "unit": "sole context of sequential Main, at least one syntactic read",
+        "operation": "Silver_IO.Input.Read_Line",
+        "actuals": [
+          "writable String (1 .. 64)",
+          "writable Integer length",
+          "distinct writable Integer status"
+        ],
+        "associations": "positional whole objects only",
+        "objects": "initialized String of 64 printable bytes, Integer in 0 .. 4096 at initialization, Boolean literal",
+        "statements": [
+          "read",
+          "qualified Silver_IO.Put_Line of a literal",
+          "Boolean literal assignment",
+          "null",
+          "if/elsif/else",
+          "forward counted for loop"
+        ],
+        "guards": "optional not on flag, Integer or loop index compared with decimal, fixed prefix slice compared with equal-length literal, homogeneous and then or or else chains",
+        "comparisons": [
+          "=",
+          "/="
+        ],
+        "numeric_literals": "decimal 0 .. 4096 without leading zeroes",
+        "descriptor": 0,
+        "delimiter_byte": 10,
+        "payload_bytes": 64,
+        "attempts_per_call": 112,
+        "printable_bytes": [
+          32,
+          126
+        ],
+        "status": [
+          "complete",
+          "too long",
+          "end of input",
+          "read error",
+          "framing lost",
+          "incomplete at EOF",
+          "nonprintable"
+        ],
+        "failure_exit_statuses": [
+          3,
+          4
+        ],
+        "terminal": "EOF including discard, error or exhaustion prevents every later read from consuming data",
+        "result": "space padding after the exact payload, length zero and all spaces on every nonzero status"
+      }
+    },
+    {
       "id": "runtime_context",
       "ada_kind": "with_clause",
       "conditions": {
@@ -2036,6 +2099,69 @@
       "path_requirement": "every invalid-input execution rejects without any output call"
     },
     {
+      "name": "sequential_line_input",
+      "context_is_exact_package_set": true,
+      "context": [
+        "line_input_context"
+      ],
+      "declarative_items": [
+        "spark_mode_on"
+      ],
+      "declaration_list": {
+        "after": "spark_mode_on",
+        "items": [
+          "String initialized with exactly 64 decoded printable characters",
+          "Integer initialized with decimal 0 .. 4096",
+          "Boolean initialized with True or False"
+        ],
+        "mutable": true,
+        "single_name": true,
+        "minimum": 3,
+        "count": "finite_within_complete_source_bound",
+        "distinct_names_ignoring_case": "all declarations and active loop indices",
+        "excluded_names": [
+          "Ada reserved words",
+          "String",
+          "Integer",
+          "Boolean",
+          "True",
+          "False",
+          "Silver_IO"
+        ]
+      },
+      "statements": [
+        "bounded_line_input",
+        "literal_output",
+        "boolean_assignment",
+        "null_statement",
+        "if",
+        "for"
+      ],
+      "restrictions": {
+        "minimum_syntactic_reads": 1,
+        "read": "line_input_read_tokens",
+        "distinct_actuals": true,
+        "output": "qualified Silver_IO.Put_Line with one positional String literal",
+        "assignment": "Boolean variable with literal True or False",
+        "sequences": "nonempty in Main and every nested arm and loop body",
+        "if": "optional elsif arms and optional else, only bounded_line_input guards",
+        "prefix": "1 .. k for decimal k in 1 .. 64 and exactly k decoded characters",
+        "for": "forward inclusive decimal bounds, 0 .. 4096 each, empty ranges allowed"
+      },
+      "tokens": "line_input_tokens",
+      "library_units": [
+        "silver_io.ads",
+        "silver_io.adb",
+        "silver_output_libc.ads",
+        "silver_arguments.ads",
+        "silver_arguments.adb",
+        "silver_runtime.ads",
+        "silver_io-input.ads",
+        "silver_io-input.adb",
+        "silver_input_libc.ads"
+      ]
+    },
+    {
       "name": "static_protected_tasks",
       "context_is_exact_package_set": true,
       "context": [
@@ -2109,9 +2235,12 @@
   "identifier_bytes": [48,49,50,51,52,53,54,55,56,57,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,95,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122],
   "comment_prefix": "--",
   "comment_end_bytes": [10,13],
-  "word_tokens": ["procedure","main","is","pragma","spark_mode","on","begin","null","end","with","silver_io","put_line","constant","string","silver_arguments","first_or_default","if","input_is_valid","then","else","elsif","reject","and","or","not","length","integer","for","in","reverse","loop","function","return","out","use","item","default","put","image","range","array","of","subtype","boolean","true","false","xor","character","type","first","last","task","body","entry","when","ada","real_time","time","period","time_span","milliseconds","next","clock","time_last","seconds","delay","until"],
+  "word_tokens": ["procedure","main","is","pragma","spark_mode","on","begin","null","end","with","silver_io","put_line","constant","string","silver_arguments","first_or_default","if","input_is_valid","then","else","elsif","reject","and","or","not","length","integer","for","in","reverse","loop","function","return","out","use","item","default","put","image","range","array","of","subtype","boolean","true","false","xor","character","type","first","last","task","body","entry","when","ada","real_time","time","period","time_span","milliseconds","next","clock","time_last","seconds","delay","until","input","read_line"],
   "casefold_bytes": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255],
   "null_tokens": ["procedure","main","is","pragma","spark_mode","(","on",")",";","begin","null",";","end","main",";"],
+  "line_input_context_tokens": ["with","silver_io",".","input",";"],
+  "line_input_read_tokens": ["silver_io",".","input",".","read_line","(","<buffer>",",","<length>",",","<status>",")",";"],
+  "line_input_tokens": ["with","silver_io",".","input",";","procedure","main","is","pragma","spark_mode","(","on",")",";","<line_input_declarations>","begin","<line_input_statements>","end","main",";"],
   "with_clause_tokens": ["with","<package_list>",";"],
   "use_clause_tokens": ["use","<previously_withed_package_list>",";"],
   "named_output_actual_tokens": ["item","=>","<string_expression>"],
