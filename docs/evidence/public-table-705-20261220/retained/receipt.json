@@ -1,0 +1,405 @@
+{
+  "lean": {
+    "cache": {
+      "additional_files_now": {
+        "files": 22294,
+        "sha256": "4717d9880f1bbf7d60c04e6ea138cde07b33760bfd286c0c91ef36bba91a5805"
+      },
+      "file_types": {
+        ".ilean": 3186,
+        ".ilean.hash": 3186,
+        ".ir": 3184,
+        ".ir.hash": 3184,
+        ".ir.sig": 3184,
+        ".ir.sig.hash": 3184,
+        ".olean": 3186,
+        ".olean.hash": 3186,
+        ".olean.private": 3184,
+        ".olean.private.hash": 3184,
+        ".olean.server": 3184,
+        ".olean.server.hash": 3184,
+        ".trace": 3186
+      },
+      "historical_objects": {
+        "files": 19108,
+        "sha256": "60cb2a29fb66ac9ebd01d0e761971471dd434678dde1144e1b514ef88bdd4b05"
+      },
+      "shared_libraries_now": {
+        "files": 5,
+        "sha256": "10d7b4cb594a3bc643c8d7794a8bb6989c6bf70c1e7cd36a193187af23fdf15a"
+      },
+      "tool_directory_is_link": true
+    },
+    "declarations": 308678,
+    "modules": 3186
+  },
+  "native": {
+    "inputs": {
+      "files": 2776,
+      "sha256": "c38da680fcca46ea4ef4d1da6b1f772cc76ac1ca7044048e53ff6d8fa52f8120"
+    },
+    "profile": {
+      "entities": {
+        "Accepts": [
+          "s",
+          104,
+          2,
+          3,
+          [
+            106
+          ]
+        ],
+        "Allowed_Source": [
+          "b",
+          166,
+          1,
+          0,
+          []
+        ],
+        "Declaration_At": [
+          "b",
+          4264,
+          2,
+          12,
+          [
+            4269
+          ]
+        ],
+        "Declarations_At": [
+          "b",
+          4325,
+          2,
+          10,
+          [
+            4330
+          ]
+        ],
+        "Expand_Body": [
+          "b",
+          4620,
+          1,
+          0,
+          []
+        ],
+        "Fixed_After": [
+          "b",
+          420,
+          2,
+          11,
+          [
+            426
+          ]
+        ],
+        "Form_Result": [
+          "b",
+          9649,
+          2,
+          5,
+          []
+        ],
+        "Formal_Type_At": [
+          "b",
+          8692,
+          2,
+          10,
+          [
+            8697
+          ]
+        ],
+        "Local_Procedures": [
+          "s",
+          75,
+          2,
+          1,
+          [
+            77
+          ]
+        ],
+        "Match_Token": [
+          "b",
+          435,
+          2,
+          28,
+          [
+            441
+          ]
+        ],
+        "Name_After": [
+          "b",
+          402,
+          4,
+          7,
+          [
+            406
+          ]
+        ],
+        "New_Name_Allowed": [
+          "b",
+          2829,
+          2,
+          23,
+          []
+        ],
+        "Normalized": [
+          "b",
+          155,
+          2,
+          5,
+          [
+            157
+          ]
+        ],
+        "Procedure_Body_At": [
+          "b",
+          9485,
+          2,
+          27,
+          [
+            9495
+          ]
+        ],
+        "Procedure_Declaration_At": [
+          "b",
+          4255,
+          2,
+          14,
+          [
+            4260
+          ]
+        ],
+        "Procedure_Model": [
+          "s",
+          73,
+          2,
+          0,
+          []
+        ],
+        "Procedure_Parameter_Step": [
+          "b",
+          8994,
+          2,
+          20,
+          [
+            8999
+          ]
+        ],
+        "Procedure_Parameters_At": [
+          "b",
+          9055,
+          2,
+          25,
+          [
+            9060
+          ]
+        ],
+        "Procedure_Parameters_Model": [
+          "b",
+          9035,
+          2,
+          8,
+          [
+            9040
+          ]
+        ],
+        "Read_Body": [
+          "b",
+          8360,
+          2,
+          22,
+          [
+            8368
+          ]
+        ],
+        "Read_Declarations": [
+          "b",
+          4339,
+          2,
+          14,
+          [
+            4344
+          ]
+        ],
+        "Read_Form": [
+          "b",
+          9697,
+          2,
+          18,
+          [
+            9699
+          ]
+        ],
+        "Read_Statements": [
+          "b",
+          9597,
+          2,
+          6,
+          [
+            9602
+          ]
+        ],
+        "Scalar_Declaration_At": [
+          "b",
+          3121,
+          2,
+          23,
+          [
+            3127
+          ]
+        ],
+        "Scan_Step": [
+          "b",
+          9614,
+          2,
+          5,
+          [
+            9620
+          ]
+        ],
+        "Scan_Suffix": [
+          "b",
+          9631,
+          2,
+          11,
+          [
+            9637
+          ]
+        ],
+        "Skip_At": [
+          "b",
+          386,
+          3,
+          7,
+          [
+            390
+          ]
+        ],
+        "Step": [
+          "b",
+          4460,
+          2,
+          16,
+          [
+            4466
+          ]
+        ],
+        "Subtype_Declaration_At": [
+          "b",
+          3041,
+          2,
+          51,
+          [
+            3046
+          ]
+        ],
+        "Take_Token": [
+          "b",
+          466,
+          4,
+          7,
+          [
+            472
+          ]
+        ],
+        "Tokens": [
+          "s",
+          56,
+          2,
+          1,
+          [
+            58
+          ]
+        ],
+        "Within_Work_Budget": [
+          "b",
+          2271,
+          2,
+          90,
+          [
+            2274
+          ]
+        ]
+      },
+      "export": {
+        "Local_Procedures": {
+          "check": [
+            "silver_output_profile.ads",
+            77,
+            27
+          ],
+          "post_dependencies": [
+            "Silver_Output_Profile.Read_Form"
+          ],
+          "results": {
+            "CVC5": "High failure (signaled)",
+            "Z3": "Valid",
+            "altergo": "High failure (signaled)"
+          }
+        },
+        "Read_Form": {
+          "check": [
+            "silver_output_profile.adb",
+            9699,
+            27
+          ],
+          "post_dependencies": [
+            "Silver_Output_Profile.Normalized",
+            "Silver_Output_Profile.Scan_Step",
+            "Silver_Output_Profile.Scan_Suffix",
+            "Silver_Output_Profile.Skip_At",
+            "Silver_Output_Profile.Tokens",
+            "Silver_Output_Profile.Within_Work_Budget"
+          ],
+          "results": {
+            "CVC5": "High failure (signaled)",
+            "Z3": "High failure (signaled)",
+            "altergo": "Valid"
+          }
+        }
+      },
+      "proof_attempt_groups": 31715
+    },
+    "reports": {
+      "files": 91,
+      "sha256": "206720ac58dae5733dc76cac8da6ddb7ebcfbd6e2fd20e0f66384e6b21297d61"
+    },
+    "statistics": {
+      "array_initialization_advisories": 7,
+      "entities": 1657,
+      "flow_checks": 2632,
+      "imported_entities": 19,
+      "limitation_notes": 448,
+      "operator_reassociation_advisories": 45,
+      "proof_checks": 22283,
+      "trusted_math_notes": 6279,
+      "units": 89,
+      "vendor_spec_entities": 62
+    },
+    "tools": 12
+  },
+  "project": {
+    "all": {
+      "files": 3357,
+      "sha256": "28700bb0b48f06683f5e59fd874ab4a81f82665b12b00bd76825d384923ecd0f"
+    },
+    "host": "linux-x86_64",
+    "lean": {
+      "files": 3305,
+      "sha256": "acbfd6150579ce12529cc83fc485e385bbb694e2f7346fb8a9115e4808b321a1"
+    },
+    "lean_run": "20261220T034341-9dab65802cda",
+    "native": {
+      "files": 168,
+      "sha256": "0e6a7de36c42263ca24b7caeea310510206575d7f3dcdfd4cb40c1a4a432a438"
+    },
+    "native_run": "20261220T034646-4a3831f00d92",
+    "records": {
+      "lean-complete.json": "55e50ddd8c5ebec90bde78f0cec1a32b0421e3014d1688515c2d17dd60f356cf",
+      "native.json": "f7cc05088f343d237096da21a09ea57a22e0a85df4a17d13bb5a6946a1341687"
+    },
+    "revision": "ac4519e3a9b4ce0ff5cd8ac0e5de5dfe692d4ba5",
+    "workspace": {
+      "files": 3188,
+      "sha256": "eb32cb7161420f59484e15a781b2ba6b22c6a848441b8af8fb503a889114b183"
+    }
+  }
+}
