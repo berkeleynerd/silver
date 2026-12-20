@@ -25,6 +25,18 @@ reviewed PR. Use a playable single-user dungeon as the driver.
 Preserve existing application limits, the Oracle and factory deferral.
 The owner retains the new feature merge decision.
 
+## 2026-12-20 — Keep raw bytes inside verified libraries
+
+The owner approved the [I/O design direction](../roadmap.md#from-bytes-to-application-text)
+for [#629](https://github.com/berkeleynerd/silver/issues/629). Use distinct
+bounded byte buffers inside fully verified Silver-owned SPARK libraries
+for sockets and files. The libraries handle protocol framing and expose
+only validated printable text to Silver applications. Preserve the existing
+`Character` and `String` guarantees in #448, #452 and #454. Keep #453
+specific to command-line text. General-purpose application byte operations
+remain separate research. This decision selects no implementation and
+leaves the Oracle and execution order unchanged.
+
 ## 2026-12-20 — Start with fixed player slots and bounded queues
 
 The owner approved the [collection research order](../roadmap.md#player-storage-and-message-queues).

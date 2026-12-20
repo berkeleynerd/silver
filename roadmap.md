@@ -71,6 +71,29 @@ Lean checks ([#433](https://github.com/berkeleynerd/silver/issues/433)), validat
 proof parallelism ([#432](https://github.com/berkeleynerd/silver/issues/432)). Revisit [#545](https://github.com/berkeleynerd/silver/issues/545) with the next suitable
 compiler change.
 
+### From bytes to application text
+
+For step 6, [#629](https://github.com/berkeleynerd/silver/issues/629) will
+study a [bounded byte interface](docs/session-memory.md#2026-12-20--keep-raw-bytes-inside-verified-libraries)
+inside Silver-owned SPARK libraries with full Bronze and Silver verification.
+Socket and file buffers must handle all 256 byte values. Track buffer
+capacity, bytes transferred and validated text length separately. Specify
+how callers observe partial transfers, end of input and failures.
+
+The Telnet library would decode commands and line endings across reads,
+validate the complete payload as printable ASCII and encode replies for
+the wire. A malformed or overlong line must never yield a valid command
+from a prefix or discarded suffix. A binary file copy must preserve every
+byte. Reading text records from a file needs its own framing and validation
+rules.
+
+Keep [local line input](language.md#bounded-local-line-input) and
+[startup arguments](language.md#command-line-initialization-and-path-requirements)
+unchanged. For example, the local reader treats CR as invalid even before
+LF. Silver applications would continue to use printable `Character` and
+`String` values. General-purpose byte operations for applications remain
+separate research.
+
 ### Player storage and message queues
 
 For step 6, [start with concrete library operations](docs/session-memory.md#2026-12-20--start-with-fixed-player-slots-and-bounded-queues)
@@ -100,6 +123,7 @@ prerequisites are in place.
    tasks small requires separate packages or calls from local helpers
    into a package.
 2. **Text and control flow.** [#448](https://github.com/berkeleynerd/silver/issues/448) → [#452](https://github.com/berkeleynerd/silver/issues/452) → [#454](https://github.com/berkeleynerd/silver/issues/454) → [#447](https://github.com/berkeleynerd/silver/issues/447) for named bounds, text construction, text parameters and early exits.
+   Apply the text operations to [validated application text](#from-bytes-to-application-text).
 3. **Collections.** [#451](https://github.com/berkeleynerd/silver/issues/451) → [#449](https://github.com/berkeleynerd/silver/issues/449) → [#450](https://github.com/berkeleynerd/silver/issues/450) → [#456](https://github.com/berkeleynerd/silver/issues/456) for Boolean arrays, initialization, array interfaces and package-owned state.
 4. **Startup options.** [#453](https://github.com/berkeleynerd/silver/issues/453) for bounded command-line text when needed.
 
