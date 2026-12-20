@@ -180,3 +180,5 @@ deprecated rewrite notation were corrected. The final sample check
 took 13.23 seconds. The [consolidated wrapper](run.sh) calls the same
 preparation, compilation and audit functions as the incremental run.
 The wrapper itself was syntax-checked separately.
+| Lead integration | Replayed both retained audits and the comparison. Regenerated the production extract from the original run and matched it byte for byte. | About 15:16–15:20 UTC, shared with #712, #713 and #715. Live model, effort, token count and cost unconfirmed. |
+| Independent review, GPT-6.3 Astra Max selected | Cleared `d5704622ee` against `5ebc23bb0a`. Checked the parameterized equations and guards, three regenerated certificates, both 31-file manifests, originals and spans, 16 receipt hashes, 212 distinct modules and the comparison using the production extract. No new builds or prover runs. | About 160 seconds. Runtime settings, tokens and cost unavailable. |
