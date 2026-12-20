@@ -20,7 +20,8 @@ verification for every admitted program and composition. Favor work that
 lets authors build larger, more useful programs with less time and effort
 spent on verification.
 
-The owner selected **#661 first and #623 next**. The
+With [#661 merged](https://github.com/berkeleynerd/silver/pull/673),
+the owner's next selection is **#623**. The
 [near-term queue](#near-term-feature-queue) lists the delivery increments.
 Steps 3–9 are provisional. Their order can change as we learn what the
 examples need. Listing work here does not authorize implementation or merge.
@@ -32,7 +33,7 @@ examples need. Listing work here does not authorize implementation or merge.
 | 3 | Remove the cap if the owner selects production work | [#88](https://github.com/berkeleynerd/silver/issues/88) → [#89](https://github.com/berkeleynerd/silver/issues/89) → [#90](https://github.com/berkeleynerd/silver/issues/90) → [#91](https://github.com/berkeleynerd/silver/issues/91) → [#92](https://github.com/berkeleynerd/silver/issues/92) → [#94](https://github.com/berkeleynerd/silver/issues/94) moves from proof outcomes and storage through parameterized proofs and tool limits to removal and independent validation. Keep [payload limits #93](https://github.com/berkeleynerd/silver/issues/93) separate. |
 | 4 | Reduce measured verification delays | Under [#373](https://github.com/berkeleynerd/silver/issues/373), measure compiler costs with [#626](https://github.com/berkeleynerd/silver/issues/626) and address the largest demonstrated source of delay. |
 | 5 | Reassess component verification | Use the results from step 2 to prioritize the remaining contract and coverage questions. Keep proof caching under [#624](https://github.com/berkeleynerd/silver/issues/624) deferred unless measurements justify it. |
-| 6 | Design independent multiplayer sessions | [#629](https://github.com/berkeleynerd/silver/issues/629) → [#630](https://github.com/berkeleynerd/silver/issues/630) → [#627](https://github.com/berkeleynerd/silver/issues/627) → [#628](https://github.com/berkeleynerd/silver/issues/628) covers external I/O, independent progress, safe reuse of player slots and bounded collections. |
+| 6 | Design independent multiplayer sessions | [#629](https://github.com/berkeleynerd/silver/issues/629) → [#630](https://github.com/berkeleynerd/silver/issues/630) → [#627](https://github.com/berkeleynerd/silver/issues/627) → [#628](https://github.com/berkeleynerd/silver/issues/628) covers external I/O, independent progress and [fixed player slots with bounded queues](#player-storage-and-message-queues). |
 | 7 | Supply missing language and library features | Use the [candidate order](#language-candidates) below. Move a prerequisite forward when an earlier step needs it. |
 | 8 | Demonstrate two-user chat | Two people sign in with disposable passwords from separate Telnet clients and exchange messages. Disconnect and reconnect one user without interrupting the other or leaking old messages. |
 | 9 | Deliver a playable multiplayer MUD | Two players explore, talk and compete for one key. Check both views, exclusive pickup and access to the locked room. |
@@ -69,6 +70,22 @@ measurements determine whether to prioritize early diagnostics ([#435](https://g
 Lean checks ([#433](https://github.com/berkeleynerd/silver/issues/433)), validation records ([#541](https://github.com/berkeleynerd/silver/issues/541)) or application
 proof parallelism ([#432](https://github.com/berkeleynerd/silver/issues/432)). Revisit [#545](https://github.com/berkeleynerd/silver/issues/545) with the next suitable
 compiler change.
+
+### Player storage and message queues
+
+For step 6, [start with concrete library operations](docs/session-memory.md#2026-12-20--start-with-fixed-player-slots-and-bounded-queues)
+that Silver applications can call. Use a fixed pool of player slots (#627)
+and a bounded first-in, first-out queue for each player's outgoing messages
+(#628). Implement these reusable libraries in SPARK with full Bronze and
+Silver verification. Specify what callers observe when slots or queues
+fill. Show that a new occupant cannot receive a previous player's messages,
+even after a disconnect during a partial write.
+
+Revisit [restricted generics #633](https://github.com/berkeleynerd/silver/issues/633)
+when multiple concrete implementations expose repeated code or proof work.
+Keep general dynamic allocation as longer-term research. Reconsider it if
+a measured application need exceeds what fixed storage can reasonably
+provide. These runtime bounds are separate from the source limit in #623.
 
 ### Language candidates
 

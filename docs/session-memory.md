@@ -13,6 +13,15 @@ reviewed PR. Use a playable single-user dungeon as the driver.
 Preserve existing application limits, the Oracle and factory deferral.
 The owner retains the new feature merge decision.
 
+## 2026-12-20 — Start with fixed player slots and bounded queues
+
+The owner approved the [collection research order](../roadmap.md#player-storage-and-message-queues).
+Start with fixed player slots (#627) and bounded outgoing queues (#628)
+in reusable, fully verified SPARK libraries callable from Silver. Revisit
+restricted generics (#633) when concrete implementations demonstrate a
+need for reuse. General dynamic allocation remains longer-term research.
+This records the preferred design and leaves implementation unselected.
+
 ## 2026-12-20 — Target Telnet for the first networked demo
 
 The owner chose plain Telnet over native TCP sockets with simple password
