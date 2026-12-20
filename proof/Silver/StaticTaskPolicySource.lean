@@ -1121,7 +1121,7 @@ def sharedPolicy : String :=
     (String.ofList Silver.LocalInput.Policy.Code.obligations ++
     (policy_text% 230033 466163 ++
     (String.ofList Silver.LocalInput.Policy.Code.application ++
-    (policy_text% 467180 482167))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+    (policy_text% 467180 487899))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
 
 theorem shared_exact : Silver.Source.applicationPolicyBody = sharedPolicy := by
   kernel_exact (join
@@ -1166,7 +1166,7 @@ theorem shared_exact : Silver.Source.applicationPolicyBody = sharedPolicy := by
     (policy_chars% 226776 226777)
     (policy_chars% 229426 229427)
     (policy_chars% 230033 466163)
-    (policy_chars% 467180 482167))
+    (policy_chars% 467180 487899))
 
 inductive Slot | worker | action
 

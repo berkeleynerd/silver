@@ -7621,6 +7621,99 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       end loop;
    end Dependency_Checks_Agree;
 
+   procedure Indexed_Witnesses_Agree
+     (Text : String; Items, Entities : Span; Source : String;
+      Functions : Function_Metadata; Procedures : Procedure_Metadata;
+      Context : Application_Context; Base : List_Kind; Count : Natural)
+     with Ghost => Static, Global => null,
+       Pre => Text'First = 1 and then Text'Length <= Max_Report_Length
+         and then Count <= List_Kind'Last - Base,
+       Post => (Static =>
+         (for all I in 1 .. Count => List_OK
+           (Text, Items, Entities, Base + I,
+            Source, Functions, Procedures, Context)) =
+         (for all I in 1 .. Count => List_Spec
+           (Text, Items, Entities, Base + I,
+            Source, Functions, Procedures, Context)))
+   is
+      pragma Annotate
+        (GNATprove, Hide_Info, "Expression_Function_Body", List_Spec);
+   begin
+      for I in 1 .. Count loop
+         pragma Assert
+           (Static => List_OK (Text, Items, Entities, Base + I,
+                               Source, Functions, Procedures, Context) =
+                      List_Spec (Text, Items, Entities, Base + I,
+                                 Source, Functions, Procedures, Context));
+         pragma Loop_Invariant
+           (Static => (for all J in 1 .. I =>
+              List_OK (Text, Items, Entities, Base + J,
+                       Source, Functions, Procedures, Context) =
+              List_Spec (Text, Items, Entities, Base + J,
+                         Source, Functions, Procedures, Context)));
+      end loop;
+   end Indexed_Witnesses_Agree;
+
+   procedure Initialization_Witnesses_Agree
+     (Text : String; Items, Entities : Span; Source : String;
+      Functions : Function_Metadata; Procedures : Procedure_Metadata;
+      Context : Application_Context)
+     with Ghost => Static, Global => null,
+       Pre => Text'First = 1 and then Text'Length <= Max_Report_Length,
+       Post => (Static =>
+         (for all I in 1 .. Procedures.Parameter_Count =>
+            (if Required_Output (I, Procedures) then List_OK
+              (Text, Items, Entities, Initialization_Witness_Base + I,
+               Source, Functions, Procedures, Context))) =
+         (for all I in 1 .. Procedures.Parameter_Count =>
+            (if Required_Output (I, Procedures) then List_Spec
+              (Text, Items, Entities, Initialization_Witness_Base + I,
+               Source, Functions, Procedures, Context))))
+   is
+      pragma Annotate
+        (GNATprove, Hide_Info, "Expression_Function_Body", List_Spec);
+   begin
+      for I in 1 .. Procedures.Parameter_Count loop
+         pragma Assert
+           (Static => List_OK (Text, Items, Entities, Initialization_Witness_Base + I,
+                               Source, Functions, Procedures, Context) =
+                      List_Spec (Text, Items, Entities, Initialization_Witness_Base + I,
+                                 Source, Functions, Procedures, Context));
+         pragma Loop_Invariant
+           (Static => (for all J in 1 .. I =>
+              List_OK (Text, Items, Entities, Initialization_Witness_Base + J,
+                       Source, Functions, Procedures, Context) =
+              List_Spec (Text, Items, Entities, Initialization_Witness_Base + J,
+                         Source, Functions, Procedures, Context)));
+      end loop;
+   end Initialization_Witnesses_Agree;
+
+   procedure Reader_Witnesses_Agree
+     (Text : String; Items, Entities : Span; Source : String;
+      Functions : Function_Metadata; Procedures : Procedure_Metadata;
+      Context : Application_Context; First, Last : Reader_Witness)
+     with Ghost => Static, Global => null,
+       Pre => Text'First = 1 and then Text'Length <= Max_Report_Length,
+       Post => (Static =>
+         (for all I in First .. Last => List_OK
+           (Text, Items, Entities, I, Source, Functions, Procedures, Context)) =
+         (for all I in First .. Last => List_Spec
+           (Text, Items, Entities, I, Source, Functions, Procedures, Context)))
+   is
+      pragma Annotate
+        (GNATprove, Hide_Info, "Expression_Function_Body", List_Spec);
+   begin
+      for I in First .. Last loop
+         pragma Assert
+           (Static => List_OK (Text, Items, Entities, I, Source, Functions, Procedures, Context) =
+                      List_Spec (Text, Items, Entities, I, Source, Functions, Procedures, Context));
+         pragma Loop_Invariant
+           (Static => (for all J in First .. I =>
+              List_OK (Text, Items, Entities, J, Source, Functions, Procedures, Context) =
+              List_Spec (Text, Items, Entities, J, Source, Functions, Procedures, Context)));
+      end loop;
+   end Reader_Witnesses_Agree;
+
    function Audit_Normalized_Report (Text : String; Kind : Audit_Kind;
       Source : String; Functions : Function_Metadata; Procedures : Procedure_Metadata; Context : Application_Context) return Boolean
      with Pre => Text'First = 1,
@@ -7636,6 +7729,9 @@ package body Silver_Library_Reports with SPARK_Mode => On is
       --  Dependencies_OK returns the exact predicate used by Object_Policy.
       pragma Annotate
         (GNATprove, Hide_Info, "Expression_Function_Body", Dependencies_Spec);
+      --  List_OK establishes List_Spec for each witness in Object_Policy.
+      pragma Annotate
+        (GNATprove, Hide_Info, "Expression_Function_Body", List_Spec);
    begin
       if not Application_Metadata.Valid (Source, Context)
         or else not Application_Metadata.Owned_Views_Match (Context, Functions, Procedures)
@@ -7664,6 +7760,20 @@ package body Silver_Library_Reports with SPARK_Mode => On is
                       Main_Effects => Empty_Array (Text, Field (Text, Object, JSON_flow)));
          Dependency_Checks_Agree (Text, Field (Text, Object, JSON_assumptions), Entities,
                                   Source, Functions, Procedures, Context, Kind, Required);
+         Indexed_Witnesses_Agree
+           (Text, Field (Text, Object, JSON_proof), Entities, Source, Functions, Procedures,
+            Context, Ceiling_Witness, Worker_Witness_Count (Context));
+         Indexed_Witnesses_Agree
+           (Text, Field (Text, Object, JSON_flow), Entities, Source, Functions, Procedures,
+            Context, Argument_Postconditions, Functions.Count);
+         Initialization_Witnesses_Agree
+           (Text, Field (Text, Object, JSON_flow), Entities, Source, Functions, Procedures, Context);
+         Reader_Witnesses_Agree
+           (Text, Field (Text, Object, JSON_flow), Entities, Source, Functions, Procedures,
+            Context, Reader_Flow_Witness'First, Reader_Flow_Witness'Last);
+         Reader_Witnesses_Agree
+           (Text, Field (Text, Object, JSON_proof), Entities, Source, Functions, Procedures,
+            Context, Reader_Proof_Witness'First, Reader_Proof_Witness'Last);
          Accepted := String_Equal (Text, Field (Text, Object, JSON_progress), Atom_PROGRESS_PROOF)
            and then String_Equal (Text, Field (Text, Object, JSON_stop_reason), Atom_STOP_REASON_NONE)
            and then Empty_Array (Text, Field (Text, Object, JSON_skip_flow_proof))
