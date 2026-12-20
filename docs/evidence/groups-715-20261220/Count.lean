@@ -26,3 +26,14 @@ theorem private_bytes :
     Source.lex Source.trial715Body = some Source.trial715BodyTokens ∧
     Checked Source.trial715SpecTokens Source.trial715BodyTokens :=
   ⟨Source.trial715SpecTokens_correct, Source.trial715BodyTokens_correct, private_source⟩
+
+/-- Advancing past a real byte makes room for another unmatched open.
+    This is arithmetic on natural numbers. The selected native contracts
+    separately check the machine arithmetic and the state transitions. -/
+theorem increment_fits {limit position after leading nested depth : Nat}
+    (step : position < after) (bound : after ≤ limit + 1)
+    (groups : leading + nested < position) (level : depth < position) :
+    leading + 1 ≤ limit ∧ nested + 1 ≤ limit ∧
+    leading + 1 + nested < after ∧ leading + (nested + 1) < after ∧
+    depth + 1 ≤ limit ∧ depth + 1 < after := by
+  omega

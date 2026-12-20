@@ -1,5 +1,6 @@
 """Build the private opening-source proof from the existing derivation and two fresh certificates."""
 from hashlib import sha256
+import json
 import os
 from pathlib import Path
 import runpy
@@ -37,10 +38,23 @@ def generate(out):
 
 
 def run(out, cache, lean):
-    assert __debug__ and len(os.sched_getaffinity(0))<=4
-    env=dict(os.environ, LEAN_PATH=str(out),LEAN_NUM_THREADS="4")
+    assert __debug__ and len(os.sched_getaffinity(0))==2
+    retained=HERE.parent/"public-table-705-20261220/retained"
+    os.chdir(ROOT)
+    audit=runpy.run_path(str(retained/"audit.py"))
+    expected=json.loads((retained/"receipt.json").read_bytes())
+    stage=cache.parents[6]
+    assert stage/audit["PROOF"]/audit["LIB"]==cache
+    assert lean==stage/audit["DIST"]/"bin/lean"
+    live=json.loads((stage/".silver/linux-x86_64/lean-evidence.json").read_bytes())
+    assert live["run_id"]==expected["project"]["lean_run"]
+    assert audit["summary"](live["workspace_inputs_sha256"])==expected["project"]["workspace"]
+    assert audit["summary"](live["inputs_sha256"])==expected["project"]["lean"]
+    assert audit["cache"](stage,live)==expected["lean"]["cache"]
+    print("Matched retained import directory", live["run_id"],flush=True)
+    env=dict(os.environ, LEAN_PATH=str(out),LEAN_NUM_THREADS="2")
     def command(*args):
-        p=subprocess.run([lean,"-j4","-DwarningAsError=true",*args],cwd=out,env=env,
+        p=subprocess.run([lean,"-j2","-DwarningAsError=true",*args],cwd=out,env=env,
                          capture_output=True,text=True)
         print(p.stdout,p.stderr,end="",flush=True)
         p.check_returncode()
@@ -52,7 +66,7 @@ def run(out, cache, lean):
         private=out/path.relative_to(cache)
         private.mkdir(parents=True,exist_ok=True)
         for file in files:
-            if file.endswith((".olean",".olean.server",".olean.private")) and not file.startswith("AxiomAudit."):
+            if file.endswith((".olean",".olean.server",".olean.private",".ir")) and not file.startswith("AxiomAudit."):
                 (private/file).symlink_to(path/file)
     modules=["OpeningBytes715","OpeningProof715","AxiomAudit"]
     for module in modules:
