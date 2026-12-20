@@ -132,6 +132,13 @@ follows that original through the driver. [#713](https://github.com/berkeleynerd
 addresses the remaining premises in the current admission proof.
 The production limit remains unchanged.
 
+[The #716 proof](evidence/names-716-20261220/README.md) separates
+the source bound from procedure and formal storage. At both 4,096 and
+4,265 bytes the binding equations support name checks and lookup on
+a supplied table. The current parameter reader assumes a smaller text
+and state domain. Deriving the private table from admission requires
+a proof of this caller, including its lexical operations.
+
 A necessary size condition can rule out a program. A sufficient rule must
 also account for everything needed to prove and build every program in
 the specified family. Stop at the first missing argument and identify
