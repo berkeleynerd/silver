@@ -137,6 +137,13 @@ build prevented publication. An assertion in the compiler itself
 needed a separate solver check. This remains experimental evidence.
 The production limit remains unchanged.
 
+[The #715 experiments](evidence/groups-715-20261220/README.md) reached
+four range checks on long runs of opening parentheses in the earlier
+private reader. All four failures can occur before rejecting malformed
+Main inputs. Separating opening counts from operand and value capacities
+repaired those paths. Twelve focused native contracts and the private
+scalar opening proof passed. The complete grammar still needs coverage.
+
 [The #716 proof](evidence/names-716-20261220/README.md) separates
 the source bound from procedure and formal storage. At both 4,096 and
 4,265 bytes the binding equations support name checks and lookup on
