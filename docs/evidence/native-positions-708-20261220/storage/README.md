@@ -96,3 +96,9 @@ on CPUs 0 and 1. The upstream variant's changes.json and changes.diff
 describe its initial preparation. The extra edits for storage are in
 setup.py. Use only the stated fixtures. These are native observations
 on instrumented copies, with no new proof claim or production change.
+
+The first two successful pairs and the failed literal build used an
+earlier generator and launcher. The retained versions also select a
+nonstatic singleton for the formal control and allow separate replay
+of that diagnostic. All four regenerated source and project sets
+matched their corresponding original workspaces byte for byte.

@@ -103,6 +103,12 @@ pool's guard and returned empty metadata. A static singleton formal index
 failed compilation at two guarded successors. The elaborated singleton
 retained checks and enabled the negative control.
 
+[Instrumented traces](trace/README.md) on nine comparison originals
+distinguish two failures. A wrong procedure closing name stopped
+installation. A bad Main footer failed after installation. Both forms
+then returned empty tables. The successful 4,265-byte example installed
+the procedure at cursor 4,207 and finished after trivia at 4,266.
+
 ## Next dependency
 
 The report reader [still checks the whole source length](../../../src/silver_library_reports.adb#L1595-L1609)

@@ -1,0 +1,258 @@
+{
+  "archive/4096": {
+    "sha256": "4e009037bd64eb0694655696630a0c13975acd2a6f64537149ce91ccf0ec127c",
+    "control": {
+      "events": [
+        "HEADER 3915 3929 3935 3937 3938 3954",
+        "CLOSE 4031 4037 4038",
+        "INSTALLED 4038 1 1 1 1 3929 3935 3937 3938 INPUT_OUTPUT",
+        "DIRECT_FORM 4096 4097 1 1",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "accepted 1 1 1 1 3929 3935 3937 3938 INPUT_OUTPUT INTEGER_KIND 0 9 0 original 3929 6 3937 1"
+    },
+    "positions": {
+      "events": [
+        "HEADER 3915 3929 3935 3937 3938 3954",
+        "CLOSE 4031 4037 4038",
+        "INSTALLED 4038 1 1 1 1 3929 3935 3937 3938 INPUT_OUTPUT",
+        "DIRECT_FORM 4096 4097 1 1",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "accepted 1 1 1 1 3929 3935 3937 3938 INPUT_OUTPUT INTEGER_KIND 0 9 0 original 3929 6 3937 1"
+    },
+    "refined": {
+      "events": [
+        "HEADER 3915 3929 3935 3937 3938 3954",
+        "CLOSE 4031 4037 4038",
+        "INSTALLED 4038 1 1 1 1 3929 3935 3937 3938 INPUT_OUTPUT",
+        "DIRECT_FORM 4096 4097 1 1",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "accepted 1 1 1 1 3929 3935 3937 3938 INPUT_OUTPUT INTEGER_KIND 0 9 0 original 3929 6 3937 1"
+    }
+  },
+  "broken/wrong close/4096": {
+    "sha256": "37472dc11830779aeeb81884e240f947812f3d10e0971649f727c63e3cfe9f87",
+    "control": {
+      "events": [
+        "HEADER 3917 3931 3937 3939 3940 3956",
+        "CLOSE 4033 4037 4038",
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty missing"
+    },
+    "positions": {
+      "events": [
+        "HEADER 3917 3931 3937 3939 3940 3956",
+        "CLOSE 4033 4037 4038",
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty missing"
+    },
+    "refined": {
+      "events": [
+        "HEADER 3917 3931 3937 3939 3940 3956",
+        "CLOSE 4033 4037 4038",
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty missing"
+    }
+  },
+  "broken/wrong footer/4096": {
+    "sha256": "d3eb1d50fc19c7292b8e6e25a551c1632fb362b38dcc88f3db4d73b4fb2a7276",
+    "control": {
+      "events": [
+        "HEADER 3913 3927 3933 3935 3936 3952",
+        "CLOSE 4029 4035 4036",
+        "INSTALLED 4036 1 1 1 1 3927 3933 3935 3936 INPUT_OUTPUT",
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty missing"
+    },
+    "positions": {
+      "events": [
+        "HEADER 3913 3927 3933 3935 3936 3952",
+        "CLOSE 4029 4035 4036",
+        "INSTALLED 4036 1 1 1 1 3927 3933 3935 3936 INPUT_OUTPUT",
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty missing"
+    },
+    "refined": {
+      "events": [
+        "HEADER 3913 3927 3933 3935 3936 3952",
+        "CLOSE 4029 4035 4036",
+        "INSTALLED 4036 1 1 1 1 3927 3933 3935 3936 INPUT_OUTPUT",
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty missing"
+    }
+  },
+  "sweep/4265": {
+    "sha256": "e16f1fc742e85a319edd208717b17f51388cf30b77fbeafc23ba6115fb8fda85",
+    "control": {
+      "events": [
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty original 4098 6 4106 1"
+    },
+    "positions": {
+      "events": [
+        "HEADER 4084 4098 4104 4106 4107 4123",
+        "CLOSE 4200 4206 4207",
+        "INSTALLED 4207 1 1 1 1 4098 4104 4106 4107 INPUT_OUTPUT",
+        "DIRECT_FORM 4265 4266 1 1",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "accepted 1 1 1 1 4098 4104 4106 4107 INPUT_OUTPUT INTEGER_KIND 0 9 0 original 4098 6 4106 1"
+    },
+    "refined": {
+      "events": [
+        "HEADER 4084 4098 4104 4106 4107 4123",
+        "CLOSE 4200 4206 4207",
+        "INSTALLED 4207 1 1 1 1 4098 4104 4106 4107 INPUT_OUTPUT",
+        "DIRECT_FORM 4265 4266 1 1",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "accepted 1 1 1 1 4098 4104 4106 4107 INPUT_OUTPUT INTEGER_KIND 0 9 0 original 4098 6 4106 1"
+    }
+  },
+  "late/close/4265": {
+    "sha256": "038a917d599c8e3ed94a848439894e7423a205002960359a41173c97d38b64a7",
+    "control": {
+      "events": [
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty missing"
+    },
+    "positions": {
+      "events": [
+        "HEADER 4084 4098 4104 4106 4107 4123",
+        "CLOSE 4200 4206 4207",
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty missing"
+    },
+    "refined": {
+      "events": [
+        "HEADER 4084 4098 4104 4106 4107 4123",
+        "CLOSE 4200 4206 4207",
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty missing"
+    }
+  },
+  "late/footer/4265": {
+    "sha256": "dbf8c7c70f8cf881fd177c1f947b3fcaebd00f9fad30b335225a569deac7ce13",
+    "control": {
+      "events": [
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty missing"
+    },
+    "positions": {
+      "events": [
+        "HEADER 4084 4098 4104 4106 4107 4123",
+        "CLOSE 4200 4206 4207",
+        "INSTALLED 4207 1 1 1 1 4098 4104 4106 4107 INPUT_OUTPUT",
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty missing"
+    },
+    "refined": {
+      "events": [
+        "HEADER 4084 4098 4104 4106 4107 4123",
+        "CLOSE 4200 4206 4207",
+        "INSTALLED 4207 1 1 1 1 4098 4104 4106 4107 INPUT_OUTPUT",
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty missing"
+    }
+  },
+  "sweep/4266": {
+    "sha256": "94a0cc77bc20abd4e2cb8e473a59838a8bada6f14a6042d9c50974d1982fa205",
+    "control": {
+      "events": [
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty original 4099 6 4107 1"
+    },
+    "positions": {
+      "events": [
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty original 4099 6 4107 1"
+    },
+    "refined": {
+      "events": [
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty original 4099 6 4107 1"
+    }
+  },
+  "late/close/4266": {
+    "sha256": "603180384d734bf59655ae6c7e2f6777d35ece2b67699550f586a19f5a0431a5",
+    "control": {
+      "events": [
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty missing"
+    },
+    "positions": {
+      "events": [
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty missing"
+    },
+    "refined": {
+      "events": [
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty missing"
+    }
+  },
+  "late/footer/4266": {
+    "sha256": "8c6bfee919afad85383b0467d11a4947cb6719bf9c16879833d387cb11267d87",
+    "control": {
+      "events": [
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty missing"
+    },
+    "positions": {
+      "events": [
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty missing"
+    },
+    "refined": {
+      "events": [
+        "DIRECT_FORM 0 0 0 0",
+        "ARGUMENT_FORM 0 0 0 0"
+      ],
+      "public": "rejected empty missing"
+    }
+  }
+}

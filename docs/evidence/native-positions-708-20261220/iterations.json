@@ -1,0 +1,237 @@
+[
+  {
+    "run": "20261220T141539-772fce1acff8",
+    "workers": 3,
+    "affinity": [
+      0,
+      1,
+      2
+    ],
+    "seconds": 12.440515635,
+    "outcome": "failure",
+    "tool_seconds": null
+  },
+  {
+    "run": "20261220T141621-1f09cf9fc3a4",
+    "workers": 3,
+    "affinity": [
+      0,
+      1,
+      2
+    ],
+    "seconds": 26.123342342,
+    "outcome": "success",
+    "tool_seconds": 3.852783633
+  },
+  {
+    "run": "20261220T141708-65af88d54b86",
+    "workers": 3,
+    "affinity": [
+      0,
+      1,
+      2
+    ],
+    "seconds": 31.780014406,
+    "outcome": "success",
+    "tool_seconds": 0.218092701
+  },
+  {
+    "run": "20261220T141713-40e4d6587657",
+    "workers": 4,
+    "affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "seconds": 88.07469016,
+    "outcome": "failure",
+    "tool_seconds": null
+  },
+  {
+    "run": "20261220T141750-11430e362bc1",
+    "workers": 3,
+    "affinity": [
+      0,
+      1,
+      2
+    ],
+    "seconds": 15.957966395,
+    "outcome": "success",
+    "tool_seconds": 3.629714275
+  },
+  {
+    "run": "20261220T142040-377da16e6c58",
+    "workers": 4,
+    "affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "seconds": 60.808708432,
+    "outcome": "success",
+    "tool_seconds": 39.37879609
+  },
+  {
+    "run": "20261220T142153-b646ab95304b",
+    "workers": 1,
+    "affinity": [
+      3
+    ],
+    "seconds": 41.939310399,
+    "outcome": "success",
+    "tool_seconds": 0.792335341
+  },
+  {
+    "run": "20261220T142202-0bb9c2fe860e",
+    "workers": 4,
+    "affinity": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "seconds": 54.907437378,
+    "outcome": "success",
+    "tool_seconds": 23.539152995
+  },
+  {
+    "run": "20261220T142246-8c23f64b89f1",
+    "workers": 1,
+    "affinity": [
+      3
+    ],
+    "seconds": 26.550268339,
+    "outcome": "success",
+    "tool_seconds": 14.523504237
+  },
+  {
+    "run": "20261220T142332-40aa811ca29b",
+    "workers": 1,
+    "affinity": [
+      3
+    ],
+    "seconds": 54.044354391,
+    "outcome": "success",
+    "tool_seconds": 13.354570759
+  },
+  {
+    "run": "20261220T142336-4d9b938ff9c4",
+    "workers": 1,
+    "affinity": [
+      2
+    ],
+    "seconds": 44.204107539,
+    "outcome": "success",
+    "tool_seconds": 13.325002652
+  },
+  {
+    "run": "20261220T142503-a83926b3aaa5",
+    "workers": 2,
+    "affinity": [
+      0,
+      1
+    ],
+    "seconds": 53.038613734,
+    "outcome": "success",
+    "tool_seconds": 11.788995658
+  },
+  {
+    "run": "20261220T142523-bd107bab6f10",
+    "workers": 1,
+    "affinity": [
+      2
+    ],
+    "seconds": 31.425117854,
+    "outcome": "failure",
+    "tool_seconds": null
+  },
+  {
+    "run": "20261220T142634-4fea7247dfae",
+    "workers": 2,
+    "affinity": [
+      0,
+      1
+    ],
+    "seconds": 41.673896138,
+    "outcome": "success",
+    "tool_seconds": 0.284266131
+  },
+  {
+    "run": "20261220T142636-d42435577c78",
+    "workers": 1,
+    "affinity": [
+      2
+    ],
+    "seconds": 52.692993813,
+    "outcome": "success",
+    "tool_seconds": 21.107532641
+  },
+  {
+    "run": "20261220T142726-0f3a168597f1",
+    "workers": 2,
+    "affinity": [
+      0,
+      1
+    ],
+    "seconds": 26.18447563,
+    "outcome": "success",
+    "tool_seconds": 3.780920973
+  },
+  {
+    "run": "20261220T142803-b42bea3b4212",
+    "workers": 2,
+    "affinity": [
+      0,
+      1
+    ],
+    "seconds": 12.163485469,
+    "outcome": "success",
+    "tool_seconds": 0.259557304
+  },
+  {
+    "run": "20261220T142826-7196f63ed9c8",
+    "workers": 2,
+    "affinity": [
+      0,
+      1
+    ],
+    "seconds": 12.922693079,
+    "outcome": "failure",
+    "tool_seconds": null
+  },
+  {
+    "run": "20261220T142939-0cf65c2a6f6d",
+    "workers": 2,
+    "affinity": [
+      0,
+      1
+    ],
+    "seconds": 15.587998278,
+    "outcome": "success",
+    "tool_seconds": 3.697160801
+  },
+  {
+    "run": "20261220T143005-77af9e214a8d",
+    "workers": 2,
+    "affinity": [
+      0,
+      1
+    ],
+    "seconds": 11.833220985,
+    "outcome": "success",
+    "tool_seconds": 0.237286411
+  },
+  {
+    "run": "20261220T143322-bf3cc12e244f",
+    "workers": 2,
+    "affinity": [
+      2,
+      3
+    ],
+    "seconds": 22.54281683,
+    "outcome": "success",
+    "tool_seconds": 10.972553906
+  }
+]
