@@ -1,0 +1,1659 @@
+{
+  "run": "20261220T190349-11dad2d5bd2a",
+  "pin": "76ddb99a79291b4f775e5e3bff4838c4e346a048",
+  "host": "linux-x86_64",
+  "audit": {
+    "units": 91,
+    "entities": 1677,
+    "flow_checks": 2656,
+    "proof_checks": 22374,
+    "limitation_notes": 448,
+    "imported_entities": 20,
+    "trusted_math_notes": 6279,
+    "vendor_spec_entities": 62,
+    "array_initialization_advisories": 7,
+    "operator_reassociation_advisories": 45
+  },
+  "reports_sha256": {
+    "gnatprove.out": "38c931588f1d55f8835267e5beab16c1d29403d8aa19c3eeabfa2da35d78e8cd",
+    "gnatprove.sarif": "f185a9d9eb3eeac3d9681bd29c919a5e06ad6c26a15c94d58777866bb47bca91",
+    "silver.spark": "389cf9581cba7da32de85f14328594e2aa334d5f7a029eec54de5bbf4f6f3802",
+    "silver_application_report_metadata.spark": "ed8ea8d4424beabd71d3dad85db9ae1a7d9dadb9e64ca9ff305f3ce02362e01b",
+    "silver_application_units.spark": "1899886ffb08afe07898e503718caa09e19b3b5412402397ea2bbf953b7bc735",
+    "silver_arguments.spark": "f457c9576316bbf00fe173ea9e0fe7b17e414e030413d977ad2135e15a60088a",
+    "silver_array_bindings.spark": "6a21bb594d42837a876e74a931ec6a2327760e9e66b887c4717b353fefc42e45",
+    "silver_build.spark": "3d4e848604817a1a5ae9c1e7fbfabb02064f5c9eb974f5f38ad99a6533c7d3e3",
+    "silver_catalogue.spark": "ec3b532e4c1ae3aed3dcd5ca3c906455e64e5ccbc468ef9fcf6db8db2cc90053",
+    "silver_diagnostics.spark": "dd8bce8a78aa0b365e7497255756b07d0d8924948fb22885e8e4dfd62cef25c9",
+    "silver_function_bindings.spark": "f2e262bc325c48b97a176cdd4997fb152cdeebf72c931a38c8e936fcf087e96d",
+    "silver_image_adapter.spark": "04ab6b869fce390a980d4106bd4b10ac4caf9647ba4e8c9901fca76b338d8d25",
+    "silver_image_config.spark": "8f0a039f50a8b2f37a416a99eceaed24fc26836d5ab0af9c847f883791c5387f",
+    "silver_image_files.spark": "5bdf4d87273a33620e1a32797645e795f83155e5b3f54024a9eb7f7f19fc3434",
+    "silver_image_install.spark": "a078c6247d7247c59756b1b369bfdbd140cce879d77560b514a5baa8eabd726c",
+    "silver_image_libc.spark": "d4ef189d485baaef2da0effe71dd12357823c6266846491b39b41d7a5f8f245d",
+    "silver_image_model.spark": "d396f88447b4b4d2ca75eaa5c91e0410fce1009bb9e328c1f56db3ef109d9a48",
+    "silver_image_model_templates.spark": "6c884004941e63aef60dd6dcbe3200b6e0150834e0e14213b83678afe3b11f10",
+    "silver_image_runtime.spark": "ff16e6585f45941c6239f3763bd4001d6810653271d36aecec92c3aa4f12d640",
+    "silver_image_theory.spark": "7fe9bc7b6c512c6fbd454be2dc97d37e47e2ef6ebb20959f5db4a59278e7990d",
+    "silver_input_libc.spark": "353470fbfb00067096ebb517c0129f37a486908bf3b8baca41b0ccabd3b2bedc",
+    "silver_input_profile.spark": "548cbe1913c919ff9c5587a19a12e744185271a82aba22c7f5a12cd230c71b15",
+    "silver_input_reports.spark": "60fc2e015060058bdc2b450888f1401bed8bb675bdbf8364ea869a76b88217ac",
+    "silver_integer_image.spark": "7d0081825dddc81c2ad43fd20a2cd246dffd5893b4dad3b27c7219f82ae8466b",
+    "silver_integer_literals.spark": "f8f30b1f5ec139e142bce6d5cac0f1c1e50a2eb633a8c7391ea59e0832bca00e",
+    "silver_io-input.spark": "14a0fc0c3806135707dd1e4f425a237b2fe8f02021e64f74b33631428e182e54",
+    "silver_io.spark": "597211ee8af0ef81511656c0b5d593f3dfeca471cafcd9fa3fff67ebb8055bc2",
+    "silver_length_intervals.spark": "5381338ded51f131ce6186fd2643cb3176a8d57445cd35d366a61ad636525b0a",
+    "silver_libc.spark": "775c8dd311d5e5b1dcd7a646348b252ad50eda5bb701b1172779d57340b3fd3d",
+    "silver_libraries.spark": "855b5da6967d4d5a294654760ee77abb5c73984d300782a208af8cae496a64b2",
+    "silver_library_reports.spark": "d066a84a76564943aef9eefeaf9ce31670c0bf7723fd48518df5a43e868f0e49",
+    "silver_library_sources.spark": "3ae745277a859c3e26c99604036139715f1b1e1c8d951f6ab210dbe1f3acc197",
+    "silver_names.spark": "beac58cdcdcdef5c9d466087de31d9b09977517d3a8f17f10a83508198cb7d13",
+    "silver_numbers.spark": "1522ba8f18849934bf15944791e06a5b21d0c69d1a9e0dcd6627c5dbd6e6cfc3",
+    "silver_output_lexical.spark": "905f60f92fc117493cf6b447a41607268bed9741c668db181bc8938a3178e793",
+    "silver_output_libc.spark": "240563078431497c1e6e68306c0fa84101fc10362b755a1679e872fa13b6bbc2",
+    "silver_output_profile.spark": "751225c4b446af282c622c5f3577950ba60f7778ec8e5da85e9db319c6916207",
+    "silver_package_bindings.spark": "4ae04fb038c3959c15435b73cbcd1551fa19051943034da66e1e7644864915c6",
+    "silver_path_facts.spark": "39b62057a24014d66e376e0748fc8167bb530cfc94d0567a26e0d4ef126025c5",
+    "silver_platform.spark": "0201ce3308a882f538603ef53b9902e1ad45a06577ac62b56d06a29e7d5b82f9",
+    "silver_procedure_bindings.spark": "33eb0b68aac92ceae3af96fc9249fcb6cb121e7201db4222fe5f9d30849ad5d1",
+    "silver_process_runtime.spark": "50f83705ce19b61fde608bbaca1ccb8940e7eeb71bb8dc24dbdc3469bc5640fe",
+    "silver_profile.spark": "f92bfd8bec41b443c0bf35dce51c7c33cb318ef0f8df30c77e5edf3787b4cf16",
+    "silver_proof_outcomes.spark": "d53384b389bc25200512d7c015063809c19de304b2a8fb7c58a179ac75ce5c6a",
+    "silver_protected_report_evidence.spark": "ec389929833639b6b30ecc660e99b1173b2d4c5bec0900e28ce66b4338daeded",
+    "silver_report_observation_assembly.spark": "e762c42b12f40abd9f458e7f452d4bd49e481731315936bb9c6a3baa6e375a11",
+    "silver_report_observation_composition.spark": "fc7e57615c5fe675f580a22a822917502fd4fbd83241eeb1342fdb3d4700b9fb",
+    "silver_report_observation_items.spark": "eea9ffb04a0e294b9ee647b4997d5e74e8ba75c9d149c5f8b4d08be52d8020ae",
+    "silver_report_observation_traversal.spark": "6015ab10e6ad56fa3163ec2a90642042db0db7439b6ef9ecd443e216f9c06a46",
+    "silver_report_observation_windows.spark": "3950793a97396b42150018dbf07111443cc80eed211548bb48bbd011013a5cbf",
+    "silver_report_observations.spark": "b607e3b8f8241d17d9aa7fed08dbb022ac325b4adbed1d27f0329bccc929a1ad",
+    "silver_report_projection.spark": "1d45a5e2838440ed846124361f1344000763e44ad913a8f707df5ead8c3682fc",
+    "silver_report_projection_audit.spark": "26f9cd88ef0ecd434d669744941f23cbb2594c90ace4ba5f3681ef7f613a68e7",
+    "silver_report_projection_bridge.spark": "f9e5886aa994b280774edad182bb450d463b792a46371706c4d9a9d6d3ccd273",
+    "silver_report_projection_composition.spark": "0b2640f6f69eede61336fa58d7c8cd1d61bd189f77426145a61201e153037a87",
+    "silver_report_projection_container_mapping.spark": "fde0cf0a0faf4a466f1ef7734c0999e78df45f61429945faab660e95abdbace1",
+    "silver_report_projection_continuations.spark": "41dfebd3fe55b6ad32fa3fbba8a5cb65fe3842d3144b808dcf4c7c4a1ebd6b11",
+    "silver_report_projection_emissions.spark": "05c2f9f6448579707a609c6cd8ce9a2ec48dc1bc1b0ae26c06691bd06cbad684",
+    "silver_report_projection_entry.spark": "8307b86d7c53f6bc953abd07a780c6d000e34342e0ff0cd9ab7c3b462ce9e390",
+    "silver_report_projection_item_mapping.spark": "4347e400386b4024b7344c7bf9f6bd12156e82fe198ec0f0a2fc5d018241d8f7",
+    "silver_report_projection_keys.spark": "4f9333752add64b5852751ba7bb09555ab12816a088ab910c7b4a9b6037487c3",
+    "silver_report_projection_lists.spark": "32be5172c57cb7872b871fcf13354ca6cbd5c6c3051fb321bcf916126324138f",
+    "silver_report_projection_mapping.spark": "eddda668fbd236189ba054856d78e370e3300920c05fbed68bf029737423bd1f",
+    "silver_report_projection_member_bounds.spark": "63a84783a59dd4fe8369e15cd98b384c6b62ff6d3df4770b23306745b81346e9",
+    "silver_report_projection_member_mapping.spark": "b18cbc66517dad76772fa965abba40210e8aba1e8b56e3583237f76e724b8c79",
+    "silver_report_projection_member_steps.spark": "88b8508172e7e7f707be3d136fcf24b9c097263fe34f9a6f74662563ef93a8e3",
+    "silver_report_projection_members.spark": "52e003e27fd258449f47d13d4fcb431ee7822a124972b51fd0e0cb3ed5129df3",
+    "silver_report_projection_model.spark": "4d20591d906040604864aa9cd22a3919f1998362c5ff43b246bb4c58bfb85bd5",
+    "silver_report_projection_nonobjects.spark": "9b9c3cc7980d55808e93773054c807cded31653bf0fc3a66d764c1195fd1e375",
+    "silver_report_projection_observations.spark": "b828b72a6cbbc0c9e4a460ff57f31d8ba849abdcc41a0c6d2012175244f7430a",
+    "silver_report_projection_parents.spark": "7c5b0d27144166d487743328c1b4a9ac70fbeb7f5332e5a980a88def35f53133",
+    "silver_report_projection_records.spark": "1139dd2cbf9d00ae89097e4c193cf7858893f10c825e04b2234edf80d922e86d",
+    "silver_report_projection_representation.spark": "c279a560007ecccceaa8d834498f807812be8804fdf838e55fa39b7494dbc10b",
+    "silver_report_projection_roots.spark": "9a105b1d4196b0482aa2c39fadce2a073373007e13ef3e6dbfd7565a39c3e68c",
+    "silver_report_projection_separators.spark": "829fb881495ed64e5ae160faa732918a1dc36b57fa8fc43399615f54d27388a2",
+    "silver_report_projection_spans.spark": "ab6e6bf5544abf3a72621b87efa84e787332c239845befdd94b8d6ca27c2d507",
+    "silver_report_projection_structure.spark": "837d71a28d361213e99ad9338feab21c2015e7a455f533eb031b54ba022fb879",
+    "silver_report_projection_syntax.spark": "6dc3ace735cf6d73e5e079be03548bc04123856e9fe9cc82371f063300003e8a",
+    "silver_report_projection_tokens.spark": "be8eb5bb19483434e8ce9964706c6722d2d69c43a5e1b43c85ef32d9128b5436",
+    "silver_report_projection_types.spark": "60a00e02637705a31b7d6a2dc07b51a6705d9161ec9878d9e8de3bc3e8cc8c9e",
+    "silver_report_projection_value_mapping.spark": "746d0e1dbf8f556a60885a530104ef59bd9239418bd1b38e0bef30400d5396c2",
+    "silver_report_projection_values.spark": "f3208747713b641b83e4e108e31ba6a329a3188c0465f0004b3b46f61206e3aa",
+    "silver_report_projection_windows.spark": "b46289f014c8d2fb901e490d6b99d4349d533de6e37d6ca8549da71ef591f9b8",
+    "silver_report_reader.spark": "0ca5c5e6176ccc0a29e78112b507330c32fc0e482939eb03cc39d8e3d69fc7c5",
+    "silver_report_storage.spark": "d12659a6f6490884764e394ae092f21922fd2217e1140ed5379f2602257d812b",
+    "silver_reports.spark": "7636e30884ec1582e69355ab7e98faccd20156ecd55125146716a5355ed18385",
+    "silver_runtime.spark": "0adb663965cd1980f52d628595b7535e012553918da8bbbf5337f153f5f92c02",
+    "silver_scalar_expressions.spark": "4718dd7e6a4965728298eebeb14316af1c61a1198416880d56861dbac0033e32",
+    "silver_scalar_literals.spark": "70d33086412da69cd08760ec529eaf94ba4139934953acb07bf7e1fb6fb68ad0",
+    "silver_scalars.spark": "50611605d5cdc5443df56d6b1192cb4b7c11d64c2cd247c3aeef7708dde756ba",
+    "silver_static_task_evidence.spark": "96623a05ab53f16a489c2754570e3287943a29854959f7cb5181afa973af8027",
+    "silver_static_task_reports.spark": "76a28d5fe2eab14935f0861c34f0bac8743a2b242ca48fba4341dbe5012fd190",
+    "silver_static_tasks.spark": "d2f4307b761438302bbdd58800b94a3c41c6273bf7b935b94f4a32574e576cd6"
+  },
+  "inputs": 2781,
+  "git_bound_inputs": 172,
+  "initial_state": {
+    "sessions_present": false,
+    "cache_entries_present": true
+  },
+  "command": [
+    "gnatprove",
+    "-P",
+    "../../../silver.gpr",
+    "-U",
+    "--mode=all",
+    "--report=all",
+    "--warnings=error",
+    "--checks-as-errors=on",
+    "--level=2",
+    "--prover=cvc5,z3,altergo",
+    "--timeout=60",
+    "--memlimit=4000",
+    "-j",
+    "6",
+    "--memcached-server=file:<checkout>/.silver/linux-x86_64/proof-cache/gnatprove/policy-68de436393e706d31c083c3f2376e7757854f5584e2ecdc964af0547cbd3d6de/ea6aba21eca447a9c8473fc1c3ea0300b03a95ce919d8a326f68a67989029329",
+    "-f",
+    "-XSILVER_HOST=linux-x86_64"
+  ],
+  "workers": 6,
+  "cpu_affinity": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "allocation": {
+    "workers": {
+      "actual": 6,
+      "automatic": 6,
+      "requested": 6
+    }
+  },
+  "managed_seconds": 1295.597478147,
+  "tools": {
+    "alt-ergo": {
+      "sha256": "b21825912f28802662caee0005e4ea761a5087ce8c21f4dae510ae21bcc34189",
+      "version_sha256": "c8d12ab43af43ab9747a4d676c4001682865614eb10f9079b16043a872c0801c"
+    },
+    "cvc5": {
+      "sha256": "eb2f46a6bc5fb8a3c81b3387fecb0e68ef5ed1a0c0c5908557254ceb8091b232",
+      "version_sha256": "3442c8075b17209e60a2c33d8c8f6b077dc85df64ed55157fb764093b203bd5e"
+    },
+    "gcc": {
+      "sha256": "238f4adafcb1425c84da6519068fdfcf33e57e406fc793e2958a9238789900de",
+      "version_sha256": "6808b84b61eeddc8bcedf3687cec4875007df49c9c5ceface588062e8926764b"
+    },
+    "gnat2why": {
+      "sha256": "343682de485bb151e1817615acebab5b185504efdf2b082f1647cd41a14241f1"
+    },
+    "gnatls": {
+      "sha256": "cdd3e2c74ca7d1f1e395d25523c3e233b206a880e4064e822f8015044d1715e2",
+      "version_sha256": "ab3b70e7381b9f2a7ad8112030afdebfefff21d59eddacc17fe1c6dd2ab3627c"
+    },
+    "gnatprove": {
+      "sha256": "544e6da2eedc24ce87d9200d44f61e8e789726466e81e68bf8935489d7f5323e",
+      "version_sha256": "3f1324f2da0474e60c6a66a509aeac06b58e5b0a850db49f01a15fac5bc5f6e1"
+    },
+    "gnatwhy3": {
+      "sha256": "7c8c302f65a98e66159f6514045f4c2634aab5c556eea0a7d6fd1f39dc35a368"
+    },
+    "gprbuild": {
+      "sha256": "aff9fde5ca766d5497da9dec185cb8b96878206a0d02512aa5685e1e56d0a4d3",
+      "version_sha256": "1b8e012ae0c0a5ec3979231f67666ff60523da207d7548048a7f276a32feb61f"
+    },
+    "python": {
+      "sha256": "81d98c05d0d5ac32bc02a56e9354e7826556f94fbb2df9d399083ef38dbd1068",
+      "version_sha256": "486ab0abbd03b74c2361dfa1021fc022a3628d5600fb99894c954a6dea1495f0"
+    },
+    "why3server": {
+      "sha256": "143e182d167d3e290c974770d0b84b5f59cf70bf331de5208a36bd650b386a80"
+    },
+    "z3": {
+      "sha256": "44c00197fc576e02775a493dad255a20bb41fa5b4c47378a5f9d090cbc1a25c5",
+      "version_sha256": "413a7dacad50549f54aad3c8fa0b904a5d591385069bfe5919cec9d7d460a5ba"
+    },
+    "alr": {
+      "sha256": "2e2b8de009b793ad2aed10096e162649bbcc5b0711e3c21785ebe8a1261c5d64",
+      "version_sha256": "bc69cbe3b96c2a756c94be2d0a337991bcd628c1cc5601f7cbeeadef8dc16d6d"
+    }
+  },
+  "reader": {
+    "silver_io-input": {
+      "modes": {
+        "Silver_IO.Input": "all",
+        "Silver_IO.Input.Read_Line": "all"
+      },
+      "checks": 25,
+      "claimed_dependencies": [
+        {
+          "assumptions": [],
+          "claim": {
+            "arg": 2,
+            "predicate": "CLAIM_AORTE"
+          }
+        },
+        {
+          "assumptions": [
+            {
+              "arg": 3,
+              "predicate": "CLAIM_EFFECTS"
+            },
+            {
+              "arg": 4,
+              "predicate": "CLAIM_EFFECTS"
+            },
+            {
+              "arg": 3,
+              "predicate": "CLAIM_AORTE"
+            },
+            {
+              "arg": 4,
+              "predicate": "CLAIM_AORTE"
+            }
+          ],
+          "claim": {
+            "arg": 1,
+            "predicate": "CLAIM_POST"
+          }
+        },
+        {
+          "assumptions": [
+            {
+              "arg": 3,
+              "predicate": "CLAIM_EFFECTS"
+            },
+            {
+              "arg": 4,
+              "predicate": "CLAIM_EFFECTS"
+            },
+            {
+              "arg": 3,
+              "predicate": "CLAIM_AORTE"
+            },
+            {
+              "arg": 4,
+              "predicate": "CLAIM_AORTE"
+            }
+          ],
+          "claim": {
+            "arg": 1,
+            "predicate": "CLAIM_AORTE"
+          }
+        }
+      ]
+    },
+    "silver_input_libc": {
+      "modes": {
+        "Silver_Input_Libc": "all",
+        "Silver_Input_Libc.Read_Byte": "spec"
+      },
+      "checks": 0,
+      "claimed_dependencies": []
+    }
+  },
+  "why3_session_observation": {
+    "session_count": 69,
+    "proved_goals": 3727
+  },
+  "units": {
+    "silver": {
+      "spark_modes": {
+        "all": 16
+      },
+      "entities": 16,
+      "flow": 46,
+      "proof": 240,
+      "diagnostics": 10
+    },
+    "silver_application_report_metadata": {
+      "spark_modes": {
+        "all": 27
+      },
+      "entities": 27,
+      "flow": 52,
+      "proof": 107,
+      "diagnostics": 4
+    },
+    "silver_application_units": {
+      "spark_modes": {
+        "all": 7
+      },
+      "entities": 7,
+      "flow": 12,
+      "proof": 69,
+      "diagnostics": 0
+    },
+    "silver_arguments": {
+      "spark_modes": {
+        "all": 5
+      },
+      "entities": 5,
+      "flow": 7,
+      "proof": 11,
+      "diagnostics": 0
+    },
+    "silver_array_bindings": {
+      "spark_modes": {
+        "all": 15
+      },
+      "entities": 15,
+      "flow": 25,
+      "proof": 122,
+      "diagnostics": 6
+    },
+    "silver_build": {
+      "spark_modes": {
+        "all": 1
+      },
+      "entities": 1,
+      "flow": 0,
+      "proof": 0,
+      "diagnostics": 0
+    },
+    "silver_catalogue": {
+      "spark_modes": {
+        "all": 8
+      },
+      "entities": 8,
+      "flow": 6,
+      "proof": 27,
+      "diagnostics": 6
+    },
+    "silver_diagnostics": {
+      "spark_modes": {
+        "all": 8
+      },
+      "entities": 8,
+      "flow": 11,
+      "proof": 72,
+      "diagnostics": 4
+    },
+    "silver_function_bindings": {
+      "spark_modes": {
+        "all": 6
+      },
+      "entities": 6,
+      "flow": 8,
+      "proof": 57,
+      "diagnostics": 2
+    },
+    "silver_image_adapter": {
+      "spark_modes": {
+        "all": 7
+      },
+      "entities": 7,
+      "flow": 10,
+      "proof": 102,
+      "diagnostics": 3
+    },
+    "silver_image_config": {
+      "spark_modes": {
+        "all": 1
+      },
+      "entities": 1,
+      "flow": 0,
+      "proof": 0,
+      "diagnostics": 0
+    },
+    "silver_image_files": {
+      "spark_modes": {
+        "all": 27,
+        "spec": 32
+      },
+      "entities": 59,
+      "flow": 65,
+      "proof": 129,
+      "diagnostics": 49
+    },
+    "silver_image_install": {
+      "spark_modes": {
+        "all": 2
+      },
+      "entities": 2,
+      "flow": 16,
+      "proof": 36,
+      "diagnostics": 0
+    },
+    "silver_image_libc": {
+      "spark_modes": {
+        "all": 1,
+        "spec": 1
+      },
+      "entities": 2,
+      "flow": 0,
+      "proof": 0,
+      "diagnostics": 0
+    },
+    "silver_image_model": {
+      "spark_modes": {
+        "all": 15
+      },
+      "entities": 15,
+      "flow": 12,
+      "proof": 180,
+      "diagnostics": 44
+    },
+    "silver_image_model_templates": {
+      "spark_modes": {
+        "all": 3
+      },
+      "entities": 3,
+      "flow": 4,
+      "proof": 15,
+      "diagnostics": 0
+    },
+    "silver_image_runtime": {
+      "spark_modes": {
+        "all": 1,
+        "spec": 1
+      },
+      "entities": 2,
+      "flow": 0,
+      "proof": 0,
+      "diagnostics": 0
+    },
+    "silver_image_theory": {
+      "spark_modes": {
+        "all": 1
+      },
+      "entities": 1,
+      "flow": 0,
+      "proof": 0,
+      "diagnostics": 0
+    },
+    "silver_input_libc": {
+      "spark_modes": {
+        "all": 1,
+        "spec": 1
+      },
+      "entities": 2,
+      "flow": 0,
+      "proof": 0,
+      "diagnostics": 0
+    },
+    "silver_input_profile": {
+      "spark_modes": {
+        "all": 30
+      },
+      "entities": 30,
+      "flow": 66,
+      "proof": 189,
+      "diagnostics": 14
+    },
+    "silver_input_reports": {
+      "spark_modes": {
+        "all": 5
+      },
+      "entities": 5,
+      "flow": 4,
+      "proof": 0,
+      "diagnostics": 0
+    },
+    "silver_integer_image": {
+      "spark_modes": {
+        "all": 4
+      },
+      "entities": 4,
+      "flow": 3,
+      "proof": 0,
+      "diagnostics": 0
+    },
+    "silver_integer_literals": {
+      "spark_modes": {
+        "all": 14
+      },
+      "entities": 14,
+      "flow": 25,
+      "proof": 115,
+      "diagnostics": 3
+    },
+    "silver_io-input": {
+      "spark_modes": {
+        "all": 2
+      },
+      "entities": 2,
+      "flow": 8,
+      "proof": 17,
+      "diagnostics": 0
+    },
+    "silver_io": {
+      "spark_modes": {
+        "all": 3
+      },
+      "entities": 3,
+      "flow": 12,
+      "proof": 36,
+      "diagnostics": 0
+    },
+    "silver_length_intervals": {
+      "spark_modes": {
+        "all": 8
+      },
+      "entities": 8,
+      "flow": 11,
+      "proof": 9,
+      "diagnostics": 0
+    },
+    "silver_libc": {
+      "spark_modes": {
+        "all": 1,
+        "spec": 8
+      },
+      "entities": 9,
+      "flow": 0,
+      "proof": 0,
+      "diagnostics": 0
+    },
+    "silver_libraries": {
+      "spark_modes": {
+        "all": 13
+      },
+      "entities": 13,
+      "flow": 46,
+      "proof": 45,
+      "diagnostics": 6
+    },
+    "silver_library_reports": {
+      "spark_modes": {
+        "all": 348
+      },
+      "entities": 348,
+      "flow": 470,
+      "proof": 4556,
+      "diagnostics": 787
+    },
+    "silver_library_sources": {
+      "spark_modes": {
+        "all": 1
+      },
+      "entities": 1,
+      "flow": 0,
+      "proof": 0,
+      "diagnostics": 0
+    },
+    "silver_names": {
+      "spark_modes": {
+        "all": 16
+      },
+      "entities": 16,
+      "flow": 35,
+      "proof": 114,
+      "diagnostics": 8
+    },
+    "silver_numbers": {
+      "spark_modes": {
+        "all": 3
+      },
+      "entities": 3,
+      "flow": 4,
+      "proof": 14,
+      "diagnostics": 2
+    },
+    "silver_output_lexical": {
+      "spark_modes": {
+        "all": 23
+      },
+      "entities": 23,
+      "flow": 43,
+      "proof": 279,
+      "diagnostics": 12
+    },
+    "silver_output_libc": {
+      "spark_modes": {
+        "all": 1,
+        "spec": 3
+      },
+      "entities": 4,
+      "flow": 0,
+      "proof": 0,
+      "diagnostics": 0
+    },
+    "silver_output_profile": {
+      "spark_modes": {
+        "all": 356
+      },
+      "entities": 356,
+      "flow": 846,
+      "proof": 5933,
+      "diagnostics": 179
+    },
+    "silver_package_bindings": {
+      "spark_modes": {
+        "all": 19
+      },
+      "entities": 19,
+      "flow": 36,
+      "proof": 144,
+      "diagnostics": 6
+    },
+    "silver_path_facts": {
+      "spark_modes": {
+        "all": 23
+      },
+      "entities": 23,
+      "flow": 22,
+      "proof": 10,
+      "diagnostics": 0
+    },
+    "silver_platform": {
+      "spark_modes": {
+        "all": 9
+      },
+      "entities": 9,
+      "flow": 37,
+      "proof": 132,
+      "diagnostics": 0
+    },
+    "silver_procedure_bindings": {
+      "spark_modes": {
+        "all": 7
+      },
+      "entities": 7,
+      "flow": 10,
+      "proof": 58,
+      "diagnostics": 2
+    },
+    "silver_process_runtime": {
+      "spark_modes": {
+        "spec": 3,
+        "all": 1
+      },
+      "entities": 4,
+      "flow": 0,
+      "proof": 1,
+      "diagnostics": 0
+    },
+    "silver_profile": {
+      "spark_modes": {
+        "all": 19
+      },
+      "entities": 19,
+      "flow": 34,
+      "proof": 151,
+      "diagnostics": 5
+    },
+    "silver_proof_outcomes": {
+      "spark_modes": {
+        "all": 11
+      },
+      "entities": 11,
+      "flow": 12,
+      "proof": 17,
+      "diagnostics": 0
+    },
+    "silver_protected_report_evidence": {
+      "spark_modes": {
+        "all": 28
+      },
+      "entities": 28,
+      "flow": 60,
+      "proof": 179,
+      "diagnostics": 11
+    },
+    "silver_report_observation_assembly": {
+      "spark_modes": {
+        "all": 4
+      },
+      "entities": 4,
+      "flow": 3,
+      "proof": 263,
+      "diagnostics": 239
+    },
+    "silver_report_observation_composition": {
+      "spark_modes": {
+        "all": 8
+      },
+      "entities": 8,
+      "flow": 7,
+      "proof": 302,
+      "diagnostics": 198
+    },
+    "silver_report_observation_items": {
+      "spark_modes": {
+        "all": 5
+      },
+      "entities": 5,
+      "flow": 4,
+      "proof": 231,
+      "diagnostics": 215
+    },
+    "silver_report_observation_traversal": {
+      "spark_modes": {
+        "all": 4
+      },
+      "entities": 4,
+      "flow": 3,
+      "proof": 126,
+      "diagnostics": 112
+    },
+    "silver_report_observation_windows": {
+      "spark_modes": {
+        "all": 15
+      },
+      "entities": 15,
+      "flow": 14,
+      "proof": 792,
+      "diagnostics": 598
+    },
+    "silver_report_observations": {
+      "spark_modes": {
+        "all": 13
+      },
+      "entities": 13,
+      "flow": 19,
+      "proof": 292,
+      "diagnostics": 210
+    },
+    "silver_report_projection": {
+      "spark_modes": {
+        "all": 13
+      },
+      "entities": 13,
+      "flow": 7,
+      "proof": 66,
+      "diagnostics": 0
+    },
+    "silver_report_projection_audit": {
+      "spark_modes": {
+        "all": 3
+      },
+      "entities": 3,
+      "flow": 2,
+      "proof": 16,
+      "diagnostics": 21
+    },
+    "silver_report_projection_bridge": {
+      "spark_modes": {
+        "all": 12
+      },
+      "entities": 12,
+      "flow": 7,
+      "proof": 228,
+      "diagnostics": 135
+    },
+    "silver_report_projection_composition": {
+      "spark_modes": {
+        "all": 7
+      },
+      "entities": 7,
+      "flow": 6,
+      "proof": 297,
+      "diagnostics": 190
+    },
+    "silver_report_projection_container_mapping": {
+      "spark_modes": {
+        "all": 3
+      },
+      "entities": 3,
+      "flow": 2,
+      "proof": 130,
+      "diagnostics": 86
+    },
+    "silver_report_projection_continuations": {
+      "spark_modes": {
+        "all": 6
+      },
+      "entities": 6,
+      "flow": 3,
+      "proof": 307,
+      "diagnostics": 221
+    },
+    "silver_report_projection_emissions": {
+      "spark_modes": {
+        "all": 6
+      },
+      "entities": 6,
+      "flow": 5,
+      "proof": 21,
+      "diagnostics": 0
+    },
+    "silver_report_projection_entry": {
+      "spark_modes": {
+        "all": 3
+      },
+      "entities": 3,
+      "flow": 2,
+      "proof": 30,
+      "diagnostics": 17
+    },
+    "silver_report_projection_item_mapping": {
+      "spark_modes": {
+        "all": 6
+      },
+      "entities": 6,
+      "flow": 5,
+      "proof": 382,
+      "diagnostics": 296
+    },
+    "silver_report_projection_keys": {
+      "spark_modes": {
+        "all": 12
+      },
+      "entities": 12,
+      "flow": 11,
+      "proof": 428,
+      "diagnostics": 249
+    },
+    "silver_report_projection_lists": {
+      "spark_modes": {
+        "all": 5
+      },
+      "entities": 5,
+      "flow": 4,
+      "proof": 197,
+      "diagnostics": 136
+    },
+    "silver_report_projection_mapping": {
+      "spark_modes": {
+        "all": 12
+      },
+      "entities": 12,
+      "flow": 11,
+      "proof": 207,
+      "diagnostics": 137
+    },
+    "silver_report_projection_member_bounds": {
+      "spark_modes": {
+        "all": 7
+      },
+      "entities": 7,
+      "flow": 6,
+      "proof": 209,
+      "diagnostics": 149
+    },
+    "silver_report_projection_member_mapping": {
+      "spark_modes": {
+        "all": 5
+      },
+      "entities": 5,
+      "flow": 4,
+      "proof": 226,
+      "diagnostics": 161
+    },
+    "silver_report_projection_member_steps": {
+      "spark_modes": {
+        "all": 12
+      },
+      "entities": 12,
+      "flow": 11,
+      "proof": 60,
+      "diagnostics": 34
+    },
+    "silver_report_projection_members": {
+      "spark_modes": {
+        "all": 16
+      },
+      "entities": 16,
+      "flow": 19,
+      "proof": 995,
+      "diagnostics": 672
+    },
+    "silver_report_projection_model": {
+      "spark_modes": {
+        "all": 62,
+        "spec": 30
+      },
+      "entities": 92,
+      "flow": 68,
+      "proof": 240,
+      "diagnostics": 97
+    },
+    "silver_report_projection_nonobjects": {
+      "spark_modes": {
+        "all": 5
+      },
+      "entities": 5,
+      "flow": 4,
+      "proof": 55,
+      "diagnostics": 39
+    },
+    "silver_report_projection_observations": {
+      "spark_modes": {
+        "all": 11
+      },
+      "entities": 11,
+      "flow": 13,
+      "proof": 148,
+      "diagnostics": 118
+    },
+    "silver_report_projection_parents": {
+      "spark_modes": {
+        "all": 12
+      },
+      "entities": 12,
+      "flow": 11,
+      "proof": 86,
+      "diagnostics": 61
+    },
+    "silver_report_projection_records": {
+      "spark_modes": {
+        "all": 8
+      },
+      "entities": 8,
+      "flow": 7,
+      "proof": 306,
+      "diagnostics": 205
+    },
+    "silver_report_projection_representation": {
+      "spark_modes": {
+        "all": 2
+      },
+      "entities": 2,
+      "flow": 1,
+      "proof": 11,
+      "diagnostics": 4
+    },
+    "silver_report_projection_roots": {
+      "spark_modes": {
+        "all": 6
+      },
+      "entities": 6,
+      "flow": 5,
+      "proof": 85,
+      "diagnostics": 68
+    },
+    "silver_report_projection_separators": {
+      "spark_modes": {
+        "all": 6
+      },
+      "entities": 6,
+      "flow": 5,
+      "proof": 154,
+      "diagnostics": 106
+    },
+    "silver_report_projection_spans": {
+      "spark_modes": {
+        "all": 7
+      },
+      "entities": 7,
+      "flow": 6,
+      "proof": 158,
+      "diagnostics": 119
+    },
+    "silver_report_projection_structure": {
+      "spark_modes": {
+        "all": 12
+      },
+      "entities": 12,
+      "flow": 10,
+      "proof": 42,
+      "diagnostics": 0
+    },
+    "silver_report_projection_syntax": {
+      "spark_modes": {
+        "all": 3
+      },
+      "entities": 3,
+      "flow": 2,
+      "proof": 152,
+      "diagnostics": 100
+    },
+    "silver_report_projection_tokens": {
+      "spark_modes": {
+        "all": 12
+      },
+      "entities": 12,
+      "flow": 7,
+      "proof": 361,
+      "diagnostics": 252
+    },
+    "silver_report_projection_types": {
+      "spark_modes": {
+        "all": 1
+      },
+      "entities": 1,
+      "flow": 0,
+      "proof": 0,
+      "diagnostics": 0
+    },
+    "silver_report_projection_value_mapping": {
+      "spark_modes": {
+        "all": 4
+      },
+      "entities": 4,
+      "flow": 3,
+      "proof": 120,
+      "diagnostics": 84
+    },
+    "silver_report_projection_values": {
+      "spark_modes": {
+        "all": 15
+      },
+      "entities": 15,
+      "flow": 9,
+      "proof": 415,
+      "diagnostics": 273
+    },
+    "silver_report_projection_windows": {
+      "spark_modes": {
+        "all": 4
+      },
+      "entities": 4,
+      "flow": 3,
+      "proof": 56,
+      "diagnostics": 52
+    },
+    "silver_report_reader": {
+      "spark_modes": {
+        "all": 2
+      },
+      "entities": 2,
+      "flow": 15,
+      "proof": 51,
+      "diagnostics": 6
+    },
+    "silver_report_storage": {
+      "spark_modes": {
+        "all": 1
+      },
+      "entities": 1,
+      "flow": 0,
+      "proof": 0,
+      "diagnostics": 0
+    },
+    "silver_reports": {
+      "spark_modes": {
+        "all": 18
+      },
+      "entities": 18,
+      "flow": 27,
+      "proof": 229,
+      "diagnostics": 6
+    },
+    "silver_runtime": {
+      "spark_modes": {
+        "all": 1,
+        "spec": 3
+      },
+      "entities": 4,
+      "flow": 0,
+      "proof": 0,
+      "diagnostics": 0
+    },
+    "silver_scalar_expressions": {
+      "spark_modes": {
+        "all": 23
+      },
+      "entities": 23,
+      "flow": 43,
+      "proof": 189,
+      "diagnostics": 12
+    },
+    "silver_scalar_literals": {
+      "spark_modes": {
+        "all": 14
+      },
+      "entities": 14,
+      "flow": 25,
+      "proof": 118,
+      "diagnostics": 3
+    },
+    "silver_scalars": {
+      "spark_modes": {
+        "all": 29
+      },
+      "entities": 29,
+      "flow": 28,
+      "proof": 17,
+      "diagnostics": 0
+    },
+    "silver_static_task_evidence": {
+      "spark_modes": {
+        "all": 29
+      },
+      "entities": 29,
+      "flow": 69,
+      "proof": 140,
+      "diagnostics": 12
+    },
+    "silver_static_task_reports": {
+      "spark_modes": {
+        "all": 13
+      },
+      "entities": 13,
+      "flow": 24,
+      "proof": 29,
+      "diagnostics": 0
+    },
+    "silver_static_tasks": {
+      "spark_modes": {
+        "all": 21
+      },
+      "entities": 21,
+      "flow": 58,
+      "proof": 241,
+      "diagnostics": 8
+    }
+  },
+  "sarif_count": 31894,
+  "caller_only": [
+    [
+      "silver",
+      "silver.adb",
+      38,
+      14,
+      "local subprogram {0} only analyzed in the context of calls [info-unrolling-inlining]"
+    ],
+    [
+      "silver_image_model",
+      "silver_image_model.adb",
+      24,
+      14,
+      "local subprogram {0} only analyzed in the context of calls [info-unrolling-inlining]"
+    ],
+    [
+      "silver_image_model",
+      "silver_image_model.adb",
+      89,
+      14,
+      "local subprogram {0} only analyzed in the context of calls [info-unrolling-inlining]"
+    ],
+    [
+      "silver_image_model",
+      "silver_image_model.adb",
+      117,
+      14,
+      "local subprogram {0} only analyzed in the context of calls [info-unrolling-inlining]"
+    ],
+    [
+      "silver_image_model",
+      "silver_image_model.adb",
+      142,
+      14,
+      "local subprogram {0} only analyzed in the context of calls [info-unrolling-inlining]"
+    ]
+  ],
+  "solver_groups": 70737,
+  "solver_results": [
+    [
+      "CVC5",
+      "Failure (interrupted)",
+      12
+    ],
+    [
+      "CVC5",
+      "High failure (signaled)",
+      2910
+    ],
+    [
+      "CVC5",
+      "Unknown (unknown + incomplete)",
+      143
+    ],
+    [
+      "CVC5",
+      "Valid",
+      59835
+    ],
+    [
+      "Trivial",
+      "Valid",
+      7837
+    ],
+    [
+      "Z3",
+      "Failure (interrupted)",
+      81
+    ],
+    [
+      "Z3",
+      "High failure (signaled)",
+      1764
+    ],
+    [
+      "Z3",
+      "Out of memory",
+      1
+    ],
+    [
+      "Z3",
+      "Timeout",
+      3
+    ],
+    [
+      "Z3",
+      "Valid",
+      61051
+    ],
+    [
+      "altergo",
+      "Failure (interrupted)",
+      286
+    ],
+    [
+      "altergo",
+      "High failure (signaled)",
+      8310
+    ],
+    [
+      "altergo",
+      "Timeout",
+      22
+    ],
+    [
+      "altergo",
+      "Valid",
+      54282
+    ]
+  ],
+  "diagnostic_classes": [
+    [
+      "array-initialization",
+      "warning",
+      "initialization of an array in FOR loop is handled imprecisely [array-initialization]",
+      7
+    ],
+    [
+      "contracts-recursive",
+      "warning",
+      "function contract might not be available on recursive calls [contracts-recursive]",
+      185
+    ],
+    [
+      "contracts-recursive",
+      "warning",
+      "implicit function contract might not be available on recursive calls [contracts-recursive]",
+      33
+    ],
+    [
+      "error",
+      "info",
+      "cannot unroll loop (local non-scalar declaration [here](0)) [info-unrolling-inlining]",
+      1
+    ],
+    [
+      "error",
+      "info",
+      "cannot unroll loop (too many loop iterations) [info-unrolling-inlining]",
+      28
+    ],
+    [
+      "error",
+      "info",
+      "local subprogram {0} only analyzed in the context of calls [info-unrolling-inlining]",
+      5
+    ],
+    [
+      "error",
+      "info",
+      "unrolling loop [info-unrolling-inlining]",
+      51
+    ],
+    [
+      "error",
+      "warning",
+      "function Is_Valid is assumed to return True",
+      6279
+    ],
+    [
+      "numeric-variant",
+      "warning",
+      "expression function body of subprograms with a numeric variant might not be available on recursive calls [numeric-variant]",
+      230
+    ],
+    [
+      "operator-reassociation",
+      "warning",
+      "possible reassociation due to missing parentheses [operator-reassociation]",
+      45
+    ]
+  ],
+  "focused": {
+    "silver": {
+      "run": "20261220T183742-88cba408e751",
+      "scope": {
+        "entity_count": 16,
+        "flow_checks": 46,
+        "proof_checks": 240
+      },
+      "calls": [
+        [
+          159,
+          10
+        ],
+        [
+          575,
+          19
+        ],
+        [
+          600,
+          13
+        ],
+        [
+          608,
+          16
+        ],
+        [
+          615,
+          16
+        ],
+        [
+          629,
+          13
+        ],
+        [
+          641,
+          16
+        ],
+        [
+          650,
+          13
+        ],
+        [
+          666,
+          16
+        ],
+        [
+          678,
+          16
+        ],
+        [
+          689,
+          16
+        ],
+        [
+          695,
+          13
+        ],
+        [
+          699,
+          13
+        ],
+        [
+          705,
+          16
+        ],
+        [
+          715,
+          16
+        ],
+        [
+          723,
+          16
+        ],
+        [
+          731,
+          13
+        ],
+        [
+          736,
+          13
+        ],
+        [
+          743,
+          16
+        ],
+        [
+          749,
+          13
+        ],
+        [
+          759,
+          16
+        ],
+        [
+          776,
+          7
+        ],
+        [
+          789,
+          10
+        ],
+        [
+          794,
+          13
+        ],
+        [
+          800,
+          10
+        ],
+        [
+          805,
+          10
+        ],
+        [
+          809,
+          10
+        ],
+        [
+          826,
+          19
+        ],
+        [
+          831,
+          19
+        ],
+        [
+          835,
+          19
+        ],
+        [
+          840,
+          19
+        ],
+        [
+          846,
+          19
+        ],
+        [
+          867,
+          28
+        ],
+        [
+          898,
+          16
+        ]
+      ],
+      "caller_only": [
+        [
+          "silver",
+          "silver.adb",
+          38,
+          14,
+          "local subprogram {0} only analyzed in the context of calls [info-unrolling-inlining]"
+        ]
+      ],
+      "identical_tools": false,
+      "completed_before_full": true,
+      "changed_inputs": [
+        ".silver/linux-x86_64/generated/silver_build.ads",
+        ".silver/linux-x86_64/generated/silver_image_config.ads",
+        ".tools/linux-x86_64/alire/settings/settings.toml",
+        "src/silver_diagnostics.adb",
+        "src/silver_proof_outcomes.adb",
+        "src/silver_proof_outcomes.ads"
+      ],
+      "changed_site_inputs": [],
+      "tools_match_after_relocation": true,
+      "directly_comparable": true,
+      "exact_match": true,
+      "focused_checks": 286,
+      "full_checks": 286,
+      "checks_delta": {
+        "removed": [],
+        "added": []
+      },
+      "entity_modes_delta": {
+        "removed": [],
+        "added": []
+      },
+      "diagnostics_delta": {
+        "removed": [],
+        "added": []
+      },
+      "related_locations_delta": {
+        "removed": [],
+        "added": []
+      },
+      "receipts": {
+        "gnatprove.out": "6224fefc6c7d41a560ead2cd516387757b00af8c62dd0c43e2a7b62f5640a533",
+        "gnatprove.sarif": "5540c6b6d7bd2bcfb0bb8c8e92dbe09b4a16b1e581ecc57a330b6ffe52236e68",
+        "silver.spark": "65cb370ae9282e11da015221f05c5e035cc99980e26a820a95aa969ecb5b67c9",
+        "events.jsonl": "b4f7ea43ba338d22a37b0a551eb75b2638b606455d67a367c6b1722ca0f0027b",
+        "native.log": "fa18e1511c53f5e361a58bcbc50c8ea2ac6eda14ddba146fc9219596d1d98693"
+      }
+    },
+    "silver_diagnostics": {
+      "run": "20261220T185547-ac2bff5273e0",
+      "scope": {
+        "entity_count": 8,
+        "flow_checks": 11,
+        "proof_checks": 72
+      },
+      "calls": [],
+      "caller_only": [],
+      "identical_tools": true,
+      "completed_before_full": true,
+      "changed_inputs": [],
+      "changed_site_inputs": [],
+      "tools_match_after_relocation": true,
+      "directly_comparable": true,
+      "exact_match": true,
+      "focused_checks": 83,
+      "full_checks": 83,
+      "checks_delta": {
+        "removed": [],
+        "added": []
+      },
+      "entity_modes_delta": {
+        "removed": [],
+        "added": []
+      },
+      "diagnostics_delta": {
+        "removed": [],
+        "added": []
+      },
+      "related_locations_delta": {
+        "removed": [],
+        "added": []
+      },
+      "receipts": {
+        "gnatprove.out": "4c1d4418a3d2042a1e91d16475728589ece9244ed04da5abeb27fc440908da50",
+        "gnatprove.sarif": "f8e1e69db6bd44cea67e52aa0fcad964ecdb5ea9807a27adc6630b4b3e594563",
+        "silver_diagnostics.spark": "6ec963d657d502d7adf63e2b25a5ed6ab1b740adb2598a7003f8fb69c45ec00d",
+        "events.jsonl": "6385761c7282585c31c35a9b2891f80bb06f4958b41d8d4ab2d71681a74269c3",
+        "native.log": "04eb3927286fbb71b22019a535aecfe4e447cd16d54fcbb71f8d6ab4b1e5443f"
+      }
+    },
+    "silver_platform": {
+      "run": "20261220T185736-bdbd5a7ece02",
+      "scope": {
+        "entity_count": 9,
+        "flow_checks": 37,
+        "proof_checks": 132
+      },
+      "calls": [],
+      "caller_only": [],
+      "identical_tools": true,
+      "completed_before_full": true,
+      "changed_inputs": [],
+      "changed_site_inputs": [],
+      "tools_match_after_relocation": true,
+      "directly_comparable": true,
+      "exact_match": true,
+      "focused_checks": 169,
+      "full_checks": 169,
+      "checks_delta": {
+        "removed": [],
+        "added": []
+      },
+      "entity_modes_delta": {
+        "removed": [],
+        "added": []
+      },
+      "diagnostics_delta": {
+        "removed": [],
+        "added": []
+      },
+      "related_locations_delta": {
+        "removed": [],
+        "added": []
+      },
+      "receipts": {
+        "gnatprove.out": "6263a790e7e3ae1851fa4c51ce28bb6d6ac21cbe1bc06e70f1ff6991d796b854",
+        "gnatprove.sarif": "25ab094dbd19d4d4e797df1ace30997861e70f6f9f254d13003d080190fedb0a",
+        "silver_platform.spark": "05e5746ce627a837b8e52f5bcd8684511d5285ae65bcd191a9ae4dc975fec9d1",
+        "events.jsonl": "2e3fdf253d984ad716ce9ffa1beaef296cdf85b615b44fc28161ddd50b197dfb",
+        "native.log": "5539477aa6b6392e7181fa00d1f81f3c0508b3b27b33f12a6e2cc894deeddfcf"
+      }
+    },
+    "silver_process_runtime": {
+      "run": "20261220T184741-712a0b2ca5e9",
+      "scope": {
+        "entity_count": 4,
+        "flow_checks": 0,
+        "proof_checks": 1
+      },
+      "calls": [],
+      "caller_only": [],
+      "identical_tools": true,
+      "completed_before_full": true,
+      "changed_inputs": [
+        "src/silver_diagnostics.adb",
+        "src/silver_proof_outcomes.adb"
+      ],
+      "changed_site_inputs": [],
+      "tools_match_after_relocation": true,
+      "directly_comparable": true,
+      "exact_match": true,
+      "focused_checks": 1,
+      "full_checks": 1,
+      "checks_delta": {
+        "removed": [],
+        "added": []
+      },
+      "entity_modes_delta": {
+        "removed": [],
+        "added": []
+      },
+      "diagnostics_delta": {
+        "removed": [],
+        "added": []
+      },
+      "related_locations_delta": {
+        "removed": [],
+        "added": []
+      },
+      "receipts": {
+        "gnatprove.out": "87b3e45aa0871918fb8263863b855e9cdbf26bbaf467a7227019a31633bdb644",
+        "gnatprove.sarif": "05ec7cb975a55f44464d15d9420f0dd4537fc1671606f9e4aeb0b736aee07d39",
+        "silver_process_runtime.spark": "33f0a59ac4250ef14a53c1fcf7665f67745655c38c34ea95c08daa4855a8683a",
+        "events.jsonl": "43a5cbe1e36bc04c3baf0389512b9f15d0f55a572e88e3178fa19f1e7c363251",
+        "native.log": "e34181cf5ff14e944bc00d3f3c10b4369be26c8e763d7162a46cd8679cc60128"
+      }
+    },
+    "silver_proof_outcomes": {
+      "run": "20261220T185108-168ed65d8f75",
+      "scope": {
+        "entity_count": 11,
+        "flow_checks": 12,
+        "proof_checks": 17
+      },
+      "calls": [],
+      "caller_only": [],
+      "identical_tools": true,
+      "completed_before_full": true,
+      "changed_inputs": [],
+      "changed_site_inputs": [],
+      "tools_match_after_relocation": true,
+      "directly_comparable": true,
+      "exact_match": true,
+      "focused_checks": 29,
+      "full_checks": 29,
+      "checks_delta": {
+        "removed": [],
+        "added": []
+      },
+      "entity_modes_delta": {
+        "removed": [],
+        "added": []
+      },
+      "diagnostics_delta": {
+        "removed": [],
+        "added": []
+      },
+      "related_locations_delta": {
+        "removed": [],
+        "added": []
+      },
+      "receipts": {
+        "gnatprove.out": "2679711fe2655edbffc2094a94d31b57e08ee7f8a2dcfd86b6bf0d7e01dc2794",
+        "gnatprove.sarif": "3f41338c3de35c855b03b7602ba5a6482be6ba532f9c22dbd12d25d9a9c4f06d",
+        "silver_proof_outcomes.spark": "0ada142530005f3a9dc765433537c4dd135900418209b8338ff35c2f2e988a14",
+        "events.jsonl": "93d93bccb12fe656660582b75ccaac50aac63dab5bd6bd51f18df0af90b1d97c",
+        "native.log": "2b447442f785870a7b592d0bf0727d49d9f321d9123a7642d3e575d6b4b54684"
+      }
+    }
+  },
+  "focus_missing": [],
+  "focus_unresolved": [],
+  "focus_diagnostic_deltas": [],
+  "receipts": {
+    "events.jsonl": "b3d2076a0b2bc442ee57eba75d7e102fef944646753dfb3dc48c8f14ebe9b9ff",
+    "native.log": "8931d5bf7c7df9a4f645750368ef3ab490764f7cd72acdd69e7be3fd763a5489",
+    "proof-inputs.json": "092397176752bd45f7b01754a6ed601b459f7ff452038afceb021ea02d9e6668",
+    "proof-provenance.json": "3ba484c57b558d2c88654a479c0621f66cfeba4405cbad5288f04f079b598956",
+    "focused-review.json": "179d188b0acfee44f9b154b155456073784a4e5da3d0c34646b8ce382dc0bf15"
+  }
+}

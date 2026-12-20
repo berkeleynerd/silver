@@ -1603,11 +1603,12 @@ Silver or an equivalent hidden budget would leave the problem unsolved.
    insufficient even for the first skip past trivia.
 6. Source-cap work no longer requires an application to hit the limit.
    The [owner selected production work on #88](docs/session-memory.md#2026-12-20--start-production-proof-outcome-handling).
-   First [inspect unsuccessful reports](https://github.com/berkeleynerd/silver/issues/724),
-   then [preserve evidence in the driver](https://github.com/berkeleynerd/silver/issues/725)
-   and [validate attribution and integration](https://github.com/berkeleynerd/silver/issues/726).
-   Keep mandatory proof before build. The [capacity plan](docs/unbounded-programs.md#production-proof-outcomes)
-   distinguishes this work from earlier confirmation proposals. Keep #119 deferred.
+   The [current driver](docs/evidence/outcomes-88-20261220/README.md)
+   [inspects unsuccessful reports](https://github.com/berkeleynerd/silver/issues/724)
+   and [retains process and source evidence](https://github.com/berkeleynerd/silver/issues/725).
+   The [integration checks](https://github.com/berkeleynerd/silver/issues/726)
+   preserve mandatory proof before build. The [remaining configuration work](docs/unbounded-programs.md#which-limits-apply)
+   stays open under #88. Keep #119 deferred.
 7. Storage (#89), parameterized assurance (#90) and tool limits (#91)
    still need selection before removing the source cap (#92).
    Select payload changes (#93) separately. Validate the combined change

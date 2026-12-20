@@ -1,0 +1,131 @@
+{
+  "run": "20261220T190200-fdbe050a97db",
+  "scope": "complete",
+  "targets": [
+    "Silver.Audit"
+  ],
+  "revision": "76ddb99a79291b4f775e5e3bff4838c4e346a048",
+  "baseline": "5b349790846d037edcff678c8b252baa004accfd",
+  "shared_inputs_match_revision": true,
+  "shared_input_differences_from_revision": {},
+  "changed_modules": [
+    "Silver",
+    "Silver.AuthoritativeSource",
+    "Silver.DiagnosticsSource",
+    "Silver.ProofFailure",
+    "Silver.ProofOutcomes",
+    "Silver.ProofOutcomesSource",
+    "Silver.ProtectedToolDriver"
+  ],
+  "changed_modules_outside_audit": [],
+  "changed_shared_inputs": [
+    "proof/Silver.lean",
+    "proof/Silver/AuthoritativeSource.lean",
+    "proof/Silver/DiagnosticsSource.lean",
+    "proof/Silver/ProofFailure.lean",
+    "proof/Silver/ProofOutcomes.lean",
+    "proof/Silver/ProofOutcomesSource.lean",
+    "proof/Silver/ProtectedToolDriver.lean",
+    "proof/lakefile.lean",
+    "scripts/check_evidence.py",
+    "src/silver.adb",
+    "src/silver_diagnostics.adb",
+    "src/silver_diagnostics.ads",
+    "src/silver_platform.adb",
+    "src/silver_platform.ads",
+    "src/silver_process_runtime.ads",
+    "src/silver_proof_outcomes.adb",
+    "src/silver_proof_outcomes.ads"
+  ],
+  "host": "linux-x86_64",
+  "toolchain": "4.34.1",
+  "workers": 6,
+  "threads": 6,
+  "affinity": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "allocation": {
+    "memory_mb": {
+      "actual": null,
+      "automatic": null,
+      "requested": null
+    },
+    "threads": {
+      "actual": 6,
+      "automatic": 6,
+      "requested": 6
+    },
+    "workers": {
+      "actual": 6,
+      "automatic": 6,
+      "requested": 6
+    }
+  },
+  "resource_reason": "host's eight-CPU allocation",
+  "memory_mib": null,
+  "mode": "incremental",
+  "clean": false,
+  "kernel_recheck": null,
+  "detailed_provenance": false,
+  "seconds": 108.638,
+  "managed_seconds": 88.061974103,
+  "started": "2026-12-20T19:02:21.452055+00:00",
+  "finished": "2026-12-20T19:03:49.514038+00:00",
+  "phases": [
+    {
+      "phase": "build",
+      "started_at": "2026-12-20T19:02:29.770818+00:00",
+      "finished_at": "2026-12-20T19:03:32.810178+00:00",
+      "elapsed_seconds": 63.039,
+      "exit_code": 0
+    },
+    {
+      "phase": "audit",
+      "started_at": "2026-12-20T19:03:34.836102+00:00",
+      "finished_at": "2026-12-20T19:03:45.567104+00:00",
+      "elapsed_seconds": 10.731,
+      "exit_code": 0
+    }
+  ],
+  "modules": 3190,
+  "expected_project_modules": 3190,
+  "module_inventory_digest": "822731ab171492cb6a3a1964ee94c9d4cf86817e177eb6e7cb52f797901cbbe7",
+  "declarations": 309040,
+  "foundations": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "inputs": 3313,
+  "inputs_digest": "948a724b2c3161e23c2802f9ed2623f79f99773e02b7ef27f47e126cbbf15c61",
+  "generated_candidate_modules": 49,
+  "workspace_inputs": null,
+  "artifacts": null,
+  "tools": {
+    ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d",
+    ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+  },
+  "managed_fingerprint": "d78f610d75a131912b050c6ff79b17c2090bc43ca6d0cd245e523848369ebca4",
+  "command": [
+    "/usr/bin/python3",
+    "<checkout>/scripts/check_lean.py",
+    "--task",
+    "#726",
+    "--workers",
+    "6",
+    "--threads",
+    "6",
+    "--resource-reason",
+    "host's eight-CPU allocation"
+  ],
+  "receipts": {
+    "events.jsonl": "c915060051f394727a1c7e68469cd11b28d78d481b0b0bab5b6d793de114f468",
+    "lean-proof.log": "32c861d8070705b1c4a977618e4c9abb2469e0ba60021e20c14380a0a524ef2d",
+    "lean-evidence.json": "5923cde002a555b2dbc60e3d85fe34b28fb5f9b91010bc55cecc4aa247c6c701"
+  }
+}

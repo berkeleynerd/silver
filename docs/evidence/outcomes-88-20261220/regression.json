@@ -1,0 +1,613 @@
+{
+  "additional_fixture_file_checks": {
+    "docs/evidence/boolean-objects-20261030/full-native-failed-194142/silver_output_profile.spark.gz": {
+      "observed_matching_worktrees": [
+        "regression",
+        "decision"
+      ],
+      "pin_sha256": "00d2cf1bef1f79c637dae761befe8bf763fdc3656ae604f6230afe6079920705"
+    },
+    "docs/evidence/driver-712-20261220/records.json.xz": {
+      "observed_matching_worktrees": [
+        "regression",
+        "decision"
+      ],
+      "pin_sha256": "5d983aa7f1a925209ebfb965bbeb8ce5bbb934b2513bb11001df32bb6999f48c"
+    },
+    "docs/evidence/protected-entries-570-20261216/blobs/33b3b77359715b9fb46865ec727e056d97814f8e6fea75dfbf85eac4320b2cba.gz": {
+      "observed_matching_worktrees": [
+        "regression",
+        "decision"
+      ],
+      "pin_sha256": "d5bd334fd2ac6eaf3783e4bd6e74c9ac2008927c44675446f137fe1db5c905b6"
+    },
+    "docs/evidence/protected-entries-570-20261216/blobs/3bbbeffa65e4143eef9d5862a766c2139443c3c076cff9756dd69ba726ed5609.gz": {
+      "observed_matching_worktrees": [
+        "regression",
+        "decision"
+      ],
+      "pin_sha256": "c6411a91a763eeeb8f905afa02940a11b69fdfae5295a28ad7495b178e5cbd6a"
+    },
+    "docs/evidence/protected-entries-570-20261216/blobs/e4452c723df55868f5316880514edc2c6845cc061fae6e613c3efa72db156197.gz": {
+      "observed_matching_worktrees": [
+        "regression",
+        "decision"
+      ],
+      "pin_sha256": "728cf9ff9f27cb19655ee4bcbfba3bb4704067a033fc66e63d17496ae5ba13c4"
+    },
+    "docs/evidence/protected-entries-570-20261216/records.json": {
+      "observed_matching_worktrees": [
+        "regression",
+        "decision"
+      ],
+      "pin_sha256": "7543f245a7497edecf7e1e2371824cbe24361b64640bf07c22b112de236c5022"
+    },
+    "docs/evidence/segmented-positions-20261220/paired/records.json.xz": {
+      "observed_matching_worktrees": [
+        "regression",
+        "decision"
+      ],
+      "pin_sha256": "672d40e21da65b29be2549c1c78f49b84e90b45f09b645adca125ba77dc82790"
+    }
+  },
+  "build_configuration": {
+    "current_bytes_match_journals": true,
+    "equal_after_worktree_paths_and_index_timestamp": true
+  },
+  "capture_differences": {
+    "delivery_build_vs_earlier_delivery_build": [
+      "src/silver_diagnostics.adb",
+      "src/silver_proof_outcomes.adb"
+    ],
+    "regression_build_vs_delivery_build": [
+      ".silver/linux-x86_64/generated/silver_build.ads",
+      ".silver/linux-x86_64/generated/silver_image_config.ads",
+      ".tools/linux-x86_64/alire/settings/settings.toml"
+    ],
+    "regression_build_vs_delivery_build_tool_binaries": [],
+    "regression_vs_focused_evidence_tests": [
+      ".silver/linux-x86_64/compiler/bin/silver",
+      ".silver/linux-x86_64/generated/silver_build.ads",
+      ".silver/linux-x86_64/generated/silver_image_config.ads",
+      "src/silver_diagnostics.adb",
+      "src/silver_proof_outcomes.adb",
+      "tests/test_proof_launch.py",
+      "tests/test_proof_outcomes.py"
+    ],
+    "regression_vs_focused_proof_tests": [
+      ".silver/linux-x86_64/compiler/bin/silver",
+      ".silver/linux-x86_64/generated/silver_build.ads",
+      ".silver/linux-x86_64/generated/silver_image_config.ads"
+    ],
+    "regression_vs_same_worktree_build_shared_input_differences": []
+  },
+  "current_compilers": {
+    "build2": {
+      "mtime_utc": "2026-12-20T18:58:44.452385+00:00",
+      "sha256": "054c4485ce84468803e10d35308e0bf4360c55acc0336252b64c6b3f39259364"
+    },
+    "regbuild": {
+      "mtime_utc": "2026-12-20T19:02:38.821667+00:00",
+      "sha256": "ff1a80872c7b4c0c9b5ca68dc1d1bd98668775928ed8b3ded271ff5204db79a1"
+    }
+  },
+  "current_image_adapters": {
+    "build2": {
+      "mtime_utc": "2026-12-20T18:46:53.464212+00:00",
+      "sha256": "f5906390a0f1ecfb4f7fafd23f90888c07d532fb9611a9c63321c41bdb326d71"
+    },
+    "regbuild": {
+      "mtime_utc": "2026-12-20T19:02:38.793383+00:00",
+      "sha256": "4f2210d52496a042543ff80b0b36500788b6fdce969683f11c41219d6997e5b5"
+    }
+  },
+  "generated": "2026-12-20T21:47:40.777706+00:00",
+  "issues": [],
+  "observed_checkout_heads": {
+    "decision": "76ddb99a79291b4f775e5e3bff4838c4e346a048",
+    "regression": "76ddb99a79291b4f775e5e3bff4838c4e346a048"
+  },
+  "pinned_commit": "76ddb99a79291b4f775e5e3bff4838c4e346a048",
+  "pinned_sample_manifest": {
+    "ordinary": 98,
+    "protected": 9,
+    "total": 107
+  },
+  "runs": {
+    "build1": {
+      "allocation": {
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "command": [
+        "<checkout>/.tools/linux-x86_64/alr/bin/alr",
+        "-s",
+        "<checkout>/.tools/linux-x86_64/alire/settings",
+        "-C",
+        "<checkout>/.silver/linux-x86_64/toolchain",
+        "-n",
+        "--no-tty",
+        "exec",
+        "--",
+        "gprbuild",
+        "-P",
+        "../../../silver.gpr",
+        "-p",
+        "-j4",
+        "-XSILVER_HOST=linux-x86_64"
+      ],
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "failure_keys": [],
+      "finished_utc": "2026-12-20T18:46:53.893958+00:00",
+      "host": "linux-x86_64",
+      "input_count": 2781,
+      "journal_complete_rows_sha256": "0ff3ec69dc3873b785aee4134fa5b57b81a56a489fb33d79bc394c8019d26b2d",
+      "linked": [
+        "silver.adb",
+        "silver_image_adapter.adb"
+      ],
+      "live_proc": null,
+      "machine": "silver",
+      "managed_error": null,
+      "managed_outcome": "success",
+      "managed_seconds": 17.492056767,
+      "native_log_sha256": "94af38a456960cc907dad842b74f8fd048188b104faf92caca4072712275df9b",
+      "normalized_input_map_sha256": "dec59158fa9d7805584bbfeb748ca8a29183110d8116e615a989900f49a0e714",
+      "phase_returncodes": [
+        0
+      ],
+      "prepared_fingerprint": "a6531b0ee4ea320ebaccfaa2b643d89721ff058b19067970c637c14469879b6a",
+      "run_id": "20261220T184625-2ea6603c966b",
+      "scope": [
+        "compiler"
+      ],
+      "stack_kib_from_wrapper": 65536,
+      "started_utc": "2026-12-20T18:46:36.401946+00:00",
+      "tool_binary_sha256": {
+        "alr": "2e2b8de009b793ad2aed10096e162649bbcc5b0711e3c21785ebe8a1261c5d64",
+        "alt-ergo": "b21825912f28802662caee0005e4ea761a5087ce8c21f4dae510ae21bcc34189",
+        "cvc5": "eb2f46a6bc5fb8a3c81b3387fecb0e68ef5ed1a0c0c5908557254ceb8091b232",
+        "gcc": "238f4adafcb1425c84da6519068fdfcf33e57e406fc793e2958a9238789900de",
+        "gnat2why": "343682de485bb151e1817615acebab5b185504efdf2b082f1647cd41a14241f1",
+        "gnatls": "cdd3e2c74ca7d1f1e395d25523c3e233b206a880e4064e822f8015044d1715e2",
+        "gnatprove": "544e6da2eedc24ce87d9200d44f61e8e789726466e81e68bf8935489d7f5323e",
+        "gnatwhy3": "7c8c302f65a98e66159f6514045f4c2634aab5c556eea0a7d6fd1f39dc35a368",
+        "gprbuild": "aff9fde5ca766d5497da9dec185cb8b96878206a0d02512aa5685e1e56d0a4d3",
+        "python": "81d98c05d0d5ac32bc02a56e9354e7826556f94fbb2df9d399083ef38dbd1068",
+        "why3server": "143e182d167d3e290c974770d0b84b5f59cf70bf331de5208a36bd650b386a80",
+        "z3": "44c00197fc576e02775a493dad255a20bb41fa5b4c47378a5f9d090cbc1a25c5"
+      },
+      "tracked_pin_differences": [
+        "src/silver_diagnostics.adb",
+        "src/silver_proof_outcomes.adb"
+      ],
+      "tracked_pin_input_count": 172,
+      "worktree": "<checkout>",
+      "wrapper_exit": 0
+    },
+    "build2": {
+      "allocation": {
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "command": [
+        "<checkout>/.tools/linux-x86_64/alr/bin/alr",
+        "-s",
+        "<checkout>/.tools/linux-x86_64/alire/settings",
+        "-C",
+        "<checkout>/.silver/linux-x86_64/toolchain",
+        "-n",
+        "--no-tty",
+        "exec",
+        "--",
+        "gprbuild",
+        "-P",
+        "../../../silver.gpr",
+        "-p",
+        "-j4",
+        "-XSILVER_HOST=linux-x86_64"
+      ],
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "failure_keys": [],
+      "finished_utc": "2026-12-20T18:58:44.858017+00:00",
+      "host": "linux-x86_64",
+      "input_count": 2781,
+      "journal_complete_rows_sha256": "4510dc593e64c15170b0630c1a21d4cf3d5cf70d082039b6819a3b24b87d7a31",
+      "linked": [
+        "silver.adb"
+      ],
+      "live_proc": null,
+      "machine": "silver",
+      "managed_error": null,
+      "managed_outcome": "success",
+      "managed_seconds": 13.273053793,
+      "native_log_sha256": "64df606f30f555eda5fe0db841368453c3f2513f8f1fa7cf070152128cc57b36",
+      "normalized_input_map_sha256": "f4b819ad88c17a99c0761346b168f6d0fee11384fbfab9ceed2fc0144f49774b",
+      "phase_returncodes": [
+        0
+      ],
+      "prepared_fingerprint": "08e51fcf2ffa619585a90f9b265ccc6d9182110a5fc6ec44b9cd8fc3e3feae63",
+      "run_id": "20261220T185820-b67ec2463873",
+      "scope": [
+        "compiler"
+      ],
+      "stack_kib_from_wrapper": 65536,
+      "started_utc": "2026-12-20T18:58:31.584561+00:00",
+      "tool_binary_sha256": {
+        "alr": "2e2b8de009b793ad2aed10096e162649bbcc5b0711e3c21785ebe8a1261c5d64",
+        "alt-ergo": "b21825912f28802662caee0005e4ea761a5087ce8c21f4dae510ae21bcc34189",
+        "cvc5": "eb2f46a6bc5fb8a3c81b3387fecb0e68ef5ed1a0c0c5908557254ceb8091b232",
+        "gcc": "238f4adafcb1425c84da6519068fdfcf33e57e406fc793e2958a9238789900de",
+        "gnat2why": "343682de485bb151e1817615acebab5b185504efdf2b082f1647cd41a14241f1",
+        "gnatls": "cdd3e2c74ca7d1f1e395d25523c3e233b206a880e4064e822f8015044d1715e2",
+        "gnatprove": "544e6da2eedc24ce87d9200d44f61e8e789726466e81e68bf8935489d7f5323e",
+        "gnatwhy3": "7c8c302f65a98e66159f6514045f4c2634aab5c556eea0a7d6fd1f39dc35a368",
+        "gprbuild": "aff9fde5ca766d5497da9dec185cb8b96878206a0d02512aa5685e1e56d0a4d3",
+        "python": "81d98c05d0d5ac32bc02a56e9354e7826556f94fbb2df9d399083ef38dbd1068",
+        "why3server": "143e182d167d3e290c974770d0b84b5f59cf70bf331de5208a36bd650b386a80",
+        "z3": "44c00197fc576e02775a493dad255a20bb41fa5b4c47378a5f9d090cbc1a25c5"
+      },
+      "tracked_pin_differences": [],
+      "tracked_pin_input_count": 172,
+      "worktree": "<checkout>",
+      "wrapper_exit": 0
+    },
+    "evtest": {
+      "allocation": {
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "captured_compiler_sha256": "64dafefce52ff88df710645818450728c983de4f896a6fb169f75b07b8031b11",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v",
+        "-p",
+        "test_evidence.py"
+      ],
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "duplicate_top_level_test_ids": [],
+      "failure_keys": [],
+      "finished_utc": "2026-12-20T18:47:21.222822+00:00",
+      "host": "linux-x86_64",
+      "input_count": 3605,
+      "journal_complete_rows_sha256": "fc642978e147d3b1575f0e9355c97a48837383716a7a7096f3493c61c31401a3",
+      "live_proc": null,
+      "machine": "silver",
+      "managed_error": null,
+      "managed_outcome": "success",
+      "managed_seconds": 16.155893461,
+      "manifest_tests": {
+        "test_manifest_protected_samples": [],
+        "test_manifest_samples": []
+      },
+      "native_log_sha256": "15142e5fa472fb1e7acedbbc2fc1feb364cd916516217b37195f48397aae36e9",
+      "nonpassing_rows": [],
+      "normalized_input_map_sha256": "17181b486a73be898e611a4edec8a0183d1ed0f93698d152ac259ec65c9460df",
+      "observed_ids_lf_sha256": "52759bf685541a5a6f135cceddecab331a78af1bde73c02e570efb0d6b5971a7",
+      "observed_status_counts": {
+        "ok": 82
+      },
+      "phase_returncodes": [
+        0
+      ],
+      "prepared_fingerprint": "18b701e377c7c1b3512e45f6716ac5586b4f6b689c0bde71215fcd32ac2512d9",
+      "run_id": "20261220T184654-1b563d12a384",
+      "scope": [
+        "-p",
+        "test_evidence.py"
+      ],
+      "stack_kib_from_wrapper": 65536,
+      "started_utc": "2026-12-20T18:47:05.066993+00:00",
+      "test_count": 82,
+      "tool_binary_sha256": {},
+      "tracked_pin_differences": [
+        "src/silver_diagnostics.adb",
+        "src/silver_proof_outcomes.adb",
+        "tests/test_proof_launch.py",
+        "tests/test_proof_outcomes.py"
+      ],
+      "tracked_pin_input_count": 3597,
+      "unittest_summary": [
+        {
+          "ran": 82,
+          "seconds": 3.448
+        }
+      ],
+      "unittest_verdict": [
+        {
+          "details": "",
+          "outcome": "OK"
+        }
+      ],
+      "worktree": "<checkout>",
+      "wrapper_exit": 0
+    },
+    "regbuild": {
+      "allocation": {
+        "workers": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        }
+      },
+      "command": [
+        "<regression>/.tools/linux-x86_64/alr/bin/alr",
+        "-s",
+        "<regression>/.tools/linux-x86_64/alire/settings",
+        "-C",
+        "<regression>/.silver/linux-x86_64/toolchain",
+        "-n",
+        "--no-tty",
+        "exec",
+        "--",
+        "gprbuild",
+        "-P",
+        "../../../silver.gpr",
+        "-p",
+        "-j2",
+        "-XSILVER_HOST=linux-x86_64"
+      ],
+      "cpu_affinity": [
+        0,
+        1
+      ],
+      "failure_keys": [],
+      "finished_utc": "2026-12-20T19:02:39.559938+00:00",
+      "host": "linux-x86_64",
+      "input_count": 2781,
+      "journal_complete_rows_sha256": "cbb146d034d4bda57933f57939c70db466d7da20fb50b7e0a99fc5ba59763c61",
+      "linked": [
+        "silver.adb",
+        "silver_image_adapter.adb"
+      ],
+      "live_proc": null,
+      "machine": "silver",
+      "managed_error": null,
+      "managed_outcome": "success",
+      "managed_seconds": 28.216698435,
+      "native_log_sha256": "b02859e13e73d415d579c5a026feb1b0fb97c742afc78de225a7197d9ac6c9e4",
+      "normalized_input_map_sha256": "ad128520f13c4956f366ddfefcf50595a13b4d98ae2b61d52fbfbcc1b500d94a",
+      "phase_returncodes": [
+        0
+      ],
+      "prepared_fingerprint": "71c97f8188c452b1b1c03a3bc1150cc95eae47e5c757f1ca21dabf2b5ae2646d",
+      "run_id": "20261220T190200-da8b5e8fe477",
+      "scope": [
+        "compiler"
+      ],
+      "stack_kib_from_wrapper": 65536,
+      "started_utc": "2026-12-20T19:02:11.343145+00:00",
+      "tool_binary_sha256": {
+        "alr": "2e2b8de009b793ad2aed10096e162649bbcc5b0711e3c21785ebe8a1261c5d64",
+        "alt-ergo": "b21825912f28802662caee0005e4ea761a5087ce8c21f4dae510ae21bcc34189",
+        "cvc5": "eb2f46a6bc5fb8a3c81b3387fecb0e68ef5ed1a0c0c5908557254ceb8091b232",
+        "gcc": "238f4adafcb1425c84da6519068fdfcf33e57e406fc793e2958a9238789900de",
+        "gnat2why": "343682de485bb151e1817615acebab5b185504efdf2b082f1647cd41a14241f1",
+        "gnatls": "cdd3e2c74ca7d1f1e395d25523c3e233b206a880e4064e822f8015044d1715e2",
+        "gnatprove": "544e6da2eedc24ce87d9200d44f61e8e789726466e81e68bf8935489d7f5323e",
+        "gnatwhy3": "7c8c302f65a98e66159f6514045f4c2634aab5c556eea0a7d6fd1f39dc35a368",
+        "gprbuild": "aff9fde5ca766d5497da9dec185cb8b96878206a0d02512aa5685e1e56d0a4d3",
+        "python": "81d98c05d0d5ac32bc02a56e9354e7826556f94fbb2df9d399083ef38dbd1068",
+        "why3server": "143e182d167d3e290c974770d0b84b5f59cf70bf331de5208a36bd650b386a80",
+        "z3": "44c00197fc576e02775a493dad255a20bb41fa5b4c47378a5f9d090cbc1a25c5"
+      },
+      "tracked_pin_differences": [],
+      "tracked_pin_input_count": 172,
+      "worktree": "<regression>",
+      "wrapper_exit": 0
+    },
+    "regression": {
+      "allocation": {
+        "workers": {
+          "actual": 2,
+          "automatic": 2,
+          "requested": 2
+        }
+      },
+      "captured_compiler_sha256": "ff1a80872c7b4c0c9b5ca68dc1d1bd98668775928ed8b3ded271ff5204db79a1",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cpu_affinity": [
+        0,
+        1
+      ],
+      "description_on_next_line": [
+        "test_path_refinement.PathRefinementTests.test_counted_loop_definiteness_decides_required_rejection",
+        "test_rosetta.RosettaRenderTests.test_pending_design_has_no_stage_and_is_not_an_oracle_exclusion",
+        "test_rosetta.RosettaRenderTests.test_render_is_identical_across_hash_seeds",
+        "test_rosetta.RosettaRenderTests.test_risk_counts_are_per_sample_and_ties_are_alphabetical"
+      ],
+      "duplicate_top_level_test_ids": [],
+      "failure_keys": [],
+      "finished_utc": "2026-12-20T21:46:37.802668+00:00",
+      "host": "linux-x86_64",
+      "input_count": 3605,
+      "journal_complete_rows_sha256": "8042bf83be44490f4619ed67d70167c07746871ce23483744048497e6f8217da",
+      "live_proc": null,
+      "machine": "silver",
+      "managed_error": null,
+      "managed_outcome": "success",
+      "managed_seconds": 9825.167765144,
+      "manifest_tests": {
+        "test_manifest_protected_samples": [
+          "ok"
+        ],
+        "test_manifest_samples": [
+          "ok"
+        ]
+      },
+      "matched_discovery_order": true,
+      "native_log_sha256": "5dfd5c6d6f48d176cf4ece228da0466284533428f871d661cf8a959e5f1dcc65",
+      "nonpassing_rows": [],
+      "normalized_input_map_sha256": "4c5c68904af06f83e2f6fc67bd7f1cc692a0fb06cb1f2ec6f3fab027ab60a3eb",
+      "observed_ids_lf_sha256": "4efa58c6351ffa7e282d0892cc3ea4dc27ec3c3041090db6a778a19fcd5a8289",
+      "observed_status_counts": {
+        "ok": 1167
+      },
+      "output_before_verdict": [
+        "test_dev_runs.DevRunTests.test_build_uses_attached_native_worker_flag",
+        "test_mutable_integers.MutableIntegerTests.test_native_declaration_snapshots_and_mutable_image",
+        "test_mutable_integers.MutableIntegerTests.test_native_dense_static_subtypes_and_initializer_advisories",
+        "test_mutable_integers.MutableIntegerTests.test_native_driver_and_frozen_loop_bounds",
+        "test_mutable_integers.MutableIntegerTests.test_native_retained_empty_loop_forms",
+        "test_platforms.PlatformIsolationTests.test_development_commands_keep_project_outputs_and_audit_in_native_host",
+        "test_procedure_runtime_effects.ProcedureRuntimeEffectsTests.test_native_empty_output_counts_and_failure_status_stays_failed",
+        "test_procedure_runtime_effects.ProcedureRuntimeEffectsTests.test_native_nested_world_dependent_calls_and_returning_reject",
+        "test_procedure_runtime_effects.ProcedureRuntimeEffectsTests.test_native_package_state_output_and_rejection_share_one_invocation",
+        "test_procedure_runtime_effects.ProcedureRuntimeEffectsTests.test_native_refactored_rosetta_samples_preserve_complete_outputs",
+        "test_procedure_runtime_effects.ProcedureRuntimeEffectsTests.test_native_tutorial_helpers_and_returning_reject",
+        "test_procedure_runtime_effects.ProcedureRuntimeEffectsTests.test_native_writable_copy_back_names_match_real_scalar_destinations",
+        "test_procedure_runtime_effects.ProcedureRuntimeEffectsTests.test_native_zero_output_calls_and_repeated_output_keep_event_order",
+        "test_proof_provenance.ProvenanceTests.test_cold_runs_are_unique_and_preserve_warm_and_other_host_state",
+        "test_proof_provenance.ProvenanceTests.test_failed_cold_run_cannot_create_success_or_damage_warm_evidence",
+        "test_proof_provenance.ProvenanceTests.test_failed_incremental_run_cannot_keep_old_full_success",
+        "test_proof_provenance.ProvenanceTests.test_full_mode_routes_through_complete_audit_with_worker_override",
+        "test_proof_provenance.ProvenanceTests.test_incremental_run_preserves_reports_and_invalidates_only_its_full_evidence",
+        "test_rosetta.RosettaRefreshTests.test_online_incomplete_download_reports_page_and_preserves_output"
+      ],
+      "phase_returncodes": [
+        0
+      ],
+      "prepared_fingerprint": "d96bf8dd60667d17832a55569144c1315e097e1b8d6af4313fefde90afdb9e8f",
+      "run_id": "20261220T190239-9987f0ae8829",
+      "scope": [
+        "all-tests"
+      ],
+      "stack_kib_from_wrapper": 65536,
+      "started_utc": "2026-12-20T19:02:52.483550+00:00",
+      "test_count": 1167,
+      "tool_binary_sha256": {},
+      "tracked_pin_differences": [],
+      "tracked_pin_input_count": 3597,
+      "unittest_summary": [
+        {
+          "ran": 1167,
+          "seconds": 9803.381
+        }
+      ],
+      "unittest_verdict": [
+        {
+          "details": "",
+          "outcome": "OK"
+        }
+      ],
+      "worktree": "<regression>",
+      "wrapper_exit": 0
+    },
+    "trial4": {
+      "allocation": {
+        "workers": {
+          "actual": 4,
+          "automatic": 4,
+          "requested": 4
+        }
+      },
+      "captured_compiler_sha256": "64dafefce52ff88df710645818450728c983de4f896a6fb169f75b07b8031b11",
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v",
+        "-p",
+        "test_proof_[lo]*.py"
+      ],
+      "cpu_affinity": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "duplicate_top_level_test_ids": [],
+      "failure_keys": [],
+      "finished_utc": "2026-12-20T18:57:24.140059+00:00",
+      "host": "linux-x86_64",
+      "input_count": 3605,
+      "journal_complete_rows_sha256": "2828b77acdc29a1cd959389da4b54b3885a8c30d19acc26d0fcf1baf9490ab10",
+      "live_proc": null,
+      "machine": "silver",
+      "managed_error": null,
+      "managed_outcome": "success",
+      "managed_seconds": 39.379029307,
+      "manifest_tests": {
+        "test_manifest_protected_samples": [],
+        "test_manifest_samples": []
+      },
+      "native_log_sha256": "b5b663c75b0be1966f917e4c512de64ae22c194f2f1bc5177213d0d34f0d433d",
+      "nonpassing_rows": [],
+      "normalized_input_map_sha256": "f61f1e210c49947b1f5700e85591dcc8f832d7f987c56b6b8098b16879d56bf6",
+      "observed_ids_lf_sha256": "2e6aa5727bcfcca07f780f2671432a92d94cbd85128b257ea4cd4ce0cba2aa89",
+      "observed_status_counts": {
+        "ok": 16
+      },
+      "phase_returncodes": [
+        0
+      ],
+      "prepared_fingerprint": "d46e9e7894070ef0a09f87d224902fc33598a8e7378a67e78b8a565d44556e9b",
+      "run_id": "20261220T185633-4ef86bf3c03c",
+      "scope": [
+        "-p",
+        "test_proof_[lo]*.py"
+      ],
+      "stack_kib_from_wrapper": 65536,
+      "started_utc": "2026-12-20T18:56:44.761057+00:00",
+      "test_count": 16,
+      "tool_binary_sha256": {},
+      "tracked_pin_differences": [],
+      "tracked_pin_input_count": 3597,
+      "unittest_summary": [
+        {
+          "ran": 16,
+          "seconds": 27.603
+        }
+      ],
+      "unittest_verdict": [
+        {
+          "details": "",
+          "outcome": "OK"
+        }
+      ],
+      "worktree": "<checkout>",
+      "wrapper_exit": 0
+    }
+  },
+  "state": "success"
+}

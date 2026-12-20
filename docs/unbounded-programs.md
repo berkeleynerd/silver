@@ -231,8 +231,9 @@ and extended mode proposals below remain historical.
    SPARK observation before claiming a shared tool limit. Check the actual
    launch and report paths against the relevant retained obligations.
 
-The combined result requires native and Lean assurance, regression tests
-and independent review. This work admits no new program or syntax.
+The [Linux validation and review](evidence/outcomes-88-20261220/README.md)
+cover the current driver, its SPARK contracts and the source-linked Lean
+arguments. This work admits no new program or syntax.
 
 #### Reading an unsuccessful proof
 
