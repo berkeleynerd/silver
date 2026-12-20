@@ -20,7 +20,7 @@ def run(root, name, silver, trace):
     (folder/"main.adb").write_bytes(original)
     cmd = [str(silver), "compile", "main.adb"]
     if trace:
-        cmd = [str(trace), "-E", "LD_LIBRARY_PATH", "-ff", "-y", "-s", "512", "-o", "calls", "-e",
+        cmd = [str(trace), "-E", "LD_LIBRARY_PATH", "-ff", "-y", "-s", "2048", "-o", "calls", "-e",
                "trace=execve,chdir,openat,open,lseek,unlink,rename,fstat,newfstatat,statx", "--", *cmd]
     stats = trial(folder, "compile", cmd)
     assert (folder/"main.adb").read_bytes() == original

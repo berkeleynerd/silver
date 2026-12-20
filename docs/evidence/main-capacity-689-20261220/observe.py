@@ -31,7 +31,13 @@ if __name__ == "__main__":
         raise RuntimeError("Use assertions and the managed CPU share")
     root, silver, trace = map(Path, sys.argv[1:4])
     temp, saved = root/"tmp", root/"sample"
-    temp.mkdir(mode=0o700)
+    if len(sys.argv) > 4:
+        length = int(sys.argv[4])
+        while length - len(bytes(temp)) > 180:
+            temp /= "d" * 149
+        temp /= "p" * (length - len(bytes(temp)) - 1)
+        assert len(bytes(temp)) == length
+    temp.mkdir(mode=0o700, parents=True)
     saved.mkdir(mode=0o700)
     os.environ["TMPDIR"] = str(temp)
     stop = threading.Event()
