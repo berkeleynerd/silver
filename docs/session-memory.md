@@ -1,5 +1,18 @@
 # Session memory
 
+## 2026-12-20 — Match procedure reports beyond the source limit
+
+The owner said **“Merge 700 and proceed with 699”**. [PR #700](https://github.com/berkeleynerd/silver/pull/700)
+merged at `085d9c8481`. [#699](https://github.com/berkeleynerd/silver/issues/699)
+selects an isolated experiment under #89 with #90. Reuse the
+[direct SPARK controls](evidence/project-discovery-693-20261220/README.md#what-ran)
+to match Main.Update against the complete original on both sides of
+4,096 bytes. Check position arithmetic, ownership, the model and negative
+cases through independent review and publication. Identify the first
+remaining dependency. Keep production, admission, tool configuration,
+the Oracle and the #119 deferral unchanged. The merge approval covered
+#700 only.
+
 ## 2026-12-20 — Compare project discovery with ordinary SPARK
 
 The owner approved merging [the Main study](https://github.com/berkeleynerd/silver/pull/695)
