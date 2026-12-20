@@ -31,7 +31,7 @@ examples need. Listing work here does not authorize implementation or merge.
 | Step | Outcome | Work in proposed order |
 | --- | --- | --- |
 | 1 | Play a local adventure | [#661](https://github.com/berkeleynerd/silver/issues/661) covers repeated input, gameplay, verification and independent review. |
-| 2 | Establish when the tools can handle a larger program | The owner selected [removal within proven tool limits](#unbounded-programs). The [public reader study](docs/evidence/public-table-705-20261220/README.md) matched all 275 admitted originals. [#708](https://github.com/berkeleynerd/silver/issues/708) tests later source positions with fixed declaration storage. |
+| 2 | Establish when the tools can handle a larger program | The owner selected [removal within proven tool limits](#unbounded-programs). The [private reader](docs/evidence/native-positions-708-20261220/README.md) carries both names beyond 4,096 with fixed table sizes. [#710](https://github.com/berkeleynerd/silver/issues/710) tests those positions against real proof reports. |
 | 3 | Remove the cap if the owner selects production work | [#88](https://github.com/berkeleynerd/silver/issues/88) → [#89](https://github.com/berkeleynerd/silver/issues/89) → [#90](https://github.com/berkeleynerd/silver/issues/90) → [#91](https://github.com/berkeleynerd/silver/issues/91) → [#92](https://github.com/berkeleynerd/silver/issues/92) → [#94](https://github.com/berkeleynerd/silver/issues/94) moves from proof outcomes and storage through parameterized proofs and tool limits to removal and independent validation. Keep [payload limits #93](https://github.com/berkeleynerd/silver/issues/93) separate. |
 | 4 | Reduce measured verification delays | Under [#373](https://github.com/berkeleynerd/silver/issues/373), measure compiler costs with [#626](https://github.com/berkeleynerd/silver/issues/626) and address the largest demonstrated source of delay. |
 | 5 | Reassess component verification | Use the results from step 2 to prioritize the remaining contract and coverage questions. Keep proof caching under [#624](https://github.com/berkeleynerd/silver/issues/624) deferred unless measurements justify it. |
@@ -1579,10 +1579,11 @@ Silver or an equivalent hidden budget would leave the problem unsolved.
    connected [the public procedure table](docs/evidence/public-table-705-20261220/README.md)
    to those positions under the remaining declaration choices. Deriving
    those choices from admission alone remains open under #90.
-5. [#708](https://github.com/berkeleynerd/silver/issues/708) follows
-   [the native cursor](docs/evidence/public-table-705-20261220/scale/README.md)
-   under #89. Keep the procedure and formal tables, payload and expression
-   limits fixed in the isolated reader experiment. The [continuing instruction](docs/session-memory.md#2026-12-20--follow-defining-positions-through-the-compiler)
+5. [#708](https://github.com/berkeleynerd/silver/issues/708) separated
+   [physical positions and storage](docs/evidence/native-positions-708-20261220/README.md)
+   in a private reader. Guarding the decoded length kept the 4,096-byte
+   value limit while accepting the longer fixtures. [#710](https://github.com/berkeleynerd/silver/issues/710)
+   follows the same procedure through the actual report policy under #89. The [continuing instruction](docs/session-memory.md#2026-12-20--follow-defining-positions-through-the-compiler)
    covers related research, review and publication.
 6. Source-cap work no longer requires an application to hit the limit.
    Production work still needs a later owner instruction. Keep #119 deferred.

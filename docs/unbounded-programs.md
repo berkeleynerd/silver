@@ -117,10 +117,15 @@ on 616 originals. All 341 rejections gave empty metadata. The conditional
 proof follows the subtype choice, installation and table preservation.
 [Two choices and the stop test](evidence/public-table-705-20261220/lean/README.md#remaining-premise)
 still need to follow from admission for all permitted gaps.
-[#708](https://github.com/berkeleynerd/silver/issues/708) tests the
-[physical position boundary](evidence/public-table-705-20261220/scale/README.md)
-in a private reader copy. Hold table extents, payload limits and expression
-work fixed. The production limit remains unchanged.
+
+The [private reader in #708](evidence/native-positions-708-20261220/README.md)
+carried the name at byte 4,098 and its formal at byte 4,106 without
+enlarging the declaration tables. Changing the text domain alone broke
+two literal-length checks. A separate ghost count and two checked
+increments repaired those checks while preserving the value capacity.
+[#710](https://github.com/berkeleynerd/silver/issues/710) now tests
+the existing report audit on the same original and physical spans.
+The production limit remains unchanged.
 
 A necessary size condition can rule out a program. A sufficient rule must
 also account for everything needed to prove and build every program in
