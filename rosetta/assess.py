@@ -37,8 +37,8 @@ FIELDS = ("conflicts", "effects", "surface", "outlook", "risks", "size", "approa
           "confidence")
 DEFAULT_POLICY = {"allowed_effects": ["console-output", "arguments", "exit-status", "stdin", "files"],
                   "excluded_constructs": ["local-exceptions"]}
-# A workflow runs at most 1000 agents; leave room for escalations.
-CHUNK = 800
+# Reserve a second call for every task in case the entire batch escalates.
+CHUNK = 1000 // 2
 
 DEEP_CATEGORIES = {"programming language concepts", "programming environment operations", "concurrency",
                    "recursion", "object oriented", "control structures", "basic data operations"}
@@ -108,7 +108,9 @@ def prepare(args: argparse.Namespace) -> None:
                 files += [solution["wiki"], *(page["wiki"] for page in solution.get("subpages", []))]
         chosen.append({"title": task["title"], "path": task["path"], "revision": task["revision"],
                        "status": task["status"], "files": files, "tier": tier(task["title"], description)})
-    if args.limit:
+    if args.limit is not None:
+        if args.limit < 0:
+            raise SystemExit("--limit must be nonnegative")
         chosen = chosen[:args.limit]
     template = TEMPLATE.read_text(encoding="utf-8")
     for line in (PLACEHOLDER, ROOT_PLACEHOLDER):

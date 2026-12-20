@@ -40,6 +40,15 @@ or a change in the trusted boundary cannot be assumed. Keep #93 separate,
 #119 and the factory deferred. Bring any necessary change of direction
 or external commitment to the owner.
 
+## 2026-12-20 — Limit automated Rosetta reassessment
+
+The owner approved a small change for
+[#32](https://github.com/berkeleynerd/silver/issues/32). Use a read-only
+role for both [assessment passes](../rosetta/README.md#automated-reassessment),
+treat downloaded material as untrusted data and budget for possible
+second passes. This leaves ordinary rendering unchanged and authorizes
+no reassessment run.
+
 ## 2026-12-19 — Measure compiler verification cost and trial a bounded queue
 
 The owner approved revising [#373](https://github.com/berkeleynerd/silver/issues/373)

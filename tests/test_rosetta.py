@@ -14,7 +14,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from rosetta import refresh
+from rosetta import assess, refresh
 
 
 class RosettaRefreshTests(unittest.TestCase):
@@ -141,6 +141,22 @@ class RosettaRefreshTests(unittest.TestCase):
         del value["22"]
         path.write_text(json.dumps(value), encoding="utf-8")
         self.assert_cache_failure_preserves_output(path)
+
+    def test_assessment_uses_read_only_role_and_respects_zero_limit(self):
+        self.run_refresh().check_returncode()
+        script = self.root / "assess.js"
+        args = ["prepare", "--all", "--output", str(script), "--coverage", str(self.root / "coverage.json")]
+        with patch.object(assess, "HERE", self.output), patch.object(assess, "MANIFEST", self.output / "manifest.json"):
+            with patch("builtins.print"):
+                assess.main([*args, "--limit", "0"])
+                self.assertIn("const TASKS = []", script.read_text())
+                assess.main(args)
+        workflow = script.read_text()
+        self.assertIn("agentType: 'silver-rosetta-reader'", workflow)
+        self.assertIn("untrusted data", workflow)
+        role = (ROOT / ".claude/agents/silver-rosetta-reader.md").read_text().split("---")[1]
+        self.assertIn("tools: Read", role.splitlines())
+        self.assertLessEqual(2 * assess.CHUNK, 1000)
 
     def test_complete_cache_rebuilds_groups_and_still_renders_without_cache(self):
         result = self.run_refresh()

@@ -223,6 +223,11 @@ belongs elsewhere.
 
 ## Rosetta progression
 
+For [automated reassessment](../rosetta/README.md#automated-reassessment),
+use the owner-authorized scope and budget for up to two calls per task.
+Both passes use the read-only assessor. Rendering existing assessments
+with `--render` uses no agents and needs no reassessment budget.
+
 Each progression stage that becomes a near-term target gets one `type: stage`
 issue, titled by the constructs it adds, with Constructs set and Stage holding its
 current position. [rosetta/progression.md](../rosetta/progression.md) carries its
