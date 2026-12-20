@@ -53,8 +53,9 @@ This tokenizer serves only the exact simple driver output in this fixture.
 The mapping from expected source and solver templates to the Lean model
 is reviewed manually. No general Ada parser, translation proof, or
 independent validation of a solver's internal proof object follows.
-The original ineffective-assignment warning remains. This experiment
-neither reclassifies that warning nor supplies a production build.
+The original ineffective-assignment warning remains. The [separate Silver run](../README.md#three-silver-builds)
+built these exact files with the advisory visible. This offline comparison
+leaves its classification unchanged.
 
 A production proposal would have to cover writes through aliases, calls,
 interference, loops, all other checks and their eliminations, then show
