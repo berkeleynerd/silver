@@ -13,6 +13,21 @@ reviewed PR. Use a playable single-user dungeon as the driver.
 Preserve existing application limits, the Oracle and factory deferral.
 The owner retains the new feature merge decision.
 
+## 2026-12-20 — Reuse capacity research selectively
+
+The owner approved [assessing each capacity obligation](../roadmap.md#unbounded-programs)
+in [#623](https://github.com/berkeleynerd/silver/issues/623). This supersedes
+the [October requirement](#2026-10-24--capacity-derivation-119-deferred-language-development-resumes)
+to finish all of #119 before admitting dense programs beyond measured
+prover reach. A different architecture may establish the same guarantees
+or prove that a dependency no longer exists. Every remaining obligation
+still needs proof under the Oracle before #92 can remove the source cap.
+
+Keep #119, #201, #202 and #212 deferred. Preserve the
+[frozen evidence](#2026-11-12--draft-pr-121-closed-without-merging-119s-record-stays-at-its-tag).
+Reconsider only work shown to be necessary. This decision starts no
+deferred work and authorizes no production change or merge.
+
 ## 2026-12-20 — Maintain the execution order in the roadmap
 
 The owner asked to [record the sequence](../roadmap.md#execution-order)

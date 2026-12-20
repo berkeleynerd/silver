@@ -40,8 +40,9 @@ examples need. Listing work here does not authorize implementation or merge.
 ### What could change the order
 
 If #623 uncovers a blocker, revisit the [capacity plan](#unbounded-programs)
-with the failing example or proof.
-A higher limit cannot complete step 3. Keep [#119](https://github.com/berkeleynerd/silver/issues/119) deferred.
+with the failing example or proof. A higher limit cannot complete step 3.
+Keep [#119](https://github.com/berkeleynerd/silver/issues/119) deferred
+and reconsider only the parts a concrete gap still requires.
 If the solver completion assumption leaves an assurance gap, examine it
 under [#635](https://github.com/berkeleynerd/silver/issues/635).
 
@@ -1451,6 +1452,25 @@ leave the problem unsolved.
    (#90) and tool limits (#91) before removing the source cap (#92).
    Select payload changes (#93) separately. Validate the combined change
    and obtain independent review in #94.
+
+**Reusing #119 research.** The [owner's decision](docs/session-memory.md#2026-12-20--reuse-capacity-research-selectively)
+allows a different architecture to meet the same guarantees without
+completing the entire deferred study. Preserve the [accepted research](https://github.com/berkeleynerd/silver/blob/f1920759b17dd328e1b8c71293002be9390d7d53/docs/evidence/retained-providers-auxiliaries-round92-20261024/README.md).
+Check native compilation ([#201](https://github.com/berkeleynerd/silver/issues/201)),
+proof generation and storage ([#202](https://github.com/berkeleynerd/silver/issues/202))
+and report configuration ([#212](https://github.com/berkeleynerd/silver/issues/212)).
+Keep all three deferred with #119.
+
+For each capacity risk, #623 must identify evidence that still applies,
+an equivalent proof, or a proof that the new design removes the dependency.
+Account for new risks as well. For example, streaming a report can remove
+the need to store it all at once while leaving a byte counter that can
+overflow. If a gap remains, identify the smallest part of the deferred
+work needed to close it and explain why.
+
+Before #92 can remove the cap, #90 and #91 must establish the full
+guarantee for the actual tools and every admitted composition, including
+dense programs. An unresolved obligation blocks removal.
 
 [Draft #147](https://github.com/berkeleynerd/silver/pull/147) remains a
 last resort. Revisit it only if research demonstrates why one guarantee
