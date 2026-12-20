@@ -243,3 +243,37 @@ RUNS EXTRA` here with the source root, managed Linux runs directory
 and directory containing the original `focused-review.json`. The
 archived journals, tool installations and prior reports are required
 for that additional check. The checked-in totals alone cannot repeat it.
+
+## Review and scope
+
+The independent review compared the [experiment commit](https://github.com/berkeleynerd/silver/commit/881b3dafc0e43d5178219589489bc4862982e2eb)
+to the [baseline](baseline.json) and examined the draft result and
+inventory incorporated in [the assessment commit](https://github.com/berkeleynerd/silver/commit/913b30ee5fb460c5c38fd349c29180d78adab10b).
+The inventory input was the complete [environment export](inventory/environment.json)
+with SHA-256 `86b3e39132b53fbb43732d51509d07ad882cb421a7f5373938d830ec10104317`.
+The reviewer checked every retained witness edge against that export,
+the declaration and proof ledgers, all 105 Lean module reuses, prior
+receipts, both solver comparisons, the adverse controls and the
+frontend evidence. No failure supplied a successful predecessor.
+The reviewer found no blocker to reporting the research. The assessment
+now separates space padding from the LF argument, an observed increase
+from an impossibility proof, and the charged operators from uncharged
+expressions. It identifies the overlap of the two theorem inventories.
+This review did not rerun native or Lean proof.
+
+| Work and selected setting | Scope and result | Time observed |
+| --- | --- | --- |
+| Lead, live model and effort unavailable | Baseline, boundary, #398, contracts, coverage and synthesis on CPUs 6–7. The call timing used CPU 7 alone. | Managed boundary 48 s, contracts 55 and 73 s, admission 22 s |
+| GPT-6.3 Astra Max | Finite-source Lean prototype on CPUs 0–1. Resolved setup issues and checked the nine deltas. | Final managed run 111 s |
+| GPT-6.3 Astra Max | Solver instrumentation on CPUs 2–4. Retained the guarded stop and checked the remaining controls separately. | Managed matrix 167 s and controls 73 s |
+| GPT-6.3 Astra Extra High | Inventory on CPU 5. Reconciled earlier evidence and joined the graph after the observation guard. | Compiled export 566 s and continuation 192 s |
+| Independent GPT-6.3 Astra Max | Read-only review on CPU 0 after the Lean run, including offline replay. | About 4 min 45 s |
+
+Settings identify the assignments. Runtime model and reasoning effort
+were not independently observable. Token and monetary costs were
+unavailable. Managed durations include startup and contention. They
+exclude preparation and other pilots and overlap across assignments.
+The [Lean](lean/README.md), [workload](workload/README.md) and
+[inventory](inventory/README.md) notes distinguish individual tool
+times and unsuccessful probes. No additional complete product proof
+was warranted for these isolated research files.
