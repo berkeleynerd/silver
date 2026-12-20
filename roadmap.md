@@ -36,19 +36,21 @@ bytes with no charged arithmetic or concatenation operators.
 [Linux checks and review](docs/evidence/scalar-workers-619-20261218/delivery/README.md) cover
 both declaration orders.
 
-A [scripted two-room adventure](docs/evidence/local-command-659-20261219/key.adb)
-now runs in Silver with inventory, a key and a locked door. It uses
-3,258 bytes and no charged operators. Only a separate Ada/SPARK probe
-accepts live commands. The [assessment](docs/research/local-command.md)
-led to the [bounded local input plan](docs/local-input.md). The owner
-selected this work with unchanged source and operator limits.
+The [scripted adventure](docs/research/local-command.md) now has a
+playable counterpart in [Lantern Tower](samples/lantern_tower.adb).
+It reads local commands for up to 24 turns, with inventory, a key and
+a locked door. Its 3,587 bytes use no charged arithmetic or concatenation
+operators. The [Linux validation and review](docs/evidence/line-input-667-20261219/README.md)
+cover the local command loop. The next question is how two independent
+sessions would fit, including the transport and isolation needed for chat.
 
-**How we'll recognize progress.** These are proposed demonstrations for
-choosing future work. Their implementation and exact bounds remain open.
+**How we'll recognize progress.** The first demonstration works locally.
+The two multiplayer demonstrations guide future work. Their implementation
+and exact bounds remain open.
 
 | Demonstration | What a user can do | What to check |
 | --- | --- | --- |
-| Local command loop | Enter `look` and `go north` in one session and see the new room. | Read repeated bounded lines, preserve state across commands, reject malformed and overlong input safely and handle end of input. |
+| Local command loop | Enter `look`, take the key, unlock the door and enter `go north` to see the new room. | Read repeated bounded lines, preserve state across commands, reject malformed and overlong input safely and handle end of input. |
 | Two-user chat | Two people connect from separate terminals, choose distinct names and exchange messages. One leaves and rejoins while the other stays connected. | Compare both transcripts. Exercise a full session pool and a slow reader. A reused slot must not receive its previous occupant's messages. |
 | Playable multiplayer MUD | Two players explore rooms, talk to nearby players and race to pick up a key that opens a locked door. | Check both players' views. Only one player acquires the key, only its holder can unlock the door, and moving changes who hears speech. |
 
@@ -92,10 +94,10 @@ obstacle and the next owner decision. Explain any change of direction.
 The [local command study #659](https://github.com/berkeleynerd/silver/issues/659)
 followed the [scalar worker merge](docs/session-memory.md#2026-12-19--merge-scalar-workers-and-assess-local-commands).
 The [first measurement](docs/evidence/local-command-659-20261219/README.md)
-found that existing finite loops handle the interaction. A real input
-operation needs explicit behavior for malformed or overlong lines,
-end of input and failure. In particular, remember EOF even when it
-terminates excess input. The [selected scope](docs/local-input.md) covers one sequential Main.
+found that existing finite loops handle the interaction. The
+[reader](docs/local-input.md) reports malformed or overlong lines,
+end of input and failure. It remembers EOF even when it terminates
+excess input. Its scope is one sequential Main.
 
 Keep [#623](https://github.com/berkeleynerd/silver/issues/623) open for
 larger workloads and [#629](https://github.com/berkeleynerd/silver/issues/629)
@@ -157,13 +159,20 @@ affected Rosetta tests rerun after resolving the session-history conflict.
 
 ## Near-term feature queue
 
-**Selected on 2026-12-19 — [bounded local input #661](https://github.com/berkeleynerd/silver/issues/661).**
+**Validated on Linux on 2026-12-20 — [bounded local input #661](https://github.com/berkeleynerd/silver/issues/661).**
 The [owner decision](docs/session-memory.md#2026-12-19--merge-the-adventure-study-and-implement-bounded-input)
 selects [milestone 32](https://github.com/berkeleynerd/silver/milestone/32)
-through independent review. The [plan](docs/local-input.md) calls for a
-playable single-user adventure. Compare payload widths before choosing
-one. Specify terminal state and failure behavior for repeated calls.
-The owner retains the feature merge decision.
+through independent review. The [implementation](docs/local-input.md)
+uses 64 printable bytes and at most 112 attempts per call following a
+[comparison of three widths](docs/evidence/local-input-663-20261219/README.md).
+EOF, read error and lost framing survive repeated calls.
+The [Rosetta assessment](rosetta/assessment-line-input-20261219.md)
+maps `bounded-line-input` to [#668](https://github.com/berkeleynerd/silver/issues/668).
+A bounded command session still leaves Input loop, three Keyboard input
+tasks and Chat server open.
+The [delivery record](docs/evidence/line-input-667-20261219/README.md)
+includes the focused repairs, full audits, regression and independent
+review. The owner retains the feature merge decision.
 
 | Order | Required result | Issue |
 | --- | --- | --- |

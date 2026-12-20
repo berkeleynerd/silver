@@ -46,6 +46,49 @@
       }
     },
     {
+      "source": "lantern_tower.adb",
+      "capabilities": [
+        "main_procedure",
+        "spark_mode_on",
+        "bounded_line_input",
+        "literal_output",
+        "boolean_assignment",
+        "string_slice"
+      ],
+      "specification": "../language.md#bounded-local-line-input",
+      "expected": {
+        "stdout": "Lantern Tower | Reach the beacon in 24 turns.\nHall. A brass key glints by the north door. Type help for commands.\n",
+        "stderr": "",
+        "exit_status": 0
+      },
+      "input_cases": [
+        {
+          "stdin": "go north\nunlock\ninventory\ntake key\ntake key\ninventory\nunlock\ngo north\nlook\ngo south\nquit\nlook\n",
+          "expected": {
+            "stdout": "Lantern Tower | Reach the beacon in 24 turns.\nHall. A brass key glints by the north door. Type help for commands.\nThe north door is locked.\nYou need a key.\nEmpty.\nTaken.\nNo key here.\nBrass key.\nThe lock clicks open.\nTower. You light the beacon. The fleet is safe!\nTower. The harbor shines below. Stairs lead south.\nBack in the Hall.\nFarewell.\n",
+            "stderr": "",
+            "exit_status": 0
+          }
+        },
+        {
+          "stdin": "take key\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nlook\r\ninventory\nlook \nunlock",
+          "expected": {
+            "stdout": "Lantern Tower | Reach the beacon in 24 turns.\nHall. A brass key glints by the north door. Type help for commands.\nTaken.\nToo long. Try up to 64 characters.\nUse printable ASCII.\nBrass key.\nUnknown command. Type help.\nIncomplete command.\n",
+            "stderr": "",
+            "exit_status": 0
+          }
+        },
+        {
+          "stdin": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\ntake key\n",
+          "expected": {
+            "stdout": "Lantern Tower | Reach the beacon in 24 turns.\nHall. A brass key glints by the north door. Type help for commands.\nLost the line boundary.\n",
+            "stderr": "",
+            "exit_status": 1
+          }
+        }
+      ]
+    },
+    {
       "source": "string_constant.adb",
       "capabilities": [
         "main_procedure",

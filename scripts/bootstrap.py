@@ -50,6 +50,9 @@ RUNTIME_SOURCES = {
     "Arguments_Specification": "silver_arguments.ads",
     "Arguments_Implementation": "silver_arguments.adb",
     "Runtime_Interface": "silver_runtime.ads",
+    "Input_Specification": "silver_io-input.ads",
+    "Input_Implementation": "silver_io-input.adb",
+    "Input_Interface": "silver_input_libc.ads",
 }
 MAX_RUNTIME_SOURCE_LENGTH = 16_384
 

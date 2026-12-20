@@ -1,6 +1,7 @@
 module
 
 public import Silver.DriverSource
+public import Silver.LocalInputRoute
 public import Silver.AssessmentSource
 public import Silver.ApplicationReportMetadataSource
 public import Silver.ProtectedToolRoute
@@ -103,13 +104,13 @@ noncomputable def Stage.render (gate : Gate.Program) : Stage → List Char
          end if;
 "###
   | .capture => driver_chars% r###"         if Output_Mode then
-            Silver_Libraries.Capture_And_Snapshot (Directory, Library_Sources, Success);
+            Silver_Libraries.Capture_And_Snapshot (Directory, Library_Sources, Success, Input_Mode);
             --  The verified helper reports success only after capturing, writing
-            --  and rereading the exact six library byte sequences.
+            --  and rereading the selected library byte sequences.
             Initial_Libraries_Matched := Success
               and then Silver_Libraries.Same_Bytes
                 (Silver_Libraries.Checked, Library_Sources)
-              and then Silver_Libraries.Bound_To_Compiler (Library_Sources);
+              and then Silver_Libraries.Bound_To_Compiler (Library_Sources, Input_Mode);
             if not Success then
                Failure ("Infrastructure error: cannot create identical runtime library snapshots.");
                return;
@@ -143,17 +144,17 @@ noncomputable def Stage.render (gate : Gate.Program) : Stage → List Char
   | .assess => Gate.taskArm.render gate
   | .mainReport => gate.renderMain
   | .libraryReports => driver_chars% r###"         if Output_Mode then
-            Silver_Libraries.Check_Proof_Evidence (Directory, Runtime_Evidence_Complete);
+            Silver_Libraries.Check_Proof_Evidence (Directory, Runtime_Evidence_Complete, Input_Mode);
             if not Runtime_Evidence_Complete then
                Failure ("Verification failure for admitted Silver: missing or incomplete runtime library evidence.");
                return;
             end if;
-            Silver_Libraries.Same_Sources (Directory, Library_Sources, Success);
+            Silver_Libraries.Same_Sources (Directory, Library_Sources, Success, Input_Mode);
             --  Same_Sources' successful-return contract establishes exact equality.
             Proof_Libraries_Matched := Success
               and then Silver_Libraries.Same_Bytes
                 (Silver_Libraries.Checked, Library_Sources)
-              and then Silver_Libraries.Bound_To_Compiler (Library_Sources);
+              and then Silver_Libraries.Bound_To_Compiler (Library_Sources, Input_Mode);
             if not Success then
                Failure ("Infrastructure error: runtime library changed during verification.");
                return;
@@ -199,11 +200,11 @@ noncomputable def Stage.render (gate : Gate.Program) : Stage → List Char
          end if;
 "###
   | .buildLibraries => driver_chars% r###"         if Output_Mode then
-            Silver_Libraries.Same_Sources (Directory, Library_Sources, Success);
+            Silver_Libraries.Same_Sources (Directory, Library_Sources, Success, Input_Mode);
             Build_Libraries_Matched := Success
               and then Silver_Libraries.Same_Bytes
                 (Silver_Libraries.Checked, Library_Sources)
-              and then Silver_Libraries.Bound_To_Compiler (Library_Sources);
+              and then Silver_Libraries.Bound_To_Compiler (Library_Sources, Input_Mode);
             if not Success then
                Failure ("Infrastructure error: runtime library changed during compilation.");
                return;
@@ -227,6 +228,7 @@ with Silver_Reports;
 with Silver_Library_Reports;
 with Silver_Build;
 with Silver_Output_Profile;
+with Silver_Input_Profile;
 with Silver_Libraries;
 with Silver_Catalogue;
 with Silver_Numbers;
@@ -248,6 +250,7 @@ procedure Silver with SPARK_Mode => On is
    package Package_Reports renames Silver_Application_Report_Metadata;
    use type Package_Reports.Ceiling_Assessment;
    use type Silver_Output_Profile.Analysis_Result;
+   use type Silver_Input_Profile.Analysis_Result;
    use type Silver_Static_Tasks.Topology;
    use type Units.Span_Array;
 
@@ -348,9 +351,11 @@ procedure Silver with SPARK_Mode => On is
      (Source : String; Output_Mode, Run_After : Boolean; Skip_Arguments : Natural;
       Sources : Units.Bundle := (others => <>);
       Analysis : Silver_Output_Profile.Analysis_Result := Silver_Output_Profile.Invalid_Analysis;
-      Workers : Silver_Static_Tasks.Topology := "### ++ Gate.Arguments.finite.workers.render ++ driver_chars% r###")
+      Workers : Silver_Static_Tasks.Topology := "### ++ Gate.Arguments.finite.workers.render ++ driver_chars% r###";
+      Interactive : Silver_Input_Profile.Analysis_Result := Silver_Input_Profile.Invalid_Analysis)
      with Pre => (Runtime => Source'Length <= Silver_Profile.Max_Source_Length
                     and then Skip_Arguments <= Silver_Runtime.Argument_Count
+                    and then (if Interactive.Accepted then Output_Mode and then not Analysis.Accepted)
                     and then (if "### ++ Gate.taskArm.enabled.render .formal ++ driver_chars% r###" then Analysis.Accepted)
                     and then (if Analysis.Accepted then
                       Output_Mode and then Units.Valid (Sources)
@@ -361,6 +366,7 @@ procedure Silver with SPARK_Mode => On is
                     and then (if not Output_Mode then Silver_Profile.Is_Member (Source)),
                   Static => (if Analysis.Accepted then
                       Original_Application (Sources, Analysis, Workers)
+                    elsif Interactive.Accepted then Interactive = Silver_Input_Profile.Analyze_Model (Source)
                     elsif Output_Mode then Silver_Output_Profile.Is_Member (Source)
                     else Silver_Profile.Is_Member (Source)))
    is
@@ -375,6 +381,7 @@ procedure Silver with SPARK_Mode => On is
 
       declare
          Package_Mode : constant Boolean := Analysis.Accepted;
+         Input_Mode : constant Boolean := Interactive.Accepted;
          Protected_Mode : constant Boolean := Package_Mode and then Analysis.Package_Info.Protected_Object.First /= 0;
          Main_Source : constant String :=
            (if Package_Mode then Units.Unit_Source (Sources, Units.Main_Body) else Source);
@@ -396,12 +403,16 @@ procedure Silver with SPARK_Mode => On is
            Package_Reports.Owned_Procedures (Analysis.Package_Info);
          "### ++ Gate.Operand.functions.declaration
     (driver_chars% "Silver_Library_Reports.Function_Metadata")
+    (driver_chars% "Silver_Library_Reports.Empty_Functions")
     (driver_chars% "Silver_Output_Profile.Local_Functions (Source)") ++
   driver_chars% "\n         " ++ Gate.Operand.procedures.declaration
     (driver_chars% "Silver_Library_Reports.Procedure_Metadata")
+    (driver_chars% "Silver_Library_Reports.Empty_Procedures")
     (driver_chars% "Silver_Output_Profile.Local_Procedures (Source)") ++
   driver_chars% "\n         " ++ Gate.Operand.ownUses.declaration
     (driver_chars% "Silver_Names.Operation_Set")
+    ((driver_chars% "(Silver_Names.Output_Call => ") ++ Interactive.route.replies.render ++
+      (driver_chars% ", others => False)"))
     (driver_chars% "Silver_Output_Profile.Direct_Uses (Source, Include_Local_Procedures => False)") ++
   driver_chars% r###"
          Base_Main_Context : constant Package_Reports.Context :=
@@ -409,17 +420,17 @@ procedure Silver with SPARK_Mode => On is
   driver_chars% r###") else Package_Reports.Empty_Context);
          "### ++ Gate.ContextSlot.main.name ++ driver_chars% r###" : Package_Reports.Context :=
            (Base_Main_Context with delta Workers => "### ++ Gate.mainWorkers.render ++
-  driver_chars% ", Owner_Direct_Uses => " ++ Gate.Operand.ownUses.name ++
+  driver_chars% ", With_Input => Input_Mode,\n              Owner_Direct_Uses => " ++ Gate.Operand.ownUses.name ++
   driver_chars% ",\n              Direct_Uses => (if Package_Mode then " ++ Gate.Operand.directUses.expression ++
   driver_chars% r###"
                 else Package_Reports.Procedures.Unit_Uses (Main_Own_Uses, Procedures)),
               IO_Loaded => (if Package_Mode then Analysis.Main_IO_Loaded else Output_Mode));
          Argument_Mode : constant Boolean :=
            (if Package_Mode then Analysis.Uses_Arguments
-            else Silver_Output_Profile.Uses_Arguments (Source));
+            else not Input_Mode and then Silver_Output_Profile.Uses_Arguments (Source));
          Assignment_Mode : constant Boolean :=
            (if Package_Mode then Analysis.Uses_Assignment
-            else Silver_Output_Profile.Uses_Assignment (Source));
+            else Input_Mode or else Silver_Output_Profile.Uses_Assignment (Source));
          Application_Kind : constant Silver_Library_Reports.Application_Kind :=
            (if Argument_Mode then
               (if Assignment_Mode then Silver_Library_Reports.Selected_Output
@@ -655,7 +666,7 @@ procedure Silver with SPARK_Mode => On is
                  Application_Report_Read_Complete
                  and then Silver_Library_Reports.Unbounded_Application_Report_Policy
                    (Raw_Application_Report, Application_Kind, Source, Functions, Procedures, Main_Context)
-                 and then Silver_Libraries.Audited_Raw_Reports
+                 and then Silver_Libraries.Audited_Raw_Reports (Input_Mode)
                  and then Silver_Library_Reports.Application_Report_Policy
                    (Report (1 .. Report_Last), Application_Kind, Source, Functions, Procedures, Main_Context)
                 else Silver_Reports.Recognizes_Null_Report (Report (1 .. Report_Last)))),
@@ -698,6 +709,7 @@ procedure Silver with SPARK_Mode => On is
                and then Build_Package_Matched
                and then (if Output_Mode then
                  (if Package_Mode then Original_Application (Sources, Analysis, Workers)
+                  elsif Input_Mode then Interactive = Silver_Input_Profile.Analyze_Model (Source)
                   else Silver_Output_Profile.Is_Member (Source))
                  and then Initial_Libraries_Matched and then Proof_Libraries_Matched
                  and then Build_Libraries_Matched else Silver_Profile.Is_Member (Source))
@@ -706,7 +718,7 @@ procedure Silver with SPARK_Mode => On is
                  Application_Report_Read_Complete
                  and then Silver_Library_Reports.Unbounded_Application_Report_Policy
                    (Raw_Application_Report, Application_Kind, Source, Functions, Procedures, Main_Context)
-                 and then Silver_Libraries.Audited_Raw_Reports
+                 and then Silver_Libraries.Audited_Raw_Reports (Input_Mode)
                  and then Silver_Library_Reports.Application_Report_Policy
                    (Report (1 .. Report_Last), Application_Kind, Source, Functions, Procedures, Main_Context)
                 else Silver_Reports.Recognizes_Null_Report (Report (1 .. Report_Last))))
@@ -851,10 +863,24 @@ begin
          end if;
       end;
       Null_Accepted := Silver_Profile.Accepts (Source (1 .. Last));
-      Output_Accepted := not Null_Accepted and then Silver_Output_Profile.Accepts (Source (1 .. Last));
-      if not Null_Accepted and then not Output_Accepted then
-         Failure ("Rejected: source is outside the Silver catalogue.", 2);
-         return;
+      Output_Accepted := "### ++ Interactive.route.tryOrdinary.render ++
+  driver_chars% r###" and then Silver_Output_Profile.Accepts (Source (1 .. Last));
+      if "### ++ Interactive.route.tryInput.render ++ driver_chars% r###" then
+         declare
+            Interactive : constant Silver_Input_Profile.Analysis_Result :=
+              Silver_Input_Profile.Analyze (Source (1 .. Last));
+         begin
+            if "### ++ Interactive.route.enter.render ++ driver_chars% r###" then
+               Put_Line ("Accepted: silver.");
+               if Command /= "check" then
+                  Compile (Source (1 .. Last), True, Command = "run", Skip_Arguments,
+                    Interactive => Interactive);
+               end if;
+            else
+               Failure ("Rejected: source is outside the Silver catalogue.", 2);
+            end if;
+            return;
+         end;
       end if;
       Put_Line ("Accepted: silver.");
       if Command /= "check" then
@@ -910,6 +936,7 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
       --  The driver supplies these selectors from the admitted physical unit.
       Direct_Uses, Owner_Direct_Uses : Silver_Names.Operation_Set := (others => True);
       IO_Loaded : Boolean := True;
+      With_Input : Boolean := False;
       Enabled : Boolean := False;
       Scope : Report_Scope := Main_Report;
       Package_Name, Main_Name : Packages.Name_Span := Packages.No_Name;
@@ -946,6 +973,7 @@ package Silver_Application_Report_Metadata with SPARK_Mode => On is
       Direct_Uses => (if Scope = Package_Report then Info.Direct_Uses else (others => True)),
       Owner_Direct_Uses => (if Scope = Package_Report then Silver_Names.No_Operations else (others => True)),
       IO_Loaded => Scope = Main_Report or else Info.IO_Loaded,
+      With_Input => False,
       Package_Name => (Info.Name_First, Info.Name_After), Main_Name => Info.Main_Name,
       Protected_Object => Info.Protected_Object, Protected_Spec_End => Info.Protected_Spec_End,
       Protected_Routine_Count => Info.Protected_Routine_Count,

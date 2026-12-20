@@ -47,9 +47,10 @@ def Operand.name : Operand α → List Char
   | .ownUses => driver_chars% "Main_Own_Uses"
   | op => op.expression
 
-def Operand.declaration (op : Operand α) (kind fallback : List Char) : List Char :=
+def Operand.declaration (op : Operand α) (kind interactive fallback : List Char) : List Char :=
   op.name ++ driver_chars% " : constant " ++ kind ++
   driver_chars% " :=\n           (if Package_Mode then " ++ op.expression ++
+  driver_chars% "\n            elsif Input_Mode then " ++ interactive ++
   driver_chars% "\n            else " ++ fallback ++ driver_chars% ");"
 
 inductive ContextSlot | main

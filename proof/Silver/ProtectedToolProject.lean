@@ -7,6 +7,9 @@ public import Silver.OutputLibcSpecSource
 public import Silver.ArgumentsSpecSource
 public import Silver.ArgumentsBodySource
 public import Silver.RuntimeSpecSource
+public import Silver.InputSpecSource
+public import Silver.InputBodySource
+public import Silver.InputLibcSpecSource
 public meta import Silver.ProtectedToolLiterals
 
 @[expose] public section
@@ -64,16 +67,18 @@ def Field.eval (localValues : Locals) : Field → String
 
 /-- For the accepted packed route Compile receives Output_Mode = True and
 Analysis.Accepted = True. The first disjunct also determines --no-inlining. -/
-inductive Test | output | packageMode | protectedMode | noInlining
+inductive Test | output | packageMode | inputMode | protectedMode | noInlining
 
 def Test.spelling : Test → List Char
   | .output => (driver_chars% "Output_Mode")
   | .packageMode => (driver_chars% "Package_Mode")
+  | .inputMode => (driver_chars% "Input_Mode")
   | .protectedMode => (driver_chars% "Protected_Mode")
   | .noInlining => (driver_chars% "Package_Mode or else Functions.Count > 0 or else Procedures.Count > 0")
 
 def Test.eval (localValues : Locals) : Test → Bool
   | .protectedMode => localValues.selected
+  | .inputMode => false
   | .output | .packageMode | .noInlining => true
 
 /-- The only continuations in the four String expressions below. The
@@ -96,11 +101,24 @@ inductive Expr
   | cat (gap : Gap) (left right : Expr)
   | branch (test : Test) (line : Bool) (yes no : Expr)
 
-def Expr.eval (localValues : Locals) : Expr → String
+/-- The same syntax drives both the package and interactive routes. The
+latter selects no user package, protected object or local subprogram. -/
+def Test.evalInput : Test → Bool
+  | .output | .inputMode => true
+  | .packageMode | .protectedMode | .noInlining => false
+
+def Expr.interpret (localValues : Locals) (selectTest : Test → Bool) : Expr → String
   | .raw value => String.ofList value
   | .get field => field.eval localValues
-  | .cat _ left right => left.eval localValues ++ right.eval localValues
-  | .branch test _ yes no => if test.eval localValues then yes.eval localValues else no.eval localValues
+  | .cat _ left right => left.interpret localValues selectTest ++ right.interpret localValues selectTest
+  | .branch test _ yes no => if selectTest test then yes.interpret localValues selectTest
+    else no.interpret localValues selectTest
+
+def Expr.eval (localValues : Locals) : Expr → String :=
+  Expr.interpret localValues (Test.eval localValues)
+
+def Expr.interactive (host : Host) : Expr → String :=
+  Expr.interpret ⟨host, "", false⟩ Test.evalInput
 
 def quoted (s : List Char) : List Char :=
   ['"'] ++ s.flatMap (fun c => if c = '"' then ['"', '"'] else [c]) ++ ['"']
@@ -143,15 +161,24 @@ def libraryBytes : List (List Char × String) :=
 
 def runtime : List (String × String) := libraryBytes.map fun file => (String.ofList file.1, file.2)
 
-def runtimeFiles : List Char :=
-  List.intercalate [',', ' '] (libraryBytes.map fun file => ['"'] ++ file.1 ++ ['"']) ++ [')', ';']
+def readerBytes : List (List Char × String) :=
+  [(driver_chars% "silver_io-input.ads", Source.inputSpec), (driver_chars% "silver_io-input.adb", Source.inputBody),
+   (driver_chars% "silver_input_libc.ads", Source.inputLibcSpec)]
+
+def inputRuntime : List (String × String) :=
+  (libraryBytes ++ readerBytes).map fun file => (String.ofList file.1, file.2)
+
+def runtimeFiles (units : List (List Char × String)) : List Char :=
+  List.intercalate [',', ' '] (units.map fun file => ['"'] ++ file.1 ++ ['"'])
 
 def sourcesClause : Expr :=
   .branch .output true
     (.cat .inner (.raw (driver_chars% "   for Source_Files use (\"main.adb\", "))
       (.cat .inner (.branch .packageMode false
         (.raw (driver_chars% "\"") +ᵢ .get .packageStem +ᵢ .raw (driver_chars% ".ads\", \"") +ᵢ .get .packageStem +ᵢ .raw (driver_chars% ".adb\", ")) (.raw (driver_chars% "")))
-        (.raw runtimeFiles +ᵢ .get .lf)))
+        (.cat .inner (.raw (runtimeFiles libraryBytes))
+          (.cat .inner (.branch .inputMode false (.raw ([',', ' '] ++ runtimeFiles readerBytes)) (.raw []))
+            (.raw [')', ';'] +ᵢ .get .lf)))))
     (.raw (driver_chars% "   for Source_Files use (\"main.adb\");") +ᵢ .get .lf)
 
 def naming : Expr :=
