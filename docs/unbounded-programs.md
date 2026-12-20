@@ -204,9 +204,35 @@ trial alone cannot establish that a fixed cap is necessary.
 Only validated production changes can establish removal. The
 [current language](../language.md#source-and-lexical-rules) still shares
 4,096 source bytes across the application. The earlier application trigger
-no longer applies to source-cap work. #88–#94 await separate production
-selection, #93 retains its own scope and #119 stays deferred. The older
-design below preserves technical obligations and options.
+no longer applies to source-cap work. The owner has selected #88. Later packages
+remain separate, including #93, and #119 stays deferred.
+
+### Production proof outcomes
+
+The [owner decision](session-memory.md#2026-12-20--start-production-proof-outcome-handling)
+selects failure handling for the current production driver. Admission,
+mandatory proof, original bytes, the success audit and the conditions for
+building and publishing stay in force. The earlier optional confirmation
+and extended mode proposals below remain historical.
+
+1. [#724](https://github.com/berkeleynerd/silver/issues/724) inspects the raw
+   proof attempts available after failure. A valid alternative proves only
+   its own goal. Preserve missing branches and distinguish counterexample
+   searches from proof attempts. The [driver study](evidence/driver-712-20261220/README.md#private-driver-proof)
+   supplies examples of both configured step and time limits.
+2. [#725](https://github.com/berkeleynerd/silver/issues/725) retains the
+   workspace and process evidence and checks input identity. The failure
+   path cannot authorize a build, publication or execution, even if a
+   diagnostic operation fails.
+3. [#726](https://github.com/berkeleynerd/silver/issues/726) checks actual
+   attribution and the combined implementation. Preserve independent
+   defects when a resource error also occurs. A nonzero command status
+   alone cannot identify an exhausted resource. Require a matched ordinary
+   SPARK observation before claiming a shared tool limit. Check the actual
+   launch and report paths against the relevant retained obligations.
+
+The combined result requires native and Lean assurance, regression tests
+and independent review. This work admits no new program or syntax.
 
 #### Admission cost of procedure calls
 

@@ -1,5 +1,25 @@
 # Session memory
 
+## 2026-12-20 — Start production proof outcome handling
+
+The owner accepted [#723](https://github.com/berkeleynerd/silver/issues/723)
+with **“Agreed. Merge and then continue unabated until a stop condition
+requiring an operator decision or intervention.”** The reviewed research
+PRs #709, #711, #714, #717, #718, #720, #721 and #722 merged in order
+through [`6f3f680926`](https://github.com/berkeleynerd/silver/commit/6f3f680926a9952a1d093cc7005948c654fec56b).
+Each merge matched its reviewed tree.
+
+Proceed with [#88](https://github.com/berkeleynerd/silver/issues/88)
+through implementation, validation, independent review and publication.
+Follow its [increments](../roadmap.md#unbounded-programs) without further
+selection at each step. Preserve original-source identity, mandatory
+automatic proof before build, the successful-report audit, the
+[Oracle](../oracle.md) and 4,096-byte admission. Distinguish directly
+observed resource failures from configured limits and unexplained failures.
+Require matched evidence before attributing a limit to ordinary SPARK.
+The merge instruction covered the eight research PRs. Later production
+packages remain separate, #119 and the factory deferred.
+
 ## 2026-12-20 — Follow defining positions through the compiler
 
 The owner said **“Merge 706 and proceed with 705. Then, continue

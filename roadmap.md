@@ -25,14 +25,14 @@ the [#623 study](docs/research/source-cap.md) identified two obstacles to
 removing the source ceiling. The frontend has finite source positions
 and automatic completion remains open for larger proof contexts.
 The [near-term queue](#near-term-feature-queue) records the outcome.
-Steps 3–9 are provisional. Their order can change as we learn what the
+The owner selected the first part of step 3. Later steps are provisional. Their order can change as we learn what the
 examples need. Listing work here does not authorize implementation or merge.
 
 | Step | Outcome | Work in proposed order |
 | --- | --- | --- |
 | 1 | Play a local adventure | [#661](https://github.com/berkeleynerd/silver/issues/661) covers repeated input, gameplay, verification and independent review. |
 | 2 | Establish when the tools can handle a larger program | The owner selected [removal within proven tool limits](#unbounded-programs). The [private reader](docs/evidence/native-positions-708-20261220/README.md) carries both names beyond 4,096 with fixed table sizes. The [local procedure check](docs/evidence/standalone-policy-710-20261220/README.md) accepts all six genuine pairs. The [declaration proof](docs/evidence/dispatch-713-20261220/README.md) now derives the choices from current admission. The [private driver](docs/evidence/driver-712-20261220/README.md) ran the longer original. [Opening counts](docs/evidence/groups-715-20261220/README.md) matter even on malformed files. [Formal insertion](docs/evidence/parameter-719-20261220/README.md) needs lexical guarantees on the longer original. |
-| 3 | Remove the cap if the owner selects production work | [#88](https://github.com/berkeleynerd/silver/issues/88) → [#89](https://github.com/berkeleynerd/silver/issues/89) → [#90](https://github.com/berkeleynerd/silver/issues/90) → [#91](https://github.com/berkeleynerd/silver/issues/91) → [#92](https://github.com/berkeleynerd/silver/issues/92) → [#94](https://github.com/berkeleynerd/silver/issues/94) moves from proof outcomes and storage through parameterized proofs and tool limits to removal and independent validation. Keep [payload limits #93](https://github.com/berkeleynerd/silver/issues/93) separate. |
+| 3 | Start with proof outcomes before removing the cap | [#88](https://github.com/berkeleynerd/silver/issues/88) → [#89](https://github.com/berkeleynerd/silver/issues/89) → [#90](https://github.com/berkeleynerd/silver/issues/90) → [#91](https://github.com/berkeleynerd/silver/issues/91) → [#92](https://github.com/berkeleynerd/silver/issues/92) → [#94](https://github.com/berkeleynerd/silver/issues/94) moves from proof outcomes and storage through parameterized proofs and tool limits to removal and independent validation. Keep [payload limits #93](https://github.com/berkeleynerd/silver/issues/93) separate. |
 | 4 | Reduce measured verification delays | Under [#373](https://github.com/berkeleynerd/silver/issues/373), measure compiler costs with [#626](https://github.com/berkeleynerd/silver/issues/626) and address the largest demonstrated source of delay. |
 | 5 | Reassess component verification | Use the results from step 2 to prioritize the remaining contract and coverage questions. Keep proof caching under [#624](https://github.com/berkeleynerd/silver/issues/624) deferred unless measurements justify it. |
 | 6 | Design independent multiplayer sessions | [#629](https://github.com/berkeleynerd/silver/issues/629) → [#630](https://github.com/berkeleynerd/silver/issues/630) → [#627](https://github.com/berkeleynerd/silver/issues/627) → [#628](https://github.com/berkeleynerd/silver/issues/628) covers external I/O, independent progress and [fixed player slots with bounded queues](#player-storage-and-message-queues). |
@@ -1602,9 +1602,14 @@ Silver or an equivalent hidden budget would leave the problem unsolved.
    under explicit callee equations. The old lexical interface is
    insufficient even for the first skip past trivia.
 6. Source-cap work no longer requires an application to hit the limit.
-   Production work still needs a later owner instruction. Keep #119 deferred.
-   If selected, address outcomes (#88), storage (#89), parameterized assurance
-   (#90) and tool limits (#91) before removing the source cap (#92).
+   The [owner selected production work on #88](docs/session-memory.md#2026-12-20--start-production-proof-outcome-handling).
+   First [inspect unsuccessful reports](https://github.com/berkeleynerd/silver/issues/724),
+   then [preserve evidence in the driver](https://github.com/berkeleynerd/silver/issues/725)
+   and [validate attribution and integration](https://github.com/berkeleynerd/silver/issues/726).
+   Keep mandatory proof before build. The [capacity plan](docs/unbounded-programs.md#production-proof-outcomes)
+   distinguishes this work from earlier confirmation proposals. Keep #119 deferred.
+7. Storage (#89), parameterized assurance (#90) and tool limits (#91)
+   still need selection before removing the source cap (#92).
    Select payload changes (#93) separately. Validate the combined change
    and obtain independent review in #94.
 
@@ -1743,7 +1748,8 @@ The original milestone placed #119's design before any expanded membership.
    review and synchronized capability records before claiming support.
 
 The October 24 deferral superseded the original start instructions.
-#119 remains deferred and #88–#94 remain unstarted.
+#119 remains deferred. The December decision selects #88 under mandatory
+proof and leaves the remaining production packages unselected.
 No external-tool change, Oracle amendment or arbitrary lower cap is selected.
 If complete sound capacity coverage cannot be established, report the exact
 missing obligation before removing the existing caps; optional confirmation
