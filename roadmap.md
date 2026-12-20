@@ -1580,7 +1580,8 @@ Silver or an equivalent hidden budget would leave the problem unsolved.
    to those positions under the remaining declaration choices.
    [#713](https://github.com/berkeleynerd/silver/issues/713) derives
    [the choices and stop test](docs/evidence/dispatch-713-20261220/README.md)
-   from admission for four layouts. Each original still needs its own
+   from admission for four templates with arbitrary permitted gaps.
+   Each original still needs its own
    successful admission under the current limit.
 5. [#708](https://github.com/berkeleynerd/silver/issues/708) separated
    [physical positions and storage](docs/evidence/native-positions-708-20261220/README.md)

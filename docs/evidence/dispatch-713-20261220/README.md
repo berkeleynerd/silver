@@ -112,3 +112,20 @@ Later pilots localized conversion timeouts at array declaration projections
 and at the scalar assignment reader. The proofs now isolate these projections
 and use explicit equalities for intermediate cursors. The fresh replay
 used none of the pilot outputs.
+
+## Review
+
+Independent review of `609087eb9d` against `2251830f29` cleared the
+universal procedure successor argument, the same-file callbacks and
+the two independent admission hypotheses. The roadmap now makes the
+arbitrary permitted gaps explicit. The review matched the original
+receipt, 31 recorded digests, 27 fresh sources and their modules,
+14 focused successes and 9,550 production cache links.
+
+| Work | Evidence and cost |
+| --- | --- |
+| Private proof and replay, GPT-6.3 Astra Max selected | About 14:47–15:19 UTC. The integrated tool phase took 101.49 s. Managed totals and pilot rework appear above. |
+| Lead integration | Checked all 51 declared input hashes and the receipt against the live journal and log. Only research and documentation changed relative to the original base. About 15:19–15:24 UTC, shared with #712, #715 and #716. |
+| Independent review, GPT-6.3 Astra Max selected | About 110 seconds, read-only. No builds or new proof runs. |
+
+Actual model and effort telemetry, token counts and costs were unavailable.
