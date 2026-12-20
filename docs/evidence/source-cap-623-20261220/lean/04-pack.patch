@@ -1,0 +1,28 @@
+--- Silver/ApplicationUnits.lean
++++ Silver/ApplicationUnits.lean
+@@ -71,11 +71,10 @@
+
+ theorem pack_valid {specification body main : Source} (fitting : Fits specification body main) :
+     (pack specification body main).Valid := by
+-  rcases fitting with ⟨specPositive, bodyPositive, mainPositive, bounded⟩
++  rcases fitting with ⟨specPositive, bodyPositive, mainPositive⟩
+   constructor
+-  · refine ⟨?_, bounded, ?_⟩
+-    · simp only [pack, List.length_append, List.length_replicate]
+-      omega
++  · refine ⟨?_, ?_⟩
++    · simp only [pack, List.length_append]
+     · intro kind
+       cases kind <;> simp only [pack] <;> omega
+   · refine ⟨rfl, ?_, rfl, ?_, rfl, ?_, rfl⟩
+--- Silver/GuardedSemantics.lean
++++ Silver/GuardedSemantics.lean
+@@ -204,7 +204,7 @@
+   exact ⟨⟨declared, initial, guardRef, capacity, leading, reference, trailing⟩, rfl⟩
+
+ theorem member_has_meaning {source : Source} (member : Member source) : ∃ program, SourceMeaning source program := by
+-  obtain ⟨events, parsed⟩ := member.2.2.2
++  obtain ⟨events, parsed⟩ := member.2.2
+   obtain ⟨program, rfl⟩ := event_shape (parsed_eventKinds parsed)
+   exact ⟨program, member, parsed⟩
+

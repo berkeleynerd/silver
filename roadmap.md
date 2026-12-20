@@ -20,16 +20,18 @@ verification for every admitted program and composition. Favor work that
 lets authors build larger, more useful programs with less time and effort
 spent on verification.
 
-With [#661 merged](https://github.com/berkeleynerd/silver/pull/673),
-the owner's next selection is **#623**. The
-[near-term queue](#near-term-feature-queue) lists the delivery increments.
+After [#661](https://github.com/berkeleynerd/silver/pull/673),
+the [#623 study](docs/research/source-cap.md) identified two obstacles to
+removing the source ceiling. The frontend has finite source positions
+and automatic completion remains open for larger proof contexts.
+The [near-term queue](#near-term-feature-queue) records the outcome.
 Steps 3–9 are provisional. Their order can change as we learn what the
 examples need. Listing work here does not authorize implementation or merge.
 
 | Step | Outcome | Work in proposed order |
 | --- | --- | --- |
 | 1 | Play a local adventure | [#661](https://github.com/berkeleynerd/silver/issues/661) covers repeated input, gameplay, verification and independent review. |
-| 2 | Find a way to remove the source cap | [#623](https://github.com/berkeleynerd/silver/issues/623) starts by testing which proofs need rewriting. Separate source length from value sizes and tool limits. [Test smaller proofs](#smaller-proofs-with-fresh-verification) with #625 and #632. Present a design for arbitrary finite source or reproduce each obstruction. |
+| 2 | Find a way to remove the source cap | [#623](https://github.com/berkeleynerd/silver/issues/623) completed the [isolated investigation](docs/research/source-cap.md). Removal is blocked. First test whether segmented original input can survive proof and build if the owner selects further research. |
 | 3 | Remove the cap if the owner selects production work | [#88](https://github.com/berkeleynerd/silver/issues/88) → [#89](https://github.com/berkeleynerd/silver/issues/89) → [#90](https://github.com/berkeleynerd/silver/issues/90) → [#91](https://github.com/berkeleynerd/silver/issues/91) → [#92](https://github.com/berkeleynerd/silver/issues/92) → [#94](https://github.com/berkeleynerd/silver/issues/94) moves from proof outcomes and storage through parameterized proofs and tool limits to removal and independent validation. Keep [payload limits #93](https://github.com/berkeleynerd/silver/issues/93) separate. |
 | 4 | Reduce measured verification delays | Under [#373](https://github.com/berkeleynerd/silver/issues/373), measure compiler costs with [#626](https://github.com/berkeleynerd/silver/issues/626) and address the largest demonstrated source of delay. |
 | 5 | Reassess component verification | Use the results from step 2 to prioritize the remaining contract and coverage questions. Keep proof caching under [#624](https://github.com/berkeleynerd/silver/issues/624) deferred unless measurements justify it. |
@@ -40,13 +42,14 @@ examples need. Listing work here does not authorize implementation or merge.
 
 ### Smaller proofs with fresh verification
 
-As [part of #623](docs/session-memory.md#2026-12-20--test-smaller-proofs-before-proof-caching),
-use [#625](https://github.com/berkeleynerd/silver/issues/625) to test whether
-Silver can derive the facts a caller needs from ordinary function bodies.
-Measure the largest proof task in both the functions and their callers.
-Use [#632](https://github.com/berkeleynerd/silver/issues/632) to check that
-splitting the work preserves every required obligation. Verify the whole
-application afresh for each comparison.
+The [focused #625 and #632 comparison](docs/evidence/source-cap-623-20261220/README.md#a-bounded-result-across-a-call)
+found smaller helper tasks but a larger dispatcher. Precise declared
+result ranges reached the caller. A wider result lost the needed fact.
+The audit detected a missing check and a count-preserving duplicate.
+Keep fresh whole-application verification and build. The broader
+[#625](https://github.com/berkeleynerd/silver/issues/625) and
+[#632](https://github.com/berkeleynerd/silver/issues/632) studies remain
+in Backlog.
 
 The [earlier measurements](docs/evidence/composition-601-20261218/README.md#measurements)
 showed that smaller functions helped on the largest Ada/SPARK example.
@@ -294,13 +297,14 @@ review. The [additional Carbon High review](docs/local-input.md#merge-and-additi
 | 4 | Establish report coverage, capacity and automatic discharge | [#666](https://github.com/berkeleynerd/silver/issues/666) |
 | 5 | Validate the adventure and all affected inputs, assess [Rosetta](https://github.com/berkeleynerd/silver/issues/668) and review independently | [#667](https://github.com/berkeleynerd/silver/issues/667) |
 
-**Next after #661, selected 2026-12-20 — [eliminate Silver's source cap #623](https://github.com/berkeleynerd/silver/issues/623).**
-Establish how to admit arbitrarily large finite source under the same
-automatic verification guarantee. Start without waiting for an application
-to exceed 4,096 bytes. If the design is blocked, document exactly where
-and why, what was tried and what would remove the obstacle. The
-[capacity plan](#unbounded-programs) distinguishes this investigation from
-production changes.
+**Investigated 2026-12-20 — [source-cap removal #623](https://github.com/berkeleynerd/silver/issues/623).**
+The [research result](docs/research/source-cap.md) and
+[replayable evidence](docs/evidence/source-cap-623-20261220/README.md)
+show why production stays at 4,096 bytes. The smallest proposed
+follow-up tests original source positions across frontend, prover
+and build under #89 and #91. It is unselected. The
+[capacity plan](#unbounded-programs) keeps the production sequence
+separate.
 
 **Merged on 2026-12-19 — [scalar worker computation #615](https://github.com/berkeleynerd/silver/issues/615).**
 The [owner selected](docs/session-memory.md#2026-12-18--implement-scalar-worker-computation)
@@ -1492,7 +1496,9 @@ remains part of division's assurance within the existing bounds.
 ### Unbounded programs
 
 **Eliminate the aggregate source-byte cap, 2026-12-20.** The [owner decision](docs/session-memory.md#2026-12-20--eliminate-the-source-cap-after-661)
-selects [#623](https://github.com/berkeleynerd/silver/issues/623) after #661.
+selected [#623](https://github.com/berkeleynerd/silver/issues/623) after #661.
+The [result](docs/research/source-cap.md) records the blockers and
+the remaining proof obligations for the sequence below.
 The objective is one language with automatic Bronze and Silver verification
 for every admitted composition and no Silver-imposed source ceiling.
 A larger constant, a limit per file or an equivalent hidden budget would

@@ -1,0 +1,34 @@
+{
+  "base": "23c14e91a90bd862233b40f2caa43c572b5be7b4",
+  "implementation": "ac4519e3a9b4ce0ff5cd8ac0e5de5dfe692d4ba5",
+  "native": {
+    "run": "20261220T034646-4a3831f00d92",
+    "sources": 168,
+    "tools": {
+      "alr": "2e2b8de009b793ad2aed10096e162649bbcc5b0711e3c21785ebe8a1261c5d64",
+      "alt-ergo": "b21825912f28802662caee0005e4ea761a5087ce8c21f4dae510ae21bcc34189",
+      "cvc5": "eb2f46a6bc5fb8a3c81b3387fecb0e68ef5ed1a0c0c5908557254ceb8091b232",
+      "gcc": "238f4adafcb1425c84da6519068fdfcf33e57e406fc793e2958a9238789900de",
+      "gnat2why": "343682de485bb151e1817615acebab5b185504efdf2b082f1647cd41a14241f1",
+      "gnatls": "cdd3e2c74ca7d1f1e395d25523c3e233b206a880e4064e822f8015044d1715e2",
+      "gnatprove": "544e6da2eedc24ce87d9200d44f61e8e789726466e81e68bf8935489d7f5323e",
+      "gnatwhy3": "7c8c302f65a98e66159f6514045f4c2634aab5c556eea0a7d6fd1f39dc35a368",
+      "gprbuild": "aff9fde5ca766d5497da9dec185cb8b96878206a0d02512aa5685e1e56d0a4d3",
+      "python": "81d98c05d0d5ac32bc02a56e9354e7826556f94fbb2df9d399083ef38dbd1068",
+      "why3server": "143e182d167d3e290c974770d0b84b5f59cf70bf331de5208a36bd650b386a80",
+      "z3": "44c00197fc576e02775a493dad255a20bb41fa5b4c47378a5f9d090cbc1a25c5"
+    },
+    "receipts": 5,
+    "reports": 91
+  },
+  "lean-complete": {
+    "run": "20261220T034341-9dab65802cda",
+    "sources": 3305,
+    "tools": {
+      ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d",
+      ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+    },
+    "receipts": 3,
+    "reports": 0
+  }
+}

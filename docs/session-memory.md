@@ -107,6 +107,19 @@ on the way to the playable multiplayer MUD. Bring only exceptions that
 need owner judgment. This records priorities without selecting further
 implementation work or authorizing a merge.
 
+## 2026-12-20 — Run and merge the source-cap investigation
+
+After #661 the owner said **“Proceed. Merge it whenever is appropriate.”**
+[Planning PR #672](https://github.com/berkeleynerd/silver/pull/672)
+merged at `23c14e91a9`. The authorization covers the isolated
+[#623 investigation](research/source-cap.md), review and merge of its
+evidence. The study includes the focused questions from #625 and #632
+and a [measurement of #398](evidence/source-cap-623-20261220/README.md#procedure-argument-cost).
+The latter repair remains deferred. Production removal is blocked.
+The authorization leaves #88–#94 unselected, #119 deferred and the
+Oracle intact. The [next proposed test](research/source-cap.md#candidate-design-and-what-would-falsify-it)
+requires a separate selection.
+
 ## 2026-12-20 — Eliminate the source cap after #661
 
 The owner said **“I don't want to raise the limit. I want it eliminated.”**

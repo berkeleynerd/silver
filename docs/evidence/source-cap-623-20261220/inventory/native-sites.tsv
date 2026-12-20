@@ -1,0 +1,464 @@
+file	line	column	kind	token	source
+silver.adb	67	50	symbol	Max_Source_Length	and then Observed'Length = Silver_Profile.Max_Source_Length,
+silver.adb	84	45	symbol	Max_Source_Length	Pre => Name'Length <= Silver_Profile.Max_Source_Length,
+silver.adb	136	62	symbol	Max_Source_Length	with Pre => (Runtime => Source'Length <= Silver_Profile.Max_Source_Length
+silver.adb	290	49	symbol	Max_Source_Length	Observed : String (1 .. Silver_Profile.Max_Source_Length) :=
+silver.adb	775	44	symbol	Max_Source_Length	Source : String (1 .. Silver_Profile.Max_Source_Length);
+silver_application_report_metadata.adb	10	58	symbol	Max_Source_Length	if Source'First /= 1 or else Source'Length > Units.Max_Source_Length
+silver_application_report_metadata.ads	114	63	symbol	Max_Source_Length	(Source'First = 1 and then Source'Length in 1 .. Units.Max_Source_Length
+silver_application_units.ads	8	4	symbol	Max_Source_Length	Max_Source_Length : constant Positive := Silver_Profile.Max_Source_Length;
+silver_application_units.ads	8	60	symbol	Max_Source_Length	Max_Source_Length : constant Positive := Silver_Profile.Max_Source_Length;
+silver_application_units.ads	9	42	symbol	Max_Source_Length	subtype Source_Buffer is String (1 .. Max_Source_Length);
+silver_application_units.ads	10	48	symbol	Max_Source_Length	subtype Source_Length is Natural range 0 .. Max_Source_Length;
+silver_application_units.ads	11	49	symbol	Max_Source_Length	subtype Unit_Position is Positive range 1 .. Max_Source_Length + 1;
+silver_application_units.ads	38	47	symbol	Max_Source_Length	and then Specification_Source'Length <= Max_Source_Length
+silver_application_units.ads	40	9	symbol	Max_Source_Length	Max_Source_Length - Specification_Source'Length
+silver_application_units.ads	42	10	symbol	Max_Source_Length	(Max_Source_Length - Specification_Source'Length) - Body_Source'Length)
+silver_application_units.ads	108	67	symbol	Max_Source_Length	and then (for all Position in Pack'Result.Used + 1 .. Max_Source_Length =>
+silver_array_bindings.ads	13	40	symbol	Max_Source_Length	Max_Bindings : constant Positive := Max_Source_Length / 7;
+silver_array_bindings.ads	15	37	symbol	Max_Source_Length	Max_Types : constant Positive := Max_Source_Length / 24;
+silver_array_bindings.ads	20	40	symbol	Max_Source_Length	Max_Elements : constant Positive := Max_Source_Length / 2;
+silver_array_bindings.ads	51	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_array_bindings.ads	101	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_array_bindings.ads	123	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_array_bindings.ads	133	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_array_bindings.ads	142	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_array_bindings.ads	151	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_array_bindings.ads	160	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_catalogue.adb	54	57	quoted	4096	"Put_Line (""        """"shared_source_byte_budget"""": 4096,"");"
+silver_catalogue.adb	369	99	quoted	4096	"Put_Line (""        """"objects"""": """"initialized String of 64 printable bytes, Integer in 0 .. 4096 at initialization, Boolean literal"""","");"
+silver_catalogue.adb	383	63	quoted	4096	"Put_Line (""        """"numeric_literals"""": """"decimal 0 .. 4096 without leading zeroes"""","");"
+silver_catalogue.adb	487	52	quoted	4096	"Put_Line (""        """"initializer_capacity"""": 4096,"");"
+silver_catalogue.adb	611	48	quoted	4096	"Put_Line (""        """"max_result_bytes"""": 4096,"");"
+silver_catalogue.adb	646	28	quoted	4096	"Put_Line (""          4096"");"
+silver_catalogue.adb	648	108	quoted	4096	"Put_Line (""        """"expression_bound"""": """"maximum_non_input + dynamic_occurrences * input_length <= 4096 on every reachable evaluation; maximum_non_input <= 4096 even for an empty Image"""","");"
+silver_catalogue.adb	648	165	quoted	4096	"Put_Line (""        """"expression_bound"""": """"maximum_non_input + dynamic_occurrences * input_length <= 4096 on every reachable evaluation; maximum_non_input <= 4096 even for an empty Image"""","");"
+silver_catalogue.adb	678	52	quoted	4096	"Put_Line (""        """"initializer_capacity"""": 4096,"");"
+silver_catalogue.adb	742	48	quoted	4096	"Put_Line (""        """"max_result_bytes"""": 4096,"");"
+silver_catalogue.adb	901	83	quoted	4096	"Put_Line (""        """"scope_purpose"""": """"Length-left comparisons keep the 0..4096 integer_literal context; scalar arithmetic and Integer comparisons have a separate grammar"""""");"
+silver_catalogue.adb	1111	28	quoted	4096	"Put_Line (""          4096"");"
+silver_catalogue.adb	1131	28	quoted	4096	"Put_Line (""          4096"");"
+silver_catalogue.adb	1134	95	quoted	4096	"Put_Line (""        """"value_bound_purpose"""": """"current String length domain is 0 through 4096"""","");"
+silver_catalogue.adb	1169	28	quoted	4096	"Put_Line (""          4096"");"
+silver_catalogue.adb	1879	41	quoted	4096	"Put_Line (""        """"budgets"""": """"4096 complete source bytes; each function application one enclosing scalar leaf with independent actual-expression caps of 64; source-wide 63 arithmetic/concatenation operators across all bodies and nested actuals; pooled source-derived signature/formal storage"""","");"
+silver_catalogue.adb	1950	41	quoted	4096	"Put_Line (""        """"budgets"""": """"4096 complete source bytes; each function application one enclosing scalar leaf with independent actual-expression caps of 64; source-wide 63 arithmetic/concatenation operators across all bodies and nested actuals; pooled source-derived signature/formal storage"""","");"
+silver_catalogue.adb	2158	68	quoted	4096	"Put_Line (""          """"Integer initialized with decimal 0 .. 4096"""","");"
+silver_catalogue.adb	2193	76	quoted	4096	"Put_Line (""        """"for"""": """"forward inclusive decimal bounds, 0 .. 4096 each, empty ranges allowed"""""");"
+silver_catalogue.adb	2268	46	quoted	4096	"Put_Line (""    """"max_argument_bytes"""": 4096,"");"
+silver_catalogue.adb	2280	69	symbol	Max_Source_Length	"Put_Line (""  """"max_source_bytes"""":"" & Decimal (Silver_Profile.Max_Source_Length) & "","");"
+silver_function_bindings.ads	12	41	symbol	Max_Source_Length	Max_Functions : constant Positive := Max_Source_Length / 32;
+silver_function_bindings.ads	13	39	symbol	Max_Source_Length	Max_Formals : constant Positive := Max_Source_Length / 7;
+silver_function_bindings.ads	48	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_function_bindings.ads	72	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_function_bindings.ads	81	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_image_runtime.ads	9	35	numeric	4_096	Pre => Name'Length in 1 .. 4_096
+silver_input_profile.adb	9	51	symbol	Max_Source_Length	(Text'First = 1 and then Text'Length in 1 .. Max_Source_Length)
+silver_input_profile.adb	137	40	symbol	Max_Source_Length	subtype Depth is Natural range 0 .. Max_Source_Length;
+silver_input_profile.adb	138	45	symbol	Max_Source_Length	type Stack is array (Positive range 1 .. Max_Source_Length) of Event;
+silver_input_profile.adb	361	26	symbol	Max_Source_Length	if S.Count = Max_Source_Length then return Bad; end if;
+silver_input_profile.adb	392	51	symbol	Max_Source_Length	with Global => null, Pre => Source'Length <= Max_Source_Length,
+silver_input_profile.adb	402	29	symbol	Max_Source_Length	(Source'Length in 1 .. Max_Source_Length
+silver_integer_literals.adb	12	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_integer_literals.adb	25	22	symbol	Max_Source_Length	(if Value > (Max_Source_Length - Digit (Text (Position))) / Base then Invalid
+silver_integer_literals.adb	36	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_integer_literals.adb	48	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_integer_literals.adb	69	25	symbol	Max_Source_Length	if Value > (Max_Source_Length - Digit (Text (Next))) / Base then
+silver_integer_literals.adb	95	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_integer_literals.adb	116	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_integer_literals.adb	152	21	symbol	Max_Source_Length	elsif Value > Max_Source_Length / Base then Invalid_Scale
+silver_integer_literals.adb	163	22	symbol	Max_Source_Length	if Result > Max_Source_Length / Base then return Invalid_Scale; end if;
+silver_integer_literals.adb	171	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_integer_literals.adb	179	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_integer_literals.adb	194	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_integer_literals.ads	5	51	symbol	Max_Source_Length	subtype Literal_Position is Natural range 0 .. Max_Source_Length + 1;
+silver_integer_literals.ads	6	48	symbol	Max_Source_Length	subtype Literal_Value is Natural range 0 .. Max_Source_Length;
+silver_integer_literals.ads	19	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_integer_literals.ads	27	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_io.ads	5	38	numeric	4_096	Max_Length : constant Positive := 4_096;
+silver_libraries.ads	7	4	symbol	Max_Source_Length	Max_Source_Length : constant Positive := 16_384;
+silver_libraries.ads	19	42	symbol	Max_Source_Length	subtype Source_Buffer is String (1 .. Max_Source_Length);
+silver_libraries.ads	20	48	symbol	Max_Source_Length	subtype Source_Length is Natural range 0 .. Max_Source_Length;
+silver_libraries.ads	45	60	symbol	Max_Source_Length	and then Expected_Source'Result'Length in 1 .. Max_Source_Length;
+silver_library_reports.adb	1543	50	numeric	4_096	(Source'First = 1 and then Source'Length <= 4_096 and then Item.First >= 1 and then Item.First < Item.After
+silver_library_reports.adb	1597	50	numeric	4_096	(Source'First = 1 and then Source'Length <= 4_096 and then Item.First >= 1 and then Item.First < Item.After
+silver_library_reports.adb	1870	39	numeric	4_096	and then Call_Name'Length <= 4_096;
+silver_library_reports.adb	1881	82	numeric	4_096	and then (Item.Last - Item.First) + 1 <= Prefix'Length + Suffix'Length + 4_096
+silver_library_reports.adb	1908	35	numeric	4_096	with Pre => Callee'Length <= 4_096;
+silver_library_reports.adb	1912	98	numeric	4_096	Pre => Text'First = 1 and then Text'Length <= Max_Report_Length and then Callee'Length <= 4_096;
+silver_library_reports.adb	2039	50	numeric	4_096	(Source'First = 1 and then Source'Length <= 4_096 and then Item.First >= 1 and then Item.First < Item.After
+silver_library_reports.adb	2123	50	numeric	4_096	(Source'First = 1 and then Source'Length <= 4_096
+silver_library_reports.adb	4182	58	numeric	4_096	and then Item.Last - Item.First + 1 <= PL + SL + 4_096
+silver_library_reports.adb	4191	55	numeric	4_096	with Ghost => Static, Pre => Call_Name'Length <= 4_096;
+silver_library_reports.adb	4219	52	numeric	4_096	with Ghost => Static, Pre => Callee'Length <= 4_096;
+silver_library_reports.adb	5009	98	numeric	4_096	Pre => Text'First = 1 and then Text'Length <= Max_Report_Length and then Callee'Length <= 4_096
+silver_library_reports.adb	5026	39	numeric	4_096	and then Call_Name'Length <= 4_096
+silver_library_reports.adb	5811	58	numeric	4_096	Pre => Source'First = 1 and then Source'Length <= 4_096
+silver_names.adb	6	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_names.adb	22	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_names.adb	65	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_names.adb	94	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_names.adb	147	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_names.ads	36	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_names.ads	45	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_names.ads	54	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length,
+silver_names.ads	67	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_names.ads	81	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.adb	120	25	symbol	Max_Source_Length	if Value > (Max_Source_Length - Digit) / 10 then
+silver_output_lexical.ads	8	42	symbol	Max_Source_Length	subtype Cursor is Positive range 1 .. Max_Source_Length + 1;
+silver_output_lexical.ads	17	39	symbol	Max_Source_Length	and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.ads	33	39	symbol	Max_Source_Length	and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.ads	55	39	symbol	Max_Source_Length	and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.ads	73	51	symbol	Max_Source_Length	subtype Literal_Position is Natural range 0 .. Max_Source_Length + 1;
+silver_output_lexical.ads	80	39	symbol	Max_Source_Length	and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.ads	108	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.ads	125	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.ads	137	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.ads	139	63	symbol	Max_Source_Length	and then Word'First = 1 and then Word'Length in 1 .. Max_Source_Length;
+silver_output_lexical.ads	152	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.ads	250	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.ads	260	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.ads	270	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_output_lexical.ads	276	49	symbol	Max_Source_Length	subtype Capacity_Value is Natural range 0 .. Max_Source_Length;
+silver_output_lexical.ads	287	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.ads	300	22	symbol	Max_Source_Length	elsif Value > (Max_Source_Length -
+silver_output_lexical.ads	308	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.ads	325	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.ads	341	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.ads	349	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.ads	364	39	symbol	Max_Source_Length	and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.ads	373	39	symbol	Max_Source_Length	and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.ads	382	39	symbol	Max_Source_Length	and then Text'Length in 1 .. Max_Source_Length
+silver_output_lexical.ads	395	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	156	51	symbol	Max_Source_Length	with Global => null, Pre => Source'Length <= Max_Source_Length,
+silver_output_profile.adb	202	83	symbol	Max_Source_Length	and then Scalars.Wide (Last_Index) <= Scalars.Wide (Slot) * Scalars.Wide (Max_Source_Length));
+silver_output_profile.adb	206	48	symbol	Max_Source_Length	Max_Boolean_Bindings : constant Positive := Max_Source_Length / 13;
+silver_output_profile.adb	225	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_output_profile.adb	236	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_output_profile.adb	249	48	symbol	Max_Source_Length	Max_Subtype_Bindings : constant Positive := Max_Source_Length / 32;
+silver_output_profile.adb	271	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_output_profile.adb	317	52	symbol	Max_Source_Length	Dynamic_After => 0, Target => 0, Capacity => Max_Source_Length);
+silver_output_profile.adb	341	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_output_profile.adb	365	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	367	63	symbol	Max_Source_Length	and then Word'First = 1 and then Word'Length in 1 .. Max_Source_Length;
+silver_output_profile.adb	380	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	388	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	404	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	424	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	439	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	470	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	493	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	510	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	542	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	565	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	602	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	625	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	659	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	682	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	722	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	742	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	744	28	symbol	Max_Source_Length	and then Depth <= Max_Source_Length,
+silver_output_profile.adb	773	30	symbol	Max_Source_Length	elsif Depth = Max_Source_Length then True
+silver_output_profile.adb	786	51	symbol	Max_Source_Length	Leading_Groups, Nested : Natural range 0 .. Max_Source_Length;
+silver_output_profile.adb	795	62	symbol	Max_Source_Length	with Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_output_profile.adb	799	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	852	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	861	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length and then Start <= Text'Last + 1,
+silver_output_profile.adb	908	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_output_profile.adb	915	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	987	78	symbol	Max_Source_Length	with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_output_profile.adb	1056	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1063	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1109	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1156	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1258	78	symbol	Max_Source_Length	with Global => null, Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_output_profile.adb	1275	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1320	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1342	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1394	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1470	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1491	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1530	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1566	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1593	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1616	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1664	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1706	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1780	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1828	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1869	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	1979	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	2058	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	2147	34	symbol	Max_Source_Length	if Maximum > Scalars.Wide (Max_Source_Length) then return Invalid_Value; end if;
+silver_output_profile.adb	2167	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	2241	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	2273	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length,
+silver_output_profile.adb	2374	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	2444	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	2491	68	symbol	Max_Source_Length	Last_Index => (if Names.Items (Index).Dynamic then (0, Max_Source_Length)
+silver_output_profile.adb	2533	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_output_profile.adb	2557	29	symbol	Max_Source_Length	* Scalars.Wide (Max_Source_Length);
+silver_output_profile.adb	2588	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	2639	44	symbol	Max_Source_Length	or else Atom.Static_Length > Max_Source_Length - State.Static_Length
+silver_output_profile.adb	2640	45	symbol	Max_Source_Length	or else Atom.Minimum_Length > Max_Source_Length - State.Minimum_Length
+silver_output_profile.adb	2674	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	2740	71	symbol	Max_Source_Length	Pre => (Runtime => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	2827	73	symbol	Max_Source_Length	or else Value.Static_Length + Value.Dynamic_Count * Capacity <= Max_Source_Length));
+silver_output_profile.adb	2833	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	2890	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	2926	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	2966	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	2988	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	3044	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	3104	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	3124	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	3175	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	3222	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	3252	37	symbol	Max_Source_Length	or else not Fits (Value, Max_Source_Length)
+silver_output_profile.adb	3292	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	3547	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	3557	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	3572	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	3627	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	3679	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	3787	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	3908	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	3970	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4120	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4234	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4249	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4258	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4267	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4295	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4320	84	symbol	Max_Source_Length	Operands => 1, First_Index => Scalars.Singleton (1), Last_Index => (0, Max_Source_Length),
+silver_output_profile.adb	4328	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4342	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4364	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4382	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4395	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4412	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4424	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4440	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4464	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4662	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_output_profile.adb	4831	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4869	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4896	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4933	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4939	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4970	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	4998	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5041	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5256	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5303	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5334	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5377	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5400	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5437	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5490	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5558	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5574	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5590	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5630	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5646	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5761	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5797	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5861	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5875	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5895	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5959	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5975	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	5991	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	6007	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	6142	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	6158	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	6956	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	6969	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	6993	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7022	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7040	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7060	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7092	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7129	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7143	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7179	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7201	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7227	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7252	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7272	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7304	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7324	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7356	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7381	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7411	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7431	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7488	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7535	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7564	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7696	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7725	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7769	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7814	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7903	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7943	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	7967	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8083	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8198	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8213	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8224	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8235	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8246	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8259	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8280	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8364	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8626	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8628	63	symbol	Max_Source_Length	and then Word'First = 1 and then Word'Length in 1 .. Max_Source_Length;
+silver_output_profile.adb	8640	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8655	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8666	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8695	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8716	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8748	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8767	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8802	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8821	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8843	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8960	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	8997	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9038	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9058	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9128	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9174	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9212	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9238	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9282	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9294	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9320	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9335	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9353	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9372	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9489	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9600	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9618	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9635	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9652	32	symbol	Max_Source_Length	(if Source'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9702	52	symbol	Max_Source_Length	if Source'Length = 0 or else Source'Length > Max_Source_Length then return Invalid_Scan; end if;
+silver_output_profile.adb	9816	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9832	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9930	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9966	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9975	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	9984	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	10019	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	10035	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	10114	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	10192	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	10360	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	10372	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_output_profile.adb	10377	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length,
+silver_output_profile.adb	10395	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	10405	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	10603	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	10621	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	10689	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length,
+silver_output_profile.adb	10795	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	10870	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	10887	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	11112	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	11160	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	11347	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	11405	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	11460	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	11578	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	11626	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_output_profile.adb	11683	62	symbol	Max_Source_Length	if Main_Source'Length = 0 or else Main_Source'Length > Max_Source_Length
+silver_output_profile.adb	11763	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	11789	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.adb	11828	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_output_profile.adb	11832	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_output_profile.ads	16	4	symbol	Max_Source_Length	Max_Source_Length : constant Positive := 4_096;
+silver_output_profile.ads	16	45	numeric	4_096	Max_Source_Length : constant Positive := 4_096;
+silver_output_profile.ads	23	40	symbol	Max_Source_Length	Max_Bindings : constant Positive := Max_Source_Length / 12;
+silver_package_bindings.adb	6	51	symbol	Max_Source_Length	(Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_package_bindings.ads	14	4	symbol	Max_Source_Length	Max_Source_Length : constant Positive := Silver_Profile.Max_Source_Length;
+silver_package_bindings.ads	14	60	symbol	Max_Source_Length	Max_Source_Length : constant Positive := Silver_Profile.Max_Source_Length;
+silver_package_bindings.ads	17	38	symbol	Max_Source_Length	Max_States : constant Positive := Max_Source_Length / 7;
+silver_package_bindings.ads	18	39	symbol	Max_Source_Length	Max_Exports : constant Positive := Max_Source_Length / 12;
+silver_package_bindings.ads	19	40	symbol	Max_Source_Length	Max_Routines : constant Positive := Max_Source_Length / 32;
+silver_package_bindings.ads	20	39	symbol	Max_Source_Length	Max_Formals : constant Positive := Max_Source_Length / 7;
+silver_package_bindings.ads	154	27	symbol	Max_Source_Length	(Name'Length in 1 .. Max_Source_Length
+silver_package_bindings.ads	163	51	symbol	Max_Source_Length	(Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_path_facts.ads	4	29	numeric	4_096	Max_Length : constant := 4_096;
+silver_platform.ads	9	43	numeric	4_096	Max_Path_Length : constant Positive := 4_096;
+silver_procedure_bindings.ads	15	42	symbol	Max_Source_Length	Max_Procedures : constant Positive := Max_Source_Length / 29;
+silver_procedure_bindings.ads	16	39	symbol	Max_Source_Length	Max_Formals : constant Positive := Max_Source_Length / 7;
+silver_procedure_bindings.ads	64	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_procedure_bindings.ads	88	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_procedure_bindings.ads	97	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_profile.adb	4	42	symbol	Max_Source_Length	subtype Cursor is Positive range 1 .. Max_Source_Length + 1;
+silver_profile.adb	50	32	symbol	Max_Source_Length	Pre => Source'Length <= Max_Source_Length,
+silver_profile.adb	70	39	symbol	Max_Source_Length	and then Text'Length in 1 .. Max_Source_Length
+silver_profile.adb	86	39	symbol	Max_Source_Length	and then Text'Length in 1 .. Max_Source_Length
+silver_profile.adb	108	39	symbol	Max_Source_Length	and then Text'Length in 1 .. Max_Source_Length
+silver_profile.adb	135	39	symbol	Max_Source_Length	and then Text'Length in 1 .. Max_Source_Length
+silver_profile.adb	157	29	symbol	Max_Source_Length	(Source'Length in 1 .. Max_Source_Length
+silver_profile.adb	165	39	symbol	Max_Source_Length	and then Text'Length in 1 .. Max_Source_Length
+silver_profile.adb	188	39	symbol	Max_Source_Length	and then Text'Length in 1 .. Max_Source_Length
+silver_profile.adb	222	39	symbol	Max_Source_Length	and then Text'Length in 1 .. Max_Source_Length
+silver_profile.adb	261	52	symbol	Max_Source_Length	if Source'Length = 0 or else Source'Length > Max_Source_Length then
+silver_profile.ads	4	4	symbol	Max_Source_Length	Max_Source_Length : constant Positive := 4_096;
+silver_profile.ads	4	45	numeric	4_096	Max_Source_Length : constant Positive := 4_096;
+silver_protected_report_evidence.adb	27	61	comment	4096	--  Each expanded Ada name draws its components from the 4096-byte source
+silver_protected_report_evidence.adb	30	45	symbol	Max_Source_Length	Max_Word : constant Positive := Packages.Max_Source_Length + 16;
+silver_protected_report_evidence.adb	61	52	symbol	Max_Source_Length	and then Spelling'Result'Length <= Packages.Max_Source_Length
+silver_protected_report_evidence.adb	77	65	symbol	Max_Source_Length	(Unit_Name'First = 1 and then Unit_Name'Length <= Packages.Max_Source_Length
+silver_protected_report_evidence.adb	78	82	symbol	Max_Source_Length	and then Object_Name'First = 1 and then Object_Name'Length <= 2 * Packages.Max_Source_Length + 2);
+silver_protected_report_evidence.adb	213	66	symbol	Max_Source_Length	with Pre => Stem'First = 1 and then Stem'Length <= Packages.Max_Source_Length
+silver_protected_report_evidence.adb	376	65	symbol	Max_Source_Length	and then Stem'First = 1 and then Stem'Length <= Packages.Max_Source_Length
+silver_protected_report_evidence.adb	642	56	symbol	Max_Source_Length	Valid_Line := Number (Scan.Token, Packages.Max_Source_Length + 1, Scan.Loc_Line);
+silver_protected_report_evidence.adb	785	55	symbol	Max_Source_Length	and then Package_Stem'Length in 1 .. Packages.Max_Source_Length
+silver_scalar_expressions.adb	56	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_expressions.adb	74	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_expressions.adb	86	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_expressions.ads	14	40	symbol	Max_Source_Length	Max_Bindings : constant Positive := Max_Source_Length / 7;
+silver_scalar_expressions.ads	39	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length;
+silver_scalar_expressions.ads	53	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_expressions.ads	65	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_expressions.ads	191	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_expressions.ads	213	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_expressions.ads	229	39	symbol	Max_Source_Length	Additional : Natural range 0 .. Max_Source_Length;
+silver_scalar_expressions.ads	234	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_expressions.ads	242	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_expressions.ads	273	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_literals.adb	12	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_literals.adb	36	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_literals.adb	48	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_literals.adb	95	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_literals.adb	118	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_literals.adb	180	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_literals.adb	188	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_literals.adb	203	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_literals.ads	5	51	symbol	Max_Source_Length	subtype Literal_Position is Natural range 0 .. Max_Source_Length + 1;
+silver_scalar_literals.ads	7	31	numeric	4_096	Max_Exponent : constant := 4_096;
+silver_scalar_literals.ads	21	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_scalar_literals.ads	31	59	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Max_Source_Length
+silver_static_task_evidence.adb	60	86	symbol	Max_Source_Length	Post => Spelling'Result'First = 1 and then Spelling'Result'Length <= Packages.Max_Source_Length
+silver_static_task_evidence.adb	76	55	symbol	Max_Source_Length	(Name'First = 1 and then Name'Length <= Packages.Max_Source_Length)
+silver_static_task_evidence.adb	90	52	symbol	Max_Source_Length	or else Source'Length not in 1 .. Packages.Max_Source_Length
+silver_static_task_evidence.adb	103	45	symbol	Max_Source_Length	Max_Word : constant Positive := Packages.Max_Source_Length + 16;
+silver_static_tasks.adb	12	68	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length,
+silver_static_tasks.adb	25	68	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length,
+silver_static_tasks.adb	43	68	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length
+silver_static_tasks.adb	55	68	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length
+silver_static_tasks.adb	65	68	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length
+silver_static_tasks.adb	115	68	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length,
+silver_static_tasks.adb	130	68	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length
+silver_static_tasks.adb	147	68	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length
+silver_static_tasks.adb	167	68	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length,
+silver_static_tasks.adb	194	68	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length
+silver_static_tasks.adb	320	68	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length
+silver_static_tasks.adb	362	68	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length,
+silver_static_tasks.ads	48	68	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length
+silver_static_tasks.ads	58	68	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length,
+silver_static_tasks.ads	67	68	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length,
+silver_static_tasks.ads	80	68	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length,
+silver_static_tasks.ads	90	68	symbol	Max_Source_Length	Pre => Text'First = 1 and then Text'Length in 1 .. Packages.Max_Source_Length,

@@ -1,0 +1,93 @@
+--- Silver/ApplicationUnits.lean
++++ Silver/ApplicationUnits.lean
+@@ -25,25 +25,22 @@
+   units : UnitKind → Span
+
+ def Fits (specification body main : Source) : Prop :=
+-  0 < specification.length ∧ 0 < body.length ∧ 0 < main.length ∧
+-    specification.length + body.length + main.length ≤ maxSourceLength
++  0 < specification.length ∧ 0 < body.length ∧ 0 < main.length
+
+ def fits (specification body main : Source) : Bool :=
+-  decide (0 < specification.length ∧ 0 < body.length ∧ 0 < main.length ∧
+-    specification.length + body.length + main.length ≤ maxSourceLength)
++  decide (0 < specification.length ∧ 0 < body.length ∧ 0 < main.length)
+
+ @[simp] theorem fits_iff (specification body main : Source) :
+     fits specification body main = true ↔ Fits specification body main := by
+   simp [fits, Fits]
+
+-/-- Native array/subtype representation constraints, separate from Valid's
+-layout test. No lexical alphabet condition is imposed by byte storage. -/
++/-- Exact-length storage in the research model. -/
+ def Bundle.Representable (sources : Bundle) : Prop :=
+-  sources.pool.length = maxSourceLength ∧ sources.used ≤ maxSourceLength ∧
++  sources.pool.length = sources.used ∧
+     ∀ kind, 1 ≤ (sources.units kind).first ∧
+-      (sources.units kind).first ≤ maxSourceLength + 1 ∧
++      (sources.units kind).first ≤ sources.used + 1 ∧
+       1 ≤ (sources.units kind).after ∧
+-      (sources.units kind).after ≤ maxSourceLength + 1
++      (sources.units kind).after ≤ sources.used + 1
+
+ def Bundle.Layout (sources : Bundle) : Prop :=
+   (sources.units .packageSpecification).first = 1 ∧
+@@ -64,8 +61,7 @@
+   sources.pool.take ((sources.units kind).after - 1)
+
+ def pack (specification body main : Source) : Bundle where
+-  pool := specification ++ body ++ main ++
+-    List.replicate (maxSourceLength - (specification.length + body.length + main.length)) 0
++  pool := specification ++ body ++ main
+   used := specification.length + body.length + main.length
+   units
+     | .packageSpecification => ⟨1, specification.length + 1⟩
+--- Silver/Cursor.lean
++++ Silver/Cursor.lean
+@@ -281,15 +281,15 @@
+     simp only [hend, ↓reduceIte, Nat.add_sub_cancel, hdrop, suffixMatches, hnext]
+     simp only [List.getD, List.getElem?_eq_getElem hi, Option.getD_some]
+
+-/-- The exact structure of the SPARK `Is_Member` definition after normalization. -/
++/-- Research counterpart with the source ceiling removed. -/
+ def isMember (source : Source) : Bool :=
+-  decide (0 < source.length ∧ source.length ≤ maxSourceLength) &&
++  decide (0 < source.length) &&
+     source.all allowedCharacter && suffixAtIndex source 1 1
+
+ theorem isMember_correspondence (source : Source) : isMember source = accepts source := by
+   have hs := suffixMatches_correspondence source 1 requiredTokens (by omega) (by omega)
+   simpa [isMember, accepts, suffixAtIndex, remaining] using
+-    congrArg (fun result => decide (0 < source.length ∧ source.length ≤ maxSourceLength) &&
++    congrArg (fun result => decide (0 < source.length) &&
+       source.all allowedCharacter && result) hs
+
+ /-- Indexed SPARK ghost equations and the independent byte grammar are equivalent. -/
+--- Silver/GuardedAdmission.lean
++++ Silver/GuardedAdmission.lean
+@@ -277,12 +277,12 @@
+       by_cases decorated : index > 39 <;> simpa [Event.kind, Token.eventKind, eventKinds, decorated] using ih
+
+ def Member (source : Source) : Prop :=
+-  0 < source.length ∧ source.length ≤ maxSourceLength ∧
++  0 < source.length ∧
+     (∀ byte ∈ source, allowedCharacter byte = true) ∧
+     ∃ events, Parsed source requiredTokens 1 1 {} 0 0 events
+
+ def accepts (source : Source) : Bool :=
+-  decide (0 < source.length ∧ source.length ≤ maxSourceLength) &&
++  decide (0 < source.length) &&
+     source.all allowedCharacter && suffixMatches source requiredTokens 1 1 {} 0 0
+
+ theorem accepts_iff_member (source : Source) : accepts source = true ↔ Member source := by
+--- Silver/Semantics.lean
++++ Silver/Semantics.lean
+@@ -66,7 +66,7 @@
+
+ theorem member_has_meaning {source : Source} (h : Member source) :
+     SourceMeaning source admittedCommand :=
+-  .main h.2.2.2
++  .main h.2.2
+
+ theorem meaning_unique {source : Source} {command : Command}
+     (h : SourceMeaning source command) : command = admittedCommand := by
