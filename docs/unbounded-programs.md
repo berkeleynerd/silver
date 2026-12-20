@@ -68,6 +68,8 @@ source identity and automatic verification of all required obligations.
    for two sessions and a shared pickup when useful. Distinguish missing
    language features from size restrictions. Larger trials measure costs
    and expose failures. No tested size becomes a replacement ceiling.
+   Measure [procedure call admission](#admission-cost-of-procedure-calls)
+   separately from proof time.
 2. **Trace the dependencies.** Follow the [native constant](../src/silver_profile.ads#L4),
    [shared pool and fit test](../src/silver_application_units.ads#L6-L42)
    and [Lean admission rule](../proof/Silver/Admission.lean#L103-L111)
@@ -99,6 +101,26 @@ Only validated production changes can establish removal. The
 no longer applies to source-cap work. #88–#94 await separate production
 selection, #93 retains its own scope and #119 stays deferred. The older
 design below preserves technical obligations and options.
+
+#### Admission cost of procedure calls
+
+The [review of PR #394](https://github.com/berkeleynerd/silver/pull/394#issuecomment-6958433304)
+reported about 9.5 seconds to admit a 3,915-byte program with 20 `out`
+arguments and a deeply nested input expression. The compiler
+has changed. At the [#623 baseline](https://github.com/berkeleynerd/silver/blob/23c14e91a90bd862233b40f2caa43c572b5be7b4/src/silver_output_profile.adb#L8021-L8041),
+the compiler records argument spans but can still
+[read an input expression again](https://github.com/berkeleynerd/silver/blob/23c14e91a90bd862233b40f2caa43c572b5be7b4/src/silver_output_profile.adb#L7947-L7961)
+to check whether it refers to a writable argument.
+
+For [#623](https://github.com/berkeleynerd/silver/issues/623), reproduce
+the [#398 case](https://github.com/berkeleynerd/silver/issues/398) on the
+current compiler. Label any reconstructed input. Compare named and
+positional calls with shallow controls. Vary nesting depth and the number
+of writable arguments independently, using whitespace to match source
+sizes where possible. Record the sources, compiler revision, settings,
+admission decisions and repeated timings before running larger trials.
+Report any limits encountered and whether the measurements justify a
+repair. The [owner approved measurement only](session-memory.md#2026-12-20--measure-repeated-parsing-during-source-cap-research).
 
 ## Earlier capacity proposals
 

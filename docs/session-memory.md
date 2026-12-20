@@ -57,6 +57,15 @@ visibility. Private helpers would let authors split routines while keeping
 the public interface small. All three proposals remain in Backlog.
 This changes planning priority only.
 
+## 2026-12-20 — Measure repeated parsing during source cap research
+
+The owner approved adding the [procedure call experiment](unbounded-programs.md#admission-cost-of-procedure-calls)
+from [#398](https://github.com/berkeleynerd/silver/issues/398) to
+[#623](https://github.com/berkeleynerd/silver/issues/623). Removing the
+source cap could amplify the cost of checking the same expression for
+several writable arguments. Measure the current compiler before deciding
+whether a repair is worthwhile. The repair remains deferred.
+
 ## 2026-12-20 — Test smaller proofs before proof caching
 
 The owner approved [moving two questions into #623](../roadmap.md#smaller-proofs-with-fresh-verification).
