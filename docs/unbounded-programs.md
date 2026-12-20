@@ -231,8 +231,81 @@ and extended mode proposals below remain historical.
    SPARK observation before claiming a shared tool limit. Check the actual
    launch and report paths against the relevant retained obligations.
 
-The combined result requires native and Lean assurance, regression tests
-and independent review. This work admits no new program or syntax.
+The [Linux validation and review](evidence/outcomes-88-20261220/README.md)
+cover the current driver, its SPARK contracts and the source-linked Lean
+arguments. This work admits no new program or syntax.
+
+#### Reading an unsuccessful proof
+
+`compile` and `run` invoke the [same proof command](../src/silver.adb)
+after admission. If that command returns a nonzero result, Silver sets
+status 3 before inspecting any files. It keeps the private workspace,
+prints the command and attempts every selected snapshot comparison and
+`.spark` report read. Protected and task routes retain any available
+ALI files and Main work order for inspection. Their phase and call-site
+checks remain on the success path. Recover control and non-ASCII bytes or a backslash from each
+`\xHH` escape. The command contains local paths. Review those paths and
+the original sources before sharing a failure report.
+
+| Observation | Interpretation |
+| --- | --- |
+| `Raw system status` | Raw return from the outer command. A shell or Alire can translate a tool failure. A value of 35072 can accompany an ordinary exit 137 and cannot establish an out-of-memory kill. |
+| `System errno` | Recorded only when `system` returns −1 on a launch or wait error. ENOMEM and EAGAIN identify an allocation or process resource error at that boundary. Other errors remain unattributed. |
+| `Snapshot matched`, `changed`, `unreadable` | Comparison with the bytes held by the driver for that file. A differing prefix or excess byte remains a mismatch even if a subsequent read or close fails. |
+| `unavailable`, `incomplete`, `read` | Open failed, the reader did not finish, or the entire JSON stream was read and closed. `read` alone gives no assurance about the program. |
+| `malformed`, `missing` | The reader saw an invalid token or shape, or an expected component or attempt was absent. A truncated prefix alone gives `incomplete`. |
+| `foreign-source`, `conflicting` | Unexpected source in a check, no matching declaration location, or a disagreement in proof-row metadata. |
+| `timeout`, `step-limit`, `memory-limit` | A reported limit on an ordinary attempt without a winning alternative for its goal. |
+| `unproved`, `proved-goal`, `ce-search` | Another unresolved result or independent failure, a winning ordinary attempt on at least one goal, or a counterexample branch or attempt. A branch may have no recorded attempt and establishes neither a proof nor a counterexample. |
+
+The reader follows the selected producer's `check_tree` and
+`proof_attempts` before the successful audit's projection hides the
+tree. A well-formed `Valid` can settle one goal with losing alternatives.
+It cannot settle a sibling. The producer's `unproved_status` can
+summarize a single branch and include a counterexample timeout. For
+example, [the first driver experiment](evidence/driver-712-20261220/README.md#private-driver-proof)
+has a step limit on all three ordinary provers and a timeout during
+counterexample search. Only the step limit describes those proof attempts.
+
+These are diagnostic observations on a selected stream. The reader checks
+for the required sections, full coverage labels for body reports,
+the presence of package and imported coverage for the three import
+interfaces, a matching entity location, both check-file fields and
+attempt structure. It does not rederive the
+exact entity set, join every identifier to a declaration or authenticate
+the producer. A stale report naming the expected file can escape those
+checks. Inspect the raw reports in `obj/gnatprove` and the retained source
+bytes. A zero exit still requires the existing complete successful-report
+audit and the driver's source checks.
+
+#### Which limits apply
+
+Application proof selects the Image overlay through Alire, `-U`, all
+flow and proof checks, checks as errors, level 2, CVC5, Z3 and Alt-Ergo,
+100,000 steps, timeout 0, 1,000 MiB per prover and one worker. The
+[complete invocation](assurance.md#source-identity-and-automatic-program-verification)
+also controls warnings, inlining and unrolling. The separate compiler
+proof workflow uses its own 4,000 MiB setting. A configured limit or a
+tool's replacement of an unknown answer with a threshold label does
+not establish a physical limit. No failure changes membership or
+relaxes the proof obligation. A claim of shared exhaustion requires a
+matched ordinary SPARK control and direct evidence of the same cause.
+
+The [retained engineering obligations](https://github.com/berkeleynerd/silver/issues/88)
+for a prospective tool configuration remain open. The current driver
+uses the outer shell and Alire. It does not control Why3 process groups,
+install a solver descriptor proxy or normalize measured times.
+
+| Retained work | What still requires implementation and proof |
+| --- | --- |
+| R55 and R56 | Child signal masks, supervision, cancellation, reaping and resource accounting for the combined server configuration. |
+| R73 and R78 | Backend emission bounds, descriptor handoff, per-attempt control evidence, cleanup and composition through the controlled driver. |
+| R84 | Timing normalization for the proposed producer with separate resource evidence. |
+| R90 through R92 | Exact argument vector and environment, runtime selection, child discovery, path and configuration bounds, and the corresponding #89 and #91 joins. |
+
+A missing obligation, a silent representation overflow and a proof limit
+require different investigations. This increment establishes no safe new
+source bound. The #119 capacity derivation stays deferred.
 
 #### Admission cost of procedure calls
 

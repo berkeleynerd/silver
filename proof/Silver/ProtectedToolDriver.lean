@@ -1,6 +1,7 @@
 module
 
 public import Silver.DriverSource
+public import Silver.ProofFailure
 public import Silver.LocalInputRoute
 public import Silver.AssessmentSource
 public import Silver.ApplicationReportMetadataSource
@@ -21,7 +22,7 @@ set_option maxHeartbeats 10000000
 namespace Gate
 
 def Arguments.render (indent : List Char) (args : Arguments) : List Char :=
-  indent ++ driver_chars% "Put_Line (\"Accepted: silver.\");\n" ++
+  indent ++ driver_chars% "Silver_Diagnostics.Line (\"Accepted: silver.\");\n" ++
   indent ++ driver_chars% "if Command /= \"check\" then\n" ++
   indent ++ driver_chars% "   Compile (" ++ Operand.source.expression ++ driver_chars% ", True, Command = \"run\",\n" ++
   indent ++ driver_chars% "     Skip_Arguments, Sources," ++
@@ -127,12 +128,7 @@ noncomputable def Stage.render (gate : Gate.Program) : Stage → List Char
          end if;
 
 "###
-  | .prove => driver_chars% r###"         Prove;
-         if not Success then
-            Failure ("Verification failure for admitted Silver: toolchain or implementation defect.");
-            return;
-         end if;
-"###
+  | .prove => ProofFailure.branch.render
   | .packageReport => driver_chars% r###"         if Package_Mode then
             Read_Package_Proof;
             if not Package_Evidence_Complete then
@@ -242,6 +238,7 @@ with Silver_Application_Units;
 with Silver_Package_Bindings;
 with Silver_Application_Report_Metadata;
 with Silver_Names;
+with Silver_Diagnostics;
 
 procedure Silver with SPARK_Mode => On is
    use Ada.Text_IO;
@@ -257,8 +254,8 @@ procedure Silver with SPARK_Mode => On is
    procedure Failure (Message : String; Status : Ada.Command_Line.Exit_Status := 3)
    is
    begin
-      Put_Line (Message);
       Silver_Runtime.Set_Exit_Status (Status);
+      Silver_Diagnostics.Line (Message);
    end Failure;
 
    function Valid_Command (Command : String) return Boolean is
@@ -633,6 +630,8 @@ procedure Silver with SPARK_Mode => On is
                and then Package_Sources_Written and then Initial_Package_Matched
                and then (if Output_Mode then Initial_Libraries_Matched)),
              Post => (Static => Proof_Returned_Success = Success
+               and then Command_Text (1 .. Command_Length) = Proof_Command
+               and then Success = "### ++ ProofFailure.comparison ++ driver_chars% r###"
                and then (if Success then Proof_Command_Matched))
          is
          begin
@@ -871,7 +870,7 @@ begin
               Silver_Input_Profile.Analyze (Source (1 .. Last));
          begin
             if "### ++ Interactive.route.enter.render ++ driver_chars% r###" then
-               Put_Line ("Accepted: silver.");
+               Silver_Diagnostics.Line ("Accepted: silver.");
                if Command /= "check" then
                   Compile (Source (1 .. Last), True, Command = "run", Skip_Arguments,
                     Interactive => Interactive);
@@ -882,7 +881,7 @@ begin
             return;
          end;
       end if;
-      Put_Line ("Accepted: silver.");
+      Silver_Diagnostics.Line ("Accepted: silver.");
       if Command /= "check" then
          Compile (Source (1 .. Last), Output_Accepted, Command = "run", Skip_Arguments);
       end if;

@@ -64,6 +64,8 @@ EXTRA_SOURCE_BINDINGS = {
     "InputProfileBodySource": ("inputProfileBody", "silver_input_profile.adb"),
     "InputReportsSpecSource": ("inputReportsSpec", "silver_input_reports.ads"),
     "DriverSource": ("driver", "silver.adb"),
+    "DiagnosticsSource": ("diagnostics", "silver_diagnostics.ads"),
+    "ProofOutcomesSource": ("proofOutcomes", "silver_proof_outcomes.ads"),
     "AssessmentSource": ("assessment", "silver_protected_report_evidence.ads"),
     "ApplicationReportMetadataSource": ("applicationReportMetadata", "silver_application_report_metadata.ads"),
     "TaskEvidenceSpecSource": ("taskEvidenceSpec", "silver_static_task_evidence.ads"),

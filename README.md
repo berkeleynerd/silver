@@ -559,6 +559,14 @@ three-unit application produces
 Both return status 2 without identifying the source location or failed rule.
 See the [admission rules](language.md).
 
+If the proof command fails, the driver records status 3 and stops before
+build or execution. It tries to print the command, the raw system status,
+the retained workspace, snapshot comparisons and observations from each
+selected report. In commands and paths, `\xHH` encodes a control byte,
+a backslash or a non-ASCII byte. The [failure diagnostics](docs/unbounded-programs.md#reading-an-unsuccessful-proof)
+explain how to read a partial report or mixed solver results. A limit
+label alone cannot identify a machine resource shortage.
+
 The Image proof adapter creates separate `imagews-XXXXXX` scratch directories
 under the same host artifact root. Calls remove their own scratch after the
 vendor process returns status 0; that status means process completion and may
@@ -601,8 +609,10 @@ failure or failed launch: GNAT does not distinguish those cases here. Thus an
 application's status may overlap driver error codes; the diagnostic gives context.
 Resource exhaustion, signals and external
 runtime exceptions can terminate outside that path; the low-stack experiment
-returned status 1. Verification or compilation failure on an admitted program
-is a toolchain or implementation defect; prover results never redefine membership.
+returned status 1. A definite failure to prove or compile an admitted
+program is a toolchain or implementation defect. An unsuccessful system
+call may instead indicate an infrastructure problem. Neither outcome
+changes membership.
 See the [process boundary](docs/trusted-boundary.md#application-process-boundary)
 for the runtime assumptions and status interpretation.
 

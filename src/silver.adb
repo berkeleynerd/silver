@@ -22,6 +22,7 @@ with Silver_Application_Units;
 with Silver_Package_Bindings;
 with Silver_Application_Report_Metadata;
 with Silver_Names;
+with Silver_Diagnostics;
 
 procedure Silver with SPARK_Mode => On is
    use Ada.Text_IO;
@@ -37,8 +38,8 @@ procedure Silver with SPARK_Mode => On is
    procedure Failure (Message : String; Status : Ada.Command_Line.Exit_Status := 3)
    is
    begin
-      Put_Line (Message);
       Silver_Runtime.Set_Exit_Status (Status);
+      Silver_Diagnostics.Line (Message);
    end Failure;
 
    function Valid_Command (Command : String) return Boolean is
@@ -466,6 +467,8 @@ procedure Silver with SPARK_Mode => On is
                and then Package_Sources_Written and then Initial_Package_Matched
                and then (if Output_Mode then Initial_Libraries_Matched)),
              Post => (Static => Proof_Returned_Success = Success
+               and then Command_Text (1 .. Command_Length) = Proof_Command
+               and then Success = Interfaces.C."=" (Command_Status, 0)
                and then (if Success then Proof_Command_Matched))
          is
          begin
@@ -650,7 +653,11 @@ procedure Silver with SPARK_Mode => On is
 
          Prove;
          if not Success then
-            Failure ("Verification failure for admitted Silver: toolchain or implementation defect.");
+            Silver_Runtime.Set_Exit_Status (3);
+            Silver_Diagnostics.Describe
+              (Directory, Command_Status, Command_Errno, Proof_Command, Main_Source, Project_Text,
+               Package_Stem, Configuration_Text, Sources, Library_Sources, Output_Mode,
+               Input_Mode, Package_Mode, Protected_Mode);
             return;
          end if;
          if Package_Mode then
@@ -846,7 +853,7 @@ begin
                     Silver_Output_Profile.Analyze (Sources);
                begin
                   if Analysis.Accepted then
-                     Put_Line ("Accepted: silver.");
+                     Silver_Diagnostics.Line ("Accepted: silver.");
                      if Command /= "check" then
                         Compile (Sources.Pool (1 .. Sources.Used), True, Command = "run",
                           Skip_Arguments, Sources, Analysis);
@@ -860,7 +867,7 @@ begin
                            Failure ("Rejected: application sources are outside the Silver catalogue.", 2);
                            return;
                         end if;
-                        Put_Line ("Accepted: silver.");
+                        Silver_Diagnostics.Line ("Accepted: silver.");
                         if Command /= "check" then
                            Compile (Sources.Pool (1 .. Sources.Used), True, Command = "run",
                              Skip_Arguments, Sources,
@@ -882,7 +889,7 @@ begin
               Silver_Input_Profile.Analyze (Source (1 .. Last));
          begin
             if Interactive.Accepted then
-               Put_Line ("Accepted: silver.");
+               Silver_Diagnostics.Line ("Accepted: silver.");
                if Command /= "check" then
                   Compile (Source (1 .. Last), True, Command = "run", Skip_Arguments,
                     Interactive => Interactive);
@@ -893,7 +900,7 @@ begin
             return;
          end;
       end if;
-      Put_Line ("Accepted: silver.");
+      Silver_Diagnostics.Line ("Accepted: silver.");
       if Command /= "check" then
          Compile (Source (1 .. Last), Output_Accepted, Command = "run", Skip_Arguments);
       end if;

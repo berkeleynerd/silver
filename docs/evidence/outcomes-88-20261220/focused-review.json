@@ -1,0 +1,128 @@
+{
+  "silver_platform": {
+    "run": "20261220T185736-bdbd5a7ece02",
+    "scope": {
+      "entity_count": 9,
+      "flow_checks": 37,
+      "proof_checks": 132
+    },
+    "evidence": {
+      "gnatprove.out": "6263a790e7e3ae1851fa4c51ce28bb6d6ac21cbe1bc06e70f1ff6991d796b854",
+      "gnatprove.sarif": "25ab094dbd19d4d4e797df1ace30997861e70f6f9f254d13003d080190fedb0a",
+      "silver_platform.spark": "05e5746ce627a837b8e52f5bcd8684511d5285ae65bcd191a9ae4dc975fec9d1"
+    },
+    "fully_proved": [
+      "Silver_Platform",
+      "Silver_Platform.Create_Workspace",
+      "Silver_Platform.Observed_Get",
+      "Silver_Platform.Observed_Put",
+      "Silver_Platform.Read_File",
+      "Silver_Platform.Run",
+      "Silver_Platform.Run_Application",
+      "Silver_Platform.Valid_Path",
+      "Silver_Platform.Write_File"
+    ],
+    "analyzed_at_calls": []
+  },
+  "silver_process_runtime": {
+    "run": "20261220T184741-712a0b2ca5e9",
+    "scope": {
+      "entity_count": 4,
+      "flow_checks": 0,
+      "proof_checks": 1
+    },
+    "evidence": {
+      "gnatprove.out": "87b3e45aa0871918fb8263863b855e9cdbf26bbaf467a7227019a31633bdb644",
+      "gnatprove.sarif": "05ec7cb975a55f44464d15d9420f0dd4537fc1671606f9e4aeb0b736aee07d39",
+      "silver_process_runtime.spark": "33f0a59ac4250ef14a53c1fcf7665f67745655c38c34ea95c08daa4855a8683a"
+    },
+    "fully_proved": [
+      "Silver_Process_Runtime"
+    ],
+    "analyzed_at_calls": []
+  },
+  "silver_proof_outcomes": {
+    "run": "20261220T185108-168ed65d8f75",
+    "scope": {
+      "entity_count": 11,
+      "flow_checks": 12,
+      "proof_checks": 17
+    },
+    "evidence": {
+      "gnatprove.out": "2679711fe2655edbffc2094a94d31b57e08ee7f8a2dcfd86b6bf0d7e01dc2794",
+      "gnatprove.sarif": "3f41338c3de35c855b03b7602ba5a6482be6ba532f9c22dbd12d25d9a9c4f06d",
+      "silver_proof_outcomes.spark": "0ada142530005f3a9dc765433537c4dd135900418209b8338ff35c2f2e988a14"
+    },
+    "fully_proved": [
+      "Silver_Proof_Outcomes",
+      "Silver_Proof_Outcomes.Combine",
+      "Silver_Proof_Outcomes.Finish",
+      "Silver_Proof_Outcomes.Identify",
+      "Silver_Proof_Outcomes.Include_Goal",
+      "Silver_Proof_Outcomes.Inspect",
+      "Silver_Proof_Outcomes.Nested",
+      "Silver_Proof_Outcomes.Observe",
+      "Silver_Proof_Outcomes.Observe_Key",
+      "Silver_Proof_Outcomes.Observe_Text",
+      "Silver_Proof_Outcomes.Start"
+    ],
+    "analyzed_at_calls": []
+  },
+  "silver_diagnostics": {
+    "run": "20261220T185547-ac2bff5273e0",
+    "scope": {
+      "entity_count": 8,
+      "flow_checks": 11,
+      "proof_checks": 72
+    },
+    "evidence": {
+      "gnatprove.out": "4c1d4418a3d2042a1e91d16475728589ece9244ed04da5abeb27fc440908da50",
+      "gnatprove.sarif": "f8e1e69db6bd44cea67e52aa0fcad964ecdb5ea9807a27adc6630b4b3e594563",
+      "silver_diagnostics.spark": "6ec963d657d502d7adf63e2b25a5ed6ab1b740adb2598a7003f8fb69c45ec00d"
+    },
+    "fully_proved": [
+      "Silver_Diagnostics",
+      "Silver_Diagnostics.Describe",
+      "Silver_Diagnostics.Encoded",
+      "Silver_Diagnostics.Line",
+      "Silver_Diagnostics.Put",
+      "Silver_Diagnostics.Report",
+      "Silver_Diagnostics.Show_Number",
+      "Silver_Diagnostics.Snapshot"
+    ],
+    "analyzed_at_calls": []
+  },
+  "silver": {
+    "run": "20261220T183742-88cba408e751",
+    "scope": {
+      "entity_count": 16,
+      "flow_checks": 46,
+      "proof_checks": 240
+    },
+    "evidence": {
+      "gnatprove.out": "6224fefc6c7d41a560ead2cd516387757b00af8c62dd0c43e2a7b62f5640a533",
+      "gnatprove.sarif": "5540c6b6d7bd2bcfb0bb8c8e92dbe09b4a16b1e581ecc57a330b6ffe52236e68",
+      "silver.spark": "65cb370ae9282e11da015221f05c5e035cc99980e26a820a95aa969ecb5b67c9"
+    },
+    "fully_proved": [
+      "Silver",
+      "Silver.Compile",
+      "Silver.Compile.B_2.Build",
+      "Silver.Compile.B_2.Prove",
+      "Silver.Compile.B_2.Publish",
+      "Silver.Compile.B_2.Read_Package_Proof",
+      "Silver.Compile.B_2.Read_Proof",
+      "Silver.Compile.B_2.Same_Package_Sources",
+      "Silver.Compile.B_2.Write_Package_Sources",
+      "Silver.Execute",
+      "Silver.Lower_Name",
+      "Silver.Original_Application",
+      "Silver.Same_Source",
+      "Silver.Sibling_Prefix",
+      "Silver.Valid_Command"
+    ],
+    "analyzed_at_calls": [
+      "Silver.Failure"
+    ]
+  }
+}

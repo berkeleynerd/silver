@@ -22,8 +22,11 @@ is
    Write_Closed : Boolean := False with Ghost => Static;
    Command_Text : String (1 .. 16_384) := (others => Character'Val (0)) with Ghost => Static;
    Command_Length : Natural range 0 .. 16_384 := 0 with Ghost => Static;
-   Command_Status : Interfaces.C.int := 0 with Ghost => Static;
    Application_Status : Integer := 0 with Ghost => Static;
+
+   --  Retain the actual return from the most recent system call for
+   --  diagnostics. It describes the outer command, not individual provers.
+   Command_Status, Command_Errno : Interfaces.C.int := 0;
 
    function Valid_Path (Name : String) return Boolean is
      (Name'Length in 1 .. Max_Path_Length
@@ -53,7 +56,7 @@ is
 
    procedure Run (Command : String; Success : out Boolean)
      with Global => (In_Out => Ada.Text_IO.File_System,
-                     Output => (Command_Text, Command_Length, Command_Status)),
+                     Output => (Command_Text, Command_Length, Command_Status, Command_Errno)),
           Pre => Command'Length in 1 .. 16_384
             and then (for all Item of Command => Item /= Character'Val (0)),
           Post => (Static => Command_Length = Command'Length

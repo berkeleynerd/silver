@@ -1,0 +1,146 @@
+{
+  "run": "20261220T184141-99141f344303",
+  "scope": "focused",
+  "targets": [
+    "Silver.ProofOutcomes",
+    "Silver.ProtectedToolDriver",
+    "Silver.AuthoritativeSource"
+  ],
+  "revision": "76ddb99a79291b4f775e5e3bff4838c4e346a048",
+  "baseline": "5b349790846d037edcff678c8b252baa004accfd",
+  "shared_inputs_match_revision": false,
+  "shared_input_differences_from_revision": {
+    "src/silver_diagnostics.adb": {
+      "run": "f7f3a5ad09f4eece1725cc8cbf3e848f80c0a516fb97156de2eb1a3cc982c19f",
+      "reviewed": "a30c30628fd7f0e527392303d8225a3447a79b299d8243c3a753600dfd2ff8ba"
+    },
+    "src/silver_proof_outcomes.adb": {
+      "run": "f37f102400f13a8b22d961383bb8b285231ae289e4ebd314c67a8caaf8016786",
+      "reviewed": "403597552704ad58a576bb4883a19ff3e0638adf442e5db3a65643bc503d4bef"
+    }
+  },
+  "changed_modules": [
+    "Silver",
+    "Silver.AuthoritativeSource",
+    "Silver.DiagnosticsSource",
+    "Silver.ProofFailure",
+    "Silver.ProofOutcomes",
+    "Silver.ProofOutcomesSource",
+    "Silver.ProtectedToolDriver"
+  ],
+  "changed_modules_outside_audit": [
+    "Silver"
+  ],
+  "changed_shared_inputs": [
+    "proof/Silver.lean",
+    "proof/Silver/AuthoritativeSource.lean",
+    "proof/Silver/DiagnosticsSource.lean",
+    "proof/Silver/ProofFailure.lean",
+    "proof/Silver/ProofOutcomes.lean",
+    "proof/Silver/ProofOutcomesSource.lean",
+    "proof/Silver/ProtectedToolDriver.lean",
+    "proof/lakefile.lean",
+    "scripts/check_evidence.py",
+    "src/silver.adb",
+    "src/silver_diagnostics.adb",
+    "src/silver_diagnostics.ads",
+    "src/silver_platform.adb",
+    "src/silver_platform.ads",
+    "src/silver_process_runtime.ads",
+    "src/silver_proof_outcomes.adb",
+    "src/silver_proof_outcomes.ads"
+  ],
+  "host": "linux-x86_64",
+  "toolchain": "4.34.1",
+  "workers": 2,
+  "threads": 2,
+  "affinity": [
+    6,
+    7
+  ],
+  "allocation": {
+    "memory_mb": {
+      "actual": null,
+      "automatic": null,
+      "requested": null
+    },
+    "threads": {
+      "actual": 2,
+      "automatic": 2,
+      "requested": 2
+    },
+    "workers": {
+      "actual": 2,
+      "automatic": 2,
+      "requested": 2
+    }
+  },
+  "resource_reason": "host's eight-CPU allocation",
+  "memory_mib": null,
+  "mode": "focused",
+  "clean": false,
+  "kernel_recheck": null,
+  "detailed_provenance": false,
+  "seconds": 153.023,
+  "managed_seconds": 140.094574286,
+  "started": "2026-12-20T18:41:54.104149+00:00",
+  "finished": "2026-12-20T18:44:14.198838+00:00",
+  "phases": [
+    {
+      "phase": "build",
+      "started_at": "2026-12-20T18:42:04.026970+00:00",
+      "finished_at": "2026-12-20T18:43:52.346220+00:00",
+      "elapsed_seconds": 108.319,
+      "exit_code": 0
+    },
+    {
+      "phase": "audit",
+      "started_at": "2026-12-20T18:43:54.816767+00:00",
+      "finished_at": "2026-12-20T18:44:10.113670+00:00",
+      "elapsed_seconds": 15.297,
+      "exit_code": 0
+    }
+  ],
+  "modules": 2254,
+  "expected_project_modules": 3190,
+  "module_inventory_digest": "2433917eb6786dfd4bbe930ae7d30b65748346803231fcec1f95fbb1f6566d3a",
+  "declarations": 233864,
+  "foundations": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "inputs": 3313,
+  "inputs_digest": "8561fec7e2f24d73c0831bcb4ede54e93a541d0f6b46f9aa7790d255a034bd2d",
+  "generated_candidate_modules": 49,
+  "workspace_inputs": null,
+  "artifacts": null,
+  "tools": {
+    ".tools/linux-x86_64/lean/bin/lake": "6f53827dab18010d6c690d14c8401cacabc1db958edb3552a877ed4cf1dd995d",
+    ".tools/linux-x86_64/lean/bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+  },
+  "managed_fingerprint": "2866596ba17ccb86933d68f031f0666bbed94a947ed73108914deba635dd3461",
+  "command": [
+    "/usr/bin/python3",
+    "<checkout>/scripts/check_lean.py",
+    "--task",
+    "#725",
+    "--workers",
+    "2",
+    "--threads",
+    "2",
+    "--resource-reason",
+    "host's eight-CPU allocation",
+    "--target",
+    "Silver.ProofOutcomes",
+    "--target",
+    "Silver.ProtectedToolDriver",
+    "--target",
+    "Silver.AuthoritativeSource"
+  ],
+  "receipts": {
+    "events.jsonl": "c7f9fc84012bb025bc3e57b761f1ab8bddb5d3b851e364ccf867cf523d7073c3",
+    "lean-focused.log": "f4c4b5dbc8493d4a28708e17ba68cb707b80bfed68c3a56b3a018eb49d7523f2",
+    "lean-focused-evidence.json": "9c1b4f80649af13adaf5d62fa11bb059167374e186ee1465850035215df481cc"
+  }
+}

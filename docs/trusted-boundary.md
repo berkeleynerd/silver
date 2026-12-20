@@ -787,6 +787,28 @@ entry points; none has a Silver-owned implementation body.
 | `C_Mkdir` | `mkdir` | Create the `.silver` and native host parent directories |
 | `C_Mkdtemp` | `mkdtemp` | Atomically create a unique private workspace |
 
+The compiler retains the actual outer `system` result. Only a return
+of −1 permits inspection of the calling thread's error number through the
+[GNAT binding](../references/gnat/16.1/gcc/ada/libgnat/s-os_lib.ads#L1028-L1030).
+The C command buffer is materialized before the call. We rely on the
+supported GNAT runtimes, generated code and signal handlers preserving
+that value until the immediately following read. ENOMEM is 12 on Linux
+and macOS. EAGAIN is 11 on Linux and 35 on macOS. Both can reflect
+allocation or process limits. Neither establishes physical memory
+exhaustion. The shell and Alire can translate a descendant's failure
+to an ordinary nonzero exit. No return code from those children is
+interpreted as this process's error number.
+
+The driver writes admission and failure notices using the pinned
+`putchar` and `fflush` interfaces. A reported write or flush error does
+not call either exit-status setter. The external calls are assumed to
+respect their ordinary stream semantics. GNAT's exit setter also has
+an application binding modeled with file-system effects. The driver's
+separate `Exit_State` alone would therefore be insufficient if the
+diagnostic path invoked that application binding. It does not. A signal,
+stack failure, blocking operation or runtime abort can still preclude a
+normal return or a complete diagnostic.
+
 | Binding in `silver_runtime.ads` | Existing GNAT runtime symbol | Contract relied upon |
 | --- | --- | --- |
 | `Argument_Count` | `ada__command_line__argument_count` | A nonnegative, stable argument count |
@@ -795,6 +817,7 @@ entry points; none has a Silver-owned implementation body.
 
 | Binding in `silver_process_runtime.ads` | Existing GNAT runtime symbol | Behavior relied upon |
 | --- | --- | --- |
+| `Errno` | `__get_errno` | Return this thread's C error number immediately after an unsuccessful `system` call that returned −1 |
 | `Spawn` | `system__os_lib__spawn__2` | Copy the argument values, spawn the named executable, wait and return the runtime's process result |
 | `Free_List` | `system__strings__free__2` | Free each owned string and the argument list, then clear the caller's pointer |
 
@@ -814,7 +837,8 @@ to the trusted compiler's contract expansion.
 
 ### Application process boundary
 
-The process imports also use the GNAT Ada convention. Silver's pool-specific
+The process imports `Spawn` and `Free_List` use the GNAT Ada convention.
+`Errno` uses C. Silver's pool-specific
 access types must be ABI-compatible with `System.Strings`' access-all types for
 unconstrained Strings and positive-indexed String-access arrays. Their default
 heap allocation and runtime deallocation must also be compatible.
@@ -869,12 +893,11 @@ exactly the byte sequence observed from `fgetc`, followed by EOF and a successfu
 close. A successful write passes exactly the supplied bytes, in order, to
 successful `fputc` calls and closes successfully. These contracts verify the
 Silver-owned copy loops; interpreting those calls as file operations still uses
-the documented semantics of the trusted libc functions. `Run` similarly records
-the exact command passed to `system` and its returned status. Its postcondition
-equates success with a zero status. The observations are verification state,
-not additional imported assumptions.
-Their dependent proof contracts and historical driver flags also use Static
-erasure; real I/O, error handling and source/report gates remain executable.
+the documented semantics of the trusted libc functions. `Run` records the
+exact command text in a Static ghost transcript. Its postcondition equates
+success with a zero status. The proof contracts and historical driver flags
+use Static erasure. The returned status, system error number, real I/O,
+error handling and source and report checks remain executable.
 GNATprove still checks those contracts, and global assertion/overflow checking
 remains enabled. The [native I/O record](native-io-performance.md) describes the
 change and its measured scope.
