@@ -35,8 +35,9 @@ forms an exclusive end past that index. A name still has at most 4,096
 bytes, independently of source size. The quoted field has exactly seven
 additional bytes. With standalone Main as the owner, the comparison
 reads the opening quote, `Main.`, the name from the original, and the
-closing quote. It folds ASCII A through Z. At most 4,103 field bytes and
-4,096 source bytes are examined, with constant local comparison state.
+closing quote. It folds ASCII A through Z. The comparison touches at most 4,103 distinct
+field positions and 4,096 distinct source positions with constant local
+state. With assertions enabled, loop invariants can reread earlier bytes.
 This bound excludes parsing, caller storage and the test adapter's I/O.
 
 * GNATprove checked the [contract and pointwise specification](native/src/spelling.ads)
@@ -221,8 +222,8 @@ All six SPARK entities had full coverage. The 51 checks comprised 10
 flow and 41 proof checks including 18 overflow checks, 12 index checks
 and the Matches postcondition. There were no warnings, skipped proofs
 or justifications on the final input. All 113 reported proof branches
-had a valid result. The underlying sessions had 146 goals including
-33 discharged as trivial. Individual attempts included unknown and
+had a valid result. The underlying sessions had 146 leaf goals excluding
+five split parents. Of the leaves, 33 were discharged as trivial. Individual attempts included unknown and
 signaled results. Only Alt-Ergo proved one branch of the postcondition.
 
 The first SPARK trial `20261220T130332-b2ce85b63c2f` passed in 17.5 s
@@ -254,3 +255,7 @@ earlier exercise journal. The final run includes all three. The reviewer
 confirmed the identical outputs and found no remaining material blocker.
 We also retained the five independently checked session files and
 distinguished the out-of-range stale offset from an in-bounds shift.
+
+The reviewer checked the [summary and session checks](https://github.com/berkeleynerd/silver/commit/00a8440b266b0487259fad1ad22a131b0f7de521)
+in about ten seconds. We clarified the leaf count and distinguished
+unique byte positions from repeated assertion reads. No blocker remained.

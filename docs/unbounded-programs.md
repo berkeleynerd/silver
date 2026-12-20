@@ -94,10 +94,18 @@ as a practical stopping point when ordinary SPARK fails for the same
 reason and failure prevents publication. The [direct controls](evidence/project-discovery-693-20261220/README.md#what-ran)
 proved, built and ran the same 4,097 bytes rejected by Silver. Even
 with a larger input buffer, Silver checks total length when matching
-a procedure to a report. [#699](https://github.com/berkeleynerd/silver/issues/699)
-proposes an isolated test of that dependency under #89 and #90.
-Keep source identity, decidable membership and automatic discharge
-separate from resource reporting.
+a procedure to a report.
+
+**Matching a local procedure under #89 and #90.** The [#699 experiment](evidence/report-match-699-20261220/README.md)
+used checked starts and counts in the full original. The isolated
+SPARK comparison and Lean model cover a local procedure in standalone
+Main. The comparison worked at byte 65,369. The same spelling can occur
+at a declaration, a closing name and a call. The [current reader](evidence/report-match-699-20261220/dependencies/README.md)
+distinguishes them using source positions capped at 4,097.
+[#702](https://github.com/berkeleynerd/silver/issues/702) proposes
+deriving the procedure and formal metadata for the larger original.
+Keep independent checks of source identity, membership, proof coverage
+and resource outcomes. The production limit remains unchanged.
 
 A necessary size condition can rule out a program. A sufficient rule must
 also account for everything needed to prove and build every program in
