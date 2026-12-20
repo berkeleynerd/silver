@@ -135,6 +135,21 @@ Lean audited 308,678 declarations. The reviewed test inventory covers
 [trusted boundary](trusted-boundary.md#standard-input) describe what
 these checks establish.
 
+### Review findings
+
+The [independent review](evidence/line-input-667-20261219/README.md#independent-disposition)
+confirmed the repairs on the integrated implementation. The issues link
+the affected revisions to the checks that established each result.
+
+| Finding | Verified result |
+| --- | --- |
+| [Catalogue coverage #674](https://github.com/berkeleynerd/silver/issues/674) | The grammar, call tokens and nine runtime files agree with the compiler catalogue. |
+| [Flow and slices #675](https://github.com/berkeleynerd/silver/issues/675) | The auditor rejects a missing Main flow status and distinguishes buffer slices from qualified calls. |
+| [Publication #676](https://github.com/berkeleynerd/silver/issues/676) | The generated checks, printed rows, source snapshots and executable belong to the same invocation under the [tool assumptions](trusted-boundary.md#standard-input). |
+| [Source positions #677](https://github.com/berkeleynerd/silver/issues/677) | The auditor follows GNAT line numbering and checks the declaring file in both ALI phases. |
+| [Report proofs #678](https://github.com/berkeleynerd/silver/issues/678) | The three formerly open obligations passed with the original contracts and prover policy. |
+| [Regression selection #679](https://github.com/berkeleynerd/silver/issues/679) | The [final inventory](evidence/line-input-667-20261219/README.md#regression-on-linux-x86-64) includes the 132 cases missing from the first selection. |
+
 ## Boundaries for later work
 
 | Unfinished form or interaction | Disposition |
