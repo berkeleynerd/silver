@@ -109,7 +109,7 @@ produced 155 Main proof checks and a 248,835-byte raw report. The
 corresponding child and import files measured 31,648 and 1,133 raw
 bytes. These are observations before projection.
 
-## Validation in progress
+## Validation on Linux x86-64
 
 The [first integrated session](evidence/line-input-667-20261219/interactive.txt)
 waited for each reply before sending the next command. It checked a
@@ -126,6 +126,21 @@ The Linux x86-64 application check proved 27 flow and 72 proof checks.
 The [reader regressions](../tests/test_line_input.py) include a
 pseudo-terminal with queued data after EOF, nonblocking errors after a
 prefix, a failing output device, a full 4,096-byte Main and mutations
-of selected sources and evidence. These observations apply to the
-specified builds. The complete compiler, Lean, regression and independent
-review checkpoint is pending.
+of selected sources and evidence. The [delivery evidence](evidence/line-input-667-20261219/README.md)
+covers the original sources, repairs and independent review at
+`ac4519e3a9`. The complete native audit passed 24,915 checks, and
+Lean audited 308,678 declarations. The reviewed test inventory covers
+1,151 methods, including 240 fresh results after repairs. The
+[assurance claim](assurance.md#sequential-local-input) and
+[trusted boundary](trusted-boundary.md#standard-input) describe what
+these checks establish.
+
+## Boundaries for later work
+
+| Unfinished form or interaction | Disposition |
+| --- | --- |
+| Unknown stream length, retries, cancellation and continuing after framing loss | A finite attempt count and terminal states give each returning call a bound and prevent discarded suffixes from becoming commands. An indefinite session would need a different progress and shutdown argument. The [Input loop assessment](../rosetta/assessment-line-input-20261219.md#input-loop) stays open. |
+| Alternate capacities, arbitrary slices, truncated strings, CR LF decoding, Unicode and raw bytes | The fixed one-based buffer, static printable prefixes and explicit length preserve initialized padding and a direct comparison with the original read. The [width comparison](evidence/local-input-663-20261219/README.md) motivates 64 bytes. Encoding and line translation belong to a future protocol. |
+| Named or aliased actuals, narrow scalars, user routines, general expressions, output of variable buffers, arguments and package compositions | Restricting each read to three distinct whole objects of exact type avoids conversions and overlapping writes. Literal replies and sequential control keep this increment within one source and one effect order. Reconsider wider composition against [the two-session workload](https://github.com/berkeleynerd/silver/issues/623). |
+| Keyboard devices, task I/O, files, sockets, Telnet, SSH, concurrent sessions and persistence | One owner reads descriptor 0. A keyboard can require noncanonical device control. Concurrent readers, descriptor reuse, partial writes, blocking and durability need separate ownership and failure semantics. [Transport and filesystem research](https://github.com/berkeleynerd/silver/issues/629) covers that comparison. No transport has been selected. |
+| Larger games and indefinitely many turns | The acceptance game fits the [existing application bounds](../language.md#source-and-lexical-rules). [Capacity research](https://github.com/berkeleynerd/silver/issues/623) separates missing operations from the first binding size limit before any decision to raise it. |
