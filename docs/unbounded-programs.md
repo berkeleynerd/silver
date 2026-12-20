@@ -81,6 +81,8 @@ source identity and automatic verification of all required obligations.
    for two sessions and a shared pickup when useful. Distinguish missing
    language features from size restrictions. Larger trials measure costs
    and expose failures. No tested size becomes a replacement ceiling.
+   The [procedure call study](#admission-cost-of-procedure-calls)
+   measured admission separately from proof time.
 2. **Trace the dependencies.** Follow the [native constant](../src/silver_profile.ads#L4),
    [shared pool and fit test](../src/silver_application_units.ads#L6-L42)
    and [Lean admission rule](../proof/Silver/Admission.lean#L103-L111)
@@ -112,6 +114,30 @@ Only validated production changes can establish removal. The
 no longer applies to source-cap work. #88–#94 await separate production
 selection, #93 retains its own scope and #119 stays deferred. The older
 design below preserves technical obligations and options.
+
+#### Admission cost of procedure calls
+
+The [review of PR #394](https://github.com/berkeleynerd/silver/pull/394#issuecomment-6958433304)
+reported about 9.5 seconds to admit a 3,915-byte program with 20 `out`
+arguments and a deeply nested input expression. The compiler
+has changed. At the [#623 baseline](https://github.com/berkeleynerd/silver/blob/23c14e91a90bd862233b40f2caa43c572b5be7b4/src/silver_output_profile.adb#L8021-L8041),
+the compiler records argument spans but can still
+[read an input expression again](https://github.com/berkeleynerd/silver/blob/23c14e91a90bd862233b40f2caa43c572b5be7b4/src/silver_output_profile.adb#L7947-L7961)
+to check whether it refers to a writable argument.
+
+The [#623 measurements](evidence/source-cap-623-20261220/README.md#procedure-argument-cost)
+used a reconstruction because the original input was unavailable.
+At a fixed 3,915 bytes, the study varied nesting depth and the number
+of writable arguments independently. All 54 valid runs passed and all
+six alias controls were rejected. With 20 outputs and 1,400 pairs of
+parentheses, median admission times including startup were 231 ms for
+positional calls and 267 ms for named calls. These timings exclude proof
+and build. Differences in source, compiler and host preclude a speedup
+claim against the original report.
+
+The [owner approved measurement only](session-memory.md#2026-12-20--measure-repeated-parsing-during-source-cap-research).
+Keep the [#398 repair](https://github.com/berkeleynerd/silver/issues/398)
+deferred. Recheck deep calls and alias rejection before widening admission.
 
 ## Earlier capacity proposals
 
