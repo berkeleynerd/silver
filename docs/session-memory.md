@@ -13,6 +13,17 @@ reviewed PR. Use a playable single-user dungeon as the driver.
 Preserve existing application limits, the Oracle and factory deferral.
 The owner retains the new feature merge decision.
 
+## 2026-12-20 — Investigate solver workload and proof certificates
+
+The owner approved asking [#623](https://github.com/berkeleynerd/silver/issues/623)
+whether larger programs can generate more checks while keeping the work
+for each solver task bounded. Start with the existing SPARK and Lean path.
+Use [#635](https://github.com/berkeleynerd/silver/issues/635) to assess
+independent certificate checking against a concrete gap. A checker can
+validate a supplied proof. Automatic production of a proof for every
+required check remains a [separate obligation](assurance.md#automatic-completion-and-the-external-boundary).
+This research selects no new tooling or change to the Oracle.
+
 ## 2026-12-20 — Reuse capacity research selectively
 
 The owner approved [assessing each capacity obligation](../roadmap.md#unbounded-programs)
