@@ -24,7 +24,8 @@ def sources(work, variant):
         lines = driver.read_text().splitlines(keepends=True)
         key = "Silver_Profile.Max_Source_Length"
         assert [i+1 for i,s in enumerate(lines) if key in s] == [67,84,136,290,775]
-        lines[66] = lines[66].replace("= "+key, "in "+key+" | Silver_Profile.Fixture_Max_Length")
+        lines[66] = lines[66].replace("Observed'Length = "+key,
+            "(Observed'Length = "+key+" or else Observed'Length = Silver_Profile.Fixture_Max_Length)")
         for i in (136,290,775):
             lines[i-1] = lines[i-1].replace(key,"Silver_Profile.Fixture_Max_Length")
         driver.write_text("".join(lines))
