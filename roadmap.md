@@ -1596,8 +1596,9 @@ Silver or an equivalent hidden budget would leave the problem unsolved.
    [opening counts from value limits](docs/evidence/groups-715-20261220/README.md)
    in private trials, including malformed Main inputs. [#716](https://github.com/berkeleynerd/silver/issues/716)
    separates [procedure positions](docs/evidence/names-716-20261220/README.md)
-   from table capacities. The private formal insertion step still needs
-   its own proof.
+   from table capacities. [#719](https://github.com/berkeleynerd/silver/issues/719)
+   checks whether the private parameter reader can install a formal
+   and preserve the state with these bounds.
 6. Source-cap work no longer requires an application to hit the limit.
    Production work still needs a later owner instruction. Keep #119 deferred.
    If selected, address outcomes (#88), storage (#89), parameterized assurance
