@@ -24,6 +24,121 @@ local reads in sequential Main through a validated, independently
 reviewed PR. Use a playable single-user dungeon as the driver.
 Preserve existing application limits, the Oracle and factory deferral.
 The owner retains the new feature merge decision.
+
+## 2026-12-20 — Start with fixed player slots and bounded queues
+
+The owner approved the [collection research order](../roadmap.md#player-storage-and-message-queues).
+Start with fixed player slots (#627) and bounded outgoing queues (#628)
+in reusable, fully verified SPARK libraries callable from Silver. Revisit
+restricted generics (#633) when concrete implementations demonstrate a
+need for reuse. General dynamic allocation remains longer-term research.
+This records the preferred design and leaves implementation unselected.
+
+## 2026-12-20 — Target Telnet for the first networked demo
+
+The owner chose plain Telnet over native TCP sockets with simple password
+authentication for [two-user chat](../roadmap.md#playable-multiplayer-mud).
+The aim is to exercise Silver's own connection handling, authentication,
+routing and session cleanup. Use isolated tests and disposable credentials
+because Telnet sends passwords in cleartext. Defer SSH and production
+security work. [#629](https://github.com/berkeleynerd/silver/issues/629)
+and [#630](https://github.com/berkeleynerd/silver/issues/630) carry the
+research questions. The #661 → #623 order, Oracle and current language
+remain unchanged. This decision authorizes no implementation or merge.
+
+## 2026-12-20 — Prioritize private helpers before multiple packages
+
+The owner approved the [modularity order](../roadmap.md#language-candidates)
+#455 → #457 → #446, subject to findings from #623. The
+[Ada/SPARK comparison](evidence/composition-601-20261218/README.md#measurements)
+found similar proof times for the same small functions in one package
+and in separate packages on the largest workload. It did not test private
+visibility. Private helpers would let authors split routines while keeping
+the public interface small. All three proposals remain in Backlog.
+This changes planning priority only.
+
+## 2026-12-20 — Test smaller proofs before proof caching
+
+The owner approved [moving two questions into #623](../roadmap.md#smaller-proofs-with-fresh-verification).
+Test automatically derived function contracts from
+[#625](https://github.com/berkeleynerd/silver/issues/625) and use
+[#632](https://github.com/berkeleynerd/silver/issues/632) to check for
+lost obligations. Keep fresh whole-application verification. Defer proof
+caching under [#624](https://github.com/berkeleynerd/silver/issues/624)
+until measurements justify the additional complexity. This selects the
+focused research after #661. Broader implementation and merge decisions
+remain open.
+
+## 2026-12-20 — Investigate solver workload and proof certificates
+
+The owner approved asking [#623](https://github.com/berkeleynerd/silver/issues/623)
+whether larger programs can generate more checks while keeping the work
+for each solver task bounded. Start with the existing SPARK and Lean path.
+Use [#635](https://github.com/berkeleynerd/silver/issues/635) to assess
+independent certificate checking against a concrete gap. A checker can
+validate a supplied proof. Automatic production of a proof for every
+required check remains a [separate obligation](assurance.md#automatic-completion-and-the-external-boundary).
+This research selects no new tooling or change to the Oracle.
+
+## 2026-12-20 — Reuse capacity research selectively
+
+The owner approved [assessing each capacity obligation](../roadmap.md#unbounded-programs)
+in [#623](https://github.com/berkeleynerd/silver/issues/623). This supersedes
+the [October requirement](#2026-10-24--capacity-derivation-119-deferred-language-development-resumes)
+to finish all of #119 before admitting dense programs beyond measured
+prover reach. A different architecture may establish the same guarantees
+or prove that a dependency no longer exists. Every remaining obligation
+still needs proof under the Oracle before #92 can remove the source cap.
+
+Keep #119, #201, #202 and #212 deferred. Preserve the
+[frozen evidence](#2026-11-12--draft-pr-121-closed-without-merging-119s-record-stays-at-its-tag).
+Reconsider only work shown to be necessary. This decision starts no
+deferred work and authorizes no production change or merge.
+
+## 2026-12-20 — Maintain the execution order in the roadmap
+
+The owner asked to [record the sequence](../roadmap.md#execution-order)
+now and revise it as the remaining decisions are resolved. Finish
+[#661](https://github.com/berkeleynerd/silver/issues/661) first, then use
+[#623](https://github.com/berkeleynerd/silver/issues/623) to measure which proofs
+need to change and determine how to eliminate the source cap. Keep the
+later steps provisional. Two-user chat is the intermediate demonstration
+on the way to the playable multiplayer MUD. Bring only exceptions that
+need owner judgment. This records priorities without selecting further
+implementation work or authorizing a merge.
+
+## 2026-12-20 — Eliminate the source cap after #661
+
+The owner said **“I don't want to raise the limit. I want it eliminated.”**
+They selected [#623](https://github.com/berkeleynerd/silver/issues/623) as
+the [next unit after #661](../roadmap.md#near-term-feature-queue) and
+removed the requirement that a representative application first exceed
+the source limit. This supersedes that part of the earlier capacity plans.
+The [objective](unbounded-programs.md#eliminating-the-source-cap) is to
+remove Silver's fixed aggregate source-byte ceiling while preserving
+automatic verification for every admitted composition. If blocked,
+identify the exact failure, evidence, attempted remedies and remaining work.
+A higher ceiling does not achieve the objective.
+
+Keep #119 deferred, #93 separate and extended mode a last resort. The
+current language, Oracle and production checks stand. This selects #623
+without starting the production packages or authorizing a merge.
+
+## 2026-12-19 — Keep automatic verification uniform as applications grow
+
+The owner approved pursuing larger programs under the existing
+[Oracle](../oracle.md) first and described extended mode as **“a break-glass
+effort.”** The [capacity plan](unbounded-programs.md#one-guarantee-for-larger-programs)
+supersedes the October preference for expanding through two modes.
+Use [#623](https://github.com/berkeleynerd/silver/issues/623) to identify
+a real application constraint and assess decomposition, parameterized proofs
+and compiler storage under one guarantee. Reconsider [draft #147](https://github.com/berkeleynerd/silver/pull/147)
+only if evidence shows that route is impractical at a needed scale and the
+owner chooses to revisit it. Any Oracle amendment still requires explicit
+owner approval. The [roadmap](../roadmap.md#unbounded-programs) retains the
+production limits, #119 deferral and existing conditions for starting
+#88–#94. This planning decision authorizes no implementation or merge.
+
 ## 2026-12-19 — Merge scalar workers and assess local commands
 
 The owner selected **“Merge #658, then run the assessment.”**

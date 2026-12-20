@@ -1,16 +1,117 @@
 # Unbounded programs
 
+## One guarantee for larger programs
+
+**2026-12-20.** [#623](https://github.com/berkeleynerd/silver/issues/623)
+is the [next unit after #661](../roadmap.md#near-term-feature-queue).
+The [owner](session-memory.md#2026-12-20--eliminate-the-source-cap-after-661)
+selected [elimination of the source cap](#eliminating-the-source-cap)
+without waiting for an application to outgrow it.
+
+**2026-12-19.** Keep the [Oracle](../oracle.md) guarantee for every
+admitted program as Silver grows. The [owner decision](session-memory.md#2026-12-19--keep-automatic-verification-uniform-as-applications-grow)
+puts [extended mode](https://github.com/berkeleynerd/silver/pull/147)
+last. It would allow a valid program to remain unproved and unbuilt.
+Reconsider it only if evidence shows why preserving uniform automatic
+verification is impractical at a needed scale and the owner chooses to
+revisit it. Document the obstacle, alternatives and costs for the owner. Only
+explicit owner approval can amend the Oracle. An isolated timeout or a
+failed experiment leaves the guarantee intact.
+
+### Which proofs carry over?
+
+An induction can cover arbitrarily large finite programs. Prove the
+property for each basic building block, then prove that each permitted
+way of combining blocks preserves it. At a call, check what the caller
+supplies, what the callee guarantees and what happens to shared state.
+For example, two routines may each return a String of at most 4,096 bytes.
+Joining the results requires a new length check. The two individual
+guarantees alone allow a combined length of 8,192 bytes.
+
+Silver already has reusable proofs alongside facts tied to a specific size.
+
+| Example | What carries over | What still needs proof |
+| --- | --- | --- |
+| [Original source units](../proof/Silver/ApplicationUnits.lean#L27-L46) | [Packing preserves the original texts](../proof/Silver/ApplicationUnits.lean#L94-L115). | The [layout proof](../proof/Silver/ApplicationUnits.lean#L76-L92) assumes the three units fit together. More units need a general layout rule and corresponding native storage. |
+| [String length checks](../proof/Silver/GuardedObligations.lean#L22-L81) | The checker works for any fixed length and variable bound. It suffices to check their sum at the largest permitted input. | One conservative check uses the [source bound](../proof/Silver/Admission.lean#L103) three times. At 4,096 the sum is 12,288. At 10,923 it is 32,769, above the 32,767 minimum used by that argument. |
+
+The second example identifies a limit of that particular proof. An
+actual 10,923-byte program might never approach an overflow. A longer
+source file can still manipulate short Strings. Proving separate bounds
+for the source, the values and the actual intermediate lengths could keep
+this argument valid while the application grows.
+
+Safety also leaves a separate question about [automatic discharge](assurance.md#automatic-completion-and-the-external-boundary).
+Silver must account for every required check on the original sources.
+The pinned tools have finite identifiers, storage and reports. Solver
+completion on the admitted fragment is an explicit [trusted premise](trusted-boundary.md).
+An induction over safe components alone supplies neither a bound on the
+combined tool inputs nor a guarantee that the solver finishes on a larger
+class of problems.
+
+### Eliminating the source cap
+
+The target is arbitrarily large finite source with no Silver-imposed
+byte ceiling. A larger constant, a per-unit allowance or a fixed buffer
+that recreates the same restriction cannot count as elimination. Any
+remaining constraint must have a demonstrated cause and stated scope.
+Keep admission decidable independently of prover success. Preserve original
+source identity and automatic verification of all required obligations.
+
+1. **Isolate source size.** Start with the existing
+   [single-unit](../tests/test_greeting.py#L55-L85) and
+   [multi-unit](../tests/test_static_task_execution.py#L139-L154)
+   boundary tests. Compare otherwise identical inputs at 4,096 and
+   4,097 bytes by adding whitespace. Then vary the number of small
+   routines separately from the complexity of one routine. Include
+   [application examples](research/local-command.md#capacity-decision)
+   for two sessions and a shared pickup when useful. Distinguish missing
+   language features from size restrictions. Larger trials measure costs
+   and expose failures. No tested size becomes a replacement ceiling.
+2. **Trace the dependencies.** Follow the [native constant](../src/silver_profile.ads#L4),
+   [shared pool and fit test](../src/silver_application_units.ads#L6-L42)
+   and [Lean admission rule](../proof/Silver/Admission.lean#L103-L111)
+   through readers, cursors, tables, source certificates, translation,
+   proof generation, reports and build. Check for indirect ceilings.
+   Separate source bytes from String, argument and output sizes, operator
+   counts, expression depth and state.
+3. **Test alternatives.** Compare input-sized or segmented storage, smaller
+   proof contexts and bounds derived from actual values. Establish which
+   rules work for every finite size and how they compose across calls and
+   shared state. Account for [aggregate representations](research/compositional-verification.md#where-size-still-matters)
+   and automatic discharge under explicit tool assumptions. Keep the
+   [research resource guards](session-memory.md#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research).
+
+**Result required from #623.** Present a design that removes the cap,
+its evidence and remaining production obligations, or isolate precisely
+what prevents removal. For each obstruction, retain the smallest reproducer
+or failing proof obligation, tool and source revisions, settings, resource
+measurements, observed result, remedies attempted and their outcomes.
+Distinguish a Silver policy check, a bound used by a proof, a demonstrated
+tool representation limit and an exhausted host resource. Explain why
+each constraint is necessary or what is still unknown, and identify the
+change and test that could remove it. An incomplete proof or a stopped
+trial alone cannot establish that a fixed cap is necessary.
+
+Only validated production changes can establish removal. The
+[current language](../language.md#source-and-lexical-rules) still shares
+4,096 source bytes across the application. The earlier application trigger
+no longer applies to source-cap work. #88–#94 await separate production
+selection, #93 retains its own scope and #119 stays deferred. The older
+design below preserves technical obligations and options.
+
+## Earlier capacity proposals
+
 **Capacity derivation deferred 2026-10-24.** The owner
 [deferred](session-memory.md#2026-10-24--capacity-derivation-119-deferred-language-development-resumes)
 the full #119 derivation after an
-[independent assessment](evidence/119-sequencing-assessment-20261024/README.md);
-language development resumes at the current 4,096-byte strict language, and
-#88–#94 are re-sequenced as the later strict/loose
+[independent assessment](evidence/119-sequencing-assessment-20261024/README.md).
+Language development resumed at 4,096 bytes. The October plan grouped
+#88–#94 into a later strict/loose
 [assurance-modes](https://github.com/berkeleynerd/silver/pull/147) milestone.
-Accepted #119 evidence is frozen at R92 (`f1920759b1`, draft PR #121, unmerged).
-The design below remains the production design for the compiler, confirmation
-and outcomes; its statements that #119 must complete before expanded admission
-describe strict mode, whose rule #119 still defines, not the loose-mode route.
+Accepted #119 evidence is frozen at R92 (`f1920759b1`, PR #121 closed unmerged).
+The alternative once called loose was renamed extended. The December
+decision above supersedes that route as the preferred expansion plan.
 
 **Revised direction adopted 2026-10-17; capacity design in progress.** Retain
 the existing GNAT/GNATprove toolchain and remove unnecessary Silver limits
@@ -26,8 +127,7 @@ Its [design contract](research/retained-tool-capacity.md) separates reusable
 arithmetic from missing whole-program upper bounds. A representation obstruction
 is not a safe admission threshold. Current support remains exactly
 [language.md](../language.md) and the [catalogue](../catalogue/silver.json);
-production packages #88–#94 are authorized and unstarted, pending the justified
-capacity rule.
+production packages #88–#94 remain in Backlog.
 No arbitrary lower cap or new tool pin has been selected.
 
 Completed research #107/#108 and #113, delivered through
@@ -79,8 +179,8 @@ universal pinned-solver completion; it remains a [trusted premise](#trusted-prem
 
 - **Authorization.** Record the owner's implementation "proceed" on `main`
   before claiming implementation work, following [planning](planning.md).
-  The owner has authorized #88–#94 after the capacity rule is justified; #119
-  is the current dependency, and no production package is claimed yet.
+  The [current sequence](../roadmap.md#unbounded-programs) leaves #119
+  deferred and #88–#94 unstarted.
 - **Assurance.** A definite non-proof with resources remaining is a defect.
   If it cannot be fixed, stop and report it for the owner's decision; do not
   silently weaken assurance or introduce an assurance-motivated membership rule.
@@ -586,6 +686,10 @@ and bookkeeping errors remain preserved with corrections in the evidence record.
 
 ## Work packages and order
 
+The table records the original engineering dependencies. The
+[current roadmap](../roadmap.md#unbounded-programs) governs sequencing.
+Confirmation changes and the proposed mode split remain unselected.
+
 | Order | Work package | Depends on | Admission effect |
 | --- | --- | --- | --- |
 | 1 | [#87 Scope and design](https://github.com/berkeleynerd/silver/issues/87) | — | None |
@@ -604,11 +708,9 @@ shared certificates and checkpoints. Each package leaves the project valid.
 #93 refreshes bootstrap/library identity and fixed-input envelopes after runtime
 changes. #94 reconciles catalogue fields/export, scripts/check_evidence.py,
 README, samples/fixtures, Rosetta assessment text and all assurance records.
-#119 is the current design work package under #91, shared with #93, before
-capacity adoption. #88–#90 are separable foundations, but the owner selected capacity design first;
-#92/#93 require the justified design and implemented rules, not just research
-issue closure. The milestone closes only when #94 completes. Production remains
-unstarted during this design step.
+#119 remains deferred under #91 and is shared with #93. #92 and #93
+require a justified design and implemented rules. The milestone closes
+only when #94 completes. Production remains unstarted.
 
 ## Validation plan
 
