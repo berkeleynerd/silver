@@ -1,0 +1,79 @@
+{
+  "exercise": {
+    "exit": 0,
+    "output_bytes": 0
+  },
+  "reports": {
+    "exercise": {
+      "diagnostics": [
+        "function Is_Valid is assumed to return True",
+        "implicit function contract might not be available on recursive calls [contracts-recursive]"
+      ],
+      "flow": {
+        "GLOBAL_WRONG": 3,
+        "SUBPROGRAM_TERMINATION": 1,
+        "UNINITIALIZED": 12
+      },
+      "proof": {
+        "VC_ASSERT": 14,
+        "VC_OVERFLOW_CHECK": 1,
+        "VC_POSTCONDITION": 1,
+        "VC_PRECONDITION": 17,
+        "VC_PREDICATE_CHECK": 8,
+        "VC_RANGE_CHECK": 4,
+        "VC_RESOURCE_LEAK_AT_END_OF_SCOPE": 2
+      }
+    },
+    "positions": {
+      "diagnostics": [
+        "function Is_Valid is assumed to return True",
+        "implicit function contract might not be available on recursive calls [contracts-recursive]"
+      ],
+      "flow": {
+        "GLOBAL_WRONG": 5,
+        "SUBPROGRAM_TERMINATION": 5
+      },
+      "proof": {
+        "VC_DIVISION_CHECK": 1,
+        "VC_LOOP_VARIANT": 1,
+        "VC_NULL_POINTER_DEREFERENCE": 3,
+        "VC_POSTCONDITION": 2,
+        "VC_PREDICATE_CHECK": 16,
+        "VC_RANGE_CHECK": 3,
+        "VC_RESOURCE_LEAK": 4,
+        "VC_RESOURCE_LEAK_AT_END_OF_SCOPE": 1,
+        "VC_SUBPROGRAM_VARIANT": 1
+      }
+    },
+    "windows": {
+      "diagnostics": [
+        "function Is_Valid is assumed to return True",
+        "implicit function contract might not be available on recursive calls [contracts-recursive]",
+        "initialization of an array in FOR loop is handled imprecisely [array-initialization]"
+      ],
+      "flow": {
+        "GLOBAL_WRONG": 4,
+        "SUBPROGRAM_TERMINATION": 4,
+        "UNINITIALIZED": 3
+      },
+      "proof": {
+        "VC_INDEX_CHECK": 4,
+        "VC_LENGTH_CHECK": 2,
+        "VC_LOOP_INVARIANT_INIT": 4,
+        "VC_LOOP_INVARIANT_PRESERV": 4,
+        "VC_POSTCONDITION": 3,
+        "VC_PRECONDITION": 2,
+        "VC_PREDICATE_CHECK": 7,
+        "VC_RANGE_CHECK": 10
+      }
+    }
+  },
+  "sha256": {
+    "probe.gpr": "1bb5f0046801717024d176c2442111bcabb7b1d2170ac9318bf61173f5026c46",
+    "src/exercise.adb": "284dc14fa42ef0c4fa79de43c2769d0bc106acc7581adb34c7443912182c471a",
+    "src/positions.adb": "d20ef6ab0746b8846f62c5388cd2240ce4adad71f81d26c3268f44ac4aa5e7d4",
+    "src/positions.ads": "49c21bb462ceb002d36d15af30272930fdbcfd055137c130cf3f4a935f0f2696",
+    "src/windows.adb": "1a57825903c41661272ebc0dd5a8f7d4b5f4b884b786f4ffa590556db5050c7b",
+    "src/windows.ads": "df37c4c5b650be5629c1c42e17b075efe9594982ae5bc3c8bff4891317f196c0"
+  }
+}
