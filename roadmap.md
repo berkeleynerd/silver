@@ -65,8 +65,12 @@ consumers. Carry any limits into the [capacity plan](#unbounded-programs)
 and separate them from the question of automatic solver completion. A higher limit cannot complete step 3.
 Keep [#119](https://github.com/berkeleynerd/silver/issues/119) deferred
 and reconsider only the parts a concrete gap still requires.
-If the solver completion assumption leaves an assurance gap, examine it
-under [#635](https://github.com/berkeleynerd/silver/issues/635).
+Alongside the position test, [#686](https://github.com/berkeleynerd/silver/issues/686)
+takes the [32-cell example](docs/evidence/source-cap-623-20261220/workload/README.md#the-concrete-completion-gap-for-635)
+through both range endpoints and an independent Lean check. This is
+the automatic completion question from [#635](https://github.com/berkeleynerd/silver/issues/635).
+Keep the wider comparison deferred. Both representation and proof
+completion must be resolved before removing the source limit.
 
 Performance work can overlap suitable deliveries. Investigate an expensive
 native proof under [#381](https://github.com/berkeleynerd/silver/issues/381) when justified. Run the [queue pilot #670](https://github.com/berkeleynerd/silver/issues/670)
