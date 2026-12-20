@@ -1,5 +1,24 @@
 # Session memory
 
+## 2026-12-20 — Start production compiler storage
+
+The owner agreed to merge [PR #728](https://github.com/berkeleynerd/silver/pull/728)
+and proceed with [#89](https://github.com/berkeleynerd/silver/issues/89)
+until a decision or intervention requires the owner. The merge
+[`352ccb71f6`](https://github.com/berkeleynerd/silver/commit/352ccb71f6cd0c7d18c8cc9aae64006bfc56af3a)
+matches the reviewed head `483c5b0fb5`. The [evidence](evidence/outcomes-88-20261220/README.md)
+covers the current driver. The remaining process and configuration
+obligations stay open in #88.
+
+Implement, verify, independently review and publish the [storage
+increments](../roadmap.md#compiler-storage) without a separate selection
+for each increment. Retain source identity, mandatory proof before build,
+the successful-report audit and the 4,096-byte aggregate admission rule.
+Use existing proof and source correspondence for every production change.
+The named merge covers #728. A subsequent implementation merge, the
+later production packages and any change to the Oracle need separate
+owner decisions. Keep #119 and factory work deferred.
+
 ## 2026-12-20 — Start production proof outcome handling
 
 The owner accepted [#723](https://github.com/berkeleynerd/silver/issues/723)
