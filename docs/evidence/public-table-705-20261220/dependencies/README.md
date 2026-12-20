@@ -89,9 +89,9 @@ are separate from [storage for 141 procedures and 585 formals](../../../../src/s
 [identifier rules](../../../../language.md#L380-L391) and the
 [work budget](../../../../language.md#L2050-L2056). Only `+` consumes one of the 63 operators.
 
-## First remaining connection
+## Initial diagnosis and follow-up
 
-Given the shifted [fixed token transitions](../../../../proof/Silver/ComposeAtomAdmission.lean#L148-L165),
+The first inspection identified the following route. Given the shifted [fixed token transitions](../../../../proof/Silver/ComposeAtomAdmission.lean#L148-L165),
 specialize [context scanning](../../../../proof/Silver/Names.lean#L176-L209)
 through `with Silver_IO;` and stop before `procedure`. The equality
 [`Names.take = Compose.fixedAfter`](../../../../proof/Silver/ComposeSourceBridge.lean#L40-L48)
@@ -101,9 +101,9 @@ argument, using mismatches for `silver_arguments` at slot 2 and
 `with` and `use` at slot 4. Then [readHeader](../../../../proof/Silver/ScalarInitializerSingleRoute.lean#L53-L69)
 reaches the end of slot 12. Prove that dispatch selects Small before
 using [subtype soundness](../../../../proof/Silver/ComposeSubtypeDeclarations.lean#L354-L393)
-to identify the first step through slot 21. The remaining task is to
-derive the procedure and object steps from that same walk for each
-admitted layout. The token transitions and table projection use natural
+to identify the first step through slot 21. The [new Lean checks](../lean/README.md) now cover the header, Small
+and procedure installation. See [the current result](../README.md) for
+the remaining premises on the declaration walk. The token transitions and table projection use natural
 positions. The native scan still requires the source bound.
 
 ## Verification

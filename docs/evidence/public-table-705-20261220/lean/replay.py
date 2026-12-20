@@ -16,11 +16,11 @@ OUT.mkdir(parents=True, exist_ok=True)
 if any(OUT.iterdir()):
     raise SystemExit("Use an empty output directory")
 (OUT / "Silver").mkdir()
-env = dict(os.environ, LEAN_PATH=str(OUT), LEAN_NUM_THREADS="3")
+env = dict(os.environ, LEAN_PATH=str(OUT), LEAN_NUM_THREADS="4")
 
 
 def run(*args):
-    proc = subprocess.run([LEAN, "-j3", "-DwarningAsError=true", *args],
+    proc = subprocess.run([LEAN, "-j4", "-DwarningAsError=true", *args],
                           cwd=OUT, env=env, stdout=subprocess.PIPE,
                           stderr=subprocess.STDOUT, text=True)
     print(proc.stdout, end="", flush=True)
@@ -45,7 +45,11 @@ for directory, _, files in os.walk(cache):
     for name in files:
         if name.endswith((".olean", ".olean.server", ".olean.private")) and not name.startswith("AxiomAudit."):
             (dest / name).symlink_to(folder / name)
-sources = [Path(sys.argv[4]), Path(sys.argv[5]), HERE / "Gaps.lean", HERE / "LayoutLexical.lean", HERE / "PublicTable.lean", HERE / "NameSlots.lean", Path(sys.argv[7]), HERE / "Installation.lean"]
+sources = [Path(sys.argv[4]), Path(sys.argv[5])] + [
+    HERE / (name + ".lean") for name in
+    ("Gaps", "LayoutLexical", "PublicTable", "NameSlots", "Entry", "Installation",
+     "Small", "Dispatch", "Walk", "Bridge")
+]
 modules = {}
 failures = []
 for path in sources + [PROOF / "Silver" / "AxiomAudit.lean"]:

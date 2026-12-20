@@ -16,8 +16,8 @@ def journal(lab, registry, group):
     events = [json.loads(s) for s in (registry / rid / "events.jsonl").read_text().splitlines()]
     assert all(e["run_id"] == rid for e in events)
     start, end = events[0], events[-1]
-    lean = group.startswith("lean-lab/")
-    cpus = [0, 1, 2] if lean else [4, 5, 6, 7]
+    lean = group.startswith("integrated/")
+    cpus = [4, 5, 6, 7]
     assert start["event"] == "started" and start["task"] == "#705"
     assert start["host"] == "linux-x86_64" and start["cpu_affinity"] == cpus
     assert start["workers"] == len(cpus)
@@ -47,7 +47,7 @@ def journal(lab, registry, group):
 
 def pack(lab, registry, lean_run):
     groups = {"proof": "export", "build": "build", "test": "check",
-              "lean": "lean-lab/" + lean_run}
+              "lean": "integrated/" + lean_run}
     meta = {k: journal(lab, registry, g) for k, g in groups.items()}
     for key, data in meta.items():
         print(key, data["run"], len(data["inputs"]), data["seconds"], data["tool_seconds"])
@@ -58,7 +58,7 @@ def pack(lab, registry, lean_run):
     proof["sessions"] = {p.parent.name: p.read_text() for p in folder.glob("*/why3session.xml")}
     observed = json.loads((lab / "check.log").read_text().split("\n", 2)[2])
     record = dict(journals=meta, proof=proof, tests=observed,
-                  lean=(lab / "lean-lab" / (lean_run + ".log")).read_text().split("\n", 2)[2],
+                  lean=(lab / "integrated" / (lean_run + ".log")).read_text().split("\n", 2)[2],
                   build=(lab / "build.log").read_text().split("\n", 2)[2])
     data = json.dumps(record, sort_keys=True).encode()
     assert b"/home/" not in data

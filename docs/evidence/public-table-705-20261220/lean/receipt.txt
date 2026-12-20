@@ -1,7 +1,7 @@
 Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550 lean
 d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b lean-toolchain
-4624941ef3cfc38dffac9942bcc094008b30a239e3f13bd681d79e70991b201c replay.py
+fbae4a5ecb40bd90b0d26d9816ee3ab5cf722a0cefdedd05afa12866cf192f47 replay.py
 7713af633d9373b2df19ab49c7f12a7e61d7b0bf06f7e9fddd1a7cf6a6a15200 ReportMatch.lean
 8cc509e4eb5f1997ba40876af83281da492ff4c8a5cd28942c77264035444ffd Defining.lean
 c67cc126efd269b14646672fa1fc2edb6d0374318bf7ba4d9f6bbd981c95cc95 Gaps.lean
@@ -10,6 +10,10 @@ dc59857e89e40fe6b4dd8829e2ad6566480f5d812367d0f1eb0b476cf73915f0 PublicTable.lea
 d8b7daf314625f069f7cd76dc6e3670391eda9c20a43aa6e8aaf9b6640e064eb NameSlots.lean
 9ad4387b18f31717da9069f96d775b390096703881527e886228aa516d702667 Entry.lean
 b8d6684de08eab8bf2757b432cd7c5130d0fdfa1fd667826f9b1bb3f3a79a095 Installation.lean
+a14ed52d9a77b68b776dfd04c08d9beefdfeb81381232a39703fa2aff1e074a8 Small.lean
+e51a869560bf5771228eb40d38491a13992b29959a3a132e13669d66de87b57d Dispatch.lean
+a43175437e03c5d4c927ee506dba305e5cd6e970d9ff0db5264348f06f863db9 Walk.lean
+503e708f75c8fa21cceba800ef0bb6f68180ce2654d7968a59c6ba824a496c61 Bridge.lean
 47cb06e63dd120cf1db5ca14f39c3743500c6032d5f68d6e797106cb2903cb7b AxiomAudit.lean
 SILVER_MODULE Silver.AxiomAudit
 SILVER_MODULE Silver.ReportMatch
@@ -1590,5 +1594,9 @@ SILVER_MODULE Silver.PublicTable
 SILVER_MODULE Silver.NameSlots
 SILVER_MODULE Silver.Entry
 SILVER_MODULE Silver.Installation
-Silver axiom audit passed: 209494 declarations; foundations: [propext, Classical.choice, Quot.sound]
-Named theorems by module {'ReportMatch': 18, 'Defining': 31, 'Gaps': 5, 'LayoutLexical': 9, 'PublicTable': 5, 'NameSlots': 6, 'Entry': 4, 'Installation': 6, 'AxiomAudit': 0}
+SILVER_MODULE Silver.Small
+SILVER_MODULE Silver.Dispatch
+SILVER_MODULE Silver.Walk
+SILVER_MODULE Silver.Bridge
+Silver axiom audit passed: 209642 declarations; foundations: [propext, Classical.choice, Quot.sound]
+Named theorems by module {'ReportMatch': 18, 'Defining': 31, 'Gaps': 5, 'LayoutLexical': 9, 'PublicTable': 5, 'NameSlots': 6, 'Entry': 4, 'Installation': 6, 'Small': 8, 'Dispatch': 6, 'Walk': 10, 'Bridge': 5, 'AxiomAudit': 0}

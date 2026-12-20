@@ -52,7 +52,7 @@ def source_bytes(name):
 def inputs(meta):
     assert set(meta) == {"build", "test", "proof", "lean"}
     for key, row in meta.items():
-        assert row["affinity"] == ([0, 1, 2] if key == "lean" else [4, 5, 6, 7])
+        assert row["affinity"] == [4, 5, 6, 7]
         assert row["workers"] == len(row["affinity"])
         assert row["tools"] == meta["build"]["tools"]
         for name, value in row["inputs"].items():
@@ -98,6 +98,9 @@ def proof_checks(files, command):
     session = ET.fromstring(files["sessions"][name])
     provers = {p.get("id"): p.get("name") for p in session.findall("prover")}
     assert [p.get("name") for p in session.findall("file/path")] == ["..", name + ".gnat-json"]
+    source, = session.findall("file")
+    theory, = source.findall("theory")
+    assert source.get("proved") == theory.get("proved") == "true"
     parent, = session.findall("file/theory/goal")
     split, = parent.findall("transf")
     assert parent.get("proved") == split.get("proved") == "true"
@@ -148,7 +151,18 @@ def main():
         pass
     else:
         raise AssertionError("Missing postcondition branch accepted")
-    print("2 focused checks, 9 branches, 24 Why3 leaves. Detected a missing branch.")
+    for level in ("file", "file/theory"):
+        damaged = deepcopy(packet["proof"])
+        name, = damaged["sessions"]
+        tree = ET.fromstring(damaged["sessions"][name])
+        tree.find(level).set("proved", "false")
+        damaged["sessions"][name] = ET.tostring(tree, encoding="unicode")
+        try:
+            proof_checks(damaged, command)
+        except AssertionError:
+            continue
+        raise AssertionError("Accepted unproved " + level)
+    print("2 focused checks, 9 branches, 24 Why3 leaves. Detected missing branch and failed aggregates.")
     results = packet["tests"]
     assert results == exercise() and results["admitted"] == 275 and results["distinct"] == 616
     print("All 616 reconstructed inputs and expected outputs match the original transcript.")
@@ -163,7 +177,11 @@ def main():
             short = "lean" if name == "$LEAN" else name.rsplit("/", 1)[-1]
             assert value + " " + short in receipt.splitlines()
     assert "Silver axiom audit passed" in receipt
-    for module in ("Entry", "PublicTable", "Gaps", "LayoutLexical", "NameSlots", "Installation", "Defining", "ReportMatch"):
+    assert "foundations: [propext, Classical.choice, Quot.sound]" in receipt
+    for p in (HERE / "lean").glob("*.lean"):
+        assert sha256(p.read_bytes()).hexdigest() + " " + p.name in receipt.splitlines()
+    for module in ("Entry", "PublicTable", "Gaps", "LayoutLexical", "NameSlots",
+                   "Installation", "Defining", "ReportMatch", "Small", "Dispatch", "Walk", "Bridge"):
         assert "SILVER_MODULE Silver." + module in receipt.splitlines()
     print("Lean inputs and audit receipt agree.")
 

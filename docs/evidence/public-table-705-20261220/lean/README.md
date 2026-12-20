@@ -49,70 +49,62 @@ previous proof report.
    eliminate a zero endpoint. The successful body is linked by
    [its current declaration and installation equations](../../../../proof/Silver/ScalarCallProcedureBodyNative.lean#L217-L309).
 
-These steps leave a question about the *same* successful declaration
-walk. To see it, apply `Installation.direct` and try to apply
-`Installation.install` immediately. The former returns a positive
-[whole declaration state](../../../../proof/Silver/ScalarInitializerMainSingle.lean#L32-L35).
-The latter requires the procedure entry state after Small and a
-positive [procedure dispatch](../../../../proof/Silver/ScalarInitializerMainWalk.lean#L173-L178).
-The gap is identifying the actual intervening [choices](../../../../proof/Silver/ScalarInitializerMainChoices.lean#L56-L87)
-and proving that Value leaves this table in place. The replay below
-isolates those endpoints. Later checks of this link are separate.
+5. [Small](Small.lean) evaluates both decimal literals with the
+   production precedence reader, including the delimiters after trivia.
+   It proves the 0 through 9 range, the shift to slot 21 and preservation
+   of the empty procedure table. [Dispatch](Dispatch.lean) excludes the
+   earlier function, procedure and array choices, proves that the name
+   is available and the subtype succeeds. [Bridge.firstChoice](Bridge.lean#L14-L34)
+   specializes this result to the actual initial Main cursor.
+6. [Walk](Walk.lean) takes the chosen successful compilation's declaration
+   path, follows the selected procedure and uses the object step's
+   preservation of the table. [Bridge.publicTransport](Bridge.lean#L64-L75)
+   puts both public results on the same footing as the isolated
+   transport theorem. Each original must independently pass admission
+   **and satisfy the remaining dispatch premise**. Each keeps its own
+   actual formal type and effects. We prove equality of the selected
+   names, owners, mode and slice with adjusted positions. We make no
+   equality claim about every effect or computed type across scans.
 
-## Replay through Installation
+## Remaining premise
 
-Start with a complete matching Linux Lean cache. Set CACHE to its
-`.lake/build/lib/lean` directory. The following uses a bootstrapped
-checkout with the proof workspace in the standard host location.
+[Remaining](Bridge.lean#L8-L12) quantifies over successors of the initial
+step on each input. It requires [follows](Walk.lean#L16-L27) for procedure
+and object, followed by the successful begin test. The predicate supplies
+no parser state or table values. Acceptance supplies an actual path, so a
+vacuous assertion about unreachable successors cannot finish the proof.
 
-```sh
-E=$PWD/docs/evidence
-D=$E/public-table-705-20261220/lean
-M=$E/report-match-699-20261220/lean/ReportMatch.lean
-R=$E/declaration-702-20261220/lean/Defining.lean
-P=$PWD/proof
-CACHE=$PWD/.silver/linux-x86_64/proof/.lake/build/lib/lean
-BIN=$(python3 -B scripts/dev.py paths --field lean)/bin/lean
-OUT=$(mktemp -d)
-taskset -c 0-2 python3 -B scripts/dev.py tool --task '#705' --jobs 3 \
-  --resource-reason "host's eight-CPU allocation" --workspace "$OUT" \
-  --input "$D/LayoutLexical.lean" --input "$D/Gaps.lean" \
-  --input "$CACHE/Silver/ComposeAtomAdmission.olean" --input "$D/replay.py" \
-  --input "$R" --input "$P/Silver/AxiomAudit.lean" --input "$P/lean-toolchain" \
-  --input "$M" --input "$BIN" --input "$D/PublicTable.lean" \
-  --input "$D/NameSlots.lean" --input "$D/Installation.lean" --input "$D/Entry.lean" \
-  --input "$CACHE/Silver/ScalarWorkerSingleEndpoint.olean" \
-  --input "$CACHE/Silver/ProcedureDeclarationHighSourceChecks.olean" \
-  --input "$P/Silver/ScalarWorkerSingleEndpoint.lean" -- \
-  python3 -B "$D/replay.py" "$BIN" "$OUT" "$P" "$M" "$R" "$CACHE" "$D/Entry.lean"
-```
+To reproduce the gap, specialize `project` in [Bridge](Bridge.lean)
+with just the layout and admission proofs. The remaining goal is
+`Remaining (natBytes (bytes tail rows))`. Introduce the first step and
+unfold `follows`. After the successful subtype, the leading token at slot
+22 is procedure. A failed procedure reader can still let the dispatcher
+try another alternative. The missing argument must exclude a successful
+fallback on this prefix and identify the subsequent object and stop.
+The checked [production choices](../../../../proof/Silver/ScalarInitializerMainChoices.lean#L56-L87)
+and the isolated token table are separate. The 616 runtime observations
+do not discharge this premise for arbitrary gaps.
 
-The [receipt](receipt.txt) records fresh checks of #699, #702, all six
-#705 modules through Installation and the project axiom audit.
-The final run used read-only links to production `.olean`, `.olean.private`
-and `.olean.server` files, with no `.ir` links. It reused the stage
-cache at `ac4519e3a9`. The repository revisions agree on the source,
-proof and script trees with `58c6bc3fd7`. This is a fresh logical
-assumption audit over cached imports, subject to the project's
-[local artifact assumptions](../../../assurance.md#lean-checking-and-iteration).
-It inspected 209,494 declarations in 1,579 Silver modules and found
-only `propext`, `Classical.choice` and `Quot.sound`. The managed input
-list names the fresh files and key imported modules. Cache provenance
-is a separate check.
+## Replay
 
-Linux x86-64, 2026-12-20, affinity 0–2, three reserved workers, serial
-Lean 4.34.1 invocations with `-j3` and warnings as errors. The wrapper
-at `90c2caa25f` has the same `scripts/dev.py`. The scratch run supplied
-Entry from a separate directory. All attempts used private outputs.
+Use the [top-level instructions](../README.md#replay). The [driver](replay.py)
+rechecks the two earlier experiments and all ten new modules with
+warnings as errors. The [receipt](receipt.txt) includes the project axiom
+audit of 209,642 declarations across 1,583 Silver modules. Its only
+foundations were `propext`, `Classical.choice` and `Quot.sound`.
+The private output links to matching production `.olean`,
+`.olean.private` and `.olean.server` files. It uses no intermediate
+representation links. See the [retained checks](../retained/README.md)
+and [local artifact assumptions](../../../assurance.md#lean-checking-and-iteration).
+The import audit is fresh. It uses the existing production build.
 
-| Managed run | Seconds | Result |
-| --- | ---: | --- |
-| `20261220T134759-f6858fdeb16c` | 44.773 | Five isolated gap theorems passed |
-| `20261220T135036-910c2f12aec4` | 17.378 | Byte conversions, namespace conflicts and lexical proof errors |
-| `20261220T135127-4e43081d2baa` | 16.778 | Index type inference in the fixed-token lemma |
-| `20261220T135211-2a77eed3876a` | 28.610 | Lexical proof compiled, private workspace lacked a nested import directory |
-| `20261220T135325-01d3e35c5fa9` | 42.849 | Name proof simplification and equality rewriting failed |
-| `20261220T135446-00a991ccf1d6` | 32.896 | Selection, header, names and append passed |
-| `20261220T135620-004b3c469841` | 32.470 | Installation passed with a premise on the type endpoint |
-| `20261220T135756-d4a3197f0abd` | 25.934 | Qualification proof needed the same spelling for the source expression |
-| `20261220T135853-dbc0b657a80b` | 42.694 | Direct selection and installation without that premise passed. Tool phase 31.133 s |
+The [combined run](receipt.txt) used CPUs 4–7 and four threads, with
+one invocation at a time. Two local proofs use one million heartbeats
+for elaboration. These settings apply only to the experiment. Earlier
+focused development used CPUs 0–2 for the lexical, installation and
+walk proofs and 4–7 for header, subtype, dispatch and composition. The
+source checker used CPU 3. Earlier pilots diagnosed a missing nested
+import directory, conversion and rewriting errors and elaboration
+timeouts. The repairs used a recursive import overlay, explicit
+conversions and proofs split at reader boundaries. No dependencies or
+admission rules in the production proof were edited.
