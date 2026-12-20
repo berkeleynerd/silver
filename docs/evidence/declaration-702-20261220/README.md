@@ -209,3 +209,27 @@ expanding their model bodies. The postcondition and proof options stayed
 the same, including 4,000 MiB per solver. The [Lean log](lean/README.md#replay)
 records the intermediate checks and corrections. The fresh audit covered
 31 named reader theorems and 339 declarations across three modules.
+
+The owner selected [this isolated work](../../session-memory.md#2026-12-20--derive-defining-names-from-the-full-original)
+after #703. The three subthreads were assigned GPT-6.3 Astra Max.
+Runtime confirmation of their settings, lead settings, token counts
+and monetary costs were unavailable. Work began around 13:19 UTC.
+The times below overlap.
+
+| Assignment | Result | Time observed |
+| --- | --- | --- |
+| Lead, CPUs 4–7 | SPARK reader, comparison, integration and evidence checks | 60.1 managed seconds across the final native runs |
+| Lean, CPUs 0–2 | Lexical derivation, defining spans and composed report proof | 78.6 managed seconds across five runs |
+| Source trace, CPU 3 | Checked the lexical and metadata path and identified the public table dependency | About five minutes |
+| Independent review, CPU 3 after the trace | Reconciled proofs, inputs, negative cases, summary and follow-up | About three minutes |
+
+The independent reviewer checked the [native implementation](https://github.com/berkeleynerd/silver/commit/0a323ff44b8eabee9ba503d0e4bdb5da365607c1)
+and [integrated evidence](https://github.com/berkeleynerd/silver/commit/3802ed69d3b3a893d6bc80513dd746af62be6370)
+through the [table check and summary](https://github.com/berkeleynerd/silver/commit/f92a9ef5160ac6094cb8e1ddd5b5699c37e73180).
+The reviewer independently checked the 49 cases across 37 distinct
+current inputs, the four token tables and the successful prover sets
+per subprogram. The reconstructed archive matched byte for byte.
+The review identified the compiler suggestion and clarified that the
+pilot failure concerned one postcondition with multiple branches.
+Both observations are recorded above. No material blocker remained
+within this scope.

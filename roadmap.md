@@ -185,7 +185,8 @@ operators. The [Linux validation and review](docs/evidence/line-input-667-202612
 cover the local command loop. The [direct SPARK controls](docs/research/project-discovery.md)
 show that longer files can pass proof and build. An [isolated reader](docs/evidence/declaration-702-20261220/README.md)
 located a procedure and its parameter and matched the reports for one
-guarded addition. The production reader still limits a program to 4,096 bytes. Adding game logic changes the proof work independently of file length.
+guarded addition. The production reader still limits a program to 4,096
+bytes. Adding game logic changes the proof work independently of file length.
 Two independent sessions also need transport and isolation for chat.
 
 **How we'll recognize progress.** The first demonstration works locally.
