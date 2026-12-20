@@ -6994,6 +6994,11 @@ package body Silver_Library_Reports with SPARK_Mode => On is
          Map_From (Text, R, RE, Kind, Coverage, RP, Source => Source, Functions => Functions, Procedures => Procedures, Context => Context),
        Subprogram_Variant => (Decreases => (Raw_Bytes.Length (Raw) + 1) - LP)
    is
+      --  Mixed_Map_Name proves equality of the two member classifiers.
+      pragma Annotate
+        (GNATprove, Hide_Info, "Expression_Function_Body", Map_Name);
+      pragma Annotate
+        (GNATprove, Hide_Info, "Expression_Function_Body", Raw_Map_Name);
       LM : constant Raw_Scan.Member := Raw_Scan.Member_Spec (Raw, L, LP);
       RM : constant Member := Member_Spec (Text, R, RP);
       Projected : constant Raw_Bytes.Sequence := Raw_Scan.From_String (Text);
