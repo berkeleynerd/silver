@@ -1,4 +1,22 @@
 # Session memory
+
+## 2026-12-20 — Follow original source through proof and build
+
+After [#623](research/source-cap.md), the owner said **“Proceed. Drive
+this process through related tickets systematically stopping only when
+my judgement is required.”** The owner also permitted Gemini Carbon High,
+including orchestration, when useful.
+
+Start with [#684](https://github.com/berkeleynerd/silver/issues/684),
+the [segmented source test](research/source-cap.md#candidate-design-and-what-would-falsify-it)
+under #89 and #91. Follow the evidence through the related proof, identity
+and completion questions in the [capacity plan](unbounded-programs.md#eliminating-the-source-cap).
+Use the existing Oracle. Keep the production policy in force until its
+replacement is justified. A higher cap, an unverified Silver-owned tool
+or a change in the trusted boundary cannot be assumed. Keep #93 separate,
+#119 and the factory deferred. Bring any necessary change of direction
+or external commitment to the owner.
+
 ## 2026-12-19 — Merge the adventure study and implement bounded input
 
 ### 2026-12-20 — Merge bounded local input
