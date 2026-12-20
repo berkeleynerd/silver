@@ -170,6 +170,8 @@ Lean rebuild, independent kernel replay or fresh GNATprove run.
 | Assignment | Result and rework | Time |
 | --- | --- | --- |
 | #716 proof and evidence, GPT-6.3 Astra Max selected | Private equations and certificates, name and caller checks, original-byte witnesses, audit. Runtime settings, token count and billing unavailable. | About 14:58–15:16 UTC. Managed run `20261220T150342-143a744c9367` took 564.19 s, including 551.40 s in the tool phase with editing and queue waits. |
+| Lead integration | Replayed both retained audits and the comparison. Regenerated the production extract from the original run and matched it byte for byte. | About 15:16–15:20 UTC, shared with #712, #713 and #715. Live model, effort, token count and cost unconfirmed. |
+| Independent review, GPT-6.3 Astra Max selected | Cleared `d5704622ee` against `5ebc23bb0a`. Checked the parameterized equations and guards, three regenerated certificates, both 31-file manifests, originals and spans, 16 receipt hashes, 212 distinct modules and the comparison using the production extract. No new builds or prover runs. | About 160 seconds. Runtime settings, tokens and cost unavailable. |
 
 The three private certificates took 71.92, 34.22 and 144.54 seconds.
 The direct whole-string evaluation pilot was stopped after 76.73 seconds
@@ -180,5 +182,3 @@ deprecated rewrite notation were corrected. The final sample check
 took 13.23 seconds. The [consolidated wrapper](run.sh) calls the same
 preparation, compilation and audit functions as the incremental run.
 The wrapper itself was syntax-checked separately.
-| Lead integration | Replayed both retained audits and the comparison. Regenerated the production extract from the original run and matched it byte for byte. | About 15:16–15:20 UTC, shared with #712, #713 and #715. Live model, effort, token count and cost unconfirmed. |
-| Independent review, GPT-6.3 Astra Max selected | Cleared `d5704622ee` against `5ebc23bb0a`. Checked the parameterized equations and guards, three regenerated certificates, both 31-file manifests, originals and spans, 16 receipt hashes, 212 distinct modules and the comparison using the production extract. No new builds or prover runs. | About 160 seconds. Runtime settings, tokens and cost unavailable. |
