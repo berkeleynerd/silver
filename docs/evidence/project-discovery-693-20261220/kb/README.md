@@ -109,10 +109,15 @@ companion contents fixed with no path aliasing.
    header (`gpr_parser-basic_ada_parser.adb:691–806`). On the direct-read
    path the longest input's 3,358 mapped bytes overlap a 3,358-character
    result, giving 16,790 bytes of combined payload at 32 bits per character.
-   The output byte view overlays the result. See
-   `langkit/gen/src/gpr_parser_support-file_readers.adb:207–235,423–456`
-   and `gpr_parser_support-text.ads:23–27`. This accounts for one decode,
-   excluding context, tokens, other live storage and physical page costs.
+   This counts one decode, excluding context, tokens, other live storage
+   and physical page costs. It assumes an overlay and a faithful converter
+   writing at most four bytes per input byte for these ASCII companions.
+   In `langkit/gen/src/gpr_parser_support-file_readers.adb:207–235,290–295,423–456`
+   the byte view's upper bound is literally `4 * Buffer'Size`. For n
+   eight-bit characters that names 32n byte elements over a result of
+   4n bytes (see `gpr_parser_support-text.ads:23–27`). The declared view
+   alone cannot establish the write bound. We observed no overrun and
+   draw no conclusion about large arbitrary inputs to that decoder.
 
 A detected tool resource failure is distinct from a silent omission.
 `gpr2-build-source_base-ada_parser.adb:194–224` passes a null error logger.

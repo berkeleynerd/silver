@@ -10,7 +10,7 @@ import tempfile
 from trials import CASES, DIRECT, FRESH, HERE, LIBS, OLDER, ROOT, inputs
 from collect import digest
 from endpoints import _formula, _tokens
-from limits import predict
+from limits import predict, template, SHAPES
 import replay as prior
 
 ARCHIVE = HERE / "records.json.xz"
@@ -46,6 +46,7 @@ def discovery(row):
         db = p["files"]
         selected = [x for x in opened if x.endswith((".xml",".ent","/system.ali"))]
         assert set(db) == set(selected)
+        assert len({x for x in selected if x.endswith(".ent")}) == 7
         assert len(selected) == (216 if i in (2,3) else 215)
         assert sum(db[k][0] for k in selected) == [0,1103330,1103662,1103724,1103330][i]
         assert Counter(Path(x).suffix for x in selected if "/share/gprconfig/" in x) == {
@@ -60,12 +61,14 @@ def templates(row):
     assert (row["host_len"], row["case_len"]) == (96,132)
     configs = [p for p in row["trace"]["processes"] if p["name"]=="gprbuild"]
     result = []
-    for p,sizes in zip(configs,expected,strict=True):
+    for p,sizes,shape in zip(configs,expected,SHAPES,strict=True):
         stats = p["stats"][1:-1]
         assert set(p["sample"]) == {name for name,_ in stats}
+        assert len(p["sample"]) == shape[2]
         for (name,count), predicted in zip(stats,sizes,strict=True):
             text = p["sample"][name]["text"]
             assert name in text and text.count("$TEMP") == 1
+            assert template(text) == shape[:2]
             assert count == predicted == (len(text.encode()) + row["temp_len"]-5
                                          + (row["host_len"]-5)*text.count("$HOST"))
             assert 'for Target use "x86_64-linux"' in text
@@ -73,10 +76,38 @@ def templates(row):
     return starts, result
 
 
+def conditional_positions():
+    """Enumerate substitutions in the fixed templates, without invoking any tool."""
+    cases = Counter()
+    for length in range(4,813):
+        for digits in range(1,8):
+            sizes, starts, _ = predict(96,length,digits)
+            assert all(4096 <= n < 8192 for i,group in enumerate(sizes)
+                       if i != 2 for n in group)
+            assert sizes[2] == [7373 + length + digits]
+            boundary = (length,digits) == (812,7)
+            assert starts == [12288,12288,16384 if boundary else 12288,20480]
+            cases[tuple(starts)] += 1
+    assert sorted(cases.values()) == [1,5662]
+    print(sum(cases.values()),"conditional combinations, largest prior extent",max(map(max,cases)))
+
+
 def fresh(row, reference):
     sites = prior.verify_source("base",row)
     assert sites == [(8,18)] and prior.endpoints(row["files"],sites)==447
     prior.reports(row,sites)
+    for name,text in row["files"].items():
+        if name in ("b__main~1.adb","gnatprove.sarif","main~1.bexch"):
+            continue  # Archived text has normalized paths.
+        if name == "program.gpr":
+            key = name
+        elif name.endswith((".ali",".ads")):
+            key = "obj/"+name
+        elif name == "why3session.xml":
+            key = "obj/gnatprove/main__update/"+name
+        else:
+            key = "obj/gnatprove/"+name
+        assert row["manifest"][key] == [len(text.encode()),digest(text.encode())]
     starts, texts = templates(row)
     assert texts == reference
     # The old three-step task checker is specific to another source.
@@ -139,6 +170,7 @@ def direct(row, size, indexed):
 
 
 def samples(data):
+    paths = {False:set(), True:set()}
     for name,row in data["fresh"][1].items():
         by_pid = {p["pid"]:i for i,p in enumerate(row["lookups"])}
         observations = [s for s in data["samples"] if s["trial"]==name]
@@ -149,7 +181,9 @@ def samples(data):
             assert s["affinity"]==[4,5,6,7]
             assert s["present"] == ["GPR_PROJECT_PATH","LD_LIBRARY_PATH"]
             assert (s["path_entries"],s["path_bytes"]) == ((21,1095) if i in (0,4) else (23,1391))
-    assert len({s["path"] for s in data["samples"]}) == 2
+            paths[i in (0,4)].add(s["path"])
+    assert len(data["samples"]) == 13
+    assert len(paths[True]) == len(paths[False]) == 1 and paths[True] != paths[False]
 
 
 def main():
@@ -162,6 +196,7 @@ def main():
             assert digest((ROOT/name[6:]).read_bytes()) == sha
     assert data["fresh"][1].keys() == FRESH.keys() and data["direct"][1].keys()==DIRECT.keys()
     samples(data)
+    conditional_positions()
     reference = templates(old["path811"][1]["three"])[1]
     paths = []
     for name,length in FRESH.items():
@@ -190,7 +225,14 @@ def main():
         elif fault=="wrong config":
             row["trace"]["processes"][1]["stats"][1][1] += 1
         elif fault=="missing goal":
-            example["files"]["why3session.xml"] = example["files"]["why3session.xml"].replace("vc.1","vc.0")
+            # Keep the manifest consistent so the session check has to notice.
+            name = "why3session.xml"
+            text, count = re.subn(r'<goal name="def&#39;vc\.1".*?</goal>', '',
+                                  example["files"][name], flags=re.S)
+            assert count == 1
+            example["files"][name] = text
+            example["manifest"]["obj/gnatprove/main__update/"+name] = [
+                len(text.encode()),digest(text.encode())]
         elif fault=="changed original":
             example["files"]["main.adb"] = "!" + example["files"]["main.adb"][1:]
         else:
