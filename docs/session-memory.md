@@ -13,6 +13,18 @@ reviewed PR. Use a playable single-user dungeon as the driver.
 Preserve existing application limits, the Oracle and factory deferral.
 The owner retains the new feature merge decision.
 
+## 2026-12-20 — Target Telnet for the first networked demo
+
+The owner chose plain Telnet over native TCP sockets with simple password
+authentication for [two-user chat](../roadmap.md#playable-multiplayer-mud).
+The aim is to exercise Silver's own connection handling, authentication,
+routing and session cleanup. Use isolated tests and disposable credentials
+because Telnet sends passwords in cleartext. Defer SSH and production
+security work. [#629](https://github.com/berkeleynerd/silver/issues/629)
+and [#630](https://github.com/berkeleynerd/silver/issues/630) carry the
+research questions. The #661 → #623 order, Oracle and current language
+remain unchanged. This decision authorizes no implementation or merge.
+
 ## 2026-12-20 — Prioritize private helpers before multiple packages
 
 The owner approved the [modularity order](../roadmap.md#language-candidates)

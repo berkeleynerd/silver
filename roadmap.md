@@ -34,7 +34,7 @@ examples need. Listing work here does not authorize implementation or merge.
 | 5 | Reassess component verification | Use the results from step 2 to prioritize the remaining contract and coverage questions. Keep proof caching under [#624](https://github.com/berkeleynerd/silver/issues/624) deferred unless measurements justify it. |
 | 6 | Design independent multiplayer sessions | [#629](https://github.com/berkeleynerd/silver/issues/629) → [#630](https://github.com/berkeleynerd/silver/issues/630) → [#627](https://github.com/berkeleynerd/silver/issues/627) → [#628](https://github.com/berkeleynerd/silver/issues/628) covers external I/O, independent progress, safe reuse of player slots and bounded collections. |
 | 7 | Supply missing language and library features | Use the [candidate order](#language-candidates) below. Move a prerequisite forward when an earlier step needs it. |
-| 8 | Demonstrate two-user chat | Two people exchange messages from separate terminals. Disconnect and reconnect one user without interrupting the other or leaking old messages. |
+| 8 | Demonstrate two-user chat | Two people sign in with disposable passwords from separate Telnet clients and exchange messages. Disconnect and reconnect one user without interrupting the other or leaking old messages. |
 | 9 | Deliver a playable multiplayer MUD | Two players explore, talk and compete for one key. Check both views, exclusive pickup and access to the locked room. |
 
 ### Smaller proofs with fresh verification
@@ -136,17 +136,26 @@ choosing future work. Their implementation and exact bounds remain open.
 | Two-user chat | Two people connect from separate terminals, choose distinct names and exchange messages. One leaves and rejoins while the other stays connected. | Compare both transcripts. Exercise a full session pool and a slow reader. A reused slot must not receive its previous occupant's messages. |
 | Playable multiplayer MUD | Two players explore rooms, talk to nearby players and race to pick up a key that opens a locked door. | Check both players' views. Only one player acquires the key, only its holder can unlock the door, and moving changes who hears speech. |
 
+**First networked demonstration.** The [owner chose](docs/session-memory.md#2026-12-20--target-telnet-for-the-first-networked-demo)
+plain Telnet over native TCP sockets to exercise Silver itself. The goal
+is for Silver to accept connections, handle Telnet commands, authenticate
+users, route messages and release sessions on disconnect. Test the
+[Rosetta Chat server](rosetta/c/chat-server/task.wiki) behaviors with real
+Telnet clients. These include nickname sign-on, broadcasts and notices
+when users join or leave. The Silver demo adds a simple password check.
+
+Telnet transmits passwords in cleartext. Use an isolated test environment
+and disposable credentials. Keep passwords out of chat, logs and retained
+transcripts. Defer SSH, encrypted transport and production deployment.
+
 **Proposed design.** Use bounded text buffers, a fixed set of player slots
 and one owner for shared world updates. Give each session a bounded output
 queue with explicit behavior when full. Keep session identity, routing and
-world rules in Silver. An external SSH gateway could handle authentication
-and transport. Before relying on it, specify its assumptions, observable
-effects and failure behavior under the [Oracle](oracle.md). Silver-owned
+world rules in Silver. Specify the operating system's socket behavior,
+failure outcomes and assumptions under the [Oracle](oracle.md). Silver-owned
 runtime adapters still require SPARK and full Bronze and Silver verification.
-Native sockets, persistent worlds, larger player counts and BBS features
-remain separate scope decisions.
-The [Rosetta Chat server](rosetta/c/chat-server/task.wiki) specifically
-requires Telnet. An SSH demo alone would leave that requirement open.
+Persistent worlds, larger player counts and BBS features remain separate
+scope decisions.
 
 Use the smallest representative program to identify the next obstacle.
 Today the [input interface](language.md#command-line-initialization-and-path-requirements)
@@ -184,8 +193,10 @@ terminates excess input. The [selected scope](docs/local-input.md) covers one se
 Use two independent sessions and a shared pickup as examples for
 [#623](https://github.com/berkeleynerd/silver/issues/623). Work on
 [eliminating the source cap](#unbounded-programs) can begin after #661
-even if both examples fit. Size the sessions before choosing a transport.
-Keep transport and file effects in [#629](https://github.com/berkeleynerd/silver/issues/629).
+even if both examples fit. Size the sessions before implementing transport.
+Use [#629](https://github.com/berkeleynerd/silver/issues/629) to define socket
+and Telnet behavior and [#630](https://github.com/berkeleynerd/silver/issues/630)
+to test independent progress and safe reconnection. File persistence can wait.
 
 Compare Silver, [Rattle](docs/research/rattle.md) and Rust checked by
 [Google Anneal](docs/research/anneal.md) on the cost of delivering the
