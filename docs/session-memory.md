@@ -13,6 +13,23 @@ reviewed PR. Use a playable single-user dungeon as the driver.
 Preserve existing application limits, the Oracle and factory deferral.
 The owner retains the new feature merge decision.
 
+## 2026-12-20 — Eliminate the source cap after #661
+
+The owner said **“I don't want to raise the limit. I want it eliminated.”**
+They selected [#623](https://github.com/berkeleynerd/silver/issues/623) as
+the [next unit after #661](../roadmap.md#near-term-feature-queue) and
+removed the requirement that a representative application first exceed
+the source limit. This supersedes that part of the earlier capacity plans.
+The [objective](unbounded-programs.md#eliminating-the-source-cap) is to
+remove Silver's fixed aggregate source-byte ceiling while preserving
+automatic verification for every admitted composition. If blocked,
+identify the exact failure, evidence, attempted remedies and remaining work.
+A higher ceiling does not achieve the objective.
+
+Keep #119 deferred, #93 separate and extended mode a last resort. The
+current language, Oracle and production checks stand. This selects #623
+without starting the production packages or authorizing a merge.
+
 ## 2026-12-19 — Keep automatic verification uniform as applications grow
 
 The owner approved pursuing larger programs under the existing

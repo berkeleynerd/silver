@@ -2,13 +2,19 @@
 
 ## One guarantee for larger programs
 
+**2026-12-20.** [#623](https://github.com/berkeleynerd/silver/issues/623)
+is the [next unit after #661](../roadmap.md#near-term-feature-queue).
+The [owner](session-memory.md#2026-12-20--eliminate-the-source-cap-after-661)
+selected [elimination of the source cap](#eliminating-the-source-cap)
+without waiting for an application to outgrow it.
+
 **2026-12-19.** Keep the [Oracle](../oracle.md) guarantee for every
 admitted program as Silver grows. The [owner decision](session-memory.md#2026-12-19--keep-automatic-verification-uniform-as-applications-grow)
 puts [extended mode](https://github.com/berkeleynerd/silver/pull/147)
 last. It would allow a valid program to remain unproved and unbuilt.
-Reconsider it only if a needed workload exposes a limit and the evidence
-shows why preserving uniform automatic verification is impractical at that
-scale. Document the obstacle, alternatives and costs for the owner. Only
+Reconsider it only if evidence shows why preserving uniform automatic
+verification is impractical at a needed scale and the owner chooses to
+revisit it. Document the obstacle, alternatives and costs for the owner. Only
 explicit owner approval can amend the Oracle. An isolated timeout or a
 failed experiment leaves the guarantee intact.
 
@@ -43,30 +49,56 @@ An induction over safe components alone supplies neither a bound on the
 combined tool inputs nor a guarantee that the solver finishes on a larger
 class of problems.
 
-### What to establish before expanding
+### Eliminating the source cap
 
-Use [#623](https://github.com/berkeleynerd/silver/issues/623) and the
-[roadmap](../roadmap.md#unbounded-programs) to guide research.
+The target is arbitrarily large finite source with no Silver-imposed
+byte ceiling. A larger constant, a per-unit allowance or a fixed buffer
+that recreates the same restriction cannot count as elimination. Any
+remaining constraint must have a demonstrated cause and stated scope.
+Keep admission decidable independently of prover success. Preserve original
+source identity and automatic verification of all required obligations.
 
-1. Build on the [local command study](research/local-command.md#capacity-decision).
-   Size two sessions and a shared pickup. Separate a missing operation
-   from an exceeded bound. Vary the number of small routines separately
-   from the complexity of one routine. Preserve a minimal example.
-2. Compare smaller proof contexts, rules parameterized by independent
-   bounds, and input-sized storage. Identify which induction steps hold,
-   what depends on a number and which [aggregate representations](research/compositional-verification.md#where-size-still-matters)
-   grow across components. Include the cost of calling and combining them.
-3. For each candidate limit, state the decidable admission rule and its
-   premises. Account for native and Lean correspondence, whole-program
-   safety, obligation coverage, automatic discharge and tool capacity for
-   every admitted composition. Record any outstanding proof or tool
-   assumption. Keep the current limit if the argument is incomplete.
+1. **Isolate source size.** Start with the existing
+   [single-unit](../tests/test_greeting.py#L55-L85) and
+   [multi-unit](../tests/test_static_task_execution.py#L139-L154)
+   boundary tests. Compare otherwise identical inputs at 4,096 and
+   4,097 bytes by adding whitespace. Then vary the number of small
+   routines separately from the complexity of one routine. Include
+   [application examples](research/local-command.md#capacity-decision)
+   for two sessions and a shared pickup when useful. Distinguish missing
+   language features from size restrictions. Larger trials measure costs
+   and expose failures. No tested size becomes a replacement ceiling.
+2. **Trace the dependencies.** Follow the [native constant](../src/silver_profile.ads#L4),
+   [shared pool and fit test](../src/silver_application_units.ads#L6-L42)
+   and [Lean admission rule](../proof/Silver/Admission.lean#L103-L111)
+   through readers, cursors, tables, source certificates, translation,
+   proof generation, reports and build. Check for indirect ceilings.
+   Separate source bytes from String, argument and output sizes, operator
+   counts, expression depth and state.
+3. **Test alternatives.** Compare input-sized or segmented storage, smaller
+   proof contexts and bounds derived from actual values. Establish which
+   rules work for every finite size and how they compose across calls and
+   shared state. Account for [aggregate representations](research/compositional-verification.md#where-size-still-matters)
+   and automatic discharge under explicit tool assumptions. Keep the
+   [research resource guards](session-memory.md#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research).
 
-The [current language](../language.md#source-and-lexical-rules) still
-shares 4,096 source bytes across the application. #119 stays deferred.
-#88–#94 remain conditional on a real need and a later owner instruction.
-The older design below preserves technical obligations and design options.
-This decision selects no new compiler behavior, proof policy or limit.
+**Result required from #623.** Present a design that removes the cap,
+its evidence and remaining production obligations, or isolate precisely
+what prevents removal. For each obstruction, retain the smallest reproducer
+or failing proof obligation, tool and source revisions, settings, resource
+measurements, observed result, remedies attempted and their outcomes.
+Distinguish a Silver policy check, a bound used by a proof, a demonstrated
+tool representation limit and an exhausted host resource. Explain why
+each constraint is necessary or what is still unknown, and identify the
+change and test that could remove it. An incomplete proof or a stopped
+trial alone cannot establish that a fixed cap is necessary.
+
+Only validated production changes can establish removal. The
+[current language](../language.md#source-and-lexical-rules) still shares
+4,096 source bytes across the application. The earlier application trigger
+no longer applies to source-cap work. #88–#94 await separate production
+selection, #93 retains its own scope and #119 stays deferred. The older
+design below preserves technical obligations and options.
 
 ## Earlier capacity proposals
 

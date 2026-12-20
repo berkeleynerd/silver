@@ -97,12 +97,11 @@ operation needs explicit behavior for malformed or overlong lines,
 end of input and failure. In particular, remember EOF even when it
 terminates excess input. The [selected scope](docs/local-input.md) covers one sequential Main.
 
-Keep [#623](https://github.com/berkeleynerd/silver/issues/623) open for
-larger workloads and [#629](https://github.com/berkeleynerd/silver/issues/629)
-for transport and file effects. Size two independent sessions before
-choosing a chat transport. Pursue [one automatic verification guarantee](#unbounded-programs)
-as applications grow. The [existing research scope](docs/session-memory.md#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research)
-and production limits stand.
+Use two independent sessions and a shared pickup as examples for
+[#623](https://github.com/berkeleynerd/silver/issues/623). Work on
+[eliminating the source cap](#unbounded-programs) can begin after #661
+even if both examples fit. Size the sessions before choosing a transport.
+Keep transport and file effects in [#629](https://github.com/berkeleynerd/silver/issues/629).
 
 Compare Silver, [Rattle](docs/research/rattle.md) and Rust checked by
 [Google Anneal](docs/research/anneal.md) on the cost of delivering the
@@ -172,6 +171,14 @@ The owner retains the feature merge decision.
 | 3 | Prove consumption, state changes and ordered effects | [#665](https://github.com/berkeleynerd/silver/issues/665) |
 | 4 | Establish report coverage, capacity and automatic discharge | [#666](https://github.com/berkeleynerd/silver/issues/666) |
 | 5 | Validate the adventure and all affected inputs, assess [Rosetta](https://github.com/berkeleynerd/silver/issues/668) and review independently | [#667](https://github.com/berkeleynerd/silver/issues/667) |
+
+**Next after #661, selected 2026-12-20 — [eliminate Silver's source cap #623](https://github.com/berkeleynerd/silver/issues/623).**
+Establish how to admit arbitrarily large finite source under the same
+automatic verification guarantee. Start without waiting for an application
+to exceed 4,096 bytes. If the design is blocked, document exactly where
+and why, what was tried and what would remove the obstacle. The
+[capacity plan](#unbounded-programs) distinguishes this investigation from
+production changes.
 
 **Merged on 2026-12-19 — [scalar worker computation #615](https://github.com/berkeleynerd/silver/issues/615).**
 The [owner selected](docs/session-memory.md#2026-12-18--implement-scalar-worker-computation)
@@ -1359,26 +1366,26 @@ remains part of division's assurance within the existing bounds.
 
 ### Unbounded programs
 
-**One guarantee first, 2026-12-19.** The [owner decision](docs/session-memory.md#2026-12-19--keep-automatic-verification-uniform-as-applications-grow)
-prioritizes automatic Bronze and Silver verification for every admitted
-program and composition as the language grows. The [capacity plan](docs/unbounded-programs.md#one-guarantee-for-larger-programs)
-explains which proofs generalize and what remains to be established.
+**Eliminate the aggregate source-byte cap, 2026-12-20.** The [owner decision](docs/session-memory.md#2026-12-20--eliminate-the-source-cap-after-661)
+selects [#623](https://github.com/berkeleynerd/silver/issues/623) after #661.
+The objective is one language with automatic Bronze and Silver verification
+for every admitted composition and no Silver-imposed source ceiling.
+A larger constant, a limit per file or an equivalent hidden budget would
+leave the problem unsolved.
 
-1. Start with [#623](https://github.com/berkeleynerd/silver/issues/623).
-   Reuse the [local measurements](docs/research/local-command.md#capacity-decision).
-   Size two independent sessions and a shared pickup. Identify the smallest
-   example that needs more capacity, separating missing features from limits.
-2. Compare decomposition into small verified routines, proof rules that
-   accept explicit bounds, and storage that scales with the input. Keep
-   source size separate from value sizes and expression complexity.
-   For a proposed increase, account for the whole program and the pinned
-   tools. Retain the existing limit wherever the argument is incomplete.
-3. Production work on #88–#94 still needs a binding limit on a needed
-   program and a later owner instruction. Preserve the #119 deferral
-   and applicable prerequisites. If selected, address outcomes (#88),
-   storage (#89), parameterized assurance (#90) and tool limits (#91)
-   before source expansion (#92). Select payload changes (#93) separately.
-   Validate the combined change and obtain independent review in #94.
+1. Use the [investigation plan](docs/unbounded-programs.md#eliminating-the-source-cap)
+   to isolate source volume from value size and proof complexity. Compare
+   input-sized storage, parameterized proofs and compositional verification.
+   Account for actual tool representations and physical resource failures.
+2. Produce a supported design with its remaining implementation obligations
+   or a reproducible account of the exact obstruction, failed remedies and
+   changes needed. Keep production unchanged while the argument is incomplete.
+3. Source-cap work no longer requires an application to hit the limit.
+   Production work still needs a later owner instruction. Keep #119 deferred.
+   If selected, address outcomes (#88), storage (#89), parameterized assurance
+   (#90) and tool limits (#91) before removing the source cap (#92).
+   Select payload changes (#93) separately. Validate the combined change
+   and obtain independent review in #94.
 
 [Draft #147](https://github.com/berkeleynerd/silver/pull/147) remains a
 last resort. Revisit it only if research demonstrates why one guarantee
