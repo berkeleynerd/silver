@@ -1,0 +1,28 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550 lean
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b lean-toolchain
+19404fbcbc7f3ef1811142cfaad35aaef4787e7e90acb763fd8a908e0f5c81d8 replay.py
+7713af633d9373b2df19ab49c7f12a7e61d7b0bf06f7e9fddd1a7cf6a6a15200 ReportMatch.lean
+47cb06e63dd120cf1db5ca14f39c3743500c6032d5f68d6e797106cb2903cb7b AxiomAudit.lean
+SILVER_MODULE Silver.AxiomAudit
+SILVER_MODULE Silver.ReportMatch
+Silver axiom audit passed: 107 declarations; foundations: [propext, Quot.sound, Classical.choice]
+'Silver.ReportMatch.fits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.ReportMatch.offset_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.ReportMatch.read_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.ReportMatch.slice_length' depends on axioms: [propext, Quot.sound]
+'Silver.ReportMatch.slice_at' depends on axioms: [propext]
+'Silver.ReportMatch.opening_length' does not depend on any axioms
+'Silver.ReportMatch.fold_byte' depends on axioms: [propext, Quot.sound]
+'Silver.ReportMatch.quote_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.ReportMatch.ready_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.ReportMatch.last_position' depends on axioms: [propext, Quot.sound]
+'Silver.ReportMatch.parts' depends on axioms: [propext, Quot.sound]
+'Silver.ReportMatch.contents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.ReportMatch.spells_iff_joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.ReportMatch.raw_contents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.ReportMatch.joined_iff_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.ReportMatch.preserved_slice' depends on axioms: [propext, Quot.sound]
+'Silver.ReportMatch.projected_iff_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.ReportMatch.same_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 18 named theorems
