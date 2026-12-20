@@ -227,6 +227,11 @@ python3 -B "$evidence/contracts/archive.py" "$out" "$out/cases.json.xz"
 python3 -B "$evidence/contracts/audit.py" "$out/cases.json.xz"
 ```
 
+The workload admission checks used a separate build of the same source
+(`afeb3dcbaaf8`) from the boundary and admission-cost runs (`98802ac94f8f`).
+The two installs embed different workspace paths. No binary equivalence
+claim is needed for the separate observations.
+
 The original lead runs were `20261220T092152-fd92ac75cf9d` (boundary),
 `20261220T092319-446ef398e0a7` (probe),
 `20261220T092506-ff0234811471` (frontier) and

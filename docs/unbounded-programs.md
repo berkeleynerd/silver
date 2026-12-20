@@ -2,11 +2,15 @@
 
 ## One guarantee for larger programs
 
-**2026-12-20.** [#623](https://github.com/berkeleynerd/silver/issues/623)
-is the [next unit after #661](../roadmap.md#near-term-feature-queue).
-The [owner](session-memory.md#2026-12-20--eliminate-the-source-cap-after-661)
-selected [elimination of the source cap](#eliminating-the-source-cap)
-without waiting for an application to outgrow it.
+**2026-12-20.** The [#623 investigation](research/source-cap.md)
+found that selected Lean proofs generalize to finite source of arbitrary
+length. GNAT's shared source positions and the unresolved automatic
+completion argument still block production removal. The
+[measurements](evidence/source-cap-623-20261220/README.md) and
+[remaining obligations](research/source-cap.md#candidate-design-and-what-would-falsify-it)
+answer the [owner's request](session-memory.md#2026-12-20--eliminate-the-source-cap-after-661)
+to investigate removal without waiting for an application to outgrow
+the limit. Keep the current 4,096-byte policy.
 
 **2026-12-19.** Keep the [Oracle](../oracle.md) guarantee for every
 admitted program as Silver grows. The [owner decision](session-memory.md#2026-12-19--keep-automatic-verification-uniform-as-applications-grow)
