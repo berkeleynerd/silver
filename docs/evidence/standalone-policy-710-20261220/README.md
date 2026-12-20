@@ -151,3 +151,22 @@ addresses the [conditional declaration walk](../public-table-705-20261220/lean/R
 for current admission. Other signature channels, packages, five-digit
 coordinates, larger names, pooled storage and general execution costs
 remain outside this experiment.
+
+## Review
+
+Independent review of `261d5fb790` against `ac41672f2e` cleared this
+research scope. The reviewer reproduced the packet, checked 1,270
+declared input hashes and 23 tool paths, matched the six pairs and all
+22 rows, and checked that only the report unit object changed. The
+review also inspected all 158 direct project leaves on disk, confirmed
+the 150 selected policy leaves and rejected a damaged leaf in each
+focused group. Of the unselected region sessions, 284 lacked overall
+proof. They remain outside the claim. No blocking findings.
+
+The lead ran the comparison and packaged results from 14:25 to 14:45
+UTC with the eight managed runs above. A separate adviser recommended
+the driver and admission work, now #712 and #713. GPT-6.3 Astra Max
+was selected for independent proof review, about 160 s on CPU 4.
+Runtime model and effort confirmation, lead and adviser settings, exact
+adviser duration, tokens and billing were unavailable. The reviewer
+ran no new builds or proofs.
