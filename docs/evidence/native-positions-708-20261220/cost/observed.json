@@ -1,0 +1,543 @@
+{
+  "object_bytes": {
+    "Parser_State": 129072,
+    "Metadata": 19208,
+    "Signature": 20,
+    "Formal": 28,
+    "Signature_Array": 2820,
+    "Formal_Array": 16380,
+    "Effect_Summary": 4
+  },
+  "stack_rows": 1083,
+  "paint_kib": 32768,
+  "objdump": "GNU objdump (GNU Binutils) 2.46.1",
+  "fixture_sha256": {
+    "base": "6e57c326da52b5a3e638b266aa9c513840540466fb2883b89f04375de1857388",
+    "4096": "4e009037bd64eb0694655696630a0c13975acd2a6f64537149ce91ccf0ec127c",
+    "4097": "e631a7102917140c2d0dc8912c94378ffddcc5b2a32264b66430406a0044ba1c",
+    "4265": "e16f1fc742e85a319edd208717b17f51388cf30b77fbeafc23ba6115fb8fda85",
+    "4266": "94a0cc77bc20abd4e2cb8e473a59838a8bada6f14a6042d9c50974d1982fa205",
+    "footer4096": "90935ba280425e504af6e83bff2660bc6fa916f1026962abfae039e2a4c1ab69",
+    "footer4265": "254382137b920964895bd0222f6e3d696cd2b7777fd5f83355b5c9a42970e1cc"
+  },
+  "frames": [
+    "Normalized\t112\tdynamic",
+    "Normalized\t160\tstatic",
+    "Declaration_At\t1290800\tstatic",
+    "Declaration_At\t129280\tstatic",
+    "Procedure_Body_At\t1458832\tdynamic,bounded",
+    "Procedure_Body_At\t129360\tstatic",
+    "Read_Form\t258480\tstatic",
+    "Local_Procedures\t258224\tstatic",
+    "Normalized\t112\tdynamic",
+    "Normalized\t160\tstatic"
+  ],
+  "control": {
+    "exe": "1ae833fb792dfeab90729ea89a014e2a9760d912e6ba51d1f11da31cb5b14d6b",
+    "observer": "20d96dca853228e2e7d5d487e824cba5277ed1232594414cb9407d32892670b8",
+    "helpers": {
+      "normalized": {
+        "symbol": "silver_output_profile__normalized___wrapped_statements.3",
+        "first_sub_rsp": 56,
+        "memcpy_sites": {
+          "other": 2
+        },
+        "dynamic_sub": true,
+        "ss_allocate": true
+      },
+      "declaration_at": {
+        "symbol": "silver_output_profile__declaration_at___wrapped_statements.46",
+        "first_sub_rsp": 1290768,
+        "memcpy_sites": {
+          "129072": 10
+        },
+        "dynamic_sub": false,
+        "ss_allocate": false
+      },
+      "procedure_body_at": {
+        "symbol": "silver_output_profile__procedure_body_at___wrapped_statements.135",
+        "first_sub_rsp": 1458760,
+        "memcpy_sites": {
+          "129072": 14,
+          "72732": 1,
+          "3080": 2,
+          "19208": 1
+        },
+        "dynamic_sub": false,
+        "ss_allocate": false
+      }
+    },
+    "samples": {
+      "idle": {
+        "primary": [
+          2144,
+          2144,
+          2160
+        ],
+        "secondary": [
+          0,
+          0,
+          0
+        ],
+        "copies_129072": [
+          3,
+          3,
+          3
+        ],
+        "copies_19208": [
+          3,
+          3,
+          3
+        ],
+        "rss_kib": [
+          3568,
+          3564,
+          3588
+        ]
+      },
+      "base": {
+        "primary": [
+          6322080,
+          6322080,
+          6322080
+        ],
+        "secondary": [
+          401696,
+          401696,
+          401696
+        ],
+        "copies_129072": [
+          707,
+          707,
+          707
+        ],
+        "copies_19208": [
+          37,
+          37,
+          37
+        ],
+        "rss_kib": [
+          10364,
+          10448,
+          10384
+        ]
+      },
+      "4096": {
+        "primary": [
+          6329696,
+          6329696,
+          6329696
+        ],
+        "secondary": [
+          401696,
+          401696,
+          401696
+        ],
+        "copies_129072": [
+          707,
+          707,
+          707
+        ],
+        "copies_19208": [
+          37,
+          37,
+          37
+        ],
+        "rss_kib": [
+          10588,
+          10624,
+          10516
+        ]
+      },
+      "4097": {
+        "primary": [
+          603296,
+          603296,
+          603296
+        ],
+        "secondary": [
+          128,
+          128,
+          128
+        ],
+        "copies_129072": [
+          3,
+          3,
+          3
+        ],
+        "copies_19208": [
+          5,
+          5,
+          5
+        ],
+        "rss_kib": [
+          3968,
+          3916,
+          3832
+        ]
+      },
+      "4265": {
+        "primary": [
+          603616,
+          603616,
+          603616
+        ],
+        "secondary": [
+          128,
+          128,
+          128
+        ],
+        "copies_129072": [
+          3,
+          3,
+          3
+        ],
+        "copies_19208": [
+          5,
+          5,
+          5
+        ],
+        "rss_kib": [
+          3820,
+          3908,
+          3932
+        ]
+      },
+      "4266": {
+        "primary": [
+          603616,
+          603616,
+          603616
+        ],
+        "secondary": [
+          128,
+          128,
+          128
+        ],
+        "copies_129072": [
+          3,
+          3,
+          3
+        ],
+        "copies_19208": [
+          5,
+          5,
+          5
+        ],
+        "rss_kib": [
+          3816,
+          3796,
+          3876
+        ]
+      },
+      "footer4096": {
+        "primary": [
+          6329696,
+          6329696,
+          6329696
+        ],
+        "secondary": [
+          401696,
+          401696,
+          401696
+        ],
+        "copies_129072": [
+          707,
+          707,
+          707
+        ],
+        "copies_19208": [
+          33,
+          33,
+          33
+        ],
+        "rss_kib": [
+          10352,
+          10416,
+          10292
+        ]
+      },
+      "footer4265": {
+        "primary": [
+          603616,
+          603616,
+          603616
+        ],
+        "secondary": [
+          128,
+          128,
+          128
+        ],
+        "copies_129072": [
+          3,
+          3,
+          3
+        ],
+        "copies_19208": [
+          5,
+          5,
+          5
+        ],
+        "rss_kib": [
+          3860,
+          3976,
+          3964
+        ]
+      }
+    }
+  },
+  "positions": {
+    "exe": "9d36bf867dc421c49a2faad2d4ed91eba5149861dae3ee7510e146ccd5ec3323",
+    "observer": "a1fd5fdfe622fa64c44260ecf66724639a2247fd1565703359c4159f09178cd5",
+    "helpers": {
+      "normalized": {
+        "symbol": "silver_output_profile__normalized___wrapped_statements.3",
+        "first_sub_rsp": 56,
+        "memcpy_sites": {
+          "other": 2
+        },
+        "dynamic_sub": true,
+        "ss_allocate": true
+      },
+      "declaration_at": {
+        "symbol": "silver_output_profile__declaration_at___wrapped_statements.46",
+        "first_sub_rsp": 1290768,
+        "memcpy_sites": {
+          "129072": 10
+        },
+        "dynamic_sub": false,
+        "ss_allocate": false
+      },
+      "procedure_body_at": {
+        "symbol": "silver_output_profile__procedure_body_at___wrapped_statements.135",
+        "first_sub_rsp": 1458760,
+        "memcpy_sites": {
+          "129072": 14,
+          "72732": 1,
+          "3080": 2,
+          "19208": 1
+        },
+        "dynamic_sub": false,
+        "ss_allocate": false
+      }
+    },
+    "samples": {
+      "idle": {
+        "primary": [
+          2160,
+          2144,
+          2144
+        ],
+        "secondary": [
+          0,
+          0,
+          0
+        ],
+        "copies_129072": [
+          3,
+          3,
+          3
+        ],
+        "copies_19208": [
+          3,
+          3,
+          3
+        ],
+        "rss_kib": [
+          3588,
+          3676,
+          3580
+        ]
+      },
+      "base": {
+        "primary": [
+          6322080,
+          6322080,
+          6322080
+        ],
+        "secondary": [
+          401696,
+          401696,
+          401696
+        ],
+        "copies_129072": [
+          707,
+          707,
+          707
+        ],
+        "copies_19208": [
+          37,
+          37,
+          37
+        ],
+        "rss_kib": [
+          10532,
+          10464,
+          10408
+        ]
+      },
+      "4096": {
+        "primary": [
+          6329696,
+          6329696,
+          6329696
+        ],
+        "secondary": [
+          401696,
+          401696,
+          401696
+        ],
+        "copies_129072": [
+          707,
+          707,
+          707
+        ],
+        "copies_19208": [
+          37,
+          37,
+          37
+        ],
+        "rss_kib": [
+          10588,
+          10476,
+          10516
+        ]
+      },
+      "4097": {
+        "primary": [
+          6329728,
+          6329728,
+          6329728
+        ],
+        "secondary": [
+          401696,
+          401696,
+          401696
+        ],
+        "copies_129072": [
+          707,
+          707,
+          707
+        ],
+        "copies_19208": [
+          37,
+          37,
+          37
+        ],
+        "rss_kib": [
+          10592,
+          10516,
+          10624
+        ]
+      },
+      "4265": {
+        "primary": [
+          6330048,
+          6330048,
+          6330048
+        ],
+        "secondary": [
+          401696,
+          401696,
+          401696
+        ],
+        "copies_129072": [
+          707,
+          707,
+          707
+        ],
+        "copies_19208": [
+          37,
+          37,
+          37
+        ],
+        "rss_kib": [
+          10420,
+          10420,
+          10632
+        ]
+      },
+      "4266": {
+        "primary": [
+          603616,
+          603616,
+          603616
+        ],
+        "secondary": [
+          128,
+          128,
+          128
+        ],
+        "copies_129072": [
+          3,
+          3,
+          3
+        ],
+        "copies_19208": [
+          5,
+          5,
+          5
+        ],
+        "rss_kib": [
+          3796,
+          3972,
+          3916
+        ]
+      },
+      "footer4096": {
+        "primary": [
+          6329696,
+          6329696,
+          6329696
+        ],
+        "secondary": [
+          401696,
+          401696,
+          401696
+        ],
+        "copies_129072": [
+          707,
+          707,
+          707
+        ],
+        "copies_19208": [
+          33,
+          33,
+          33
+        ],
+        "rss_kib": [
+          10444,
+          10416,
+          10408
+        ]
+      },
+      "footer4265": {
+        "primary": [
+          6330048,
+          6330048,
+          6330048
+        ],
+        "secondary": [
+          401696,
+          401696,
+          401696
+        ],
+        "copies_129072": [
+          707,
+          707,
+          707
+        ],
+        "copies_19208": [
+          33,
+          33,
+          33
+        ],
+        "rss_kib": [
+          10472,
+          10424,
+          10388
+        ]
+      }
+    }
+  }
+}
