@@ -81,8 +81,12 @@ replace the production solver portfolio.
 
 ## What the next decision changes
 
+**Decision recorded on 2026-12-20.** The [owner selected the first route](../session-memory.md#2026-12-20--remove-the-silver-byte-ceiling-within-proven-tool-limits).
+[#689](https://github.com/berkeleynerd/silver/issues/689) takes up the
+Main case. The comparison below records the alternatives as reviewed.
+
 The [October tool decision](../session-memory.md#2026-10-17--retained-tool-capacity-direction-adopted)
-allows demonstrated tool constraints. The [December objective](../unbounded-programs.md#eliminating-the-source-cap)
+allows demonstrated tool constraints. The [December objective](https://github.com/berkeleynerd/silver/blob/a8adec798176703a9579b7bdfdad5cbb67f42cae/docs/unbounded-programs.md#eliminating-the-source-cap)
 calls for arbitrary finite originals. The two requirements diverge on
 one application with one unit, before adding any game logic. With the
 current one- or three-file language, even a proven per-file tool bound

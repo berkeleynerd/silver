@@ -2,14 +2,14 @@
 
 ## One guarantee for larger programs
 
-**Follow-up on 2026-12-20.** [#684 and #686](research/segmented-positions.md)
-found that a segmented cursor can cross the signed position boundary
-and a local range proof can cover any finite number of the studied
-updates. The original 2 GiB Main failed in GPRbuild under both naming
-schemes. A tool-constrained admission rule and support for arbitrary
-finite originals are different outcomes. [#687](https://github.com/berkeleynerd/silver/issues/687)
-tracks the decision. The [review and replay record](evidence/segmented-positions-20261220/README.md)
-leaves production, #93 and the #119 deferral unchanged.
+**Decision on 2026-12-20.** The [owner resolved #687](session-memory.md#2026-12-20--remove-the-silver-byte-ceiling-within-proven-tool-limits)
+in favor of removing Silver's own byte budget within proven limits of
+the existing GNAT and GNATprove tools. [#684 and #686](research/segmented-positions.md)
+showed that a segmented cursor can cross the signed position boundary
+and that one family of range checks has a terminating proof. GPRbuild
+failed on the 2 GiB original Main under both naming schemes. The
+[review and replay record](evidence/segmented-positions-20261220/README.md)
+establishes no safe replacement threshold.
 
 **2026-12-20.** The [#623 investigation](research/source-cap.md)
 found that selected Lean proofs generalize to finite source of arbitrary
@@ -64,12 +64,31 @@ class of problems.
 
 ### Eliminating the source cap
 
-The target is arbitrarily large finite source with no Silver-imposed
-byte ceiling. A larger constant, a per-unit allowance or a fixed buffer
-that recreates the same restriction cannot count as elimination. Any
-remaining constraint must have a demonstrated cause and stated scope.
+Keep the [#117 toolchain](session-memory.md#2026-10-17--retained-tool-capacity-direction-adopted).
+Justify any remaining constraints from the original program, its dependencies
+and the actual tools. A larger constant, a per-unit allowance or a fixed
+buffer that recreates the same restriction cannot count as elimination.
 Keep admission decidable independently of prover success. Preserve original
 source identity and automatic verification of all required obligations.
+
+**Next investigation under #91.** [#689](https://github.com/berkeleynerd/silver/issues/689)
+starts with one ordinary Main and a real range check. Vary whitespace
+and executable work independently. From the original bytes and pinned
+configuration, account for what each process loads, creates and retains.
+Include discovery, runtime files, GNAT and Why representations, both
+proof endpoints and any retries, reports, binding and linking. Compare
+predictions with retained runs and controls that change an original or
+omit a required result.
+
+A necessary size condition can rule out a program. A sufficient rule must
+also account for everything needed to prove and build every program in
+the specified family. Stop at the first missing argument and identify
+the evidence needed to resolve it. Revisit only the relevant dependencies
+of #119, #201, #202 and #212. A result for this family alone leaves
+production unchanged.
+
+**Original #623 investigation.** The [completed study](research/source-cap.md)
+used the following plan.
 
 1. **Isolate source size.** Start with the existing
    [single-unit](../tests/test_greeting.py#L55-L85) and
@@ -97,7 +116,7 @@ source identity and automatic verification of all required obligations.
    and automatic discharge under explicit tool assumptions. Keep the
    [research resource guards](session-memory.md#2026-12-18--integrate-the-periodic-mailbox-and-authorize-follow-up-research).
 
-**Result required from #623.** Present a design that removes the cap,
+**Original completion criteria for #623.** Present a design that removes the cap,
 its evidence and remaining production obligations, or isolate precisely
 what prevents removal. For each obstruction, retain the smallest reproducer
 or failing proof obligation, tool and source revisions, settings, resource
