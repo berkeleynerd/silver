@@ -204,8 +204,9 @@ trial alone cannot establish that a fixed cap is necessary.
 Only validated production changes can establish removal. The
 [current language](../language.md#source-and-lexical-rules) still shares
 4,096 source bytes across the application. The earlier application trigger
-no longer applies to source-cap work. The owner has selected #88. Later packages
-remain separate, including #93, and #119 stays deferred.
+no longer applies to source-cap work. The owner has selected #88 and
+[compiler storage under #89](../roadmap.md#compiler-storage). Later
+packages remain separate, including #93, and #119 stays deferred.
 
 ### Production proof outcomes
 

@@ -1609,10 +1609,39 @@ Silver or an equivalent hidden budget would leave the problem unsolved.
    The [integration checks](https://github.com/berkeleynerd/silver/issues/726)
    preserve mandatory proof before build. The [remaining configuration work](docs/unbounded-programs.md#which-limits-apply)
    stays open under #88. Keep #119 deferred.
-7. Storage (#89), parameterized assurance (#90) and tool limits (#91)
-   still need selection before removing the source cap (#92).
-   Select payload changes (#93) separately. Validate the combined change
-   and obtain independent review in #94.
+7. The [owner selected compiler storage](docs/session-memory.md#2026-12-20--start-production-compiler-storage)
+   after #728. Follow the [storage work](#compiler-storage) below.
+   Parameterized assurance (#90) and tool limits (#91) still need
+   selection before removing the source cap (#92). Select payload
+   changes (#93) separately. Validate the combined change and obtain
+   independent review in #94.
+
+#### Compiler storage
+
+[Issue #89](https://github.com/berkeleynerd/silver/issues/89) covers the
+storage that the compiler actually uses. Keep admission unchanged while
+replacing fixed capacities. Build from the [source-cap studies](docs/research/source-cap.md)
+and the [proof failure path](docs/evidence/outcomes-88-20261220/README.md).
+A change to one buffer cannot establish end-to-end support for larger programs.
+
+1. [Separate the native limits](https://github.com/berkeleynerd/silver/issues/729)
+   for sources, values, arguments, output, identifiers and exponents.
+   [Size snapshot comparisons](https://github.com/berkeleynerd/silver/issues/730)
+   from the original inputs. Preserve the evidence needed to publish.
+2. [Read and store application units](https://github.com/berkeleynerd/silver/issues/731)
+   by input need. [Scale recognition](https://github.com/berkeleynerd/silver/issues/732)
+   across valid and malformed sources, including scopes, declarations,
+   nesting, table sizes and call sites.
+3. [Reconcile report storage and the producer](https://github.com/berkeleynerd/silver/issues/733)
+   before widening any reader claim. [Check file paths and the invocation](https://github.com/berkeleynerd/silver/issues/734)
+   with #88, including the actual workspace, runtime and configuration.
+   [Trace Image identities](https://github.com/berkeleynerd/silver/issues/735)
+   through both sides of the adapter.
+4. [Validate the integrated storage changes](https://github.com/berkeleynerd/silver/issues/736)
+   with allocation and stack measurements, differential tests, complete
+   native and Lean evidence, and independent review. Keep unresolved
+   parent obligations visible. A missing external premise still blocks
+   wider admission.
 
 **Reusing #119 research.** The [owner's decision](docs/session-memory.md#2026-12-20--reuse-capacity-research-selectively)
 allows a different architecture to meet the same guarantees without
@@ -1749,8 +1778,8 @@ The original milestone placed #119's design before any expanded membership.
    review and synchronized capability records before claiming support.
 
 The October 24 deferral superseded the original start instructions.
-#119 remains deferred. The December decision selects #88 under mandatory
-proof and leaves the remaining production packages unselected.
+#119 remains deferred. The December decisions select #88 and #89 under
+mandatory proof. The later production packages remain unselected.
 No external-tool change, Oracle amendment or arbitrary lower cap is selected.
 If complete sound capacity coverage cannot be established, report the exact
 missing obligation before removing the existing caps; optional confirmation
