@@ -1,5 +1,14 @@
 # Session memory
 
+## 2026-12-20 — Trace one Main through the installed tools
+
+After the estimate for [#689](https://github.com/berkeleynerd/silver/issues/689),
+the owner said **“Proceed.”** This selected the bounded investigation
+under [the capacity decision](#2026-12-20--remove-the-silver-byte-ceiling-within-proven-tool-limits).
+The [research](research/main-capacity.md) reached the agreed stopping
+point at fresh project discovery. The [reviewed evidence](evidence/main-capacity-689-20261220/README.md)
+leaves the 4,096-byte policy, Oracle and #119 deferral unchanged.
+
 ## 2026-12-20 — Remove the Silver byte ceiling within proven tool limits
 
 The owner agreed to the [#687 recommendation](research/segmented-positions.md#what-the-next-decision-changes)

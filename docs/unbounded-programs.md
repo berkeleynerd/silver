@@ -71,14 +71,21 @@ buffer that recreates the same restriction cannot count as elimination.
 Keep admission decidable independently of prover success. Preserve original
 source identity and automatic verification of all required obligations.
 
-**Next investigation under #91.** [#689](https://github.com/berkeleynerd/silver/issues/689)
-starts with one ordinary Main and a real range check. Vary whitespace
-and executable work independently. From the original bytes and pinned
-configuration, account for what each process loads, creates and retains.
-Include discovery, runtime files, GNAT and Why representations, both
-proof endpoints and any retries, reports, binding and linking. Compare
-predictions with retained runs and controls that change an original or
-omit a required result.
+**One Main under #91.** [#689](https://github.com/berkeleynerd/silver/issues/689)
+separated whitespace from executable work for a real range check.
+The [Linux controls](evidence/main-capacity-689-20261220/README.md)
+followed the original through proof, reports, binding and linking.
+The [conditional position rule](research/main-capacity.md#a-conditional-position-rule)
+needs the sizes and lifetimes of files retained before Main. Even
+identical originals can have different generated configurations.
+
+The first open question is whether a checkable installation and
+environment bound discovery for every fresh run. [#693](https://github.com/berkeleynerd/silver/issues/693)
+proposes comparing equal-length workspaces before varying a path or PID
+width. [#694](https://github.com/berkeleynerd/silver/issues/694) tracks
+an independent binder warning in two successful builds. Preserve the
+[other obligations](research/main-capacity.md#where-the-argument-stops)
+for native generation, proof, diagnostics and complete report coverage.
 
 A necessary size condition can rule out a program. A sufficient rule must
 also account for everything needed to prove and build every program in

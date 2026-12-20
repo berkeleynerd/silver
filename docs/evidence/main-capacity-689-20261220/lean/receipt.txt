@@ -1,0 +1,27 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550 lean
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b lean-toolchain
+d06e8bb59c92cea20af8471d7e00880676b0b591456358ce84cb00a9d1f5294e replay.py
+2e84e9bdb9862ccf8bd7fed02941ef36d5988ec0a64deb5df2ba65dc870163a9 Discovery.lean
+47cb06e63dd120cf1db5ca14f39c3743500c6032d5f68d6e797106cb2903cb7b AxiomAudit.lean
+SILVER_MODULE Silver.AxiomAudit
+SILVER_MODULE Silver.Discovery
+Silver axiom audit passed: 66 declarations; foundations: [propext, Quot.sound, Classical.choice]
+'Silver.Discovery.extent_spec' depends on axioms: [propext, Quot.sound]
+'Silver.Discovery.next_eq_advance' depends on axioms: [propext, Quot.sound]
+'Silver.Discovery.advance_eq_extent' depends on axioms: [propext, Quot.sound]
+'Silver.Discovery.advance_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Discovery.file_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Discovery.retained_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Discovery.total_aligned' depends on axioms: [propext, Quot.sound]
+'Silver.Discovery.append_file' depends on axioms: [propext]
+'Silver.Discovery.main_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Discovery.one_configuration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Discovery.two_configurations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Discovery.two_paths' does not depend on any axioms
+'Silver.Discovery.shifted_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Discovery.first_bad_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Discovery.extra_byte' depends on axioms: [propext, Quot.sound]
+'Silver.Discovery.translation_paths' does not depend on any axioms
+'Silver.Discovery.shifted_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 17 named theorems
