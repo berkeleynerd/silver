@@ -4,6 +4,7 @@ from copy import deepcopy
 import json
 import lzma
 import re
+import xml.etree.ElementTree as ET
 
 from exercise import (HERE, ROOT, OLD, prior, digest, folded_model, expected_projection,
                       read_pack, run)
@@ -36,6 +37,28 @@ def input_checks(meta):
             meta["build"]["inputs"]["$LAB/exercise/"+path])
     assert set(k for k in meta["test3"]["inputs"] if k.startswith("$LAB/exercise/")) == {
         "$LAB/exercise/bin/" + k for k in ("library_reports_probe","report_projection_probe","run_match")}
+
+
+def sessions(files):
+    expected = {"fold":2, "fits":2, "ready":6, "spells":30, "matches":106}
+    assert set(files) == {"spelling__"+name for name in expected}
+    trivial = 0
+    for short, count in expected.items():
+        name = "spelling__" + short
+        session = ET.fromstring(files[name])
+        provers = {p.get("id"):p.get("name") for p in session.findall("prover")}
+        assert [p.get("name") for p in session.findall("file/path")] == ["..", name+".gnat-json"]
+        split, = session.findall("file/theory/goal/transf")
+        assert split.get("proved") == "true" and split.get("name") == "split_goal_wp_conj"
+        goals = split.findall("goal")
+        assert [g.get("name") for g in goals] == [f"def'vc.{i}" for i in range(count)]
+        for goal in goals:
+            assert goal.get("proved") == "true" and not goal.findall("transf")
+            valid = {provers[p.get("prover")] for p in goal.findall("proof")
+                     if p.find("result").get("status") == "valid"}
+            assert valid and valid <= {"Trivial", "Z3", "CVC5", "altergo"}
+            trivial += valid == {"Trivial"}
+    assert trivial == 33
 
 
 def proof_checks(files, command):
@@ -116,6 +139,7 @@ def main():
     input_checks(meta)
     command = meta["final"]["command"]
     proof_checks(packet["proof"], command)
+    sessions(packet["proof"]["sessions"])
     damaged = deepcopy(packet["proof"])
     data = prior.parse(damaged["spelling.spark"])
     post, = (r for r in data["proof"] if r["rule"] == "VC_POSTCONDITION")
@@ -127,7 +151,7 @@ def main():
         pass
     else:
         raise AssertionError("undischarged postcondition branch")
-    print("SPARK: 10 flow, 41 proof, 113 valid leaves. Rejected a lost postcondition result.")
+    print("SPARK: 10 flow, 41 proof, 113 valid branches, 146 Why3 goals. Rejected a lost postcondition result.")
     text = packet["lean"]
     assert text == (HERE / "lean/receipt.txt").read_text()
     for filename in ("ReportMatch.lean","replay.py"):

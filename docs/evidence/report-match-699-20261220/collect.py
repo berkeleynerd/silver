@@ -54,6 +54,7 @@ def pack(lab, registry):
     assert [p.name for p in folder.glob("*.spark")] == ["spelling.spark"]
     proof = {name:(folder / name).read_text().replace(str(lab), "$LAB")
              for name in ("spelling.spark", "gnatprove.sarif", "gnatprove.out")}
+    proof["sessions"] = {p.parent.name:p.read_text() for p in folder.glob("*/why3session.xml")}
     observed = json.loads((lab / "test3.log").read_text().split("\n", 2)[2])
     record = dict(journals=meta, proof=proof, tests=observed,
                   lean=(lab / "lean/receipt.txt").read_text())
