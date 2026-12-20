@@ -13,11 +13,11 @@ import replay
 
 TOOLS = runpy.run_path(str(HERE.parent/"native-positions-708-20261220/collect.py"))
 MODES = ("local","candidate","control","fault",*("test-"+k for k in CASES))
-SCOPE = ("snapshot","driver")
+SCOPE = ("snapshot","driver","recheck","command")
 
 
 def journal(lab, registry, key):
-    failed = key == "local"
+    failed = key in ("local","driver","recheck")
     logfile = lab/(key+".log")
     rid = logfile.read_text().split()[2]
     trace = [replay.parse(s) for s in (registry/rid/"events.jsonl").read_text().splitlines()]
@@ -36,7 +36,7 @@ def journal(lab, registry, key):
     inputs = {}
     for path, value in prep["inputs_sha256"].items():
         data = Path(path).read_bytes()
-        if failed and Path(path)==HERE/"prepare.py":
+        if key=="local" and Path(path)==HERE/"prepare.py":
             data = (lab/"failed-prepare.py").read_bytes()
         assert sha256(data).hexdigest()==value, path
         assert clean(path) not in inputs
@@ -104,7 +104,19 @@ def pack(lab, registry, host):
              for k in SCOPE}
     for k,r in stages.items():
         print(k,r["run"],len(r["inputs"]),round(r["seconds"],2),r["tool_seconds"])
-    results = dict(stages=stages, proof=proof, trials=dict(samples(lab)),
+    # Check every generated proof input on disk. The line selector changes
+    # solver attempts, but the compiler produced the same thirteen inputs.
+    base = lab/"candidate/.silver/linux-x86_64/compiler/obj/explore"
+    generated = {}
+    for key in ("recheck","command"):
+        generated[key] = {f.stem:[f.stat().st_size,TOOLS["digest"](f)] for f in
+                          (base/key/"gnatprove").glob("*.gnat-json")}
+        assert generated[key].keys()==proof[key]["sessions"].keys()
+    assert generated["recheck"]==generated["command"]
+    for name in generated["command"]:
+        assert ((base/"recheck/gnatprove"/(name+".gnat-json")).read_bytes() ==
+                (base/"command/gnatprove"/(name+".gnat-json")).read_bytes())
+    results = dict(stages=stages, proof=proof, generated=generated, trials=dict(samples(lab)),
                    pilot=(lab/"failed-prepare.py").read_text())
     text = json.dumps(results,sort_keys=True).replace(str(host),"$HOST").replace(str(lab),"$LAB")
     assert "/home/" not in text

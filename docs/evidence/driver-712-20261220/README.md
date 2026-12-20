@@ -101,6 +101,26 @@ domain and compiled successfully. A subsequent scheduler conflict
 started no validation. Separating the configured runner from #713
 resolved the conflict.
 
+These inspections concern the **compiler's own driver**. The application
+runs above used the driver's actual application proof command throughout.
+
+The focused check of `Same_Source` proved four flow and eight proof
+checks with 35 valid leaves. The first whole driver-unit experiment
+added a 100,000-step budget and disabled inlining and loop unrolling.
+It proved all 46 flow checks and 238 of 239 proof checks. The remaining
+assertion was [the proof command check](../../../src/silver.adb#L587),
+inside `Silver.Compile`. At `def'vc.200` all three provers hit their step
+limits. The counterexample attempt timed out. Four further goals had
+no attempts. The 1,280 leaves thus include five unproved leaves.
+The evidence gives no indication of memory exhaustion.
+
+The [project compiler policy](../../../scripts/check_evidence.py#L99-L101)
+uses a 60-second timeout, 4,000 MiB per prover and the CVC5, Z3 and
+Alt-Ergo portfolio without those three experimental restrictions.
+[The recheck](recheck.sh) used that policy on the same private inputs
+in a fresh output directory. It selected `silver.adb` alone. These
+are experimental checks, outside the production evidence path.
+
 ## Replay
 
 From this revision, use Python with assertions enabled.
@@ -123,7 +143,7 @@ binaries or the comparison of host paths with generated bindings.
 To repeat the native experiment, use a configured Linux x86-64 checkout
 R with matching scripts, runtime sources, installed Image tool overlay and
 toolchain. Use [the same strace setup](../main-capacity-689-20261220/README.md)
-with TRACE and TRACE_LIB exported. The runs used the configured
+with R, TRACE and TRACE_LIB exported. The runs used the configured
 regression checkout after the initial pilot. Check managed availability
 first. The scripts bind all descendants to CPUs 4–7, use four workers
 and a 64 MiB stack. The [outer observation guards](../segmented-positions-20261220/paired/runner.py)
@@ -140,5 +160,7 @@ for v in candidate control fault; do
   bash "$p/test.sh" "$lab/$v" "$lab/test-$v"
 done
 bash "$p/prove.sh" "$lab/candidate" snapshot
-bash "$p/prove.sh" "$lab/candidate" driver
+# The exploratory driver run failed on the recorded host. Retain its output.
+bash "$p/prove.sh" "$lab/candidate" driver || echo "Inspect the experimental failure"
+MASK=4-7 JOBS=4 bash "$p/recheck.sh" "$lab/candidate"
 ```
