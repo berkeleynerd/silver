@@ -12,7 +12,7 @@ stay fixed. This run excludes the [separate changes for opening counts](https://
 ## Native result
 
 Managed run `20261220T153212-85524983bc73` checked the full subprogram
-at private line 9008. All two flow and 20 proof checks passed, including
+at private line 9008. Both flow checks and all 20 proof checks passed, including
 15 preconditions, four range checks and the postcondition. The report
 contains 118 proof branches. The single Why3 session has 120 valid
 leaves. The replay reconciles SARIF, totals and the 131 recursive

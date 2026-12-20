@@ -147,9 +147,12 @@ scalar opening proof passed. The complete grammar still needs coverage.
 [The #716 proof](evidence/names-716-20261220/README.md) separates
 the source bound from procedure and formal storage. At both 4,096 and
 4,265 bytes the binding equations support name checks and lookup on
-a supplied table. The current parameter reader assumes a smaller text
-and state domain. Deriving the private table from admission requires
-a proof of this caller, including its lexical operations.
+a supplied table. [The #719 caller](evidence/parameter-719-20261220/README.md)
+derives a new formal from a supplied valid entry state under explicit
+callee equations. The private native contract passed. A checked
+counterexample shows that even the first trivia skip needs a lexical
+interpretation covering the original text. Deriving the entry from
+admission and installing the enclosing signature remain open.
 
 A necessary size condition can rule out a program. A sufficient rule must
 also account for everything needed to prove and build every program in
