@@ -909,7 +909,7 @@ class ProofEvidenceTests(unittest.TestCase):
                               ("silver_runtime", ("__gnat_set_exit_status",)),
                               ("silver_output_libc", ("putchar",)),
                               ("silver_input_libc", ("read",)),
-                              ("silver_process_runtime", ("system__os_lib__spawn__2",
+                              ("silver_process_runtime", ("__get_errno", "system__os_lib__spawn__2",
                                                           "system__strings__free__2"))):
             target = self.path / (unit + ".ads")
             original = (root / "src" / target.name).read_text()

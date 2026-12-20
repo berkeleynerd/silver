@@ -8,6 +8,8 @@ public import Silver.PackageBindingsSpecSource
 public import Silver.PackageBindingsBodySource
 
 public import Silver.DriverSource
+public import Silver.DiagnosticsSource
+public import Silver.ProofOutcomesSource
 public import Silver.AssessmentSource
 public import Silver.ApplicationReportMetadataSource
 public import Silver.TaskEvidenceSpecSource

@@ -1,8 +1,15 @@
 with Ada.Text_IO;
+with Interfaces.C;
 
 package Silver_Process_Runtime
   with SPARK_Mode => On
 is
+   --  GNAT System.OS_Lib.Errno. Observe only immediately after system
+   --  reports a call failure. A child exit cannot supply this observation.
+   function Errno return Interfaces.C.int
+     with Import, Convention => C, External_Name => "__get_errno",
+          Side_Effects, Always_Terminates, Global => (In_Out => Ada.Text_IO.File_System);
+
    --  Ada ABI models of the existing GNAT System.Strings types. The runtime
    --  copies argument values before its platform normalization and spawn.
    type String_Access is access String;

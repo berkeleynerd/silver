@@ -559,6 +559,14 @@ three-unit application produces
 Both return status 2 without identifying the source location or failed rule.
 See the [admission rules](language.md).
 
+If the proof command fails, the driver records status 3 and stops before
+build or execution. It tries to print the command, the raw system status,
+the retained workspace, snapshot comparisons and observations from each
+selected report. In commands and paths, `\xHH` encodes a control byte,
+a backslash or a non-ASCII byte. The [failure diagnostics](docs/unbounded-programs.md#reading-an-unsuccessful-proof)
+explain how to read a partial report or mixed solver results. A limit
+label alone cannot identify a machine resource shortage.
+
 The Image proof adapter creates separate `imagews-XXXXXX` scratch directories
 under the same host artifact root. Calls remove their own scratch after the
 vendor process returns status 0; that status means process completion and may

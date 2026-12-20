@@ -140,9 +140,15 @@ is
    end Write_File;
 
    procedure Run (Command : String; Success : out Boolean) is
+      Argument : constant Interfaces.C.char_array := Interfaces.C.To_C (Command);
       Status : Interfaces.C.int;
    begin
-      Status := C_System (Interfaces.C.To_C (Command));
+      Status := C_System (Argument);
+      if Status = -1 then
+         Command_Errno := Silver_Process_Runtime.Errno;
+      else
+         Command_Errno := 0;
+      end if;
       Command_Text := (others => Character'Val (0));
       Command_Length := Command'Length;
       Command_Text (1 .. Command_Length) := Command;

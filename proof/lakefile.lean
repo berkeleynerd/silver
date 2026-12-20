@@ -556,3 +556,21 @@ lean_lib ApplicationReportMetadataBodySource where
   roots := #[]
   globs := #[.one `Silver.ApplicationReportMetadataBodySource]
   needs := #[applicationReportMetadataBodySource]
+
+input_file proofOutcomesSource where
+  path := "../src/silver_proof_outcomes.ads"
+  text := false
+
+lean_lib ProofOutcomesSource where
+  roots := #[]
+  globs := #[.one `Silver.ProofOutcomesSource]
+  needs := #[proofOutcomesSource]
+
+input_file diagnosticsSource where
+  path := "../src/silver_diagnostics.ads"
+  text := false
+
+lean_lib DiagnosticsSource where
+  roots := #[]
+  globs := #[.one `Silver.DiagnosticsSource]
+  needs := #[diagnosticsSource]

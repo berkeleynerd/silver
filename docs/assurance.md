@@ -2171,6 +2171,33 @@ arbitrary JSON or hostile filesystem contents. Complete report acceptance does
 not prove that GNATprove generated every required obligation. The external
 producer, provenance and immutable-workspace premises remain essential.
 
+## An unsuccessful proof command
+
+The [driver](../src/silver.adb) makes a failed proof terminal.
+The contract of `Prove` connects the command text and the actual
+`system` result to `Success` on both exits. On failure the driver sets
+status 3, calls [diagnostics](../src/silver_diagnostics.adb) and returns.
+On success it continues through the original report, identity and build
+checks. The [Lean branch proof](../proof/Silver/ProofFailure.lean)
+uses the branch rendered into the [whole driver](../proof/Silver/ProtectedToolDriver.lean).
+For every nonzero result, earlier branch choice and diagnostic return
+behavior, its stage trace excludes build, publication and launch. Its
+zero-result trace preserves the continuation. The diagnostic interface
+excludes the driver's exit state. Status preservation also relies on the
+[actual external calls](trusted-boundary.md#compiler-implementation-and-runtime-imports).
+
+The [goal proof](../proof/Silver/ProofOutcomes.lean) renders the SPARK
+record expressions for combining alternatives and accumulating goals.
+Over arbitrary lists of observations it shows which findings survive.
+The caller supplies attempts grouped by goal. No goal can clear a
+finding from another. A counterexample search supplies no ordinary vote.
+GNATprove checks the safety and contracts of the executable reader.
+The Lean result covers the combination rules. It does not establish
+that every byte of a damaged report can be interpreted, that a producer
+generated every required obligation or that a solver exhausted physical
+resources. Only the existing successful-report audit can satisfy the
+driver's report gates.
+
 ## Source identity and automatic program verification
 
 Admission reads the author's actual Ada/SPARK bytes. The compiler writes
@@ -2182,7 +2209,7 @@ selects a [separate compiler-owned configuration file](trusted-boundary.md#libra
 for the Ravenscar requirements and sequential elaboration. The author units remain unchanged.
 
 SPARK Static ghost transcripts record actual read/write byte observations,
-EOF/closure, exact command text and returned status. `Same_Source` and the
+EOF/closure and exact command text. The returned status is executable state. `Same_Source` and the
 ordered driver contracts connect those observations to source identity and
 require successful writes, matching snapshots, the named successful proof/build
 commands and accepted report policies before publication. Their erasure leaves

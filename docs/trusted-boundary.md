@@ -787,6 +787,28 @@ entry points; none has a Silver-owned implementation body.
 | `C_Mkdir` | `mkdir` | Create the `.silver` and native host parent directories |
 | `C_Mkdtemp` | `mkdtemp` | Atomically create a unique private workspace |
 
+The compiler retains the actual outer `system` result. Only a return
+of −1 permits inspection of the calling thread's error number through the
+[GNAT binding](../references/gnat/16.1/gcc/ada/libgnat/s-os_lib.ads#L1028-L1030).
+The C command buffer is materialized before the call. We rely on the
+supported GNAT runtimes, generated code and signal handlers preserving
+that value until the immediately following read. ENOMEM is 12 on Linux
+and macOS. EAGAIN is 11 on Linux and 35 on macOS. Both can reflect
+allocation or process limits. Neither establishes physical memory
+exhaustion. The shell and Alire can translate a descendant's failure
+to an ordinary nonzero exit. No return code from those children is
+interpreted as this process's error number.
+
+The driver writes admission and failure notices using the pinned
+`putchar` and `fflush` interfaces. A reported write or flush error does
+not call either exit-status setter. The external calls are assumed to
+respect their ordinary stream semantics. GNAT's exit setter also has
+an application binding modeled with file-system effects. The driver's
+separate `Exit_State` alone would therefore be insufficient if the
+diagnostic path invoked that application binding. It does not. A signal,
+stack failure, blocking operation or runtime abort can still preclude a
+normal return or a complete diagnostic.
+
 | Binding in `silver_runtime.ads` | Existing GNAT runtime symbol | Contract relied upon |
 | --- | --- | --- |
 | `Argument_Count` | `ada__command_line__argument_count` | A nonnegative, stable argument count |
@@ -795,6 +817,7 @@ entry points; none has a Silver-owned implementation body.
 
 | Binding in `silver_process_runtime.ads` | Existing GNAT runtime symbol | Behavior relied upon |
 | --- | --- | --- |
+| `Errno` | `__get_errno` | Return this thread's C error number immediately after an unsuccessful `system` call that returned −1 |
 | `Spawn` | `system__os_lib__spawn__2` | Copy the argument values, spawn the named executable, wait and return the runtime's process result |
 | `Free_List` | `system__strings__free__2` | Free each owned string and the argument list, then clear the caller's pointer |
 
