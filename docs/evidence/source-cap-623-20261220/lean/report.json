@@ -1,0 +1,1591 @@
+{
+  "lean": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "options": [
+    "-j2",
+    "-M8192",
+    "-DwarningAsError=true",
+    "-DmaxErrors=1"
+  ],
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "rss_stop_kib": 9000000,
+  "modules": {
+    "Lexical": {
+      "sha256": "bd6025d6dc26fd8d984de90bc4a00b63e30d76c27e3db086358aeaa5712ad372",
+      "deps": []
+    },
+    "Admission": {
+      "sha256": "7c756102bc689b108aa0d5b2c41a68868d07f21230282891d776ef0994f2faf2",
+      "deps": [
+        "Lexical"
+      ]
+    },
+    "ApplicationUnits": {
+      "sha256": "3ba99dac0543769d68140bf9d330b039dc0e756d35a67a847d10c177e1031b19",
+      "deps": [
+        "Admission"
+      ]
+    },
+    "Cursor": {
+      "sha256": "c5316bac7eb2a733fcda3787d23ee16e8e3b963ef31f6b7e26d285eb7e517ac3",
+      "deps": [
+        "Admission"
+      ]
+    },
+    "SourceLexer": {
+      "sha256": "6c2824f4ed5b303b3a3f3ec94d8cdb650ffbd86103eef842a32a3c6f3755a8eb",
+      "deps": [
+        "Cursor"
+      ]
+    },
+    "SourceDeclarations": {
+      "sha256": "8fa7137ece364ade168a57abb4532e4f108eb9794f287c8d7bc69e9e12cb4dee",
+      "deps": [
+        "SourceLexer"
+      ]
+    },
+    "OutputLiteral": {
+      "sha256": "63719bdceb215f79a6fa02aec7bf41623d28aa844352f157ac40e1a4b679145d",
+      "deps": [
+        "Admission"
+      ]
+    },
+    "OutputAdmission": {
+      "sha256": "b678cf9396870c7cb13ec37bdc354e889b2956c44c391849c68b6b7c522569db",
+      "deps": [
+        "OutputLiteral",
+        "Cursor"
+      ]
+    },
+    "NamedIdentifier": {
+      "sha256": "05ac428b0f75719c90e54029c534b3c6d6b1cd78546ba1cdf3825ca98e61c2a1",
+      "deps": [
+        "OutputAdmission"
+      ]
+    },
+    "NamedAdmission": {
+      "sha256": "fbf7a0fb66379c528e6bc3029a091e6f4bc075251bc077836a57bf41950f3178",
+      "deps": [
+        "NamedIdentifier"
+      ]
+    },
+    "ArgumentsAdmission": {
+      "sha256": "b9bb6ac3b3c1205e0759a71da1c865825cbaab0bcb9c19b88a1036b280090a00",
+      "deps": [
+        "NamedAdmission"
+      ]
+    },
+    "GuardedDecimal": {
+      "sha256": "f175f15079ce5de803b3c1046f96536da970408710c1a0e6f3470701f62d1403",
+      "deps": [
+        "ArgumentsAdmission"
+      ]
+    },
+    "GuardedAdmission": {
+      "sha256": "8ee64282645d8ee75958f13bd441df12add230fcbaa2233fe821fbe97b09cc0b",
+      "deps": [
+        "GuardedDecimal"
+      ]
+    },
+    "OutputRuntime": {
+      "sha256": "8de398702eaafc91bfac211826d603884f33cf17ca8e978a1b20e7bede58a77b",
+      "deps": [
+        "OutputLiteral"
+      ]
+    },
+    "NamedSemantics": {
+      "sha256": "beb0d6b4a811c1dd8837da572551b20c29555e548b5d9c1518164272c4817db6",
+      "deps": [
+        "NamedAdmission",
+        "OutputRuntime"
+      ]
+    },
+    "ArgumentsRuntime": {
+      "sha256": "87867202b99df189cacd07b545355c20ddb05cc4ea0b8e3a37491513c79e9054",
+      "deps": [
+        "OutputRuntime"
+      ]
+    },
+    "GuardedSemantics": {
+      "sha256": "d4fbca0c34e1f68c9846d4712200e70bbe1a917e6be13f3c027d795742ef3a34",
+      "deps": [
+        "GuardedAdmission",
+        "NamedSemantics",
+        "ArgumentsRuntime"
+      ]
+    },
+    "GuardedMain": {
+      "sha256": "822f5a80af141fe29631cde65191783c0b744c66ff5d03b41dd77abe843ae22a",
+      "deps": [
+        "GuardedSemantics"
+      ]
+    },
+    "Semantics": {
+      "sha256": "e48c78320442bad705f45007677bb3adddabdf38e37bf61d9a2527319fe5d89c",
+      "deps": [
+        "Admission"
+      ]
+    },
+    "GuardedObligations": {
+      "sha256": "faf60e9a3b6672f2e21a78c61736e451511c5f49f3b67f22f5be69aa00ed8912",
+      "deps": [
+        "GuardedSemantics",
+        "Semantics"
+      ]
+    },
+    "GuardedExamples": {
+      "sha256": "ec2030763d6ae94a152701015135849ec6bc5a53c4cf071d40f6a908817239b1",
+      "deps": [
+        "GuardedMain",
+        "GuardedObligations"
+      ]
+    }
+  },
+  "source": "23c14e91a90bd862233b40f2caa43c572b5be7b4",
+  "scripts": {
+    "01-cut.patch": "042bfe29a841eafd6ead6e6109f1b5f8f4ff9d4c9b9f8794e06adb80dd9000cf",
+    "02-admitted.patch": "185936d61617553bda5e97da404f9d74be85b2253d76a256d80d0d0e2990a481",
+    "03-entries.patch": "db8a7e54d64789ba403489f33237bb112b4f9b553d041ca6c9803f729eca12fb",
+    "04-pack.patch": "fe8ce16fdb2965ca22fba0a5ba3153463caa89181ad152086442016c65becef3",
+    "05-payload.patch": "d9ef6b9bf7aab81af04ab4ebb31b54f74505f40e15de0bb2caf1e648bf5c6a0e",
+    "06-default.patch": "3703d3d776d197939d97bef7a6c7f1dfd4a4a74c203bbcbe8c83b25fe2354a1d",
+    "07-capacity.patch": "a01656960d874eb9146acdb23318a4ac6f68fdc35ee4beb85ca0ce33e58316db",
+    "08-ranges.patch": "79a2a7d88c0da589768460b01bb1ea630ecc6460eea5af799dae7a7e565f0b2b",
+    "09-discharge.patch": "b4265c1af4d74c95ed883f2d9dce67cbbbd405ed196b2ee18c9d344dcc927a9a",
+    "Audit.lean": "cfba63a2c0ea0ed44308366179f319fa4616f05133d9d6b43aeb6c6adfc67a24",
+    "FiniteWitness.lean": "456b0ae213546909aa8a1cc08fdb59564f4a45aa9de17c3e9d9d5d7f11980943",
+    "inventory.py": "0baac9524c5ee59805708bcef74ecf93debd0cfda787b2307efeb65fb32a6ca1",
+    "pins.json": "7e26670386462aa3a0432609f26d84db761fbdd331773dda11faa1cd856de0ad",
+    "replay.py": "90abd55f8ae18b6d7664eb78149a30fb1e4c2cabc78a9706626e31c830ddcdbf"
+  },
+  "runs": {
+    "baseline": {
+      "Lexical": {
+        "sha256": "bd6025d6dc26fd8d984de90bc4a00b63e30d76c27e3db086358aeaa5712ad372",
+        "key": "5f59148a6fb1b3d9f6200ad5ffe2d773149d4ead8328f7732577b3af0f6a28e5",
+        "exit": 0,
+        "seconds": 0.962,
+        "peak_kib": 479104,
+        "output": ""
+      },
+      "Admission": {
+        "sha256": "7c756102bc689b108aa0d5b2c41a68868d07f21230282891d776ef0994f2faf2",
+        "key": "f181785d60424c65360aef2f3277f0b5aeb38bd0887c602760069970898e9a93",
+        "exit": 0,
+        "seconds": 0.758,
+        "peak_kib": 473088,
+        "output": ""
+      },
+      "ApplicationUnits": {
+        "sha256": "3ba99dac0543769d68140bf9d330b039dc0e756d35a67a847d10c177e1031b19",
+        "key": "a60536c68c0243db72f8436f4dd93285e448f9a1ff584c5e1c8aaa71c9c09a10",
+        "exit": 0,
+        "seconds": 1.061,
+        "peak_kib": 487112,
+        "output": ""
+      },
+      "Cursor": {
+        "sha256": "c5316bac7eb2a733fcda3787d23ee16e8e3b963ef31f6b7e26d285eb7e517ac3",
+        "key": "8bf7e4a5ff0d907911fd84f318d6cd68dcd193142e6e3ce09ee03877feb08a37",
+        "exit": 0,
+        "seconds": 1.264,
+        "peak_kib": 491092,
+        "output": ""
+      },
+      "SourceLexer": {
+        "sha256": "6c2824f4ed5b303b3a3f3ec94d8cdb650ffbd86103eef842a32a3c6f3755a8eb",
+        "key": "56cf98569cc4c6922b2e6fc53a6b5ffc17927a649661c67555837cf02197b20c",
+        "exit": 0,
+        "seconds": 2.774,
+        "peak_kib": 663860,
+        "output": ""
+      },
+      "SourceDeclarations": {
+        "sha256": "8fa7137ece364ade168a57abb4532e4f108eb9794f287c8d7bc69e9e12cb4dee",
+        "key": "94f70a2452bd05a101ee98fc008fdf5aa2fca7f5174d3aee7fc646b63180e668",
+        "exit": 0,
+        "seconds": 0.806,
+        "peak_kib": 469052,
+        "output": ""
+      },
+      "OutputLiteral": {
+        "sha256": "63719bdceb215f79a6fa02aec7bf41623d28aa844352f157ac40e1a4b679145d",
+        "key": "4a3ac628d88764234da9a926758a1dc1ab4f3b78aedc445be264528e58055d94",
+        "exit": 0,
+        "seconds": 0.605,
+        "peak_kib": 456392,
+        "output": ""
+      },
+      "OutputAdmission": {
+        "sha256": "b678cf9396870c7cb13ec37bdc354e889b2956c44c391849c68b6b7c522569db",
+        "key": "54f637a4e9069a6380d0597bfb38bb206b334d7cf51508f475498c2d5f3f7ae8",
+        "exit": 0,
+        "seconds": 1.211,
+        "peak_kib": 494152,
+        "output": ""
+      },
+      "NamedIdentifier": {
+        "sha256": "05ac428b0f75719c90e54029c534b3c6d6b1cd78546ba1cdf3825ca98e61c2a1",
+        "key": "7516769abde7f81e4b5298807e88664c94af1c10dc9e034ca4deb9fac25d8f3f",
+        "exit": 0,
+        "seconds": 1.369,
+        "peak_kib": 497784,
+        "output": ""
+      },
+      "NamedAdmission": {
+        "sha256": "fbf7a0fb66379c528e6bc3029a091e6f4bc075251bc077836a57bf41950f3178",
+        "key": "a8243d5dc4e7dfaa6296cb5d6a6f8110cb8193b3b6bf2c54d1ef3fe98724f8ef",
+        "exit": 0,
+        "seconds": 1.163,
+        "peak_kib": 499040,
+        "output": ""
+      },
+      "ArgumentsAdmission": {
+        "sha256": "b9bb6ac3b3c1205e0759a71da1c865825cbaab0bcb9c19b88a1036b280090a00",
+        "key": "299700dd1ffb5a919f8c1efb349155e55c70a6f5cf201834e5d16eb25391ae25",
+        "exit": 0,
+        "seconds": 1.066,
+        "peak_kib": 496084,
+        "output": ""
+      },
+      "GuardedDecimal": {
+        "sha256": "f175f15079ce5de803b3c1046f96536da970408710c1a0e6f3470701f62d1403",
+        "key": "97a864ea68da2abdf7b41479070bccb52af1da72ded7f8e2d1f9eb070c76bbf8",
+        "exit": 0,
+        "seconds": 1.123,
+        "peak_kib": 490932,
+        "output": ""
+      },
+      "GuardedAdmission": {
+        "sha256": "8ee64282645d8ee75958f13bd441df12add230fcbaa2233fe821fbe97b09cc0b",
+        "key": "998ae743ddc05007a1838f3d611f7d049301f625f8d06440cf75c2d1e5ade33c",
+        "exit": 0,
+        "seconds": 1.423,
+        "peak_kib": 517792,
+        "output": ""
+      },
+      "OutputRuntime": {
+        "sha256": "8de398702eaafc91bfac211826d603884f33cf17ca8e978a1b20e7bede58a77b",
+        "key": "c97941228446e23c7005456888320ea4598355eda6172dea5ef52c1a777330fe",
+        "exit": 0,
+        "seconds": 1.319,
+        "peak_kib": 498500,
+        "output": ""
+      },
+      "NamedSemantics": {
+        "sha256": "beb0d6b4a811c1dd8837da572551b20c29555e548b5d9c1518164272c4817db6",
+        "key": "6b0277691886156b09464d30ae76ebed63f526053962b37a24dab20427255779",
+        "exit": 0,
+        "seconds": 0.961,
+        "peak_kib": 484008,
+        "output": ""
+      },
+      "ArgumentsRuntime": {
+        "sha256": "87867202b99df189cacd07b545355c20ddb05cc4ea0b8e3a37491513c79e9054",
+        "key": "5dacc3e10b7504876402cc424adfd964d1ec27f3a2c7aefacd51f3ccdb9917c9",
+        "exit": 0,
+        "seconds": 1.369,
+        "peak_kib": 500060,
+        "output": ""
+      },
+      "GuardedSemantics": {
+        "sha256": "d4fbca0c34e1f68c9846d4712200e70bbe1a917e6be13f3c027d795742ef3a34",
+        "key": "8e4f12b54dd6102c5e0b078e1d10a97abee20a0e31e156de2745713f83b32380",
+        "exit": 0,
+        "seconds": 1.375,
+        "peak_kib": 506904,
+        "output": ""
+      },
+      "GuardedMain": {
+        "sha256": "822f5a80af141fe29631cde65191783c0b744c66ff5d03b41dd77abe843ae22a",
+        "key": "858559a6cf1a7d5dc3b36e95af92e2b1fb56ae97df070af727d105d2f0fcb64e",
+        "exit": 0,
+        "seconds": 1.823,
+        "peak_kib": 505164,
+        "output": ""
+      },
+      "Semantics": {
+        "sha256": "e48c78320442bad705f45007677bb3adddabdf38e37bf61d9a2527319fe5d89c",
+        "key": "f6a36036a596808f43913d067ee5837ab21f7d496df9396fee28bdfc7175f3d1",
+        "exit": 0,
+        "seconds": 1.115,
+        "peak_kib": 484964,
+        "output": ""
+      },
+      "GuardedObligations": {
+        "sha256": "faf60e9a3b6672f2e21a78c61736e451511c5f49f3b67f22f5be69aa00ed8912",
+        "key": "f25217a696fab0b7502ea4c8ef6d00e9f4f62c927e973f518f2f0cf8f9a6633a",
+        "exit": 0,
+        "seconds": 0.856,
+        "peak_kib": 480476,
+        "output": ""
+      },
+      "GuardedExamples": {
+        "sha256": "ec2030763d6ae94a152701015135849ec6bc5a53c4cf071d40f6a908817239b1",
+        "key": "d83ef90b0f946045dbdd7aa7966adf9a19386d7f6bd6592d05243b6ff26bcb98",
+        "exit": 0,
+        "seconds": 12.501,
+        "peak_kib": 2385764,
+        "output": ""
+      }
+    },
+    "01-cut": {
+      "Lexical": {
+        "sha256": "bd6025d6dc26fd8d984de90bc4a00b63e30d76c27e3db086358aeaa5712ad372",
+        "key": "5f59148a6fb1b3d9f6200ad5ffe2d773149d4ead8328f7732577b3af0f6a28e5",
+        "reused": "baseline",
+        "exit": 0
+      },
+      "Admission": {
+        "sha256": "715021c17747472d057ae56d4d4a0cee9d625e58f12bce6e0d67f3966b8c8464",
+        "key": "029e490a04a9570d8d0a694a95c71ef632c0461ad5403ff91583b40176d91aa8",
+        "exit": 1,
+        "seconds": 0.809,
+        "peak_kib": 462968,
+        "output": "Silver/Admission.lean:129:54: error: Application type mismatch: The argument\n  h.right.left\nhas type\n  \u2200 (c : Nat), c \u2208 source \u2192 allowedCharacter c = true\nbut is expected to have type\n  List.length source \u2264 4096\nin the application\n  \u27e8h.left, h.right.left\u27e9\n"
+      },
+      "ApplicationUnits": {
+        "sha256": "3ba99dac0543769d68140bf9d330b039dc0e756d35a67a847d10c177e1031b19",
+        "blocked": [
+          "Admission"
+        ]
+      },
+      "Cursor": {
+        "sha256": "c5316bac7eb2a733fcda3787d23ee16e8e3b963ef31f6b7e26d285eb7e517ac3",
+        "blocked": [
+          "Admission"
+        ]
+      },
+      "SourceLexer": {
+        "sha256": "6c2824f4ed5b303b3a3f3ec94d8cdb650ffbd86103eef842a32a3c6f3755a8eb",
+        "blocked": [
+          "Cursor"
+        ]
+      },
+      "SourceDeclarations": {
+        "sha256": "8fa7137ece364ade168a57abb4532e4f108eb9794f287c8d7bc69e9e12cb4dee",
+        "blocked": [
+          "SourceLexer"
+        ]
+      },
+      "OutputLiteral": {
+        "sha256": "63719bdceb215f79a6fa02aec7bf41623d28aa844352f157ac40e1a4b679145d",
+        "blocked": [
+          "Admission"
+        ]
+      },
+      "OutputAdmission": {
+        "sha256": "b678cf9396870c7cb13ec37bdc354e889b2956c44c391849c68b6b7c522569db",
+        "blocked": [
+          "OutputLiteral",
+          "Cursor"
+        ]
+      },
+      "NamedIdentifier": {
+        "sha256": "05ac428b0f75719c90e54029c534b3c6d6b1cd78546ba1cdf3825ca98e61c2a1",
+        "blocked": [
+          "OutputAdmission"
+        ]
+      },
+      "NamedAdmission": {
+        "sha256": "fbf7a0fb66379c528e6bc3029a091e6f4bc075251bc077836a57bf41950f3178",
+        "blocked": [
+          "NamedIdentifier"
+        ]
+      },
+      "ArgumentsAdmission": {
+        "sha256": "b9bb6ac3b3c1205e0759a71da1c865825cbaab0bcb9c19b88a1036b280090a00",
+        "blocked": [
+          "NamedAdmission"
+        ]
+      },
+      "GuardedDecimal": {
+        "sha256": "f175f15079ce5de803b3c1046f96536da970408710c1a0e6f3470701f62d1403",
+        "blocked": [
+          "ArgumentsAdmission"
+        ]
+      },
+      "GuardedAdmission": {
+        "sha256": "8ee64282645d8ee75958f13bd441df12add230fcbaa2233fe821fbe97b09cc0b",
+        "blocked": [
+          "GuardedDecimal"
+        ]
+      },
+      "OutputRuntime": {
+        "sha256": "8de398702eaafc91bfac211826d603884f33cf17ca8e978a1b20e7bede58a77b",
+        "blocked": [
+          "OutputLiteral"
+        ]
+      },
+      "NamedSemantics": {
+        "sha256": "beb0d6b4a811c1dd8837da572551b20c29555e548b5d9c1518164272c4817db6",
+        "blocked": [
+          "NamedAdmission",
+          "OutputRuntime"
+        ]
+      },
+      "ArgumentsRuntime": {
+        "sha256": "87867202b99df189cacd07b545355c20ddb05cc4ea0b8e3a37491513c79e9054",
+        "blocked": [
+          "OutputRuntime"
+        ]
+      },
+      "GuardedSemantics": {
+        "sha256": "d4fbca0c34e1f68c9846d4712200e70bbe1a917e6be13f3c027d795742ef3a34",
+        "blocked": [
+          "GuardedAdmission",
+          "NamedSemantics",
+          "ArgumentsRuntime"
+        ]
+      },
+      "GuardedMain": {
+        "sha256": "822f5a80af141fe29631cde65191783c0b744c66ff5d03b41dd77abe843ae22a",
+        "blocked": [
+          "GuardedSemantics"
+        ]
+      },
+      "Semantics": {
+        "sha256": "e48c78320442bad705f45007677bb3adddabdf38e37bf61d9a2527319fe5d89c",
+        "blocked": [
+          "Admission"
+        ]
+      },
+      "GuardedObligations": {
+        "sha256": "faf60e9a3b6672f2e21a78c61736e451511c5f49f3b67f22f5be69aa00ed8912",
+        "blocked": [
+          "GuardedSemantics",
+          "Semantics"
+        ]
+      },
+      "GuardedExamples": {
+        "sha256": "ec2030763d6ae94a152701015135849ec6bc5a53c4cf071d40f6a908817239b1",
+        "blocked": [
+          "GuardedMain",
+          "GuardedObligations"
+        ]
+      }
+    },
+    "02-admitted": {
+      "Lexical": {
+        "sha256": "bd6025d6dc26fd8d984de90bc4a00b63e30d76c27e3db086358aeaa5712ad372",
+        "key": "5f59148a6fb1b3d9f6200ad5ffe2d773149d4ead8328f7732577b3af0f6a28e5",
+        "reused": "baseline",
+        "exit": 0
+      },
+      "Admission": {
+        "sha256": "1d29b681737494b76f0196df6f1cd5c17f0532dea76f8a24275c4d41c8a0089e",
+        "key": "f3fd0202f8e223d7c757938c4d0dd932a5bf0f2467b245a8359fab431a559683",
+        "exit": 0,
+        "seconds": 0.858,
+        "peak_kib": 472100,
+        "output": ""
+      },
+      "ApplicationUnits": {
+        "sha256": "3ba99dac0543769d68140bf9d330b039dc0e756d35a67a847d10c177e1031b19",
+        "key": "99edaa01d4eb43a4506c43a1071b8ac3e3af4816628c650d4307285697bb8163",
+        "exit": 0,
+        "seconds": 1.069,
+        "peak_kib": 486532,
+        "output": ""
+      },
+      "Cursor": {
+        "sha256": "c5316bac7eb2a733fcda3787d23ee16e8e3b963ef31f6b7e26d285eb7e517ac3",
+        "key": "9003510e98ed87f0979aa8b04dbb4d20a966435c4aede611c3ade1a709b9c08e",
+        "exit": 1,
+        "seconds": 1.218,
+        "peak_kib": 480948,
+        "output": "Silver/Cursor.lean:291:2: error: Type mismatch: After simplification, term\n  congrArg\n    (fun result =>\n      decide (0 < List.length source \u2227 List.length source \u2264 maxSourceLength) && List.all source allowedCharacter &&\n        result)\n    hs\n has type\n  (decide (0 < List.length source) && decide (List.length source \u2264 maxSourceLength) &&\n        List.all source allowedCharacter &&\n      suffixMatches source 1 requiredTokens) =\n    (decide (0 < List.length source) && decide (List.length source \u2264 maxSourceLength) &&\n        List.all source allowedCharacter &&\n      Silver.suffixMatches requiredTokens source)\nbut is expected to have type\n  (decide (0 < List.length source) && decide (List.length source \u2264 maxSourceLength) &&\n        List.all source allowedCharacter &&\n      suffixMatches source 1 requiredTokens) =\n    (decide (0 < List.length source) && List.all source allowedCharacter && Silver.suffixMatches requiredTokens source)\n"
+      },
+      "SourceLexer": {
+        "sha256": "6c2824f4ed5b303b3a3f3ec94d8cdb650ffbd86103eef842a32a3c6f3755a8eb",
+        "blocked": [
+          "Cursor"
+        ]
+      },
+      "SourceDeclarations": {
+        "sha256": "8fa7137ece364ade168a57abb4532e4f108eb9794f287c8d7bc69e9e12cb4dee",
+        "blocked": [
+          "SourceLexer"
+        ]
+      },
+      "OutputLiteral": {
+        "sha256": "63719bdceb215f79a6fa02aec7bf41623d28aa844352f157ac40e1a4b679145d",
+        "key": "e2a01818847218f690de94ed3adf0a2b00652b5c42e529a26826cc655e18db7f",
+        "exit": 0,
+        "seconds": 0.605,
+        "peak_kib": 457904,
+        "output": ""
+      },
+      "OutputAdmission": {
+        "sha256": "b678cf9396870c7cb13ec37bdc354e889b2956c44c391849c68b6b7c522569db",
+        "blocked": [
+          "Cursor"
+        ]
+      },
+      "NamedIdentifier": {
+        "sha256": "05ac428b0f75719c90e54029c534b3c6d6b1cd78546ba1cdf3825ca98e61c2a1",
+        "blocked": [
+          "OutputAdmission"
+        ]
+      },
+      "NamedAdmission": {
+        "sha256": "fbf7a0fb66379c528e6bc3029a091e6f4bc075251bc077836a57bf41950f3178",
+        "blocked": [
+          "NamedIdentifier"
+        ]
+      },
+      "ArgumentsAdmission": {
+        "sha256": "b9bb6ac3b3c1205e0759a71da1c865825cbaab0bcb9c19b88a1036b280090a00",
+        "blocked": [
+          "NamedAdmission"
+        ]
+      },
+      "GuardedDecimal": {
+        "sha256": "f175f15079ce5de803b3c1046f96536da970408710c1a0e6f3470701f62d1403",
+        "blocked": [
+          "ArgumentsAdmission"
+        ]
+      },
+      "GuardedAdmission": {
+        "sha256": "8ee64282645d8ee75958f13bd441df12add230fcbaa2233fe821fbe97b09cc0b",
+        "blocked": [
+          "GuardedDecimal"
+        ]
+      },
+      "OutputRuntime": {
+        "sha256": "8de398702eaafc91bfac211826d603884f33cf17ca8e978a1b20e7bede58a77b",
+        "key": "ca75b60c9ce5682d998a24e8f3d64409d372d1c148fc50515edc02886b5eacbb",
+        "exit": 0,
+        "seconds": 1.315,
+        "peak_kib": 499508,
+        "output": ""
+      },
+      "NamedSemantics": {
+        "sha256": "beb0d6b4a811c1dd8837da572551b20c29555e548b5d9c1518164272c4817db6",
+        "blocked": [
+          "NamedAdmission"
+        ]
+      },
+      "ArgumentsRuntime": {
+        "sha256": "87867202b99df189cacd07b545355c20ddb05cc4ea0b8e3a37491513c79e9054",
+        "key": "b6650cd038406d1c78858347d1cc2c3d034dde07908ef4cebccae56c3de50c7e",
+        "exit": 0,
+        "seconds": 1.363,
+        "peak_kib": 498356,
+        "output": ""
+      },
+      "GuardedSemantics": {
+        "sha256": "d4fbca0c34e1f68c9846d4712200e70bbe1a917e6be13f3c027d795742ef3a34",
+        "blocked": [
+          "GuardedAdmission",
+          "NamedSemantics"
+        ]
+      },
+      "GuardedMain": {
+        "sha256": "822f5a80af141fe29631cde65191783c0b744c66ff5d03b41dd77abe843ae22a",
+        "blocked": [
+          "GuardedSemantics"
+        ]
+      },
+      "Semantics": {
+        "sha256": "e48c78320442bad705f45007677bb3adddabdf38e37bf61d9a2527319fe5d89c",
+        "key": "565bb458d4593bc80dfcf88a7cd09c7bb11a4124cff6e7432ed747ecf5113859",
+        "exit": 1,
+        "seconds": 1.012,
+        "peak_kib": 472596,
+        "output": "Silver/Semantics.lean:69:8: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression\n  h.right.right\nhas type `Parsed requiredTokens source` which is not a one-constructor inductive type.\n"
+      },
+      "GuardedObligations": {
+        "sha256": "faf60e9a3b6672f2e21a78c61736e451511c5f49f3b67f22f5be69aa00ed8912",
+        "blocked": [
+          "GuardedSemantics",
+          "Semantics"
+        ]
+      },
+      "GuardedExamples": {
+        "sha256": "ec2030763d6ae94a152701015135849ec6bc5a53c4cf071d40f6a908817239b1",
+        "blocked": [
+          "GuardedMain",
+          "GuardedObligations"
+        ]
+      }
+    },
+    "03-entries": {
+      "Lexical": {
+        "sha256": "bd6025d6dc26fd8d984de90bc4a00b63e30d76c27e3db086358aeaa5712ad372",
+        "key": "5f59148a6fb1b3d9f6200ad5ffe2d773149d4ead8328f7732577b3af0f6a28e5",
+        "reused": "baseline",
+        "exit": 0
+      },
+      "Admission": {
+        "sha256": "1d29b681737494b76f0196df6f1cd5c17f0532dea76f8a24275c4d41c8a0089e",
+        "key": "f3fd0202f8e223d7c757938c4d0dd932a5bf0f2467b245a8359fab431a559683",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "ApplicationUnits": {
+        "sha256": "97f9d90ac5674e4070712d93f95bd746e37165acab6c497df87d84586e538641",
+        "key": "6298495c94fad69563c0d3601a0e4d26fa7646664497c969e99f311cd3b09c45",
+        "exit": 1,
+        "seconds": 0.81,
+        "peak_kib": 466048,
+        "output": "Silver/ApplicationUnits.lean:74:22: error: Tactic `cases` failed with a nested error:\nDependent elimination failed: Failed to solve equation\n  List.length main = 1\nat case `Nat.le.refl`\nSilver/ApplicationUnits.lean:105:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting\n"
+      },
+      "Cursor": {
+        "sha256": "30210b5973fa6d849f2702a99820fec2aa09d8e0a42a424b055d5b5c60c92f6f",
+        "key": "315a28bebbf64b62f5c1a375e33a7b30b608fdd2e29716aeda9a468431a34cdd",
+        "exit": 0,
+        "seconds": 1.167,
+        "peak_kib": 491076,
+        "output": ""
+      },
+      "SourceLexer": {
+        "sha256": "6c2824f4ed5b303b3a3f3ec94d8cdb650ffbd86103eef842a32a3c6f3755a8eb",
+        "key": "79cbdc252459e98ca60aa40f73b95565a5b6998ccb4a3638f030a21d4507b64f",
+        "exit": 0,
+        "seconds": 2.928,
+        "peak_kib": 662512,
+        "output": ""
+      },
+      "SourceDeclarations": {
+        "sha256": "8fa7137ece364ade168a57abb4532e4f108eb9794f287c8d7bc69e9e12cb4dee",
+        "key": "935c653f3b84e669b01bd4d4699d39c1568566df6ad1aec66233d7947a64b50f",
+        "exit": 0,
+        "seconds": 0.756,
+        "peak_kib": 467200,
+        "output": ""
+      },
+      "OutputLiteral": {
+        "sha256": "63719bdceb215f79a6fa02aec7bf41623d28aa844352f157ac40e1a4b679145d",
+        "key": "e2a01818847218f690de94ed3adf0a2b00652b5c42e529a26826cc655e18db7f",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "OutputAdmission": {
+        "sha256": "b678cf9396870c7cb13ec37bdc354e889b2956c44c391849c68b6b7c522569db",
+        "key": "e31674c9b6a7f60b7a3df75c7045b555e31709b08f57351c600a65a99bbae0a5",
+        "exit": 0,
+        "seconds": 1.173,
+        "peak_kib": 493600,
+        "output": ""
+      },
+      "NamedIdentifier": {
+        "sha256": "05ac428b0f75719c90e54029c534b3c6d6b1cd78546ba1cdf3825ca98e61c2a1",
+        "key": "fbfcb93b7a96730d75e2d469eaeb2e79d6692a356fea17f970bb1d47f9fb1d48",
+        "exit": 0,
+        "seconds": 1.318,
+        "peak_kib": 498268,
+        "output": ""
+      },
+      "NamedAdmission": {
+        "sha256": "fbf7a0fb66379c528e6bc3029a091e6f4bc075251bc077836a57bf41950f3178",
+        "key": "dbc15b07d1a507df472ec3bf739986eaeb946cd794a8d939da41a1d1dce79354",
+        "exit": 0,
+        "seconds": 1.116,
+        "peak_kib": 498872,
+        "output": ""
+      },
+      "ArgumentsAdmission": {
+        "sha256": "b9bb6ac3b3c1205e0759a71da1c865825cbaab0bcb9c19b88a1036b280090a00",
+        "key": "6eed5335592ef14a29ea9f0de39209657589f95751561a6cde1231c110577055",
+        "exit": 0,
+        "seconds": 1.11,
+        "peak_kib": 493948,
+        "output": ""
+      },
+      "GuardedDecimal": {
+        "sha256": "f175f15079ce5de803b3c1046f96536da970408710c1a0e6f3470701f62d1403",
+        "key": "cf7512486ef933297afc0873c32d67f9f18929f6b797d19a959ba2d6e734ac40",
+        "exit": 0,
+        "seconds": 1.117,
+        "peak_kib": 491780,
+        "output": ""
+      },
+      "GuardedAdmission": {
+        "sha256": "e7bf24bf2b82a8535943223e072a386ce6c1fe4982d577841f84908b68f2c481",
+        "key": "9a4d24086ddf5ddc8aa57c7239f71dc36cfd79af255ad634cd6c6eb1ba17d7f5",
+        "exit": 0,
+        "seconds": 1.423,
+        "peak_kib": 516108,
+        "output": ""
+      },
+      "OutputRuntime": {
+        "sha256": "8de398702eaafc91bfac211826d603884f33cf17ca8e978a1b20e7bede58a77b",
+        "key": "ca75b60c9ce5682d998a24e8f3d64409d372d1c148fc50515edc02886b5eacbb",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "NamedSemantics": {
+        "sha256": "beb0d6b4a811c1dd8837da572551b20c29555e548b5d9c1518164272c4817db6",
+        "key": "b70a81f47901cd60a916b6d77d1bf43bebed88dc51ff29e0f57f4e71646995df",
+        "exit": 0,
+        "seconds": 0.914,
+        "peak_kib": 482716,
+        "output": ""
+      },
+      "ArgumentsRuntime": {
+        "sha256": "87867202b99df189cacd07b545355c20ddb05cc4ea0b8e3a37491513c79e9054",
+        "key": "b6650cd038406d1c78858347d1cc2c3d034dde07908ef4cebccae56c3de50c7e",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "GuardedSemantics": {
+        "sha256": "d4fbca0c34e1f68c9846d4712200e70bbe1a917e6be13f3c027d795742ef3a34",
+        "key": "9547732e772cf591e80072ce28316701740a8f2cf73aa236d3a97409ed8366d3",
+        "exit": 1,
+        "seconds": 1.212,
+        "peak_kib": 489884,
+        "output": "Silver/GuardedSemantics.lean:207:2: error: Tactic `generalize` failed: result is not type correct\n  Parsed source requiredTokens 1 1 { } 0 0 \u22ef.1 \u2192 \u2203 program, SourceMeaning source program\n\nsource : Source\nmember : Member source\n\u22a2 \u2203 program, SourceMeaning source program\nSilver/GuardedSemantics.lean:250:30: error: maximum number of errors (1; from option `maxErrors`) reached, exiting\n"
+      },
+      "GuardedMain": {
+        "sha256": "822f5a80af141fe29631cde65191783c0b744c66ff5d03b41dd77abe843ae22a",
+        "blocked": [
+          "GuardedSemantics"
+        ]
+      },
+      "Semantics": {
+        "sha256": "5af8412b3b239c71c6fe2d6b71da7665895be24a24751aa39ddad4812d55b193",
+        "key": "bd18bf6b16fd5a5ed1eafac4b637c78bd053e1ab3bfd538b5381fb15a9125465",
+        "exit": 0,
+        "seconds": 1.069,
+        "peak_kib": 485308,
+        "output": ""
+      },
+      "GuardedObligations": {
+        "sha256": "faf60e9a3b6672f2e21a78c61736e451511c5f49f3b67f22f5be69aa00ed8912",
+        "blocked": [
+          "GuardedSemantics"
+        ]
+      },
+      "GuardedExamples": {
+        "sha256": "ec2030763d6ae94a152701015135849ec6bc5a53c4cf071d40f6a908817239b1",
+        "blocked": [
+          "GuardedMain",
+          "GuardedObligations"
+        ]
+      }
+    },
+    "04-pack": {
+      "Lexical": {
+        "sha256": "bd6025d6dc26fd8d984de90bc4a00b63e30d76c27e3db086358aeaa5712ad372",
+        "key": "5f59148a6fb1b3d9f6200ad5ffe2d773149d4ead8328f7732577b3af0f6a28e5",
+        "reused": "baseline",
+        "exit": 0
+      },
+      "Admission": {
+        "sha256": "1d29b681737494b76f0196df6f1cd5c17f0532dea76f8a24275c4d41c8a0089e",
+        "key": "f3fd0202f8e223d7c757938c4d0dd932a5bf0f2467b245a8359fab431a559683",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "ApplicationUnits": {
+        "sha256": "66038c90dd27dfad57d82ed9771b22fa3fa0e49eb89f49e033ff5c2424a26ea3",
+        "key": "226ac44d9c148d77cdded166ca37320d1cb2f69f2fd736d92ffd4c9825e303c7",
+        "exit": 1,
+        "seconds": 0.862,
+        "peak_kib": 471040,
+        "output": "Silver/ApplicationUnits.lean:104:2: error: 'change' tactic failed, pattern\n  List.take (List.length specification + List.length body + List.length main) (specification ++ body ++ main ++ ?m.13) =\n    ?m.39\nis not definitionally equal to target\n  List.take (pack specification body main).used (pack specification body main).pool = specification ++ body ++ main\nSilver/ApplicationUnits.lean:114:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting\n"
+      },
+      "Cursor": {
+        "sha256": "30210b5973fa6d849f2702a99820fec2aa09d8e0a42a424b055d5b5c60c92f6f",
+        "key": "315a28bebbf64b62f5c1a375e33a7b30b608fdd2e29716aeda9a468431a34cdd",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "SourceLexer": {
+        "sha256": "6c2824f4ed5b303b3a3f3ec94d8cdb650ffbd86103eef842a32a3c6f3755a8eb",
+        "key": "79cbdc252459e98ca60aa40f73b95565a5b6998ccb4a3638f030a21d4507b64f",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "SourceDeclarations": {
+        "sha256": "8fa7137ece364ade168a57abb4532e4f108eb9794f287c8d7bc69e9e12cb4dee",
+        "key": "935c653f3b84e669b01bd4d4699d39c1568566df6ad1aec66233d7947a64b50f",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "OutputLiteral": {
+        "sha256": "63719bdceb215f79a6fa02aec7bf41623d28aa844352f157ac40e1a4b679145d",
+        "key": "e2a01818847218f690de94ed3adf0a2b00652b5c42e529a26826cc655e18db7f",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "OutputAdmission": {
+        "sha256": "b678cf9396870c7cb13ec37bdc354e889b2956c44c391849c68b6b7c522569db",
+        "key": "e31674c9b6a7f60b7a3df75c7045b555e31709b08f57351c600a65a99bbae0a5",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "NamedIdentifier": {
+        "sha256": "05ac428b0f75719c90e54029c534b3c6d6b1cd78546ba1cdf3825ca98e61c2a1",
+        "key": "fbfcb93b7a96730d75e2d469eaeb2e79d6692a356fea17f970bb1d47f9fb1d48",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "NamedAdmission": {
+        "sha256": "fbf7a0fb66379c528e6bc3029a091e6f4bc075251bc077836a57bf41950f3178",
+        "key": "dbc15b07d1a507df472ec3bf739986eaeb946cd794a8d939da41a1d1dce79354",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "ArgumentsAdmission": {
+        "sha256": "b9bb6ac3b3c1205e0759a71da1c865825cbaab0bcb9c19b88a1036b280090a00",
+        "key": "6eed5335592ef14a29ea9f0de39209657589f95751561a6cde1231c110577055",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "GuardedDecimal": {
+        "sha256": "f175f15079ce5de803b3c1046f96536da970408710c1a0e6f3470701f62d1403",
+        "key": "cf7512486ef933297afc0873c32d67f9f18929f6b797d19a959ba2d6e734ac40",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "GuardedAdmission": {
+        "sha256": "e7bf24bf2b82a8535943223e072a386ce6c1fe4982d577841f84908b68f2c481",
+        "key": "9a4d24086ddf5ddc8aa57c7239f71dc36cfd79af255ad634cd6c6eb1ba17d7f5",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "OutputRuntime": {
+        "sha256": "8de398702eaafc91bfac211826d603884f33cf17ca8e978a1b20e7bede58a77b",
+        "key": "ca75b60c9ce5682d998a24e8f3d64409d372d1c148fc50515edc02886b5eacbb",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "NamedSemantics": {
+        "sha256": "beb0d6b4a811c1dd8837da572551b20c29555e548b5d9c1518164272c4817db6",
+        "key": "b70a81f47901cd60a916b6d77d1bf43bebed88dc51ff29e0f57f4e71646995df",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "ArgumentsRuntime": {
+        "sha256": "87867202b99df189cacd07b545355c20ddb05cc4ea0b8e3a37491513c79e9054",
+        "key": "b6650cd038406d1c78858347d1cc2c3d034dde07908ef4cebccae56c3de50c7e",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "GuardedSemantics": {
+        "sha256": "8ff8906af1f7ad59c94307f0d69443589b6ab57f638b851f9973f1c99e863a1c",
+        "key": "84ebd79088b2233327e44c86e0dc47bfb893e3fe9eac59a3a9759515ca4762c1",
+        "exit": 1,
+        "seconds": 1.265,
+        "peak_kib": 487840,
+        "output": "Silver/GuardedSemantics.lean:250:30: error: Application type mismatch: The argument\n  meaning.left.right.left\nhas type\n  \u2200 (byte : Nat), byte \u2208 source \u2192 allowedCharacter byte = true\nbut is expected to have type\n  List.length source \u2264 maxSourceLength\nin the application\n  Nat.le_trans facts.left meaning.left.right.left\nSilver/GuardedSemantics.lean:257:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting\n"
+      },
+      "GuardedMain": {
+        "sha256": "822f5a80af141fe29631cde65191783c0b744c66ff5d03b41dd77abe843ae22a",
+        "blocked": [
+          "GuardedSemantics"
+        ]
+      },
+      "Semantics": {
+        "sha256": "5af8412b3b239c71c6fe2d6b71da7665895be24a24751aa39ddad4812d55b193",
+        "key": "bd18bf6b16fd5a5ed1eafac4b637c78bd053e1ab3bfd538b5381fb15a9125465",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "GuardedObligations": {
+        "sha256": "faf60e9a3b6672f2e21a78c61736e451511c5f49f3b67f22f5be69aa00ed8912",
+        "blocked": [
+          "GuardedSemantics"
+        ]
+      },
+      "GuardedExamples": {
+        "sha256": "ec2030763d6ae94a152701015135849ec6bc5a53c4cf071d40f6a908817239b1",
+        "blocked": [
+          "GuardedMain",
+          "GuardedObligations"
+        ]
+      }
+    },
+    "05-payload": {
+      "Lexical": {
+        "sha256": "bd6025d6dc26fd8d984de90bc4a00b63e30d76c27e3db086358aeaa5712ad372",
+        "key": "5f59148a6fb1b3d9f6200ad5ffe2d773149d4ead8328f7732577b3af0f6a28e5",
+        "reused": "baseline",
+        "exit": 0
+      },
+      "Admission": {
+        "sha256": "1d29b681737494b76f0196df6f1cd5c17f0532dea76f8a24275c4d41c8a0089e",
+        "key": "f3fd0202f8e223d7c757938c4d0dd932a5bf0f2467b245a8359fab431a559683",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "ApplicationUnits": {
+        "sha256": "d3319f545e735fd935a2e6dcd8e6f93b027a1c16bb70e355ea0de076262ab2b2",
+        "key": "07f42110b2707496e80dca963f7069c6b8225ee02ac5062ea8b03236a241999d",
+        "exit": 1,
+        "seconds": 0.962,
+        "peak_kib": 469648,
+        "output": "Silver/ApplicationUnits.lean:109:2: error: 'change' tactic failed, pattern\n  List.drop (List.length specification + List.length body + List.length main) (specification ++ body ++ main ++ ?m.12) =\n    ?m.38\nis not definitionally equal to target\n  List.drop (pack specification body main).used (pack specification body main).pool =\n    List.replicate (maxSourceLength - (pack specification body main).used) 0\nSilver/ApplicationUnits.lean:121:20: error: maximum number of errors (1; from option `maxErrors`) reached, exiting\n"
+      },
+      "Cursor": {
+        "sha256": "30210b5973fa6d849f2702a99820fec2aa09d8e0a42a424b055d5b5c60c92f6f",
+        "key": "315a28bebbf64b62f5c1a375e33a7b30b608fdd2e29716aeda9a468431a34cdd",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "SourceLexer": {
+        "sha256": "6c2824f4ed5b303b3a3f3ec94d8cdb650ffbd86103eef842a32a3c6f3755a8eb",
+        "key": "79cbdc252459e98ca60aa40f73b95565a5b6998ccb4a3638f030a21d4507b64f",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "SourceDeclarations": {
+        "sha256": "8fa7137ece364ade168a57abb4532e4f108eb9794f287c8d7bc69e9e12cb4dee",
+        "key": "935c653f3b84e669b01bd4d4699d39c1568566df6ad1aec66233d7947a64b50f",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "OutputLiteral": {
+        "sha256": "63719bdceb215f79a6fa02aec7bf41623d28aa844352f157ac40e1a4b679145d",
+        "key": "e2a01818847218f690de94ed3adf0a2b00652b5c42e529a26826cc655e18db7f",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "OutputAdmission": {
+        "sha256": "b678cf9396870c7cb13ec37bdc354e889b2956c44c391849c68b6b7c522569db",
+        "key": "e31674c9b6a7f60b7a3df75c7045b555e31709b08f57351c600a65a99bbae0a5",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "NamedIdentifier": {
+        "sha256": "05ac428b0f75719c90e54029c534b3c6d6b1cd78546ba1cdf3825ca98e61c2a1",
+        "key": "fbfcb93b7a96730d75e2d469eaeb2e79d6692a356fea17f970bb1d47f9fb1d48",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "NamedAdmission": {
+        "sha256": "fbf7a0fb66379c528e6bc3029a091e6f4bc075251bc077836a57bf41950f3178",
+        "key": "dbc15b07d1a507df472ec3bf739986eaeb946cd794a8d939da41a1d1dce79354",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "ArgumentsAdmission": {
+        "sha256": "b9bb6ac3b3c1205e0759a71da1c865825cbaab0bcb9c19b88a1036b280090a00",
+        "key": "6eed5335592ef14a29ea9f0de39209657589f95751561a6cde1231c110577055",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "GuardedDecimal": {
+        "sha256": "bc31b841ff9e9542135f1c9ff8e7d8d19d4d9a8351a289af7efdca6e5bf1a719",
+        "key": "29c613f3664353dc5c6074d11316f3490fa9cd6ed092d527478e6dfd15355a75",
+        "exit": 0,
+        "seconds": 1.219,
+        "peak_kib": 492360,
+        "output": ""
+      },
+      "GuardedAdmission": {
+        "sha256": "6ce7714fafb4c48e640592094ff72f5adc04e908071700cd38b3538c4b9477ba",
+        "key": "cfa7ee08922c8576107f31f7ed299192fa483e6d9d871b5aad81fbd8b7067ae5",
+        "exit": 0,
+        "seconds": 1.569,
+        "peak_kib": 520376,
+        "output": ""
+      },
+      "OutputRuntime": {
+        "sha256": "8de398702eaafc91bfac211826d603884f33cf17ca8e978a1b20e7bede58a77b",
+        "key": "ca75b60c9ce5682d998a24e8f3d64409d372d1c148fc50515edc02886b5eacbb",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "NamedSemantics": {
+        "sha256": "beb0d6b4a811c1dd8837da572551b20c29555e548b5d9c1518164272c4817db6",
+        "key": "b70a81f47901cd60a916b6d77d1bf43bebed88dc51ff29e0f57f4e71646995df",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "ArgumentsRuntime": {
+        "sha256": "87867202b99df189cacd07b545355c20ddb05cc4ea0b8e3a37491513c79e9054",
+        "key": "b6650cd038406d1c78858347d1cc2c3d034dde07908ef4cebccae56c3de50c7e",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "GuardedSemantics": {
+        "sha256": "c2087855988ac35ea5ecfc390367e426cada54807580aad3c4880c78cbaf77b6",
+        "key": "522d187ef41b143788972d242d2141a00cb5de59eec43bb97641a452b983c6c0",
+        "exit": 1,
+        "seconds": 1.28,
+        "peak_kib": 490724,
+        "output": "Silver/GuardedSemantics.lean:250:30: error: Application type mismatch: The argument\n  meaning.left.right.left\nhas type\n  payloadBytes source requiredTokens 1 \u2264 valueLimit\nbut is expected to have type\n  List.length source \u2264 valueLimit\nin the application\n  Nat.le_trans facts.left meaning.left.right.left\nSilver/GuardedSemantics.lean:257:2: error: maximum number of errors (1; from option `maxErrors`) reached, exiting\n"
+      },
+      "GuardedMain": {
+        "sha256": "822f5a80af141fe29631cde65191783c0b744c66ff5d03b41dd77abe843ae22a",
+        "blocked": [
+          "GuardedSemantics"
+        ]
+      },
+      "Semantics": {
+        "sha256": "5af8412b3b239c71c6fe2d6b71da7665895be24a24751aa39ddad4812d55b193",
+        "key": "bd18bf6b16fd5a5ed1eafac4b637c78bd053e1ab3bfd538b5381fb15a9125465",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "GuardedObligations": {
+        "sha256": "faf60e9a3b6672f2e21a78c61736e451511c5f49f3b67f22f5be69aa00ed8912",
+        "blocked": [
+          "GuardedSemantics"
+        ]
+      },
+      "GuardedExamples": {
+        "sha256": "ec2030763d6ae94a152701015135849ec6bc5a53c4cf071d40f6a908817239b1",
+        "blocked": [
+          "GuardedMain",
+          "GuardedObligations"
+        ]
+      }
+    },
+    "06-default": {
+      "Lexical": {
+        "sha256": "bd6025d6dc26fd8d984de90bc4a00b63e30d76c27e3db086358aeaa5712ad372",
+        "key": "5f59148a6fb1b3d9f6200ad5ffe2d773149d4ead8328f7732577b3af0f6a28e5",
+        "reused": "baseline",
+        "exit": 0
+      },
+      "Admission": {
+        "sha256": "1d29b681737494b76f0196df6f1cd5c17f0532dea76f8a24275c4d41c8a0089e",
+        "key": "f3fd0202f8e223d7c757938c4d0dd932a5bf0f2467b245a8359fab431a559683",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "ApplicationUnits": {
+        "sha256": "1322e8c23fcdb45f95d14f5da0156cf5160f2d295d67453848a5501e8c070706",
+        "key": "2b439443eca81aaff410defe73afed3a45bbfc346fb5c0b977399889ee5eb7d0",
+        "exit": 1,
+        "seconds": 0.916,
+        "peak_kib": 470360,
+        "output": "Silver/ApplicationUnits.lean:115:20: error: Invalid projection: Projections cannot be used on functions, and\n  valid.left.right\nhas function type\n  \u2200 (kind : UnitKind),\n    1 \u2264 (sources.units kind).first \u2227\n      (sources.units kind).first \u2264 sources.used + 1 \u2227\n        1 \u2264 (sources.units kind).after \u2227 (sources.units kind).after \u2264 sources.used + 1\nSilver/ApplicationUnits.lean:113:55: error: maximum number of errors (1; from option `maxErrors`) reached, exiting\n"
+      },
+      "Cursor": {
+        "sha256": "30210b5973fa6d849f2702a99820fec2aa09d8e0a42a424b055d5b5c60c92f6f",
+        "key": "315a28bebbf64b62f5c1a375e33a7b30b608fdd2e29716aeda9a468431a34cdd",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "SourceLexer": {
+        "sha256": "6c2824f4ed5b303b3a3f3ec94d8cdb650ffbd86103eef842a32a3c6f3755a8eb",
+        "key": "79cbdc252459e98ca60aa40f73b95565a5b6998ccb4a3638f030a21d4507b64f",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "SourceDeclarations": {
+        "sha256": "8fa7137ece364ade168a57abb4532e4f108eb9794f287c8d7bc69e9e12cb4dee",
+        "key": "935c653f3b84e669b01bd4d4699d39c1568566df6ad1aec66233d7947a64b50f",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "OutputLiteral": {
+        "sha256": "63719bdceb215f79a6fa02aec7bf41623d28aa844352f157ac40e1a4b679145d",
+        "key": "e2a01818847218f690de94ed3adf0a2b00652b5c42e529a26826cc655e18db7f",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "OutputAdmission": {
+        "sha256": "b678cf9396870c7cb13ec37bdc354e889b2956c44c391849c68b6b7c522569db",
+        "key": "e31674c9b6a7f60b7a3df75c7045b555e31709b08f57351c600a65a99bbae0a5",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "NamedIdentifier": {
+        "sha256": "05ac428b0f75719c90e54029c534b3c6d6b1cd78546ba1cdf3825ca98e61c2a1",
+        "key": "fbfcb93b7a96730d75e2d469eaeb2e79d6692a356fea17f970bb1d47f9fb1d48",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "NamedAdmission": {
+        "sha256": "fbf7a0fb66379c528e6bc3029a091e6f4bc075251bc077836a57bf41950f3178",
+        "key": "dbc15b07d1a507df472ec3bf739986eaeb946cd794a8d939da41a1d1dce79354",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "ArgumentsAdmission": {
+        "sha256": "b9bb6ac3b3c1205e0759a71da1c865825cbaab0bcb9c19b88a1036b280090a00",
+        "key": "6eed5335592ef14a29ea9f0de39209657589f95751561a6cde1231c110577055",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "GuardedDecimal": {
+        "sha256": "bc31b841ff9e9542135f1c9ff8e7d8d19d4d9a8351a289af7efdca6e5bf1a719",
+        "key": "29c613f3664353dc5c6074d11316f3490fa9cd6ed092d527478e6dfd15355a75",
+        "reused": "05-payload",
+        "exit": 0
+      },
+      "GuardedAdmission": {
+        "sha256": "6ce7714fafb4c48e640592094ff72f5adc04e908071700cd38b3538c4b9477ba",
+        "key": "cfa7ee08922c8576107f31f7ed299192fa483e6d9d871b5aad81fbd8b7067ae5",
+        "reused": "05-payload",
+        "exit": 0
+      },
+      "OutputRuntime": {
+        "sha256": "8de398702eaafc91bfac211826d603884f33cf17ca8e978a1b20e7bede58a77b",
+        "key": "ca75b60c9ce5682d998a24e8f3d64409d372d1c148fc50515edc02886b5eacbb",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "NamedSemantics": {
+        "sha256": "beb0d6b4a811c1dd8837da572551b20c29555e548b5d9c1518164272c4817db6",
+        "key": "b70a81f47901cd60a916b6d77d1bf43bebed88dc51ff29e0f57f4e71646995df",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "ArgumentsRuntime": {
+        "sha256": "87867202b99df189cacd07b545355c20ddb05cc4ea0b8e3a37491513c79e9054",
+        "key": "b6650cd038406d1c78858347d1cc2c3d034dde07908ef4cebccae56c3de50c7e",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "GuardedSemantics": {
+        "sha256": "83d873461781bf304c76d04ae10744e4a5f036302de53a30460c7d0425da6343",
+        "key": "a61bcdff4786af7ea41b99cc9d1287c714e8345fa0daa82beb6f84c244ec86c6",
+        "exit": 1,
+        "seconds": 1.32,
+        "peak_kib": 490088,
+        "output": "Silver/GuardedSemantics.lean:281:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  f \u2265 0\n  e \u2265 0\n  e - f \u2265 0\n  d \u2265 0\n  c \u2265 0\n  c + d - e \u2264 0\n  b \u2265 0\n  b - d \u2265 1\n  a \u2265 0\n  a - b + d - e \u2265 0\nwhere\n a := \u2191(List.length source)\n b := \u2191(List.length program.defaultValue)\n c := \u2191(List.length program.trailing)\n d := \u2191program.capacity\n e := \u2191valueLimit\n f := \u2191(payloadBytes source requiredTokens 1)\n"
+      },
+      "GuardedMain": {
+        "sha256": "822f5a80af141fe29631cde65191783c0b744c66ff5d03b41dd77abe843ae22a",
+        "blocked": [
+          "GuardedSemantics"
+        ]
+      },
+      "Semantics": {
+        "sha256": "5af8412b3b239c71c6fe2d6b71da7665895be24a24751aa39ddad4812d55b193",
+        "key": "bd18bf6b16fd5a5ed1eafac4b637c78bd053e1ab3bfd538b5381fb15a9125465",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "GuardedObligations": {
+        "sha256": "faf60e9a3b6672f2e21a78c61736e451511c5f49f3b67f22f5be69aa00ed8912",
+        "blocked": [
+          "GuardedSemantics"
+        ]
+      },
+      "GuardedExamples": {
+        "sha256": "ec2030763d6ae94a152701015135849ec6bc5a53c4cf071d40f6a908817239b1",
+        "blocked": [
+          "GuardedMain",
+          "GuardedObligations"
+        ]
+      }
+    },
+    "07-capacity": {
+      "Lexical": {
+        "sha256": "bd6025d6dc26fd8d984de90bc4a00b63e30d76c27e3db086358aeaa5712ad372",
+        "key": "5f59148a6fb1b3d9f6200ad5ffe2d773149d4ead8328f7732577b3af0f6a28e5",
+        "reused": "baseline",
+        "exit": 0
+      },
+      "Admission": {
+        "sha256": "1d29b681737494b76f0196df6f1cd5c17f0532dea76f8a24275c4d41c8a0089e",
+        "key": "f3fd0202f8e223d7c757938c4d0dd932a5bf0f2467b245a8359fab431a559683",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "ApplicationUnits": {
+        "sha256": "5bc141fda971bdae60577327f910736162ea77a1007d7921a8f408fca301a2f0",
+        "key": "1ddc1bf421c23f7cb2bfbb174d0f6496e6070a40d51377b64451b3b186253703",
+        "exit": 1,
+        "seconds": 1.014,
+        "peak_kib": 472820,
+        "output": "Silver/ApplicationUnits.lean:129:15: error: Invalid projection: Projections cannot be used on functions, and\n  valid.left.right\nhas function type\n  \u2200 (kind : UnitKind),\n    1 \u2264 (sources.units kind).first \u2227\n      (sources.units kind).first \u2264 sources.used + 1 \u2227\n        1 \u2264 (sources.units kind).after \u2227 (sources.units kind).after \u2264 sources.used + 1\nSilver/ApplicationUnits.lean:127:69: error: maximum number of errors (1; from option `maxErrors`) reached, exiting\n"
+      },
+      "Cursor": {
+        "sha256": "30210b5973fa6d849f2702a99820fec2aa09d8e0a42a424b055d5b5c60c92f6f",
+        "key": "315a28bebbf64b62f5c1a375e33a7b30b608fdd2e29716aeda9a468431a34cdd",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "SourceLexer": {
+        "sha256": "6c2824f4ed5b303b3a3f3ec94d8cdb650ffbd86103eef842a32a3c6f3755a8eb",
+        "key": "79cbdc252459e98ca60aa40f73b95565a5b6998ccb4a3638f030a21d4507b64f",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "SourceDeclarations": {
+        "sha256": "8fa7137ece364ade168a57abb4532e4f108eb9794f287c8d7bc69e9e12cb4dee",
+        "key": "935c653f3b84e669b01bd4d4699d39c1568566df6ad1aec66233d7947a64b50f",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "OutputLiteral": {
+        "sha256": "63719bdceb215f79a6fa02aec7bf41623d28aa844352f157ac40e1a4b679145d",
+        "key": "e2a01818847218f690de94ed3adf0a2b00652b5c42e529a26826cc655e18db7f",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "OutputAdmission": {
+        "sha256": "b678cf9396870c7cb13ec37bdc354e889b2956c44c391849c68b6b7c522569db",
+        "key": "e31674c9b6a7f60b7a3df75c7045b555e31709b08f57351c600a65a99bbae0a5",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "NamedIdentifier": {
+        "sha256": "05ac428b0f75719c90e54029c534b3c6d6b1cd78546ba1cdf3825ca98e61c2a1",
+        "key": "fbfcb93b7a96730d75e2d469eaeb2e79d6692a356fea17f970bb1d47f9fb1d48",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "NamedAdmission": {
+        "sha256": "fbf7a0fb66379c528e6bc3029a091e6f4bc075251bc077836a57bf41950f3178",
+        "key": "dbc15b07d1a507df472ec3bf739986eaeb946cd794a8d939da41a1d1dce79354",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "ArgumentsAdmission": {
+        "sha256": "b9bb6ac3b3c1205e0759a71da1c865825cbaab0bcb9c19b88a1036b280090a00",
+        "key": "6eed5335592ef14a29ea9f0de39209657589f95751561a6cde1231c110577055",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "GuardedDecimal": {
+        "sha256": "bc31b841ff9e9542135f1c9ff8e7d8d19d4d9a8351a289af7efdca6e5bf1a719",
+        "key": "29c613f3664353dc5c6074d11316f3490fa9cd6ed092d527478e6dfd15355a75",
+        "reused": "05-payload",
+        "exit": 0
+      },
+      "GuardedAdmission": {
+        "sha256": "6ce7714fafb4c48e640592094ff72f5adc04e908071700cd38b3538c4b9477ba",
+        "key": "cfa7ee08922c8576107f31f7ed299192fa483e6d9d871b5aad81fbd8b7067ae5",
+        "reused": "05-payload",
+        "exit": 0
+      },
+      "OutputRuntime": {
+        "sha256": "8de398702eaafc91bfac211826d603884f33cf17ca8e978a1b20e7bede58a77b",
+        "key": "ca75b60c9ce5682d998a24e8f3d64409d372d1c148fc50515edc02886b5eacbb",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "NamedSemantics": {
+        "sha256": "beb0d6b4a811c1dd8837da572551b20c29555e548b5d9c1518164272c4817db6",
+        "key": "b70a81f47901cd60a916b6d77d1bf43bebed88dc51ff29e0f57f4e71646995df",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "ArgumentsRuntime": {
+        "sha256": "87867202b99df189cacd07b545355c20ddb05cc4ea0b8e3a37491513c79e9054",
+        "key": "b6650cd038406d1c78858347d1cc2c3d034dde07908ef4cebccae56c3de50c7e",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "GuardedSemantics": {
+        "sha256": "73b63522237f99241c61372400c63d606e290161301fdc2da24cf3cb4defbeda",
+        "key": "3d79d304243a7306f569c1c2f9f8bc5ed588baac35cd3501d7dd5771022294c3",
+        "exit": 0,
+        "seconds": 1.425,
+        "peak_kib": 507164,
+        "output": ""
+      },
+      "GuardedMain": {
+        "sha256": "822f5a80af141fe29631cde65191783c0b744c66ff5d03b41dd77abe843ae22a",
+        "key": "50c973bea58d4f49eaba263316be6378312bacfd0298082fb4721a49199c4857",
+        "exit": 0,
+        "seconds": 1.919,
+        "peak_kib": 504152,
+        "output": ""
+      },
+      "Semantics": {
+        "sha256": "5af8412b3b239c71c6fe2d6b71da7665895be24a24751aa39ddad4812d55b193",
+        "key": "bd18bf6b16fd5a5ed1eafac4b637c78bd053e1ab3bfd538b5381fb15a9125465",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "GuardedObligations": {
+        "sha256": "faf60e9a3b6672f2e21a78c61736e451511c5f49f3b67f22f5be69aa00ed8912",
+        "key": "033684b7b9064b12b96453edc09ccddb27666ec1deba81d6aa4a54722eb99ebc",
+        "exit": 1,
+        "seconds": 0.809,
+        "peak_kib": 470472,
+        "output": "Silver/GuardedObligations.lean:96:20: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g \u2265 0\n  f \u2265 0\n  e \u2265 0\n  e - f \u2265 0\n  d \u2265 0\n  c \u2265 0\n  c - g \u2265 1\n  b \u2265 0\n  a \u2265 0\n  a - b - c - d \u2265 0\nwhere\n a := \u2191(List.length source)\n b := \u2191(List.length program.defaultValue)\n c := \u2191(List.length program.leading)\n d := \u2191(List.length program.trailing)\n e := \u2191valueLimit\n f := \u2191(payloadBytes source requiredTokens 1)\n g := \u2191maxSourceLength\nSilver/GuardedObligations.lean:99:20: error: maximum number of errors (1; from option `maxErrors`) reached, exiting\n"
+      },
+      "GuardedExamples": {
+        "sha256": "ec2030763d6ae94a152701015135849ec6bc5a53c4cf071d40f6a908817239b1",
+        "blocked": [
+          "GuardedObligations"
+        ]
+      }
+    },
+    "08-ranges": {
+      "Lexical": {
+        "sha256": "bd6025d6dc26fd8d984de90bc4a00b63e30d76c27e3db086358aeaa5712ad372",
+        "key": "5f59148a6fb1b3d9f6200ad5ffe2d773149d4ead8328f7732577b3af0f6a28e5",
+        "reused": "baseline",
+        "exit": 0
+      },
+      "Admission": {
+        "sha256": "1d29b681737494b76f0196df6f1cd5c17f0532dea76f8a24275c4d41c8a0089e",
+        "key": "f3fd0202f8e223d7c757938c4d0dd932a5bf0f2467b245a8359fab431a559683",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "ApplicationUnits": {
+        "sha256": "fe38a1f4df85db2ceaa624227a2eb93777b710fd7e0ca27607ead3b38d2d9aff",
+        "key": "d955ec156cf38db2b0ec7cad90903bd5361f92fe15903935a081a201601bf154",
+        "exit": 1,
+        "seconds": 0.961,
+        "peak_kib": 472784,
+        "output": "Silver/ApplicationUnits.lean:149:19: error: Invalid projection: Projections cannot be used on functions, and\n  valid.left.right\nhas function type\n  \u2200 (kind : UnitKind),\n    1 \u2264 (sources.units kind).first \u2227\n      (sources.units kind).first \u2264 sources.used + 1 \u2227\n        1 \u2264 (sources.units kind).after \u2227 (sources.units kind).after \u2264 sources.used + 1\n"
+      },
+      "Cursor": {
+        "sha256": "30210b5973fa6d849f2702a99820fec2aa09d8e0a42a424b055d5b5c60c92f6f",
+        "key": "315a28bebbf64b62f5c1a375e33a7b30b608fdd2e29716aeda9a468431a34cdd",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "SourceLexer": {
+        "sha256": "6c2824f4ed5b303b3a3f3ec94d8cdb650ffbd86103eef842a32a3c6f3755a8eb",
+        "key": "79cbdc252459e98ca60aa40f73b95565a5b6998ccb4a3638f030a21d4507b64f",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "SourceDeclarations": {
+        "sha256": "8fa7137ece364ade168a57abb4532e4f108eb9794f287c8d7bc69e9e12cb4dee",
+        "key": "935c653f3b84e669b01bd4d4699d39c1568566df6ad1aec66233d7947a64b50f",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "OutputLiteral": {
+        "sha256": "63719bdceb215f79a6fa02aec7bf41623d28aa844352f157ac40e1a4b679145d",
+        "key": "e2a01818847218f690de94ed3adf0a2b00652b5c42e529a26826cc655e18db7f",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "OutputAdmission": {
+        "sha256": "b678cf9396870c7cb13ec37bdc354e889b2956c44c391849c68b6b7c522569db",
+        "key": "e31674c9b6a7f60b7a3df75c7045b555e31709b08f57351c600a65a99bbae0a5",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "NamedIdentifier": {
+        "sha256": "05ac428b0f75719c90e54029c534b3c6d6b1cd78546ba1cdf3825ca98e61c2a1",
+        "key": "fbfcb93b7a96730d75e2d469eaeb2e79d6692a356fea17f970bb1d47f9fb1d48",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "NamedAdmission": {
+        "sha256": "fbf7a0fb66379c528e6bc3029a091e6f4bc075251bc077836a57bf41950f3178",
+        "key": "dbc15b07d1a507df472ec3bf739986eaeb946cd794a8d939da41a1d1dce79354",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "ArgumentsAdmission": {
+        "sha256": "b9bb6ac3b3c1205e0759a71da1c865825cbaab0bcb9c19b88a1036b280090a00",
+        "key": "6eed5335592ef14a29ea9f0de39209657589f95751561a6cde1231c110577055",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "GuardedDecimal": {
+        "sha256": "bc31b841ff9e9542135f1c9ff8e7d8d19d4d9a8351a289af7efdca6e5bf1a719",
+        "key": "29c613f3664353dc5c6074d11316f3490fa9cd6ed092d527478e6dfd15355a75",
+        "reused": "05-payload",
+        "exit": 0
+      },
+      "GuardedAdmission": {
+        "sha256": "6ce7714fafb4c48e640592094ff72f5adc04e908071700cd38b3538c4b9477ba",
+        "key": "cfa7ee08922c8576107f31f7ed299192fa483e6d9d871b5aad81fbd8b7067ae5",
+        "reused": "05-payload",
+        "exit": 0
+      },
+      "OutputRuntime": {
+        "sha256": "8de398702eaafc91bfac211826d603884f33cf17ca8e978a1b20e7bede58a77b",
+        "key": "ca75b60c9ce5682d998a24e8f3d64409d372d1c148fc50515edc02886b5eacbb",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "NamedSemantics": {
+        "sha256": "beb0d6b4a811c1dd8837da572551b20c29555e548b5d9c1518164272c4817db6",
+        "key": "b70a81f47901cd60a916b6d77d1bf43bebed88dc51ff29e0f57f4e71646995df",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "ArgumentsRuntime": {
+        "sha256": "87867202b99df189cacd07b545355c20ddb05cc4ea0b8e3a37491513c79e9054",
+        "key": "b6650cd038406d1c78858347d1cc2c3d034dde07908ef4cebccae56c3de50c7e",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "GuardedSemantics": {
+        "sha256": "73b63522237f99241c61372400c63d606e290161301fdc2da24cf3cb4defbeda",
+        "key": "3d79d304243a7306f569c1c2f9f8bc5ed588baac35cd3501d7dd5771022294c3",
+        "reused": "07-capacity",
+        "exit": 0
+      },
+      "GuardedMain": {
+        "sha256": "822f5a80af141fe29631cde65191783c0b744c66ff5d03b41dd77abe843ae22a",
+        "key": "50c973bea58d4f49eaba263316be6378312bacfd0298082fb4721a49199c4857",
+        "reused": "07-capacity",
+        "exit": 0
+      },
+      "Semantics": {
+        "sha256": "5af8412b3b239c71c6fe2d6b71da7665895be24a24751aa39ddad4812d55b193",
+        "key": "bd18bf6b16fd5a5ed1eafac4b637c78bd053e1ab3bfd538b5381fb15a9125465",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "GuardedObligations": {
+        "sha256": "b00c6977d544714fae3e6c3e5f06037cfc6ea2231219ee48f849f9395915a3c9",
+        "key": "05a79f335b2f24d9a0d7b7ccf8766e5d280d97df323e7ae5e733a880fe581151",
+        "exit": 1,
+        "seconds": 0.909,
+        "peak_kib": 471396,
+        "output": "Silver/GuardedObligations.lean:96:20: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  f \u2265 0\n  e \u2265 0\n  e - f \u2265 0\n  d \u2265 0\n  c \u2265 0\n  c - e \u2265 1\n  b \u2265 0\n  a \u2265 0\n  a - b - c - d \u2265 0\nwhere\n a := \u2191(List.length source)\n b := \u2191(List.length program.defaultValue)\n c := \u2191(List.length program.leading)\n d := \u2191(List.length program.trailing)\n e := \u2191valueLimit\n f := \u2191(payloadBytes source requiredTokens 1)\nSilver/GuardedObligations.lean:99:20: error: maximum number of errors (1; from option `maxErrors`) reached, exiting\n"
+      },
+      "GuardedExamples": {
+        "sha256": "ec2030763d6ae94a152701015135849ec6bc5a53c4cf071d40f6a908817239b1",
+        "blocked": [
+          "GuardedObligations"
+        ]
+      }
+    },
+    "09-discharge": {
+      "Lexical": {
+        "sha256": "bd6025d6dc26fd8d984de90bc4a00b63e30d76c27e3db086358aeaa5712ad372",
+        "key": "5f59148a6fb1b3d9f6200ad5ffe2d773149d4ead8328f7732577b3af0f6a28e5",
+        "reused": "baseline",
+        "exit": 0
+      },
+      "Admission": {
+        "sha256": "1d29b681737494b76f0196df6f1cd5c17f0532dea76f8a24275c4d41c8a0089e",
+        "key": "f3fd0202f8e223d7c757938c4d0dd932a5bf0f2467b245a8359fab431a559683",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "ApplicationUnits": {
+        "sha256": "82cbb1943a070079511f21f44d9f90c4fe5d27567dc3396117e6a4aada6ed9c4",
+        "key": "bf79b80c48d701299105a3006709b548423c39736cbad8eed88455d82fc04bdb",
+        "exit": 0,
+        "seconds": 1.064,
+        "peak_kib": 484884,
+        "output": ""
+      },
+      "Cursor": {
+        "sha256": "30210b5973fa6d849f2702a99820fec2aa09d8e0a42a424b055d5b5c60c92f6f",
+        "key": "315a28bebbf64b62f5c1a375e33a7b30b608fdd2e29716aeda9a468431a34cdd",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "SourceLexer": {
+        "sha256": "6c2824f4ed5b303b3a3f3ec94d8cdb650ffbd86103eef842a32a3c6f3755a8eb",
+        "key": "79cbdc252459e98ca60aa40f73b95565a5b6998ccb4a3638f030a21d4507b64f",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "SourceDeclarations": {
+        "sha256": "8fa7137ece364ade168a57abb4532e4f108eb9794f287c8d7bc69e9e12cb4dee",
+        "key": "935c653f3b84e669b01bd4d4699d39c1568566df6ad1aec66233d7947a64b50f",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "OutputLiteral": {
+        "sha256": "63719bdceb215f79a6fa02aec7bf41623d28aa844352f157ac40e1a4b679145d",
+        "key": "e2a01818847218f690de94ed3adf0a2b00652b5c42e529a26826cc655e18db7f",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "OutputAdmission": {
+        "sha256": "b678cf9396870c7cb13ec37bdc354e889b2956c44c391849c68b6b7c522569db",
+        "key": "e31674c9b6a7f60b7a3df75c7045b555e31709b08f57351c600a65a99bbae0a5",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "NamedIdentifier": {
+        "sha256": "05ac428b0f75719c90e54029c534b3c6d6b1cd78546ba1cdf3825ca98e61c2a1",
+        "key": "fbfcb93b7a96730d75e2d469eaeb2e79d6692a356fea17f970bb1d47f9fb1d48",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "NamedAdmission": {
+        "sha256": "fbf7a0fb66379c528e6bc3029a091e6f4bc075251bc077836a57bf41950f3178",
+        "key": "dbc15b07d1a507df472ec3bf739986eaeb946cd794a8d939da41a1d1dce79354",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "ArgumentsAdmission": {
+        "sha256": "b9bb6ac3b3c1205e0759a71da1c865825cbaab0bcb9c19b88a1036b280090a00",
+        "key": "6eed5335592ef14a29ea9f0de39209657589f95751561a6cde1231c110577055",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "GuardedDecimal": {
+        "sha256": "bc31b841ff9e9542135f1c9ff8e7d8d19d4d9a8351a289af7efdca6e5bf1a719",
+        "key": "29c613f3664353dc5c6074d11316f3490fa9cd6ed092d527478e6dfd15355a75",
+        "reused": "05-payload",
+        "exit": 0
+      },
+      "GuardedAdmission": {
+        "sha256": "6ce7714fafb4c48e640592094ff72f5adc04e908071700cd38b3538c4b9477ba",
+        "key": "cfa7ee08922c8576107f31f7ed299192fa483e6d9d871b5aad81fbd8b7067ae5",
+        "reused": "05-payload",
+        "exit": 0
+      },
+      "OutputRuntime": {
+        "sha256": "8de398702eaafc91bfac211826d603884f33cf17ca8e978a1b20e7bede58a77b",
+        "key": "ca75b60c9ce5682d998a24e8f3d64409d372d1c148fc50515edc02886b5eacbb",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "NamedSemantics": {
+        "sha256": "beb0d6b4a811c1dd8837da572551b20c29555e548b5d9c1518164272c4817db6",
+        "key": "b70a81f47901cd60a916b6d77d1bf43bebed88dc51ff29e0f57f4e71646995df",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "ArgumentsRuntime": {
+        "sha256": "87867202b99df189cacd07b545355c20ddb05cc4ea0b8e3a37491513c79e9054",
+        "key": "b6650cd038406d1c78858347d1cc2c3d034dde07908ef4cebccae56c3de50c7e",
+        "reused": "02-admitted",
+        "exit": 0
+      },
+      "GuardedSemantics": {
+        "sha256": "73b63522237f99241c61372400c63d606e290161301fdc2da24cf3cb4defbeda",
+        "key": "3d79d304243a7306f569c1c2f9f8bc5ed588baac35cd3501d7dd5771022294c3",
+        "reused": "07-capacity",
+        "exit": 0
+      },
+      "GuardedMain": {
+        "sha256": "822f5a80af141fe29631cde65191783c0b744c66ff5d03b41dd77abe843ae22a",
+        "key": "50c973bea58d4f49eaba263316be6378312bacfd0298082fb4721a49199c4857",
+        "reused": "07-capacity",
+        "exit": 0
+      },
+      "Semantics": {
+        "sha256": "5af8412b3b239c71c6fe2d6b71da7665895be24a24751aa39ddad4812d55b193",
+        "key": "bd18bf6b16fd5a5ed1eafac4b637c78bd053e1ab3bfd538b5381fb15a9125465",
+        "reused": "03-entries",
+        "exit": 0
+      },
+      "GuardedObligations": {
+        "sha256": "bcd532e2e144805dc8a8bd28bbeccb876298852dd80bd557609909bf7298a980",
+        "key": "be6dd168762508e16837a8efec5b79c4ac56ba774e1667d7e20b2bb1cc955fb2",
+        "exit": 0,
+        "seconds": 0.809,
+        "peak_kib": 478968,
+        "output": ""
+      },
+      "GuardedExamples": {
+        "sha256": "ec2030763d6ae94a152701015135849ec6bc5a53c4cf071d40f6a908817239b1",
+        "key": "9e2b890aa92e1d9a78145695095c43ed53bb2bc6019d4e9631be99b6889a0d70",
+        "exit": 0,
+        "seconds": 13.052,
+        "peak_kib": 2385948,
+        "output": ""
+      },
+      "FiniteWitness": {
+        "sha256": "456b0ae213546909aa8a1cc08fdb59564f4a45aa9de17c3e9d9d5d7f11980943",
+        "key": "f6d3e1817ed1b7f3b8f82777745dd428bd4e9fb07be29624102fa0baeb07b27a",
+        "exit": 0,
+        "seconds": 1.47,
+        "peak_kib": 578936,
+        "output": "'Silver.FiniteWitness.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Silver.FiniteWitness.guard_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Silver.FiniteWitness.guarded_extension' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Silver.FiniteWitness.guarded_discharge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Silver.Semantics.admitted_assurance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Silver.ApplicationUnits.pack_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Silver.ApplicationUnits.pack_originals' depends on axioms: [propext, Quot.sound]\n'Silver.Guarded.selected_range_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Silver.Guarded.missing_uses_default' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Silver.Source.reconstructed_source_lex' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    }
+  },
+  "audit": {
+    "exit": 0,
+    "seconds": 3.603,
+    "peak_kib": 1581824,
+    "output": "Silver.Output.Member 63 Silver constants, maxSourceLength=true, valueLimit=false\nSilver.Named.Member 103 Silver constants, maxSourceLength=true, valueLimit=false\nSilver.Arguments.Member 111 Silver constants, maxSourceLength=true, valueLimit=false\nSilver.Member 50 Silver constants, maxSourceLength=false, valueLimit=false\nSilver.accepts 46 Silver constants, maxSourceLength=false, valueLimit=false\nSilver.Cursor.isMember 51 Silver constants, maxSourceLength=false, valueLimit=false\nSilver.Semantics.admitted_assurance 162 Silver constants, maxSourceLength=false, valueLimit=false\nSilver.ApplicationUnits.Fits 2 Silver constants, maxSourceLength=false, valueLimit=false\nSilver.ApplicationUnits.pack 13 Silver constants, maxSourceLength=false, valueLimit=false\nSilver.ApplicationUnits.pack_valid 29 Silver constants, maxSourceLength=false, valueLimit=false\nSilver.ApplicationUnits.Bundle.complete_budget 33 Silver constants, maxSourceLength=false, valueLimit=false\nSilver.Guarded.Member 188 Silver constants, maxSourceLength=false, valueLimit=true\nSilver.Guarded.accepts 164 Silver constants, maxSourceLength=false, valueLimit=true\nSilver.Guarded.SourceMeaning 199 Silver constants, maxSourceLength=false, valueLimit=true\nSilver.Guarded.rangeObligations 9 Silver constants, maxSourceLength=false, valueLimit=true\nSilver.Guarded.selected_range_bounds 288 Silver constants, maxSourceLength=false, valueLimit=true\nSilver.Guarded.missing_uses_default 564 Silver constants, maxSourceLength=false, valueLimit=true\nSilver.FiniteWitness.unbounded 181 Silver constants, maxSourceLength=false, valueLimit=false\nSilver.FiniteWitness.guard_iff 268 Silver constants, maxSourceLength=false, valueLimit=true\nSilver.FiniteWitness.guarded_discharge 387 Silver constants, maxSourceLength=false, valueLimit=true\nSilver.Source.reconstructed_source_lex 35 Silver constants, maxSourceLength=false, valueLimit=false\n"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "compiler": "98802ac94f8f117656c6e9c5a32093835bdb9f9282b134638311a1750aa9a2ae",
+  "cases": {
+    "main-4096": {
+      "lengths": {
+        "main.adb": 4096
+      },
+      "sha256": {
+        "main.adb": "bda2aea1576aaeafbc7780a91db181dca3566be53a3949829028875a93b4844a"
+      },
+      "check": {
+        "exit": 0,
+        "seconds": 0.146
+      },
+      "compile": {
+        "exit": 0,
+        "seconds": 8.759
+      },
+      "audit": {
+        "units": 5,
+        "entities": 17,
+        "flow_checks": 19,
+        "proof_checks": 47,
+        "limitation_notes": 0,
+        "imported_entities": 6,
+        "trusted_math_notes": 0,
+        "vendor_spec_entities": 0,
+        "array_initialization_advisories": 0,
+        "operator_reassociation_advisories": 0
+      },
+      "reports": {
+        "main~1.spark": "70efb97baaefb92617bd45b8e0677e3dab0c3028210f1df14bb04c24253bac65",
+        "silver_arguments.spark": "87a78f0cb8f00583cc19cec7bf61d00b099d515a6e7f8562ccd75ff2facc0c2a",
+        "silver_io.spark": "67f7135f39e5a6af5a257988c1325bd9228c148a368bf11b9deac6e36e399baf",
+        "silver_output_libc.spark": "1355d208d64c19707f0afc81d489112e0f8721a083660be1cdee21e2c5a8d2cf",
+        "silver_runtime.spark": "be6e8e14a99806779d6eeb79baa991f4ef305c50acaee3a394b434971dcefd07"
+      },
+      "stdout": "Hello, world!\n"
+    },
+    "main-4097": {
+      "lengths": {
+        "main.adb": 4097
+      },
+      "sha256": {
+        "main.adb": "3541bd6c368951de7a70950656023265086d5ad1e3b3504a4fd743a7901073e3"
+      },
+      "check": {
+        "exit": 2,
+        "seconds": 0.134,
+        "diagnostic": "Rejected: source is outside the Silver catalogue."
+      },
+      "compile": {
+        "exit": 2,
+        "seconds": 0.143,
+        "diagnostic": "Rejected: source is outside the Silver catalogue."
+      }
+    },
+    "package-4096": {
+      "lengths": {
+        "main.adb": 3573,
+        "counter.ads": 176,
+        "counter.adb": 347
+      },
+      "sha256": {
+        "main.adb": "e777d3e7998f6a65bd604cefb8c998d5319817366c820b49e005abbc72140625",
+        "counter.ads": "4a2246ac036f4f9707f8a52ae0b86b1fae6554a94ac507ae63773eec4f089381",
+        "counter.adb": "9dffbc431099d21fe07c90a44d6d0c61a37a6b1982e777ebd5d53ee5d0195311"
+      },
+      "check": {
+        "exit": 0,
+        "seconds": 0.163
+      },
+      "compile": {
+        "exit": 0,
+        "seconds": 8.172
+      },
+      "audit": {
+        "units": 6,
+        "entities": 21,
+        "flow_checks": 20,
+        "proof_checks": 48,
+        "limitation_notes": 0,
+        "imported_entities": 6,
+        "trusted_math_notes": 0,
+        "vendor_spec_entities": 0,
+        "array_initialization_advisories": 0,
+        "operator_reassociation_advisories": 0,
+        "assignment_advisories": 1,
+        "image_advisories": 1,
+        "termination_checks": 1,
+        "initialization_checks": 0
+      },
+      "reports": {
+        "counter~1.spark": "1290c9270972d4f49d8b0609244be0ba130f36f2019a76787528c212e5916552",
+        "main~1.spark": "070c3e95f90a6e0dfca9ea9a7fa34906d280b7d53e79bf7366f700d460fc5b5b",
+        "silver_arguments.spark": "66b9829cbedb53689035e80a94df5fe0ed26b8a0f391d9dcd432c38c526d2c1d",
+        "silver_io.spark": "04618929d1b2e84ea9947eae293cbc2d19147c0bedb4e828ef19385f451b23a3",
+        "silver_output_libc.spark": "14e161ecc2d3d537316b3cacaf7c8329e7ce8b9bab2296d17318781efe46638a",
+        "silver_runtime.spark": "6647fa2a25b9c65f73be848afd605531d07f11bf2a8f5a3dc51bc63f8db0c8e9"
+      },
+      "stdout": " 9\n"
+    },
+    "package-4097": {
+      "lengths": {
+        "main.adb": 3574,
+        "counter.ads": 176,
+        "counter.adb": 347
+      },
+      "sha256": {
+        "main.adb": "eca1d62c1fe616ecb2fd69085ccfa7c1575e870c31a510024afae5b9437f78d6",
+        "counter.ads": "4a2246ac036f4f9707f8a52ae0b86b1fae6554a94ac507ae63773eec4f089381",
+        "counter.adb": "9dffbc431099d21fe07c90a44d6d0c61a37a6b1982e777ebd5d53ee5d0195311"
+      },
+      "check": {
+        "exit": 2,
+        "seconds": 0.195,
+        "diagnostic": "Rejected: application sources are outside the Silver catalogue."
+      },
+      "compile": {
+        "exit": 2,
+        "seconds": 0.119,
+        "diagnostic": "Rejected: application sources are outside the Silver catalogue."
+      }
+    }
+  }
+}

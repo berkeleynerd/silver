@@ -1,0 +1,147 @@
+{
+  "baseline": {
+    "theorems": {
+      "pass": 221
+    },
+    "all": {
+      "pass": 524
+    }
+  },
+  "01-cut": {
+    "theorems": {
+      "pass": 15,
+      "uncredited": 5,
+      "first failure": 1,
+      "blocked": 200
+    },
+    "all": {
+      "pass": 28,
+      "uncredited": 18,
+      "first failure": 1,
+      "blocked": 477
+    }
+  },
+  "02-admitted": {
+    "theorems": {
+      "pass": 65,
+      "uncredited": 18,
+      "first failure": 2,
+      "blocked": 136
+    },
+    "all": {
+      "pass": 158,
+      "uncredited": 35,
+      "first failure": 2,
+      "blocked": 330
+    }
+  },
+  "03-entries": {
+    "theorems": {
+      "pass": 166,
+      "uncredited": 7,
+      "first failure": 2,
+      "blocked": 46
+    },
+    "all": {
+      "pass": 411,
+      "uncredited": 26,
+      "first failure": 2,
+      "blocked": 86
+    }
+  },
+  "04-pack": {
+    "theorems": {
+      "pass": 166,
+      "uncredited": 16,
+      "first failure": 2,
+      "blocked": 37
+    },
+    "all": {
+      "pass": 411,
+      "uncredited": 35,
+      "first failure": 2,
+      "blocked": 77
+    }
+  },
+  "05-payload": {
+    "theorems": {
+      "pass": 166,
+      "uncredited": 17,
+      "first failure": 2,
+      "blocked": 36
+    },
+    "all": {
+      "pass": 412,
+      "uncredited": 36,
+      "first failure": 2,
+      "blocked": 76
+    }
+  },
+  "06-default": {
+    "theorems": {
+      "pass": 166,
+      "uncredited": 21,
+      "first failure": 2,
+      "blocked": 34
+    },
+    "all": {
+      "pass": 412,
+      "uncredited": 40,
+      "first failure": 2,
+      "blocked": 74
+    }
+  },
+  "07-capacity": {
+    "theorems": {
+      "pass": 193,
+      "uncredited": 13,
+      "first failure": 2,
+      "blocked": 15
+    },
+    "all": {
+      "pass": 474,
+      "uncredited": 31,
+      "first failure": 2,
+      "blocked": 21
+    }
+  },
+  "08-ranges": {
+    "theorems": {
+      "pass": 193,
+      "uncredited": 15,
+      "first failure": 2,
+      "blocked": 13
+    },
+    "all": {
+      "pass": 474,
+      "uncredited": 33,
+      "first failure": 2,
+      "blocked": 19
+    }
+  },
+  "09-discharge": {
+    "theorems": {
+      "pass": 230
+    },
+    "all": {
+      "pass": 536
+    }
+  },
+  "categories": {
+    "theorems": {
+      "unchanged": 200,
+      "changed statement": 4,
+      "rewritten proof": 4,
+      "mechanical": 13,
+      "new": 9
+    },
+    "all": {
+      "unchanged": 488,
+      "changed definition": 9,
+      "changed statement": 4,
+      "rewritten proof": 4,
+      "mechanical": 19,
+      "new": 12
+    }
+  }
+}

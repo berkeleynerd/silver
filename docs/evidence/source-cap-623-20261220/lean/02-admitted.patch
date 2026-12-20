@@ -1,0 +1,24 @@
+--- Silver/Admission.lean
++++ Silver/Admission.lean
+@@ -100,7 +100,11 @@
+         ((tokenAt_iff token (triviaEnd text)).mp hs.1)
+         ((ih _).mpr hs.2)
+
++/-- Retained solely for the out-of-scope Output, Named and Arguments sibling grammars. -/
+ def maxSourceLength : Nat := 4096
++
++/-- Runtime argument and output domain. Never a source bound. -/
++def valueLimit : Nat := 4096
+
+ /-- Declarative membership has no reference to a prover or its outcome. -/
+ def Member (source : Source) : Prop :=
+@@ -124,8 +128,7 @@
+ theorem accepts_complete (source : Source) (h : Member source) : accepts source = true :=
+   (accepts_iff_member source).mpr h
+
+-/-- Bounds follow from the same declarative rule, including ignored comments. -/
+ theorem admitted_bounds (source : Source) (h : Member source) :
+-    0 < source.length ∧ source.length ≤ 4096 := ⟨h.1, h.2.1⟩
++    0 < source.length := h.1
+
+ end Silver
