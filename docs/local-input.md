@@ -159,3 +159,29 @@ the affected revisions to the checks that established each result.
 | Named or aliased actuals, narrow scalars, user routines, general expressions, output of variable buffers, arguments and package compositions | Restricting each read to three distinct whole objects of exact type avoids conversions and overlapping writes. Literal replies and sequential control keep this increment within one source and one effect order. Reconsider wider composition against [the two-session workload](https://github.com/berkeleynerd/silver/issues/623). |
 | Keyboard devices, task I/O, files, sockets, Telnet, SSH, concurrent sessions and persistence | One owner reads descriptor 0. A keyboard can require noncanonical device control. Concurrent readers, descriptor reuse, partial writes, blocking and durability need separate ownership and failure semantics. [Transport and filesystem research](https://github.com/berkeleynerd/silver/issues/629) covers that comparison. No transport has been selected. |
 | Larger games and indefinitely many turns | The acceptance game fits the [existing application bounds](../language.md#source-and-lexical-rules). [Capacity research](https://github.com/berkeleynerd/silver/issues/623) separates missing operations from the first binding size limit before any decision to raise it. |
+
+## Merge and additional review
+
+[PR #673](https://github.com/berkeleynerd/silver/pull/673) merged on
+2026-12-20 with the exact tree of `90c2caa25f`. Gemini Carbon High
+[reviewed that head](https://github.com/berkeleynerd/silver/issues/667#issuecomment-7883625967)
+against `ee9797af91`, including the reader, the linked Linux calling
+convention, source correspondence and automatic discharge. The static
+review found no blocker. Antigravity confirmed the Carbon High model
+with high effort selected. The review took 21 minutes 28 seconds and
+reported 1,530,149 input and 96,830 output tokens. Cost was unavailable.
+
+The checked-in native probe lacks the input modes. The lead rebuilt
+the separate probe against the merged sources. All 411 checks passed
+in Linux run `20261220T084315-cb595b0fe6f2`. Retaining these cases in
+the regular suite would make them easier to repeat.
+
+In `20261220T084351-783ab584c251`, both checkers accepted the original
+reader, imported interface and Main reports from Lantern Tower. The
+Python audit rejected all 14 deliberate changes. The native report
+predicates rejected 12. They accepted removal of one of eight Main
+range proofs and moving both line fields of one row together. The
+[producer assumption](assurance.md#sequential-local-input) requires
+faithful reporting of the generated work. The independent audit
+compares those rows with the original proof requests. Neither change
+occurred in the actual reports.
