@@ -1,5 +1,28 @@
 # Session memory
 
+## 2026-12-20 — Remove the Silver byte ceiling within proven tool limits
+
+The owner agreed to the [#687 recommendation](research/segmented-positions.md#what-the-next-decision-changes)
+and requested **“Merge anything merge ready and tell me what should be
+our next unit of work.”** Keep the [#117 toolchain decision](#2026-10-17--retained-tool-capacity-direction-adopted).
+Eliminate Silver's arbitrary aggregate byte budget within demonstrated
+GNAT and GNATprove capacity. The goal permits justified tool constraints.
+It does not require support for every finite original or select another
+fixed byte allowance.
+
+The next research unit is [#689](https://github.com/berkeleynerd/silver/issues/689)
+under #91. Trace one ordinary Main with a real range check through proof
+and executable generation. Revisit only the dependencies of #119, #201,
+#202 and #212 that this case needs. Stop at the first unproved dependency.
+Those broader packages remain deferred. Keep the Oracle and 4,096-byte
+policy in force. Production work and #93 remain unselected.
+
+The merge instruction covered [the paired study](https://github.com/berkeleynerd/silver/pull/688),
+[the byte interface plan](https://github.com/berkeleynerd/silver/pull/681),
+[the admission timing record](https://github.com/berkeleynerd/silver/pull/682)
+and [the verification pilot plan](https://github.com/berkeleynerd/silver/pull/671).
+It leaves the two drafts and future feature merges outside this decision.
+
 ## 2026-12-20 — Follow original source through proof and build
 
 After [#623](research/source-cap.md), the owner said **“Proceed. Drive

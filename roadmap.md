@@ -31,7 +31,7 @@ examples need. Listing work here does not authorize implementation or merge.
 | Step | Outcome | Work in proposed order |
 | --- | --- | --- |
 | 1 | Play a local adventure | [#661](https://github.com/berkeleynerd/silver/issues/661) covers repeated input, gameplay, verification and independent review. |
-| 2 | Find a way to remove the source cap | [#623](https://github.com/berkeleynerd/silver/issues/623) completed the [isolated investigation](docs/research/source-cap.md). Removal is blocked. The [paired reader and proof results](docs/research/segmented-positions.md) narrow the next decision to [#687](https://github.com/berkeleynerd/silver/issues/687). |
+| 2 | Establish when the tools can handle a larger program | After [#623](docs/research/source-cap.md) and the [paired tests](docs/research/segmented-positions.md), the owner selected [removal within proven tool limits](#unbounded-programs). Start with [one Main and a range check](https://github.com/berkeleynerd/silver/issues/689). |
 | 3 | Remove the cap if the owner selects production work | [#88](https://github.com/berkeleynerd/silver/issues/88) → [#89](https://github.com/berkeleynerd/silver/issues/89) → [#90](https://github.com/berkeleynerd/silver/issues/90) → [#91](https://github.com/berkeleynerd/silver/issues/91) → [#92](https://github.com/berkeleynerd/silver/issues/92) → [#94](https://github.com/berkeleynerd/silver/issues/94) moves from proof outcomes and storage through parameterized proofs and tool limits to removal and independent validation. Keep [payload limits #93](https://github.com/berkeleynerd/silver/issues/93) separate. |
 | 4 | Reduce measured verification delays | Under [#373](https://github.com/berkeleynerd/silver/issues/373), measure compiler costs with [#626](https://github.com/berkeleynerd/silver/issues/626) and address the largest demonstrated source of delay. |
 | 5 | Reassess component verification | Use the results from step 2 to prioritize the remaining contract and coverage questions. Keep proof caching under [#624](https://github.com/berkeleynerd/silver/issues/624) deferred unless measurements justify it. |
@@ -66,13 +66,13 @@ The [#686 proof](docs/evidence/segmented-positions-20261220/endpoint/README.md)
 gives a terminating argument for two range endpoints in one family.
 Automatic proof for the whole language remains open.
 
-[Decision #687](https://github.com/berkeleynerd/silver/issues/687) asks
-whether to pursue removal of Silver's own byte ceiling within proven
-tool limits first. Arbitrarily large finite originals would require a
-different application proof and compilation path. Keep the 4,096-byte
-policy and [#119](https://github.com/berkeleynerd/silver/issues/119)
-deferral in force. The broader [#635](https://github.com/berkeleynerd/silver/issues/635)
-comparison remains deferred.
+[Decision #687](https://github.com/berkeleynerd/silver/issues/687) retains
+GNAT and GNATprove. Separate source volume from executable work in
+[#689](https://github.com/berkeleynerd/silver/issues/689). If a dependency
+cannot be bounded, identify the missing argument and assess the cost of
+resolving it before generalizing. Supporting every finite original would
+require a different proof and compilation path. The broader
+[#635](https://github.com/berkeleynerd/silver/issues/635) comparison remains deferred.
 
 Performance work can overlap suitable deliveries. Use the
 [five-delivery replay](docs/evidence/verification-queue-373-20261219/README.md)
@@ -180,9 +180,9 @@ playable counterpart in [Lantern Tower](samples/lantern_tower.adb).
 It reads local commands for up to 24 turns, with inventory, a key and
 a locked door. Its 3,587 bytes use no charged arithmetic or concatenation
 operators. The [Linux validation and review](docs/evidence/line-input-667-20261219/README.md)
-cover the local command loop. [Source capacity](docs/research/segmented-positions.md)
-is still unresolved. Testing two independent sessions will also require
-transport and isolation for chat.
+cover the local command loop. Before scaling the game, [#689](https://github.com/berkeleynerd/silver/issues/689)
+will test what the proof and build tools can handle for one Main.
+Two independent sessions also need transport and isolation for chat.
 
 **How we'll recognize progress.** The first demonstration works locally.
 The two multiplayer demonstrations guide future work. Their implementation
@@ -216,8 +216,9 @@ Persistent worlds, larger player counts and BBS features remain separate
 scope decisions.
 
 Use the smallest representative program to identify the next obstacle.
-Today the [input interface](language.md#command-line-initialization-and-path-requirements)
-reads a startup argument and [persistent workers](language.md#static-tasks-and-persistent-protected-calls)
+Sequential Main supports a [startup argument](language.md#command-line-initialization-and-path-requirements)
+and [bounded local lines](language.md#bounded-local-line-input).
+[Persistent workers](language.md#static-tasks-and-persistent-protected-calls)
 have no application I/O. Check capacity early. The whole application shares
 a [4,096-byte source limit](language.md#source-and-lexical-rules) and a
 [budget of 63 operators](language.md#common-string-expressions) for String
@@ -248,10 +249,10 @@ found that existing finite loops handle the interaction. The
 end of input and failure. It remembers EOF even when it terminates
 excess input. Its scope is one sequential Main.
 
-Use two independent sessions and a shared pickup as examples for
-[#623](https://github.com/berkeleynerd/silver/issues/623). Work on
-[eliminating the source cap](#unbounded-programs) can begin after #661
-even if both examples fit. Size the sessions before implementing transport.
+Use two independent sessions and a shared pickup as examples when
+generalizing the [source capacity study](#unbounded-programs). Neither
+example needs to exceed 4,096 bytes to justify the research. Size the
+sessions before implementing transport.
 Use [#629](https://github.com/berkeleynerd/silver/issues/629) to define socket
 and Telnet behavior and [#630](https://github.com/berkeleynerd/silver/issues/630)
 to test independent progress and safe reconnection. File persistence can wait.
@@ -340,9 +341,11 @@ show why production stays at 4,096 bytes. The owner selected
 [the follow-up research](docs/session-memory.md#2026-12-20--follow-original-source-through-proof-and-build).
 [#684](https://github.com/berkeleynerd/silver/issues/684) traced actual
 positions and [#686](https://github.com/berkeleynerd/silver/issues/686)
-checked both endpoints in the 32-cell case. The [results and remaining
-decision](docs/research/segmented-positions.md#what-the-next-decision-changes)
-leave the [production sequence](#unbounded-programs) unselected.
+checked both endpoints in the 32-cell case. The [results](docs/research/segmented-positions.md)
+led to the [owner's decision](docs/session-memory.md#2026-12-20--remove-the-silver-byte-ceiling-within-proven-tool-limits)
+to investigate [one Main under #689](https://github.com/berkeleynerd/silver/issues/689)
+before generalizing. The [production sequence](#unbounded-programs)
+remains unselected.
 
 **Merged on 2026-12-19 — [scalar worker computation #615](https://github.com/berkeleynerd/silver/issues/615).**
 The [owner selected](docs/session-memory.md#2026-12-18--implement-scalar-worker-computation)
@@ -1540,21 +1543,21 @@ remains part of division's assurance within the existing bounds.
 **Eliminate the aggregate source-byte cap, 2026-12-20.** The [owner decision](docs/session-memory.md#2026-12-20--eliminate-the-source-cap-after-661)
 selected [#623](https://github.com/berkeleynerd/silver/issues/623) after #661.
 The [initial result](docs/research/source-cap.md) records the blockers.
-The [follow-up](docs/research/segmented-positions.md) documents the first
-observed failure and [#687](https://github.com/berkeleynerd/silver/issues/687)
-tracks the remaining scope decision.
-The objective is one language with automatic Bronze and Silver verification
-for every admitted composition and no Silver-imposed source ceiling.
-A larger constant, a limit per file or an equivalent hidden budget would
-leave the problem unsolved.
+The [follow-up](docs/research/segmented-positions.md) found that project
+discovery already fails on a 2 GiB original. Under [#687](https://github.com/berkeleynerd/silver/issues/687),
+the [owner selected](docs/session-memory.md#2026-12-20--remove-the-silver-byte-ceiling-within-proven-tool-limits)
+removing Silver's arbitrary aggregate limit within demonstrated tool
+capacity. Retain automatic Bronze and Silver verification for every
+admitted composition. A larger constant, a limit per file chosen by
+Silver or an equivalent hidden budget would leave the problem unsolved.
 
-1. Use the [investigation plan](docs/unbounded-programs.md#eliminating-the-source-cap)
-   to isolate source volume from value size and proof complexity. Compare
-   input-sized storage, parameterized proofs and compositional verification.
-   Account for actual tool representations and physical resource failures.
-2. Produce a supported design with its remaining implementation obligations
-   or a reproducible account of the exact obstruction, failed remedies and
-   changes needed. Keep production unchanged while the argument is incomplete.
+1. Apply the [capacity plan](docs/unbounded-programs.md#eliminating-the-source-cap)
+   to one Main in [#689](https://github.com/berkeleynerd/silver/issues/689).
+   Vary whitespace independently of executable work. Follow the original
+   through project discovery, compilation, proof, reports, binding and linking.
+2. Establish sufficient conditions for this family or identify the first
+   unproved dependency. Explain what remains before generalizing. An
+   observed failure alone cannot establish a safe admission rule.
 3. Source-cap work no longer requires an application to hit the limit.
    Production work still needs a later owner instruction. Keep #119 deferred.
    If selected, address outcomes (#88), storage (#89), parameterized assurance
@@ -1568,9 +1571,11 @@ completing the entire deferred study. Preserve the [accepted research](https://g
 Check native compilation ([#201](https://github.com/berkeleynerd/silver/issues/201)),
 proof generation and storage ([#202](https://github.com/berkeleynerd/silver/issues/202))
 and report configuration ([#212](https://github.com/berkeleynerd/silver/issues/212)).
-Keep all three deferred with #119.
+Revisit only dependencies needed by #689. Keep all three larger work
+packages deferred with #119.
 
-For each capacity risk, #623 must identify evidence that still applies,
+For each capacity risk, use [#623's inventory](docs/research/source-cap.md#what-survives-from-the-deferred-capacity-study)
+to identify evidence that still applies,
 an equivalent proof, or a proof that the new design removes the dependency.
 Account for new risks as well. For example, streaming a report can remove
 the need to store it all at once while leaving a byte counter that can
