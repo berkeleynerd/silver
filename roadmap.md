@@ -31,7 +31,7 @@ examples need. Listing work here does not authorize implementation or merge.
 | Step | Outcome | Work in proposed order |
 | --- | --- | --- |
 | 1 | Play a local adventure | [#661](https://github.com/berkeleynerd/silver/issues/661) covers repeated input, gameplay, verification and independent review. |
-| 2 | Establish when the tools can handle a larger program | The owner selected [removal within proven tool limits](#unbounded-programs). [Ordinary SPARK proved the 4,097-byte Main](docs/research/project-discovery.md) that Silver rejected. [#699](https://github.com/berkeleynerd/silver/issues/699) proposes testing Silver's report matching beyond that boundary. |
+| 2 | Establish when the tools can handle a larger program | The owner selected [removal within proven tool limits](#unbounded-programs). A [checked comparison](docs/evidence/report-match-699-20261220/README.md) matched a name at byte 65,369. [#702](https://github.com/berkeleynerd/silver/issues/702) proposes deriving the declaration and parameter positions from the full original. |
 | 3 | Remove the cap if the owner selects production work | [#88](https://github.com/berkeleynerd/silver/issues/88) → [#89](https://github.com/berkeleynerd/silver/issues/89) → [#90](https://github.com/berkeleynerd/silver/issues/90) → [#91](https://github.com/berkeleynerd/silver/issues/91) → [#92](https://github.com/berkeleynerd/silver/issues/92) → [#94](https://github.com/berkeleynerd/silver/issues/94) moves from proof outcomes and storage through parameterized proofs and tool limits to removal and independent validation. Keep [payload limits #93](https://github.com/berkeleynerd/silver/issues/93) separate. |
 | 4 | Reduce measured verification delays | Under [#373](https://github.com/berkeleynerd/silver/issues/373), measure compiler costs with [#626](https://github.com/berkeleynerd/silver/issues/626) and address the largest demonstrated source of delay. |
 | 5 | Reassess component verification | Use the results from step 2 to prioritize the remaining contract and coverage questions. Keep proof caching under [#624](https://github.com/berkeleynerd/silver/issues/624) deferred unless measurements justify it. |
@@ -183,9 +183,10 @@ It reads local commands for up to 24 turns, with inventory, a key and
 a locked door. Its 3,587 bytes use no charged arithmetic or concatenation
 operators. The [Linux validation and review](docs/evidence/line-input-667-20261219/README.md)
 cover the local command loop. The [direct SPARK controls](docs/research/project-discovery.md)
-show that longer files can pass proof and build while Silver still
-depends on the source limit to match procedures to their proof reports.
-Adding game logic also changes the proof work independently of file length.
+show that longer files can pass proof and build. In isolation, [#699's
+matcher](docs/evidence/report-match-699-20261220/README.md) also worked
+on those reports. The production reader still limits the size of a
+program. Adding game logic changes the proof work independently of file length.
 Two independent sessions also need transport and isolation for chat.
 
 **How we'll recognize progress.** The first demonstration works locally.
@@ -1569,10 +1570,12 @@ Silver or an equivalent hidden budget would leave the problem unsolved.
    before relying on the downstream build. The
    [remaining obligations](docs/research/main-capacity.md#where-the-argument-stops)
    still apply before generalizing.
-3. If selected, use [#699](https://github.com/berkeleynerd/silver/issues/699)
-   under #89 with #90 to test matching a procedure to real proof reports
-   beyond 4,096 bytes. Preserve the entire original and check failures
-   on mismatched evidence. Keep the experiment isolated.
+3. [#699](https://github.com/berkeleynerd/silver/issues/699) proved a
+   [local spelling comparison](docs/evidence/report-match-699-20261220/README.md)
+   and exercised six real report pairs. If selected, test the
+   [declaration reader](https://github.com/berkeleynerd/silver/issues/702)
+   under #89 with #90. Derive the procedure and formal positions from
+   the full original before matching the report. Keep the experiment isolated.
 4. Source-cap work no longer requires an application to hit the limit.
    Production work still needs a later owner instruction. Keep #119 deferred.
    If selected, address outcomes (#88), storage (#89), parameterized assurance
