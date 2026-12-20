@@ -13,6 +13,18 @@ reviewed PR. Use a playable single-user dungeon as the driver.
 Preserve existing application limits, the Oracle and factory deferral.
 The owner retains the new feature merge decision.
 
+## 2026-12-20 — Test smaller proofs before proof caching
+
+The owner approved [moving two questions into #623](../roadmap.md#smaller-proofs-with-fresh-verification).
+Test automatically derived function contracts from
+[#625](https://github.com/berkeleynerd/silver/issues/625) and use
+[#632](https://github.com/berkeleynerd/silver/issues/632) to check for
+lost obligations. Keep fresh whole-application verification. Defer proof
+caching under [#624](https://github.com/berkeleynerd/silver/issues/624)
+until measurements justify the additional complexity. This selects the
+focused research after #661. Broader implementation and merge decisions
+remain open.
+
 ## 2026-12-20 — Investigate solver workload and proof certificates
 
 The owner approved asking [#623](https://github.com/berkeleynerd/silver/issues/623)

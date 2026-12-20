@@ -28,14 +28,30 @@ examples need. Listing work here does not authorize implementation or merge.
 | Step | Outcome | Work in proposed order |
 | --- | --- | --- |
 | 1 | Play a local adventure | [#661](https://github.com/berkeleynerd/silver/issues/661) covers repeated input, gameplay, verification and independent review. |
-| 2 | Find a way to remove the source cap | [#623](https://github.com/berkeleynerd/silver/issues/623) starts with a controlled experiment. Separate source length from value sizes and tool limits. Identify which proofs need rewriting. Present a design for arbitrary finite source or reproduce each obstruction. |
+| 2 | Find a way to remove the source cap | [#623](https://github.com/berkeleynerd/silver/issues/623) starts by testing which proofs need rewriting. Separate source length from value sizes and tool limits. [Test smaller proofs](#smaller-proofs-with-fresh-verification) with #625 and #632. Present a design for arbitrary finite source or reproduce each obstruction. |
 | 3 | Remove the cap if the owner selects production work | [#88](https://github.com/berkeleynerd/silver/issues/88) → [#89](https://github.com/berkeleynerd/silver/issues/89) → [#90](https://github.com/berkeleynerd/silver/issues/90) → [#91](https://github.com/berkeleynerd/silver/issues/91) → [#92](https://github.com/berkeleynerd/silver/issues/92) → [#94](https://github.com/berkeleynerd/silver/issues/94) moves from proof outcomes and storage through parameterized proofs and tool limits to removal and independent validation. Keep [payload limits #93](https://github.com/berkeleynerd/silver/issues/93) separate. |
 | 4 | Reduce measured verification delays | Under [#373](https://github.com/berkeleynerd/silver/issues/373), measure compiler costs with [#626](https://github.com/berkeleynerd/silver/issues/626) and address the largest demonstrated source of delay. |
-| 5 | Verify components as programs grow | [#625](https://github.com/berkeleynerd/silver/issues/625) → [#624](https://github.com/berkeleynerd/silver/issues/624) → [#632](https://github.com/berkeleynerd/silver/issues/632) tests how to derive contracts, identify invalidated proofs and reject stale or incomplete evidence. Compare against fresh whole-application verification. |
+| 5 | Reassess component verification | Use the results from step 2 to prioritize the remaining contract and coverage questions. Keep proof caching under [#624](https://github.com/berkeleynerd/silver/issues/624) deferred unless measurements justify it. |
 | 6 | Design independent multiplayer sessions | [#629](https://github.com/berkeleynerd/silver/issues/629) → [#630](https://github.com/berkeleynerd/silver/issues/630) → [#627](https://github.com/berkeleynerd/silver/issues/627) → [#628](https://github.com/berkeleynerd/silver/issues/628) covers external I/O, independent progress, safe reuse of player slots and bounded collections. |
 | 7 | Supply missing language and library features | Use the [candidate order](#language-candidates) below. Move a prerequisite forward when an earlier step needs it. |
 | 8 | Demonstrate two-user chat | Two people exchange messages from separate terminals. Disconnect and reconnect one user without interrupting the other or leaking old messages. |
 | 9 | Deliver a playable multiplayer MUD | Two players explore, talk and compete for one key. Check both views, exclusive pickup and access to the locked room. |
+
+### Smaller proofs with fresh verification
+
+As [part of #623](docs/session-memory.md#2026-12-20--test-smaller-proofs-before-proof-caching),
+use [#625](https://github.com/berkeleynerd/silver/issues/625) to test whether
+Silver can derive the facts a caller needs from ordinary function bodies.
+Measure the largest proof task in both the functions and their callers.
+Use [#632](https://github.com/berkeleynerd/silver/issues/632) to check that
+splitting the work preserves every required obligation. Verify the whole
+application afresh for each comparison.
+
+The [earlier measurements](docs/evidence/composition-601-20261218/README.md#measurements)
+showed that smaller functions helped on the largest Ada/SPARK example.
+The dispatcher still grew as it called more functions. Revisit caching
+only if repeated proof work remains costly after decomposition and the
+likely savings justify tracking and rechecking dependencies.
 
 ### What could change the order
 
