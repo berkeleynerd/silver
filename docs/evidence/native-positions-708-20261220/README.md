@@ -148,3 +148,29 @@ bash "$p/build.sh" "$lab/initial-bin" initial
 bash "$p/build.sh" "$lab/refined-bin" refined
 bash "$p/test.sh" "$lab"
 ```
+
+## Review and cost
+
+The [continuing instruction](../../session-memory.md#2026-12-20--follow-defining-positions-through-the-compiler)
+covers isolated validation and publication. The lead integrated the
+reader comparison, diagnosed the range failure, tested the refinement
+and checked the evidence. The three subthreads were assigned GPT-6.3
+Astra Max. Runtime settings, lead model and effort, token and billing
+data were unavailable. Times below overlap on Linux x86-64.
+
+| Work | Result | Approximate UTC or elapsed time |
+| --- | --- | --- |
+| Lead and private reader | Two failing range checks, four reproduced exceptions, checked refinement and comparisons | 14:11–14:37 |
+| Variant, measurements and traces | Corrected build argument placement, kept observed idle stack variation, checked 96 processes and 27 traces | 14:12–14:35 |
+| Storage controls | Reproduced static singleton failure, tested all three storage configurations | 14:19–14:32 |
+| Independent review of `b7b46c1b8f` against `74e91ad0cc` | Rebuilt the archive, independently tokenized the cases and checked storage and cost. Clarified the earlier storage generator revisions. No blocker. | 3 min 40 s |
+| Independent delta review through `dc77ef78d7` | Verified all trace events, positions, generator history and registered iterations. No blocker. | 45 s |
+
+[All 21 managed runs](iterations.json) sum to 736.90 seconds, including
+overlap and preparation. Four failed. The first build forwarded its job
+count to GCC. The first proof exposed the two real range failures.
+The idle stack sample varied by 16 bytes across processes. The static
+one-slot formal control failed compilation. The corresponding repairs
+and scope are recorded above. Preflight lease conflicts before
+registration ran no native jobs. Where available, tool-phase times
+are separate in the record.
