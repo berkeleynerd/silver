@@ -96,8 +96,9 @@ and misses, embedded database identity, selection, all generated names
 and contents, and peak live storage including simultaneous old and new
 tables. Then vary one path or PID width across a predicted boundary,
 including the mapping row. Derive an upper bound or exhibit the first
-unaccounted branch. A mismatch at fixed length would rule out a rule
-based on lengths alone. Passing examples still require the corresponding
+unaccounted branch. A mismatch at fixed length would rule out
+exact prediction from lengths alone. A conservative bound could still
+cover both outcomes. Passing examples still require the corresponding
 source argument.
 
 The probes are inexpensive at this scale, about 31–33 managed seconds

@@ -227,8 +227,9 @@ and libunwind8 1.8.1-0.1
 (`db21a86dd05c93413f0ef36282a9c64d32410d240f332273a53be1408bec1f62`).
 The first trace used 512-byte strings and inherited the library path.
 The matrix added descriptor stats and removed the library override in
-traced children. The five observer runs used 2,048-byte trace strings.
-The untraced matrix children inherited the override.
+traced children. The isolated observer also used 512-byte strings.
+Only the four path trials used 2,048-byte strings. The untraced matrix
+children inherited the override.
 
 ```bash
 set -euo pipefail
@@ -293,3 +294,9 @@ retains those mappings and misses and checks for a lost warning. The
 reviewer verified the archive delta and all 20 adverse controls, checked
 the isolated Lean source and receipt, and found no remaining material
 issue with that evidence. No expensive success was repeated.
+
+The same reviewer checked the [synthesis and replay instructions](https://github.com/berkeleynerd/silver/commit/c4f2795c85e7435fd298f7c42fbeb25031b628aa)
+in about 35 seconds. We confirmed the isolated trace's 512-byte setting
+against its command and runner and corrected the description. We also
+clarified that differing outcomes at equal lengths can still have a
+common upper bound. The reviewer reported no material blocker.
