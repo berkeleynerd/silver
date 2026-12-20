@@ -1589,6 +1589,11 @@ Silver or an equivalent hidden budget would leave the problem unsolved.
    and #88. In parallel [#713](https://github.com/berkeleynerd/silver/issues/713)
    follows the admitted declaration walk under #90. The [continuing instruction](docs/session-memory.md#2026-12-20--follow-defining-positions-through-the-compiler)
    covers related research, review and publication.
+   [#715](https://github.com/berkeleynerd/silver/issues/715) checks opening
+   counts on malformed and balanced inputs. [#716](https://github.com/berkeleynerd/silver/issues/716)
+   separates [procedure positions](docs/evidence/names-716-20261220/README.md)
+   from table capacities. The private formal insertion step still needs
+   its own proof.
 6. Source-cap work no longer requires an application to hit the limit.
    Production work still needs a later owner instruction. Keep #119 deferred.
    If selected, address outcomes (#88), storage (#89), parameterized assurance

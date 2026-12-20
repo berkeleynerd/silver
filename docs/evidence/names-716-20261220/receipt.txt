@@ -1,0 +1,298 @@
+Managed run: 20261220T150342-143a744c9367
+Resource allocation: workers requested=2 actual=2 automatic=2; reason: host's eight-CPU allocation
+Affinity 2 3 Lean threads 2
+Checked 3357 project paths and both #667 records
+proof1 (53, 337, 927, 27, 1038, 14)
+refined (53, 340, 938, 27, 1049, 14)
+caller (5, 23, 63, 1, 69, 131)
+977 cases [323, 620, 620] accepted
+20261220T034341-9dab65802cda {'files': 19108, 'sha256': '60cb2a29fb66ac9ebd01d0e761971471dd434678dde1144e1b514ef88bdd4b05'} {'files': 22294, 'sha256': '4717d9880f1bbf7d60c04e6ea138cde07b33760bfd286c0c91ef36bba91a5805'}
+--version 0 0.039
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+silver_procedure_bindings.ads c8b5a885f82decad5cb66e5545b07812e2f0a01e88a02db1efaf097e519bb055 9f3b24a747edcf3004b716a6e7386b3b5b3f200ed60b403f26ab570afc06d373
+silver_profile.ads 15f2b737ff4e29e191583b4ae57ad9f5661fa1322fa6cd113080f201539b79c6 68d224a4abc30f49098157faf803b5d8d4624f80043c2447d438242fd733948e
+silver_output_lexical.ads 30ff28d51c62e822a96afc66ae8d325299ad228fc0392b885f4dc82f25783768 2414f68cda5236485f13e809ac62f607cc1af638981d296547296e2746202cd7
+archive/4096 4e009037bd64eb0694655696630a0c13975acd2a6f64537149ce91ccf0ec127c accepted 1 1 1 1 3929 3935 3937 3938 INPUT_OUTPUT INTEGER_KIND 0 9 0 original 3929 6 3937 1
+sweep/4265 e16f1fc742e85a319edd208717b17f51388cf30b77fbeafc23ba6115fb8fda85 accepted 1 1 1 1 4098 4104 4106 4107 INPUT_OUTPUT INTEGER_KIND 0 9 0 original 4098 6 4106 1
+PositionNative 7a23de679839f862a4f353ab74d5c1118d0eb91419b91cc7bb9c513d67671935
+-o Silver/PositionNative.olean Silver/PositionNative.lean 0 1.365
+TrialBindings 50a8c014c4dcabd4c2007a8a73423ae10b33c37cd914d7981f343d85fba63be2
+-o Silver/TrialBindings.olean Silver/TrialBindings.lean 0 71.92
+TrialProfile 15257350f738fc8d526cb030a1a8321dc2b6ac480533dbdc6aa6f34c7bda3448
+-o Silver/TrialProfile.olean Silver/TrialProfile.lean 0 34.221
+TrialLexical 13b657c321516478d7b024c0adc379a3ccd23ed1a7cd69984b9d0841a364b2f7
+-o Silver/TrialLexical.olean Silver/TrialLexical.lean 0 144.542
+TrialChecks 16a78ba2d88bb52dbc9e34b6a12f2de59467e179dad2b951f0184df2c8eeb7eb
+-o Silver/TrialChecks.olean Silver/TrialChecks.lean 0 59.785
+Loop ready
+PositionMeaning 9a8dea753005f9ecdd1760e67e0a1518b469af518b3078578bcd2e74b33e4b5d
+-o Silver/PositionMeaning.olean Silver/PositionMeaning.lean 0 1.124
+Job done
+PositionSamples 1ca1a2db90d925ff6d868ec6a0629125dc3f41e4055c965559c909bb8269f666
+-o Silver/PositionSamples.olean Silver/PositionSamples.lean -15 76.725
+Job done
+PositionSources a27db92aadb40321a5ef49fd1bc5fbd419e334c0f5be3e4143cdf64f56df1c6f
+-o Silver/PositionSources.olean Silver/PositionSources.lean 1 34.086
+Silver/PositionSources.lean:22:2: error(lean.unknownIdentifier): Unknown identifier `subtypeDeclaration`
+Silver/PositionSources.lean:24:2: error(lean.unknownIdentifier): Unknown identifier `subtypeDeclaration`
+Silver/PositionSources.lean:26:2: error(lean.unknownIdentifier): Unknown identifier `subtypeDeclaration`
+Silver/PositionSources.lean:42:8: error: declaration uses `sorry`
+Silver/PositionSources.lean:47:8: error: declaration uses `sorry`
+Job done
+PositionSamples 1fe69644272c76560d96c2ef21d6afe81ea2ec6056abb837380e577fe8a3efc8
+-o Silver/PositionSamples.olean Silver/PositionSamples.lean 1 16.717
+Silver/PositionSamples.lean:44:18: error: Function expected at
+  String.toList_ofList
+but this term has type
+  (String.ofList ?m.13).toList = ?m.13
+
+Note: Expected a function because this term is being applied to the argument
+  (original 59 36)
+Silver/PositionSamples.lean:44:4: error: (kernel) declaration has metavariables '_private.Silver.PositionSamples.0.Silver.PositionSamples.edge_bytes._proof_1_1'
+Silver/PositionSamples.lean:49:18: error: Function expected at
+  String.toList_ofList
+but this term has type
+  (String.ofList ?m.13).toList = ?m.13
+
+Note: Expected a function because this term is being applied to the argument
+  (original 62 13)
+Silver/PositionSamples.lean:49:4: error: (kernel) declaration has metavariables '_private.Silver.PositionSamples.0.Silver.PositionSamples.later_bytes._proof_1_1'
+Silver/PositionSamples.lean:112:74: error: Expected type must not contain free variables
+  (appendFormal { } (arg f)).items.length < maxProcedures
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+Silver/PositionSamples.lean:116:33: error: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Silver/PositionSamples.lean:117:37: error: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Job done
+PositionSources 82240f87cbd7054e5e2b1d0662d6220c10623f3ca44516378a382390cf10f811
+-o Silver/PositionSources.olean Silver/PositionSources.lean 0 37.939
+Job done
+PositionSamples 5852f5e188e699fb69c678fd69214d398ec8ed9be36d5989100ce9b27f5d3091
+-o Silver/PositionSamples.olean Silver/PositionSamples.lean 0 13.225
+Job done
+Shared native checks {'flow': 14, 'proof': 65, 'assumptions': 10}
+environment.py 66e203d9606efa123a0700d8a2dd57035eb34b59bd3ec2463ec76d3517998591
+materialize.py 17b48523149ae1a8c6f7496e7e176aeead6298cf148d8b6fa092c710b4e87985
+obligations.py 4c2ed3e855ab7a6b38d4e8608e2286ce5c1a8dc7eee84b9dbdf750058d6ef9f5
+replay.py 11dfdb4d1beb3684efa3b5a5d1a046f67de63ec197816c7c4c2ebae1c6d494c7
+production.json 4fda8296c2cc3c37e20be6c6139d09b787641de20c6c0d33818dc5bc766654c6
+ProcedureBindingsNativeEquations.lean 3d5cd27c596c0a23f714c654df477680de0e501db0fe8bd21f4b15c5dcf7d624
+ProcedureBindingsSourceChecks.lean 270fc8b3458dcf04c15b3b8d71137a386a0672b81b7d9c171e9f74b2e128fdf0
+AxiomAudit 47cb06e63dd120cf1db5ca14f39c3743500c6032d5f68d6e797106cb2903cb7b
+-o Silver/AxiomAudit.olean Silver/AxiomAudit.lean 0 5.493
+Audit.lean 0 5.757
+SILVER_MODULE Silver.AxiomAudit
+SILVER_MODULE Silver.IntegerIntervals
+SILVER_MODULE Silver.Lexical
+SILVER_MODULE Silver.Admission
+SILVER_MODULE Silver.OutputLiteral
+SILVER_MODULE Silver.Cursor
+SILVER_MODULE Silver.OutputAdmission
+SILVER_MODULE Silver.NamedIdentifier
+SILVER_MODULE Silver.IntegerDivision
+SILVER_MODULE Silver.ArrayLayout
+SILVER_MODULE Silver.IntegerExpressions
+SILVER_MODULE Silver.IntegerDeclarations
+SILVER_MODULE Silver.IntegerMutable
+SILVER_MODULE Silver.StringIndexing
+SILVER_MODULE Silver.IntegerChecks
+SILVER_MODULE Silver.IntegerArraySnapshots
+SILVER_MODULE Silver.IntegerArrays
+SILVER_MODULE Silver.BooleanModel
+SILVER_MODULE Silver.BooleanArrays
+SILVER_MODULE Silver.QualifiedNames
+SILVER_MODULE Silver.BooleanBindings
+SILVER_MODULE Silver.ArrayBindings
+SILVER_MODULE Silver.FunctionBindings
+SILVER_MODULE Silver.Names
+SILVER_MODULE Silver.ProcedureBindings
+SILVER_MODULE Silver.ProcedureBindingsNativeExpressions
+SILVER_MODULE Silver.ProcedureBindingsNativeEquations
+SILVER_MODULE Silver.PositionNative
+SILVER_MODULE Silver.SourceLexer
+SILVER_MODULE Silver.CertificateWitness
+SILVER_MODULE Silver.TrialBindings
+SILVER_MODULE Silver.TrialProfile
+SILVER_MODULE Silver.TrialLexical
+SILVER_MODULE Silver.SourceDeclarations
+SILVER_MODULE Silver.ProcedureBindingsBodySource
+SILVER_MODULE Silver.ProcedureBindingsBodyCertificate
+SILVER_MODULE Silver.TrialChecks
+SILVER_MODULE Silver.NamedAdmission
+SILVER_MODULE Silver.Uniqueness
+SILVER_MODULE Silver.Expressions
+SILVER_MODULE Silver.OutputEquations
+SILVER_MODULE Silver.NamedEquations
+SILVER_MODULE Silver.RecursiveBridge
+SILVER_MODULE Silver.OutputExpressions
+SILVER_MODULE Silver.NamedExpressions
+SILVER_MODULE Silver.IntegerComparisons
+SILVER_MODULE Silver.ScalarsNativeExpressions
+SILVER_MODULE Silver.ScalarsNativeEquations
+SILVER_MODULE Silver.ProcedureBindingsSpecSource
+SILVER_MODULE Silver.ProcedureBindingsSpecCertificate
+SILVER_MODULE Silver.ProcedureBindingsSourceChecks
+SILVER_MODULE Silver.ProcedureMetadataValidity
+SILVER_MODULE Silver.ProcedureBindingsSourceBridge
+SILVER_MODULE Silver.PositionMeaning
+SILVER_MODULE Silver.ArgumentsAdmission
+SILVER_MODULE Silver.GuardedDecimal
+SILVER_MODULE Silver.OutputRuntime
+SILVER_MODULE Silver.ArgumentsRuntime
+SILVER_MODULE Silver.IntegerImage
+SILVER_MODULE Silver.CharacterExpressions
+SILVER_MODULE Silver.Bindings
+SILVER_MODULE Silver.ComposeExpression
+SILVER_MODULE Silver.ScalarLiteral
+SILVER_MODULE Silver.ScalarExpressionAtoms
+SILVER_MODULE Silver.ScalarPrecedence
+SILVER_MODULE Silver.ScalarExpression
+SILVER_MODULE Silver.ScalarExpressionTerminals
+SILVER_MODULE Silver.ScalarPrecedenceSyntax
+SILVER_MODULE Silver.ScalarPrecedenceProductions
+SILVER_MODULE Silver.ScalarPrecedenceRecognition
+SILVER_MODULE Silver.ScalarPrecedenceGroups
+SILVER_MODULE Silver.ScalarExpressionBounds
+SILVER_MODULE Silver.ScalarExpressionGrammar
+SILVER_MODULE Silver.ScalarExpressionRecognition
+SILVER_MODULE Silver.ScalarArrayExpressionGrammar
+SILVER_MODULE Silver.ScalarPrecedenceProperties
+SILVER_MODULE Silver.ScalarArrayExpressionRecognition
+SILVER_MODULE Silver.ScalarExpressionEnvironment
+SILVER_MODULE Silver.ScalarExpressionAdmission
+SILVER_MODULE Silver.StringLengths
+SILVER_MODULE Silver.NamedArrayParameters
+SILVER_MODULE Silver.ArrayBindingsMetadata
+SILVER_MODULE Silver.ScalarArrayAttributes
+SILVER_MODULE Silver.PathFacts
+SILVER_MODULE Silver.ScalarFlow
+SILVER_MODULE Silver.PredicateFlowStorage
+SILVER_MODULE Silver.PredicateFlowOverlay
+SILVER_MODULE Silver.PredicateFlowOperations
+SILVER_MODULE Silver.PredicateFlowInvariant
+SILVER_MODULE Silver.PredicateFlowWidening
+SILVER_MODULE Silver.PredicateArrayFlow
+SILVER_MODULE Silver.PredicateArrayViews
+SILVER_MODULE Silver.ScalarArrayGrammar
+SILVER_MODULE Silver.ScalarArrayGrammarRecognition
+SILVER_MODULE Silver.IntegerSubtypeBindings
+SILVER_MODULE Silver.ApplicationUnits
+SILVER_MODULE Silver.ApplicationUnitsExpressions
+SILVER_MODULE Silver.ScalarFunctionTypes
+SILVER_MODULE Silver.ScalarProcedureTypes
+SILVER_MODULE Silver.StringExecution
+SILVER_MODULE Silver.PredicateSyntax
+SILVER_MODULE Silver.ScalarCallSyntax
+SILVER_MODULE Silver.ScalarProcedureSyntax
+SILVER_MODULE Silver.ScalarFunctionFrame
+SILVER_MODULE Silver.PackageState
+SILVER_MODULE Silver.PackageEffects
+SILVER_MODULE Silver.PackageBindings
+SILVER_MODULE Silver.ComposeAtomAdmission
+SILVER_MODULE Silver.ComposeAtomReading
+SILVER_MODULE Silver.ComposeIndexedReading
+SILVER_MODULE Silver.ComposeCharacterReading
+SILVER_MODULE Silver.ComposeAtoms
+SILVER_MODULE Silver.StringObjectBounds
+SILVER_MODULE Silver.ComposeBindingBounds
+SILVER_MODULE Silver.ScalarReadEffects
+SILVER_MODULE Silver.ComposeBindingValue
+SILVER_MODULE Silver.PredicateParseContext
+SILVER_MODULE Silver.ProcedureContextOperations
+SILVER_MODULE Silver.PredicateSemantics
+SILVER_MODULE Silver.StringLengthRefinement
+SILVER_MODULE Silver.PredicateChecking
+SILVER_MODULE Silver.IntegerLiteral
+SILVER_MODULE Silver.PredicateXorAdmission
+SILVER_MODULE Silver.PredicateConditionAdmission
+SILVER_MODULE Silver.ComposeDeclarationAdmission
+SILVER_MODULE Silver.IntegerIteration
+SILVER_MODULE Silver.PredicateBodyFacts
+SILVER_MODULE Silver.PredicateFunctionCallArrayActual
+SILVER_MODULE Silver.ScalarAssociations
+SILVER_MODULE Silver.PredicateAssociationAdmission
+SILVER_MODULE Silver.PredicateCallAdmission
+SILVER_MODULE Silver.ScalarArrayAttributeSyntax
+SILVER_MODULE Silver.ScalarArrayGrammarSyntax
+SILVER_MODULE Silver.ScalarArrayGrammarModes
+SILVER_MODULE Silver.PredicateCountedBoundModel
+SILVER_MODULE Silver.PredicateFunctionCallTypes
+SILVER_MODULE Silver.PredicateBodyPrimitives
+SILVER_MODULE Silver.ProcedureNameScanner
+SILVER_MODULE Silver.PredicateProcedureCallAdmission
+SILVER_MODULE Silver.PredicateBodyScanner
+SILVER_MODULE Silver.FunctionDeclarationAdmission
+SILVER_MODULE Silver.PredicateConditionFlow
+SILVER_MODULE Silver.PredicateFlowBounds
+SILVER_MODULE Silver.PredicateConditionFlowValidity
+SILVER_MODULE Silver.PathBounds
+SILVER_MODULE Silver.FunctionDeclarationPreservation
+SILVER_MODULE Silver.ProcedureHeaderAdmission
+SILVER_MODULE Silver.ProcedureDeclarationAdmission
+SILVER_MODULE Silver.ProcedureDeclarationModel
+SILVER_MODULE Silver.ProcedureDeclarationPreservation
+SILVER_MODULE Silver.ComposeAdmission
+SILVER_MODULE Silver.NamesExpressions
+SILVER_MODULE Silver.NamesEquations
+SILVER_MODULE Silver.ComposeExpressions
+SILVER_MODULE Silver.ComposeBooleanDeclarationNative
+SILVER_MODULE Silver.ComposeBooleanDeclarationSource
+SILVER_MODULE Silver.ComposeStringNative
+SILVER_MODULE Silver.ComposeArrayExpressions
+SILVER_MODULE Silver.ComposeArrayTypeNative
+SILVER_MODULE Silver.ComposeBounds
+SILVER_MODULE Silver.ArrayBindingsEnvironment
+SILVER_MODULE Silver.ComposeContracts
+SILVER_MODULE Silver.PredicateNativeState
+SILVER_MODULE Silver.PredicateScanContext
+SILVER_MODULE Silver.FunctionDeclarationNative
+SILVER_MODULE Silver.FunctionBindingsNativeExpressions
+SILVER_MODULE Silver.FunctionBindingsNativeEquations
+SILVER_MODULE Silver.ArrayBindingsRead
+SILVER_MODULE Silver.ScalarInitializerCellIntervals
+SILVER_MODULE Silver.ArrayBindingsNativeExpressions
+SILVER_MODULE Silver.ArrayBindingsNativeEquations
+SILVER_MODULE Silver.FunctionDeclarationRecordTypes
+SILVER_MODULE Silver.PositionSamples
+SILVER_MODULE Silver.ProfileSpecSource
+SILVER_MODULE Silver.ProfileSpecCertificate
+SILVER_MODULE Silver.ProfileBodySource
+SILVER_MODULE Silver.ProfileBodyCertificate
+SILVER_MODULE Silver.Precedence
+SILVER_MODULE Silver.Semantics
+SILVER_MODULE Silver.SupportedTools
+SILVER_MODULE Silver.ReviewedSourceShape
+SILVER_MODULE Silver.SourceBridge
+SILVER_MODULE Silver.OutputProfileSpecSource
+SILVER_MODULE Silver.OutputSpecCertificate
+SILVER_MODULE Silver.CertificateJoinWitness
+SILVER_MODULE Silver.OutputProfileBodySource
+SILVER_MODULE Silver.OutputBodyLines0
+SILVER_MODULE Silver.OutputBodyLines1
+SILVER_MODULE Silver.OutputBodyLines2
+SILVER_MODULE Silver.OutputBodyLines3
+SILVER_MODULE Silver.OutputBodyLines4
+SILVER_MODULE Silver.OutputBodyLines5
+SILVER_MODULE Silver.OutputBodyLines6
+SILVER_MODULE Silver.OutputBodyLines7
+SILVER_MODULE Silver.OutputBodyCertificate
+SILVER_MODULE Silver.OutputLexicalSpecSource
+SILVER_MODULE Silver.OutputLexicalSpecCertificate
+SILVER_MODULE Silver.OutputLexicalBodySource
+SILVER_MODULE Silver.OutputLexicalBodyCertificate
+SILVER_MODULE Silver.IoSpecSource
+SILVER_MODULE Silver.IOSpecCertificate
+SILVER_MODULE Silver.IoBodySource
+SILVER_MODULE Silver.IOBodyCertificate
+SILVER_MODULE Silver.OutputLibcSpecSource
+SILVER_MODULE Silver.OutputLibcCertificate
+SILVER_MODULE Silver.ReviewedOutputShape
+SILVER_MODULE Silver.OutputSourceBridge
+SILVER_MODULE Silver.NamedSourceBridge
+SILVER_MODULE Silver.ScalarsSpecSource
+SILVER_MODULE Silver.ScalarsSpecCertificate
+SILVER_MODULE Silver.ScalarsNativeSourceChecks
+SILVER_MODULE Silver.PositionSources
+Silver axiom audit passed: 130785 declarations; foundations: [propext, Classical.choice, Quot.sound]
+Silver modules 212
+Job done
