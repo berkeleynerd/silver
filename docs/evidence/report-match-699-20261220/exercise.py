@@ -280,8 +280,7 @@ def moved_field(probes, src, raw):
     return dict(raw=a, projected=b, old_offset_in_projection=False)
 
 
-def run(binaries, work):
-    probes = Probes(binaries, work)
+def run(probes):
     cases = {name: (src, raw) for name, src, raw in originals()}
     results = {name: compare(probes, *pair, i)
                for i, (name, pair) in enumerate(cases.items(), 1)}
@@ -306,5 +305,5 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions")
     binaries, work = (Path(s).resolve() for s in sys.argv[1:])
-    result = run(binaries, work)
+    result = run(Probes(binaries, work))
     print(json.dumps(result, indent=2, sort_keys=True))
