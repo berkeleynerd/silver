@@ -282,3 +282,8 @@ and [decoder assumption](kb/README.md#what-varies-in-a-fresh-application-source-
 [534fdc56ae](https://github.com/berkeleynerd/silver/commit/534fdc56ae26faee55cae19b2427cce44d2f6518)
 also strengthens the offline checks and enumerates the conditional
 position cases. The raw inputs and archive are unchanged.
+
+The same reviewer checked the [conclusions and replay instructions](https://github.com/berkeleynerd/silver/commit/5b4ebbf350714251baef12313ea8bde7922d86a4)
+and the checker and decoder changes in about 30 seconds. The offline
+checks passed all 5,663 arithmetic cases and rejected all five mutations.
+The reviewer reported no further corrections. No native trial was repeated.
