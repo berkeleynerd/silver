@@ -240,20 +240,22 @@ and independent review. This work admits no new program or syntax.
 after admission. If that command returns a nonzero result, Silver sets
 status 3 before inspecting any files. It keeps the private workspace,
 prints the command and attempts every selected snapshot comparison and
-report read. Recover control and non-ASCII bytes or a backslash from each
+`.spark` report read. Protected and task routes retain any available
+ALI files and Main work order for inspection. Their phase and call-site
+checks remain on the success path. Recover control and non-ASCII bytes or a backslash from each
 `\xHH` escape. The command contains local paths. Review those paths and
 the original sources before sharing a failure report.
 
 | Observation | Interpretation |
 | --- | --- |
 | `Raw system status` | Raw return from the outer command. A shell or Alire can translate a tool failure. A value of 35072 can accompany an ordinary exit 137 and cannot establish an out-of-memory kill. |
-| `System errno` | Recorded only for a failed `system` call returning −1. ENOMEM and EAGAIN identify an allocation or process resource error at that boundary. Other errors remain unattributed. |
-| `Snapshot matched`, `changed`, `unreadable` | Comparison with the bytes held by the driver for that file. A changed snapshot is an independent defect even when a solver reports a limit. |
+| `System errno` | Recorded only when `system` returns −1 on a launch or wait error. ENOMEM and EAGAIN identify an allocation or process resource error at that boundary. Other errors remain unattributed. |
+| `Snapshot matched`, `changed`, `unreadable` | Comparison with the bytes held by the driver for that file. A differing prefix or excess byte remains a mismatch even if a subsequent read or close fails. |
 | `unavailable`, `incomplete`, `read` | Open failed, the reader did not finish, or the entire JSON stream was read and closed. `read` alone gives no assurance about the program. |
 | `malformed`, `missing` | The reader saw an invalid token or shape, or an expected component or attempt was absent. A truncated prefix alone gives `incomplete`. |
 | `foreign-source`, `conflicting` | Unexpected source in a check, no matching declaration location, or a disagreement in proof-row metadata. |
 | `timeout`, `step-limit`, `memory-limit` | A reported limit on an ordinary attempt without a winning alternative for its goal. |
-| `unproved`, `proved-goal`, `ce-search` | Another unresolved result or independent failure, a winning ordinary attempt on at least one goal, or evidence of counterexample search. A search alone establishes neither a proof nor a counterexample. |
+| `unproved`, `proved-goal`, `ce-search` | Another unresolved result or independent failure, a winning ordinary attempt on at least one goal, or a counterexample branch or attempt. A branch may have no recorded attempt and establishes neither a proof nor a counterexample. |
 
 The reader follows the selected producer's `check_tree` and
 `proof_attempts` before the successful audit's projection hides the
@@ -265,8 +267,10 @@ has a step limit on all three ordinary provers and a timeout during
 counterexample search. Only the step limit describes those proof attempts.
 
 These are diagnostic observations on a selected stream. The reader checks
-for the required sections, a nonempty coverage map, a matching entity
-location, check origins and attempt structure. It does not rederive the
+for the required sections, full coverage labels for body reports,
+the presence of package and imported coverage for the three import
+interfaces, a matching entity location, both check-file fields and
+attempt structure. It does not rederive the
 exact entity set, join every identifier to a declaration or authenticate
 the producer. A stale report naming the expected file can escape those
 checks. Inspect the raw reports in `obj/gnatprove` and the retained source

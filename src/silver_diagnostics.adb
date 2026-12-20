@@ -82,6 +82,14 @@ package body Silver_Diagnostics with SPARK_Mode => On is
       begin
          Read_File (Path, Observed, Last, Too_Long, Success);
          if not Success then
+            --  Read_File retains the bytes already read. A later I/O
+            --  failure cannot undo an observed mismatch or excess byte.
+            if Too_Long or else Last > Expected'Length or else
+              (Last > 0 and then Observed (1 .. Last) /=
+                Expected (Expected'First .. Expected'First + (Last - 1)))
+            then
+               Line ("Snapshot changed: " & Name);
+            end if;
             Line ("Snapshot unreadable: " & Name);
          elsif Too_Long or else Observed (1 .. Last) /= Expected then
             Line ("Snapshot changed: " & Name);
@@ -136,7 +144,7 @@ package body Silver_Diagnostics with SPARK_Mode => On is
    is
       Base : constant String (1 .. Package_Stem'Length) := Package_Stem;
    begin
-      Line ("Verification failure for admitted Silver: toolchain or implementation defect.");
+      Line ("Verification did not succeed for admitted Silver. No build attempted.");
       Put ("Raw system status: ");
       Show_Number (Status);
       if Status = -1 then
@@ -145,13 +153,13 @@ package body Silver_Diagnostics with SPARK_Mode => On is
          --  ENOMEM is 12 on both hosts. EAGAIN has different values.
          --  Neither identifies physical RAM or a descendant's failure.
          if Error_Number = 12 then
-            Line ("Launch resource error: ENOMEM");
+            Line ("System resource error: ENOMEM");
          elsif (Error_Number = 11 and then Silver_Build.Host in "linux-x86_64" | "linux-aarch64")
            or else (Error_Number = 35 and then Silver_Build.Host in "macos-x86_64" | "macos-aarch64")
          then
-            Line ("Launch resource error: EAGAIN");
+            Line ("System resource error: EAGAIN");
          else
-            Line ("Launch cause undetermined.");
+            Line ("System cause undetermined.");
          end if;
       else
          Line ("Proof command cause undetermined.");

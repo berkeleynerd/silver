@@ -91,9 +91,9 @@ class ProofLaunchTests(unittest.TestCase):
                 cwd=HOST.context, env=tool_environment(HOST), capture_output=True, text=True, timeout=240)
             self.assertEqual(built.returncode, 0, built.stdout + built.stderr)
 
-            cases = ((-1, 12, "Launch resource error: ENOMEM"),
-                     (-1, 11, "Launch resource error: EAGAIN"),
-                     (-1, 13, "Launch cause undetermined."),
+            cases = ((-1, 12, "System resource error: ENOMEM"),
+                     (-1, 11, "System resource error: EAGAIN"),
+                     (-1, 13, "System cause undetermined."),
                      (137 << 8, 12, "Proof command cause undetermined."))
             for status, errno, cause in cases:
                 with self.subTest(status=status, errno=errno):
@@ -120,7 +120,7 @@ class ProofLaunchTests(unittest.TestCase):
         if status == -1:
             expected_cause.append(f"System errno: {errno}")
         self.assertCountEqual([line for line in lines if line.startswith(
-            ("Launch resource error:", "Launch cause", "Proof command cause", "System errno:"))], expected_cause)
+            ("System resource error:", "System cause", "Proof command cause", "System errno:"))], expected_cause)
         self.assertNotIn("Executable:", output)
         self.assertNotIn("Execution completed successfully.", output)
 

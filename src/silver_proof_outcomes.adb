@@ -18,12 +18,12 @@ package body Silver_Proof_Outcomes with SPARK_Mode => On is
      (Ignored, Report, Checks, Check_Row, Goals, Goal, Solvers, Attempt,
       Transformations, Searches, Search, CE_Solvers, CE_Attempt,
       Flows, Flow_Row, Warnings, Warning_Row, Exclusions, Unproved_Info,
-      Entities, Entity, Locations, Location, Coverage);
+      Entities, Entity, Locations, Location, Coverage, Dependencies);
    type Field is
-     (Unknown, Proof, Flow, Warn_Error, Skip_Proof, Skip_Flow, Assumptions,
+     (Unknown, Proof, Flow, Warn_Error, Skip_Proof, Skip_Flow, Assumptions, Claims,
       Progress, Stop_Reason, Severity, Tree, Proof_Attempts, Children,
       Premises, CVC5, Z3, Alt_Ergo, Trivial, CVC5_CE, Answer, Steps, Duration,
-      Origin, Rule, Method, Unproved_Status, Verdict, Entity_Map, Source_Locations, Spark);
+      Origin, Check_Origin, Rule, Method, Unproved_Status, Verdict, Entity_Map, Source_Locations, Spark);
    type Field_Set is array (Field) of Boolean;
    type Frame_Data is record
       Kind : Role := Ignored;
@@ -31,7 +31,7 @@ package body Silver_Proof_Outcomes with SPARK_Mode => On is
       Seen : Field_Set := (others => False);
       Nonempty, Invalid, Synthetic : Boolean := False;
       Info, Unresolved, Has_Goal, Has_Verdict, Claims_Failure : Boolean := False;
-      Local_Source : Boolean := False;
+      Local_Source, Has_All, Has_Spec : Boolean := False;
       Votes : Attempts;
    end record;
    type Path is array (Depth_Range) of Frame_Data;
@@ -57,6 +57,7 @@ package body Silver_Proof_Outcomes with SPARK_Mode => On is
             elsif Key = "skip_proof" then Skip_Proof
             elsif Key = "skip_flow_proof" then Skip_Flow
             elsif Key = "pragma_assume" then Assumptions
+            elsif Key = "assumptions" then Claims
             elsif Key = "progress" then Progress
             elsif Key = "stop_reason" then Stop_Reason
             else Unknown),
@@ -66,6 +67,7 @@ package body Silver_Proof_Outcomes with SPARK_Mode => On is
          when Check_Row | Warning_Row | Flow_Row =>
            (if Key = "severity" then Severity
             elsif Kind = Check_Row and then Key = "check_tree" then Tree
+            elsif Kind = Check_Row and then Key = "check_file" then Check_Origin
             elsif Kind = Check_Row and then Key = "how_proved" then Method
             elsif Kind = Check_Row and then Key = "unproved_status" then Unproved_Status
             elsif Kind /= Warning_Row and then Key = "file" then Origin
@@ -105,6 +107,7 @@ package body Silver_Proof_Outcomes with SPARK_Mode => On is
                when Entity_Map => Entities,
                when Source_Locations => Locations,
                when Spark => Coverage,
+               when Claims => Dependencies,
                when Unproved_Status => Unproved_Info,
                when Proof => Checks,
                when Flow => Flows,
@@ -128,6 +131,11 @@ package body Silver_Proof_Outcomes with SPARK_Mode => On is
    begin
       F.Key := Key;
       if Key = Unknown then
+         if F.Kind in Check_Row | Flow_Row and then
+           Name in "suppressed" | "justification" | "justified" | "annot_kind" | "justif_msg"
+         then
+            Result.Unproved := True;
+         end if;
          if F.Kind in Goal | Search | Transformations | Solvers | CE_Solvers | Attempt | CE_Attempt
            or else (F.Kind /= Ignored and then (for some C of Name => C = '\'))
          then
@@ -152,12 +160,21 @@ package body Silver_Proof_Outcomes with SPARK_Mode => On is
        and then Result.Complete = Result.Complete'Old
    is
    begin
+      if F.Kind = Coverage then
+         if Text = "all" then
+            F.Has_All := True;
+         elsif Text = "spec" and then Body_Name'Length = 0 then
+            F.Has_Spec := True;
+         else
+            Result.Missing := True;
+         end if;
+      end if;
       case F.Key is
          when Progress =>
             if Text /= "PROGRESS_PROOF" then Result.Missing := True; end if;
          when Stop_Reason =>
             if Text /= "STOP_REASON_NONE" then Result.Missing := True; end if;
-         when Origin =>
+         when Origin | Check_Origin =>
             if Text'Length > 0 and then (Text = Body_Name or else Text = Spec_Name) then
                F.Local_Source := True;
             elsif F.Kind /= Location then
@@ -202,14 +219,15 @@ package body Silver_Proof_Outcomes with SPARK_Mode => On is
    end Observe_Text;
 
    procedure Finish
-     (F : Frame_Data; Parent : in out Frame_Data; Result : in out Summary)
+     (F : Frame_Data; Parent : in out Frame_Data; Imports : Boolean;
+      Result : in out Summary)
      with Post => Result.Readable = Result.Readable'Old
        and then Result.Complete = Result.Complete'Old
    is
    begin
       case F.Kind is
          when Report =>
-            if not F.Seen (Entity_Map) or else not F.Seen (Spark)
+            if not F.Seen (Entity_Map) or else not F.Seen (Spark) or else not F.Seen (Claims)
               or else not F.Seen (Proof) or else not F.Seen (Flow)
               or else not F.Seen (Progress) or else not F.Seen (Stop_Reason)
               or else not F.Seen (Skip_Proof) or else not F.Seen (Skip_Flow)
@@ -233,7 +251,11 @@ package body Silver_Proof_Outcomes with SPARK_Mode => On is
                Result.Foreign_Row := True;
             end if;
          when Coverage =>
-            if not F.Nonempty then Result.Missing := True; end if;
+            --  An imported declaration needs its spec and an analyzed
+            --  package. The success audit checks each exact entity.
+            if not F.Has_All or else (Imports and then not F.Has_Spec) then
+               Result.Missing := True;
+            end if;
          when Check_Row | Flow_Row | Warning_Row =>
             if not F.Seen (Severity) or else
               (F.Kind /= Warning_Row and then (not F.Seen (Origin) or else not F.Seen (Rule)))
@@ -241,7 +263,9 @@ package body Silver_Proof_Outcomes with SPARK_Mode => On is
                Result.Missing := True;
             end if;
             if F.Kind = Check_Row then
-               if not F.Seen (Tree) or else not F.Seen (Method) or else not F.Has_Verdict then
+               if not F.Seen (Tree) or else not F.Seen (Check_Origin)
+                 or else not F.Seen (Method) or else not F.Has_Verdict
+               then
                   Result.Missing := True;
                end if;
                --  The producer summarizes one unresolved goal and may
@@ -301,10 +325,10 @@ package body Silver_Proof_Outcomes with SPARK_Mode => On is
       F : Frame_Data renames Stack (Depth);
       Child : constant Role := (if Depth = 0 then Report else Nested (F));
       Shape_OK : constant Boolean :=
-        (if Child in Checks | Flows | Warnings | Goals | Searches | Exclusions | Locations then
+        (if Child in Checks | Flows | Warnings | Goals | Searches | Exclusions | Locations | Dependencies then
             Item = '['
          elsif Child /= Ignored then Item = '{'
-         elsif F.Key in Answer | Severity | Progress | Stop_Reason | Origin | Rule | Method | Verdict
+         elsif F.Key in Answer | Severity | Progress | Stop_Reason | Origin | Check_Origin | Rule | Method | Verdict
            or else F.Kind = Coverage then Item = '"'
          elsif F.Key = Steps and then F.Synthetic then Item = '2'
          elsif F.Key = Duration and then F.Synthetic then Item = '0'
@@ -362,7 +386,7 @@ package body Silver_Proof_Outcomes with SPARK_Mode => On is
          declare
             Closed : constant Frame_Data := Stack (D);
          begin
-            Finish (Closed, Stack (D - 1), Result);
+            Finish (Closed, Stack (D - 1), Body_Name'Length = 0, Result);
          end;
       elsif Before.Mode = Between_Tokens then
          if Item = '"' then Current := (others => <>); end if;

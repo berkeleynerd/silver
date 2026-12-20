@@ -837,7 +837,8 @@ to the trusted compiler's contract expansion.
 
 ### Application process boundary
 
-The process imports also use the GNAT Ada convention. Silver's pool-specific
+The process imports `Spawn` and `Free_List` use the GNAT Ada convention.
+`Errno` uses C. Silver's pool-specific
 access types must be ABI-compatible with `System.Strings`' access-all types for
 unconstrained Strings and positive-indexed String-access arrays. Their default
 heap allocation and runtime deallocation must also be compatible.
@@ -892,12 +893,11 @@ exactly the byte sequence observed from `fgetc`, followed by EOF and a successfu
 close. A successful write passes exactly the supplied bytes, in order, to
 successful `fputc` calls and closes successfully. These contracts verify the
 Silver-owned copy loops; interpreting those calls as file operations still uses
-the documented semantics of the trusted libc functions. `Run` similarly records
-the exact command passed to `system` and its returned status. Its postcondition
-equates success with a zero status. The observations are verification state,
-not additional imported assumptions.
-Their dependent proof contracts and historical driver flags also use Static
-erasure; real I/O, error handling and source/report gates remain executable.
+the documented semantics of the trusted libc functions. `Run` records the
+exact command text in a Static ghost transcript. Its postcondition equates
+success with a zero status. The proof contracts and historical driver flags
+use Static erasure. The returned status, system error number, real I/O,
+error handling and source and report checks remain executable.
 GNATprove still checks those contracts, and global assertion/overflow checking
 remains enabled. The [native I/O record](native-io-performance.md) describes the
 change and its measured scope.

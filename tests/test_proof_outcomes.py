@@ -1,6 +1,7 @@
 """Exercise unsuccessful GNATprove reports through the production Silver driver."""
 from __future__ import annotations
 
+import gzip
 import json
 import lzma
 from pathlib import Path
@@ -25,7 +26,7 @@ RUNTIME_REPORTS = ("silver_io.spark", "silver_output_libc.spark", "silver_argume
                    "silver_runtime.spark")
 INPUT_REPORTS = ("silver_io-input.spark", "silver_input_libc.spark")
 INPUT_SOURCES = ("silver_io-input.ads", "silver_io-input.adb", "silver_input_libc.ads")
-PROOF_FAILURE = "Verification failure for admitted Silver: toolchain or implementation defect."
+PROOF_FAILURE = "Verification did not succeed for admitted Silver. No build attempted."
 
 
 def archive(directory: str) -> dict:
@@ -41,7 +42,7 @@ def goal(attempts: dict[str, str], **transformations) -> dict:
 
 def producer_report(**fields) -> bytes:
     data = dict(entities={" 1": {"name": "Main", "sloc": [{"file": "main.adb", "line": 1, "column": 11}]}},
-                spark={" 1": "all"}, proof=[], flow=[], warn_error=[], pragma_assume=[],
+                spark={" 1": "all"}, assumptions=[], proof=[], flow=[], warn_error=[], pragma_assume=[],
                 skip_proof=[], skip_flow_proof=[],
                 progress="PROGRESS_PROOF", stop_reason="STOP_REASON_NONE")
     data.update(fields)
@@ -49,7 +50,7 @@ def producer_report(**fields) -> bytes:
 
 
 def report(*goals: dict, **fields) -> bytes:
-    check = dict(file="main.adb", rule="VC_ASSERT", severity="medium", how_proved="prover",
+    check = dict(file="main.adb", check_file="main.adb", rule="VC_ASSERT", severity="medium", how_proved="prover",
                  check_tree=goals, unproved_status={"status": "unknown"})
     check.update(fields)
     return producer_report(proof=[check])
@@ -165,7 +166,7 @@ class ProofOutcomeTests(unittest.TestCase):
             if status and not unwritable_stdout:
                 self.assertIn(PROOF_FAILURE, lines)
                 self.assertIn("Proof command cause undetermined.", lines)
-                self.assertFalse(any(line.startswith(("Launch resource", "System errno")) for line in lines))
+                self.assertFalse(any(line.startswith(("System resource", "System errno")) for line in lines))
                 self.assertIn(f"Raw system status: {status << 8}", lines)
                 self.assertIn(f"Verification workspace: {workspace}", lines)
                 proof_command, = (line for line in lines if line.startswith("Verification command: "))
@@ -220,6 +221,16 @@ class ProofOutcomeTests(unittest.TestCase):
                 self.assert_reports(lines, {MAIN: f"read missing foreign-source {limit} proved-goal ce-search"})
                 self.assert_snapshots(lines, matched=("main.adb", PROJECT))
 
+    def test_retained_mixed_limit_row(self) -> None:
+        # Keep the original compiler location so this replay also exercises
+        # the source mismatch independently of both ordinary solver limits.
+        path = ROOT / "docs/evidence/boolean-objects-20261030/full-native-failed-194142"
+        with gzip.open(path / "silver_output_profile.spark.gz", "rt", encoding="utf-8") as stream:
+            row, = (record for record in json.load(stream)["proof"]
+                    if record["line"] == 3395 and record["rule"] == "VC_PRECONDITION")
+        lines = self.replay({MAIN: producer_report(proof=[row])})
+        self.assert_reports(lines, {MAIN: "read foreign-source timeout memory-limit ce-search"})
+
     def test_real_application_and_swapped_reports(self) -> None:
         sources = {"main.adb": self.edge_source}
         expected = {MAIN: "read proved-goal", "silver_io.spark": "read proved-goal",
@@ -231,6 +242,25 @@ class ProofOutcomeTests(unittest.TestCase):
         swapped[MAIN], swapped[io] = swapped[io], swapped[MAIN]
         expected[MAIN] = expected[io] = "read foreign-source proved-goal"
         self.assert_reports(self.replay(swapped, sources=sources), expected)
+
+    def test_unprotected_package_has_no_configuration_snapshot(self) -> None:
+        sources = {p.name: p.read_bytes() for p in (ROOT / "samples/package_counter").glob("*.ad?")}
+        lines = self.replay({}, sources=sources)
+        self.assert_snapshots(lines, matched=(*sources, PROJECT, *LIBRARIES))
+        self.assert_reports(lines, {name: "unavailable" for name in (MAIN, "counter~1.spark", *RUNTIME_REPORTS)})
+
+    def test_incomplete_coverage_and_check_origin_survive_mixed_results(self) -> None:
+        raw = json.loads(report(goal({"CVC5": "Timeout"})))
+        for mode in ("spec", "none", "invalid"):
+            with self.subTest(coverage=mode):
+                raw["spark"][" 1"] = mode
+                self.assert_reports(self.replay({MAIN: json.dumps(raw).encode()}), {MAIN: "read missing timeout"})
+        foreign = report(goal({"CVC5": "Timeout"}), check_file="different.adb")
+        self.assert_reports(self.replay({MAIN: foreign}), {MAIN: "read foreign-source timeout"})
+        original = json.loads(self.edge_reports[MAIN])
+        del original["proof"][0]["check_file"]
+        self.assert_reports(self.replay({MAIN: json.dumps(original).encode()}),
+                            {MAIN: "read missing proved-goal"})
 
     def test_mixed_defects_retain_all_selected_package_and_runtime_evidence(self) -> None:
         sources = {name: entry_fixtures.blob(entry_fixtures.RECORDS["mailbox2"]["inputs"][name])
@@ -248,7 +278,7 @@ class ProofOutcomeTests(unittest.TestCase):
                                    "protected_example~1.spark": "read foreign-source unproved proved-goal ce-search",
                                    "silver_io.spark": "read foreign-source", "silver_output_libc.spark": "unavailable",
                                    "silver_arguments.spark": "incomplete",
-                                   "silver_runtime.spark": "read foreign-source unproved"})
+                                   "silver_runtime.spark": "read missing foreign-source unproved"})
 
     def test_line_input_reports_and_snapshots_are_selected(self) -> None:
         original = (ROOT / "samples/lantern_tower.adb").read_bytes()
@@ -258,8 +288,10 @@ class ProofOutcomeTests(unittest.TestCase):
                             sources={"main.adb": original}, changed=changed, removed=removed)
         self.assert_snapshots(lines, matched=("main.adb", PROJECT, *LIBRARIES, INPUT_SOURCES[0]),
                               changed=changed, unreadable=removed)
-        self.assert_reports(lines, {MAIN: "read", **{name: "read foreign-source"
-                                                    for name in (*RUNTIME_REPORTS, *INPUT_REPORTS)}})
+        imports = ("silver_runtime.spark", "silver_output_libc.spark", "silver_input_libc.spark")
+        expected = {name: ("read missing foreign-source" if name in imports else "read foreign-source")
+                    for name in (*RUNTIME_REPORTS, *INPUT_REPORTS)}
+        self.assert_reports(lines, {MAIN: "read", **expected})
 
     def test_prover_alternatives_are_local_to_each_goal(self) -> None:
         winner = goal({"CVC5": "Timeout", "Z3": "Valid", "altergo": "Unknown\n(unknown)"})
@@ -329,6 +361,10 @@ class ProofOutcomeTests(unittest.TestCase):
                  (producer_report(stop_reason="STOP_REASON_ERROR"), "read missing"),
                  (producer_report(flow=[warning], warn_error=[warning]), "read"),
                  (producer_report(entities={}, spark={}), "read missing"),
+                 (producer_report(assumptions={}), "read malformed"),
+                 (producer_report(assumptions=[{"claim": {}}]), "read"),
+                 (producer_report(proof=[dict(row, justified=True)]), "read unproved proved-goal"),
+                 (producer_report(flow=[dict(warning, suppressed="yes")]), "read unproved"),
                  (report(goal({}, introduce_premises=[goal({})])), "read missing ce-search"))
         for raw, expected in cases:
             with self.subTest(report=raw):

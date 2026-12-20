@@ -609,8 +609,10 @@ failure or failed launch: GNAT does not distinguish those cases here. Thus an
 application's status may overlap driver error codes; the diagnostic gives context.
 Resource exhaustion, signals and external
 runtime exceptions can terminate outside that path; the low-stack experiment
-returned status 1. Verification or compilation failure on an admitted program
-is a toolchain or implementation defect; prover results never redefine membership.
+returned status 1. A definite failure to prove or compile an admitted
+program is a toolchain or implementation defect. An unsuccessful system
+call may instead indicate an infrastructure problem. Neither outcome
+changes membership.
 See the [process boundary](docs/trusted-boundary.md#application-process-boundary)
 for the runtime assumptions and status interpretation.
 
