@@ -56,10 +56,12 @@ requires the named implementation's equation to the checked body. These
 are conditional statements about arbitrary implementations.
 
 [The countermodel](ParameterBoundary.lean) changes only `Skip_At` beyond
-4,096. It satisfies the old lexical and library interfaces and keeps the
-#716 metadata interpretation at 4,265. It returns zero instead of 4106
-and the actual tree rejects. This proves the old premises insufficient,
-without alleging a native bug. Next isolate the
+4,096. It satisfies production [`HeaderLexical`](../../../../proof/Silver/ProcedureDeclarationParameterLibraries.lean#L30)
+and this experiment's [`Library 4096`](ParameterImports.lean#L36).
+It retains the #716 metadata interpretation at 4,265. It returns zero
+instead of 4106 and the checked tree rejects the input. This proves
+the old premises insufficient. The example makes no claim about a
+native defect. Next isolate the
 [lexical interpretation](../../../../proof/Silver/ComposeLexical.lean)
 for trivia and the zero-aware adapter, separating source and position
 limits from word lengths and payload limits. Longer input admission,

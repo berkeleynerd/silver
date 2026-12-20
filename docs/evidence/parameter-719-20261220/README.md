@@ -35,3 +35,23 @@ termination, failure and the end cursor. Independently extending a
 fixed fixture allowance through further helpers would leave the
 aggregate byte ceiling and tool limits unresolved. The production
 choice remains open in the [roadmap](../../../roadmap.md#unbounded-programs).
+
+## Independent review and cost
+
+The reviewer found no blockers in `b14d2cf802` against `36d4f28422`.
+The reviewer reproduced the native archive byte for byte in memory,
+checked the 22 sites and direct dependencies, matched both 31-file
+manifests and all recorded input hashes, regenerated the fragment
+certificate text and matched the eight Lean modules and the audit receipt
+to the managed run. Both replay wrappers passed syntax checks. The
+[description of the countermodel](lean/README.md#source-and-hypotheses)
+now names the two interfaces it satisfies. No proof input changed.
+
+| Assignment | Result and approximate elapsed time |
+| --- | --- |
+| Scope advice, GPT-6.3 Astra Extra High selected | Identified the first insertion as a way to distinguish using a supplied table from constructing its entries. About 65 seconds on CPU 1. |
+| Lead | Native check, comparison, integration and evidence review from about 15:25 to 15:49 UTC, overlapping other work. [Native execution](native.md#replay) took 131.04 seconds including 107.22 in the tool phase. |
+| Lean, GPT-6.3 Astra Max selected | Caller contract and countermodel. The [managed run](lean/README.md#replay-and-cost) took 615.63 seconds including repairs. |
+| Independent review, GPT-6.3 Astra Max selected | About 160 seconds on Linux with scripts on CPU 4. Read-only, with no new builds or proof runs. |
+
+Runtime model and effort telemetry, token counts and billing were unavailable.
