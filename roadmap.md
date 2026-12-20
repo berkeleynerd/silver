@@ -31,7 +31,7 @@ examples need. Listing work here does not authorize implementation or merge.
 | Step | Outcome | Work in proposed order |
 | --- | --- | --- |
 | 1 | Play a local adventure | [#661](https://github.com/berkeleynerd/silver/issues/661) covers repeated input, gameplay, verification and independent review. |
-| 2 | Find a way to remove the source cap | [#623](https://github.com/berkeleynerd/silver/issues/623) completed the [isolated investigation](docs/research/source-cap.md). Removal is blocked. First test whether segmented original input can survive proof and build if the owner selects further research. |
+| 2 | Find a way to remove the source cap | [#623](https://github.com/berkeleynerd/silver/issues/623) completed the [isolated investigation](docs/research/source-cap.md). Removal is blocked. The owner selected [#684](https://github.com/berkeleynerd/silver/issues/684) to test segmented original input through proof and build, then follow the related evidence. |
 | 3 | Remove the cap if the owner selects production work | [#88](https://github.com/berkeleynerd/silver/issues/88) → [#89](https://github.com/berkeleynerd/silver/issues/89) → [#90](https://github.com/berkeleynerd/silver/issues/90) → [#91](https://github.com/berkeleynerd/silver/issues/91) → [#92](https://github.com/berkeleynerd/silver/issues/92) → [#94](https://github.com/berkeleynerd/silver/issues/94) moves from proof outcomes and storage through parameterized proofs and tool limits to removal and independent validation. Keep [payload limits #93](https://github.com/berkeleynerd/silver/issues/93) separate. |
 | 4 | Reduce measured verification delays | Under [#373](https://github.com/berkeleynerd/silver/issues/373), measure compiler costs with [#626](https://github.com/berkeleynerd/silver/issues/626) and address the largest demonstrated source of delay. |
 | 5 | Reassess component verification | Use the results from step 2 to prioritize the remaining contract and coverage questions. Keep proof caching under [#624](https://github.com/berkeleynerd/silver/issues/624) deferred unless measurements justify it. |
@@ -59,8 +59,10 @@ likely savings justify tracking and rechecking dependencies.
 
 ### What could change the order
 
-If #623 uncovers a blocker, revisit the [capacity plan](#unbounded-programs)
-with the failing example or proof. A higher limit cannot complete step 3.
+Use [#684](https://github.com/berkeleynerd/silver/issues/684) to test the [first obstruction](docs/research/source-cap.md#candidate-design-and-what-would-falsify-it).
+Check location arithmetic, the SPARK reader and the actual proof and build
+consumers. Carry any limits into the [capacity plan](#unbounded-programs)
+and separate them from the question of automatic solver completion. A higher limit cannot complete step 3.
 Keep [#119](https://github.com/berkeleynerd/silver/issues/119) deferred
 and reconsider only the parts a concrete gap still requires.
 If the solver completion assumption leaves an assurance gap, examine it
