@@ -38,7 +38,7 @@ examples need. Listing work here does not authorize implementation or merge.
 | 6 | Design independent multiplayer sessions | [#629](https://github.com/berkeleynerd/silver/issues/629) → [#630](https://github.com/berkeleynerd/silver/issues/630) → [#627](https://github.com/berkeleynerd/silver/issues/627) → [#628](https://github.com/berkeleynerd/silver/issues/628) covers external I/O, independent progress and [fixed player slots with bounded queues](#player-storage-and-message-queues). |
 | 7 | Supply missing language and library features | Use the [candidate order](#language-candidates) below. Move a prerequisite forward when an earlier step needs it. |
 | 8 | Demonstrate two-user chat | Two people sign in with disposable passwords from separate Telnet clients and exchange messages. Disconnect and reconnect one user without interrupting the other or leaking old messages. |
-| 9 | Deliver a playable multiplayer MUD | Two players explore, talk and compete for one key. Check both views, exclusive pickup and access to the locked room. |
+| 9 | Deliver a playable multiplayer MUD | Two players explore, talk and compete for one key. Study [which game rules Silver can prove](#which-game-rules-can-silver-prove) under #631 as the first multiplayer rules take shape. Check both views, exclusive pickup and access to the locked room. |
 
 ### Smaller proofs with fresh verification
 
@@ -259,14 +259,36 @@ Use [#629](https://github.com/berkeleynerd/silver/issues/629) to define socket
 and Telnet behavior and [#630](https://github.com/berkeleynerd/silver/issues/630)
 to test independent progress and safe reconnection. File persistence can wait.
 
-Compare Silver, [Rattle](docs/research/rattle.md) and Rust checked by
-[Google Anneal](docs/research/anneal.md) on the cost of delivering the
-same independently specified behavior. Use the key pickup rule to study
-[behavioral correctness](https://github.com/berkeleynerd/silver/issues/631).
-For [optional Gold and Platinum proofs](https://github.com/berkeleynerd/silver/issues/638),
-assess a separate specification and proof first. Investigate how to
-[keep the reviewed rule fixed](https://github.com/berkeleynerd/silver/issues/641)
-and [show what changed between verification results](https://github.com/berkeleynerd/silver/issues/642).
+### Which game rules can Silver prove?
+
+Study [#631](https://github.com/berkeleynerd/silver/issues/631) alongside
+the [first multiplayer game rules](docs/session-memory.md#2026-12-20--study-behavior-alongside-the-first-multiplayer-rules).
+When player 1 claims a free key, the [pickup rule](docs/evidence/factory-pickup-644/requirement.json)
+says player 1 gets it. Giving it to player 2 or refusing the claim would
+still leave at most one owner. Both mistakes passed the automatic checks
+in the [sequential pilot](docs/evidence/factory-pickup-644/README.md).
+
+Check competing claims and whether only the holder can unlock the door.
+Use the chat example to check who receives each message and whether a
+reused slot can expose an earlier session's messages. Treat eventual
+delivery as a separate question.
+
+For each rule, identify what follows automatically from the program and
+verified library contracts. Record environmental assumptions, observed
+examples and the designer's intent separately. Revisit
+[#638](https://github.com/berkeleynerd/silver/issues/638) only if #631
+identifies a specific required behavior that automatic checks leave open.
+First assess a separate specification and proof against the same source.
+Gold would address selected properties. Platinum would cover all stated
+requirements within the declared scope. Neither may change admission,
+automatic Bronze and Silver verification or execution.
+
+### Related research
+
+The [deferred factory work](#optional-software-factory) covers comparing
+delivery costs across Silver, [Rattle](docs/research/rattle.md) and Rust
+checked by [Google Anneal](docs/research/anneal.md), [keeping the reviewed rule fixed](https://github.com/berkeleynerd/silver/issues/641)
+and [showing changes between verification results](https://github.com/berkeleynerd/silver/issues/642).
 
 Longer term, [assess CompCert](https://github.com/berkeleynerd/silver/issues/636)
 and the [gap from assembly to execution](https://github.com/berkeleynerd/silver/issues/637).
