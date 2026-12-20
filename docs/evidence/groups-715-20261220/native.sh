@@ -42,5 +42,5 @@ esac
 exec python3 -B scripts/dev.py tool "${opts[@]}" --resource-reason "host's eight-CPU allocation" -- \
   gnatprove -P "$work/probe.gpr" -XSILVER_HOST=linux-x86_64 --subdirs=explore/groups \
   --mode=all --report=all --warnings=error --checks-as-errors=on \
-  --level=2 --timeout=60 --memlimit=4000 --steps=100000 --no-loop-unrolling --no-inlining \
+  --level=2 --prover=cvc5,z3,altergo --timeout=60 --memlimit=4000 \
   --limit-subp="$source:$line" -u "$source"
