@@ -79,13 +79,25 @@ The [conditional position rule](research/main-capacity.md#a-conditional-position
 needs the sizes and lifetimes of files retained before Main. Even
 identical originals can have different generated configurations.
 
-The first open question is whether a checkable installation and
-environment bound discovery for every fresh run. [#693](https://github.com/berkeleynerd/silver/issues/693)
-proposes comparing equal-length workspaces before varying a path or PID
-width. [#694](https://github.com/berkeleynerd/silver/issues/694) tracks
+[Research #693](research/project-discovery.md) matched the predicted
+configuration lengths in three fresh workspaces and identified the
+embedded database. A new process still has to select its compiler,
+runtime and configuration. Installation hashes and path lengths alone
+leave the search and simultaneous storage open.
+[#694](https://github.com/berkeleynerd/silver/issues/694) tracks
 an independent binder warning in two successful builds. Preserve the
 [other obligations](research/main-capacity.md#where-the-argument-stops)
 for native generation, proof, diagnostics and complete report coverage.
+
+The [owner accepts shared resource exhaustion](session-memory.md#2026-12-20--compare-project-discovery-with-ordinary-spark)
+as a practical stopping point when ordinary SPARK fails for the same
+reason and failure prevents publication. The [direct controls](evidence/project-discovery-693-20261220/README.md#what-ran)
+proved, built and ran the same 4,097 bytes rejected by Silver. Even
+with a larger input buffer, Silver checks total length when matching
+a procedure to a report. [#699](https://github.com/berkeleynerd/silver/issues/699)
+proposes an isolated test of that dependency under #89 and #90.
+Keep source identity, decidable membership and automatic discharge
+separate from resource reporting.
 
 A necessary size condition can rule out a program. A sufficient rule must
 also account for everything needed to prove and build every program in

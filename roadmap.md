@@ -31,7 +31,7 @@ examples need. Listing work here does not authorize implementation or merge.
 | Step | Outcome | Work in proposed order |
 | --- | --- | --- |
 | 1 | Play a local adventure | [#661](https://github.com/berkeleynerd/silver/issues/661) covers repeated input, gameplay, verification and independent review. |
-| 2 | Establish when the tools can handle a larger program | The owner selected [removal within proven tool limits](#unbounded-programs). The [one-Main study](docs/research/main-capacity.md) reached its first gap at project discovery. [#693](https://github.com/berkeleynerd/silver/issues/693) proposes the next test. |
+| 2 | Establish when the tools can handle a larger program | The owner selected [removal within proven tool limits](#unbounded-programs). [Ordinary SPARK proved the 4,097-byte Main](docs/research/project-discovery.md) that Silver rejected. [#699](https://github.com/berkeleynerd/silver/issues/699) proposes testing Silver's report matching beyond that boundary. |
 | 3 | Remove the cap if the owner selects production work | [#88](https://github.com/berkeleynerd/silver/issues/88) → [#89](https://github.com/berkeleynerd/silver/issues/89) → [#90](https://github.com/berkeleynerd/silver/issues/90) → [#91](https://github.com/berkeleynerd/silver/issues/91) → [#92](https://github.com/berkeleynerd/silver/issues/92) → [#94](https://github.com/berkeleynerd/silver/issues/94) moves from proof outcomes and storage through parameterized proofs and tool limits to removal and independent validation. Keep [payload limits #93](https://github.com/berkeleynerd/silver/issues/93) separate. |
 | 4 | Reduce measured verification delays | Under [#373](https://github.com/berkeleynerd/silver/issues/373), measure compiler costs with [#626](https://github.com/berkeleynerd/silver/issues/626) and address the largest demonstrated source of delay. |
 | 5 | Reassess component verification | Use the results from step 2 to prioritize the remaining contract and coverage questions. Keep proof caching under [#624](https://github.com/berkeleynerd/silver/issues/624) deferred unless measurements justify it. |
@@ -69,9 +69,10 @@ Automatic proof for the whole language remains open.
 [Decision #687](https://github.com/berkeleynerd/silver/issues/687) retains
 GNAT and GNATprove. The [#689 controls](docs/evidence/main-capacity-689-20261220/README.md#controls)
 separated whitespace from executable work. The same Main also had
-different calculated positions as temporary paths changed. Resolve
-[how fresh builds select and size their inputs](docs/research/main-capacity.md#next-discriminating-test)
-before generalizing. Supporting every finite original would
+different calculated positions as temporary paths changed. The
+[fresh builds](docs/research/project-discovery.md#what-fresh-discovery-established)
+matched the predictions for one installation. Account for changes
+in compiler and runtime selection before generalizing. Supporting every finite original would
 require a different proof and compilation path. The broader
 [#635](https://github.com/berkeleynerd/silver/issues/635) comparison remains deferred.
 
@@ -181,9 +182,10 @@ playable counterpart in [Lantern Tower](samples/lantern_tower.adb).
 It reads local commands for up to 24 turns, with inventory, a key and
 a locked door. Its 3,587 bytes use no charged arithmetic or concatenation
 operators. The [Linux validation and review](docs/evidence/line-input-667-20261219/README.md)
-cover the local command loop. Scaling past the source limit still needs
-[predictable project discovery](docs/research/main-capacity.md#where-the-argument-stops)
-and assurance through proof and build.
+cover the local command loop. The [direct SPARK controls](docs/research/project-discovery.md)
+show that longer files can pass proof and build while Silver still
+depends on the source limit to match procedures to their proof reports.
+Adding game logic also changes the proof work independently of file length.
 Two independent sessions also need transport and isolation for chat.
 
 **How we'll recognize progress.** The first demonstration works locally.
@@ -346,8 +348,9 @@ positions and [#686](https://github.com/berkeleynerd/silver/issues/686)
 checked both endpoints in the 32-cell case. The [results](docs/research/segmented-positions.md)
 led to the [owner's decision](docs/session-memory.md#2026-12-20--remove-the-silver-byte-ceiling-within-proven-tool-limits)
 to investigate [one Main under #689](https://github.com/berkeleynerd/silver/issues/689).
-The [conditional result](docs/research/main-capacity.md) leaves the
-configuration and allocation bounds open. The [production sequence](#unbounded-programs)
+The [conditional result](docs/research/main-capacity.md) led to the
+[fresh discovery study](docs/research/project-discovery.md). Configuration
+selection and storage remain open. The [production sequence](#unbounded-programs)
 remains unselected.
 
 **Merged on 2026-12-19 — [scalar worker computation #615](https://github.com/berkeleynerd/silver/issues/615).**
@@ -1558,13 +1561,19 @@ Silver or an equivalent hidden budget would leave the problem unsolved.
    Main through proof and executable generation. The [position proof](docs/evidence/main-capacity-689-20261220/lean/README.md)
    requires a known list of retained files. Predicting fresh project
    discovery is the first gap in the [capacity plan](docs/unbounded-programs.md#eliminating-the-source-cap).
-2. If selected, first bound that discovery for the same control in
-   [#693](https://github.com/berkeleynerd/silver/issues/693). Account for
+2. [#693](https://github.com/berkeleynerd/silver/issues/693) compared
+   [three fresh builds and direct SPARK](docs/research/project-discovery.md).
+   Compiler selection remains open under #91. Shared, reliably detected
+   exhaustion can end a capacity trial. Account for
    [truncated binder mapping paths](https://github.com/berkeleynerd/silver/issues/694)
-   before relying on the downstream build. Keep both under #91. The
+   before relying on the downstream build. The
    [remaining obligations](docs/research/main-capacity.md#where-the-argument-stops)
    still apply before generalizing.
-3. Source-cap work no longer requires an application to hit the limit.
+3. If selected, use [#699](https://github.com/berkeleynerd/silver/issues/699)
+   under #89 with #90 to test matching a procedure to real proof reports
+   beyond 4,096 bytes. Preserve the entire original and check failures
+   on mismatched evidence. Keep the experiment isolated.
+4. Source-cap work no longer requires an application to hit the limit.
    Production work still needs a later owner instruction. Keep #119 deferred.
    If selected, address outcomes (#88), storage (#89), parameterized assurance
    (#90) and tool limits (#91) before removing the source cap (#92).
