@@ -1,5 +1,23 @@
 # Session memory
 
+## 2026-12-20 — Follow defining positions through the compiler
+
+The owner said **“Merge 706 and proceed with 705. Then, continue
+unabated until a stop condition requiring an operator decision or
+intervention.”** [PR #706](https://github.com/berkeleynerd/silver/pull/706)
+merged at `711e6bec57`. Start [#705](https://github.com/berkeleynerd/silver/issues/705)
+from the [isolated reader](evidence/declaration-702-20261220/README.md)
+and connect its results to the compiler's public table under #89 and #90.
+Continue the related work toward removing the aggregate byte limit,
+including validation, review and publication. Follow technical dependencies
+without waiting for another selection at each research step. Bring decisions
+requiring the owner or external intervention back to the owner.
+
+Keep the [agreed direction](#2026-12-20--remove-the-silver-byte-ceiling-within-proven-tool-limits)
+and the [Oracle](../oracle.md). Preserve exact source identity, decidable
+admission and automatic proof. Keep production policy in force, #93
+separate, and #119 and the factory deferred. The named merge is #706.
+
 ## 2026-12-20 — Derive defining names from the full original
 
 The owner said **“Merge 703 and proceed with 702”**.
