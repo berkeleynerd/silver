@@ -23,6 +23,15 @@ The merge instruction covered [the paired study](https://github.com/berkeleynerd
 and [the verification pilot plan](https://github.com/berkeleynerd/silver/pull/671).
 It leaves the two drafts and future feature merges outside this decision.
 
+## 2026-12-20 — Maintain the Silver board manually
+
+The owner approved reconciling the board with GitHub issues and
+[maintaining it manually](planning.md#manual-board-updates) until the
+planned workflows are configured and verified. Keep
+[#30](https://github.com/berkeleynerd/silver/issues/30) open for the
+remaining view and workflow setup. The existing rules for authorizing
+work and accepting delivery remain in force.
+
 ## 2026-12-20 — Follow original source through proof and build
 
 After [#623](research/source-cap.md), the owner said **“Proceed. Drive
