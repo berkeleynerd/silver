@@ -2,11 +2,24 @@
 
 ## One guarantee for larger programs
 
-**2026-12-20.** [#623](https://github.com/berkeleynerd/silver/issues/623)
-is the [next unit after #661](../roadmap.md#near-term-feature-queue).
-The [owner](session-memory.md#2026-12-20--eliminate-the-source-cap-after-661)
-selected [elimination of the source cap](#eliminating-the-source-cap)
-without waiting for an application to outgrow it.
+**Follow-up on 2026-12-20.** [#684 and #686](research/segmented-positions.md)
+found that a segmented cursor can cross the signed position boundary
+and a local range proof can cover any finite number of the studied
+updates. The original 2 GiB Main failed in GPRbuild under both naming
+schemes. A tool-constrained admission rule and support for arbitrary
+finite originals are different outcomes. [#687](https://github.com/berkeleynerd/silver/issues/687)
+tracks the decision. The [review and replay record](evidence/segmented-positions-20261220/README.md)
+leaves production, #93 and the #119 deferral unchanged.
+
+**2026-12-20.** The [#623 investigation](research/source-cap.md)
+found that selected Lean proofs generalize to finite source of arbitrary
+length. GNAT's shared source positions and the unresolved automatic
+completion argument still block production removal. The
+[measurements](evidence/source-cap-623-20261220/README.md) and
+[remaining obligations](research/source-cap.md#candidate-design-and-what-would-falsify-it)
+answer the [owner's request](session-memory.md#2026-12-20--eliminate-the-source-cap-after-661)
+to investigate removal without waiting for an application to outgrow
+the limit. Keep the current 4,096-byte policy.
 
 **2026-12-19.** Keep the [Oracle](../oracle.md) guarantee for every
 admitted program as Silver grows. The [owner decision](session-memory.md#2026-12-19--keep-automatic-verification-uniform-as-applications-grow)
@@ -68,8 +81,8 @@ source identity and automatic verification of all required obligations.
    for two sessions and a shared pickup when useful. Distinguish missing
    language features from size restrictions. Larger trials measure costs
    and expose failures. No tested size becomes a replacement ceiling.
-   Measure [procedure call admission](#admission-cost-of-procedure-calls)
-   separately from proof time.
+   The [procedure call study](#admission-cost-of-procedure-calls)
+   measured admission separately from proof time.
 2. **Trace the dependencies.** Follow the [native constant](../src/silver_profile.ads#L4),
    [shared pool and fit test](../src/silver_application_units.ads#L6-L42)
    and [Lean admission rule](../proof/Silver/Admission.lean#L103-L111)
@@ -112,15 +125,19 @@ the compiler records argument spans but can still
 [read an input expression again](https://github.com/berkeleynerd/silver/blob/23c14e91a90bd862233b40f2caa43c572b5be7b4/src/silver_output_profile.adb#L7947-L7961)
 to check whether it refers to a writable argument.
 
-For [#623](https://github.com/berkeleynerd/silver/issues/623), reproduce
-the [#398 case](https://github.com/berkeleynerd/silver/issues/398) on the
-current compiler. Label any reconstructed input. Compare named and
-positional calls with shallow controls. Vary nesting depth and the number
-of writable arguments independently, using whitespace to match source
-sizes where possible. Record the sources, compiler revision, settings,
-admission decisions and repeated timings before running larger trials.
-Report any limits encountered and whether the measurements justify a
-repair. The [owner approved measurement only](session-memory.md#2026-12-20--measure-repeated-parsing-during-source-cap-research).
+The [#623 measurements](evidence/source-cap-623-20261220/README.md#procedure-argument-cost)
+used a reconstruction because the original input was unavailable.
+At a fixed 3,915 bytes, the study varied nesting depth and the number
+of writable arguments independently. All 54 valid runs passed and all
+six alias controls were rejected. With 20 outputs and 1,400 pairs of
+parentheses, median admission times including startup were 231 ms for
+positional calls and 267 ms for named calls. These timings exclude proof
+and build. Differences in source, compiler and host preclude a speedup
+claim against the original report.
+
+The [owner approved measurement only](session-memory.md#2026-12-20--measure-repeated-parsing-during-source-cap-research).
+Keep the [#398 repair](https://github.com/berkeleynerd/silver/issues/398)
+deferred. Recheck deep calls and alias rejection before widening admission.
 
 ## Earlier capacity proposals
 

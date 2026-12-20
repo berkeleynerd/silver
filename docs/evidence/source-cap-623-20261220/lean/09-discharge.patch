@@ -1,0 +1,30 @@
+--- Silver/ApplicationUnits.lean
++++ Silver/ApplicationUnits.lean
+@@ -139,13 +139,13 @@
+ theorem Bundle.complete_budget {sources : Bundle} (valid : sources.Valid) :
+     (sources.unitSource .packageSpecification).length +
+       (sources.unitSource .packageBody).length + (sources.unitSource .mainBody).length = sources.used ∧
+-      sources.used ≤ maxSourceLength := by
++      sources.used = sources.pool.length := by
+   simp only [sources.unitSource_length valid]
+   have layout := valid.2
+   have bounds₁ := sources.span_bounds valid .packageSpecification
+   have bounds₂ := sources.span_bounds valid .packageBody
+   have bounds₃ := sources.span_bounds valid .mainBody
+   simp only [Layout] at layout
+-  exact ⟨by omega, valid.1.2.1⟩
++  exact ⟨by omega, valid.1.1.symm⟩
+
+ end Silver.ApplicationUnits
+--- Silver/GuardedObligations.lean
++++ Silver/GuardedObligations.lean
+@@ -86,8 +86,7 @@
+     (meaning : SourceMeaning source program) :
+     ∀ check ∈ rangeObligations program,
+       ∃ upper ∈ uniformRangeObligations, check.Refines upper := by
+-  have combined := literal_bounds meaning
+-  have sourceBound := meaning.1.2.1
++  have combined := capacity_exact meaning
+   intro check member
+   simp only [rangeObligations, List.mem_cons, List.not_mem_nil, or_false] at member
+   rcases member with rfl | rfl

@@ -1,0 +1,327 @@
+{
+  "frontier/consume": {
+    "exit": 0,
+    "peak_tree_kib": 158428,
+    "seconds": 1.447,
+    "flow": 2,
+    "proof": 9,
+    "open": []
+  },
+  "frontier/four": {
+    "source_bytes": 2254,
+    "proof": {
+      "exit": 0,
+      "peak_tree_kib": 168796,
+      "seconds": 4.522
+    },
+    "derived": {
+      "Pick_0": [
+        0,
+        99
+      ],
+      "Pick_1": [
+        0,
+        99
+      ],
+      "Pick_2": [
+        0,
+        99
+      ],
+      "Pick_3": [
+        0,
+        99
+      ]
+    },
+    "open": [],
+    "costs": {
+      "pick": {
+        "tasks": 48,
+        "bytes": 82804,
+        "max_bytes": 2526,
+        "steps": 27272,
+        "max_steps": 912,
+        "max_kib": 23240,
+        "solver_ms": 916.56
+      },
+      "show": {
+        "tasks": 2,
+        "bytes": 11497,
+        "max_bytes": 5749,
+        "steps": 3649,
+        "max_steps": 1860,
+        "max_kib": 23848,
+        "solver_ms": 49.51
+      }
+    }
+  },
+  "frontier/one": {
+    "source_bytes": 1806,
+    "proof": {
+      "exit": 0,
+      "peak_tree_kib": 175000,
+      "seconds": 3.628
+    },
+    "derived": {
+      "Pick_0": [
+        0,
+        99
+      ]
+    },
+    "open": [],
+    "costs": {
+      "pick": {
+        "tasks": 48,
+        "bytes": 378233,
+        "max_bytes": 17041,
+        "steps": 68378,
+        "max_steps": 3243,
+        "max_kib": 23432,
+        "solver_ms": 957.14
+      },
+      "show": {
+        "tasks": 2,
+        "bytes": 3495,
+        "max_bytes": 1748,
+        "steps": 1561,
+        "max_steps": 795,
+        "max_kib": 23544,
+        "solver_ms": 45.5
+      }
+    }
+  },
+  "frontier/sentinel": {
+    "exit": 1,
+    "peak_tree_kib": 452640,
+    "seconds": 36.118,
+    "flow": 2,
+    "proof": 2,
+    "open": [
+      [
+        5,
+        20,
+        "VC_OVERFLOW_CHECK"
+      ]
+    ]
+  },
+  "probe/bad": {
+    "source_bytes": 2196,
+    "proof": {
+      "exit": 1,
+      "peak_tree_kib": 175320,
+      "seconds": 4.805
+    },
+    "derived": {
+      "Pick_0": [
+        0,
+        100
+      ],
+      "Pick_1": [
+        0,
+        99
+      ],
+      "Pick_2": [
+        0,
+        99
+      ],
+      "Pick_3": [
+        0,
+        99
+      ]
+    },
+    "open": [
+      [
+        [
+          "Pick_0",
+          "rewards.adb",
+          6,
+          19,
+          "VC_RANGE_CHECK"
+        ],
+        "range check might fail, cannot prove upper bound for X + 2"
+      ]
+    ],
+    "costs": null
+  },
+  "probe/four": {
+    "source_bytes": 2196,
+    "proof": {
+      "exit": 0,
+      "peak_tree_kib": 166688,
+      "seconds": 4.162
+    },
+    "derived": {
+      "Pick_0": [
+        0,
+        99
+      ],
+      "Pick_1": [
+        0,
+        99
+      ],
+      "Pick_2": [
+        0,
+        99
+      ],
+      "Pick_3": [
+        0,
+        99
+      ]
+    },
+    "open": [],
+    "costs": {
+      "pick": {
+        "tasks": 48,
+        "bytes": 82804,
+        "max_bytes": 2526,
+        "steps": 27272,
+        "max_steps": 912,
+        "max_kib": 23196,
+        "solver_ms": 908.85
+      },
+      "show": {
+        "tasks": 0,
+        "bytes": 0,
+        "max_bytes": 0,
+        "steps": 0,
+        "max_steps": 0,
+        "max_kib": 0,
+        "solver_ms": 0.0
+      }
+    }
+  },
+  "probe/one": {
+    "source_bytes": 1748,
+    "proof": {
+      "exit": 0,
+      "peak_tree_kib": 177452,
+      "seconds": 3.342
+    },
+    "derived": {
+      "Pick_0": [
+        0,
+        99
+      ]
+    },
+    "open": [],
+    "costs": {
+      "pick": {
+        "tasks": 48,
+        "bytes": 378233,
+        "max_bytes": 17041,
+        "steps": 68378,
+        "max_steps": 3243,
+        "max_kib": 23436,
+        "solver_ms": 956.02
+      },
+      "show": {
+        "tasks": 0,
+        "bytes": 0,
+        "max_bytes": 0,
+        "steps": 0,
+        "max_steps": 0,
+        "max_kib": 0,
+        "solver_ms": 0.0
+      }
+    }
+  },
+  "probe/space": {
+    "source_bytes": 2197,
+    "proof": {
+      "exit": 0,
+      "peak_tree_kib": 167052,
+      "seconds": 4.137
+    },
+    "derived": {
+      "Pick_0": [
+        0,
+        99
+      ],
+      "Pick_1": [
+        0,
+        99
+      ],
+      "Pick_2": [
+        0,
+        99
+      ],
+      "Pick_3": [
+        0,
+        99
+      ]
+    },
+    "open": [],
+    "costs": {
+      "pick": {
+        "tasks": 48,
+        "bytes": 82804,
+        "max_bytes": 2526,
+        "steps": 27272,
+        "max_steps": 912,
+        "max_kib": 23184,
+        "solver_ms": 894.83
+      },
+      "show": {
+        "tasks": 0,
+        "bytes": 0,
+        "max_bytes": 0,
+        "steps": 0,
+        "max_steps": 0,
+        "max_kib": 0,
+        "solver_ms": 0.0
+      }
+    }
+  },
+  "probe/wide": {
+    "source_bytes": 2201,
+    "proof": {
+      "exit": 1,
+      "peak_tree_kib": 200056,
+      "seconds": 5.284
+    },
+    "derived": {
+      "Pick_0": [
+        0,
+        99
+      ],
+      "Pick_1": [
+        0,
+        99
+      ],
+      "Pick_2": [
+        0,
+        99
+      ],
+      "Pick_3": [
+        0,
+        99
+      ]
+    },
+    "open": [
+      [
+        [
+          "Show",
+          "rewards.adb",
+          65,
+          20,
+          "VC_OVERFLOW_CHECK"
+        ],
+        "overflow check might fail, cannot prove upper bound for Value + 1"
+      ],
+      [
+        [
+          "Show",
+          "rewards.adb",
+          65,
+          20,
+          "VC_RANGE_CHECK"
+        ],
+        "range check might fail, cannot prove lower bound for Value + 1"
+      ]
+    ],
+    "costs": null
+  },
+  "controls": {
+    "omit": "missing [('Show', 'rewards.adb', 68, 20, 'VC_RANGE_CHECK')], extra []",
+    "duplicate": "missing [('Show', 'rewards.adb', 68, 20, 'VC_RANGE_CHECK')], extra [('Pick_0', 'rewards.adb', 6, 19, 'VC_RANGE_CHECK')]"
+  }
+}

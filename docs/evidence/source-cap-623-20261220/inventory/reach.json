@@ -1,0 +1,41 @@
+{
+  "binding": {
+    "constants": 1170,
+    "modules": 127,
+    "named_theorems": 185,
+    "source_declarations": 266
+  },
+  "immediate": {
+    "constants": 3040,
+    "kinds": {
+      "ctor": 78,
+      "def": 505,
+      "inductive": 9,
+      "rec": 66,
+      "thm": 2382
+    },
+    "named_theorems": {
+      "type": 475,
+      "value": 1072
+    },
+    "named_theorems_without_text_symbol": {
+      "type": 148,
+      "value": 949
+    },
+    "no_text_hit": 1107,
+    "source_declarations": 1745
+  },
+  "reached_union": 48526,
+  "symbol": {
+    "constants": 35769,
+    "modules": 2334,
+    "named_theorems": 12046,
+    "source_declarations": 16807
+  },
+  "text": {
+    "constants": 48209,
+    "modules": 2527,
+    "named_theorems": 13699,
+    "source_declarations": 20051
+  }
+}

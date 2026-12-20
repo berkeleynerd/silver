@@ -1,0 +1,16 @@
+--- Silver/Admission.lean
++++ Silver/Admission.lean
+@@ -104,11 +104,11 @@
+
+ /-- Declarative membership has no reference to a prover or its outcome. -/
+ def Member (source : Source) : Prop :=
+-  0 < source.length ∧ source.length ≤ maxSourceLength ∧
++  0 < source.length ∧
+     (∀ c ∈ source, allowedCharacter c = true) ∧ Parsed requiredTokens source
+
+ def accepts (source : Source) : Bool :=
+-  decide (0 < source.length ∧ source.length ≤ maxSourceLength) &&
++  decide (0 < source.length) &&
+     source.all allowedCharacter && suffixMatches requiredTokens source
+
+ theorem accepts_iff_member (source : Source) : accepts source = true ↔ Member source := by

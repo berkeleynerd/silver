@@ -1,0 +1,105 @@
+{
+  "embedded": 2801,
+  "import_modules": {
+    "all": 3186,
+    "binding": 1078,
+    "direct": 3071
+  },
+  "inputs": {
+    "digest": "316ac0b38f1d27d3656df145903f9ff2a445b97d3e4fe8b1786559769c756ab2",
+    "files": 3342
+  },
+  "native": {
+    "comment": {
+      "files": 1,
+      "flow": 60,
+      "proof": 179,
+      "sites": 1,
+      "units": 1
+    },
+    "numeric": {
+      "files": 8,
+      "flow": 1445,
+      "proof": 10936,
+      "sites": 21,
+      "units": 8
+    },
+    "quoted": {
+      "files": 1,
+      "flow": 6,
+      "proof": 27,
+      "sites": 20,
+      "units": 1
+    },
+    "symbol": {
+      "files": 30,
+      "flow": 1545,
+      "proof": 8515,
+      "sites": 421,
+      "units": 20
+    }
+  },
+  "native_with": {
+    "flow": 2041,
+    "proof": 13116,
+    "reached": 24,
+    "seeds": 19
+  },
+  "other": {
+    "all": 68104,
+    "direct": 292,
+    "files": 170,
+    "location": {
+      "-": 292
+    },
+    "queue": {
+      "mixed": 15,
+      "source": 109,
+      "storage": 55,
+      "value": 113
+    },
+    "use": {
+      "definition": 1,
+      "numeric": 40,
+      "symbol": 251
+    }
+  },
+  "outside_named_lines": 6,
+  "prior_native": {
+    "flow": {
+      "delta": {
+        "silver_input_profile": 66,
+        "silver_libraries": 2
+      },
+      "total": 1477
+    },
+    "proof": {
+      "delta": {
+        "silver": 5,
+        "silver_input_profile": 189
+      },
+      "total": 8321
+    }
+  },
+  "symbol_mentions": 1087,
+  "theorems": {
+    "all": 19820,
+    "direct": 473,
+    "files": 257,
+    "location": {
+      "proof": 140,
+      "statement": 333
+    },
+    "queue": {
+      "mixed": 26,
+      "source": 161,
+      "storage": 50,
+      "value": 236
+    },
+    "use": {
+      "numeric": 18,
+      "symbol": 455
+    }
+  },
+  "unmatched": 0
+}

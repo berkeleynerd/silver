@@ -1,4 +1,22 @@
 # Session memory
+
+## 2026-12-20 — Follow original source through proof and build
+
+After [#623](research/source-cap.md), the owner said **“Proceed. Drive
+this process through related tickets systematically stopping only when
+my judgement is required.”** The owner also permitted Gemini Carbon High,
+including orchestration, when useful.
+
+Start with [#684](https://github.com/berkeleynerd/silver/issues/684),
+the [segmented source test](research/source-cap.md#candidate-design-and-what-would-falsify-it)
+under #89 and #91. Follow the evidence through the related proof, identity
+and completion questions in the [capacity plan](unbounded-programs.md#eliminating-the-source-cap).
+Use the existing Oracle. Keep the production policy in force until its
+replacement is justified. A higher cap, an unverified Silver-owned tool
+or a change in the trusted boundary cannot be assumed. Keep #93 separate,
+#119 and the factory deferred. Bring any necessary change of direction
+or external commitment to the owner.
+
 ## 2026-12-19 — Merge the adventure study and implement bounded input
 
 ### 2026-12-20 — Merge bounded local input
@@ -24,6 +42,18 @@ local reads in sequential Main through a validated, independently
 reviewed PR. Use a playable single-user dungeon as the driver.
 Preserve existing application limits, the Oracle and factory deferral.
 The owner retains the new feature merge decision.
+
+## 2026-12-20 — Keep raw bytes inside verified libraries
+
+The owner approved the [I/O design direction](../roadmap.md#from-bytes-to-application-text)
+for [#629](https://github.com/berkeleynerd/silver/issues/629). Use distinct
+bounded byte buffers inside fully verified Silver-owned SPARK libraries
+for sockets and files. The libraries handle protocol framing and expose
+only validated printable text to Silver applications. Preserve the existing
+`Character` and `String` guarantees in #448, #452 and #454. Keep #453
+specific to command-line text. General-purpose application byte operations
+remain separate research. This decision selects no implementation and
+leaves the Oracle and execution order unchanged.
 
 ## 2026-12-20 — Start with fixed player slots and bounded queues
 
@@ -115,6 +145,19 @@ later steps provisional. Two-user chat is the intermediate demonstration
 on the way to the playable multiplayer MUD. Bring only exceptions that
 need owner judgment. This records priorities without selecting further
 implementation work or authorizing a merge.
+
+## 2026-12-20 — Run and merge the source-cap investigation
+
+After #661 the owner said **“Proceed. Merge it whenever is appropriate.”**
+[Planning PR #672](https://github.com/berkeleynerd/silver/pull/672)
+merged at `23c14e91a9`. The authorization covers the isolated
+[#623 investigation](research/source-cap.md), review and merge of its
+evidence. The study includes the focused questions from #625 and #632
+and a [measurement of #398](evidence/source-cap-623-20261220/README.md#procedure-argument-cost).
+The latter repair remains deferred. Production removal is blocked.
+The authorization leaves #88–#94 unselected, #119 deferred and the
+Oracle intact. The [next proposed test](research/source-cap.md#candidate-design-and-what-would-falsify-it)
+requires a separate selection.
 
 ## 2026-12-20 — Eliminate the source cap after #661
 

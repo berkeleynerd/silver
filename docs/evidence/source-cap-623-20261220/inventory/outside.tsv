@@ -1,0 +1,7 @@
+file	line	text
+proof/Silver/PathBounds.lean	23	example : ¬ Region.Bounded (some ⟨maxSourceLength + 1, 0⟩) := by
+proof/Silver/PathBounds.lean	26	example : Region.Bounded (some ⟨maxSourceLength, 0⟩) := by
+proof/Silver/ProtectedCurrentInventory.lean	19	{length : (OriginalFile.packed sources .packageBody).prefixBytes.length ≤ maxSourceLength}
+proof/Silver/ProtectedCurrentReading.lean	17	{length : (OriginalFile.packed sources .packageBody).prefixBytes.length ≤ maxSourceLength}
+proof/Silver/ProtectedCurrentReadingAgreement.lean	30	{length : (OriginalFile.packed sources .packageBody).prefixBytes.length ≤ maxSourceLength}
+proof/Silver/ProtectedPackageInitialValues.lean	129	{length : (OriginalFile.packed sources .packageBody).prefixBytes.length ≤ maxSourceLength}

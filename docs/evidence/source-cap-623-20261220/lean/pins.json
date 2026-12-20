@@ -1,0 +1,28 @@
+{
+  "source": "23c14e91a90bd862233b40f2caa43c572b5be7b4",
+  "lean": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+  "binary": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "files": {
+    "Lexical": "bd6025d6dc26fd8d984de90bc4a00b63e30d76c27e3db086358aeaa5712ad372",
+    "Admission": "7c756102bc689b108aa0d5b2c41a68868d07f21230282891d776ef0994f2faf2",
+    "ApplicationUnits": "3ba99dac0543769d68140bf9d330b039dc0e756d35a67a847d10c177e1031b19",
+    "Cursor": "c5316bac7eb2a733fcda3787d23ee16e8e3b963ef31f6b7e26d285eb7e517ac3",
+    "SourceLexer": "6c2824f4ed5b303b3a3f3ec94d8cdb650ffbd86103eef842a32a3c6f3755a8eb",
+    "SourceDeclarations": "8fa7137ece364ade168a57abb4532e4f108eb9794f287c8d7bc69e9e12cb4dee",
+    "OutputLiteral": "63719bdceb215f79a6fa02aec7bf41623d28aa844352f157ac40e1a4b679145d",
+    "OutputAdmission": "b678cf9396870c7cb13ec37bdc354e889b2956c44c391849c68b6b7c522569db",
+    "NamedIdentifier": "05ac428b0f75719c90e54029c534b3c6d6b1cd78546ba1cdf3825ca98e61c2a1",
+    "NamedAdmission": "fbf7a0fb66379c528e6bc3029a091e6f4bc075251bc077836a57bf41950f3178",
+    "ArgumentsAdmission": "b9bb6ac3b3c1205e0759a71da1c865825cbaab0bcb9c19b88a1036b280090a00",
+    "GuardedDecimal": "f175f15079ce5de803b3c1046f96536da970408710c1a0e6f3470701f62d1403",
+    "GuardedAdmission": "8ee64282645d8ee75958f13bd441df12add230fcbaa2233fe821fbe97b09cc0b",
+    "OutputRuntime": "8de398702eaafc91bfac211826d603884f33cf17ca8e978a1b20e7bede58a77b",
+    "NamedSemantics": "beb0d6b4a811c1dd8837da572551b20c29555e548b5d9c1518164272c4817db6",
+    "ArgumentsRuntime": "87867202b99df189cacd07b545355c20ddb05cc4ea0b8e3a37491513c79e9054",
+    "GuardedSemantics": "d4fbca0c34e1f68c9846d4712200e70bbe1a917e6be13f3c027d795742ef3a34",
+    "GuardedMain": "822f5a80af141fe29631cde65191783c0b744c66ff5d03b41dd77abe843ae22a",
+    "Semantics": "e48c78320442bad705f45007677bb3adddabdf38e37bf61d9a2527319fe5d89c",
+    "GuardedObligations": "faf60e9a3b6672f2e21a78c61736e451511c5f49f3b67f22f5be69aa00ed8912",
+    "GuardedExamples": "ec2030763d6ae94a152701015135849ec6bc5a53c4cf071d40f6a908817239b1"
+  }
+}

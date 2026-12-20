@@ -1,0 +1,40 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550 lean
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b lean-toolchain
+9f49b788110a5188dd67baba18c63dc6b39db52f432805a7c61f3dec55b7e375 replay.py
+eb1483a8062941648d221a4b0773e06b5c04e5f3a30266cf06ca3a9d1ce5795f Positions.lean
+47cb06e63dd120cf1db5ca14f39c3743500c6032d5f68d6e797106cb2903cb7b AxiomAudit.lean
+SILVER_MODULE Silver.AxiomAudit
+SILVER_MODULE Silver.Positions
+Silver axiom audit passed: 204 declarations; foundations: [propext, Quot.sound, Classical.choice]
+'Silver.Segments.locate_origin' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.index_locate' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.locate_index' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.locate_injective' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.advance_correct' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.exact_boundary' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.past_any_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Segments.group_roundtrip' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.ungroup_roundtrip' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.carry_correct' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.carry_group' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.signed_edge' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.one_field_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Segments.nonnegative_signed32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Silver.Segments.step_decreases' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.initial' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.step_preserves' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.finished' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.scan_append' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.traverse_eq' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.scan_bytes' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.scan_eof' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.scan_at' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.consume_all' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.traverse_steps' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.partition_exists' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.observe_iff' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.scan_identity' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.same_observation' depends on axioms: [propext, Quot.sound]
+'Silver.Segments.changed_byte' depends on axioms: [propext, Quot.sound]
+Checked 30 named theorems
