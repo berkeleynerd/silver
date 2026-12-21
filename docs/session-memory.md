@@ -264,6 +264,19 @@ validate a supplied proof. Automatic production of a proof for every
 required check remains a [separate obligation](assurance.md#automatic-completion-and-the-external-boundary).
 This research selects no new tooling or change to the Oracle.
 
+## 2026-12-20 — Distinguish deferred capacity research from active work
+
+The owner approved the `deferred research` label for the nine technically
+complete components and 73 findings from the [October deferral](#2026-10-24--capacity-derivation-119-deferred-language-development-resumes).
+Keep them open in Backlog and [outside the execution order](../roadmap.md#maintaining-the-sequence).
+[PR #121](https://github.com/berkeleynerd/silver/pull/121) closed without
+merging. The retained results establish no production delivery.
+
+The label excludes the unfinished packages #119, #201, #202 and #212,
+which remain deferred under the [existing decision](#2026-12-20--reuse-capacity-research-selectively).
+The [scope of #689](#2026-12-20--remove-the-silver-byte-ceiling-within-proven-tool-limits)
+is unchanged.
+
 ## 2026-12-20 — Reuse capacity research selectively
 
 The owner approved [assessing each capacity obligation](../roadmap.md#unbounded-programs)

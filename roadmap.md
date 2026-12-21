@@ -145,6 +145,13 @@ prerequisites are in place.
 
 ### Maintaining the sequence
 
+Keep [deferred research](https://github.com/berkeleynerd/silver/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22deferred%20research%22)
+open in Backlog and outside the execution order. Use
+`-label:"deferred research"` to [filter the open issues](https://github.com/berkeleynerd/silver/issues?q=is%3Aissue%20is%3Aopen%20-label%3A%22deferred%20research%22)
+when choosing candidates. The [owner's decision](docs/session-memory.md#2026-12-20--distinguish-deferred-capacity-research-from-active-work)
+preserves the evidence for reuse after [checking applicability](docs/research/source-cap.md#what-survives-from-the-deferred-capacity-study).
+Other open issues still need their own priority and authorization.
+
 Revise the order here as decisions change. At each [handoff](docs/planning.md#delivery-batches),
 identify the next missing behavior or assurance gap and explain any change
 in priority. Record owner decisions in [session memory](docs/session-memory.md).
