@@ -88,17 +88,33 @@ in Backlog. Its existence does not authorize implementation. A milestone's issue
 are its work packages; a completed milestone is closed. Retained deferred
 milestones remain historical/deferred work, outside this active two-batch queue.
 
-**Views**, set up once in GitHub's web interface:
+**Planned views.** [Migration step 2](#migration) tracks the remaining
+setup in GitHub's web interface.
 
 - *Board*: columns by Status.
 - *Milestones*: a table grouped by milestone.
 - *Findings*: a table filtered to `label:"type: finding"`, showing labels.
 - *Progression*: a table filtered to `label:"type: stage"`, sorted by Stage.
 
-**Workflows**, also set up in the web interface: add every new repository issue
-to the board with Status Backlog; set Status to Done when an issue closes or a
-linked pull request merges. An agent that finds an issue missing from the board,
-or a closed issue whose status was not updated, fixes it by hand.
+**Planned workflows.** Add new repository issues to the board in Backlog.
+Move issues to Done when they close, including when a linked pull request
+completes them. A partial delivery leaves the remaining work open.
+
+### Manual board updates
+
+Until the workflows are configured and verified under
+[#30](https://github.com/berkeleynerd/silver/issues/30), maintain the
+[Silver board](https://github.com/users/berkeleynerd/projects/6) by hand.
+Automatic addition of sub-issues covers only some new issues.
+
+- When filing an issue, check for an existing project item first. Add
+  the issue if missing and set new proposals to Backlog. Preserve any
+  recorded authorization and current work status.
+- When an issue closes, set its Status to Done. After a merge, check
+  which linked issues actually closed. Leave open issues at their
+  current stage.
+- At handoff, compare the affected issues with the board. Correct any
+  missed additions or status changes and verify the result.
 
 ## Issues and commits
 
@@ -177,6 +193,8 @@ The primary coding agent implements owner-authorized work. The planning agent
 maintains the board, issues, Rosetta assessments and reviews. These roles do not
 grant either agent authority to start work or amend the Oracle: only the owner
 does that, with the decision recorded in session memory.
+Follow the [manual board updates](#manual-board-updates) when filing,
+handing off or closing issues.
 
 1. **Start of session.** Read the documents `AGENTS.md` lists, then the open
    issues of the current milestone and any open decisions:
@@ -263,6 +281,11 @@ Agreed with the owner on 2026-10-15:
 1. Create the private board with the fields above, and replace GitHub's default
    labels with the families above.
 2. The owner configures the views and workflows in the web interface.
+   **Pending as of 2026-12-20.** All four named views exist. Their layout,
+   filters and grouping still need work. Only automatic addition of
+   sub-issues is enabled. [#30](https://github.com/berkeleynerd/silver/issues/30)
+   tracks the remaining setup. Use [manual board updates](#manual-board-updates)
+   in the meantime.
 3. File the seven conditional rows of the roadmap's
    [known outstanding work](../roadmap.md#known-outstanding-work) as
    `type: follow-up` issues. The direction row stays in the roadmap as prose.
