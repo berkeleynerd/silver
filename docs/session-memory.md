@@ -188,6 +188,17 @@ reviewed PR. Use a playable single-user dungeon as the driver.
 Preserve existing application limits, the Oracle and factory deferral.
 The owner retains the new feature merge decision.
 
+## 2026-12-20 — Study behavior alongside the first multiplayer rules
+
+The owner approved scheduling [#631](https://github.com/berkeleynerd/silver/issues/631)
+with the [first multiplayer game rules](../roadmap.md#which-game-rules-can-silver-prove).
+Use key ownership and message delivery to identify what Silver can
+establish automatically. Defer [#638](https://github.com/berkeleynerd/silver/issues/638)
+until #631 demonstrates a specific gap that warrants investigating
+optional Gold or Platinum proofs. Preserve automatic Bronze and Silver
+verification and the [Oracle](../oracle.md). The [software factory](../roadmap.md#optional-software-factory)
+remains deferred. This sets the research order only.
+
 ## 2026-12-20 — Keep raw bytes inside verified libraries
 
 The owner approved the [I/O design direction](../roadmap.md#from-bytes-to-application-text)
